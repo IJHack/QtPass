@@ -804,11 +804,11 @@ void tst_ui::usersDialogTicksOnlyExactMatches() {
   // Alice's second address is Mallory's first user ID: the line matches
   // both keys, so neither is ticked and Alice is not dropped (Henk).
   UserInfo work = alice;
-  work.uids = {QStringLiteral("Alice <alice@example.org>"),
-               QStringLiteral("Alice <alice@work.example>")};
+  work.uids = QStringList{QStringLiteral("Alice <alice@example.org>"),
+                          QStringLiteral("Alice <alice@work.example>")};
   UserInfo copycat = mallory;
   copycat.name = QStringLiteral("Alice <alice@work.example>");
-  copycat.uids = {copycat.name};
+  copycat.uids = QStringList{copycat.name};
   const UsersDialog::RecipientMatch second = UsersDialog::matchRecipients(
       {QStringLiteral("alice@work.example"),
        QStringLiteral("Alice <alice@work.example>")},
