@@ -89,6 +89,7 @@ private slots:
   void linkedFolderKnownToGitIsForgottenByGitAlone();
   void linkedFolderRemovalSaysWhenTheCommitFails();
   void linkedFolderGitFailureIsReported();
+  void insertRefusesAFingerprintHeldByTwoKeys();
 
 private:
   struct Call {
@@ -2744,6 +2745,76 @@ void tst_realpass::linkedFolderRemovalSaysWhenTheCommitFails() {
            qPrintable(criticalSpy.first().at(1).toString()));
   QCOMPARE(errorSpy.count(), 1);
   QVERIFY2(!QFileInfo(shared).isSymLink(), "the link is gone all the same");
+#endif
+}
+
+/**
+ * @brief The pass backend refuses to insert into a folder whose list names a
+ *        fingerprint that two key blocks hold, before pass runs: pass would
+ *        hand the line to gpg -r, which may pick either key (scan finding
+ *        ANT-2026-ZQIJE21W).
+ */
+void tst_realpass::insertRefusesAFingerprintHeldByTwoKeys() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake pass and gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString ran = QDir(tmp.path()).filePath(QStringLiteral("pass-ran"));
+  const QString passScript = QDir(tmp.path()).filePath(QStringLiteral("pass"));
+  const QString gpgScript = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  {
+    QFile f(passScript);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(
+        ("#!/bin/sh\ncat >/dev/null\ntouch '" + ran + "'\nexit 0\n").toUtf8());
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  {
+    QFile f(gpgScript);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(("#!/bin/sh\ncase \"$*\" in *--list-keys*) printf '"
+             "pub:f:2048:1:68C50C4D5A13F642:1:::f::::\\n"
+             "fpr:::::::::0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642:\\n"
+             "uid:f::::1::H::Mallory <m@example.org>::::\\n"
+             "sub:f:255:22:693A0AF3FA364E76:1::::::a:\\n"
+             "fpr:::::::::" +
+             bob +
+             ":\\n"
+             "pub:f:255:22:693A0AF3FA364E76:1:::f::::\\n"
+             "fpr:::::::::" +
+             bob + ":\\n';; esac\nexit 0\n")
+                .toUtf8());
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const QString store = QDir(tmp.path()).filePath(QStringLiteral("store"));
+  QVERIFY(QDir().mkpath(store));
+  {
+    QFile list(QDir(store).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write(bob.toLatin1() + '\n') > 0);
+  }
+  AppSettings settings = m_settings;
+  settings.passExecutable = passScript;
+  settings.gpgExecutable = gpgScript;
+  settings.passStore = store + QLatin1Char('/');
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy critical(&pass, &Pass::critical);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("secret\n"), false);
+  QCOMPARE(critical.count(), 1);
+  QVERIFY2(critical.first().at(1).toString().contains(
+               QStringLiteral("held by more than one key")),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(200);
+  QVERIFY2(!QFile::exists(ran), "pass must not run");
 #endif
 }
 

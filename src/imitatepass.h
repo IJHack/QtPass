@@ -546,6 +546,16 @@ public:
    */
   void Init(QString path, const QList<UserInfo> &users) override;
 
+protected:
+  /**
+   * @brief Pass::fullKeyListing() in the calling thread's environment, so a
+   *        re-encryption run's worker lists the store's keyring.
+   * @param listing Receives the colon listing.
+   * @return Whether gpg listed it.
+   */
+  auto fullKeyListing(QString *listing) -> bool override;
+
+public:
   /**
    * @brief Re-encrypt entire directory.
    *

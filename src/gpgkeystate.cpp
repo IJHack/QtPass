@@ -267,7 +267,15 @@ auto parseGpgColonOutput(const QString &output, bool secret)
 
 auto primaryFingerprintOf(const QString &output, const QString &key)
     -> QString {
+  const QStringList holders = blocksHolding(output, key);
+  return holders.size() == 1 ? holders.first() : QString();
+}
+
+auto blocksHolding(const QString &output, const QString &key) -> QStringList {
   QString wanted = key.trimmed().toUpper();
+  if (wanted.endsWith(QLatin1Char('!'))) {
+    wanted.chop(1);
+  }
   if (wanted.startsWith(QLatin1String("0X"))) {
     wanted.remove(0, 2);
   }
@@ -322,5 +330,5 @@ auto primaryFingerprintOf(const QString &output, const QString &key)
     }
   }
   endBlock();
-  return holders.size() == 1 ? holders.first() : QString();
+  return holders;
 }

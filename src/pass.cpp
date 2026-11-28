@@ -435,6 +435,104 @@ void Pass::GenerateGPGKeys(QString batch) {
                  std::move(batch), true, true);
 }
 
+namespace {
+/// Whether @p line is a key ID or fingerprint in a length gpg reads as one
+/// (8, 16, 40 or 64 hex digits, with an optional 0x and trailing "!").
+auto isKeyLine(const QString &line) -> bool {
+  static const QRegularExpression hex(QStringLiteral(
+      "^(?:0[xX])?(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{16}|[0-9A-Fa-f]{40}|"
+      "[0-9A-Fa-f]{64})!?$"));
+  return hex.match(line.trimmed()).hasMatch();
+}
+} // namespace
+
+auto Pass::fullKeyListing(QString *listing) -> bool {
+  return Executor::executeBlocking(m_settings.gpgExecutable,
+                                   {QStringLiteral("--batch"),
+                                    QStringLiteral("--no-tty"),
+                                    QStringLiteral("--with-colons"),
+                                    QStringLiteral("--with-fingerprint"),
+                                    QStringLiteral("--with-subkey-fingerprint"),
+                                    QStringLiteral("--list-keys")},
+                                   QString(), listing) == 0;
+}
+
+auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines) -> bool {
+  const QHash<QString, QStringList> held = keyLinesHeldTwice(lines);
+  if (held.isEmpty()) {
+    return false;
+  }
+  emit critical(tr("A recipient key is held twice"),
+                describeKeyLinesHeldTwice(held));
+  return true;
+}
+
+auto Pass::enabledKeyLines(const QList<UserInfo> &users) -> QStringList {
+  QStringList lines;
+  for (const UserInfo &user : users) {
+    if (user.enabled) {
+      lines << user.key_id;
+    }
+  }
+  return lines;
+}
+
+auto Pass::keyLinesHeldTwice(const QStringList &lines)
+    -> QHash<QString, QStringList> {
+  if (std::none_of(lines.cbegin(), lines.cend(), isKeyLine)) {
+    return {};
+  }
+  QString listing;
+  if (!fullKeyListing(&listing)) {
+    return {};
+  }
+  return keyLinesHeldTwiceIn(lines, listing);
+}
+
+auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
+    -> QHash<QString, QStringList> {
+  QHash<QString, QStringList> held;
+  QHash<QString, QString> names;
+  for (const UserInfo &key : parseGpgColonOutput(listing, false)) {
+    names.insert(key.key_id.toUpper(), key.name);
+  }
+  for (const QString &line : lines) {
+    if (!isKeyLine(line)) {
+      continue;
+    }
+    const QStringList holders = blocksHolding(listing, line.trimmed());
+    if (holders.size() < 2) {
+      continue;
+    }
+    QStringList named;
+    for (const QString &fpr : holders) {
+      const QString name = names.value(fpr);
+      named << (name.isEmpty()
+                    ? fpr.right(16)
+                    : QStringLiteral("%1 (%2)").arg(
+                          Util::displayable(name, false), fpr.right(16)));
+    }
+    held.insert(line, named);
+  }
+  return held;
+}
+
+auto Pass::describeKeyLinesHeldTwice(const QHash<QString, QStringList> &held)
+    -> QString {
+  QStringList lines = held.keys();
+  lines.sort();
+  QStringList parts;
+  for (const QString &line : std::as_const(lines)) {
+    parts << tr("%1 is held by more than one key: %2")
+                 .arg(line, held.value(line).join(QStringLiteral(", ")));
+  }
+  return parts.join(QStringLiteral("\n")) + QStringLiteral("\n\n") +
+         tr("gpg may encrypt to any of them, so nothing is encrypted to this "
+            "list. A key that holds someone else's key as a subkey was "
+            "made to do so: look at it, and delete it if you did not expect "
+            "it.");
+}
+
 auto Pass::encryptionReaches(const QStringList &recipients)
     -> std::optional<QStringList> {
   if (recipients.isEmpty()) {

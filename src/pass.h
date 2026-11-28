@@ -88,6 +88,25 @@ class Pass : public QObject {
 
 protected:
   /**
+   * @brief The whole public keyring as keyLinesHeldTwice() reads it.
+   * @param listing Receives the colon listing.
+   * @return Whether gpg listed it.
+   */
+  virtual auto fullKeyListing(QString *listing) -> bool;
+  /**
+   * @brief Refuse, with critical(), a recipient list with a line that more
+   *        than one key block holds (keyLinesHeldTwice()).
+   * @param lines The lines of the list.
+   * @return true when refused.
+   */
+  auto refuseKeyLinesHeldTwice(const QStringList &lines) -> bool;
+  /**
+   * @brief The enabled users' key IDs, as Init() writes them to `.gpg-id`.
+   * @param users The users the dialog handed over.
+   * @return Their lines.
+   */
+  static auto enabledKeyLines(const QList<UserInfo> &users) -> QStringList;
+  /**
    * @brief gpg's stderr without its machine-readable `[GNUPG:]` lines (and
    * without carriage returns), as a person reads it.
    * @param err gpg's (or pass's) standard error.
@@ -322,6 +341,37 @@ public:
    */
   virtual auto encryptionReaches(const QStringList &recipients)
       -> std::optional<QStringList>;
+  /**
+   * @brief The key ID and fingerprint lines of a recipient list that more
+   *        than one key block holds, with those blocks.
+   *
+   * gpg resolves `-r <fingerprint>` among primary keys and subkeys, and
+   * anyone can bind another person's public key to their own as a subkey:
+   * after importing such a key, a line meant for one person may encrypt to
+   * the other. Such a line is refused, not guessed at.
+   * @param lines The lines of a recipient list.
+   * @return Each such line, mapped to its holders as "name (key ID)".
+   */
+  auto keyLinesHeldTwice(const QStringList &lines)
+      -> QHash<QString, QStringList>;
+  /**
+   * @brief keyLinesHeldTwice() on a listing already made.
+   * @param lines The lines of a recipient list.
+   * @param listing Output of `gpg --with-colons --with-fingerprint
+   *        --with-subkey-fingerprint --list-keys`.
+   * @return As keyLinesHeldTwice().
+   */
+  static auto keyLinesHeldTwiceIn(const QStringList &lines,
+                                  const QString &listing)
+      -> QHash<QString, QStringList>;
+  /**
+   * @brief A message naming each line keyLinesHeldTwice() found and what
+   *        the user can do about it.
+   * @param held As keyLinesHeldTwice() returned it, not empty.
+   * @return The message.
+   */
+  static auto describeKeyLinesHeldTwice(const QHash<QString, QStringList> &held)
+      -> QString;
   /**
    * @brief List GPG keys.
    * @param keystring Search pattern.

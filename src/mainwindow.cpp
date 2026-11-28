@@ -2314,8 +2314,21 @@ void MainWindow::exportPublicKey() {
   if (gpgExe.isEmpty()) {
     gpgExe = QStringLiteral("gpg");
   }
+  const QStringList keys = identity.split(' ', Qt::SkipEmptyParts);
+  // gpg --export takes every key block that holds the ID: another key that
+  // holds yours as a subkey would go out to your teammates as yours.
+  if (Pass *pass = QtPassSettings::getPass(); pass != nullptr) {
+    if (const QHash<QString, QStringList> held = pass->keyLinesHeldTwice(keys);
+        !held.isEmpty()) {
+      PlainMessageBox::warning(
+          this, tr("Export public key"),
+          tr("Your key cannot be exported on its own:\n\n%1")
+              .arg(Pass::describeKeyLinesHeldTwice(held)));
+      return;
+    }
+  }
   QStringList args = {"--armor", "--export"};
-  args.append(identity.split(' ', Qt::SkipEmptyParts));
+  args.append(keys);
   QString stdOut;
   QString stdErr;
   int exitCode = Executor::executeBlocking(gpgExe, args, &stdOut, &stdErr);

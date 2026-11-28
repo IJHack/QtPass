@@ -616,6 +616,7 @@ private Q_SLOTS:
   void reencryptAlsoOfNothingNamedReleasesTheInterface();
   void reencryptReportsAGainingEntryItCannotHoldToAYes();
   void oldListProbeLooksNoKeysUp();
+  void aFingerprintHeldByTwoKeysIsNotEncryptedTo();
   void anUnknownOldListKeepsAReaderNoLongerListed();
   void reencryptPathCancelInterruptsActiveProcess();
   void reencryptPathCancelKillsProcessIgnoringTerminate();
@@ -1250,6 +1251,84 @@ void tst_imitatepass::anUnknownOldListKeepsAReaderNoLongerListed() {
   QVERIFY2(detail.contains(QStringLiteral("Carol")), qPrintable(detail));
   QVERIFY2(!pass.m_removedReaders.isEmpty(),
            "Carol must stay recorded as a removed reader");
+#endif
+}
+
+/**
+ * @brief A `.gpg-id` fingerprint that another key also holds (Mallory bound
+ *        Bob's public key to her own as a subkey) may encrypt to either:
+ *        saving an entry and re-encrypting the folder are refused, naming
+ *        both keys, and nothing is encrypted (scan finding
+ *        ANT-2026-ZQIJE21W).
+ */
+void tst_imitatepass::aFingerprintHeldByTwoKeysIsNotEncryptedTo() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store = tmp.path();
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString logPath = QDir(store).filePath("gpg-argv.log");
+  const QString script = QDir(store).filePath("held-gpg.sh");
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    QTextStream out(&f);
+    out << "#!/bin/sh\n"
+        << "printf '%s\\n' \"$*\" >> '" << logPath << "'\n"
+        << "case \"$*\" in\n"
+        << "  *--list-keys*) printf '"
+           "pub:f:2048:1:68C50C4D5A13F642:1:::f::::\\n"
+           "fpr:::::::::0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642:\\n"
+           "uid:f::::1::H::Mallory <m@example.org>::::\\n"
+           "sub:f:255:22:693A0AF3FA364E76:1::::::a:\\n"
+           "fpr:::::::::"
+        << bob
+        << ":\\n"
+           "pub:f:255:22:693A0AF3FA364E76:1:::f::::\\n"
+           "fpr:::::::::"
+        << bob
+        << ":\\n"
+           "uid:f::::1::H::Bob <b@example.org>::::\\n';;\n"
+        << "  *--list-only*) echo '[GNUPG:] ENC_TO 693A0AF3FA364E76 18 0';;\n"
+        << "  *' -d '*|*' -d') printf 'plaintext\\n';;\n"
+        << "  *-eq*) cat >/dev/null;;\n"
+        << "esac\n"
+        << "exit 0\n";
+    out.flush();
+    f.close();
+    QVERIFY(QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                              QFile::ExeOwner));
+  }
+  {
+    QFile list(QDir(store).filePath(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write(bob.toLatin1() + '\n') > 0);
+    QFile entry(QDir(store).filePath("entry.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+    QVERIFY(entry.write("ciphertext") > 0);
+  }
+  ImitatePass pass;
+  pass.init(settingsFor(store, script));
+  QSignalSpy critical(&pass, &Pass::critical);
+  pass.Insert(QStringLiteral("new"), QStringLiteral("secret\n"), false);
+  QCOMPARE(critical.count(), 1);
+  const QString why = critical.first().at(1).toString();
+  QVERIFY2(why.contains(QStringLiteral("held by more than one key")) &&
+               why.contains(QStringLiteral("Mallory")) &&
+               why.contains(QStringLiteral("Bob")),
+           qPrintable(why));
+  QVERIFY(!QFile::exists(QDir(store).filePath("new.gpg")));
+
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(store);
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCoreApplication::processEvents();
+  QVERIFY2(critical.count() >= 2, "the re-encryption is refused too");
+  QVERIFY2(encryptCalls(loggedCalls(logPath)).isEmpty(),
+           "nothing may be encrypted to the list");
 #endif
 }
 

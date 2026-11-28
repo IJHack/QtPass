@@ -238,7 +238,8 @@ auto RealPass::refuseUnverifiedList(const QString &file) -> bool {
   // signing key or not.
   QSet<QString> readAlike;
   if (refuseLinkedList(file) ||
-      refuseMisreadList(file, QString(), QString(), readAlike)) {
+      refuseMisreadList(file, QString(), QString(), readAlike) ||
+      refuseKeyLinesHeldTwice(getRecipientList(file, m_settings.passStore))) {
     return true;
   }
   const GpgIdSigner signer = listSigner();
@@ -1218,7 +1219,10 @@ void RealPass::Init(QString path, const QList<UserInfo> &users) {
   if (refusePlaced(folder) ||
       refusePlaced(folder + QStringLiteral("/.gpg-id")) ||
       refusePlaced(folder + QStringLiteral("/.gpg-id.sig")) ||
-      refuseFolderOutsideStore(folder, &dirWithoutPassdir)) {
+      refuseFolderOutsideStore(folder, &dirWithoutPassdir) ||
+      // A line two key blocks hold may encrypt to either: refused before
+      // pass writes the list and re-encrypts to it.
+      refuseKeyLinesHeldTwice(enabledKeyLines(users))) {
     return;
   }
   // pass init writes this folder's list and then re-encrypts everything
