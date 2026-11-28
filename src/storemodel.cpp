@@ -88,7 +88,13 @@ auto StoreModel::showThis(const QModelIndex &index) const -> bool {
         return true;
       }
     }
-    return false;
+    // Or, in a search, by its own name as data() shows it: `admins.gpg` is
+    // found by that name even when none of its entries is. Without a search
+    // a folder still shows only for what it holds, so .git and folders of
+    // other files stay out.
+    return inside && !outside && !path.startsWith(QLatin1String(".git")) &&
+           !filterRegularExpression().pattern().isEmpty() &&
+           path.contains(filterRegularExpression());
   }
   if (outside || path.startsWith(".git")) {
     return false;

@@ -91,7 +91,11 @@ void tst_storemodel::dataKeepsGpgOnAFolderName() {
   QCOMPARE(sm.data(entry, Qt::DisplayRole).toString(),
            QStringLiteral("root-pw"));
 
-  // The search matches the name shown: an empty folder too.
+  // The search matches the name shown: a folder with entries that do not
+  // match, and an empty folder too.
+  sm.setFilterRegularExpression(
+      QRegularExpression(QStringLiteral("admins\\.gpg$")));
+  QVERIFY(sm.showThis(fsm.index(tempDir.path() + "/admins.gpg")));
   QVERIFY(QDir(tempDir.path()).mkdir(QStringLiteral("empty.gpg")));
   const QModelIndex empty = fsm.index(tempDir.path() + "/empty.gpg");
   sm.setFilterRegularExpression(

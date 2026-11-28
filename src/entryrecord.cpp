@@ -93,11 +93,21 @@ auto entriesOf(const QString &path, int limit) -> QStringList {
   if (!info.isDir()) {
     return {info.absoluteFilePath()};
   }
+  // A name starting with "." is hidden on every system here, Windows
+  // included, where QDir does not count it as hidden (.git, say).
+  const QDir root(path);
   QStringList found;
   QDirIterator it(path, {QStringLiteral("*.gpg")},
-                  QDir::Files | QDir::NoSymLinks, QDirIterator::Subdirectories);
+                  QDir::Files | QDir::NoSymLinks | QDir::Hidden,
+                  QDirIterator::Subdirectories);
   while (it.hasNext() && found.size() < limit) {
-    found << it.next();
+    const QString entry = it.next();
+    const QString relative = root.relativeFilePath(entry);
+    if (relative.startsWith(QLatin1Char('.')) ||
+        relative.contains(QStringLiteral("/."))) {
+      continue;
+    }
+    found << entry;
   }
   return found;
 }
