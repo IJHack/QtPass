@@ -40,6 +40,7 @@ private Q_SLOTS:
   void parseGpgColonOutputPubWithoutUid();
   void parseGpgColonOutputOnlySubRecords();
   void parseGpgColonOutputShortLinesIgnored();
+  void parserKeepsEveryUserId();
 };
 
 void tst_gpgkeystate::parseMultiKeyPublic() {
@@ -554,6 +555,24 @@ void tst_gpgkeystate::parseGpgColonOutputShortLinesIgnored() {
            "short lines must be skipped; only the well-formed key is parsed");
   QVERIFY2(result.first().key_id == QStringLiteral("VALIDKEY1"),
            "key_id must be parsed from the well-formed pub record");
+}
+
+/**
+ * @brief The parser keeps every user ID of a key, not only the one shown,
+ *        so the Users dialog can match a recipient line against each (scan
+ *        finding ANT-2026-8Z9SUHAD).
+ */
+void tst_gpgkeystate::parserKeepsEveryUserId() {
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u::::\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::H1::Alice <alice@example.org>::::\n"
+      "uid:u::::1774947438::H2::Alice <alice@work.example>::::\n");
+  const QList<UserInfo> keys = parseGpgColonOutput(listing, false);
+  QCOMPARE(keys.size(), 1);
+  QCOMPARE(keys.first().uids,
+           QStringList({QStringLiteral("Alice <alice@example.org>"),
+                        QStringLiteral("Alice <alice@work.example>")}));
 }
 
 QTEST_MAIN(tst_gpgkeystate)

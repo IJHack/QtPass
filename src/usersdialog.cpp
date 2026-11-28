@@ -16,6 +16,7 @@
 #include <QSet>
 #include <QSignalBlocker>
 #include <QWidget>
+#include <algorithm>
 #include <utility>
 
 #ifdef QT_DEBUG
@@ -161,7 +162,17 @@ auto UsersDialog::matchRecipients(const QStringList &lines,
     QList<int> rows;
     for (int row = 0; row < keys.size(); ++row) {
       const QString id = keys.at(row).key_id.toUpper();
-      const QString &name = keys.at(row).name;
+      // Every user ID, not only the one shown: a line naming the real key's
+      // second address must also find a look-alike that put it first.
+      QStringList uids = keys.at(row).uids;
+      if (!uids.contains(keys.at(row).name)) {
+        uids << keys.at(row).name;
+      }
+      const auto namesTerm = [&term](const QString &uid) {
+        return uid.compare(term, Qt::CaseInsensitive) == 0 ||
+               (!addressOf(uid).isEmpty() &&
+                addressOf(uid).compare(term, Qt::CaseInsensitive) == 0);
+      };
       const bool hit =
           !key.isEmpty()
               // The primary key itself: a v4 key ID is its fingerprint's
@@ -169,9 +180,7 @@ auto UsersDialog::matchRecipients(const QStringList &lines,
               ? (key.size() >= 40 ? id == key
                                   : id.endsWith(key) ||
                                         (id.size() == 64 && id.startsWith(key)))
-              : name.compare(term, Qt::CaseInsensitive) == 0 ||
-                    (!addressOf(name).isEmpty() &&
-                     addressOf(name).compare(term, Qt::CaseInsensitive) == 0);
+              : std::any_of(uids.cbegin(), uids.cend(), namesTerm);
       if (hit) {
         rows << row;
       }

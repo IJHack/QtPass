@@ -60,8 +60,8 @@ public:
    * resemble a recipient (a user ID containing the address, the recipient's
    * key bound to another key as a subkey), which whoever made the key
    * decides. So a key ID or fingerprint line ticks the key whose primary
-   * key it names, and an address or name line the key whose user ID or
-   * address it equals; a line two keys match is not ticked at all.
+   * key it names, and an address or name line the key one of whose user
+   * IDs or addresses it equals; a line two keys match is not ticked at all.
    * @param lines The lines of the folder's recipient list.
    * @param keys The keys in the keyring, as the dialog lists them.
    * @return The rows to tick, and the lines to keep as written.

@@ -5,6 +5,7 @@
 
 #include <QDateTime>
 #include <QString>
+#include <QStringList>
 
 /**
  * @struct UserInfo
@@ -40,6 +41,11 @@ struct UserInfo {
    * @brief GPG user ID / full name.
    */
   QString name;
+  /**
+   * @brief Every user ID of the key, in listing order; name is the best of
+   *        them. The Users dialog matches recipient lines against all.
+   */
+  QStringList uids;
   /**
    * @brief Hexadecimal representation of the GnuPG key identifier.
    */
