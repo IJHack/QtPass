@@ -38,6 +38,7 @@
 #include <QTreeView>
 #include <QtTest>
 
+#include "../../../src/entryrecord.h"
 #include "../../../src/enums.h"
 #include "../../../src/executor.h"
 #include "../../../src/gpgidsigner.h"
@@ -2045,15 +2046,6 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("admins/root-pw"))
                .names.isEmpty(),
            "an entry saved here, under its own list, is not asked about");
-  // Saved here in a folder that takes the top list: recorded, not asked.
-  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("web")));
-  insertSpy.clear();
-  pass.Insert(QStringLiteral("web/site"), QStringLiteral("pw\n"), false);
-  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
-  QVERIFY(QFile::exists(QDir(storeDir.path()).filePath("web/site.gpg")));
-  QVERIFY2(
-      pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
-      "an entry saved from this device is not asked about");
 
   // The push: the folder's signed list removed, the folder renamed, and the
   // entry re-encrypted to both keys (it now names the second key, as an
@@ -2088,6 +2080,43 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
                              QStringLiteral("QtPass Second Key"));
                        }),
            qPrintable(gain.names.join(',')));
+
+  // Checked only after the rename above, as a user would: the first check
+  // must not record what it finds. An entry saved from this device in a
+  // folder that takes the top list is recorded when written, not asked.
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("web")));
+  insertSpy.clear();
+  pass.Insert(QStringLiteral("web/site"), QStringLiteral("pw\n"), false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QVERIFY(QFile::exists(QDir(storeDir.path()).filePath("web/site.gpg")));
+  QVERIFY2(
+      pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
+      "an entry saved from this device is not asked about");
+
+  // A device opening this store for the first time (no record yet) with a
+  // signing key takes the entries it holds then as saved: an entry already
+  // there, in a folder that takes the top list, is not asked about.
+  QVERIFY(QFile::remove(EntryRecord::recordFile()));
+  const QString old =
+      QDir(storeDir.path()).filePath(QStringLiteral("web/old.gpg"));
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("--yes"),
+                   QStringLiteral("--trust-model"), QStringLiteral("always"),
+                   QStringLiteral("-e"), QStringLiteral("-r"), m_keyFingerprint,
+                   QStringLiteral("-r"), m_keyFingerprint2,
+                   QStringLiteral("-o"), old},
+                  QStringLiteral("old\n")),
+           0);
+  ImitatePass reopened;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    reopened.init(s);
+    reopened.updateEnv();
+  }
+  QVERIFY2(
+      reopened.readersAnEditWouldAdd(QStringLiteral("web/old")).names.isEmpty(),
+      "an entry the store held when first opened is not asked about");
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {

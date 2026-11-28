@@ -321,13 +321,10 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   const bool inherited =
       QDir::cleanPath(gpgIdPath) !=
       QDir::cleanPath(QDir(entry.absolutePath()).filePath(".gpg-id"));
-  if (gpgIdSigner().enabled() && inherited) {
-    // The entries a store holds when this is first asked count as saved
-    // here (trust on first use): seeded on the way, once per store.
-    EntryRecord::seedStore(m_settings.passStore);
-    if (!EntryRecord::known(path)) {
-      return {named(*now), true};
-    }
+  // Never seeded here: what the check finds may be the pusher's renamed
+  // folder. A store not seeded yet knows nothing, so it asks.
+  if (gpgIdSigner().enabled() && inherited && !EntryRecord::known(path)) {
+    return {named(*now), true};
   }
   const QStringList ids = getKeysFromFile(path);
   if (ids.isEmpty()) {
