@@ -652,14 +652,13 @@ auto Pass::fullKeyListing(QString *listing, bool inStoreEnvironment) -> int {
 
 auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines,
                                    bool inStoreEnvironment) -> bool {
-  const std::optional<QHash<QString, QStringList>> held =
-      keyLinesHeldTwice(lines, inStoreEnvironment);
-  if (held && held->isEmpty()) {
+  const KeyLineCheck check = keyLinesHeldTwice(lines, inStoreEnvironment);
+  if (check.listed && check.held.isEmpty()) {
     return false;
   }
-  emit critical(held ? tr("A recipient key is held twice")
-                     : tr("Cannot check the recipient keys"),
-                describeKeyLinesHeldTwice(held));
+  emit critical(check.listed ? tr("A recipient key is held twice")
+                             : tr("Cannot check the recipient keys"),
+                describeKeyLinesHeldTwice(check));
   return true;
 }
 
@@ -674,11 +673,11 @@ auto Pass::enabledKeyLines(const QList<UserInfo> &users) -> QStringList {
 }
 
 auto Pass::keyLinesHeldTwice(const QStringList &lines, bool inStoreEnvironment)
-    -> std::optional<QHash<QString, QStringList>> {
+    -> KeyLineCheck {
   if (std::none_of(lines.cbegin(), lines.cend(), [](const QString &line) {
         return !keyOfLine(line).isEmpty();
       })) {
-    return QHash<QString, QStringList>();
+    return {};
   }
   QString listing;
   const int rc = fullKeyListing(&listing, inStoreEnvironment);
@@ -686,12 +685,15 @@ auto Pass::keyLinesHeldTwice(const QStringList &lines, bool inStoreEnvironment)
   // fails on its own, as it did before this check. One that starts but
   // cannot list its keyring is not trusted to resolve a key line.
   if (rc == -1) {
-    return QHash<QString, QStringList>();
+    return {};
   }
+  KeyLineCheck check;
   if (rc != 0) {
-    return std::nullopt;
+    check.listed = false;
+    return check;
   }
-  return keyLinesHeldTwiceIn(lines, listing);
+  check.held = keyLinesHeldTwiceIn(lines, listing);
+  return check;
 }
 
 auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
@@ -726,9 +728,9 @@ auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
   return held;
 }
 
-auto Pass::describeKeyLinesHeldTwice(
-    const std::optional<QHash<QString, QStringList>> &held) -> QString {
-  if (!held) {
+auto Pass::describeKeyLinesHeldTwice(const KeyLineCheck &check) -> QString {
+  const QHash<QString, QStringList> *held = &check.held;
+  if (!check.listed) {
     return tr("gpg could not list the keyring, so QtPass cannot tell whether "
               "each key ID and fingerprint in the recipient list names one "
               "key. Nothing was encrypted.");

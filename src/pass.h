@@ -16,7 +16,6 @@
 #include <QStringList>
 #include <cassert>
 #include <map>
-#include <optional>
 
 /**
  * @struct ResolvedGpgconfCommand
@@ -212,6 +211,15 @@ public:
    */
   auto listKeys(QStringList keystrings, bool secret = false) -> QList<UserInfo>;
   /**
+   * @brief What keyLinesHeldTwice() found. A struct rather than an optional
+   *        type: main/ still builds as C++11 against Qt 5.
+   */
+  struct KeyLineCheck {
+    bool listed = true; ///< Whether gpg listed the keyring.
+    /// Each line more than one key block holds, with its holders.
+    QHash<QString, QStringList> held;
+  };
+  /**
    * @brief The key ID and fingerprint lines of a recipient list that more
    *        than one key block holds, with those blocks.
    *
@@ -223,12 +231,11 @@ public:
    * @param inStoreEnvironment List the keyring the store's commands use
    *        (env, with a configured gpgHome), as Insert() and Init() encrypt
    *        with; false for the inherited one, which the re-encryption uses.
-   * @return Each such line, mapped to its holders as "name (key ID)";
-   *         nothing when gpg started but could not list the keyring.
+   * @return Each such line with its holders as "name (key ID)", and
+   *         whether gpg listed the keyring at all.
    */
   auto keyLinesHeldTwice(const QStringList &lines,
-                         bool inStoreEnvironment = true)
-      -> std::optional<QHash<QString, QStringList>>;
+                         bool inStoreEnvironment = true) -> KeyLineCheck;
   /**
    * @brief keyLinesHeldTwice() on a listing already made.
    * @param lines The lines of a recipient list.
@@ -242,12 +249,11 @@ public:
   /**
    * @brief A message naming each line keyLinesHeldTwice() found and what
    *        the user can do about it.
-   * @param held As keyLinesHeldTwice() returned it: not empty, or nothing
-   *        for a keyring that could not be listed.
+   * @param check As keyLinesHeldTwice() returned it: lines held twice, or
+   *        a keyring that could not be listed.
    * @return The message.
    */
-  static auto describeKeyLinesHeldTwice(
-      const std::optional<QHash<QString, QStringList>> &held) -> QString;
+  static auto describeKeyLinesHeldTwice(const KeyLineCheck &check) -> QString;
   /**
    * @brief The enabled users' key IDs, as Init() writes them to `.gpg-id`.
    * @param users The users the dialog handed over.
