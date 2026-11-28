@@ -540,6 +540,16 @@ auto Pass::fullKeyListing(QString *listing) -> int {
       QString(), listing);
 }
 
+auto Pass::exportPublicKeys(const QString &gpg, const QStringList &keys,
+                            QString *out, QString *err) -> int {
+  QProcess process;
+  process.setProcessEnvironment(storeEnvironment());
+  return Executor::executeBlocking(
+      process, gpg,
+      QStringList{QStringLiteral("--armor"), QStringLiteral("--export")} + keys,
+      QString(), out, err);
+}
+
 auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines) -> bool {
   const std::optional<QHash<QString, QStringList>> held =
       keyLinesHeldTwice(lines);

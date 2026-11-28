@@ -398,7 +398,9 @@ void UsersDialog::selectRecipients(const QStringList &listed) {
                          QStringLiteral("heldTwiceWarning"));
     QStringList rest;
     for (const QString &line : std::as_const(recipients)) {
-      if (!held || held->contains(line)) {
+      if (!held) {
+        keepAsWritten(line, tr("Keys could not be checked; kept as written"));
+      } else if (held->contains(line)) {
         keepAsWritten(line, tr("Held by more than one key; kept as written"));
       } else {
         rest << line;

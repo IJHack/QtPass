@@ -344,8 +344,12 @@ auto RealPass::listLinesUnder(const QString &dir, const QString &except)
         !QFileInfo(list).isFile()) {
       continue;
     }
-    lines << getRecipientList(QDir(folder).filePath(QStringLiteral("x.gpg")),
-                              m_settings.passStore);
+    // The folder's own list, read as such: a lookup through a made-up
+    // entry name would land in a folder by that name, if there is one.
+    if (const std::optional<QByteArray> bytes = Util::readRegularFileInStore(
+            m_settings.passStore, list, Util::kMaxGpgIdBytes)) {
+      lines << parseRecipients(*bytes, list);
+    }
   }
   return lines;
 }

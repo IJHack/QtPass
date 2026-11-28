@@ -357,6 +357,17 @@ public:
   auto keyLinesHeldTwice(const QStringList &lines)
       -> std::optional<QHash<QString, QStringList>>;
   /**
+   * @brief `gpg --armor --export` of @p keys, in the store's environment:
+   *        the keyring keyLinesHeldTwice() reads.
+   * @param gpg The gpg executable.
+   * @param keys The key IDs or fingerprints.
+   * @param out Receives the armoured keys.
+   * @param err Receives gpg's messages.
+   * @return gpg's exit code.
+   */
+  auto exportPublicKeys(const QString &gpg, const QStringList &keys,
+                        QString *out, QString *err) -> int;
+  /**
    * @brief keyLinesHeldTwice() on a listing already made.
    * @param lines The lines of a recipient list.
    * @param listing Output of `gpg --with-colons --with-fingerprint

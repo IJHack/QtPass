@@ -2873,6 +2873,14 @@ void tst_realpass::initRefusesAChildListHeldByTwoKeys() {
     QVERIFY(list.open(QIODevice::WriteOnly));
     QVERIFY(list.write(bob.toLatin1() + '\n') > 0);
   }
+  // A folder named like an entry beside that list, with a clean list of
+  // its own, must not stand in for it.
+  QVERIFY(QDir().mkpath(QDir(store).filePath(QStringLiteral("team/x.gpg"))));
+  {
+    QFile list(QDir(store).filePath(QStringLiteral("team/x.gpg/.gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642\n") > 0);
+  }
   AppSettings settings = m_settings;
   settings.passExecutable = passScript;
   settings.gpgExecutable = gpgScript;

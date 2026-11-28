@@ -2328,11 +2328,18 @@ void MainWindow::exportPublicKey() {
       return;
     }
   }
-  QStringList args = {"--armor", "--export"};
-  args.append(keys);
   QString stdOut;
   QString stdErr;
-  int exitCode = Executor::executeBlocking(gpgExe, args, &stdOut, &stdErr);
+  // In the store's environment, the keyring the check above read.
+  Pass *pass = QtPassSettings::getPass();
+  int exitCode =
+      pass != nullptr
+          ? pass->exportPublicKeys(gpgExe, keys, &stdOut, &stdErr)
+          : Executor::executeBlocking(gpgExe,
+                                      QStringList{QStringLiteral("--armor"),
+                                                  QStringLiteral("--export")} +
+                                          keys,
+                                      &stdOut, &stdErr);
   if (exitCode != 0 || stdOut.isEmpty()) {
     PlainMessageBox::warning(this, tr("Export public key"),
                              tr("Could not export public key for %1.\n\n%2")
