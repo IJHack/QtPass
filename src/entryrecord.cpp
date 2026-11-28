@@ -1,0 +1,175 @@
+// SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+// SPDX-License-Identifier: GPL-3.0-or-later
+/**
+ * @file
+ * @brief Implements EntryRecord: a JSON file of hashed entry paths, written
+ *        under a lock file as the generation record is.
+ */
+#include "entryrecord.h"
+#include "gpgidgeneration.h"
+#include "qtpasslogging.h"
+
+#include <QDir>
+#include <QDirIterator>
+#include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QLockFile>
+#include <QSaveFile>
+
+#include <optional>
+
+namespace {
+
+constexpr int kRecordFormat = 1;
+/// More entries than any store holds: past it a seed stops rather than
+/// fill the record with a runaway tree.
+constexpr int kMaxSeeded = 200000;
+constexpr int kLockTimeoutMs = 2000;
+
+/**
+ * @brief The record: hashed entry paths and hashed store roots seeded.
+ */
+struct Record {
+  QJsonObject entries; ///< Path hash to 1.
+  QJsonObject stores;  ///< Store root hash to 1.
+};
+
+/**
+ * @brief Read the record.
+ * @return It, empty when there is none yet; nothing when it cannot be read.
+ */
+auto load() -> std::optional<Record> {
+  const QString path = EntryRecord::recordFile();
+  if (!QFileInfo::exists(path)) {
+    return Record{};
+  }
+  QFile file(path);
+  if (!file.open(QIODevice::ReadOnly)) {
+    return std::nullopt;
+  }
+  QJsonParseError parse{};
+  const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &parse);
+  if (parse.error != QJsonParseError::NoError || !doc.isObject() ||
+      doc.object().value(QLatin1String("format")).toInt() != kRecordFormat) {
+    return std::nullopt;
+  }
+  return Record{doc.object().value(QLatin1String("entries")).toObject(),
+                doc.object().value(QLatin1String("stores")).toObject()};
+}
+
+/**
+ * @brief Write the record, owner-only, replacing it whole.
+ * @param record What to write.
+ * @return Whether it was written.
+ */
+auto save(const Record &record) -> bool {
+  QJsonObject root;
+  root.insert(QLatin1String("format"), kRecordFormat);
+  root.insert(QLatin1String("entries"), record.entries);
+  root.insert(QLatin1String("stores"), record.stores);
+  QSaveFile file(EntryRecord::recordFile());
+  if (!file.open(QIODevice::WriteOnly)) {
+    return false;
+  }
+  file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
+  const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);
+  return file.write(bytes) == bytes.size() && file.commit();
+}
+
+/**
+ * @brief The entries @p path stands for: itself, or every `*.gpg` below it
+ *        when it is a folder (links and hidden folders left out, as the tree
+ *        shows them).
+ * @param path An entry or a folder.
+ * @param limit At most this many.
+ * @return Their absolute paths.
+ */
+auto entriesOf(const QString &path, int limit) -> QStringList {
+  const QFileInfo info(path);
+  if (info.isSymLink()) {
+    return {};
+  }
+  if (!info.isDir()) {
+    return {info.absoluteFilePath()};
+  }
+  QStringList found;
+  QDirIterator it(path, {QStringLiteral("*.gpg")},
+                  QDir::Files | QDir::NoSymLinks, QDirIterator::Subdirectories);
+  while (it.hasNext() && found.size() < limit) {
+    found << it.next();
+  }
+  return found;
+}
+
+/**
+ * @brief Run @p change on the record under its lock and save it.
+ * @param change Edits the record; returns whether anything changed.
+ */
+template <typename Change> void update(Change change) {
+  const QString path = EntryRecord::recordFile();
+  QDir().mkpath(QFileInfo(path).absolutePath());
+  QLockFile lock(path + QStringLiteral(".lock"));
+  if (!lock.tryLock(kLockTimeoutMs)) {
+    qCWarning(lcQtPass) << "Entry record busy, not updated:" << path;
+    return;
+  }
+  std::optional<Record> record = load();
+  if (!record) {
+    qCWarning(lcQtPass) << "Entry record unreadable, not updated:" << path;
+    return;
+  }
+  if (change(*record) && !save(*record)) {
+    qCWarning(lcQtPass) << "Entry record not written:" << path;
+  }
+}
+
+} // namespace
+
+auto EntryRecord::recordFile() -> QString {
+  return QFileInfo(GpgIdGeneration::recordFile()).absolutePath() +
+         QStringLiteral("/QtPass-entries.json");
+}
+
+auto EntryRecord::known(const QString &entryFile) -> bool {
+  const QString path = recordFile();
+  QLockFile lock(path + QStringLiteral(".lock"));
+  if (!lock.tryLock(kLockTimeoutMs)) {
+    return false;
+  }
+  const std::optional<Record> record = load();
+  return record && record->entries.contains(GpgIdGeneration::key(entryFile));
+}
+
+void EntryRecord::remember(const QStringList &paths) {
+  QStringList entries;
+  for (const QString &path : paths) {
+    entries << entriesOf(path, kMaxSeeded);
+  }
+  if (entries.isEmpty()) {
+    return;
+  }
+  update([&entries](Record &record) {
+    for (const QString &entry : std::as_const(entries)) {
+      record.entries.insert(GpgIdGeneration::key(entry), 1);
+    }
+    return true;
+  });
+}
+
+void EntryRecord::seedStore(const QString &storeRoot) {
+  if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {
+    return;
+  }
+  const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));
+  update([&storeRoot, &store](Record &record) {
+    if (record.stores.contains(store)) {
+      return false;
+    }
+    for (const QString &entry : entriesOf(storeRoot, kMaxSeeded)) {
+      record.entries.insert(GpgIdGeneration::key(entry), 1);
+    }
+    record.stores.insert(store, 1);
+    return true;
+  });
+}

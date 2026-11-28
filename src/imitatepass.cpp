@@ -7,6 +7,7 @@
  * thread.
  */
 #include "imitatepass.h"
+#include "entryrecord.h"
 #include "executor.h"
 #include "gpgidgeneration.h"
 #include "passbackendfactory.h"
@@ -277,7 +278,7 @@ auto ImitatePass::recipientsForEntry(const QString &file,
   return true;
 }
 
-auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
+auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   // The path Insert() writes, read as decryptEntry() reads it; anything
   // that cannot be told is left to Insert() to refuse or carry out.
   const QString path =
@@ -286,15 +287,11 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   if (!entry.isFile() || entry.isSymLink()) {
     return {};
   }
+  const QString gpgIdPath = Pass::getGpgIdPath(path, m_settings.passStore);
   QStringList recipients;
   QString why;
-  if (!loadVerifiedRecipients(Pass::getGpgIdPath(path, m_settings.passStore),
-                              &recipients, &why) ||
+  if (!loadVerifiedRecipients(gpgIdPath, &recipients, &why) ||
       recipients.isEmpty()) {
-    return {};
-  }
-  const QStringList ids = getKeysFromFile(path);
-  if (ids.isEmpty()) {
     return {};
   }
   QHash<QString, QString> primaries;
@@ -304,26 +301,44 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   if (!now || now->contains(kUnknownReader)) {
     return {};
   }
+  // With each key's ID: two keys can carry the same name, and a list that
+  // swapped one for the other while the question was open must not read
+  // as unchanged.
+  const auto named = [&names](const QSet<QString> &fprs) {
+    QStringList who;
+    for (const QString &fpr : fprs) {
+      who << (names.contains(fpr) ? QStringLiteral("%1 (%2)").arg(
+                                        names.value(fpr), fpr.right(16))
+                                  : fpr.right(16));
+    }
+    who.sort();
+    return who;
+  };
+  // The entry's recipient IDs are written by whoever can push. With signed
+  // lists, an entry whose folder takes a parent's list, at a path this
+  // device never saved, may be a folder renamed past its own list with an
+  // ID added for the attacker: asked about whatever its IDs say.
+  const bool inherited =
+      QDir::cleanPath(gpgIdPath) !=
+      QDir::cleanPath(QDir(entry.absolutePath()).filePath(".gpg-id"));
+  if (gpgIdSigner().enabled() && inherited && !EntryRecord::known(path)) {
+    return {named(*now), true};
+  }
+  const QStringList ids = getKeysFromFile(path);
+  if (ids.isEmpty()) {
+    return {};
+  }
   const bool hidden =
       std::all_of(ids.cbegin(), ids.cend(), [](const QString &id) {
         return id == QLatin1String("0000000000000000");
       });
   if (hidden) {
-    return {tr("anyone on the list: the entry's recipients cannot be told")};
+    return {{tr("anyone on the list: the entry's recipients cannot be told")},
+            false};
   }
   QSet<QString> gaining = *now;
   gaining.subtract(primaryKeysOf(ids, primaries, names));
-  QStringList who;
-  // With each key's ID: two keys can carry the same name, and a list that
-  // swapped one for the other while the question was open must not read
-  // as unchanged.
-  for (const QString &fpr : std::as_const(gaining)) {
-    who << (names.contains(fpr)
-                ? QStringLiteral("%1 (%2)").arg(names.value(fpr), fpr.right(16))
-                : fpr.right(16));
-  }
-  who.sort();
-  return who;
+  return {named(gaining), false};
 }
 
 void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
@@ -1447,6 +1462,7 @@ struct ImitatePass::ReencryptResult {
   int total = 0;          ///< `.gpg` files found under the directory.
   int checked = 0;        ///< Files whose recipients were inspected.
   int reencrypted = 0;    ///< Files rewritten for the current recipients.
+  QStringList rewritten;  ///< Those files, for EntryRecord.
   QStringList failed;     ///< One line per file that could not be
                           ///< re-encrypted: its path, or the reason (which
                           ///< names the path) when there is one to give.
@@ -1983,6 +1999,7 @@ auto ImitatePass::reencryptFiles(const QString &dir) -> ReencryptResult {
         result.unexpectedDetails << detail;
       } else if (reencryptSingleFile(fileName, gpgId, &why)) {
         result.reencrypted++;
+        result.rewritten << fileName;
       } else if (m_reencryptCancel.load()) {
         // Interrupted by the cancel: the file is untouched, not failed.
         result.cancelled = true;
@@ -2006,6 +2023,8 @@ auto ImitatePass::reencryptFiles(const QString &dir) -> ReencryptResult {
 // No push after a cancel, abort or per-file failure: a partially re-encrypted
 // store must not reach the remote before the user inspects it.
 void ImitatePass::finishReencrypt(const ReencryptResult &result) {
+  // Written by this device now, under the list they were re-encrypted to.
+  EntryRecord::remember(result.rewritten);
   if (!result.failed.isEmpty()) {
     QStringList listed = result.failed.mid(0, kReencryptMaxListedFailures);
     const int more = result.failed.size() - listed.size();
@@ -2398,6 +2417,8 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   if (move.landed != true) {
     return;
   }
+  // The user moved it here: a path saved from this device.
+  EntryRecord::remember({move.destFile});
   const QFileInfo landed(move.destFile);
   if (!landed.exists() || Util::isLinkedFolder(move.destFile)) {
     return;
@@ -2478,6 +2499,8 @@ void ImitatePass::Copy(const QString src, const QString dest,
                       why);
     return;
   }
+  // The user copied it here: a path saved from this device.
+  EntryRecord::remember({destFile});
   if (gitReady()) {
     TransactionHelper trans(&m_transaction, PASS_COPY);
     executeGit(GIT_COPY, {"add", "-f", "--", pgit(destFile)});
@@ -2574,6 +2597,8 @@ void ImitatePass::finished(int id, int exitCode, const QString &out,
                                             pending.overwrite, &error);
         if (!m_insertPlaced) {
           exitCode = 1;
+        } else {
+          EntryRecord::remember({pending.file});
         }
       }
     }

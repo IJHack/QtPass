@@ -103,12 +103,13 @@ public:
   /// stays once the list is used up.
   QList<QStringList> wouldAdd;
   int wouldAddAsked = 0;
-  auto readersAnEditWouldAdd(const QString &) -> QStringList override {
+  auto readersAnEditWouldAdd(const QString &) -> EditReaders override {
     ++wouldAddAsked;
     if (wouldAdd.isEmpty()) {
       return {};
     }
-    return wouldAdd.size() > 1 ? wouldAdd.takeFirst() : wouldAdd.first();
+    return {wouldAdd.size() > 1 ? wouldAdd.takeFirst() : wouldAdd.first(),
+            false};
   }
 
   /// Count one insert as already queued and not yet reported, standing in for

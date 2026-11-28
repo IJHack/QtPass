@@ -212,10 +212,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   the next edit of an entry there was encrypted to the top list, them
   included, without a word. Now the tree drops `.gpg` from entry names only,
   and an edit that would give an entry new readers names them and asks.
-  Native backend. As SECURITY.md says, this does not cover a new entry, a
-  rename to another plain name combined with an entry whose recipient IDs
-  were crafted to name the attacker, or the pass backend (scan finding
-  ANT-2026-VO6BE4T0).
+  Since the recipient IDs inside an entry can be written by the same person,
+  QtPass also remembers, outside the store, which entry paths this device
+  saved (a store's entries count from the first time this version sees it):
+  with signed lists, an edit of an entry at a path never saved here, in a
+  folder that takes a parent's list, is asked about, naming everyone it
+  would be encrypted to. Lost convenience: the first edit of an entry a
+  teammate created in such a folder asks once. Native backend; a new entry
+  and the pass backend are not covered (scan finding ANT-2026-VO6BE4T0).
 - The Users dialog ticks only the keys a folder's list actually encrypts to.
   It ticked every key a keyring search found for the list's lines, and that
   search also finds keys that only resemble a recipient: someone whose key

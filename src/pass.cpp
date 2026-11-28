@@ -9,6 +9,7 @@
  */
 #include "pass.h"
 
+#include "entryrecord.h"
 #include "gpgidgeneration.h"
 #include "gpgidsigner.h"
 #include "gpgkeystate.h"
@@ -225,6 +226,9 @@ void Pass::init(const AppSettings &settings) {
       useInheritedHome();
     }
   }
+  // The entries a store holds when this device first sees it count as saved
+  // here (trust on first use); see readersAnEditWouldAdd().
+  EntryRecord::seedStore(m_settings.passStore);
 }
 
 auto Pass::generatePassword(unsigned int length, const QString &charset)

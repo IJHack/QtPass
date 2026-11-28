@@ -108,6 +108,7 @@ SOURCES   += mainwindow.cpp \
              pass.cpp \
              gpgkeystate.cpp \
              realpass.cpp \
+             entryrecord.cpp \
              gpgidgeneration.cpp \
              gpgidsigner.cpp \
              imitatepass.cpp \
@@ -163,6 +164,7 @@ HEADERS   += mainwindow.h \
              pass.h \
              gpgkeystate.h \
              realpass.h \
+             entryrecord.h \
              gpgidgeneration.h \
              gpgidsigner.h \
              imitatepass.h \

@@ -178,20 +178,29 @@ void PasswordDialog::save() {
   // read it: asked, and asked again if the answer was given for a list that
   // changed while the question was open.
   if (!m_isNew) {
-    QStringList shown;
-    for (QStringList gain = m_pass->readersAnEditWouldAdd(m_file);
-         !gain.isEmpty() && gain != shown;
+    Pass::EditReaders shown;
+    for (Pass::EditReaders gain = m_pass->readersAnEditWouldAdd(m_file);
+         !gain.names.isEmpty() && !(gain == shown);
          gain = m_pass->readersAnEditWouldAdd(m_file)) {
       shown = gain;
-      if (QMessageBox::question(
-              this, tr("Give this entry new readers?"),
-              tr("Saving re-encrypts %1 to its folder's recipients, and that "
-                 "now includes someone who cannot read it: %2.\n\nIf you did "
-                 "not change who may read this folder, its recipient list may "
-                 "have been changed or the folder moved. Save anyway?")
-                  .arg(m_file, gain.join(QStringLiteral(", "))),
-              QMessageBox::Save | QMessageBox::Cancel,
-              QMessageBox::Cancel) != QMessageBox::Save) {
+      const QString who = gain.names.join(QStringLiteral(", "));
+      const QString text =
+          gain.notSavedHere
+              ? tr("%1 has not been saved from this device before, and its "
+                   "folder takes its recipients from a folder above it. "
+                   "Saving encrypts it to: %2.\n\nIf you did not expect "
+                   "this folder here, it may have been renamed or moved, and "
+                   "its own recipient list removed. Save anyway?")
+                    .arg(m_file, who)
+              : tr("Saving re-encrypts %1 to its folder's recipients, and "
+                   "that now includes someone who cannot read it: %2.\n\nIf "
+                   "you did not change who may read this folder, its "
+                   "recipient list may have been changed or the folder "
+                   "moved. Save anyway?")
+                    .arg(m_file, who);
+      if (QMessageBox::question(this, tr("Give this entry new readers?"), text,
+                                QMessageBox::Save | QMessageBox::Cancel,
+                                QMessageBox::Cancel) != QMessageBox::Save) {
         return;
       }
     }

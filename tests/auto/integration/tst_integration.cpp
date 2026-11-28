@@ -416,6 +416,7 @@ private Q_SLOTS:
   void imitatePass_usersDialogListsAndFilters();
   void imitatePass_multiRecipientReencryptChangesRecipients();
   void imitatePass_editNamesWhoWouldGainTheEntry();
+  void imitatePass_editAsksForARenamedFolderWhateverItsIdsSay();
   void imitatePass_reencryptKeyListingWritesNoFile();
   void imitatePass_gitAttributesPinnedForStore();
   void imitatePass_gitInitPinsAttributes();
@@ -1976,15 +1977,117 @@ void tst_integration::imitatePass_editNamesWhoWouldGainTheEntry() {
   pass.Insert(QStringLiteral("entry"), QStringLiteral("secret\n"), false);
   QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
 
-  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("entry")).isEmpty(),
+  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("entry")).names.isEmpty(),
            "the list the entry was written for adds nobody");
   QVERIFY(writeList(m_keyFingerprint + "\n" + m_keyFingerprint2 + "\n"));
-  const QStringList gain = pass.readersAnEditWouldAdd(QStringLiteral("entry"));
+  const QStringList gain =
+      pass.readersAnEditWouldAdd(QStringLiteral("entry")).names;
   QCOMPARE(gain.size(), 1);
   QVERIFY2(gain.first().contains(QStringLiteral("QtPass Second Key")),
            qPrintable(gain.join(',')));
-  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("new-one")).isEmpty(),
-           "an entry not there yet is not judged");
+  QVERIFY2(
+      pass.readersAnEditWouldAdd(QStringLiteral("new-one")).names.isEmpty(),
+      "an entry not there yet is not judged");
+}
+
+/**
+ * @brief With signed lists, an entry whose folder was renamed past its own
+ *        signed list (which was deleted) falls back to the parent's list.
+ *        Even when the entry was also given a recipient ID for someone on
+ *        that list, as a pusher can write, the save is asked about: the path
+ *        was never saved from this device (scan finding ANT-2026-VO6BE4T0,
+ *        Henk's crafted case on #2382).
+ */
+void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey = m_keyFingerprint;
+    QtPassSettings::save(s);
+  }
+  const auto unsign = qScopeGuard([] {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  });
+  ImitatePass pass;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    pass.init(s);
+    pass.updateEnv();
+  }
+  QSignalSpy errors(&pass, &Pass::processErrorExit);
+  QSignalSpy critical(&pass, &Pass::critical);
+  const auto initAndWait = [&](const QString &folder,
+                               const QList<UserInfo> &users) {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(folder + QLatin1Char('/'), users);
+    return waitForSignal(endSpy, 60000) && critical.isEmpty();
+  };
+  QVERIFY2(initAndWait(storeDir.path(), {enabledUser(m_keyFingerprint),
+                                         enabledUser(m_keyFingerprint2)}),
+           qPrintable(critical.isEmpty() ? QStringLiteral("root list not saved")
+                                         : critical.last().at(1).toString()));
+  const QString admins =
+      QDir(storeDir.path()).filePath(QStringLiteral("admins"));
+  QVERIFY(QDir().mkpath(admins));
+  QVERIFY2(initAndWait(admins, {enabledUser(m_keyFingerprint)}),
+           qPrintable(critical.isEmpty()
+                          ? QStringLiteral("admins list not saved")
+                          : critical.last().at(1).toString()));
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("admins/root-pw"), QStringLiteral("secret\n"),
+              false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("admins/root-pw"))
+               .names.isEmpty(),
+           "an entry saved here, under its own list, is not asked about");
+  // Saved here in a folder that takes the top list: recorded, not asked.
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("web")));
+  insertSpy.clear();
+  pass.Insert(QStringLiteral("web/site"), QStringLiteral("pw\n"), false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QVERIFY(QFile::exists(QDir(storeDir.path()).filePath("web/site.gpg")));
+  QVERIFY2(
+      pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
+      "an entry saved from this device is not asked about");
+
+  // The push: the folder's signed list removed, the folder renamed, and the
+  // entry re-encrypted to both keys (it now names the second key, as an
+  // added recipient ID would).
+  QVERIFY(QFile::remove(QDir(admins).filePath(QStringLiteral(".gpg-id"))));
+  QFile::remove(QDir(admins).filePath(QStringLiteral(".gpg-id.sig")));
+  const QString renamed =
+      QDir(storeDir.path()).filePath(QStringLiteral("admins.gpg"));
+  QVERIFY(QDir().rename(admins, renamed));
+  const QString entry = QDir(renamed).filePath(QStringLiteral("root-pw.gpg"));
+  QString plain;
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("-q"),
+                   QStringLiteral("-d"), entry},
+                  QString(), &plain),
+           0);
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("--yes"),
+                   QStringLiteral("--trust-model"), QStringLiteral("always"),
+                   QStringLiteral("-e"), QStringLiteral("-r"), m_keyFingerprint,
+                   QStringLiteral("-r"), m_keyFingerprint2,
+                   QStringLiteral("-o"), entry},
+                  plain),
+           0);
+
+  const Pass::EditReaders gain =
+      pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/root-pw"));
+  QVERIFY2(gain.notSavedHere, qPrintable(gain.names.join(',')));
+  QVERIFY2(std::any_of(gain.names.cbegin(), gain.names.cend(),
+                       [](const QString &name) {
+                         return name.contains(
+                             QStringLiteral("QtPass Second Key"));
+                       }),
+           qPrintable(gain.names.join(',')));
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {
