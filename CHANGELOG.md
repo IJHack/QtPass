@@ -34,6 +34,14 @@
 
 ### Security
 
+- A name that starts with `:` is a name in the store. Qt takes such a name
+  for a resource path, which counts as absolute, so QtPass did not join it
+  onto the store folder: an entry or folder named `:team` was hidden from
+  the tree and the search, a drag into a folder or a move used the bare
+  name, and the pass backend looked at the wrong place before saving (scan
+  finding ANT-2026-70DZK0Q9,
+  [#2377](https://github.com/IJHack/QtPass/pull/2377) and
+  [#2378](https://github.com/IJHack/QtPass/pull/2378) on main).
 - A recipient key that another key also holds is refused instead of
   encrypted to, with the native backend. gpg looks a `.gpg-id` fingerprint
   up among subkeys too, and anyone can bind another person's public key to

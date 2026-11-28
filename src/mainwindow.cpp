@@ -1134,7 +1134,7 @@ void MainWindow::on_grepResultsList_itemClicked(QTreeWidgetItem *item,
   if (entry.isEmpty())
     return;
   const QString fullPath =
-      QDir::cleanPath(QDir(s.passStore).filePath(entry + ".gpg"));
+      QDir::cleanPath(Util::joinPath(s.passStore, entry + ".gpg"));
   QModelIndex srcIndex = model.index(fullPath);
   if (!srcIndex.isValid())
     return;
@@ -1900,7 +1900,7 @@ void MainWindow::renamePassword() {
   if (!ok || newName.isEmpty()) {
     return;
   }
-  QString newFile = QDir(filePath).filePath(newName);
+  QString newFile = Util::joinPath(filePath, newName);
   if (!confirmPathInStore(newFile)) {
     return;
   }

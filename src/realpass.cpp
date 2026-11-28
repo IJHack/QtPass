@@ -94,10 +94,10 @@ void RealPass::OtpGenerate(QString file) {
  * @brief RealPass::Insert pass insert
  */
 void RealPass::Insert(QString file, QString newValue, bool overwrite) {
-  m_insertTarget =
-      QDir::cleanPath(QDir::isAbsolutePath(file)
-                          ? file + ".gpg"
-                          : QDir(m_settings.passStore).filePath(file) + ".gpg");
+  m_insertTarget = QDir::cleanPath(
+      Util::isAbsoluteFsPath(file)
+          ? file + ".gpg"
+          : Util::joinPath(m_settings.passStore, file) + ".gpg");
   m_insertTargetExisted = QFileInfo::exists(m_insertTarget);
   if (refuseMisreadList(m_insertTarget, QString())) {
     emit insertFailed(tr("The recipient list for this entry reads differently "
@@ -187,7 +187,7 @@ void RealPass::Remove(QString file, bool isDir) {
   // A folder comes with a trailing separator, through which lstat() follows
   // the link: look at the name without it.
   if (isDir &&
-      QFileInfo(QDir::cleanPath(QDir(m_settings.passStore).filePath(file)))
+      QFileInfo(QDir::cleanPath(Util::joinPath(m_settings.passStore, file)))
           .isSymLink()) {
     emit critical(
         tr("Refusing to delete a link"),
@@ -200,7 +200,7 @@ void RealPass::Remove(QString file, bool isDir) {
   }
   // A folder or entry under a linked folder is outside the store too: pass
   // would delete in the folder the link points to.
-  if (Util::isBehindLink(QDir(m_settings.passStore).filePath(file),
+  if (Util::isBehindLink(Util::joinPath(m_settings.passStore, file),
                          m_settings.passStore)) {
     emit critical(tr("Refusing to delete through a link"),
                   tr("\"%1\" lies under a symbolic link, so it is not in the "
@@ -236,7 +236,7 @@ void RealPass::Init(QString path, const QList<UserInfo> &users) {
   // pass init writes this folder's own list, then re-encrypts every entry
   // below it, each to its nearest list: the lists further down count.
   const QString folder =
-      QDir::cleanPath(QDir(normalizedStore).filePath(dirWithoutPassdir));
+      QDir::cleanPath(Util::joinPath(normalizedStore, dirWithoutPassdir));
   if (refuseMisreadList(QString(), folder,
                         QDir(folder).filePath(QStringLiteral(".gpg-id")))) {
     return;
@@ -338,13 +338,13 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   if (destFileInfo.isFile() && destFileInfo.suffix() == "gpg") {
     passDest.replace(Util::endsWithGpg(), "");
   }
-  QString newPath = QDir::cleanPath(QDir(normalizedStore).filePath(passDest));
+  QString newPath = QDir::cleanPath(Util::joinPath(normalizedStore, passDest));
   if (!srcIsDir && !QFileInfo(newPath).isDir()) {
     newPath += QLatin1String(".gpg");
   }
   const QString written =
       QFileInfo(newPath).isDir()
-          ? QDir(newPath).filePath(QFileInfo(normalizedSrc).fileName())
+          ? Util::joinPath(newPath, QFileInfo(normalizedSrc).fileName())
           : newPath;
 
   // Refuse a move or copy whose source or destination resolves, after any
