@@ -13,6 +13,8 @@
 #include <QSpinBox>
 #include <QtTest>
 
+#include "../../../src/usersdialog.h"
+
 #include "../../../src/deselectabletreeview.h"
 #include "../../../src/passworddialog.h"
 #include "../../../src/qprogressindicator.h"
@@ -92,6 +94,7 @@ private Q_SLOTS:
   // DeselectableTreeView tests
   void deselectableTreeViewConstruction();
   void deselectableTreeViewHasEmptyClickedSignal();
+  void usersDialogTicksOnlyExactMatches();
 };
 
 /**
@@ -753,6 +756,67 @@ void tst_ui::deselectableTreeViewHasEmptyClickedSignal() {
   QVERIFY(spy.isValid());
   // No click occurred yet, so count should be 0
   QCOMPARE(spy.count(), 0);
+}
+
+/**
+ * @brief The Users dialog ticks a key only when a recipient line names it
+ *        exactly: a fingerprint its primary key, an address or user ID its
+ *        own. A key found by gpg's search for holding the recipient's key as
+ *        a subkey, or a user ID containing the address, is not ticked, and a
+ *        line two keys match exactly is kept as written (scan finding
+ *        ANT-2026-8Z9SUHAD).
+ */
+void tst_ui::usersDialogTicksOnlyExactMatches() {
+  UserInfo alice;
+  alice.key_id = QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  alice.name = QStringLiteral("Alice <alice@example.org>");
+  UserInfo bob;
+  bob.key_id = QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  bob.name = QStringLiteral("Bob <bob@example.org>");
+  UserInfo mallory;
+  mallory.key_id = QStringLiteral("0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642");
+  mallory.name = QStringLiteral("Mallory <mallory.alice@example.org>");
+  const QList<UserInfo> keys{alice, bob, mallory};
+
+  const UsersDialog::RecipientMatch match = UsersDialog::matchRecipients(
+      {QStringLiteral("alice@example.org"),
+       QStringLiteral("4EF2 550F 79F4 E9E6 8B09  F71D 693A 0AF3 FA36 4E76"),
+       QStringLiteral("0x68C50C4D5A13F642!"), QStringLiteral("alice"),
+       QStringLiteral("nobody@example.org"),
+       // Sixteen digits from the middle of Bob's fingerprint: no key ID.
+       QStringLiteral("79F4E9E68B09F71D")},
+      keys);
+  QCOMPARE(match.ticked, QList<int>({0, 1, 2}));
+  QCOMPARE(match.ambiguous, QStringList());
+  QCOMPARE(match.unmatched, QStringList({QStringLiteral("alice"),
+                                         QStringLiteral("nobody@example.org"),
+                                         QStringLiteral("79F4E9E68B09F71D")}));
+
+  // Mallory made "Alice <alice@example.org>" her primary user ID: the line
+  // matches two keys exactly, and neither is ticked.
+  UserInfo lookalike = mallory;
+  lookalike.name = QStringLiteral("Alice <alice@example.org>");
+  const UsersDialog::RecipientMatch twice = UsersDialog::matchRecipients(
+      {QStringLiteral("<alice@example.org>")}, {alice, lookalike});
+  QCOMPARE(twice.ticked, QList<int>());
+  QCOMPARE(twice.ambiguous, QStringList{QStringLiteral("<alice@example.org>")});
+
+  // Alice's second address is Mallory's first user ID: the line matches
+  // both keys, so neither is ticked and Alice is not dropped (Henk).
+  UserInfo work = alice;
+  work.uids = QStringList{QStringLiteral("Alice <alice@example.org>"),
+                          QStringLiteral("Alice <alice@work.example>")};
+  UserInfo copycat = mallory;
+  copycat.name = QStringLiteral("Alice <alice@work.example>");
+  copycat.uids = QStringList{copycat.name};
+  const UsersDialog::RecipientMatch second = UsersDialog::matchRecipients(
+      {QStringLiteral("alice@work.example"),
+       QStringLiteral("Alice <alice@work.example>")},
+      {work, copycat});
+  QCOMPARE(second.ticked, QList<int>());
+  QCOMPARE(second.ambiguous,
+           QStringList({QStringLiteral("alice@work.example"),
+                        QStringLiteral("Alice <alice@work.example>")}));
 }
 
 QTEST_MAIN(tst_ui)
