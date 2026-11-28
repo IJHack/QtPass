@@ -109,6 +109,7 @@ private slots:
   void aSharedSubkeyTicksOnlyTheKeyTheLineNames();
   void aListWithAGoneKeyStillTicksOnlyWhatEachLineReaches();
   void perLineProbesTakeAddressesFirstAndKeepTheRest();
+  void aFingerprintHeldByTwoKeysIsKeptAsWritten();
   void aLineNamingASubkeyOrAnotherUidTicksItsKey();
   void unusualLinesPastTheLookupCapAreListedUnticked();
   void recipientByShortOrLongIdIsNotListedAsNotFound();
@@ -532,6 +533,69 @@ void tst_usersdialog::perLineProbesTakeAddressesFirstAndKeepTheRest() {
   enabled.sort();
   expected.sort();
   QCOMPARE(enabled, expected);
+}
+
+/**
+ * @brief A fingerprint line that two key blocks hold (Mallory bound Bob's
+ *        key to her own as a subkey, and gpg resolves the line to her key)
+ *        is kept as written with a warning, not answered by the probe that
+ *        would tick Mallory (scan finding ANT-2026-ZQIJE21W).
+ */
+void tst_usersdialog::aFingerprintHeldByTwoKeysIsKeptAsWritten() {
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString listing =
+      QStringLiteral(
+          "pub:f:2048:1:68C50C4D5A13F642:1774947438:::f:::escaESCA::::::23::0:"
+          "\n"
+          "fpr:::::::::0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642:\n"
+          "uid:f::::1774947438::H1::Mallory <mallory@example.org>::::::::::0:\n"
+          "sub:f:2048:1:8950E945CFD3C791:1774947438::::::e::::::23:\n"
+          "fpr:::::::::84FE12E8695F67556B6655588950E945CFD3C791:\n"
+          "sub:f:255:22:693A0AF3FA364E76:1774947438::::::a::::::23:\n"
+          "fpr:::::::::%1:\n"
+          "pub:f:255:22:693A0AF3FA364E76:1775005968:::f:::escaESCA::::::23::0:"
+          "\n"
+          "fpr:::::::::%1:\n"
+          "uid:f::::1775005968::H2::Bob <bob@example.org>::::::::::0:\n")
+          .arg(bob);
+  AppSettings s = m_settings;
+  s.gpgExecutable = writeGpg(
+      QStringLiteral("gpg-held-twice"),
+      QStringLiteral("case \"$*\" in\n"
+                     "  *--list-secret-keys*) exit 0 ;;\n"
+                     "  *--encrypt*) cat >/dev/null; exit 0 ;;\n"
+                     "  *--list-only*) echo '[GNUPG:] ENC_TO 8950E945CFD3C791 "
+                     "1 0'; exit 0 ;;\n"
+                     "esac\n"
+                     "cat <<'LISTING'\n") +
+          listing + QStringLiteral("LISTING\nexit 0\n"));
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+  gpgId.write(bob.toLatin1() + '\n');
+  gpgId.close();
+  s.passStore = store.path() + QLatin1Char('/');
+  RecordingPass pass(s);
+  UsersDialog dialog(&pass, s, s.passStore);
+  auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+  QVERIFY(list != nullptr);
+  const QStringList checked = checkedNames(list);
+  QVERIFY2(!checked.contains(QStringLiteral("Mallory")) &&
+               !checked.contains(QStringLiteral("Bob")),
+           qPrintable(checked.join(',')));
+  QStringList enabled;
+  for (const UserInfo &user : dialog.selectedUsers()) {
+    if (user.enabled) {
+      enabled << user.key_id;
+    }
+  }
+  QCOMPARE(enabled, QStringList{bob});
+  QVERIFY2(dialog.findChild<QLabel *>(QStringLiteral("heldTwiceWarning")) !=
+               nullptr,
+           "the dialog says which key is held twice");
 }
 
 /**

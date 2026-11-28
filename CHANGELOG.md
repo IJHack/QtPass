@@ -220,6 +220,20 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   would be encrypted to. Lost convenience: the first edit of an entry a
   teammate created in such a folder asks once. Native backend; a new entry
   and the pass backend are not covered (scan finding ANT-2026-VO6BE4T0).
+- A recipient key that another key also holds is refused instead of
+  encrypted to. gpg looks a `.gpg-id` fingerprint up among subkeys too, and
+  anyone can bind another person's public key to their own as a subkey:
+  after you imported such an update of a colleague's key, every entry saved
+  or re-encrypted for the person the line names went to that colleague
+  instead, without a word, and no access to the store was needed. Saving,
+  re-encrypting, moving, copying and changing recipients now refuse a key ID
+  or fingerprint line (grouped with spaces too) that more than one key
+  holds, in the folder's list and in the lists below that are re-encrypted
+  to, and name both keys; so does a gpg that cannot list its keyring. The
+  Users dialog keeps such a line as written and says so, and "Export my
+  public key" refuses to send a key that another key holds. Lost
+  convenience: such a folder cannot be saved to until the key that claims
+  the other's is deleted (scan finding ANT-2026-ZQIJE21W).
 - The Users dialog ticks only the keys a folder's list actually encrypts to.
   It ticked every key a keyring search found for the list's lines, and that
   search also finds keys that only resemble a recipient: someone whose key

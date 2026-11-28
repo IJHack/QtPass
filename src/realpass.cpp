@@ -334,6 +334,26 @@ auto RealPass::refuseLineBreakName(const QString &path) -> bool {
   return true;
 }
 
+auto RealPass::listLinesUnder(const QString &dir, const QString &except)
+    -> QStringList {
+  QStringList unreadable;
+  QStringList lines;
+  for (const QString &folder : passFoldersUnder(dir, unreadable)) {
+    const QString list = QDir(folder).filePath(QStringLiteral(".gpg-id"));
+    if (QDir::cleanPath(list) == QDir::cleanPath(except) ||
+        !QFileInfo(list).isFile()) {
+      continue;
+    }
+    // The folder's own list, read as such: a lookup through a made-up
+    // entry name would land in a folder by that name, if there is one.
+    if (const std::optional<QByteArray> bytes = Util::readRegularFileInStore(
+            m_settings.passStore, list, Util::kMaxGpgIdBytes)) {
+      lines << parseRecipients(*bytes, list);
+    }
+  }
+  return lines;
+}
+
 auto RealPass::refuseUnverifiedTree(const QString &dir, bool onlyListsWithin,
                                     const QString &except) -> bool {
   // Every folder pass's walk takes. A name Qt cannot read hides what is
@@ -877,6 +897,11 @@ void RealPass::Insert(QString file, QString newValue, bool overwrite) {
       refuseUnrecordedChanges({}, {entry})) {
     return;
   }
+  // A line two key blocks hold may encrypt to either; last, so the
+  // refusals above run no gpg.
+  if (refuseKeyLinesHeldTwice(getRecipientList(entry, m_settings.passStore))) {
+    return;
+  }
   m_insertQueue.enqueue(entry);
   // Past every refusal: this insert is now queued and will report once.
   queueInsert(entry);
@@ -1250,6 +1275,15 @@ void RealPass::Init(QString path, const QList<UserInfo> &users) {
       args.append(user.key_id);
     }
   }
+  // A line two key blocks hold may encrypt to either: the new list and every
+  // list below that pass re-encrypts to, after the refusals above, so those
+  // still run no gpg.
+  if (refuseKeyLinesHeldTwice(
+          enabledKeyLines(users) +
+          listLinesUnder(inStore,
+                         QDir(inStore).filePath(QStringLiteral(".gpg-id"))))) {
+    return;
+  }
   m_reencryptScopes.enqueue(inStore);
   executePass(PASS_INIT, args);
 }
@@ -1407,6 +1441,18 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   if (refuseUnfinishedGitOperation() || refusePendingPull() ||
       refuseUnrecordedChanges({src, target.newPath}, committing) ||
       refuseIgnoredThatMoves(src, target.newPath)) {
+    return;
+  }
+  // A line two key blocks hold may encrypt to either: every list pass
+  // re-encrypts to here, last, so the refusals above run no gpg.
+  QStringList lines = getRecipientList(target.written, m_settings.passStore);
+  if (srcFileInfo.isDir()) {
+    lines << listLinesUnder(src, QString());
+  }
+  if (intoFolder) {
+    lines << listLinesUnder(target.newPath, QString());
+  }
+  if (refuseKeyLinesHeldTwice(lines)) {
     return;
   }
 

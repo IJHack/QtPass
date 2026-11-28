@@ -80,7 +80,7 @@ auto save(const Record &record) -> bool {
  * @brief Add the `*.gpg` entries in @p dir and its folders to @p found, up
  *        to @p limit. A name starting with "." is left out before the walk
  *        goes into it (.git, say, which QDir does not count as hidden on
- *        Windows), and so are links, as the tree shows them.
+ *        Windows), and so are links and junctions, as the tree shows them.
  * @param dir A folder.
  * @param limit At most this many entries in all.
  * @param found Receives the entries' absolute paths.
@@ -92,7 +92,9 @@ void collectEntries(const QString &dir, int limit, QStringList &found) {
     if (found.size() >= limit) {
       return;
     }
-    if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink()) {
+    // A junction is no link to Qt on Windows, so it is named here too.
+    if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink() ||
+        child.isJunction()) {
       continue;
     }
     if (child.isDir()) {

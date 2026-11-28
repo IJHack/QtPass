@@ -5,6 +5,7 @@
 
 #include "../../../src/gpgkeystate.h"
 #include "../../../src/gpgkeystate_p.h"
+#include "../../../src/pass.h"
 #include "../../../src/userinfo.h"
 
 class tst_gpgkeystate : public QObject {
@@ -45,6 +46,7 @@ private Q_SLOTS:
   void parseGpgColonOutputShortLinesIgnored();
   void primaryFingerprintOfFindsTheKeysBlock();
   void primaryFingerprintOfV5AndCollidingIds();
+  void blocksHoldingFindsAKeyBoundAsSomeoneElsesSubkey();
 };
 
 void tst_gpgkeystate::parseMultiKeyPublic() {
@@ -763,6 +765,69 @@ void tst_gpgkeystate::parseGpgColonOutputShortLinesIgnored() {
            "short lines must be skipped; only the well-formed key is parsed");
   QVERIFY2(result.first().key_id == QStringLiteral("VALIDKEY1"),
            "key_id must be parsed from the well-formed pub record");
+}
+
+/**
+ * @brief A key block can hold another person's public key as a subkey:
+ *        blocksHolding() names both holders of that fingerprint, by
+ *        fingerprint or key ID, with or without "!", primaryFingerprintOf()
+ *        then names neither, and Pass::keyLinesHeldTwiceIn() reports the
+ *        line with both names (scan finding ANT-2026-ZQIJE21W).
+ */
+void tst_gpgkeystate::blocksHoldingFindsAKeyBoundAsSomeoneElsesSubkey() {
+  const QString mallory =
+      QStringLiteral("0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642");
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString listing =
+      QStringLiteral(
+          "pub:f:2048:1:68C50C4D5A13F642:1774947438:::f::::\n"
+          "fpr:::::::::%1:\n"
+          "uid:f::::1774947438::H::Mallory <mallory@example.org>::::\n"
+          "sub:f:2048:1:8950E945CFD3C791:1774947438::::::e:\n"
+          "fpr:::::::::84FE12E8695F67556B6655588950E945CFD3C791:\n"
+          "sub:f:255:22:693A0AF3FA364E76:1774947438::::::a:\n"
+          "fpr:::::::::%2:\n"
+          "pub:f:255:22:693A0AF3FA364E76:1775005968:::f::::\n"
+          "fpr:::::::::%2:\n"
+          "uid:f::::1775005968::H::Bob <bob@example.org>::::\n")
+          .arg(mallory, bob);
+  const QStringList both{mallory, bob};
+  QCOMPARE(blocksHolding(listing, bob), both);
+  QCOMPARE(blocksHolding(listing, bob + QLatin1Char('!')), both);
+  QCOMPARE(blocksHolding(listing, QStringLiteral("0x693a0af3fa364e76")), both);
+  QCOMPARE(blocksHolding(listing, mallory), QStringList{mallory});
+  QCOMPARE(primaryFingerprintOf(listing, bob), QString());
+
+  const QHash<QString, QStringList> held = Pass::keyLinesHeldTwiceIn(
+      {mallory, bob, QStringLiteral("bob@example.org")}, listing);
+  QCOMPARE(held.keys(), QStringList{bob});
+  QCOMPARE(held.value(bob),
+           QStringList({QStringLiteral("Mallory <mallory@example.org> "
+                                       "(68C50C4D5A13F642)"),
+                        QStringLiteral("Bob <bob@example.org> "
+                                       "(693A0AF3FA364E76)")}));
+
+  // Grouped as gpg --fingerprint prints it: gpg reads it, so it is checked.
+  const QString grouped =
+      QStringLiteral("4EF2 550F 79F4 E9E6 8B09  F71D 693A 0AF3 FA36 4E76");
+  QCOMPARE(Pass::keyLinesHeldTwiceIn({grouped}, listing).keys(),
+           QStringList{grouped});
+
+  // A v5/v6 holder is named by its fingerprint's head.
+  const QString m64 =
+      QString(16, QLatin1Char('A')) + QString(48, QLatin1Char('1'));
+  const QString b64 =
+      QString(16, QLatin1Char('B')) + QString(48, QLatin1Char('2'));
+  const QString v5 =
+      QStringLiteral("pub:f:255:22:%1:1:::f::::\nfpr:::::::::%2:\n"
+                     "uid:f::::1::H::M::::\nsub:f:255:22:%3:1::::::a:\n"
+                     "fpr:::::::::%4:\npub:f:255:22:%3:1:::f::::\n"
+                     "fpr:::::::::%4:\nuid:f::::1::H::B::::\n")
+          .arg(m64.left(16), m64, b64.left(16), b64);
+  QCOMPARE(Pass::keyLinesHeldTwiceIn({b64}, v5).value(b64),
+           QStringList({QStringLiteral("M (AAAAAAAAAAAAAAAA)"),
+                        QStringLiteral("B (BBBBBBBBBBBBBBBB)")}));
 }
 
 /**

@@ -538,6 +538,7 @@ private Q_SLOTS:
   void editDoesNotClobberClipboardWithAlwaysCopy();
   void addPasswordOnLinkedFolderRefused();
   void reencryptCancelIsReportedInTheStatusBar();
+  void exportRefusesAKeyAnotherKeyHolds();
 
 private:
   auto runFirstRunFlow(const std::function<bool(FirstRunWizard *)> &onWizard,
@@ -6915,6 +6916,85 @@ void tst_mainwindow::editDoesNotClobberClipboardWithAlwaysCopy() {
   // Let the dialog's own decrypt land (it is dropped, not copied).
   QTRY_VERIFY_WITH_TIMEOUT(QtPassSettings::backendsIdle(), 20000);
   QCOMPARE(clip->text(), QStringLiteral("NEW-password"));
+#endif
+}
+
+/**
+ * @brief "Export my public key" refuses when another key block holds the
+ *        signing key's fingerprint (bound to it as a subkey): gpg --export
+ *        would send that key out as the user's (scan finding
+ *        ANT-2026-ZQIJE21W).
+ */
+void tst_mainwindow::exportRefusesAKeyAnotherKeyHolds() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString logPath = QDir(tmp.path()).filePath(QStringLiteral("log"));
+  const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '" + logPath +
+             "'\ncase \"$*\" in *--list-keys*) printf '"
+             "pub:f:2048:1:68C50C4D5A13F642:1:::f::::\\n"
+             "fpr:::::::::0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642:\\n"
+             "uid:f::::1::H::Mallory <m@example.org>::::\\n"
+             "sub:f:255:22:693A0AF3FA364E76:1::::::a:\\n"
+             "fpr:::::::::" +
+             bob +
+             ":\\n"
+             "pub:f:255:22:693A0AF3FA364E76:1:::f::::\\n"
+             "fpr:::::::::" +
+             bob + ":\\n';; esac\nexit 0\n")
+                .toUtf8());
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto restore = qScopeGuard([this] {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey.clear();
+    s.gpgExecutable = m_gpgPath;
+    QtPassSettings::save(s);
+    QtPassSettings::getPass()->init(s);
+  });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey = bob;
+    s.gpgExecutable = gpg;
+    QtPassSettings::save(s);
+    QtPassSettings::getPass()->init(s);
+  }
+  int boxes = 0;
+  QString text;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&boxes, &text]() {
+    if (auto *box =
+            qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+      ++boxes;
+      text = box->text();
+      box->accept();
+    }
+  });
+  poker.start();
+  m_window->exportPublicKey();
+  QFile seen(logPath);
+  QTRY_VERIFY2_WITH_TIMEOUT(boxes == 1,
+                            qPrintable(seen.open(QIODevice::ReadOnly)
+                                           ? QString::fromUtf8(seen.readAll())
+                                           : QStringLiteral("no gpg call")),
+                            5000);
+  poker.stop();
+  QVERIFY2(text.contains(QStringLiteral("held by more than one key")),
+           qPrintable(text));
+  QFile log(logPath);
+  QVERIFY(log.open(QIODevice::ReadOnly));
+  QVERIFY2(!log.readAll().contains("--export"), "gpg --export must not run");
 #endif
 }
 

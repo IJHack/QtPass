@@ -2314,11 +2314,32 @@ void MainWindow::exportPublicKey() {
   if (gpgExe.isEmpty()) {
     gpgExe = QStringLiteral("gpg");
   }
-  QStringList args = {"--armor", "--export"};
-  args.append(identity.split(' ', Qt::SkipEmptyParts));
+  const QStringList keys = identity.split(' ', Qt::SkipEmptyParts);
+  // gpg --export takes every key block that holds the ID: another key that
+  // holds yours as a subkey would go out to your teammates as yours.
+  if (Pass *pass = QtPassSettings::getPass(); pass != nullptr) {
+    if (const std::optional<QHash<QString, QStringList>> held =
+            pass->keyLinesHeldTwice(keys);
+        !held || !held->isEmpty()) {
+      PlainMessageBox::warning(
+          this, tr("Export public key"),
+          tr("Your key cannot be exported on its own:\n\n%1")
+              .arg(Pass::describeKeyLinesHeldTwice(held)));
+      return;
+    }
+  }
   QString stdOut;
   QString stdErr;
-  int exitCode = Executor::executeBlocking(gpgExe, args, &stdOut, &stdErr);
+  // In the store's environment, the keyring the check above read.
+  Pass *pass = QtPassSettings::getPass();
+  int exitCode =
+      pass != nullptr
+          ? pass->exportPublicKeys(gpgExe, keys, &stdOut, &stdErr)
+          : Executor::executeBlocking(gpgExe,
+                                      QStringList{QStringLiteral("--armor"),
+                                                  QStringLiteral("--export")} +
+                                          keys,
+                                      &stdOut, &stdErr);
   if (exitCode != 0 || stdOut.isEmpty()) {
     PlainMessageBox::warning(this, tr("Export public key"),
                              tr("Could not export public key for %1.\n\n%2")
