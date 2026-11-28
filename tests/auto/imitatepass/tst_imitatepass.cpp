@@ -136,6 +136,7 @@ private Q_SLOTS:
   void verifyRefusesACommitOrTagObject();
   void aFingerprintHeldByTwoKeysIsNotEncryptedTo();
   void aKeyringThatCannotBeListedRefusesTheSave();
+  void theSaveChecksTheKeyringItEncryptsWith();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -739,6 +740,63 @@ void tst_imitatepass::aKeyringThatCannotBeListedRefusesTheSave() {
            QStringLiteral("Cannot check the recipient keys"));
   QVERIFY2(encryptCalls(loggedCalls(logPath)).isEmpty(),
            "nothing may be encrypted unchecked");
+#endif
+}
+
+/**
+ * @brief With a GnuPG home set in the settings, a save encrypts with that
+ *        keyring, so the check lists that keyring too: a key held twice only
+ *        there is refused (Henk on #2384, scan finding ANT-2026-ZQIJE21W).
+ */
+void tst_imitatepass::theSaveChecksTheKeyringItEncryptsWith() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString home = QDir(storeDir.path()).filePath(QStringLiteral("home"));
+  QVERIFY(QDir().mkpath(home));
+  {
+    QFile list(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76\n") > 0);
+  }
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString held = writeHeldTwiceGpg(storeDir.path(), logPath, false);
+  QVERIFY(!held.isEmpty());
+  // Only the configured home holds the crafted key; any other keyring
+  // lists Bob alone.
+  const QString gpg =
+      QDir(storeDir.path()).filePath(QStringLiteral("by-home.sh"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    QTextStream out(&f);
+    out << "#!/bin/sh\n"
+        << "if [ \"$GNUPGHOME\" = '" << home << "' ]; then exec '" << held
+        << "' \"$@\"; fi\n"
+        << "printf '%s\\n' \"$*\" >> '" << logPath << "'\n"
+        << "case \"$*\" in *--list-keys*) printf '"
+           "pub:f:255:22:693A0AF3FA364E76:1:::f::::\\n"
+           "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\\n"
+           "uid:f::::1::H::Bob <b@example.org>::::\\n'; exit 0;; esac\n"
+        << "cat >/dev/null\nexit 0\n";
+    out.flush();
+    f.close();
+    QVERIFY(QFile::setPermissions(gpg, QFile::ReadOwner | QFile::WriteOwner |
+                                           QFile::ExeOwner));
+  }
+  AppSettings s = settingsFor(storeDir.path(), gpg);
+  s.gpgHome = home;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy critical(&pass, &Pass::critical);
+  pass.Insert(QDir(storeDir.path()).filePath("entry"),
+              QStringLiteral("secret\n"), false);
+  QCOMPARE(critical.count(), 1);
+  QVERIFY2(critical.first().at(1).toString().contains(
+               QStringLiteral("held by more than one key")),
+           qPrintable(critical.first().at(1).toString()));
 #endif
 }
 

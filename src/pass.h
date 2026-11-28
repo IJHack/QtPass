@@ -220,10 +220,14 @@ public:
    * after importing such a key, a line meant for one person may encrypt to
    * the other. Such a line is refused, not guessed at.
    * @param lines The lines of a recipient list.
+   * @param inStoreEnvironment List the keyring the store's commands use
+   *        (env, with a configured gpgHome), as Insert() and Init() encrypt
+   *        with; false for the inherited one, which the re-encryption uses.
    * @return Each such line, mapped to its holders as "name (key ID)";
    *         nothing when gpg started but could not list the keyring.
    */
-  auto keyLinesHeldTwice(const QStringList &lines)
+  auto keyLinesHeldTwice(const QStringList &lines,
+                         bool inStoreEnvironment = true)
       -> std::optional<QHash<QString, QStringList>>;
   /**
    * @brief keyLinesHeldTwice() on a listing already made.
@@ -349,17 +353,20 @@ protected:
   /**
    * @brief The whole public keyring as keyLinesHeldTwice() reads it.
    * @param listing Receives the colon listing.
+   * @param inStoreEnvironment As for keyLinesHeldTwice().
    * @return gpg's exit code; -1 when it did not start.
    */
-  virtual auto fullKeyListing(QString *listing) -> int;
+  virtual auto fullKeyListing(QString *listing, bool inStoreEnvironment) -> int;
   /**
    * @brief Refuse, with critical(), a recipient list with a line that more
    *        than one key block holds (keyLinesHeldTwice()), or one that
    *        cannot be checked.
    * @param lines The lines of the list.
+   * @param inStoreEnvironment As for keyLinesHeldTwice().
    * @return true when refused.
    */
-  auto refuseKeyLinesHeldTwice(const QStringList &lines) -> bool;
+  auto refuseKeyLinesHeldTwice(const QStringList &lines,
+                               bool inStoreEnvironment = true) -> bool;
 
   /**
    * @brief Whether the insert that just failed had put its entry in the

@@ -747,8 +747,10 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
                     tr("Signature for %1 is invalid.").arg(gpgIdPath));
       return false;
     }
-    // Once per list: a line two key blocks hold may encrypt to either.
-    if (refuseKeyLinesHeldTwice(getRecipientList(file, m_settings.passStore))) {
+    // Once per list: a line two key blocks hold may encrypt to either. In
+    // the inherited environment, as reencryptSingleFile() runs gpg.
+    if (refuseKeyLinesHeldTwice(getRecipientList(file, m_settings.passStore),
+                                false)) {
       return false;
     }
     gpgIdFilesVerified.append(gpgIdPath);

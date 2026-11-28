@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QTextStream>
+#include <algorithm>
 #include <utility>
 
 #ifdef QT_DEBUG
@@ -635,19 +636,24 @@ auto holderName(const KeyBlock &block) -> QString {
 }
 } // namespace
 
-auto Pass::fullKeyListing(QString *listing) -> int {
-  return Executor::executeBlocking(
-      m_settings.gpgExecutable,
-      {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
-       QStringLiteral("--with-colons"), QStringLiteral("--with-fingerprint"),
-       QStringLiteral("--with-subkey-fingerprint"),
-       QStringLiteral("--list-keys")},
-      listing);
+auto Pass::fullKeyListing(QString *listing, bool inStoreEnvironment) -> int {
+  const QStringList args{QStringLiteral("--batch"),
+                         QStringLiteral("--no-tty"),
+                         QStringLiteral("--with-colons"),
+                         QStringLiteral("--with-fingerprint"),
+                         QStringLiteral("--with-subkey-fingerprint"),
+                         QStringLiteral("--list-keys")};
+  return inStoreEnvironment
+             ? Executor::executeBlocking(env, m_settings.gpgExecutable, args,
+                                         listing)
+             : Executor::executeBlocking(m_settings.gpgExecutable, args,
+                                         listing);
 }
 
-auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines) -> bool {
+auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines,
+                                   bool inStoreEnvironment) -> bool {
   const std::optional<QHash<QString, QStringList>> held =
-      keyLinesHeldTwice(lines);
+      keyLinesHeldTwice(lines, inStoreEnvironment);
   if (held && held->isEmpty()) {
     return false;
   }
@@ -667,7 +673,7 @@ auto Pass::enabledKeyLines(const QList<UserInfo> &users) -> QStringList {
   return lines;
 }
 
-auto Pass::keyLinesHeldTwice(const QStringList &lines)
+auto Pass::keyLinesHeldTwice(const QStringList &lines, bool inStoreEnvironment)
     -> std::optional<QHash<QString, QStringList>> {
   if (std::none_of(lines.cbegin(), lines.cend(), [](const QString &line) {
         return !keyOfLine(line).isEmpty();
@@ -675,7 +681,7 @@ auto Pass::keyLinesHeldTwice(const QStringList &lines)
     return QHash<QString, QStringList>();
   }
   QString listing;
-  const int rc = fullKeyListing(&listing);
+  const int rc = fullKeyListing(&listing, inStoreEnvironment);
   // A gpg that does not start encrypts to nobody either: the operation
   // fails on its own, as it did before this check. One that starts but
   // cannot list its keyring is not trusted to resolve a key line.
