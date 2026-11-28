@@ -1474,7 +1474,8 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // reecrypt all files under the new folder. What the user copied is
   // re-encrypted whatever it was encrypted to.
-  m_reencryptTrusted = {QDir::cleanPath(destFileInfo.absoluteFilePath())};
+  m_reencryptTrusted =
+      QStringList{QDir::cleanPath(destFileInfo.absoluteFilePath())};
   if (destFileInfo.isDir()) {
     reencryptPath(destFileInfo.absoluteFilePath());
   } else if (destFileInfo.isFile()) {
