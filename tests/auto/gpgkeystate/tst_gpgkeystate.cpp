@@ -5,6 +5,7 @@
 
 #include "../../../src/gpgkeystate.h"
 #include "../../../src/gpgkeystate_p.h"
+#include "../../../src/pass.h"
 #include "../../../src/userinfo.h"
 
 class tst_gpgkeystate : public QObject {
@@ -40,6 +41,7 @@ private Q_SLOTS:
   void parseGpgColonOutputPubWithoutUid();
   void parseGpgColonOutputOnlySubRecords();
   void parseGpgColonOutputShortLinesIgnored();
+  void keyLinesHeldTwiceFindsAKeyBoundAsSomeoneElsesSubkey();
 };
 
 void tst_gpgkeystate::parseMultiKeyPublic() {
@@ -554,6 +556,50 @@ void tst_gpgkeystate::parseGpgColonOutputShortLinesIgnored() {
            "short lines must be skipped; only the well-formed key is parsed");
   QVERIFY2(result.first().key_id == QStringLiteral("VALIDKEY1"),
            "key_id must be parsed from the well-formed pub record");
+}
+
+/**
+ * @brief Pass::keyLinesHeldTwiceIn() reports a fingerprint or key ID line
+ *        that two key blocks hold (Bob's key bound to Mallory's as a
+ *        subkey), also grouped with spaces or with "!", names both holders,
+ *        and leaves lines held once alone (scan finding ANT-2026-ZQIJE21W).
+ */
+void tst_gpgkeystate::keyLinesHeldTwiceFindsAKeyBoundAsSomeoneElsesSubkey() {
+  const QString mallory =
+      QStringLiteral("0E04E56B16E2D91D4C7EDB3C68C50C4D5A13F642");
+  const QString bob =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString listing =
+      QStringLiteral(
+          "pub:f:2048:1:68C50C4D5A13F642:1774947438:::f::::\n"
+          "fpr:::::::::%1:\n"
+          "uid:f::::1774947438::H::Mallory <mallory@example.org>::::\n"
+          "sub:f:2048:1:8950E945CFD3C791:1774947438::::::e:\n"
+          "fpr:::::::::84FE12E8695F67556B6655588950E945CFD3C791:\n"
+          "sub:f:255:22:693A0AF3FA364E76:1774947438::::::a:\n"
+          "fpr:::::::::%2:\n"
+          "pub:f:255:22:693A0AF3FA364E76:1775005968:::f::::\n"
+          "fpr:::::::::%2:\n"
+          "uid:f::::1775005968::H::Bob <bob@example.org>::::\n")
+          .arg(mallory, bob);
+  const QString grouped =
+      QStringLiteral("4EF2 550F 79F4 E9E6 8B09  F71D 693A 0AF3 FA36 4E76");
+  const QHash<QString, QStringList> held =
+      Pass::keyLinesHeldTwiceIn({mallory, bob, bob + QLatin1Char('!'),
+                                 QStringLiteral("0x693a0af3fa364e76"), grouped,
+                                 QStringLiteral("bob@example.org")},
+                                listing);
+  QStringList keys = held.keys();
+  keys.sort();
+  QStringList expected{bob, bob + QLatin1Char('!'),
+                       QStringLiteral("0x693a0af3fa364e76"), grouped};
+  expected.sort();
+  QCOMPARE(keys, expected);
+  QCOMPARE(held.value(bob),
+           QStringList({QString::fromUtf8("Mallory \u2039mallory@example.org"
+                                          "\u203A (68C50C4D5A13F642)"),
+                        QString::fromUtf8("Bob \u2039bob@example.org\u203A "
+                                          "(693A0AF3FA364E76)")}));
 }
 
 QTEST_MAIN(tst_gpgkeystate)

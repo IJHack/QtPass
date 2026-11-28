@@ -264,6 +264,10 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
                      "file missing or invalid."));
     return;
   }
+  // A line two key blocks hold may encrypt to either: refused, not guessed.
+  if (refuseKeyLinesHeldTwice(recipients)) {
+    return;
+  }
   // --no-encrypt-to keeps an `encrypt-to` line in the user's gpg.conf from
   // adding a recipient that is not listed in the (possibly signed) .gpg-id;
   // --compress-algo=none mirrors pass(1). Both belong on every encrypt call.
@@ -612,6 +616,11 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
     // the recipients file they were encrypted to (#1682).
     addFile = !gitTracks(gpgIdFile);
   }
+  // A line two key blocks hold may encrypt to either: refused before the
+  // list is written and re-encrypted to.
+  if (refuseKeyLinesHeldTwice(enabledKeyLines(users))) {
+    return;
+  }
   writeGpgIdFile(gpgIdFile, users);
 
   if (!signingKeys.isEmpty()) {
@@ -736,6 +745,12 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
     if (!verifyGpgIdFile(gpgIdPath)) {
       emit critical(tr("Check .gpg-id file signature!"),
                     tr("Signature for %1 is invalid.").arg(gpgIdPath));
+      return false;
+    }
+    // Once per list: a line two key blocks hold may encrypt to either. In
+    // the inherited environment, as reencryptSingleFile() runs gpg.
+    if (refuseKeyLinesHeldTwice(getRecipientList(file, m_settings.passStore),
+                                false)) {
       return false;
     }
     gpgIdFilesVerified.append(gpgIdPath);

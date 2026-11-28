@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QTextStream>
+#include <algorithm>
 #include <utility>
 
 #ifdef QT_DEBUG
@@ -521,6 +522,231 @@ void Pass::GenerateGPGKeys(QString batch) {
 
   executeWrapper(GPG_GENKEYS, gpgPath, {"--gen-key", "--no-tty", "--batch"},
                  std::move(batch), true, true);
+}
+
+namespace {
+/**
+ * @brief The key ID or fingerprint @p line names, as gpg reads it: 8, 16,
+ *        40 or 64 hex digits, with an optional 0x and trailing "!", or a
+ *        fingerprint grouped with spaces as `gpg --fingerprint` prints it.
+ * @param line A recipient line.
+ * @return The digits in upper case, without 0x, "!" or spaces; empty for
+ *         any other line.
+ */
+auto keyOfLine(const QString &line) -> QString {
+  QString key = line.trimmed();
+  if (key.endsWith(QLatin1Char('!'))) {
+    key.chop(1);
+  }
+  if (key.startsWith(QLatin1String("0x"), Qt::CaseInsensitive)) {
+    key.remove(0, 2);
+  }
+  static const QRegularExpression grouped(
+      QStringLiteral("^[0-9A-Fa-f]{4}(?:\\s+[0-9A-Fa-f]{4})+$"));
+  if (grouped.match(key).hasMatch()) {
+    static const QRegularExpression space(QStringLiteral("\\s"));
+    key.remove(space);
+    if (key.size() != 40 && key.size() != 64) {
+      return {};
+    }
+  }
+  static const QRegularExpression hex(QStringLiteral(
+      "^(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{16}|[0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$"));
+  return hex.match(key).hasMatch() ? key.toUpper() : QString();
+}
+
+/**
+ * @brief A user ID as a message may show it: no control characters, and no
+ *        angle brackets that a message box could take for markup.
+ * @param uid The user ID field of a colon listing.
+ * @return The cleaned name.
+ */
+auto plainName(const QString &uid) -> QString {
+  QString name;
+  for (const QChar c : uid) {
+    if (c.category() == QChar::Other_Control ||
+        c.category() == QChar::Other_Format) {
+      continue;
+    }
+    name += c == QLatin1Char('<')   ? QChar(0x2039)
+            : c == QLatin1Char('>') ? QChar(0x203A)
+                                    : c;
+  }
+  return name;
+}
+
+/**
+ * @brief One key block of a colon listing: its primary fingerprint and
+ *        name, and the key IDs and fingerprints of the key and its subkeys.
+ */
+struct KeyBlock {
+  QString primary;    ///< Primary fingerprint, upper case.
+  QString name;       ///< First user ID.
+  QStringList keyIds; ///< Key IDs of the key and its subkeys.
+  QStringList fprs;   ///< Fingerprints of the key and its subkeys.
+};
+
+/**
+ * @brief Split a `--with-colons --with-fingerprint
+ *        --with-subkey-fingerprint` listing into key blocks, once.
+ * @param listing The listing.
+ * @return The blocks, in listing order.
+ */
+auto keyBlocks(const QString &listing) -> QList<KeyBlock> {
+  QList<KeyBlock> blocks;
+  bool expectPrimary = false;
+  for (const QString &line :
+       listing.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+    const QStringList f = line.split(QLatin1Char(':'));
+    const QString type = f.value(0);
+    if (type == QLatin1String("pub")) {
+      blocks.append(KeyBlock{});
+      blocks.last().keyIds << f.value(4).toUpper();
+      expectPrimary = true;
+    } else if (blocks.isEmpty()) {
+      continue;
+    } else if (type == QLatin1String("sub")) {
+      blocks.last().keyIds << f.value(4).toUpper();
+      expectPrimary = false;
+    } else if (type == QLatin1String("fpr")) {
+      const QString fpr = f.value(9).toUpper();
+      blocks.last().fprs << fpr;
+      if (expectPrimary) {
+        blocks.last().primary = fpr;
+        expectPrimary = false;
+      }
+    } else if (type == QLatin1String("uid") && blocks.last().name.isEmpty()) {
+      blocks.last().name = plainName(f.value(9));
+    }
+  }
+  return blocks;
+}
+
+/**
+ * @brief How a holder is named: its first user ID and key ID (a v4
+ *        fingerprint's tail, a v5/v6 one's head).
+ * @param block The holder.
+ * @return The name.
+ */
+auto holderName(const KeyBlock &block) -> QString {
+  const QString id = block.primary.size() == 64 ? block.primary.left(16)
+                                                : block.primary.right(16);
+  return block.name.isEmpty() ? id
+                              : QStringLiteral("%1 (%2)").arg(block.name, id);
+}
+} // namespace
+
+auto Pass::fullKeyListing(QString *listing, bool inStoreEnvironment) -> int {
+  const QStringList args{QStringLiteral("--batch"),
+                         QStringLiteral("--no-tty"),
+                         QStringLiteral("--with-colons"),
+                         QStringLiteral("--with-fingerprint"),
+                         QStringLiteral("--with-subkey-fingerprint"),
+                         QStringLiteral("--list-keys")};
+  return inStoreEnvironment
+             ? Executor::executeBlocking(env, m_settings.gpgExecutable, args,
+                                         listing)
+             : Executor::executeBlocking(m_settings.gpgExecutable, args,
+                                         listing);
+}
+
+auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines,
+                                   bool inStoreEnvironment) -> bool {
+  const KeyLineCheck check = keyLinesHeldTwice(lines, inStoreEnvironment);
+  if (check.listed && check.held.isEmpty()) {
+    return false;
+  }
+  emit critical(check.listed ? tr("A recipient key is held twice")
+                             : tr("Cannot check the recipient keys"),
+                describeKeyLinesHeldTwice(check));
+  return true;
+}
+
+auto Pass::enabledKeyLines(const QList<UserInfo> &users) -> QStringList {
+  QStringList lines;
+  for (const UserInfo &user : users) {
+    if (user.enabled) {
+      lines << user.key_id;
+    }
+  }
+  return lines;
+}
+
+auto Pass::keyLinesHeldTwice(const QStringList &lines, bool inStoreEnvironment)
+    -> KeyLineCheck {
+  if (std::none_of(lines.cbegin(), lines.cend(), [](const QString &line) {
+        return !keyOfLine(line).isEmpty();
+      })) {
+    return {};
+  }
+  QString listing;
+  const int rc = fullKeyListing(&listing, inStoreEnvironment);
+  // A gpg that does not start encrypts to nobody either: the operation
+  // fails on its own, as it did before this check. One that starts but
+  // cannot list its keyring is not trusted to resolve a key line.
+  if (rc == -1) {
+    return {};
+  }
+  KeyLineCheck check;
+  if (rc != 0) {
+    check.listed = false;
+    return check;
+  }
+  check.held = keyLinesHeldTwiceIn(lines, listing);
+  return check;
+}
+
+auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
+    -> QHash<QString, QStringList> {
+  // The listing split once, each line looked up in it. A line with "!" is
+  // judged the same: gpg then takes exactly the key named, so it cannot be
+  // redirected to the other block's own subkey, but naming a key two blocks
+  // hold is refused all the same, which is only stricter.
+  const QList<KeyBlock> blocks = keyBlocks(listing);
+  QHash<QString, QStringList> held;
+  for (const QString &line : lines) {
+    const QString key = keyOfLine(line);
+    if (key.isEmpty()) {
+      continue;
+    }
+    const bool isId = key.size() == 8 || key.size() == 16;
+    QStringList named;
+    for (const KeyBlock &block : blocks) {
+      const bool holds =
+          isId ? std::any_of(
+                     block.keyIds.cbegin(), block.keyIds.cend(),
+                     [&key](const QString &id) { return id.endsWith(key); })
+               : block.fprs.contains(key);
+      if (holds) {
+        named << holderName(block);
+      }
+    }
+    if (named.size() > 1) {
+      held.insert(line, named);
+    }
+  }
+  return held;
+}
+
+auto Pass::describeKeyLinesHeldTwice(const KeyLineCheck &check) -> QString {
+  const QHash<QString, QStringList> *held = &check.held;
+  if (!check.listed) {
+    return tr("gpg could not list the keyring, so QtPass cannot tell whether "
+              "each key ID and fingerprint in the recipient list names one "
+              "key. Nothing was encrypted.");
+  }
+  QStringList lines = held->keys();
+  lines.sort();
+  QStringList parts;
+  for (const QString &line : std::as_const(lines)) {
+    parts << tr("%1 is held by more than one key: %2")
+                 .arg(line, held->value(line).join(QStringLiteral(", ")));
+  }
+  return parts.join(QStringLiteral("\n")) + QStringLiteral("\n\n") +
+         tr("gpg may encrypt to any of them, so nothing is encrypted to this "
+            "list. A key that holds someone else's key as a subkey was "
+            "made to do so: look at it, and delete it if you did not expect "
+            "it.");
 }
 
 /**
