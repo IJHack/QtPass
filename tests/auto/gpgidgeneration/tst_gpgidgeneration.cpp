@@ -34,6 +34,7 @@ class tst_gpgidgeneration : public QObject {
 private slots:
   void initTestCase() { isolateTestSettings(); }
   void entryRecordSeedsOnceAndRemembersWrites();
+  void entryRecordSeedsAStoreRootThatIsALink();
   void parseIsStrict();
   void headerRoundTripsAndIsIgnoredByTheRecipientParser();
   void folderOfIsStoreRelativeAndCanonical();
@@ -115,6 +116,30 @@ void tst_gpgidgeneration::entryRecordSeedsOnceAndRemembersWrites() {
   record.close();
   QVERIFY(!EntryRecord::known(moved));
   QVERIFY(QFile::remove(EntryRecord::recordFile()));
+}
+
+/**
+ * @brief A store root that is itself a link (a synced folder) is walked
+ *        where it points: its entries are seeded, not passed over (scan
+ *        finding ANT-2026-VO6BE4T0).
+ */
+void tst_gpgidgeneration::entryRecordSeedsAStoreRootThatIsALink() {
+#ifdef Q_OS_WIN
+  QSKIP("needs a symbolic link");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  QDir dir(tmp.path());
+  QVERIFY(dir.mkpath(QStringLiteral("real/web")));
+  {
+    QFile f(dir.filePath(QStringLiteral("real/web/site.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  const QString link = dir.filePath(QStringLiteral("store"));
+  QVERIFY(QFile::link(dir.filePath(QStringLiteral("real")), link));
+  EntryRecord::seedStore(link);
+  QVERIFY(EntryRecord::known(link + QStringLiteral("/web/site.gpg")));
+#endif
 }
 
 void tst_gpgidgeneration::parseIsStrict() {

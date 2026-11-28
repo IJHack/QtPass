@@ -10,7 +10,6 @@
 #include "qtpasslogging.h"
 
 #include <QDir>
-#include <QDirIterator>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -78,9 +77,36 @@ auto save(const Record &record) -> bool {
 }
 
 /**
+ * @brief Add the `*.gpg` entries in @p dir and its folders to @p found, up
+ *        to @p limit. A name starting with "." is left out before the walk
+ *        goes into it (.git, say, which QDir does not count as hidden on
+ *        Windows), and so are links, as the tree shows them.
+ * @param dir A folder.
+ * @param limit At most this many entries in all.
+ * @param found Receives the entries' absolute paths.
+ */
+void collectEntries(const QString &dir, int limit, QStringList &found) {
+  const QFileInfoList children = QDir(dir).entryInfoList(
+      QDir::Dirs | QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);
+  for (const QFileInfo &child : children) {
+    if (found.size() >= limit) {
+      return;
+    }
+    if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink()) {
+      continue;
+    }
+    if (child.isDir()) {
+      collectEntries(child.absoluteFilePath(), limit, found);
+    } else if (child.fileName().endsWith(QLatin1String(".gpg"),
+                                         Qt::CaseInsensitive)) {
+      found << child.absoluteFilePath();
+    }
+  }
+}
+
+/**
  * @brief The entries @p path stands for: itself, or every `*.gpg` below it
- *        when it is a folder (links and hidden folders left out, as the tree
- *        shows them).
+ *        when it is a folder (collectEntries()).
  * @param path An entry or a folder.
  * @param limit At most this many.
  * @return Their absolute paths.
@@ -93,22 +119,8 @@ auto entriesOf(const QString &path, int limit) -> QStringList {
   if (!info.isDir()) {
     return {info.absoluteFilePath()};
   }
-  // A name starting with "." is hidden on every system here, Windows
-  // included, where QDir does not count it as hidden (.git, say).
-  const QDir root(path);
   QStringList found;
-  QDirIterator it(path, {QStringLiteral("*.gpg")},
-                  QDir::Files | QDir::NoSymLinks | QDir::Hidden,
-                  QDirIterator::Subdirectories);
-  while (it.hasNext() && found.size() < limit) {
-    const QString entry = it.next();
-    const QString relative = root.relativeFilePath(entry);
-    if (relative.startsWith(QLatin1Char('.')) ||
-        relative.contains(QStringLiteral("/."))) {
-      continue;
-    }
-    found << entry;
-  }
+  collectEntries(path, limit, found);
   return found;
 }
 
@@ -176,7 +188,10 @@ void EntryRecord::seedStore(const QString &storeRoot) {
     if (record.stores.contains(store)) {
       return false;
     }
-    for (const QString &entry : entriesOf(storeRoot, kMaxSeeded)) {
+    // A store root may itself be a link (a synced folder): walked where it
+    // points; links below it are still left out.
+    const QString root = QFileInfo(storeRoot).canonicalFilePath();
+    for (const QString &entry : entriesOf(root, kMaxSeeded)) {
       record.entries.insert(GpgIdGeneration::key(entry), 1);
     }
     record.stores.insert(store, 1);
