@@ -112,6 +112,7 @@ auto uidNameRank(const QString &validity) -> int {
  */
 void handleUidRecord(const QStringList &props, UserInfo &current_user,
                      int &nameRank) {
+  current_user.uids << props[GPG_FIELD_USERID];
   const int rank = uidNameRank(props[GPG_FIELD_VALIDITY]);
   if (current_user.name.isEmpty() || rank > nameRank) {
     current_user.name = props[GPG_FIELD_USERID];
