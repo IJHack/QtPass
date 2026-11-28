@@ -1,0 +1,63 @@
+// SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
+// SPDX-License-Identifier: GPL-3.0-or-later
+/**
+ * @file
+ * @ingroup keys
+ * @brief EntryRecord: the entry paths this device has saved, kept outside
+ *        the store.
+ */
+#ifndef SRC_ENTRYRECORD_H_
+#define SRC_ENTRYRECORD_H_
+
+#include <QString>
+#include <QStringList>
+
+/**
+ * @class EntryRecord
+ * @ingroup keys
+ * @brief Remembers, outside the store, which entry paths this device has
+ *        saved, so an entry that appeared under a new path is told apart.
+ *
+ * Someone who can push to a shared store can rename a folder past its own
+ * signed recipient list: its entries then fall back to a parent's list, and
+ * the recipient IDs inside them, which the same person can write, say
+ * nothing to trust. What they cannot write is this device's own record. A
+ * rename moves every entry to a path this device never saved, and the edit
+ * dialog asks before saving over such an entry.
+ *
+ * Paths are kept as SHA-256 of their canonical form (as GpgIdGeneration::key()
+ * does), in a JSON file beside the generation record. A store is seeded once
+ * with the entries it holds when first seen (trust on first use).
+ */
+class EntryRecord {
+public:
+  /**
+   * @brief Whether this device saved @p entryFile, or found it there when
+   *        the store was seeded.
+   * @param entryFile Absolute path of a `.gpg` entry.
+   * @return false also when the record cannot be read: unknown is asked
+   *         about.
+   */
+  static auto known(const QString &entryFile) -> bool;
+  /**
+   * @brief Record entries this device has just written.
+   * @param paths Absolute paths of entries, or of folders whose entries
+   *        (`*.gpg`, links and hidden folders left out) are all recorded.
+   */
+  static void remember(const QStringList &paths);
+  /**
+   * @brief Record every entry of a store the first time it is seen; later
+   *        calls for the same store do nothing. Tried once per store and
+   *        run: a seed that could not be written is not retried later in
+   *        the run, when a pull may have brought entries in.
+   * @param storeRoot The store's root folder.
+   */
+  static void seedStore(const QString &storeRoot);
+  /**
+   * @brief Where the record is kept.
+   * @return Its absolute path.
+   */
+  static auto recordFile() -> QString;
+};
+
+#endif // SRC_ENTRYRECORD_H_

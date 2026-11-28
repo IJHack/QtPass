@@ -244,6 +244,46 @@ public:
    */
   [[nodiscard]] auto insertsPending() const -> int { return m_insertsPending; }
   /**
+   * @brief What saving over an existing entry would change about who reads
+   *        it (readersAnEditWouldAdd()).
+   */
+  struct EditReaders {
+    /** @brief Who would read the entry after the save and the question is
+     *         about, as "name (key ID)"; empty for no question. */
+    QStringList names;
+    /** @brief The entry's path was never saved from this device and its
+     *         folder takes a parent's list, so its current readers cannot
+     *         be told: names lists everyone it would be encrypted to. */
+    bool notSavedHere = false;
+    /**
+     * @brief Equal when both say the same.
+     * @param other The other answer.
+     * @return Whether names and notSavedHere match.
+     */
+    auto operator==(const EditReaders &other) const -> bool {
+      return names == other.names && notSavedHere == other.notSavedHere;
+    }
+  };
+  /**
+   * @brief Who saving over an existing entry would let read it who may not
+   *        now.
+   *
+   * Asked by the edit dialog before Insert(), so a list that changed under
+   * the entry (a folder renamed past its own signed list, say) does not
+   * widen it unasked. Those who read it now come from the entry's recipient
+   * IDs, which whoever can push can write; so with a signing key, an entry
+   * at a path this device never saved (EntryRecord) whose folder takes a
+   * parent's list is asked about whatever its IDs say. None by default;
+   * the native backend tells.
+   * @param file The entry, relative to the store, without ".gpg".
+   * @return The answer; empty names when nothing needs asking or it cannot
+   *         be told (new entry, unreadable list).
+   */
+  virtual auto readersAnEditWouldAdd(const QString &file) -> EditReaders {
+    Q_UNUSED(file)
+    return {};
+  }
+  /**
    * @brief The entry whose insert is reporting now: set while
    * finishedInsert() or insertFailed() goes out, empty otherwise.
    *

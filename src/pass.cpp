@@ -9,6 +9,7 @@
  */
 #include "pass.h"
 
+#include "entryrecord.h"
 #include "gpgidgeneration.h"
 #include "gpgidsigner.h"
 #include "gpgkeystate.h"
@@ -224,6 +225,13 @@ void Pass::init(const AppSettings &settings) {
       }
       useInheritedHome();
     }
+  }
+  // With signed lists, the entries a store holds when this device first
+  // opens it count as saved here (trust on first use), before anything a
+  // pusher writes can land: not at the edit check, which would record a
+  // renamed folder as saved. Unsigned stores never walk.
+  if (!m_settings.passSigningKey.isEmpty()) {
+    EntryRecord::seedStore(m_settings.passStore);
   }
 }
 

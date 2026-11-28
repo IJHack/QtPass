@@ -203,6 +203,23 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   this stops a plain copy: an entry planted before you add someone still
   looks like the folder's own, and one crafted to name a reader it does not
   have still passes (scan finding ANT-2026-SEN4VBBB).
+- Saving over an entry now asks first when its folder's recipients include
+  someone who cannot read it yet, and the tree shows a folder's name as it
+  is. With signed recipient lists, someone on the store's top list who can
+  push to a shared store could delete a sub-folder's signed list and rename
+  the folder to `admins.gpg`: the tree showed it as `admins`, the refusal to
+  fall back to the parent's list looked the folder up by its old path, and
+  the next edit of an entry there was encrypted to the top list, them
+  included, without a word. Now the tree drops `.gpg` from entry names only,
+  and an edit that would give an entry new readers names them and asks.
+  Since the recipient IDs inside an entry can be written by the same person,
+  QtPass also remembers, outside the store, which entry paths this device
+  saved (a store's entries count from the first time this version sees it):
+  with signed lists, an edit of an entry at a path never saved here, in a
+  folder that takes a parent's list, is asked about, naming everyone it
+  would be encrypted to. Lost convenience: the first edit of an entry a
+  teammate created in such a folder asks once. Native backend; a new entry
+  and the pass backend are not covered (scan finding ANT-2026-VO6BE4T0).
 - A recipient key that another key also holds is refused instead of
   encrypted to. gpg looks a `.gpg-id` fingerprint up among subkeys too, and
   anyone can bind another person's public key to their own as a subkey:

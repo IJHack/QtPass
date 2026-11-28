@@ -14,6 +14,7 @@
 #include <unistd.h>
 #endif
 
+#include "../../../src/entryrecord.h"
 #include "../../../src/gpgidgeneration.h"
 #include "../../../src/pass.h"
 #include "../testsettings.h"
@@ -32,6 +33,9 @@ class tst_gpgidgeneration : public QObject {
 
 private slots:
   void initTestCase() { isolateTestSettings(); }
+  void entryRecordSeedsOnceAndRemembersWrites();
+  void entryRecordSeedsAStoreRootThatIsALink();
+  void entryRecordDoesNotRetryAFailedSeed();
   void parseIsStrict();
   void headerRoundTripsAndIsIgnoredByTheRecipientParser();
   void folderOfIsStoreRelativeAndCanonical();
@@ -59,6 +63,116 @@ private slots:
  *        generation line with one folder line is that header, anything else
  *        under our name is not a list to trust.
  */
+/**
+ * @brief EntryRecord takes a store's entries once, when first seen, and
+ *        after that only what this device writes: an entry that appears
+ *        later under a new path (a renamed folder) is not known. Hidden
+ *        folders are left out, and the record holds no plain path (scan
+ *        finding ANT-2026-VO6BE4T0).
+ */
+void tst_gpgidgeneration::entryRecordSeedsOnceAndRemembersWrites() {
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QDir root(store.path());
+  QVERIFY(root.mkpath(QStringLiteral("admins")));
+  QVERIFY(root.mkpath(QStringLiteral(".git")));
+  const auto touch = [&root](const QString &name) {
+    QFile f(root.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write("x") == 1;
+  };
+  QVERIFY(touch(QStringLiteral("top.gpg")));
+  QVERIFY(touch(QStringLiteral("admins/root-pw.gpg")));
+  QVERIFY(touch(QStringLiteral(".git/hidden.gpg")));
+
+  EntryRecord::seedStore(store.path());
+  QVERIFY(EntryRecord::known(root.filePath(QStringLiteral("top.gpg"))));
+  QVERIFY(
+      EntryRecord::known(root.filePath(QStringLiteral("admins/root-pw.gpg"))));
+  QVERIFY(
+      !EntryRecord::known(root.filePath(QStringLiteral(".git/hidden.gpg"))));
+
+  // A rename after the seed: new paths, and a second seed adds nothing.
+  QVERIFY(root.rename(QStringLiteral("admins"), QStringLiteral("admins.gpg")));
+  EntryRecord::seedStore(store.path());
+  const QString moved = root.filePath(QStringLiteral("admins.gpg/root-pw.gpg"));
+  QVERIFY(!EntryRecord::known(moved));
+
+  EntryRecord::remember({moved});
+  QVERIFY(EntryRecord::known(moved));
+  QVERIFY(root.mkpath(QStringLiteral("copied")));
+  QVERIFY(touch(QStringLiteral("copied/a.gpg")));
+  EntryRecord::remember({root.filePath(QStringLiteral("copied"))});
+  QVERIFY(EntryRecord::known(root.filePath(QStringLiteral("copied/a.gpg"))));
+
+  QFile record(EntryRecord::recordFile());
+  QVERIFY(record.open(QIODevice::ReadOnly));
+  const QByteArray bytes = record.readAll();
+  QVERIFY2(!bytes.contains("root-pw") && !bytes.contains("admins"),
+           "paths are kept hashed");
+  record.close();
+
+  // A record that cannot be read knows nothing: unknown is asked about.
+  QVERIFY(record.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  record.write("not json");
+  record.close();
+  QVERIFY(!EntryRecord::known(moved));
+  QVERIFY(QFile::remove(EntryRecord::recordFile()));
+}
+
+/**
+ * @brief A store root that is itself a link (a synced folder) is walked
+ *        where it points: its entries are seeded, not passed over (scan
+ *        finding ANT-2026-VO6BE4T0).
+ */
+void tst_gpgidgeneration::entryRecordSeedsAStoreRootThatIsALink() {
+#ifdef Q_OS_WIN
+  QSKIP("needs a symbolic link");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  QDir dir(tmp.path());
+  QVERIFY(dir.mkpath(QStringLiteral("real/web")));
+  {
+    QFile f(dir.filePath(QStringLiteral("real/web/site.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  const QString link = dir.filePath(QStringLiteral("store"));
+  QVERIFY(QFile::link(dir.filePath(QStringLiteral("real")), link));
+  EntryRecord::seedStore(link);
+  QVERIFY(EntryRecord::known(link + QStringLiteral("/web/site.gpg")));
+#endif
+}
+
+/**
+ * @brief A first seed that cannot take the record's lock is not retried
+ *        later in the run: a later seed could take entries a pull brought
+ *        in as saved. The store stays unseeded, so its entries are unknown
+ *        and an edit asks (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_gpgidgeneration::entryRecordDoesNotRetryAFailedSeed() {
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QDir root(store.path());
+  {
+    QFile f(root.filePath(QStringLiteral("old.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  QDir().mkpath(QFileInfo(EntryRecord::recordFile()).absolutePath());
+  {
+    QLockFile busy(EntryRecord::recordFile() + QStringLiteral(".lock"));
+    QVERIFY(busy.tryLock(0));
+    EntryRecord::seedStore(store.path());
+  }
+  // A pull brings an entry in; a later init() seeds again.
+  {
+    QFile f(root.filePath(QStringLiteral("pulled.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  EntryRecord::seedStore(store.path());
+  QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("pulled.gpg"))));
+  QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("old.gpg"))));
+}
+
 void tst_gpgidgeneration::parseIsStrict() {
   QString err;
   QCOMPARE(gen(GpgIdGeneration::parse("ALICE\nBOB\n")), 0);

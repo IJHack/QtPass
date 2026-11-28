@@ -38,6 +38,7 @@
 #include <QTreeView>
 #include <QtTest>
 
+#include "../../../src/entryrecord.h"
 #include "../../../src/enums.h"
 #include "../../../src/executor.h"
 #include "../../../src/gpgidsigner.h"
@@ -415,6 +416,8 @@ private Q_SLOTS:
   void imitatePass_moveFallsBackWhenGitNotConfigured();
   void imitatePass_usersDialogListsAndFilters();
   void imitatePass_multiRecipientReencryptChangesRecipients();
+  void imitatePass_editNamesWhoWouldGainTheEntry();
+  void imitatePass_editAsksForARenamedFolderWhateverItsIdsSay();
   void imitatePass_reencryptKeyListingWritesNoFile();
   void imitatePass_gitAttributesPinnedForStore();
   void imitatePass_gitInitPinsAttributes();
@@ -1945,6 +1948,189 @@ void tst_integration::imitatePass_usersDialogListsAndFilters() {
 
   filter->setText(QStringLiteral("QtPass"));
   QVERIFY2(list->count() >= 1, "a matching filter should show the key again");
+}
+
+/**
+ * @brief Before saving over an entry, the backend names who its folder's
+ *        list would add as a reader: nobody while the list is the one the
+ *        entry was written for, the second key once the list names it too
+ *        (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_integration::imitatePass_editNamesWhoWouldGainTheEntry() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const auto writeList = [&storeDir](const QString &body) {
+    QFile gpgId(QDir::cleanPath(storeDir.path() + "/.gpg-id"));
+    return gpgId.open(QIODevice::WriteOnly | QIODevice::Truncate |
+                      QIODevice::Text) &&
+           gpgId.write(body.toUtf8()) == body.toUtf8().size();
+  };
+  QVERIFY(writeList(m_keyFingerprint + "\n"));
+  ImitatePass pass;
+  {
+    AppSettings s = QtPassSettings::load();
+    pass.init(s);
+    pass.updateEnv();
+  }
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  QSignalSpy insertErrorSpy(&pass, &Pass::processErrorExit);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("secret\n"), false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+
+  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("entry")).names.isEmpty(),
+           "the list the entry was written for adds nobody");
+  QVERIFY(writeList(m_keyFingerprint + "\n" + m_keyFingerprint2 + "\n"));
+  const QStringList gain =
+      pass.readersAnEditWouldAdd(QStringLiteral("entry")).names;
+  QCOMPARE(gain.size(), 1);
+  QVERIFY2(gain.first().contains(QStringLiteral("QtPass Second Key")),
+           qPrintable(gain.join(',')));
+  QVERIFY2(
+      pass.readersAnEditWouldAdd(QStringLiteral("new-one")).names.isEmpty(),
+      "an entry not there yet is not judged");
+}
+
+/**
+ * @brief With signed lists, an entry whose folder was renamed past its own
+ *        signed list (which was deleted) falls back to the parent's list.
+ *        Even when the entry was also given a recipient ID for someone on
+ *        that list, as a pusher can write, the save is asked about: the path
+ *        was never saved from this device (scan finding ANT-2026-VO6BE4T0,
+ *        Henk's crafted case on #2382).
+ */
+void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey = m_keyFingerprint;
+    QtPassSettings::save(s);
+  }
+  const auto unsign = qScopeGuard([] {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  });
+  ImitatePass pass;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    pass.init(s);
+    pass.updateEnv();
+  }
+  QSignalSpy errors(&pass, &Pass::processErrorExit);
+  QSignalSpy critical(&pass, &Pass::critical);
+  const auto initAndWait = [&](const QString &folder,
+                               const QList<UserInfo> &users) {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(folder + QLatin1Char('/'), users);
+    return waitForSignal(endSpy, 60000) && critical.isEmpty();
+  };
+  QVERIFY2(initAndWait(storeDir.path(), {enabledUser(m_keyFingerprint),
+                                         enabledUser(m_keyFingerprint2)}),
+           qPrintable(critical.isEmpty() ? QStringLiteral("root list not saved")
+                                         : critical.last().at(1).toString()));
+  const QString admins =
+      QDir(storeDir.path()).filePath(QStringLiteral("admins"));
+  QVERIFY(QDir().mkpath(admins));
+  QVERIFY2(initAndWait(admins, {enabledUser(m_keyFingerprint)}),
+           qPrintable(critical.isEmpty()
+                          ? QStringLiteral("admins list not saved")
+                          : critical.last().at(1).toString()));
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("admins/root-pw"), QStringLiteral("secret\n"),
+              false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QVERIFY2(pass.readersAnEditWouldAdd(QStringLiteral("admins/root-pw"))
+               .names.isEmpty(),
+           "an entry saved here, under its own list, is not asked about");
+
+  // The push: the folder's signed list removed, the folder renamed, and the
+  // entry re-encrypted to both keys (it now names the second key, as an
+  // added recipient ID would).
+  QVERIFY(QFile::remove(QDir(admins).filePath(QStringLiteral(".gpg-id"))));
+  QFile::remove(QDir(admins).filePath(QStringLiteral(".gpg-id.sig")));
+  const QString renamed =
+      QDir(storeDir.path()).filePath(QStringLiteral("admins.gpg"));
+  QVERIFY(QDir().rename(admins, renamed));
+  const QString entry = QDir(renamed).filePath(QStringLiteral("root-pw.gpg"));
+  QString plain;
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("-q"),
+                   QStringLiteral("-d"), entry},
+                  QString(), &plain),
+           0);
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("--yes"),
+                   QStringLiteral("--trust-model"), QStringLiteral("always"),
+                   QStringLiteral("-e"), QStringLiteral("-r"), m_keyFingerprint,
+                   QStringLiteral("-r"), m_keyFingerprint2,
+                   QStringLiteral("-o"), entry},
+                  plain),
+           0);
+
+  const Pass::EditReaders gain =
+      pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/root-pw"));
+  QVERIFY2(gain.notSavedHere, qPrintable(gain.names.join(',')));
+  QVERIFY2(std::any_of(gain.names.cbegin(), gain.names.cend(),
+                       [](const QString &name) {
+                         return name.contains(
+                             QStringLiteral("QtPass Second Key"));
+                       }),
+           qPrintable(gain.names.join(',')));
+
+  // Checked only after the rename above, as a user would: the first check
+  // must not record what it finds. An entry saved from this device in a
+  // folder that takes the top list is recorded when written, not asked.
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("web")));
+  insertSpy.clear();
+  pass.Insert(QStringLiteral("web/site"), QStringLiteral("pw\n"), false);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QVERIFY(QFile::exists(QDir(storeDir.path()).filePath("web/site.gpg")));
+  QVERIFY2(
+      pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
+      "an entry saved from this device is not asked about");
+
+  // A device opening this store for the first time takes the entries it
+  // holds then as saved: an entry already there, in a folder that takes
+  // the top list, is not asked about. Opened as a copy at a path this run
+  // has not tried (EntryRecord seeds a store once per run), with its
+  // signed lists alongside, as a fresh clone would be.
+  QTemporaryDir clone;
+  QVERIFY(clone.isValid());
+  QDirIterator files(storeDir.path(), QDir::Files | QDir::Hidden,
+                     QDirIterator::Subdirectories);
+  while (files.hasNext()) {
+    const QString from = files.next();
+    const QString to =
+        QDir(clone.path())
+            .filePath(QDir(storeDir.path()).relativeFilePath(from));
+    QVERIFY(QDir().mkpath(QFileInfo(to).absolutePath()));
+    QVERIFY2(QFile::copy(from, to), qPrintable(from));
+  }
+  const QString old =
+      QDir(clone.path()).filePath(QStringLiteral("web/old.gpg"));
+  QCOMPARE(runGpg(m_gnupgHome.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("--yes"),
+                   QStringLiteral("--trust-model"), QStringLiteral("always"),
+                   QStringLiteral("-e"), QStringLiteral("-r"), m_keyFingerprint,
+                   QStringLiteral("-r"), m_keyFingerprint2,
+                   QStringLiteral("-o"), old},
+                  QStringLiteral("old\n")),
+           0);
+  QtPassSettings::setPassStore(clone.path());
+  ImitatePass reopened;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    reopened.init(s);
+    reopened.updateEnv();
+  }
+  QVERIFY2(
+      reopened.readersAnEditWouldAdd(QStringLiteral("web/old")).names.isEmpty(),
+      "an entry the store held when first opened is not asked about");
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {
