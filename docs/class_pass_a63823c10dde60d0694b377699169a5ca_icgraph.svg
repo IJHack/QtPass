@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="1880" data-view-height="316" data-section-id="dynsection-51">
+<svg id="graph" class="graph" data-view-width="1880" data-view-height="316" data-section-id="dynsection-58">
 <g id="viewport">
 <title>Pass::holdAutoPush</title>
 <!-- Node1 -->
@@ -95,37 +95,37 @@
 </a>
 </g>
 </g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
 <polygon fill="white" stroke="#666666" points="928.25,-125.38 833.5,-125.38 833.5,-104.62 928.25,-104.62 928.25,-125.38"/>
 <text xml:space="preserve" text-anchor="middle" x="880.88" y="-111.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::Init</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node11 -->
-<g id="edge24_Node000001_Node000011" class="edge">
-<title>Node1&#45;&gt;Node11</title>
-<g id="a_edge24_Node000001_Node000011"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node12 -->
+<g id="edge26_Node000001_Node000012" class="edge">
+<title>Node1&#45;&gt;Node12</title>
+<g id="a_edge26_Node000001_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1800.21,-214.35C1755.23,-158.02 1615.19,0 1459.75,0 1459.75,0 1459.75,0 1273,0 1138.37,0 1100.92,-8.07 975.5,-57 944.86,-68.95 913.13,-91.03 895.6,-104.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1797.4,-216.44 1806.33,-222.15 1802.91,-212.12 1797.4,-216.44"/>
 </a>
 </g>
 </g>
-<!-- Node15 -->
-<g id="Node000015" class="node">
-<title>Node15</title>
-<g id="a_Node000015"><a xlink:href="class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" target="_top" xlink:title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu...">
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" target="_top" xlink:title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu...">
 <polygon fill="white" stroke="#666666" points="1164.75,-277.38 975.5,-277.38 975.5,-256.62 1164.75,-256.62 1164.75,-277.38"/>
 <text xml:space="preserve" text-anchor="middle" x="1070.12" y="-263.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::startMovedReencrypts</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node15 -->
-<g id="edge25_Node000001_Node000015" class="edge">
-<title>Node1&#45;&gt;Node15</title>
-<g id="a_edge25_Node000001_Node000015"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node16 -->
+<g id="edge27_Node000001_Node000016" class="edge">
+<title>Node1&#45;&gt;Node16</title>
+<g id="a_edge27_Node000001_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1749.39,-236.92C1616.95,-242.79 1318.06,-256.05 1165.13,-262.83"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1749.19,-240.43 1759.02,-236.49 1748.88,-233.44 1749.19,-240.43"/>
 </a>
@@ -151,9 +151,9 @@
 </g>
 </g>
 <!-- Node4&#45;&gt;Node4 -->
-<g id="edge23_Node000004_Node000004" class="edge">
+<g id="edge25_Node000004_Node000004" class="edge">
 <title>Node4&#45;&gt;Node4</title>
-<g id="a_edge23_Node000004_Node000004"><a xlink:title=" ">
+<g id="a_edge25_Node000004_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1489.77,-187.14C1484.72,-191.1 1474.38,-193.75 1458.75,-193.75 1430.97,-193.75 1419.89,-185.37 1425.54,-176.16"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1493.14,-188.14 1491.67,-177.65 1486.28,-186.77 1493.14,-188.14"/>
 </a>
@@ -195,66 +195,57 @@
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node11 -->
-<g id="edge13_Node000005_Node000011" class="edge">
-<title>Node5&#45;&gt;Node11</title>
-<g id="a_edge13_Node000005_Node000011"><a xlink:title=" ">
+<!-- Node5&#45;&gt;Node12 -->
+<g id="edge15_Node000005_Node000012" class="edge">
+<title>Node5&#45;&gt;Node12</title>
+<g id="a_edge15_Node000005_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1189.02,-154.56C1129.27,-150.76 1047.2,-144.25 975.5,-134 960.07,-131.79 943.34,-128.65 928.36,-125.54"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1188.58,-158.04 1198.78,-155.17 1189.02,-151.05 1188.58,-158.04"/>
-</a>
-</g>
-</g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" target="_top" xlink:title="Re&#45;encrypt files in dir after the user agreed to it.">
-<polygon fill="white" stroke="#666666" points="1143.38,-86.38 996.88,-86.38 996.88,-65.62 1143.38,-65.62 1143.38,-86.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-72.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptAlso</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node12 -->
-<g id="edge14_Node000005_Node000012" class="edge">
-<title>Node5&#45;&gt;Node12</title>
-<g id="a_edge14_Node000005_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1248.51,-141.7C1227.28,-127.47 1195.25,-107.79 1164.75,-96 1155.29,-92.35 1145.03,-89.3 1134.87,-86.77"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1246.53,-144.59 1256.76,-147.34 1250.47,-138.8 1246.53,-144.59"/>
 </a>
 </g>
 </g>
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" target="_top" xlink:title="Re&#45;encrypt dir under settings, the current profile&#39;s.">
-<polygon fill="white" stroke="#666666" points="1143.38,-201.38 996.88,-201.38 996.88,-180.62 1143.38,-180.62 1143.38,-201.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-187.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptPath</text>
+<g id="a_Node000013"><a xlink:href="class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" target="_top" xlink:title="Re&#45;encrypt files in dir after the user agreed to it.">
+<polygon fill="white" stroke="#666666" points="1143.38,-86.38 996.88,-86.38 996.88,-65.62 1143.38,-65.62 1143.38,-86.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-72.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptAlso</text>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node13 -->
-<g id="edge15_Node000005_Node000013" class="edge">
+<g id="edge16_Node000005_Node000013" class="edge">
 <title>Node5&#45;&gt;Node13</title>
-<g id="a_edge15_Node000005_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1193.38,-171.62C1175.53,-174.45 1156.74,-177.43 1139.4,-180.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1193.83,-175.09 1203.16,-170.07 1192.73,-168.18 1193.83,-175.09"/>
+<g id="a_edge16_Node000005_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1248.51,-141.7C1227.28,-127.47 1195.25,-107.79 1164.75,-96 1155.29,-92.35 1145.03,-89.3 1134.87,-86.77"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1246.53,-144.59 1256.76,-147.34 1250.47,-138.8 1246.53,-144.59"/>
 </a>
 </g>
 </g>
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" target="_top" xlink:title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou...">
-<polygon fill="white" stroke="#666666" points="1159.12,-125.38 981.12,-125.38 981.12,-104.62 1159.12,-104.62 1159.12,-125.38"/>
-<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-111.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptWithoutGit</text>
+<g id="a_Node000014"><a xlink:href="class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" target="_top" xlink:title="Re&#45;encrypt dir under settings, the current profile&#39;s.">
+<polygon fill="white" stroke="#666666" points="1143.38,-201.38 996.88,-201.38 996.88,-180.62 1143.38,-180.62 1143.38,-201.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-187.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptPath</text>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node14 -->
-<g id="edge16_Node000005_Node000014" class="edge">
+<g id="edge17_Node000005_Node000014" class="edge">
 <title>Node5&#45;&gt;Node14</title>
-<g id="a_edge16_Node000005_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1212.45,-145.8C1183.22,-139.43 1148.59,-131.88 1120.93,-125.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1211.36,-149.15 1221.88,-147.86 1212.85,-142.31 1211.36,-149.15"/>
+<g id="a_edge17_Node000005_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1193.38,-171.62C1175.53,-174.45 1156.74,-177.43 1139.4,-180.18"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1193.83,-175.09 1203.16,-170.07 1192.73,-168.18 1193.83,-175.09"/>
+</a>
+</g>
+</g>
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a xlink:href="class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" target="_top" xlink:title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou...">
+<polygon fill="white" stroke="#666666" points="1159.12,-125.38 981.12,-125.38 981.12,-104.62 1159.12,-104.62 1159.12,-125.38"/>
+<text xml:space="preserve" text-anchor="middle" x="1070.12" y="-111.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::reencryptWithoutGit</text>
 </a>
 </g>
 </g>
@@ -262,6 +253,15 @@
 <g id="edge18_Node000005_Node000015" class="edge">
 <title>Node5&#45;&gt;Node15</title>
 <g id="a_edge18_Node000005_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1212.45,-145.8C1183.22,-139.43 1148.59,-131.88 1120.93,-125.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1211.36,-149.15 1221.88,-147.86 1212.85,-142.31 1211.36,-149.15"/>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node16 -->
+<g id="edge20_Node000005_Node000016" class="edge">
+<title>Node5&#45;&gt;Node16</title>
+<g id="a_edge20_Node000005_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1245.67,-175.91C1231.8,-184.89 1214.93,-196.45 1200.75,-208 1183.45,-222.09 1184.21,-232.08 1164.75,-243 1154.8,-248.58 1143.53,-252.89 1132.34,-256.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1247.34,-179 1253.89,-170.67 1243.57,-173.1 1247.34,-179"/>
 </a>
@@ -286,9 +286,9 @@
 </g>
 </g>
 <!-- Node7&#45;&gt;Node3 -->
-<g id="edge12_Node000007_Node000003" class="edge">
+<g id="edge14_Node000007_Node000003" class="edge">
 <title>Node7&#45;&gt;Node3</title>
-<g id="a_edge12_Node000007_Node000003"><a xlink:title=" ">
+<g id="a_edge14_Node000007_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M710.25,-188.88C732.96,-163.79 776.27,-120.12 822.25,-96 827.21,-93.4 1026.71,-38 1069.12,-38 1275,-38 1275,-38 1275,-38 1423,-38 1582.62,-139.55 1631.54,-173.26"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="707.88,-186.28 703.86,-196.08 713.11,-190.92 707.88,-186.28"/>
 </a>
@@ -357,6 +357,24 @@
 </a>
 </g>
 </g>
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" target="_top" xlink:title="Drives exportPublicKey(), which only a context menu reaches.">
+<polygon fill="white" stroke="#666666" points="169.75,-161.38 5.25,-161.38 5.25,-140.62 169.75,-140.62 169.75,-161.38"/>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-147.88" font-family="Helvetica,sans-Serif" font-size="10.00">MainWindow::tst_mainwindow</text>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node11 -->
+<g id="edge12_Node000009_Node000011" class="edge">
+<title>Node9&#45;&gt;Node11</title>
+<g id="a_edge12_Node000009_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M235.84,-194.04C201.84,-184.11 156.81,-170.96 125.52,-161.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="234.43,-197.28 245.01,-196.72 236.39,-190.56 234.43,-197.28"/>
+</a>
+</g>
+</g>
 <!-- Node10&#45;&gt;Node9 -->
 <g id="edge11_Node000010_Node000009" class="edge">
 <title>Node10&#45;&gt;Node9</title>
@@ -366,64 +384,73 @@
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node11 -->
-<g id="edge17_Node000014_Node000011" class="edge">
-<title>Node14&#45;&gt;Node11</title>
-<g id="a_edge17_Node000014_Node000011"><a xlink:title=" ">
+<!-- Node11&#45;&gt;Node11 -->
+<g id="edge13_Node000011_Node000011" class="edge">
+<title>Node11&#45;&gt;Node11</title>
+<g id="a_edge13_Node000011_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M122.19,-172.86C117.59,-176.7 106.03,-179.38 87.5,-179.38 53.62,-179.38 43.03,-170.43 55.74,-161.77"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="125.58,-172.01 119.65,-163.24 118.81,-173.8 125.58,-172.01"/>
+</a>
+</g>
+</g>
+<!-- Node15&#45;&gt;Node12 -->
+<g id="edge19_Node000015_Node000012" class="edge">
+<title>Node15&#45;&gt;Node12</title>
+<g id="a_edge19_Node000015_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M969.31,-115C955.13,-115 941.13,-115 928.63,-115"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="969.2,-118.5 979.2,-115 969.2,-111.5 969.2,-118.5"/>
 </a>
 </g>
 </g>
-<!-- Node15&#45;&gt;Node3 -->
-<g id="edge20_Node000015_Node000003" class="edge">
-<title>Node15&#45;&gt;Node3</title>
-<g id="a_edge20_Node000015_Node000003"><a xlink:title=" ">
+<!-- Node16&#45;&gt;Node3 -->
+<g id="edge22_Node000016_Node000003" class="edge">
+<title>Node16&#45;&gt;Node3</title>
+<g id="a_edge22_Node000016_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1146.54,-254.36C1164.3,-251.5 1183.18,-248.56 1200.75,-246 1348.64,-224.49 1386.43,-225.02 1534.25,-203 1550.79,-200.54 1568.65,-197.63 1585.16,-194.84"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1146.15,-250.88 1136.84,-255.93 1147.27,-257.79 1146.15,-250.88"/>
-</a>
-</g>
-</g>
-<!-- Node16 -->
-<g id="Node000016" class="node">
-<title>Node16</title>
-<g id="a_Node000016"><a xlink:href="class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" target="_top" xlink:title="Handle process completion.">
-<polygon fill="white" stroke="#666666" points="939.5,-296.38 822.25,-296.38 822.25,-275.62 939.5,-275.62 939.5,-296.38"/>
-<text xml:space="preserve" text-anchor="middle" x="880.88" y="-282.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::finished</text>
-</a>
-</g>
-</g>
-<!-- Node15&#45;&gt;Node16 -->
-<g id="edge19_Node000015_Node000016" class="edge">
-<title>Node15&#45;&gt;Node16</title>
-<g id="a_edge19_Node000015_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M963.96,-277.67C955.73,-278.51 947.63,-279.33 939.91,-280.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="964.12,-281.17 973.72,-276.68 963.42,-274.21 964.12,-281.17"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" target="_top" xlink:title="Move password file.">
+<g id="a_Node000017"><a xlink:href="class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" target="_top" xlink:title="Handle process completion.">
+<polygon fill="white" stroke="#666666" points="939.5,-296.38 822.25,-296.38 822.25,-275.62 939.5,-275.62 939.5,-296.38"/>
+<text xml:space="preserve" text-anchor="middle" x="880.88" y="-282.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::finished</text>
+</a>
+</g>
+</g>
+<!-- Node16&#45;&gt;Node17 -->
+<g id="edge21_Node000016_Node000017" class="edge">
+<title>Node16&#45;&gt;Node17</title>
+<g id="a_edge21_Node000016_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M963.96,-277.67C955.73,-278.51 947.63,-279.33 939.91,-280.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="964.12,-281.17 973.72,-276.68 963.42,-274.21 964.12,-281.17"/>
+</a>
+</g>
+</g>
+<!-- Node18 -->
+<g id="Node000018" class="node">
+<title>Node18</title>
+<g id="a_Node000018"><a xlink:href="class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" target="_top" xlink:title="Move password file.">
 <polygon fill="white" stroke="#666666" points="933.88,-257.38 827.88,-257.38 827.88,-236.62 933.88,-236.62 933.88,-257.38"/>
 <text xml:space="preserve" text-anchor="middle" x="880.88" y="-243.88" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::Move</text>
 </a>
 </g>
 </g>
-<!-- Node15&#45;&gt;Node17 -->
-<g id="edge21_Node000015_Node000017" class="edge">
-<title>Node15&#45;&gt;Node17</title>
-<g id="a_edge21_Node000015_Node000017"><a xlink:title=" ">
+<!-- Node16&#45;&gt;Node18 -->
+<g id="edge23_Node000016_Node000018" class="edge">
+<title>Node16&#45;&gt;Node18</title>
+<g id="a_edge23_Node000016_Node000018"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M964.05,-255.78C953.8,-254.68 943.74,-253.61 934.36,-252.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="963.41,-259.23 973.72,-256.81 964.15,-252.27 963.41,-259.23"/>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node7 -->
-<g id="edge22_Node000017_Node000007" class="edge">
-<title>Node17&#45;&gt;Node7</title>
-<g id="a_edge22_Node000017_Node000007"><a xlink:title=" ">
+<!-- Node18&#45;&gt;Node7 -->
+<g id="edge24_Node000018_Node000007" class="edge">
+<title>Node18&#45;&gt;Node7</title>
+<g id="a_edge24_Node000018_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M816.9,-233.8C793.72,-228.95 767.74,-223.5 745.64,-218.87"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="816.04,-237.2 826.55,-235.83 817.48,-230.35 816.04,-237.2"/>
 </a>

@@ -228,9 +228,9 @@
 </g>
 </g>
 <!-- Node12&#45;&gt;Node12 -->
-<g id="edge16_Node000012_Node000012" class="edge">
+<g id="edge18_Node000012_Node000012" class="edge">
 <title>Node12&#45;&gt;Node12</title>
-<g id="a_edge16_Node000012_Node000012"><a xlink:title=" ">
+<g id="a_edge18_Node000012_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M218.39,-60.15C207.5,-68.81 216.58,-77.75 245.62,-77.75 261.51,-77.75 271.42,-75.08 275.36,-71.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="278.81,-70.61 273.19,-61.62 271.98,-72.15 278.81,-70.61"/>
 </a>
@@ -239,9 +239,9 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="gpgkeystate_8cpp.html#ab1cf61cd18b2400baaea7e88b55651dd" target="_top" xlink:title="Classify a record of a gpg colon listing by its first field.">
-<polygon fill="white" stroke="#666666" points="457.88,-59.75 371.38,-59.75 371.38,-39 457.88,-39 457.88,-59.75"/>
-<text xml:space="preserve" text-anchor="middle" x="414.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">classifyRecord</text>
+<g id="a_Node000013"><a xlink:href="gpgkeystate_8cpp.html#a44594efe019afc209d91388e4125896e" target="_top" xlink:title="The primary fingerprints of every key block in output that holds key, as its primary key or as a subk...">
+<polygon fill="white" stroke="#666666" points="457.12,-59.75 372.12,-59.75 372.12,-39 457.12,-39 457.12,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="414.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">blocksHolding</text>
 </a>
 </g>
 </g>
@@ -249,26 +249,8 @@
 <g id="edge13_Node000012_Node000013" class="edge">
 <title>Node12&#45;&gt;Node13</title>
 <g id="a_edge13_Node000012_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M305.03,-49.38C322.86,-49.38 342.36,-49.38 359.86,-49.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="359.52,-52.88 369.52,-49.38 359.52,-45.88 359.52,-52.88"/>
-</a>
-</g>
-</g>
-<!-- Node14 -->
-<g id="Node000014" class="node">
-<title>Node14</title>
-<g id="a_Node000014"><a xlink:href="class_util.html#aced819d4368806d046f0dc24a91843f7" target="_top" xlink:title="Returns a regex to match newline characters.">
-<polygon fill="white" stroke="#666666" points="472.5,-20.75 356.75,-20.75 356.75,0 472.5,0 472.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="414.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::newLinesRegex</text>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node14 -->
-<g id="edge15_Node000012_Node000014" class="edge">
-<title>Node12&#45;&gt;Node14</title>
-<g id="a_edge15_Node000012_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M293.14,-38.51C312.61,-33.97 335.43,-28.64 355.94,-23.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="356.65,-27.27 365.59,-21.59 355.06,-20.46 356.65,-27.27"/>
+<path fill="none" stroke="#63b8ff" d="M305.03,-49.38C323.09,-49.38 342.87,-49.38 360.54,-49.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="360.3,-52.88 370.3,-49.38 360.3,-45.88 360.3,-52.88"/>
 </a>
 </g>
 </g>
@@ -278,6 +260,51 @@
 <g id="a_edge14_Node000013_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M387.51,-60.15C376.67,-68.81 385.71,-77.75 414.62,-77.75 430.44,-77.75 440.31,-75.08 444.23,-71.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="447.68,-70.61 442.07,-61.62 440.85,-72.15 447.68,-70.61"/>
+</a>
+</g>
+</g>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="gpgkeystate_8cpp.html#ab1cf61cd18b2400baaea7e88b55651dd" target="_top" xlink:title="Classify a record of a gpg colon listing by its first field.">
+<polygon fill="white" stroke="#666666" points="626.12,-59.75 539.62,-59.75 539.62,-39 626.12,-39 626.12,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="582.88" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">classifyRecord</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge15_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge15_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M457.58,-49.38C478.97,-49.38 505.24,-49.38 528.1,-49.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="527.84,-52.88 537.84,-49.38 527.84,-45.88 527.84,-52.88"/>
+</a>
+</g>
+</g>
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a xlink:href="class_util.html#aced819d4368806d046f0dc24a91843f7" target="_top" xlink:title="Returns a regex to match newline characters.">
+<polygon fill="white" stroke="#666666" points="640.75,-20.75 525,-20.75 525,0 640.75,0 640.75,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="582.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::newLinesRegex</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node15 -->
+<g id="edge17_Node000013_Node000015" class="edge">
+<title>Node13&#45;&gt;Node15</title>
+<g id="a_edge17_Node000013_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M457.58,-39.53C477.81,-34.79 502.4,-29.02 524.34,-23.87"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="525.13,-27.28 534.07,-21.59 523.54,-20.47 525.13,-27.28"/>
+</a>
+</g>
+</g>
+<!-- Node14&#45;&gt;Node14 -->
+<g id="edge16_Node000014_Node000014" class="edge">
+<title>Node14&#45;&gt;Node14</title>
+<g id="a_edge16_Node000014_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M555.76,-60.15C544.92,-68.81 553.96,-77.75 582.88,-77.75 598.69,-77.75 608.56,-75.08 612.48,-71.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="615.93,-70.61 610.32,-61.62 609.1,-72.15 615.93,-70.61"/>
 </a>
 </g>
 </g>

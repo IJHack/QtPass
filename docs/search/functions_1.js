@@ -7,12 +7,13 @@ var searchData=
   ['becomeprimary_4',['becomePrimary',['../class_single_application.html#a6bf78ae9ee5bbbb21e68e5f14d3ca543',1,'SingleApplication']]],
   ['beforeexecute_5',['beforeExecute',['../class_imitate_pass.html#afea4899feebac58489e710f4f8eba501',1,'ImitatePass::beforeExecute()'],['../class_pass.html#a0a580982bcc672c58aad1289d05c4951',1,'Pass::beforeExecute()']]],
   ['beginsearch_6',['beginSearch',['../class_grep_search_controller.html#a29e521fc2b0158dcac3c7cbdb00696fb',1,'GrepSearchController']]],
-  ['boundedfordisplay_7',['boundedForDisplay',['../class_file_content.html#a2afdde46ca2b092bbd613219f37fd400',1,'FileContent']]],
-  ['boundedrandom_8',['boundedRandom',['../class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b',1,'Pass']]],
-  ['boundspaceruns_9',['boundSpaceRuns',['../class_util.html#a57fa6e612f022589f609d8b463111a48',1,'Util']]],
-  ['boundtoitsfolder_10',['boundToItsFolder',['../class_gpg_id_generation.html#a94e96377e9735f5e01b56a7703827095',1,'GpgIdGeneration']]],
-  ['browsercontextmenu_11',['browserContextMenu',['../class_main_window.html#aa24503cb5aa74e6f7153d6b9c941457d',1,'MainWindow']]],
-  ['buildclipboardmimedata_12',['buildClipboardMimeData',['../clipboardmanager_8cpp.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp'],['../clipboardmanager_8h.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp']]],
-  ['buildusertext_13',['buildUserText',['../class_users_dialog.html#a7c4ef95e4ab5bfd72e93f5dbcf1be189',1,'UsersDialog']]],
-  ['buttonclicked_14',['buttonClicked',['../class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc',1,'QPushButtonAsQRCode::buttonClicked()'],['../class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122',1,'QPushButtonShowPassword::buttonClicked()'],['../class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02',1,'QPushButtonWithClipboard::buttonClicked()']]]
+  ['blocksholding_7',['blocksHolding',['../gpgkeystate_8cpp.html#a44594efe019afc209d91388e4125896e',1,'blocksHolding(const QString &amp;output, const QString &amp;key) -&gt; QStringList:&#160;gpgkeystate.cpp'],['../gpgkeystate_8h.html#af4894afc7a22e656e1cf41f7a2b5835c',1,'blocksHolding(const QString &amp;output, const QString &amp;key):&#160;gpgkeystate.cpp']]],
+  ['boundedfordisplay_8',['boundedForDisplay',['../class_file_content.html#a2afdde46ca2b092bbd613219f37fd400',1,'FileContent']]],
+  ['boundedrandom_9',['boundedRandom',['../class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b',1,'Pass']]],
+  ['boundspaceruns_10',['boundSpaceRuns',['../class_util.html#a57fa6e612f022589f609d8b463111a48',1,'Util']]],
+  ['boundtoitsfolder_11',['boundToItsFolder',['../class_gpg_id_generation.html#a94e96377e9735f5e01b56a7703827095',1,'GpgIdGeneration']]],
+  ['browsercontextmenu_12',['browserContextMenu',['../class_main_window.html#aa24503cb5aa74e6f7153d6b9c941457d',1,'MainWindow']]],
+  ['buildclipboardmimedata_13',['buildClipboardMimeData',['../clipboardmanager_8cpp.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp'],['../clipboardmanager_8h.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp']]],
+  ['buildusertext_14',['buildUserText',['../class_users_dialog.html#a7c4ef95e4ab5bfd72e93f5dbcf1be189',1,'UsersDialog']]],
+  ['buttonclicked_15',['buttonClicked',['../class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc',1,'QPushButtonAsQRCode::buttonClicked()'],['../class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122',1,'QPushButtonShowPassword::buttonClicked()'],['../class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02',1,'QPushButtonWithClipboard::buttonClicked()']]]
 ];

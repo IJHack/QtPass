@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="893" data-view-height="224" data-section-id="dynsection-28">
+<svg id="graph" class="graph" data-view-width="893" data-view-height="224" data-section-id="dynsection-32">
 <g id="viewport">
 <title>Pass::finishedRemove</title>
 <!-- Node1 -->
@@ -78,49 +78,31 @@
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="class_pass.html#a57b61261a84b79bb73b209b3511a87ff" target="_top" xlink:title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW.">
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="class_pass.html#a57b61261a84b79bb73b209b3511a87ff" target="_top" xlink:title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW.">
 <polygon fill="white" stroke="#666666" points="725.88,-110.12 581.62,-110.12 581.62,-76.62 725.88,-76.62 725.88,-110.12"/>
 <text xml:space="preserve" text-anchor="start" x="589.62" y="-96.62" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::emitProcessFinished</text>
 <text xml:space="preserve" text-anchor="middle" x="653.75" y="-83.88" font-family="Helvetica,sans-Serif" font-size="10.00">Signal</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node6 -->
-<g id="edge7_Node000001_Node000006" class="edge">
-<title>Node1&#45;&gt;Node6</title>
-<g id="a_edge7_Node000001_Node000006"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node7 -->
+<g id="edge9_Node000001_Node000007" class="edge">
+<title>Node1&#45;&gt;Node7</title>
+<g id="a_edge9_Node000001_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M750.68,-80.22C742.62,-81.33 734.42,-82.45 726.36,-83.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="751.01,-83.71 760.44,-78.88 750.06,-76.78 751.01,-83.71"/>
-</a>
-</g>
-</g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class_real_pass.html#a014fcc263c7f47c2ee0163d84b7a3dd7" target="_top" xlink:title="Judge a queued linked&#45;folder removal commit by what is left staged in the store it ran in: pass git e...">
-<polygon fill="white" stroke="#666666" points="545.25,-42.75 394.25,-42.75 394.25,-22 545.25,-22 545.25,-42.75"/>
-<text xml:space="preserve" text-anchor="middle" x="469.75" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::finishLinkCommit</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node12 -->
-<g id="edge14_Node000001_Node000012" class="edge">
-<title>Node1&#45;&gt;Node12</title>
-<g id="a_edge14_Node000001_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M750.81,-62.63C691.09,-56.18 606.32,-47.02 545.71,-40.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="750.21,-66.09 760.53,-63.68 750.96,-59.13 750.21,-66.09"/>
 </a>
 </g>
 </g>
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c" target="_top" xlink:title="Remove an entry or folder with pass rm.">
-<polygon fill="white" stroke="#666666" points="706.75,-20.75 600.75,-20.75 600.75,0 706.75,0 706.75,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="653.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Remove</text>
+<g id="a_Node000013"><a xlink:href="class_real_pass.html#a014fcc263c7f47c2ee0163d84b7a3dd7" target="_top" xlink:title="Judge a queued linked&#45;folder removal commit by what is left staged in the store it ran in: pass git e...">
+<polygon fill="white" stroke="#666666" points="545.25,-42.75 394.25,-42.75 394.25,-22 545.25,-22 545.25,-42.75"/>
+<text xml:space="preserve" text-anchor="middle" x="469.75" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::finishLinkCommit</text>
 </a>
 </g>
 </g>
@@ -128,6 +110,24 @@
 <g id="edge16_Node000001_Node000013" class="edge">
 <title>Node1&#45;&gt;Node13</title>
 <g id="a_edge16_Node000001_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M750.81,-62.63C691.09,-56.18 606.32,-47.02 545.71,-40.47"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="750.21,-66.09 760.53,-63.68 750.96,-59.13 750.21,-66.09"/>
+</a>
+</g>
+</g>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c" target="_top" xlink:title="Remove an entry or folder with pass rm.">
+<polygon fill="white" stroke="#666666" points="706.75,-20.75 600.75,-20.75 600.75,0 706.75,0 706.75,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="653.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Remove</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node14 -->
+<g id="edge18_Node000001_Node000014" class="edge">
+<title>Node1&#45;&gt;Node14</title>
+<g id="a_edge18_Node000001_Node000014"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M783.95,-55.61C766.4,-48.98 745.33,-41.14 726.25,-34.38 713.66,-29.91 699.76,-25.19 687.58,-21.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="782.37,-58.76 792.96,-59.03 784.85,-52.21 782.37,-58.76"/>
 </a>
@@ -196,6 +196,24 @@
 </a>
 </g>
 </g>
+<!-- Node6 -->
+<g id="Node000006" class="node">
+<title>Node6</title>
+<g id="a_Node000006"><a xlink:href="class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" target="_top" xlink:title="Drives exportPublicKey(), which only a context menu reaches.">
+<polygon fill="white" stroke="#666666" points="169.75,-140.75 5.25,-140.75 5.25,-120 169.75,-120 169.75,-140.75"/>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-127.25" font-family="Helvetica,sans-Serif" font-size="10.00">MainWindow::tst_mainwindow</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node6 -->
+<g id="edge7_Node000004_Node000006" class="edge">
+<title>Node4&#45;&gt;Node6</title>
+<g id="a_edge7_Node000004_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M232.7,-173.52C225.41,-171.49 218.01,-169.4 211,-167.38 181.44,-158.84 148.01,-148.71 123.55,-141.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="231.59,-176.85 242.16,-176.14 233.46,-170.1 231.59,-176.85"/>
+</a>
+</g>
+</g>
 <!-- Node5&#45;&gt;Node4 -->
 <g id="edge6_Node000005_Node000004" class="edge">
 <title>Node5&#45;&gt;Node4</title>
@@ -205,109 +223,118 @@
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" target="_top" xlink:title="Handle process completion.">
-<polygon fill="white" stroke="#666666" points="510.75,-118.75 428.75,-118.75 428.75,-98 510.75,-98 510.75,-118.75"/>
-<text xml:space="preserve" text-anchor="middle" x="469.75" y="-105.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::finished</text>
-</a>
-</g>
-</g>
-<!-- Node6&#45;&gt;Node7 -->
-<g id="edge8_Node000006_Node000007" class="edge">
-<title>Node6&#45;&gt;Node7</title>
-<g id="a_edge8_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M570.07,-100.19C549.64,-101.87 528.64,-103.6 511.24,-105.04"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="570.15,-103.69 579.83,-99.38 569.58,-96.72 570.15,-103.69"/>
+<!-- Node6&#45;&gt;Node6 -->
+<g id="edge8_Node000006_Node000006" class="edge">
+<title>Node6&#45;&gt;Node6</title>
+<g id="a_edge8_Node000006_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M122.19,-152.24C117.59,-156.08 106.03,-158.75 87.5,-158.75 53.62,-158.75 43.03,-149.81 55.74,-141.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="125.58,-151.39 119.65,-142.61 118.81,-153.17 125.58,-151.39"/>
 </a>
 </g>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" target="_top" xlink:title="Handle process completion.">
-<polygon fill="white" stroke="#666666" points="343.25,-119.75 226,-119.75 226,-99 343.25,-99 343.25,-119.75"/>
-<text xml:space="preserve" text-anchor="middle" x="284.62" y="-106.25" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::finished</text>
+<g id="a_Node000008"><a xlink:href="class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" target="_top" xlink:title="Handle process completion.">
+<polygon fill="white" stroke="#666666" points="510.75,-118.75 428.75,-118.75 428.75,-98 510.75,-98 510.75,-118.75"/>
+<text xml:space="preserve" text-anchor="middle" x="469.75" y="-105.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::finished</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node8 -->
-<g id="edge9_Node000007_Node000008" class="edge">
+<g id="edge10_Node000007_Node000008" class="edge">
 <title>Node7&#45;&gt;Node8</title>
-<g id="a_edge9_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M417.31,-108.66C394.32,-108.78 367.13,-108.93 343.44,-109.06"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="417.07,-112.16 427.05,-108.6 417.03,-105.16 417.07,-112.16"/>
+<g id="a_edge10_Node000007_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M570.07,-100.19C549.64,-101.87 528.64,-103.6 511.24,-105.04"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="570.15,-103.69 579.83,-99.38 569.58,-96.72 570.15,-103.69"/>
 </a>
 </g>
 </g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" target="_top" xlink:title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i...">
-<polygon fill="white" stroke="#666666" points="336.5,-41.75 232.75,-41.75 232.75,-21 336.5,-21 336.5,-41.75"/>
-<text xml:space="preserve" text-anchor="middle" x="284.62" y="-28.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::finished</text>
+<g id="a_Node000009"><a xlink:href="class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" target="_top" xlink:title="Handle process completion.">
+<polygon fill="white" stroke="#666666" points="343.25,-119.75 226,-119.75 226,-99 343.25,-99 343.25,-119.75"/>
+<text xml:space="preserve" text-anchor="middle" x="284.62" y="-106.25" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::finished</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node9 -->
-<g id="edge10_Node000007_Node000009" class="edge">
-<title>Node7&#45;&gt;Node9</title>
-<g id="a_edge10_Node000007_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M440.99,-92C419.08,-79.59 387.45,-62.78 358.25,-51.38 349.48,-47.95 339.9,-44.87 330.65,-42.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="439.18,-95 449.6,-96.95 442.67,-88.93 439.18,-95"/>
+<!-- Node8&#45;&gt;Node9 -->
+<g id="edge11_Node000008_Node000009" class="edge">
+<title>Node8&#45;&gt;Node9</title>
+<g id="a_edge11_Node000008_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M417.31,-108.66C394.32,-108.78 367.13,-108.93 343.44,-109.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="417.07,-112.16 427.05,-108.6 417.03,-105.16 417.07,-112.16"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
-<polygon fill="white" stroke="#666666" points="332,-158.75 237.25,-158.75 237.25,-138 332,-138 332,-158.75"/>
-<text xml:space="preserve" text-anchor="middle" x="284.62" y="-145.25" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::Init</text>
+<g id="a_Node000010"><a xlink:href="class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" target="_top" xlink:title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i...">
+<polygon fill="white" stroke="#666666" points="336.5,-41.75 232.75,-41.75 232.75,-21 336.5,-21 336.5,-41.75"/>
+<text xml:space="preserve" text-anchor="middle" x="284.62" y="-28.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::finished</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node10 -->
-<g id="edge11_Node000007_Node000010" class="edge">
-<title>Node7&#45;&gt;Node10</title>
-<g id="a_edge11_Node000007_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M417.48,-119.57C390.72,-125.42 358.22,-132.52 332.18,-138.2"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="418.06,-123.03 427.08,-117.48 416.57,-116.19 418.06,-123.03"/>
+<!-- Node8&#45;&gt;Node10 -->
+<g id="edge12_Node000008_Node000010" class="edge">
+<title>Node8&#45;&gt;Node10</title>
+<g id="a_edge12_Node000008_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M440.99,-92C419.08,-79.59 387.45,-62.78 358.25,-51.38 349.48,-47.95 339.9,-44.87 330.65,-42.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="439.18,-95 449.6,-96.95 442.67,-88.93 439.18,-95"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" target="_top" xlink:title="Construct a Pass instance.">
+<g id="a_Node000011"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
+<polygon fill="white" stroke="#666666" points="332,-158.75 237.25,-158.75 237.25,-138 332,-138 332,-158.75"/>
+<text xml:space="preserve" text-anchor="middle" x="284.62" y="-145.25" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::Init</text>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node11 -->
+<g id="edge13_Node000008_Node000011" class="edge">
+<title>Node8&#45;&gt;Node11</title>
+<g id="a_edge13_Node000008_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M417.48,-119.57C390.72,-125.42 358.22,-132.52 332.18,-138.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="418.06,-123.03 427.08,-117.48 416.57,-116.19 418.06,-123.03"/>
+</a>
+</g>
+</g>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" target="_top" xlink:title="Construct a Pass instance.">
 <polygon fill="white" stroke="#666666" points="317.38,-80.75 251.88,-80.75 251.88,-60 317.38,-60 317.38,-80.75"/>
 <text xml:space="preserve" text-anchor="middle" x="284.62" y="-67.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::Pass</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node11 -->
-<g id="edge12_Node000007_Node000011" class="edge">
-<title>Node7&#45;&gt;Node11</title>
-<g id="a_edge12_Node000007_Node000011"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node12 -->
+<g id="edge14_Node000008_Node000012" class="edge">
+<title>Node8&#45;&gt;Node12</title>
+<g id="a_edge14_Node000008_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M417.62,-97.77C385.63,-91.13 345.39,-82.78 317.8,-77.05"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="416.58,-101.12 427.08,-99.73 418,-94.27 416.58,-101.12"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node6 -->
-<g id="edge13_Node000011_Node000006" class="edge">
-<title>Node11&#45;&gt;Node6</title>
-<g id="a_edge13_Node000011_Node000006"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node7 -->
+<g id="edge15_Node000012_Node000007" class="edge">
+<title>Node12&#45;&gt;Node7</title>
+<g id="a_edge15_Node000012_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M329.12,-73.1C391.39,-77 506.7,-84.22 581.53,-88.91"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="329.47,-69.62 319.27,-72.48 329.03,-76.6 329.47,-69.62"/>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node9 -->
-<g id="edge15_Node000012_Node000009" class="edge">
-<title>Node12&#45;&gt;Node9</title>
-<g id="a_edge15_Node000012_Node000009"><a xlink:title=" ">
+<!-- Node13&#45;&gt;Node10 -->
+<g id="edge17_Node000013_Node000010" class="edge">
+<title>Node13&#45;&gt;Node10</title>
+<g id="a_edge17_Node000013_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M382.67,-31.9C367.02,-31.82 351.15,-31.73 336.91,-31.66"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="382.47,-35.4 392.49,-31.96 382.51,-28.4 382.47,-35.4"/>
 </a>

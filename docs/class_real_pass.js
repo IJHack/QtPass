@@ -20,6 +20,7 @@ var class_real_pass =
     [ "Init", "class_real_pass.html#a12a7e631a5040eee70da06585fe047ba", null ],
     [ "Insert", "class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830", null ],
     [ "insertWritten", "class_real_pass.html#ae83239077615fed7e3cd5fccfad9336a", null ],
+    [ "listLinesUnder", "class_real_pass.html#ac529c24c10f386ba45af0896eaebf6f1", null ],
     [ "listSigner", "class_real_pass.html#af4b087c502643f89c605c2c80e172cda", null ],
     [ "Move", "class_real_pass.html#acbbb510bd58cdceae53d34985453fc83", null ],
     [ "onDequeuing", "class_real_pass.html#a6d7163b691663d92f31ca20886f9979f", null ],

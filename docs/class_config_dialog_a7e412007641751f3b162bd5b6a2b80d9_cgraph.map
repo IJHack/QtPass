@@ -17,15 +17,15 @@
 <area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="374,202,431,232,498,263,523,273,518,274,496,268,428,237,375,207"/>
 <area shape="rect" id="Node000011" href="$class_config_dialog.html#a8a0804534596a8293402575b60bf1fcf" title="Resolve every profile&#39;s store and fingerprints once." alt="" coords="501,348,701,376"/>
 <area shape="poly" id="edge12_Node000004_Node000011" title=" " alt="" coords="365,202,421,256,458,287,498,316,547,342,542,342,496,320,455,291,418,260,364,207"/>
-<area shape="rect" id="Node000033" href="$class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" title=" " alt="" coords="508,57,694,102"/>
-<area shape="poly" id="edge37_Node000004_Node000033" title=" " alt="" coords="374,173,429,143,496,111,516,106,511,109,498,116,432,148,378,178"/>
+<area shape="rect" id="Node000034" href="$class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" title=" " alt="" coords="508,57,694,102"/>
+<area shape="poly" id="edge39_Node000004_Node000034" title=" " alt="" coords="374,173,429,143,496,111,516,106,511,109,498,116,432,148,378,178"/>
 <area shape="rect" id="Node000007" href="$class_config_dialog.html#a10a27a2854432e9294934b0ebcb76146" title="Whether a signing&#45;key setting holds only full key fingerprints (40 or 64 hexadecimal characters each,..." alt="" coords="753,125,970,153"/>
 <area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="695,137,740,138,735,140,697,142"/>
 <area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="662,276,704,263,795,232,791,234,706,268,664,281"/>
 <area shape="rect" id="Node000010" href="$struct_config_dialog_1_1_profile_problems.html#a6125c12355bc1a1033f9addc61f0ba68" title="The first complaint, for a tooltip on the profile&#39;s row." alt="" coords="754,264,969,308"/>
 <area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="705,287,741,288,736,290,706,292"/>
 <area shape="rect" id="Node000012" href="$class_profile_init.html#aa5826d5206206e64edd2fce29d06b2af" title="The environment QtPass runs gpg in outside the active store&#39;s backend: the system&#39;s,..." alt="" coords="762,332,961,360"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="701,353,750,352,744,353,702,358"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="701,353,749,352,744,353,702,358"/>
 <area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="784,384,939,412"/>
 <area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="702,373,772,385,766,385,702,378"/>
 <area shape="rect" id="Node000019" href="$class_config_dialog.html#a66b11d5043653178859712ebede770e1" title="One profile&#39;s signing keys as signers: each key as written, plus the primary fingerprint gpg gives fo..." alt="" coords="770,461,953,489"/>
@@ -33,13 +33,13 @@
 <area shape="rect" id="Node000014" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1018,289,1220,317"/>
 <area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="928,381,969,369,1025,346,1074,325,1079,323,1027,351,971,374,930,386"/>
 <area shape="rect" id="Node000016" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="1051,376,1186,420"/>
-<area shape="poly" id="edge17_Node000013_Node000016" title=" " alt="" coords="939,395,1038,397,1033,398,939,400"/>
+<area shape="poly" id="edge17_Node000013_Node000016" title=" " alt="" coords="939,395,1038,397,1033,398,940,400"/>
 <area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1268,272,1491,300"/>
 <area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="1220,294,1255,294,1250,295,1221,299"/>
-<area shape="rect" id="Node000017" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1282,324,1477,368"/>
-<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="1186,382,1264,369,1270,368,1188,387"/>
-<area shape="rect" id="Node000018" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1277,393,1482,438"/>
-<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="1187,400,1264,407,1259,408,1187,405"/>
+<area shape="rect" id="Node000017" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1282,393,1477,438"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="1187,400,1270,408,1264,408,1187,405"/>
+<area shape="rect" id="Node000018" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1277,324,1482,368"/>
+<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="1186,382,1264,369,1259,370,1188,387"/>
 <area shape="rect" id="Node000020" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="1023,461,1215,489"/>
 <area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="954,473,1010,475,1005,475,954,478"/>
 <area shape="rect" id="Node000030" href="$gpgkeystate_8cpp.html#a1d543e1b773901266ef423cfb0204b68" title="The primary key fingerprint of the key that key names." alt="" coords="1040,537,1198,565"/>
@@ -63,12 +63,15 @@
 <area shape="rect" id="Node000028" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="2011,469,2215,497"/>
 <area shape="poly" id="edge29_Node000025_Node000028" title=" " alt="" coords="1936,518,2026,501,2032,501,1936,523"/>
 <area shape="poly" id="edge31_Node000029_Node000024" title=" " alt="" coords="1956,450,2006,440,2012,439,1957,456"/>
-<area shape="poly" id="edge36_Node000030_Node000030" title=" " alt="" coords="1075,536,1068,528,1074,519,1091,513,1119,511,1149,513,1167,522,1161,522,1148,518,1119,516,1092,518,1077,523,1073,528,1080,538"/>
-<area shape="rect" id="Node000031" href="$gpgkeystate_8cpp.html#ab1cf61cd18b2400baaea7e88b55651dd" title="Classify a record of a gpg colon listing by its first field." alt="" coords="1322,537,1437,565"/>
-<area shape="poly" id="edge33_Node000030_Node000031" title=" " alt="" coords="1198,549,1309,551,1304,551,1198,554"/>
-<area shape="rect" id="Node000032" href="$class_util.html#aced819d4368806d046f0dc24a91843f7" title="Returns a regex to match newline characters." alt="" coords="1302,589,1457,617"/>
-<area shape="poly" id="edge35_Node000030_Node000032" title=" " alt="" coords="1192,563,1294,586,1289,585,1192,568"/>
+<area shape="poly" id="edge38_Node000030_Node000030" title=" " alt="" coords="1075,536,1068,528,1074,519,1091,513,1119,511,1149,513,1167,522,1161,522,1148,518,1119,516,1092,518,1077,523,1073,528,1080,538"/>
+<area shape="rect" id="Node000031" href="$gpgkeystate_8cpp.html#a44594efe019afc209d91388e4125896e" title="The primary fingerprints of every key block in output that holds key, as its primary key or as a subk..." alt="" coords="1323,537,1436,565"/>
+<area shape="poly" id="edge33_Node000030_Node000031" title=" " alt="" coords="1198,549,1310,551,1305,551,1198,554"/>
 <area shape="poly" id="edge34_Node000031_Node000031" title=" " alt="" coords="1336,536,1329,528,1335,519,1352,513,1380,511,1409,513,1427,522,1422,522,1408,518,1380,516,1353,518,1338,523,1335,528,1341,538"/>
-<area shape="rect" id="Node000034" href="$class_util.html#a158b1927cee3cffacaec8d583fbf72ad" title="The repository above store that pass itself would commit to, if any." alt="" coords="758,65,965,93"/>
-<area shape="poly" id="edge38_Node000033_Node000034" title=" " alt="" coords="694,77,745,78,740,80,696,82"/>
+<area shape="rect" id="Node000032" href="$gpgkeystate_8cpp.html#ab1cf61cd18b2400baaea7e88b55651dd" title="Classify a record of a gpg colon listing by its first field." alt="" coords="1577,601,1692,629"/>
+<area shape="poly" id="edge35_Node000031_Node000032" title=" " alt="" coords="1437,563,1564,597,1559,597,1437,568"/>
+<area shape="rect" id="Node000033" href="$class_util.html#aced819d4368806d046f0dc24a91843f7" title="Returns a regex to match newline characters." alt="" coords="1557,525,1712,553"/>
+<area shape="poly" id="edge37_Node000031_Node000033" title=" " alt="" coords="1437,546,1544,543,1539,544,1437,551"/>
+<area shape="poly" id="edge36_Node000032_Node000032" title=" " alt="" coords="1595,600,1588,592,1593,583,1609,577,1635,575,1662,577,1678,587,1673,586,1660,582,1634,580,1610,582,1597,587,1594,592,1599,602"/>
+<area shape="rect" id="Node000035" href="$class_util.html#a158b1927cee3cffacaec8d583fbf72ad" title="The repository above store that pass itself would commit to, if any." alt="" coords="758,65,965,93"/>
+<area shape="poly" id="edge40_Node000034_Node000035" title=" " alt="" coords="694,77,745,78,740,80,696,82"/>
 </map>

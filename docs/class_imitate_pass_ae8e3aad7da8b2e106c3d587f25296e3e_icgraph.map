@@ -6,35 +6,38 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2203,138,2085,99,2031,82,2032,76,2087,94,2208,139"/>
 <area shape="rect" id="Node000004" href="$class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath()." alt="" coords="1880,185,2086,213"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="2151,174,2080,187,2080,182,2145,175"/>
-<area shape="rect" id="Node000016" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="1660,296,1802,324"/>
-<area shape="poly" id="edge21_Node000002_Node000016" title=" " alt="" coords="2214,178,2087,227,1935,269,1803,299,1802,293,1934,263,2085,222,2209,179"/>
+<area shape="rect" id="Node000017" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="1660,296,1802,324"/>
+<area shape="poly" id="edge23_Node000002_Node000017" title=" " alt="" coords="2214,178,2087,227,1935,269,1803,299,1802,293,1934,263,2085,222,2209,179"/>
 <area shape="rect" id="Node000005" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="1630,177,1832,222"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1861,199,1832,202,1832,197,1867,199"/>
-<area shape="poly" id="edge20_Node000005_Node000005" title=" " alt="" coords="1770,161,1756,158,1731,156,1708,157,1694,162,1688,168,1689,178,1685,175,1683,167,1691,158,1707,152,1731,150,1758,153,1775,162"/>
+<area shape="poly" id="edge22_Node000005_Node000005" title=" " alt="" coords="1770,161,1756,158,1731,156,1708,157,1694,162,1688,168,1689,178,1685,175,1683,167,1691,158,1707,152,1731,150,1758,153,1775,162"/>
 <area shape="rect" id="Node000006" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="1387,101,1582,129"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1646,171,1528,132,1528,127,1652,172"/>
-<area shape="poly" id="edge19_Node000006_Node000002" title=" " alt="" coords="1598,119,2136,151,2131,151,1598,124"/>
+<area shape="poly" id="edge21_Node000006_Node000002" title=" " alt="" coords="1598,119,2136,151,2131,151,1598,124"/>
 <area shape="rect" id="Node000007" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="1151,91,1290,118"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1369,111,1290,110,1290,105,1374,111"/>
-<area shape="rect" id="Node000012" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="866,13,992,41"/>
-<area shape="poly" id="edge14_Node000006_Node000012" title=" " alt="" coords="1453,91,1402,58,1371,42,1338,30,1293,19,1246,13,1152,8,1065,12,993,20,992,14,1064,7,1152,3,1246,7,1294,14,1340,25,1373,37,1405,54,1458,92"/>
-<area shape="rect" id="Node000013" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="1123,143,1318,170"/>
-<area shape="poly" id="edge15_Node000006_Node000013" title=" " alt="" coords="1379,132,1314,145,1313,140,1374,132"/>
-<area shape="rect" id="Node000014" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="1123,195,1318,222"/>
-<area shape="poly" id="edge16_Node000006_Node000014" title=" " alt="" coords="1446,136,1395,162,1340,184,1297,197,1296,192,1338,179,1393,157,1441,137"/>
-<area shape="rect" id="Node000015" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="1102,39,1339,66"/>
-<area shape="poly" id="edge17_Node000006_Node000015" title=" " alt="" coords="1409,97,1338,82,1286,70,1286,64,1340,77,1414,97"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1369,111,1290,110,1290,105,1374,110"/>
+<area shape="rect" id="Node000013" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="866,13,992,41"/>
+<area shape="poly" id="edge16_Node000006_Node000013" title=" " alt="" coords="1453,91,1402,58,1371,42,1338,30,1293,19,1246,13,1152,8,1065,12,993,20,992,14,1064,7,1152,3,1246,7,1294,14,1340,25,1373,37,1405,54,1458,92"/>
+<area shape="rect" id="Node000014" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="1123,143,1318,170"/>
+<area shape="poly" id="edge17_Node000006_Node000014" title=" " alt="" coords="1374,133,1314,145,1313,140,1379,132"/>
+<area shape="rect" id="Node000015" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="1123,195,1318,222"/>
+<area shape="poly" id="edge18_Node000006_Node000015" title=" " alt="" coords="1446,136,1395,162,1340,184,1297,197,1296,192,1338,179,1393,157,1441,137"/>
+<area shape="rect" id="Node000016" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="1102,39,1339,66"/>
+<area shape="poly" id="edge19_Node000006_Node000016" title=" " alt="" coords="1409,97,1338,82,1286,70,1286,64,1340,77,1414,97"/>
 <area shape="rect" id="Node000008" href="$class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re&#45;encrypting one would let someone on its folder&#39;s list read it who cannot n..." alt="" coords="804,245,1054,273"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1139,118,1103,134,1055,160,1011,191,946,247,944,242,1008,187,1052,156,1101,129,1134,119"/>
-<area shape="poly" id="edge13_Node000008_Node000004" title=" " alt="" coords="1069,261,1226,263,1416,261,1624,251,1831,231,1928,214,1933,213,1832,237,1625,256,1417,266,1226,268,1069,267"/>
+<area shape="poly" id="edge15_Node000008_Node000004" title=" " alt="" coords="1069,261,1226,263,1416,261,1624,251,1831,231,1928,214,1933,213,1832,237,1625,256,1417,266,1226,268,1069,267"/>
 <area shape="rect" id="Node000009" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,245,756,273"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="786,259,757,262,757,257,791,259"/>
 <area shape="rect" id="Node000010" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,245,483,273"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="513,259,484,262,483,257,518,259"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="513,260,484,262,483,257,518,259"/>
 <area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="428,230,414,226,385,224,358,226,343,231,339,236,346,246,341,244,334,237,339,227,357,221,385,219,415,221,433,230"/>
 <area shape="rect" id="Node000011" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,245,239,273"/>
 <area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="269,269,239,271,239,266,274,268"/>
-<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="254,248,289,250,284,251,254,253"/>
-<area shape="poly" id="edge18_Node000015_Node000012" title=" " alt="" coords="1084,41,993,35,992,30,1089,41"/>
-<area shape="poly" id="edge22_Node000016_Node000008" title=" " alt="" coords="1642,307,1400,299,1101,281,1054,276,1054,271,1102,275,1401,294,1647,307"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,321,232,349"/>
+<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="322,278,173,323,172,318,317,277"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="254,248,289,250,284,251,255,253"/>
+<area shape="poly" id="edge14_Node000012_Node000012" title=" " alt="" coords="166,306,151,302,122,300,94,302,79,307,75,312,82,321,77,321,70,313,76,303,93,297,122,295,153,297,171,306"/>
+<area shape="poly" id="edge20_Node000016_Node000013" title=" " alt="" coords="1084,41,993,35,992,30,1089,41"/>
+<area shape="poly" id="edge24_Node000017_Node000008" title=" " alt="" coords="1642,307,1400,299,1101,281,1054,276,1054,271,1102,275,1401,294,1647,307"/>
 </map>

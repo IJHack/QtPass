@@ -9,8 +9,9 @@ var indexSectionsWithContent =
   6: "eflps",
   7: "acegiloprsv",
   8: "abcdefghikmnprstuvw",
-  9: "abdehikprstw",
-  10: "dq"
+  9: "t",
+  10: "abdehikprstw",
+  11: "dq"
 };
 
 var indexSectionNames =
@@ -24,8 +25,9 @@ var indexSectionNames =
   6: "typedefs",
   7: "enums",
   8: "enumvalues",
-  9: "groups",
-  10: "pages"
+  9: "related",
+  10: "groups",
+  11: "pages"
 };
 
 var indexSectionLabels =
@@ -39,7 +41,8 @@ var indexSectionLabels =
   6: "Typedefs",
   7: "Enumerations",
   8: "Enumerator",
-  9: "Modules",
-  10: "Pages"
+  9: "Friends",
+  10: "Modules",
+  11: "Pages"
 };
 

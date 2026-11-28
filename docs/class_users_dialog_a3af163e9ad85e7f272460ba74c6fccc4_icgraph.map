@@ -1,10 +1,15 @@
 <map id="UsersDialog::showRecipientWarning" name="UsersDialog::showRecipientWarning">
-<area shape="rect" id="Node000001" title="Show text above the key list in bold red, for a recipient list that could not be verified." alt="" coords="507,24,710,68"/>
-<area shape="rect" id="Node000002" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="248,5,452,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="489,34,452,32,452,27,494,34"/>
-<area shape="rect" id="Node000004" href="$class_users_dialog.html#a9a6a4c61df81a43cf26fc0bfccedae01" title="Name the folders below this one that have a recipient list of their own: saving here does not change ..." alt="" coords="241,57,459,85"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="494,57,460,63,459,58,489,57"/>
-<area shape="rect" id="Node000003" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,32,193,60"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,32,194,38,193,33,235,31"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="222,59,193,58,193,53,228,58"/>
+<area shape="rect" id="Node000001" title="Show text above the key list in bold red, for a recipient list that could not be verified." alt="" coords="759,54,963,99"/>
+<area shape="rect" id="Node000002" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="241,5,445,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="741,56,711,54,572,39,445,28,445,23,573,33,712,49,747,56"/>
+<area shape="rect" id="Node000004" href="$class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31" title="Tick the keys the folder is encrypted to, and list recipients no key in the keyring answers to,..." alt="" coords="494,63,710,90"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="741,77,710,79,710,74,746,76"/>
+<area shape="rect" id="Node000006" href="$class_users_dialog.html#a9a6a4c61df81a43cf26fc0bfccedae01" title="Name the folders below this one that have a recipient list of their own: saving here does not change ..." alt="" coords="493,119,711,146"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="747,101,670,121,669,115,741,102"/>
+<area shape="rect" id="Node000003" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,65,193,93"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="267,39,159,67,158,62,271,36"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="519,59,409,36,409,31,524,58"/>
+<area shape="rect" id="Node000005" href="$class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906" title="Import a GPG key and refresh the list." alt="" coords="244,57,442,102"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="476,78,443,81,442,75,481,78"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="475,132,362,129,240,116,148,96,149,91,241,111,362,124,480,132"/>
 </map>

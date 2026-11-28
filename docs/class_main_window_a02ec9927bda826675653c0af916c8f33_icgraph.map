@@ -3,17 +3,20 @@
 <area shape="rect" id="Node000002" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="818,5,1019,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1103,70,1019,53,1020,48,1109,70"/>
 <area shape="rect" id="Node000003" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="544,72,769,100"/>
-<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="1050,88,770,89,770,84,1055,87"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="817,124,1020,152"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1097,105,996,127,995,121,1091,105"/>
+<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="1050,88,770,89,770,84,1055,87"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="817,124,1020,152"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="1097,105,996,127,995,121,1091,105"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="805,53,722,75,721,69,800,54"/>
 <area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="293,72,490,100"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="526,87,490,89,490,84,531,86"/>
 <area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="435,57,421,54,391,51,364,53,348,58,344,63,351,73,346,71,339,64,345,54,362,48,391,46,422,48,441,57"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,72,239,100"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="275,96,239,98,239,93,280,95"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,75,295,77,290,78,254,80"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="287,124,496,152"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="800,138,496,141,496,136,805,138"/>
-<area shape="poly" id="edge10_Node000007_Node000005" title=" " alt="" coords="298,122,197,103,198,98,303,120"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,99,239,127"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="307,103,239,113,239,108,312,102"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,47,232,75"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="275,76,232,74,232,69,280,75"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="204,94,295,87,290,88,205,99"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="167,32,152,28,122,26,94,28,78,33,74,38,81,46,76,47,69,38,75,28,93,23,122,21,153,23,172,31"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="287,124,496,152"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="800,138,496,141,496,136,805,138"/>
+<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="268,127,239,127,239,121,274,127"/>
 </map>

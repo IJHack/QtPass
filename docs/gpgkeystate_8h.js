@@ -10,6 +10,7 @@ var gpgkeystate_8h =
       [ "Ssb", "gpgkeystate_8h.html#a775e5ef64248fea2506a55dce8b08314af700434ad8179b8a4eb0d625aa4181f5", null ],
       [ "Grp", "gpgkeystate_8h.html#a775e5ef64248fea2506a55dce8b08314a091f41cecca1c417dc7eb8ff9d76cee9", null ]
     ] ],
+    [ "blocksHolding", "gpgkeystate_8h.html#af4894afc7a22e656e1cf41f7a2b5835c", null ],
     [ "classifyRecord", "gpgkeystate_8h.html#ad0639911b85a0cc4ad970d6eae3a7078", null ],
     [ "parseGpgColonOutput", "gpgkeystate_8h.html#a72d30aad697116826b8f605e7b855a0a", null ],
     [ "primaryFingerprintOf", "gpgkeystate_8h.html#af78e961c3df720dda7f3b149090125f6", null ]

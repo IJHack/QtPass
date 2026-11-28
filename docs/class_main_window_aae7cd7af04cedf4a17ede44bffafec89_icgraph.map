@@ -1,27 +1,31 @@
 <map id="MainWindow::flashText" name="MainWindow::flashText">
-<area shape="rect" id="Node000001" title="Display a transient message in the text panel." alt="" coords="1374,135,1544,162"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="534,193,759,221"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1402,167,1326,186,1173,203,1019,212,877,214,760,213,760,208,877,209,1019,206,1173,197,1326,181,1396,167"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1136,245,1288,273"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="1428,170,1381,202,1327,230,1276,247,1275,242,1325,225,1378,198,1423,172"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="1110,126,1314,171"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1356,149,1314,151,1314,146,1361,148"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="1098,5,1326,33"/>
-<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="1431,123,1384,85,1356,64,1325,47,1297,36,1297,31,1327,42,1358,60,1388,80,1436,124"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a7d0d5451438004ab31c4d9d48a869378" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="1108,57,1316,102"/>
-<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="1390,130,1294,105,1294,99,1395,130"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,220,483,248"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="521,220,484,226,483,221,516,220"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,204,414,201,385,199,357,201,342,206,338,211,345,220,340,219,333,211,339,201,356,195,385,193,415,196,434,205"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,220,239,248"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,243,239,245,239,240,274,243"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,222,289,225,284,225,254,227"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,245,762,273"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="1118,259,763,262,763,257,1123,259"/>
-<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="513,246,483,246,484,241,518,246"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="810,100,1050,128"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="1092,134,1048,131,1048,126,1098,134"/>
-<area shape="poly" id="edge11_Node000008_Node000002" title=" " alt="" coords="874,133,692,195,691,190,868,133"/>
-<area shape="poly" id="edge13_Node000009_Node000008" title=" " alt="" coords="1126,37,1098,47,1025,75,962,102,961,97,1023,70,1097,42,1121,38"/>
-<area shape="poly" id="edge15_Node000010_Node000008" title=" " alt="" coords="1090,94,1048,102,1048,97,1095,93"/>
+<area shape="rect" id="Node000001" title="Display a transient message in the text panel." alt="" coords="1374,149,1544,177"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="534,120,759,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1356,159,1326,160,760,140,760,135,1326,155,1361,159"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,29,232,57"/>
+<area shape="poly" id="edge18_Node000001_Node000005" title=" " alt="" coords="1433,137,1387,96,1357,75,1325,59,1269,40,1220,28,1175,23,1133,23,1044,29,931,34,645,34,425,37,233,42,232,37,425,31,645,29,931,29,1044,23,1133,17,1176,18,1220,23,1270,34,1327,54,1360,71,1390,92,1438,138"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1136,68,1288,96"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1405,143,1325,116,1267,99,1268,94,1327,111,1410,143"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="1110,170,1314,215"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="1361,175,1314,183,1314,178,1356,175"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="1098,239,1326,266"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="1422,184,1376,209,1327,230,1289,241,1288,236,1325,225,1374,204,1417,185"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a7d0d5451438004ab31c4d9d48a869378" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="1108,290,1316,335"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="1437,188,1389,236,1359,260,1327,280,1302,292,1300,287,1325,275,1356,255,1385,232,1432,190"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,92,483,120"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="516,121,484,119,483,114,521,120"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,77,414,73,385,71,357,73,342,78,338,83,345,92,340,91,333,83,339,73,356,67,385,65,415,68,434,76"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,92,239,120"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,116,240,117,238,112,274,114"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="307,89,184,60,183,55,311,86"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="253,94,289,96,284,98,255,99"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="166,15,151,10,122,8,94,10,79,15,75,20,82,28,77,29,70,20,76,11,93,5,122,3,153,5,171,13"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,68,762,96"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="1118,83,763,84,762,79,1123,81"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="513,95,484,99,483,94,518,93"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="810,208,1050,236"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="1092,205,1050,212,1050,207,1097,204"/>
+<area shape="poly" id="edge13_Node000009_Node000002" title=" " alt="" coords="866,203,694,151,694,146,871,203"/>
+<area shape="poly" id="edge15_Node000010_Node000009" title=" " alt="" coords="1080,238,1050,238,1050,232,1085,238"/>
+<area shape="poly" id="edge17_Node000011_Node000009" title=" " alt="" coords="1118,285,1097,280,973,239,974,234,1098,275,1124,286"/>
 </map>

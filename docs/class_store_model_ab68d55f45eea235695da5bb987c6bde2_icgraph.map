@@ -15,21 +15,24 @@
 <area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1089,117,768,100,768,95,1094,116"/>
 <area shape="rect" id="Node000008" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="833,135,1060,162"/>
 <area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="1089,135,1060,140,1060,135,1095,134"/>
-<area shape="poly" id="edge19_Node000008_Node000007" title=" " alt="" coords="858,131,768,114,769,109,863,131"/>
+<area shape="poly" id="edge21_Node000008_Node000007" title=" " alt="" coords="858,131,768,114,768,109,863,131"/>
 <area shape="rect" id="Node000009" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="566,191,785,218"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="864,166,747,193,746,187,858,166"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="586,139,765,166"/>
-<area shape="poly" id="edge17_Node000008_Node000014" title=" " alt="" coords="815,151,766,154,765,149,821,150"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="863,166,747,193,746,187,858,167"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="586,139,765,166"/>
+<area shape="poly" id="edge19_Node000008_Node000015" title=" " alt="" coords="815,151,766,154,765,149,821,150"/>
 <area shape="rect" id="Node000010" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="304,139,500,166"/>
 <area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="581,187,479,170,479,164,587,187"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="287,203,518,230"/>
-<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="547,210,519,214,518,209,553,210"/>
-<area shape="poly" id="edge11_Node000010_Node000010" title=" " alt="" coords="448,123,433,120,402,117,374,119,358,124,354,129,361,139,356,137,348,130,354,120,373,114,402,112,434,114,453,123"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,139,239,166"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="286,162,239,164,239,159,292,161"/>
-<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="254,141,306,143,301,144,255,146"/>
-<area shape="rect" id="Node000013" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="95,215,149,242"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="269,223,150,230,149,225,274,222"/>
-<area shape="poly" id="edge16_Node000013_Node000013" title=" " alt="" coords="163,214,172,206,169,201,153,196,122,193,88,196,73,203,72,206,75,209,97,221,92,222,71,213,67,207,69,200,86,191,122,188,154,190,172,197,177,208,165,218"/>
-<area shape="poly" id="edge18_Node000014_Node000010" title=" " alt="" coords="569,153,501,155,501,150,574,152"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="287,203,518,230"/>
+<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="547,210,519,214,518,209,553,210"/>
+<area shape="poly" id="edge11_Node000010_Node000010" title=" " alt="" coords="448,123,433,120,402,117,374,119,358,124,354,129,361,139,356,138,348,130,354,120,373,114,402,112,434,114,453,123"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,100,239,128"/>
+<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="287,147,176,131,175,126,291,144"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,176,232,204"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="286,168,231,178,230,173,291,167"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="254,120,351,137,346,139,254,126"/>
+<area shape="poly" id="edge15_Node000012_Node000012" title=" " alt="" coords="169,162,154,157,122,155,93,157,76,162,72,167,79,175,74,176,67,167,73,157,92,151,122,149,155,152,174,161"/>
+<area shape="rect" id="Node000014" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="95,252,149,280"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="306,236,150,264,149,259,304,231"/>
+<area shape="poly" id="edge18_Node000014_Node000014" title=" " alt="" coords="163,251,172,244,169,238,153,233,122,231,88,234,73,240,72,243,75,247,97,259,92,259,71,251,67,244,69,237,86,228,122,225,154,228,172,234,177,245,165,256"/>
+<area shape="poly" id="edge20_Node000015_Node000010" title=" " alt="" coords="569,153,501,155,501,150,574,152"/>
 </map>

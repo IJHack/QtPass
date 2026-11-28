@@ -46,7 +46,8 @@ var NAVTREE =
         [ "Variables", "functions_vars.html", "functions_vars" ],
         [ "Typedefs", "functions_type.html", null ],
         [ "Enumerations", "functions_enum.html", null ],
-        [ "Enumerator", "functions_eval.html", null ]
+        [ "Enumerator", "functions_eval.html", null ],
+        [ "Related Symbols", "functions_rela.html", null ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -66,13 +67,13 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "class_first_run_wizard.html#a4c80ddbd79ef91cd4a0d729f0c535802",
-"class_main_window.html#a1a503a37be4b655f1696008b225d9491",
-"class_pass.html#a903a833ade1109f9cb75e3bbeab8d0af",
-"class_qt_pass_settings.html#aa572d0a51fe1f4665023c7d949e88d3d",
-"class_totp.html#ab8caa914c714a205c21919b3ac09cf08",
-"functions_vars_l.html",
-"storetree_8h.html",
-"userinfo_8h_source.html"
+"class_main_window.html#a1a3647880d3bf6d3e5d3584add2e8d49",
+"class_pass.html#a8013cd33049cae275127c5045e3e50bb",
+"class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667",
+"class_totp.html#a2ec915c153fab17c59ca29232cba1ea5",
+"functions_vars.html",
+"sshauthsock_8h.html",
+"templateio_8h.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

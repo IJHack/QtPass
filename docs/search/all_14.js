@@ -36,5 +36,6 @@ var searchData=
   ['trayicon_2ecpp_33',['trayicon.cpp',['../trayicon_8cpp.html',1,'']]],
   ['trayicon_2eh_34',['trayicon.h',['../trayicon_8h.html',1,'']]],
   ['trayiconmenu_35',['trayIconMenu',['../class_tray_icon.html#a7fdcea2d29c8f9e9d51bff80c0f19d40',1,'TrayIcon']]],
-  ['tree_20and_20entries_36',['Store tree and entries',['../group__store.html',1,'']]]
+  ['tree_20and_20entries_36',['Store tree and entries',['../group__store.html',1,'']]],
+  ['tst_5fmainwindow_37',['tst_mainwindow',['../class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae',1,'MainWindow']]]
 ];

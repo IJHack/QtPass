@@ -53,56 +53,56 @@
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" target="_top" xlink:title="Initialize store.">
 <polygon fill="white" stroke="#666666" points="711.62,-110.75 616.88,-110.75 616.88,-90 711.62,-90 711.62,-110.75"/>
 <text xml:space="preserve" text-anchor="middle" x="664.25" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">ImitatePass::Init</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node9 -->
-<g id="edge11_Node000001_Node000009" class="edge">
-<title>Node1&#45;&gt;Node9</title>
-<g id="a_edge11_Node000001_Node000009"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node10 -->
+<g id="edge13_Node000001_Node000010" class="edge">
+<title>Node1&#45;&gt;Node10</title>
+<g id="a_edge13_Node000001_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M753.09,-100.38C739.04,-100.38 724.85,-100.38 712.09,-100.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="752.77,-103.88 762.77,-100.38 752.77,-96.88 752.77,-103.88"/>
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" target="_top" xlink:title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s...">
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" target="_top" xlink:title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s...">
 <polygon fill="white" stroke="#666666" points="727.38,-72.12 601.12,-72.12 601.12,-38.62 727.38,-38.62 727.38,-72.12"/>
 <text xml:space="preserve" text-anchor="start" x="609.12" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::initialise</text>
 <text xml:space="preserve" text-anchor="middle" x="664.25" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">ProfileStore</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node10 -->
-<g id="edge12_Node000001_Node000010" class="edge">
-<title>Node1&#45;&gt;Node10</title>
-<g id="a_edge12_Node000001_Node000010"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge14_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge14_Node000001_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M781.93,-86.68C764.83,-82.09 745.58,-76.92 727.71,-72.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="780.79,-89.99 791.36,-89.2 782.61,-83.23 780.79,-89.99"/>
 </a>
 </g>
 </g>
-<!-- Node14 -->
-<g id="Node000014" class="node">
-<title>Node14</title>
-<g id="a_Node000014"><a xlink:href="class_config_dialog.html#ae849e5a0ad73c5a191987b4cb5354410" target="_top" xlink:title="Build an AppSettings struct from the dialog&#39;s widgets.">
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a xlink:href="class_config_dialog.html#ae849e5a0ad73c5a191987b4cb5354410" target="_top" xlink:title="Build an AppSettings struct from the dialog&#39;s widgets.">
 <polygon fill="white" stroke="#666666" points="552,-20.75 406.25,-20.75 406.25,0 552,0 552,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="479.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::readSettings</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node14 -->
-<g id="edge17_Node000001_Node000014" class="edge">
-<title>Node1&#45;&gt;Node14</title>
-<g id="a_edge17_Node000001_Node000014"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node15 -->
+<g id="edge19_Node000001_Node000015" class="edge">
+<title>Node1&#45;&gt;Node15</title>
+<g id="a_edge19_Node000001_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M813.16,-82.15C793.34,-65.18 761.21,-40.82 728.5,-29.38 671.56,-9.45 602.92,-5.6 552.24,-6.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="810.64,-84.6 820.46,-88.58 815.27,-79.35 810.64,-84.6"/>
 </a>
@@ -136,27 +136,27 @@
 </g>
 </g>
 <!-- Node3&#45;&gt;Node5 -->
-<g id="edge10_Node000003_Node000005" class="edge">
+<g id="edge12_Node000003_Node000005" class="edge">
 <title>Node3&#45;&gt;Node5</title>
-<g id="a_edge10_Node000003_Node000005"><a xlink:title=" ">
+<g id="a_edge12_Node000003_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M601.72,-152.35C589.28,-154.64 576.26,-156.79 564,-158.38 494.58,-167.36 414.84,-172.25 358.54,-174.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="602.29,-155.81 611.46,-150.51 600.99,-148.93 602.29,-155.81"/>
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" target="_top" xlink:title="Show the configured store path.">
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" target="_top" xlink:title="Show the configured store path.">
 <polygon fill="white" stroke="#666666" points="564,-110.75 394.25,-110.75 394.25,-90 564,-90 564,-110.75"/>
 <text xml:space="preserve" text-anchor="middle" x="479.12" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreWizardPage::initializePage</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node8 -->
-<g id="edge9_Node000003_Node000008" class="edge">
-<title>Node3&#45;&gt;Node8</title>
-<g id="a_edge9_Node000003_Node000008"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node9 -->
+<g id="edge11_Node000003_Node000009" class="edge">
+<title>Node3&#45;&gt;Node9</title>
+<g id="a_edge11_Node000003_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M600.98,-126.11C578.25,-121.27 552.82,-115.86 531.18,-111.25"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="600.25,-129.54 610.76,-128.2 601.71,-122.69 600.25,-129.54"/>
 </a>
@@ -171,19 +171,19 @@
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" target="_top" xlink:title="Destroy the QtPass instance and clean up signal connections.">
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" target="_top" xlink:title="Destroy the QtPass instance and clean up signal connections.">
 <polygon fill="white" stroke="#666666" points="332.75,-148.75 236.5,-148.75 236.5,-128 332.75,-128 332.75,-148.75"/>
 <text xml:space="preserve" text-anchor="middle" x="284.62" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">QtPass::~QtPass</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node7 -->
-<g id="edge8_Node000004_Node000007" class="edge">
-<title>Node4&#45;&gt;Node7</title>
-<g id="a_edge8_Node000004_Node000007"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node8 -->
+<g id="edge10_Node000004_Node000008" class="edge">
+<title>Node4&#45;&gt;Node8</title>
+<g id="a_edge10_Node000004_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M431.85,-139.13C401.91,-138.98 363.04,-138.78 332.9,-138.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="431.73,-142.63 441.75,-139.19 431.77,-135.63 431.73,-142.63"/>
 </a>
@@ -216,6 +216,24 @@
 </a>
 </g>
 </g>
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" target="_top" xlink:title="Drives exportPublicKey(), which only a context menu reaches.">
+<polygon fill="white" stroke="#666666" points="169.75,-130.75 5.25,-130.75 5.25,-110 169.75,-110 169.75,-130.75"/>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-117.25" font-family="Helvetica,sans-Serif" font-size="10.00">MainWindow::tst_mainwindow</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node7 -->
+<g id="edge8_Node000005_Node000007" class="edge">
+<title>Node5&#45;&gt;Node7</title>
+<g id="a_edge8_Node000005_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M232.7,-163.52C225.41,-161.49 218.01,-159.4 211,-157.38 181.44,-148.84 148.01,-138.71 123.55,-131.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="231.59,-166.85 242.16,-166.14 233.46,-160.1 231.59,-166.85"/>
+</a>
+</g>
+</g>
 <!-- Node6&#45;&gt;Node5 -->
 <g id="edge7_Node000006_Node000005" class="edge">
 <title>Node6&#45;&gt;Node5</title>
@@ -225,74 +243,83 @@
 </a>
 </g>
 </g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" target="_top" xlink:title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create...">
-<polygon fill="white" stroke="#666666" points="542.25,-72.12 416,-72.12 416,-38.62 542.25,-38.62 542.25,-72.12"/>
-<text xml:space="preserve" text-anchor="start" x="424" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::initialize</text>
-<text xml:space="preserve" text-anchor="middle" x="479.12" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">NewProfiles</text>
-</a>
-</g>
-</g>
-<!-- Node10&#45;&gt;Node11 -->
-<g id="edge13_Node000010_Node000011" class="edge">
-<title>Node10&#45;&gt;Node11</title>
-<g id="a_edge13_Node000010_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M589.57,-55.38C574.02,-55.38 557.76,-55.38 542.66,-55.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="589.23,-58.88 599.23,-55.38 589.23,-51.88 589.23,-58.88"/>
+<!-- Node7&#45;&gt;Node7 -->
+<g id="edge9_Node000007_Node000007" class="edge">
+<title>Node7&#45;&gt;Node7</title>
+<g id="a_edge9_Node000007_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M122.19,-142.24C117.59,-146.08 106.03,-148.75 87.5,-148.75 53.62,-148.75 43.03,-139.81 55.74,-131.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="125.58,-141.39 119.65,-132.61 118.81,-143.17 125.58,-141.39"/>
 </a>
 </g>
 </g>
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" target="_top" xlink:title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,...">
-<polygon fill="white" stroke="#666666" points="357.5,-43.75 211.75,-43.75 211.75,-23 357.5,-23 357.5,-43.75"/>
-<text xml:space="preserve" text-anchor="middle" x="284.62" y="-30.25" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_accepted</text>
+<g id="a_Node000012"><a xlink:href="class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" target="_top" xlink:title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create...">
+<polygon fill="white" stroke="#666666" points="542.25,-72.12 416,-72.12 416,-38.62 542.25,-38.62 542.25,-72.12"/>
+<text xml:space="preserve" text-anchor="start" x="424" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::initialize</text>
+<text xml:space="preserve" text-anchor="middle" x="479.12" y="-45.88" font-family="Helvetica,sans-Serif" font-size="10.00">NewProfiles</text>
 </a>
 </g>
 </g>
 <!-- Node11&#45;&gt;Node12 -->
-<g id="edge14_Node000011_Node000012" class="edge">
+<g id="edge15_Node000011_Node000012" class="edge">
 <title>Node11&#45;&gt;Node12</title>
-<g id="a_edge14_Node000011_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M404.63,-46.98C389.29,-45.22 373.13,-43.38 357.84,-41.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="403.79,-50.4 414.12,-48.06 404.58,-43.45 403.79,-50.4"/>
+<g id="a_edge15_Node000011_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M589.57,-55.38C574.02,-55.38 557.76,-55.38 542.66,-55.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="589.23,-58.88 599.23,-55.38 589.23,-51.88 589.23,-58.88"/>
 </a>
 </g>
 </g>
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" target="_top" xlink:title="Construct a ConfigDialog associated with the given main window.">
+<g id="a_Node000013"><a xlink:href="class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" target="_top" xlink:title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,...">
+<polygon fill="white" stroke="#666666" points="357.5,-43.75 211.75,-43.75 211.75,-23 357.5,-23 357.5,-43.75"/>
+<text xml:space="preserve" text-anchor="middle" x="284.62" y="-30.25" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_accepted</text>
+</a>
+</g>
+</g>
+<!-- Node12&#45;&gt;Node13 -->
+<g id="edge16_Node000012_Node000013" class="edge">
+<title>Node12&#45;&gt;Node13</title>
+<g id="a_edge16_Node000012_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M404.63,-46.98C389.29,-45.22 373.13,-43.38 357.84,-41.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="403.79,-50.4 414.12,-48.06 404.58,-43.45 403.79,-50.4"/>
+</a>
+</g>
+</g>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" target="_top" xlink:title="Construct a ConfigDialog associated with the given main window.">
 <polygon fill="white" stroke="#666666" points="160.75,-43.75 14.25,-43.75 14.25,-23 160.75,-23 160.75,-43.75"/>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-30.25" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::ConfigDialog</text>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node13 -->
-<g id="edge15_Node000012_Node000013" class="edge">
-<title>Node12&#45;&gt;Node13</title>
-<g id="a_edge15_Node000012_Node000013"><a xlink:title=" ">
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge17_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge17_Node000013_Node000014"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M200.17,-33.38C187.12,-33.38 173.73,-33.38 160.96,-33.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="200.01,-36.88 210.01,-33.38 200.01,-29.88 200.01,-36.88"/>
 </a>
 </g>
 </g>
-<!-- Node13&#45;&gt;Node13 -->
-<g id="edge16_Node000013_Node000013" class="edge">
-<title>Node13&#45;&gt;Node13</title>
-<g id="a_edge16_Node000013_Node000013"><a xlink:title=" ">
+<!-- Node14&#45;&gt;Node14 -->
+<g id="edge18_Node000014_Node000014" class="edge">
+<title>Node14&#45;&gt;Node14</title>
+<g id="a_edge18_Node000014_Node000014"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M122.19,-55.24C117.59,-59.08 106.03,-61.75 87.5,-61.75 53.62,-61.75 43.03,-52.81 55.74,-44.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="125.58,-54.39 119.65,-45.61 118.81,-56.17 125.58,-54.39"/>
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node12 -->
-<g id="edge18_Node000014_Node000012" class="edge">
-<title>Node14&#45;&gt;Node12</title>
-<g id="a_edge18_Node000014_Node000012"><a xlink:title=" ">
+<!-- Node15&#45;&gt;Node13 -->
+<g id="edge20_Node000015_Node000013" class="edge">
+<title>Node15&#45;&gt;Node13</title>
+<g id="a_edge20_Node000015_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M394.74,-20.34C382.49,-21.8 369.95,-23.3 357.94,-24.74"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="394.88,-23.85 404.39,-19.18 394.05,-16.9 394.88,-23.85"/>
 </a>

@@ -294,6 +294,7 @@ var group__ui =
       [ "updateProcessOutputVisibility", "class_main_window.html#a79cf4ec54be24e7deecc7bbb9a1f36ec", null ],
       [ "updateProfileBox", "class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895", null ],
       [ "updateProfileBoxEnabled", "class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824", null ],
+      [ "tst_mainwindow", "class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae", null ],
       [ "clearPanelTimer", "class_main_window.html#a7428919d42945d4b83863ca4219f38ac", null ],
       [ "clearResultsTimer", "class_main_window.html#a5e5f21753fe7657ef9daf2a4f883f879", null ],
       [ "kMaxFlashCharacters", "class_main_window.html#a79263215c3742682e59ee14412562d41", null ],

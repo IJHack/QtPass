@@ -35,6 +35,7 @@ var class_imitate_pass =
     [ "executeMoveGit", "class_imitate_pass.html#a94389a15db6c782715520aa6fbb13098", null ],
     [ "finished", "class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4", null ],
     [ "finishReencrypt", "class_imitate_pass.html#a172222519125f9e053e09a505743d15b", null ],
+    [ "fullKeyListing", "class_imitate_pass.html#a411fdd2b87329a7a462ba91b04bb4eb0", null ],
     [ "getKeysFromFile", "class_imitate_pass.html#aef532636a761beee3ecdd5dcedbfc834", null ],
     [ "gitAddGpgId", "class_imitate_pass.html#aae90cebd2128422bd41e32fc292a49a0", null ],
     [ "gitCommit", "class_imitate_pass.html#afcfd84525f2dfd41b131f76c988010fb", null ],

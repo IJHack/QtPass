@@ -86,58 +86,58 @@
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_programs_wizard_page.html#a5c226f7f248f361f28d7e560b8322449" target="_top" xlink:title="Fill the fields from the settings (autodetection already ran).">
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="class_programs_wizard_page.html#a5c226f7f248f361f28d7e560b8322449" target="_top" xlink:title="Fill the fields from the settings (autodetection already ran).">
 <polygon fill="white" stroke="#666666" points="721,-137.5 601.5,-137.5 601.5,-104 721,-104 721,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="609.5" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">ProgramsWizardPage</text>
 <text xml:space="preserve" text-anchor="middle" x="661.25" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">::initializePage</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node7 -->
-<g id="edge9_Node000001_Node000007" class="edge">
-<title>Node1&#45;&gt;Node7</title>
-<g id="a_edge9_Node000001_Node000007"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node8 -->
+<g id="edge11_Node000001_Node000008" class="edge">
+<title>Node1&#45;&gt;Node8</title>
+<g id="a_edge11_Node000001_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M770.32,-104.95C754.08,-107.33 736.95,-109.83 721.23,-112.13"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="770.5,-108.46 779.89,-103.55 769.49,-101.54 770.5,-108.46"/>
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_config_dialog.html#ae4d11811206b82326dca209f35910052" target="_top" xlink:title="Whether qrencode can run: configuredPath when it is an executable file, else a qrencode on Util&#39;s PAT...">
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="class_config_dialog.html#ae4d11811206b82326dca209f35910052" target="_top" xlink:title="Whether qrencode can run: configuredPath when it is an executable file, else a qrencode on Util&#39;s PAT...">
 <polygon fill="white" stroke="#666666" points="730.75,-85.5 591.75,-85.5 591.75,-52 730.75,-52 730.75,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="599.75" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::isQrencode</text>
 <text xml:space="preserve" text-anchor="middle" x="661.25" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">Available</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node8 -->
-<g id="edge10_Node000001_Node000008" class="edge">
-<title>Node1&#45;&gt;Node8</title>
-<g id="a_edge10_Node000001_Node000008"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node9 -->
+<g id="edge12_Node000001_Node000009" class="edge">
+<title>Node1&#45;&gt;Node9</title>
+<g id="a_edge12_Node000001_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M770.25,-84.54C757.38,-82.66 743.95,-80.69 731.11,-78.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="769.49,-87.96 779.89,-85.95 770.5,-81.04 769.49,-87.96"/>
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" target="_top" xlink:title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing...">
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" target="_top" xlink:title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing...">
 <polygon fill="white" stroke="#666666" points="738.25,-33.5 584.25,-33.5 584.25,0 738.25,0 738.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="592.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_autodetect</text>
 <text xml:space="preserve" text-anchor="middle" x="661.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Button_clicked</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node10 -->
-<g id="edge13_Node000001_Node000010" class="edge">
-<title>Node1&#45;&gt;Node10</title>
-<g id="a_edge13_Node000001_Node000010"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge15_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge15_Node000001_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M813.15,-77.97C794.66,-66.96 769.31,-52.79 745.75,-42.75 738.35,-39.6 730.43,-36.63 722.53,-33.92"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="811.25,-80.92 821.62,-83.1 814.87,-74.93 811.25,-80.92"/>
 </a>
@@ -179,19 +179,19 @@
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" target="_top" xlink:title="Destroy the QtPass instance and clean up signal connections.">
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" target="_top" xlink:title="Destroy the QtPass instance and clean up signal connections.">
 <polygon fill="white" stroke="#666666" points="332.75,-156.12 236.5,-156.12 236.5,-135.38 332.75,-135.38 332.75,-156.12"/>
 <text xml:space="preserve" text-anchor="middle" x="284.62" y="-142.62" font-family="Helvetica,sans-Serif" font-size="10.00">QtPass::~QtPass</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node6 -->
-<g id="edge8_Node000003_Node000006" class="edge">
-<title>Node3&#45;&gt;Node6</title>
-<g id="a_edge8_Node000003_Node000006"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node7 -->
+<g id="edge10_Node000003_Node000007" class="edge">
+<title>Node3&#45;&gt;Node7</title>
+<g id="a_edge10_Node000003_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M420.25,-160.64C393.52,-157.68 359.97,-153.97 333.04,-150.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="419.8,-164.11 430.12,-161.73 420.57,-157.15 419.8,-164.11"/>
 </a>
@@ -224,6 +224,24 @@
 </a>
 </g>
 </g>
+<!-- Node6 -->
+<g id="Node000006" class="node">
+<title>Node6</title>
+<g id="a_Node000006"><a xlink:href="class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" target="_top" xlink:title="Drives exportPublicKey(), which only a context menu reaches.">
+<polygon fill="white" stroke="#666666" points="169.75,-138.12 5.25,-138.12 5.25,-117.38 169.75,-117.38 169.75,-138.12"/>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-124.62" font-family="Helvetica,sans-Serif" font-size="10.00">MainWindow::tst_mainwindow</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node6 -->
+<g id="edge8_Node000004_Node000006" class="edge">
+<title>Node4&#45;&gt;Node6</title>
+<g id="a_edge8_Node000004_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M232.7,-170.9C225.41,-168.86 218.01,-166.77 211,-164.75 181.44,-156.22 148.01,-146.09 123.55,-138.59"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="231.59,-174.22 242.16,-173.52 233.46,-167.48 231.59,-174.22"/>
+</a>
+</g>
+</g>
 <!-- Node5&#45;&gt;Node4 -->
 <g id="edge7_Node000005_Node000004" class="edge">
 <title>Node5&#45;&gt;Node4</title>
@@ -233,28 +251,37 @@
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" target="_top" xlink:title="Construct a ConfigDialog associated with the given main window.">
+<!-- Node6&#45;&gt;Node6 -->
+<g id="edge9_Node000006_Node000006" class="edge">
+<title>Node6&#45;&gt;Node6</title>
+<g id="a_edge9_Node000006_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M122.19,-149.61C117.59,-153.45 106.03,-156.12 87.5,-156.12 53.62,-156.12 43.03,-147.18 55.74,-138.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="125.58,-148.76 119.65,-139.99 118.81,-150.55 125.58,-148.76"/>
+</a>
+</g>
+</g>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" target="_top" xlink:title="Construct a ConfigDialog associated with the given main window.">
 <polygon fill="white" stroke="#666666" points="540.75,-79.12 394.25,-79.12 394.25,-58.38 540.75,-58.38 540.75,-79.12"/>
 <text xml:space="preserve" text-anchor="middle" x="467.5" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::ConfigDialog</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node9 -->
-<g id="edge11_Node000008_Node000009" class="edge">
-<title>Node8&#45;&gt;Node9</title>
-<g id="a_edge11_Node000008_Node000009"><a xlink:title=" ">
+<!-- Node9&#45;&gt;Node10 -->
+<g id="edge13_Node000009_Node000010" class="edge">
+<title>Node9&#45;&gt;Node10</title>
+<g id="a_edge13_Node000009_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M580.05,-68.75C567.12,-68.75 553.79,-68.75 541.05,-68.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="579.78,-72.25 589.78,-68.75 579.78,-65.25 579.78,-72.25"/>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node9 -->
-<g id="edge12_Node000009_Node000009" class="edge">
-<title>Node9&#45;&gt;Node9</title>
-<g id="a_edge12_Node000009_Node000009"><a xlink:title=" ">
+<!-- Node10&#45;&gt;Node10 -->
+<g id="edge14_Node000010_Node000010" class="edge">
+<title>Node10&#45;&gt;Node10</title>
+<g id="a_edge14_Node000010_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M499.68,-90.61C495.42,-94.45 484.69,-97.12 467.5,-97.12 436.07,-97.12 426.25,-88.18 438.03,-79.52"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="503.1,-89.87 497.33,-80.99 496.3,-91.54 503.1,-89.87"/>
 </a>
