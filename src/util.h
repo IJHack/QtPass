@@ -149,6 +149,22 @@ public:
    */
   static auto isValidKeyId(const QString &keyId) -> bool;
   /**
+   * @brief Join a store name onto a folder. Like QDir::filePath(), except
+   *        that a name starting with ':' is a name, not a Qt resource path
+   *        that QDir would take for absolute and hand back unjoined.
+   * @param dir The folder.
+   * @param name A name or relative path below it.
+   * @return The joined path.
+   */
+  static auto joinPath(const QString &dir, const QString &name) -> QString;
+  /**
+   * @brief QDir::isAbsolutePath() for a file system path: a name starting
+   *        with ':' is relative here, as joinPath() joins it.
+   * @param path The path.
+   * @return Whether the file system takes it for absolute.
+   */
+  static auto isAbsoluteFsPath(const QString &path) -> bool;
+  /**
    * @brief Whether a folder between @p storeRoot and @p path is a symbolic
    * link (or, on Windows, a junction).
    *

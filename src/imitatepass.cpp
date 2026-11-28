@@ -169,7 +169,7 @@ auto ImitatePass::commitName(const QString &path) const -> QString {
   // other spelling through a link, another drive): "../.." or an absolute
   // path would carry the local layout too, so the file name alone.
   if (name == QLatin1String("..") || name.startsWith(QLatin1String("../")) ||
-      QDir::isAbsolutePath(name)) {
+      Util::isAbsoluteFsPath(name)) {
     name = QFileInfo(path).fileName();
   }
   name.replace(Util::endsWithGpg(), "");
@@ -1135,7 +1135,7 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
       }
       destFile = dest;
     } else if (destFileInfo.isDir()) {
-      destFile = QDir(dest).filePath(srcFileBaseName);
+      destFile = Util::joinPath(dest, srcFileBaseName);
     } else {
       destFile = dest;
     }
@@ -1146,7 +1146,7 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
     destFile.append(".gpg");
   } else if (srcFileInfo.isDir()) {
     if (destFileInfo.isDir()) {
-      destFile = QDir(dest).filePath(srcFileBaseName);
+      destFile = Util::joinPath(dest, srcFileBaseName);
     } else if (destFileInfo.isFile()) {
 #ifdef QT_DEBUG
       dbg() << "Destination is a file";
