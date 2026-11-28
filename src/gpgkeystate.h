@@ -71,4 +71,18 @@ QList<UserInfo> parseGpgColonOutput(const QString &output, bool secret);
  */
 QString primaryFingerprintOf(const QString &output, const QString &key);
 
+/**
+ * @brief The primary fingerprints of every key block in @p output that holds
+ *        @p key, as its primary key or as a subkey.
+ *
+ * gpg resolves a fingerprint or key ID among primary keys and subkeys alike,
+ * and anyone can bind another person's public key to their own key as a
+ * subkey: a `.gpg-id` line held by two blocks may be encrypted to either.
+ * @param output As for primaryFingerprintOf().
+ * @param key As for primaryFingerprintOf(); a trailing `!` is ignored.
+ * @return The holders' primary fingerprints in upper case, in listing
+ *         order, each once; empty when no block holds @p key.
+ */
+QStringList blocksHolding(const QString &output, const QString &key);
+
 #endif // SRC_GPGKEYSTATE_H_

@@ -156,6 +156,15 @@ class RealPass : public Pass {
    * @return Whether it was refused (and the user told).
    */
   auto refuseUnverifiedList(const QString &file) -> bool;
+  /**
+   * @brief The lines of every folder's own `.gpg-id` that pass's walk of
+   *        @p dir meets, for keyLinesHeldTwice(): pass re-encrypts each
+   *        entry there to its folder's nearest list.
+   * @param dir The folder pass walks.
+   * @param except A list left out (the one Init() replaces); empty for none.
+   * @return Their lines, together.
+   */
+  auto listLinesUnder(const QString &dir, const QString &except) -> QStringList;
 
   /**
    * @brief Refuse to have pass encrypt @p file when the walk to its list

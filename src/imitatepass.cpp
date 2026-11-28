@@ -308,6 +308,11 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
                       .arg(scratch->errorString()));
     return;
   }
+  // A line two key blocks hold may encrypt to either. Asked last, so a
+  // refusal for anything else runs no gpg.
+  if (refuseKeyLinesHeldTwice(recipients)) {
+    return;
+  }
   const QString output = scratch->filePath(QStringLiteral("entry.gpg"));
   TransactionHelper trans(&m_transaction, PASS_INSERT);
   const QStringList args =
@@ -655,6 +660,17 @@ auto ImitatePass::settleSignature(const QString &gpgIdFile,
   return true;
 }
 
+auto ImitatePass::fullKeyListing(QString *listing) -> int {
+  QString err;
+  return execBlocking(m_settings.gpgExecutable,
+                      {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
+                       QStringLiteral("--with-colons"),
+                       QStringLiteral("--with-fingerprint"),
+                       QStringLiteral("--with-subkey-fingerprint"),
+                       QStringLiteral("--list-keys")},
+                      listing, &err);
+}
+
 void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   // The .gpg-id is written as path + ".gpg-id": without the trailing
   // separator (the context menu hands over a cleaned path) that would be a
@@ -740,6 +756,12 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
       m_previousList = previous;
     }
   };
+  // A line two key blocks hold may encrypt to either: refused after the
+  // other checks, so a refusal for them runs no gpg, and before anything
+  // is written.
+  if (refuseKeyLinesHeldTwice(enabledKeyLines(users))) {
+    return;
+  }
   QByteArray written;
   QString sigToCommit;
   if (!writeGpgIdFile(gpgIdFile, users, &written)) {
@@ -981,6 +1003,10 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
     // An interrupted gpg is a cancel, not a bad signature.
     if (!m_reencryptCancel.load())
       emit critical(tr("Check .gpg-id file signature!"), why);
+    return false;
+  }
+  // Once per list, as the cache holds it.
+  if (refuseKeyLinesHeldTwice(recipients)) {
     return false;
   }
   recipients.sort();
