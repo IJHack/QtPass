@@ -34,6 +34,18 @@
 
 ### Security
 
+- A recipient key that another key also holds is refused instead of
+  encrypted to, with the native backend. gpg looks a `.gpg-id` fingerprint
+  up among subkeys too, and anyone can bind another person's public key to
+  their own as a subkey: after you imported such an update of a colleague's
+  key, every entry saved or re-encrypted for the person the line names went
+  to that colleague instead, without a word, and no access to the store was
+  needed. Saving, re-encrypting and changing recipients now refuse a key ID
+  or fingerprint line (grouped with spaces too) that more than one key
+  holds, and name both keys; so does a gpg that cannot list its keyring.
+  Lost convenience: such a folder cannot be saved to until the key that
+  claims the other's is deleted (scan finding ANT-2026-ZQIJE21W,
+  [#2383](https://github.com/IJHack/QtPass/pull/2383) on main).
 - A save whose gpg could not even be started is reported as failed again,
   with Git on. The commit queued behind it ran before the start failure was
   delivered, so the save was judged by the commit alone: with a pushed
