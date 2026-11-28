@@ -2093,12 +2093,25 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
       pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
       "an entry saved from this device is not asked about");
 
-  // A device opening this store for the first time (no record yet) with a
-  // signing key takes the entries it holds then as saved: an entry already
-  // there, in a folder that takes the top list, is not asked about.
-  QVERIFY(QFile::remove(EntryRecord::recordFile()));
+  // A device opening this store for the first time takes the entries it
+  // holds then as saved: an entry already there, in a folder that takes
+  // the top list, is not asked about. Opened as a copy at a path this run
+  // has not tried (EntryRecord seeds a store once per run), with its
+  // signed lists alongside, as a fresh clone would be.
+  QTemporaryDir clone;
+  QVERIFY(clone.isValid());
+  QDirIterator files(storeDir.path(), QDir::Files | QDir::Hidden,
+                     QDirIterator::Subdirectories);
+  while (files.hasNext()) {
+    const QString from = files.next();
+    const QString to =
+        QDir(clone.path())
+            .filePath(QDir(storeDir.path()).relativeFilePath(from));
+    QVERIFY(QDir().mkpath(QFileInfo(to).absolutePath()));
+    QVERIFY2(QFile::copy(from, to), qPrintable(from));
+  }
   const QString old =
-      QDir(storeDir.path()).filePath(QStringLiteral("web/old.gpg"));
+      QDir(clone.path()).filePath(QStringLiteral("web/old.gpg"));
   QCOMPARE(runGpg(m_gnupgHome.path(),
                   {QStringLiteral("--batch"), QStringLiteral("--yes"),
                    QStringLiteral("--trust-model"), QStringLiteral("always"),
@@ -2107,6 +2120,7 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
                    QStringLiteral("-o"), old},
                   QStringLiteral("old\n")),
            0);
+  QtPassSettings::setPassStore(clone.path());
   ImitatePass reopened;
   {
     AppSettings s = QtPassSettings::load();

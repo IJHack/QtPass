@@ -35,6 +35,7 @@ private slots:
   void initTestCase() { isolateTestSettings(); }
   void entryRecordSeedsOnceAndRemembersWrites();
   void entryRecordSeedsAStoreRootThatIsALink();
+  void entryRecordDoesNotRetryAFailedSeed();
   void parseIsStrict();
   void headerRoundTripsAndIsIgnoredByTheRecipientParser();
   void folderOfIsStoreRelativeAndCanonical();
@@ -140,6 +141,36 @@ void tst_gpgidgeneration::entryRecordSeedsAStoreRootThatIsALink() {
   EntryRecord::seedStore(link);
   QVERIFY(EntryRecord::known(link + QStringLiteral("/web/site.gpg")));
 #endif
+}
+
+/**
+ * @brief A first seed that cannot take the record's lock is not retried
+ *        later in the run: a later seed could take entries a pull brought
+ *        in as saved. The store stays unseeded, so its entries are unknown
+ *        and an edit asks (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_gpgidgeneration::entryRecordDoesNotRetryAFailedSeed() {
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QDir root(store.path());
+  {
+    QFile f(root.filePath(QStringLiteral("old.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  QDir().mkpath(QFileInfo(EntryRecord::recordFile()).absolutePath());
+  {
+    QLockFile busy(EntryRecord::recordFile() + QStringLiteral(".lock"));
+    QVERIFY(busy.tryLock(0));
+    EntryRecord::seedStore(store.path());
+  }
+  // A pull brings an entry in; a later init() seeds again.
+  {
+    QFile f(root.filePath(QStringLiteral("pulled.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly) && f.write("x") == 1);
+  }
+  EntryRecord::seedStore(store.path());
+  QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("pulled.gpg"))));
+  QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("old.gpg"))));
 }
 
 void tst_gpgidgeneration::parseIsStrict() {

@@ -14,7 +14,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLockFile>
+#include <QMutex>
 #include <QSaveFile>
+#include <QSet>
 
 #include <optional>
 
@@ -186,6 +188,19 @@ void EntryRecord::seedStore(const QString &storeRoot) {
     return;
   }
   const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));
+  // One try per store and run, the first open: a seed that could not be
+  // written (the record busy or unreadable) is not retried at a later
+  // init(), which may come after a pull and would take what the pull
+  // brought as saved. The store then stays unseeded, and an edit asks.
+  {
+    static QMutex mutex;
+    static QSet<QString> tried;
+    const QMutexLocker locker(&mutex);
+    if (tried.contains(store)) {
+      return;
+    }
+    tried.insert(store);
+  }
   update([&storeRoot, &store](Record &record) {
     if (record.stores.contains(store)) {
       return false;
