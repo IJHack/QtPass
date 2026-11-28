@@ -304,6 +304,14 @@ public slots:
    */
   void endReencryptPath();
 
+  /**
+   * @brief Ask whether to re-encrypt entries a re-encryption left because
+   *        they would gain readers, and re-encrypt them on a yes.
+   * @param dir The folder walked.
+   * @param files The entries left.
+   */
+  void askReencryptUnexpected(const QString &dir, const QStringList &files);
+
 private slots:
   void on_grepButton_toggled(bool checked);
   void on_grepResultsList_itemClicked(QTreeWidgetItem *item, int column);

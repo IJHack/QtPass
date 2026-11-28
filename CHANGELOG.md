@@ -34,6 +34,21 @@
 
 ### Security
 
+- Re-encrypting a folder now asks before it hands an entry copied in from
+  elsewhere to the folder's recipients, with the native backend.
+  Re-encryption decrypted every entry in the folder and encrypted it to the
+  folder's list, whoever could read it before: someone on one folder's list
+  who can push to a shared store could copy an entry from a folder they
+  cannot read into theirs, and the next save of that folder's recipients
+  gave them its plaintext. An entry that would become readable by someone on
+  the list who cannot read it now, and whom you did not just add, is now
+  left as it is and named, and QtPass asks whether to re-encrypt it; nothing
+  is pushed automatically while such entries are left. Taking readers away,
+  adding someone, and what you copy in yourself work as before. Who reads an
+  entry is judged by the recipient IDs it carries, so an entry crafted to
+  name a reader it does not have still passes (scan finding
+  ANT-2026-SEN4VBBB, [#2375](https://github.com/IJHack/QtPass/pull/2375) on
+  main).
 - A name that starts with `:` is a name in the store. Qt takes such a name
   for a resource path, which counts as absolute, so QtPass did not join it
   onto the store folder: an entry or folder named `:team` was hidden from

@@ -5,6 +5,7 @@
 
 #include "pass.h"
 #include "simpletransaction.h"
+#include <QSet>
 
 class QRegularExpression;
 class QThread;
@@ -294,6 +295,14 @@ public:
    * @param dir Directory path.
    */
   void reencryptPath(const QString &dir);
+  /**
+   * @brief Re-encrypt @p dir again, this time also the entries named, which
+   *        the last run left because they would gain readers (the user
+   *        agreed in the question).
+   * @param dir The folder the last run walked.
+   * @param files The entries the user agreed to re-encrypt.
+   */
+  void reencryptAlso(const QString &dir, const QStringList &files);
 
 signals:
   /**
@@ -304,6 +313,14 @@ signals:
    * @brief Emitted after finishing re-encryption.
    */
   void endReencryptPath();
+  /**
+   * @brief A re-encryption left entries as they were because their
+   *        folder's list would give them to someone who cannot read them
+   *        now (an entry copied in from a folder they are not on, say).
+   * @param dir The folder walked.
+   * @param files The entries left, absolute paths.
+   */
+  void unexpectedRecipients(const QString &dir, const QStringList &files);
 
   // Pass interface
 public:
@@ -342,6 +359,21 @@ public:
   void CancelGrep();
 
 private:
+  /**
+   * @brief The key IDs a gpg encryption to @p recipients reaches: a
+   *        throwaway encryption outside the store, read back.
+   * @param recipients The lines of a recipient list.
+   * @return The (sub)key IDs; empty when gpg could not encrypt or did not
+   *         say.
+   */
+  auto probeKeys(const QStringList &recipients) -> QSet<QString>;
+  /// The list Init() replaced and its file, for the run it starts: whom the
+  /// change added gains every entry, as adding someone means.
+  QStringList m_previousRecipients;
+  /// Init()'s .gpg-id, cleaned; empty outside its run.
+  QString m_previousGpgIdFile;
+  /// Entries the user agreed to re-encrypt (reencryptAlso()).
+  QStringList m_reencryptTrusted;
   int m_grepSeq = 0;
   QList<QThread *> m_grepThreads;
   QString m_transactionOutput;

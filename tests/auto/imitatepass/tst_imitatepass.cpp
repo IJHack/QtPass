@@ -272,7 +272,14 @@ void tst_imitatepass::reencryptEncryptArgvCarriesNoEncryptTo() {
                QStringLiteral("%1 files re-encrypted").arg(fileCount)),
            qPrintable(lastStatus));
 
-  const QList<QStringList> enc = encryptCalls(loggedCalls(logPath));
+  // The entries' encryptions, not the throwaway probe of each list that
+  // tells who would gain an entry.
+  QList<QStringList> enc;
+  for (const QStringList &call : encryptCalls(loggedCalls(logPath))) {
+    if (!call.join(QLatin1Char(' ')).contains(QStringLiteral("probe.gpg"))) {
+      enc << call;
+    }
+  }
   QCOMPARE(enc.size(), fileCount);
   for (const QStringList &argv : enc) {
     QVERIFY2(argv.contains(QStringLiteral("--no-encrypt-to")),

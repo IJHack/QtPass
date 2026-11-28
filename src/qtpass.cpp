@@ -164,6 +164,8 @@ void QtPass::setMainWindow() {
           m_mainWindow, &MainWindow::startReencryptPath);
   connect(QtPassSettings::getImitatePass(), &ImitatePass::endReencryptPath,
           m_mainWindow, &MainWindow::endReencryptPath);
+  connect(QtPassSettings::getImitatePass(), &ImitatePass::unexpectedRecipients,
+          m_mainWindow, &MainWindow::askReencryptUnexpected);
 
   connect(m_mainWindow, &MainWindow::passGitInitNeeded, []() {
 #ifdef QT_DEBUG
