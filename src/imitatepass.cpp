@@ -169,7 +169,7 @@ auto ImitatePass::commitName(const QString &path) const -> QString {
   // other spelling through a link, another drive): "../.." or an absolute
   // path would carry the local layout too, so the file name alone.
   if (name == QLatin1String("..") || name.startsWith(QLatin1String("../")) ||
-      QDir::isAbsolutePath(name)) {
+      Util::isAbsoluteFsPath(name)) {
     name = QFileInfo(path).fileName();
   }
   name.replace(Util::endsWithGpg(), "");
@@ -262,6 +262,10 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
     emit critical(tr("Can not edit"),
                   tr("Could not read encryption key to use, .gpg-id "
                      "file missing or invalid."));
+    return;
+  }
+  // A line two key blocks hold may encrypt to either: refused, not guessed.
+  if (refuseKeyLinesHeldTwice(recipients)) {
     return;
   }
   // --no-encrypt-to keeps an `encrypt-to` line in the user's gpg.conf from
@@ -612,6 +616,11 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
     // the recipients file they were encrypted to (#1682).
     addFile = !gitTracks(gpgIdFile);
   }
+  // A line two key blocks hold may encrypt to either: refused before the
+  // list is written and re-encrypted to.
+  if (refuseKeyLinesHeldTwice(enabledKeyLines(users))) {
+    return;
+  }
   writeGpgIdFile(gpgIdFile, users);
 
   if (!signingKeys.isEmpty()) {
@@ -736,6 +745,12 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
     if (!verifyGpgIdFile(gpgIdPath)) {
       emit critical(tr("Check .gpg-id file signature!"),
                     tr("Signature for %1 is invalid.").arg(gpgIdPath));
+      return false;
+    }
+    // Once per list: a line two key blocks hold may encrypt to either. In
+    // the inherited environment, as reencryptSingleFile() runs gpg.
+    if (refuseKeyLinesHeldTwice(getRecipientList(file, m_settings.passStore),
+                                false)) {
       return false;
     }
     gpgIdFilesVerified.append(gpgIdPath);
@@ -1120,7 +1135,7 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
       }
       destFile = dest;
     } else if (destFileInfo.isDir()) {
-      destFile = QDir(dest).filePath(srcFileBaseName);
+      destFile = Util::joinPath(dest, srcFileBaseName);
     } else {
       destFile = dest;
     }
@@ -1131,7 +1146,7 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
     destFile.append(".gpg");
   } else if (srcFileInfo.isDir()) {
     if (destFileInfo.isDir()) {
-      destFile = QDir(dest).filePath(srcFileBaseName);
+      destFile = Util::joinPath(dest, srcFileBaseName);
     } else if (destFileInfo.isFile()) {
 #ifdef QT_DEBUG
       dbg() << "Destination is a file";

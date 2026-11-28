@@ -55,6 +55,7 @@ private Q_SLOTS:
   void filterAcceptsNonGpgFileMatchingRegex();
   void rootIndexForNullFs();
   void rootIndexForMatchesManualMapping();
+  void filterAcceptsAColonName();
 };
 
 void tst_storemodel::dataRemovesGpgExtension() {
@@ -787,6 +788,31 @@ void tst_storemodel::rootIndexForMatchesManualMapping() {
   const QModelIndex manual =
       sm.mapFromSource(fsm.setRootPath(QDir::cleanPath(tempDir.path())));
   QCOMPARE(viaHelper, manual);
+}
+
+/**
+ * @brief An entry whose name starts with ':' is shown and found, not hidden
+ *        as an absolute Qt resource path (scan finding ANT-2026-70DZK0Q9).
+ */
+void tst_storemodel::filterAcceptsAColonName() {
+#ifdef Q_OS_WIN
+  QSKIP("Windows does not allow ':' in a file or directory name");
+#endif
+  QTemporaryDir tempDir;
+  QFile passwordFile(tempDir.path() + "/:colon.gpg");
+  QVERIFY(passwordFile.open(QFile::WriteOnly));
+  passwordFile.close();
+
+  QFileSystemModel fsm;
+  fsm.setRootPath(tempDir.path());
+
+  StoreModel sm;
+  sm.setModelAndStore(&fsm, tempDir.path());
+
+  sm.setFilterRegularExpression(QRegularExpression(QStringLiteral("colon")));
+  QModelIndex index = fsm.index(tempDir.path() + "/:colon.gpg");
+  QVERIFY(index.isValid());
+  QVERIFY(sm.filterAcceptsRow(index.row(), index.parent()));
 }
 
 QTEST_MAIN(tst_storemodel)

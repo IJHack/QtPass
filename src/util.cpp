@@ -485,3 +485,15 @@ auto Util::isBehindLink(const QString &path, const QString &storeRoot) -> bool {
   }
   return false;
 }
+
+auto Util::joinPath(const QString &dir, const QString &name) -> QString {
+  if (name.startsWith(QLatin1Char(':'))) {
+    return dir.endsWith(QLatin1Char('/')) ? dir + name
+                                          : dir + QLatin1Char('/') + name;
+  }
+  return QDir(dir).filePath(name);
+}
+
+auto Util::isAbsoluteFsPath(const QString &path) -> bool {
+  return QDir::isAbsolutePath(path) && !path.startsWith(QLatin1Char(':'));
+}

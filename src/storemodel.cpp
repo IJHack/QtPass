@@ -107,7 +107,7 @@ auto StoreModel::showThis(const QModelIndex &index) const -> bool {
     // a search would otherwise match those, open one and save it encrypted
     // to this store's recipients.
     if (path == QLatin1String("..") || path.startsWith(QLatin1String("../")) ||
-        QDir::isAbsolutePath(path)) {
+        Util::isAbsoluteFsPath(path)) {
       return false;
     }
     if (path.startsWith(".git")) {
@@ -148,7 +148,7 @@ auto StoreModel::leadsBack(const QString &path) const -> bool {
   const QString relative = QDir(store).relativeFilePath(path);
   if (relative == QLatin1String(".") || relative == QLatin1String("..") ||
       relative.startsWith(QLatin1String("../")) ||
-      QDir::isAbsolutePath(relative)) {
+      Util::isAbsoluteFsPath(relative)) {
     return false;
   }
   const QFileInfo info(path);
@@ -471,7 +471,7 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
       return false;
     }
     const QString destDir =
-        QDir::cleanPath(QDir(cleanedDest).filePath(srcFileInfo.fileName()));
+        QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
     return performDrop(cleanedSrc, destDir, action, false);
   }
   case dragAndDropInfoPasswordStore::ItemKind::File:

@@ -8,6 +8,7 @@
 #include "executor.h"
 #include "userinfo.h"
 
+#include <QHash>
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QQueue>
@@ -210,6 +211,56 @@ public:
    */
   auto listKeys(QStringList keystrings, bool secret = false) -> QList<UserInfo>;
   /**
+   * @brief What keyLinesHeldTwice() found. A struct rather than an optional
+   *        type: main/ still builds as C++11 against Qt 5.
+   */
+  struct KeyLineCheck {
+    bool listed = true; ///< Whether gpg listed the keyring.
+    /// Each line more than one key block holds, with its holders.
+    QHash<QString, QStringList> held;
+  };
+  /**
+   * @brief The key ID and fingerprint lines of a recipient list that more
+   *        than one key block holds, with those blocks.
+   *
+   * gpg resolves `-r <fingerprint>` among primary keys and subkeys, and
+   * anyone can bind another person's public key to their own as a subkey:
+   * after importing such a key, a line meant for one person may encrypt to
+   * the other. Such a line is refused, not guessed at.
+   * @param lines The lines of a recipient list.
+   * @param inStoreEnvironment List the keyring the store's commands use
+   *        (env, with a configured gpgHome), as Insert() and Init() encrypt
+   *        with; false for the inherited one, which the re-encryption uses.
+   * @return Each such line with its holders as "name (key ID)", and
+   *         whether gpg listed the keyring at all.
+   */
+  auto keyLinesHeldTwice(const QStringList &lines,
+                         bool inStoreEnvironment = true) -> KeyLineCheck;
+  /**
+   * @brief keyLinesHeldTwice() on a listing already made.
+   * @param lines The lines of a recipient list.
+   * @param listing Output of `gpg --with-colons --with-fingerprint
+   *        --with-subkey-fingerprint --list-keys`.
+   * @return As keyLinesHeldTwice().
+   */
+  static auto keyLinesHeldTwiceIn(const QStringList &lines,
+                                  const QString &listing)
+      -> QHash<QString, QStringList>;
+  /**
+   * @brief A message naming each line keyLinesHeldTwice() found and what
+   *        the user can do about it.
+   * @param check As keyLinesHeldTwice() returned it: lines held twice, or
+   *        a keyring that could not be listed.
+   * @return The message.
+   */
+  static auto describeKeyLinesHeldTwice(const KeyLineCheck &check) -> QString;
+  /**
+   * @brief The enabled users' key IDs, as Init() writes them to `.gpg-id`.
+   * @param users The users the dialog handed over.
+   * @return Their lines.
+   */
+  static auto enabledKeyLines(const QList<UserInfo> &users) -> QStringList;
+  /**
    * @brief List GPG keys.
    * @param keystring Search pattern.
    * @param secret Include secret keys.
@@ -305,6 +356,24 @@ public:
   }
 
 protected:
+  /**
+   * @brief The whole public keyring as keyLinesHeldTwice() reads it.
+   * @param listing Receives the colon listing.
+   * @param inStoreEnvironment As for keyLinesHeldTwice().
+   * @return gpg's exit code; -1 when it did not start.
+   */
+  virtual auto fullKeyListing(QString *listing, bool inStoreEnvironment) -> int;
+  /**
+   * @brief Refuse, with critical(), a recipient list with a line that more
+   *        than one key block holds (keyLinesHeldTwice()), or one that
+   *        cannot be checked.
+   * @param lines The lines of the list.
+   * @param inStoreEnvironment As for keyLinesHeldTwice().
+   * @return true when refused.
+   */
+  auto refuseKeyLinesHeldTwice(const QStringList &lines,
+                               bool inStoreEnvironment = true) -> bool;
+
   /**
    * @brief Whether the insert that just failed had put its entry in the
    * store before a later step failed. The backend that writes the entry

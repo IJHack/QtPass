@@ -315,6 +315,7 @@ private Q_SLOTS:
   // ImitatePass::Init must stage a .gpg-id that exists on disk but is not
   // tracked by git yet (follow-up to #1685)
   void initStagesUntrackedGpgId();
+  void joinPathTakesAColonNameForAName();
 
 private:
   // Run git in `dir`; returns false on launch failure or non-zero exit. Stdout
@@ -3684,6 +3685,24 @@ void tst_util::clearClipboardNeverTakesNonTextContent() {
   QVERIFY(QtPass::isOurs(QStringLiteral("pw"), QStringLiteral("pw"), copied));
   QVERIFY(
       !QtPass::isOurs(QStringLiteral("theirs"), QStringLiteral("pw"), copied));
+}
+
+/**
+ * @brief A store name starting with ':' is joined like any other name, not
+ *        taken for an absolute Qt resource path (scan finding
+ *        ANT-2026-70DZK0Q9).
+ */
+void tst_util::joinPathTakesAColonNameForAName() {
+  QCOMPARE(Util::joinPath(QStringLiteral("/store"), QStringLiteral(":team/db")),
+           QStringLiteral("/store/:team/db"));
+  QCOMPARE(Util::joinPath(QStringLiteral("/store/"), QStringLiteral(":x")),
+           QStringLiteral("/store/:x"));
+  QCOMPARE(Util::joinPath(QStringLiteral("/store"), QStringLiteral("team/db")),
+           QStringLiteral("/store/team/db"));
+  QCOMPARE(Util::joinPath(QStringLiteral("/store"), QStringLiteral("/abs/x")),
+           QStringLiteral("/abs/x"));
+  QVERIFY(!Util::isAbsoluteFsPath(QStringLiteral(":team/.gpg-id")));
+  QVERIFY(Util::isAbsoluteFsPath(QDir::rootPath()));
 }
 
 QTEST_MAIN(tst_util)

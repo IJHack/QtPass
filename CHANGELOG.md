@@ -45,6 +45,26 @@
   matches no key, or more than one, is kept as written, so OK neither adds
   nor drops anyone (scan finding ANT-2026-8Z9SUHAD,
   [#2380](https://github.com/IJHack/QtPass/pull/2380) on main).
+- A name that starts with `:` is a name in the store. Qt takes such a name
+  for a resource path, which counts as absolute, so QtPass did not join it
+  onto the store folder: an entry or folder named `:team` was hidden from
+  the tree and the search, a drag into a folder or a move used the bare
+  name, and the pass backend looked at the wrong place before saving (scan
+  finding ANT-2026-70DZK0Q9,
+  [#2377](https://github.com/IJHack/QtPass/pull/2377) and
+  [#2378](https://github.com/IJHack/QtPass/pull/2378) on main).
+- A recipient key that another key also holds is refused instead of
+  encrypted to, with the native backend. gpg looks a `.gpg-id` fingerprint
+  up among subkeys too, and anyone can bind another person's public key to
+  their own as a subkey: after you imported such an update of a colleague's
+  key, every entry saved or re-encrypted for the person the line names went
+  to that colleague instead, without a word, and no access to the store was
+  needed. Saving, re-encrypting and changing recipients now refuse a key ID
+  or fingerprint line (grouped with spaces too) that more than one key
+  holds, and name both keys; so does a gpg that cannot list its keyring.
+  Lost convenience: such a folder cannot be saved to until the key that
+  claims the other's is deleted (scan finding ANT-2026-ZQIJE21W,
+  [#2383](https://github.com/IJHack/QtPass/pull/2383) on main).
 - A save whose gpg could not even be started is reported as failed again,
   with Git on. The commit queued behind it ran before the start failure was
   delivered, so the save was judged by the commit alone: with a pushed
