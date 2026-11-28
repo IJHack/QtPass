@@ -45,6 +45,30 @@ public:
    */
   ~UsersDialog() override;
 
+  /**
+   * @brief How the lines of a recipient list match the keys in the keyring.
+   */
+  struct RecipientMatch {
+    QList<int> ticked;     ///< Rows of keys that one line names exactly.
+    QStringList ambiguous; ///< Lines more than one key matches exactly.
+    QStringList unmatched; ///< Lines no key matches exactly.
+  };
+  /**
+   * @brief Match recipient lines to keys exactly, not as gpg's search does.
+   *
+   * OK saves what is ticked. gpg's key search also finds keys that only
+   * resemble a recipient (a user ID containing the address, the recipient's
+   * key bound to another key as a subkey), which whoever made the key
+   * decides. So a key ID or fingerprint line ticks the key whose primary
+   * key it names, and an address or name line the key whose user ID or
+   * address it equals; a line two keys match is not ticked at all.
+   * @param lines The lines of the folder's recipient list.
+   * @param keys The keys in the keyring, as the dialog lists them.
+   * @return The rows to tick, and the lines to keep as written.
+   */
+  static auto matchRecipients(const QStringList &lines,
+                              const QList<UserInfo> &keys) -> RecipientMatch;
+
 public slots:
   /**
    * @brief Handle dialog acceptance.

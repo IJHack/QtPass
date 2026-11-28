@@ -105,60 +105,116 @@ void UsersDialog::markSecretKeys(QList<UserInfo> &users) {
   }
 }
 
+namespace {
+/**
+ * @brief The key ID or fingerprint @p line names: hex digits in a length
+ *        gpg reads as one, with an optional 0x and trailing "!", or a
+ *        fingerprint grouped with spaces.
+ * @param line A recipient line.
+ * @return The digits in upper case; empty for any other line.
+ */
+auto keyOfLine(const QString &line) -> QString {
+  QString key = line.trimmed();
+  if (key.endsWith(QLatin1Char('!'))) {
+    key.chop(1);
+  }
+  if (key.startsWith(QLatin1String("0x"), Qt::CaseInsensitive)) {
+    key.remove(0, 2);
+  }
+  static const QRegularExpression grouped(
+      QStringLiteral("^[0-9A-Fa-f]{4}(?:\\s+[0-9A-Fa-f]{4})+$"));
+  if (grouped.match(key).hasMatch()) {
+    static const QRegularExpression space(QStringLiteral("\\s"));
+    key.remove(space);
+  }
+  static const QRegularExpression hex(QStringLiteral(
+      "^(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{16}|[0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$"));
+  return hex.match(key).hasMatch() ? key.toUpper() : QString();
+}
+
+/**
+ * @brief The address in a user ID: what stands between its last angle
+ *        brackets, or the user ID itself when it is a bare address.
+ * @param uid A user ID.
+ * @return The address; empty when there is none.
+ */
+auto addressOf(const QString &uid) -> QString {
+  const int open = uid.lastIndexOf(QLatin1Char('<'));
+  const int close = uid.lastIndexOf(QLatin1Char('>'));
+  if (open >= 0 && close > open) {
+    return uid.mid(open + 1, close - open - 1).trimmed();
+  }
+  return uid.contains(QLatin1Char('@')) ? uid.trimmed() : QString();
+}
+} // namespace
+
+auto UsersDialog::matchRecipients(const QStringList &lines,
+                                  const QList<UserInfo> &keys)
+    -> RecipientMatch {
+  RecipientMatch match;
+  for (const QString &line : lines) {
+    const QString key = keyOfLine(line);
+    QString term = line.trimmed();
+    if (term.startsWith(QLatin1Char('<')) && term.endsWith(QLatin1Char('>'))) {
+      term = term.mid(1, term.size() - 2).trimmed();
+    }
+    QList<int> rows;
+    for (int row = 0; row < keys.size(); ++row) {
+      const QString id = keys.at(row).key_id.toUpper();
+      const QString &name = keys.at(row).name;
+      const bool hit =
+          !key.isEmpty()
+              // The primary key itself: a v4 key ID is its fingerprint's
+              // tail, a v5/v6 one its head. A subkey does not count.
+              ? (key.size() >= 40 ? id == key
+                                  : id.endsWith(key) ||
+                                        (id.size() == 64 && id.startsWith(key)))
+              : name.compare(term, Qt::CaseInsensitive) == 0 ||
+                    (!addressOf(name).isEmpty() &&
+                     addressOf(name).compare(term, Qt::CaseInsensitive) == 0);
+      if (hit) {
+        rows << row;
+      }
+    }
+    if (rows.size() == 1) {
+      match.ticked << rows.first();
+    } else if (rows.size() > 1) {
+      match.ambiguous << line;
+    } else {
+      match.unmatched << line;
+    }
+  }
+  return match;
+}
+
 void UsersDialog::loadRecipients() {
-  int count = 0;
-  QStringList recipients = Pass::getRecipientString(
-      m_dir.isEmpty() ? "" : m_dir, m_passStore, " ", &count);
-
-  QList<UserInfo> selectedUsers = m_pass->listKeys(recipients);
-  QSet<QString> selectedKeyIds;
-  for (const UserInfo &sel : selectedUsers) {
-    selectedKeyIds.insert(sel.key_id);
+  const QStringList lines =
+      Pass::getRecipientList(m_dir.isEmpty() ? "" : m_dir, m_passStore);
+  const RecipientMatch match = matchRecipients(lines, m_userList);
+  for (const int row : match.ticked) {
+    m_userList[row].enabled = true;
   }
-  for (auto &user : m_userList) {
-    if (selectedKeyIds.contains(user.key_id)) {
-      user.enabled = true;
-    }
+  // A line not ticked is kept as written (OK writes it back), so nothing a
+  // key's maker chose is added and nothing the list said is dropped.
+  const auto keep = [this](const QString &line, const QString &why) {
+    UserInfo kept;
+    kept.enabled = true;
+    kept.key_id = line;
+    kept.name = " ?? " + why;
+    m_userList.append(kept);
+  };
+  for (const QString &line : match.ambiguous) {
+    keep(line, tr("Matches more than one key; kept as written"));
   }
-
-  if (count > selectedUsers.size()) {
-    QStringList allRecipients =
-        Pass::getRecipientList(m_dir.isEmpty() ? "" : m_dir, m_passStore);
-
-    // Use bulk lookup to resolve all recipients at once (single gpg call)
-    // This preserves the original email/UID resolution behavior
-    QList<UserInfo> resolvedKeys = m_pass->listKeys(allRecipients);
-    // Track resolved recipients by their resolved key_id
-    QSet<QString> resolvedKeyIds;
-    for (const UserInfo &key : resolvedKeys) {
-      resolvedKeyIds.insert(key.key_id);
-    }
-
-    // Accept a recipient as resolved if GPG returned a key for it
-    // (either its exact key_id, or GPG resolved email/UID/fingerprint to it)
-    QSet<QString> resolvedRecipients;
-    for (const UserInfo &key : resolvedKeys) {
-      resolvedRecipients.insert(key.key_id);
-      // Also add the name (email/UID) of resolved keys as valid resolved tokens
-      // since GPG matched them to this key
-      if (!key.name.isEmpty()) {
-        resolvedRecipients.insert(
-            key.name.section('@', 0, 0));    // email local part
-        resolvedRecipients.insert(key.name); // full email/UID
-      }
-    }
-
-    for (const QString &recipient : allRecipients) {
-      if (!resolvedKeyIds.contains(recipient) &&
-          !resolvedRecipients.contains(recipient) &&
-          !selectedKeyIds.contains(recipient)) {
-        UserInfo i;
-        i.enabled = true;
-        i.key_id = recipient;
-        i.name = " ?? " + tr("Key not found in keyring");
-        m_userList.append(i);
-      }
-    }
+  // gpg's own answer tells a key that is missing from one that only does
+  // not match exactly; asked for a few lines at most.
+  constexpr int kMaxLookups = 10;
+  int lookups = 0;
+  for (const QString &line : match.unmatched) {
+    const bool found =
+        lookups++ < kMaxLookups && !m_pass->listKeys(line).isEmpty();
+    keep(line, found ? tr("Not matched exactly; kept as written")
+                     : tr("Key not found in keyring"));
   }
 }
 
