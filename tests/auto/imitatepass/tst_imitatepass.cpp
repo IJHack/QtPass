@@ -617,6 +617,7 @@ private Q_SLOTS:
   void reencryptReportsAGainingEntryItCannotHoldToAYes();
   void oldListProbeLooksNoKeysUp();
   void aFingerprintHeldByTwoKeysIsNotEncryptedTo();
+  void aKeyringThatCannotBeListedRefusesTheSave();
   void anUnknownOldListKeepsAReaderNoLongerListed();
   void reencryptPathCancelInterruptsActiveProcess();
   void reencryptPathCancelKillsProcessIgnoringTerminate();
@@ -1333,6 +1334,49 @@ void tst_imitatepass::aFingerprintHeldByTwoKeysIsNotEncryptedTo() {
 }
 
 /**
+ * @brief A gpg that starts but cannot list its keyring is not trusted to
+ *        resolve a key line: the save is refused rather than encrypted
+ *        unchecked (scan finding ANT-2026-ZQIJE21W).
+ */
+void tst_imitatepass::aKeyringThatCannotBeListedRefusesTheSave() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store = tmp.path();
+  const QString logPath = QDir(store).filePath("gpg-argv.log");
+  const QString script = QDir(store).filePath("nolist-gpg.sh");
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QStringLiteral("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '%1'\n"
+                           "case \"$*\" in *--list-keys*) exit 2;; esac\n"
+                           "cat >/dev/null\nexit 0\n")
+                .arg(logPath)
+                .toUtf8());
+    f.close();
+    QVERIFY(QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                              QFile::ExeOwner));
+  }
+  {
+    QFile list(QDir(store).filePath(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76\n") > 0);
+  }
+  ImitatePass pass;
+  pass.init(settingsFor(store, script));
+  QSignalSpy critical(&pass, &Pass::critical);
+  pass.Insert(QStringLiteral("new"), QStringLiteral("secret\n"), false);
+  QCOMPARE(critical.count(), 1);
+  QCOMPARE(critical.first().at(0).toString(),
+           QStringLiteral("Cannot check the recipient keys"));
+  QVERIFY2(encryptCalls(loggedCalls(logPath)).isEmpty(),
+           "nothing may be encrypted unchecked");
+#endif
+}
+
+/**
  * @brief A yes for entries the last run did not name starts no run; the
  *        interface MainWindow locked for it is released all the same
  *        (follow-up to scan finding ANT-2026-SEN4VBBB).
@@ -1367,7 +1411,10 @@ void tst_imitatepass::reencryptPathCancelStopsBetweenFiles() {
   {
     QFile script(fakeGpg);
     QVERIFY(script.open(QIODevice::WriteOnly | QIODevice::Text));
-    QVERIFY(script.write("#!/bin/sh\nsleep 0.3\nexit 2\n") > 0);
+    // The keyring lists (empty) for the recipient-key check; every other
+    // call is slow and fails.
+    QVERIFY(script.write("#!/bin/sh\ncase \"$*\" in *--list-keys*) exit 0;; "
+                         "esac\nsleep 0.3\nexit 2\n") > 0);
     script.close();
     QVERIFY(QFile::setPermissions(
         fakeGpg, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
@@ -2969,7 +3016,10 @@ void tst_imitatepass::insertRemovesTheTemporaryWhenGpgFails() {
   {
     QFile f(script);
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
-    f.write(QStringLiteral("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '%1'\ncat "
+    // The keyring lists (empty) for the recipient-key check, unlogged;
+    // every other call fails.
+    f.write(QStringLiteral("#!/bin/sh\ncase \"$*\" in *--list-keys*) exit 0;; "
+                           "esac\nprintf '%s\\n' \"$*\" >> '%1'\ncat "
                            ">/dev/null\nexit 2\n")
                 .arg(logPath)
                 .toUtf8());

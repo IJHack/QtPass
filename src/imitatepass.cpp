@@ -660,7 +660,7 @@ auto ImitatePass::settleSignature(const QString &gpgIdFile,
   return true;
 }
 
-auto ImitatePass::fullKeyListing(QString *listing) -> bool {
+auto ImitatePass::fullKeyListing(QString *listing) -> int {
   QString err;
   return execBlocking(m_settings.gpgExecutable,
                       {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
@@ -668,7 +668,7 @@ auto ImitatePass::fullKeyListing(QString *listing) -> bool {
                        QStringLiteral("--with-fingerprint"),
                        QStringLiteral("--with-subkey-fingerprint"),
                        QStringLiteral("--list-keys")},
-                      listing, &err) == 0;
+                      listing, &err);
 }
 
 void ImitatePass::Init(QString path, const QList<UserInfo> &users) {

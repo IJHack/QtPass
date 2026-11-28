@@ -58,6 +58,8 @@ class TrayIcon;
  */
 class MainWindow : public QMainWindow {
   Q_OBJECT
+  /// Drives exportPublicKey(), which only a context menu reaches.
+  friend class tst_mainwindow;
 
 public:
   /**

@@ -90,9 +90,9 @@ protected:
   /**
    * @brief The whole public keyring as keyLinesHeldTwice() reads it.
    * @param listing Receives the colon listing.
-   * @return Whether gpg listed it.
+   * @return gpg's exit code; -1 when it did not start.
    */
-  virtual auto fullKeyListing(QString *listing) -> bool;
+  virtual auto fullKeyListing(QString *listing) -> int;
   /**
    * @brief Refuse, with critical(), a recipient list with a line that more
    *        than one key block holds (keyLinesHeldTwice()).
@@ -350,10 +350,12 @@ public:
    * after importing such a key, a line meant for one person may encrypt to
    * the other. Such a line is refused, not guessed at.
    * @param lines The lines of a recipient list.
-   * @return Each such line, mapped to its holders as "name (key ID)".
+   * @return Each such line, mapped to its holders as "name (key ID)";
+   *         nothing when the keyring could not be listed, so a failed
+   *         listing is not taken for a clean one.
    */
   auto keyLinesHeldTwice(const QStringList &lines)
-      -> QHash<QString, QStringList>;
+      -> std::optional<QHash<QString, QStringList>>;
   /**
    * @brief keyLinesHeldTwice() on a listing already made.
    * @param lines The lines of a recipient list.
@@ -367,11 +369,12 @@ public:
   /**
    * @brief A message naming each line keyLinesHeldTwice() found and what
    *        the user can do about it.
-   * @param held As keyLinesHeldTwice() returned it, not empty.
+   * @param held As keyLinesHeldTwice() returned it: not empty, or nothing
+   *        for a keyring that could not be listed.
    * @return The message.
    */
-  static auto describeKeyLinesHeldTwice(const QHash<QString, QStringList> &held)
-      -> QString;
+  static auto describeKeyLinesHeldTwice(
+      const std::optional<QHash<QString, QStringList>> &held) -> QString;
   /**
    * @brief List GPG keys.
    * @param keystring Search pattern.

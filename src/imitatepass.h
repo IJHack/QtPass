@@ -551,9 +551,9 @@ protected:
    * @brief Pass::fullKeyListing() in the calling thread's environment, so a
    *        re-encryption run's worker lists the store's keyring.
    * @param listing Receives the colon listing.
-   * @return Whether gpg listed it.
+   * @return As Pass::fullKeyListing().
    */
-  auto fullKeyListing(QString *listing) -> bool override;
+  auto fullKeyListing(QString *listing) -> int override;
 
 public:
   /**

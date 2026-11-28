@@ -389,14 +389,16 @@ void UsersDialog::selectRecipients(const QStringList &listed) {
   // A key ID or fingerprint that two key blocks hold (someone bound another
   // person's key to their own as a subkey) may encrypt to either: kept as
   // written and named, and not looked up, which would tick the other key.
-  if (const QHash<QString, QStringList> held =
+  // A keyring that cannot be listed leaves every line untold: all kept as
+  // written, nothing probed.
+  if (const std::optional<QHash<QString, QStringList>> held =
           m_pass->keyLinesHeldTwice(recipients);
-      !held.isEmpty()) {
+      !held || !held->isEmpty()) {
     showRecipientWarning(Pass::describeKeyLinesHeldTwice(held),
                          QStringLiteral("heldTwiceWarning"));
     QStringList rest;
     for (const QString &line : std::as_const(recipients)) {
-      if (held.contains(line)) {
+      if (!held || held->contains(line)) {
         keepAsWritten(line, tr("Held by more than one key; kept as written"));
       } else {
         rest << line;

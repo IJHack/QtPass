@@ -807,6 +807,27 @@ void tst_gpgkeystate::blocksHoldingFindsAKeyBoundAsSomeoneElsesSubkey() {
                                        "(68C50C4D5A13F642)"),
                         QStringLiteral("Bob <bob@example.org> "
                                        "(693A0AF3FA364E76)")}));
+
+  // Grouped as gpg --fingerprint prints it: gpg reads it, so it is checked.
+  const QString grouped =
+      QStringLiteral("4EF2 550F 79F4 E9E6 8B09  F71D 693A 0AF3 FA36 4E76");
+  QCOMPARE(Pass::keyLinesHeldTwiceIn({grouped}, listing).keys(),
+           QStringList{grouped});
+
+  // A v5/v6 holder is named by its fingerprint's head.
+  const QString m64 =
+      QString(16, QLatin1Char('A')) + QString(48, QLatin1Char('1'));
+  const QString b64 =
+      QString(16, QLatin1Char('B')) + QString(48, QLatin1Char('2'));
+  const QString v5 =
+      QStringLiteral("pub:f:255:22:%1:1:::f::::\nfpr:::::::::%2:\n"
+                     "uid:f::::1::H::M::::\nsub:f:255:22:%3:1::::::a:\n"
+                     "fpr:::::::::%4:\npub:f:255:22:%3:1:::f::::\n"
+                     "fpr:::::::::%4:\nuid:f::::1::H::B::::\n")
+          .arg(m64.left(16), m64, b64.left(16), b64);
+  QCOMPARE(Pass::keyLinesHeldTwiceIn({b64}, v5).value(b64),
+           QStringList({QStringLiteral("M (AAAAAAAAAAAAAAAA)"),
+                        QStringLiteral("B (BBBBBBBBBBBBBBBB)")}));
 }
 
 /**
