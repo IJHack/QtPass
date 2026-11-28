@@ -1,5 +1,9 @@
 <map id="Pass::init" name="Pass::init">
-<area shape="rect" id="Node000001" title="Initialize the Pass instance with a settings snapshot." alt="" coords="5,5,85,33"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#a3a8bd6ab55ed8b2338955f01573bc2fb" title="Progress or a non&#45;fatal problem worth a line in the status bar (&quot;Creating backup commit&quot;,..." alt="" coords="133,5,258,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,17,120,19,114,20,85,22"/>
+<area shape="rect" id="Node000001" title="Initialize the Pass instance with a settings snapshot." alt="" coords="5,32,85,60"/>
+<area shape="rect" id="Node000002" href="$class_entry_record.html#a021e9ee77e5aaa8f3d9a70779aa70125" title="Record every entry of a store the first time it is seen; later calls for the same store do nothing...." alt="" coords="133,5,306,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,37,120,34,115,36,86,42"/>
+<area shape="rect" id="Node000004" href="$class_pass.html#a3a8bd6ab55ed8b2338955f01573bc2fb" title="Progress or a non&#45;fatal problem worth a line in the status bar (&quot;Creating backup commit&quot;,..." alt="" coords="157,57,282,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="85,49,144,59,139,61,85,54"/>
+<area shape="rect" id="Node000003" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="354,5,516,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,17,341,19,336,19,306,22"/>
 </map>

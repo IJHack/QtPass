@@ -41,6 +41,7 @@ var group__backend =
         [ "checked", "struct_imitate_pass_1_1_reencrypt_result.html#aa2d55a9aad9499e114e002f106a5328f", null ],
         [ "failed", "struct_imitate_pass_1_1_reencrypt_result.html#a61a9845141cf4db0ed17e6ec38ee4330", null ],
         [ "reencrypted", "struct_imitate_pass_1_1_reencrypt_result.html#a361f02fa1e8941a21c36ac5c76412774", null ],
+        [ "rewritten", "struct_imitate_pass_1_1_reencrypt_result.html#ae739df1e497fdc1380a0d2b409b79a60", null ],
         [ "stillReadByRemoved", "struct_imitate_pass_1_1_reencrypt_result.html#ad7dd3b39ff860337c6f6c628ff3107c8", null ],
         [ "total", "struct_imitate_pass_1_1_reencrypt_result.html#aad78e6196e403eb0834539269eb92646", null ],
         [ "unexpected", "struct_imitate_pass_1_1_reencrypt_result.html#a9b2eda2e11e935fd052285667c8fd9cf", null ],
@@ -102,6 +103,7 @@ var group__backend =
       [ "prepareBlocking", "class_imitate_pass.html#a06038deee0bbe31a75b9580e1d2990ae", null ],
       [ "primaryKeysOf", "class_imitate_pass.html#a16040e5942453c908bdaa892357ac08b", null ],
       [ "pullBeforeReencrypt", "class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7", null ],
+      [ "readersAnEditWouldAdd", "class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1", null ],
       [ "recipientsForDir", "class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e", null ],
       [ "recipientsForEntry", "class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3", null ],
       [ "recoverReencryptLeftovers", "class_imitate_pass.html#ae12b9655fdad620c3f6810aed04191ed", null ],
@@ -187,6 +189,11 @@ var group__backend =
       [ "SkippedWalk", "struct_pass_1_1_skipped_walk.html", [
         [ "recordError", "struct_pass_1_1_skipped_walk.html#aca19a6cf99efa09ed47299a049a76eda", null ],
         [ "skipped", "struct_pass_1_1_skipped_walk.html#a00b5c0c7d471035bded05e3eb3d4e679", null ]
+      ] ],
+      [ "EditReaders", "struct_pass_1_1_edit_readers.html", [
+        [ "operator==", "struct_pass_1_1_edit_readers.html#a793cefb7b24491480fa6a3dda1aae0b3", null ],
+        [ "names", "struct_pass_1_1_edit_readers.html#a9b15b6d28327513842a0f8ca8eefc200", null ],
+        [ "notSavedHere", "struct_pass_1_1_edit_readers.html#ab29f9828a803b05ec201e377740c3ea2", null ]
       ] ],
       [ "RecipientsForEditing", "struct_pass_1_1_recipients_for_editing.html", [
         [ "State", "struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073", [
@@ -288,6 +295,7 @@ var group__backend =
       [ "pushIsAutomatic", "class_pass.html#a507057c5ae685ca61469c4dae27fd2e6", null ],
       [ "queueInsert", "class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f", null ],
       [ "queueShow", "class_pass.html#a36a6f3e2815272e10ff895edc487d388", null ],
+      [ "readersAnEditWouldAdd", "class_pass.html#adda16c6e58d52ec20b10badf6c0127ca", null ],
       [ "recipientsForEditing", "class_pass.html#a849c5089c91fa9599653d9dad6e4c28c", null ],
       [ "refuseAsNotPartOfStore", "class_pass.html#a587c7c2f547746e11e668cdb769f0f69", null ],
       [ "refuseBusyForExpectedList", "class_pass.html#a876c07a0bb6d00c63f82c4abae0de5e4", null ],

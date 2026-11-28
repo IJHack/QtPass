@@ -1,0 +1,9 @@
+<map id="src/entryrecord.h" name="src/entryrecord.h">
+<area shape="rect" id="Node000001" title="EntryRecord: the entry paths this device has saved, kept outside the store." alt="" coords="185,5,316,33"/>
+<area shape="rect" id="Node000002" href="$entryrecord_8cpp.html" title="Implements EntryRecord: a JSON file of hashed entry paths, written under a lock file as the generatio..." alt="" coords="5,81,152,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,40,110,83,108,78,203,39"/>
+<area shape="rect" id="Node000003" href="$imitatepass_8cpp.html" title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha..." alt="" coords="176,81,325,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="252,47,253,82,248,79,249,51"/>
+<area shape="rect" id="Node000004" href="$pass_8cpp.html" title="Implements what both backends share: the environment the store&#39;s processes run in,..." alt="" coords="349,81,450,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="292,38,376,81,371,81,290,43"/>
+</map>

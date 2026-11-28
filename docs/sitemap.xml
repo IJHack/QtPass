@@ -32,6 +32,12 @@
     <loc>https://qtpass.org/docs/deselectabletreeview_8h_source.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/entryrecord_8cpp_source.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/entryrecord_8h_source.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/enums_8h_source.html</loc>
   </url>
   <url>
@@ -357,6 +363,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/deselectabletreeview_8h.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/entryrecord_8cpp.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/entryrecord_8h.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/enums_8h.html</loc>
@@ -734,6 +746,12 @@
     <loc>https://qtpass.org/docs/class_done_wizard_page-members.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/class_entry_record.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/class_entry_record-members.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/class_executor.html</loc>
   </url>
   <url>
@@ -942,6 +960,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/struct_pass_1_1_skipped_walk-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_pass_1_1_edit_readers.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_pass_1_1_edit_readers-members.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/struct_pass_1_1_recipients_for_editing.html</loc>

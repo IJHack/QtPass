@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-28 16:41:57</td>
+            <td class="headerValue">2026-11-28 17:42:19</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span>              :  * This is used as a fallback when RealPass cannot be initialized.</span>
 <span id="L40"><span class="lineNum">      40</span>              :  */</span>
 <span id="L41"><span class="lineNum">      41</span>              : class ImitatePass : public Pass {</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         736 :   Q_OBJECT</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         750 :   Q_OBJECT</span></span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              :   friend class tst_util;</span>
 <span id="L45"><span class="lineNum">      45</span>              :   friend class tst_imitatepass;</span>
@@ -450,12 +450,12 @@
 <span id="L377"><span class="lineNum">     377</span>              :      */</span>
 <span id="L378"><span class="lineNum">     378</span>              :     TransactionHelper(SimpleTransaction *trans, PROCESS result)</span>
 <span id="L379"><span class="lineNum">     379</span>              :         : m_transaction(trans), m_result(result) {</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         116 :       m_transaction-&gt;transactionStart();</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         116 :     }</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         119 :       m_transaction-&gt;transactionStart();</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         119 :     }</span></span>
 <span id="L382"><span class="lineNum">     382</span>              :     /**</span>
 <span id="L383"><span class="lineNum">     383</span>              :      * @brief End transaction on destruction.</span>
 <span id="L384"><span class="lineNum">     384</span>              :      */</span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         116 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         119 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
 <span id="L386"><span class="lineNum">     386</span>              :   };</span>
 <span id="L387"><span class="lineNum">     387</span>              : </span>
 <span id="L388"><span class="lineNum">     388</span>              : protected:</span>
@@ -599,495 +599,496 @@
 <span id="L526"><span class="lineNum">     526</span>              :    * @param overwrite true to overwrite an existing file.</span>
 <span id="L527"><span class="lineNum">     527</span>              :    */</span>
 <span id="L528"><span class="lineNum">     528</span>              :   void Insert(QString file, QString newValue, bool overwrite) override;</span>
-<span id="L529"><span class="lineNum">     529</span>              :   /**</span>
-<span id="L530"><span class="lineNum">     530</span>              :    * @brief Remove password.</span>
-<span id="L531"><span class="lineNum">     531</span>              :    * @param file Path to the file or directory to remove.</span>
-<span id="L532"><span class="lineNum">     532</span>              :    * @param isDir true if removing a directory.</span>
-<span id="L533"><span class="lineNum">     533</span>              :    */</span>
-<span id="L534"><span class="lineNum">     534</span>              :   void Remove(QString file, bool isDir) override;</span>
-<span id="L535"><span class="lineNum">     535</span>              :   /**</span>
-<span id="L536"><span class="lineNum">     536</span>              :    * @brief Initialize store.</span>
-<span id="L537"><span class="lineNum">     537</span>              :    *</span>
-<span id="L538"><span class="lineNum">     538</span>              :    * Writes (and signs) the folder's `.gpg-id`, commits it when Git is used</span>
-<span id="L539"><span class="lineNum">     539</span>              :    * and re-encrypts the folder to it. When that commit fails the entries are</span>
-<span id="L540"><span class="lineNum">     540</span>              :    * still re-encrypted, without any Git step, and a critical() afterwards</span>
-<span id="L541"><span class="lineNum">     541</span>              :    * says the change is not committed and whether the re-encryption</span>
-<span id="L542"><span class="lineNum">     542</span>              :    * completed. Nothing is written while `.gpg-id` or `.gpg-id.sig` is</span>
-<span id="L543"><span class="lineNum">     543</span>              :    * there as something other than a regular file (a folder).</span>
-<span id="L544"><span class="lineNum">     544</span>              :    * @param path Root path of the password store.</span>
-<span id="L545"><span class="lineNum">     545</span>              :    * @param users List of recipient GPG keys.</span>
-<span id="L546"><span class="lineNum">     546</span>              :    */</span>
-<span id="L547"><span class="lineNum">     547</span>              :   void Init(QString path, const QList&lt;UserInfo&gt; &amp;users) override;</span>
-<span id="L548"><span class="lineNum">     548</span>              : </span>
-<span id="L549"><span class="lineNum">     549</span>              : protected:</span>
-<span id="L550"><span class="lineNum">     550</span>              :   /**</span>
-<span id="L551"><span class="lineNum">     551</span>              :    * @brief Pass::fullKeyListing() in the calling thread's environment, so a</span>
-<span id="L552"><span class="lineNum">     552</span>              :    *        re-encryption run's worker lists the store's keyring.</span>
-<span id="L553"><span class="lineNum">     553</span>              :    * @param listing Receives the colon listing.</span>
-<span id="L554"><span class="lineNum">     554</span>              :    * @return As Pass::fullKeyListing().</span>
-<span id="L555"><span class="lineNum">     555</span>              :    */</span>
-<span id="L556"><span class="lineNum">     556</span>              :   auto fullKeyListing(QString *listing) -&gt; int override;</span>
-<span id="L557"><span class="lineNum">     557</span>              : </span>
-<span id="L558"><span class="lineNum">     558</span>              : public:</span>
-<span id="L559"><span class="lineNum">     559</span>              :   /**</span>
-<span id="L560"><span class="lineNum">     560</span>              :    * @brief Re-encrypt entire directory.</span>
-<span id="L561"><span class="lineNum">     561</span>              :    *</span>
-<span id="L562"><span class="lineNum">     562</span>              :    * Emits startReencryptPath() synchronously, then runs the scan and the</span>
-<span id="L563"><span class="lineNum">     563</span>              :    * per-file gpg calls on a worker thread. Progress is reported through</span>
-<span id="L564"><span class="lineNum">     564</span>              :    * reencryptProgress(); per-file failures are collected and reported in a</span>
-<span id="L565"><span class="lineNum">     565</span>              :    * single critical() once the run is over, followed by endReencryptPath().</span>
-<span id="L566"><span class="lineNum">     566</span>              :    * A second call while a run is active is ignored. Dot-named entries</span>
-<span id="L567"><span class="lineNum">     567</span>              :    * (`.env.gpg`) are re-encrypted too, as with `pass init`; hidden folders</span>
-<span id="L568"><span class="lineNum">     568</span>              :    * (`.git`, `.stversions`) are not entered.</span>
-<span id="L569"><span class="lineNum">     569</span>              :    * @param dir Directory path, or one entry's `.gpg` file (a move</span>
-<span id="L570"><span class="lineNum">     570</span>              :    *        re-encrypts what it moved, not the folder around it).</span>
-<span id="L571"><span class="lineNum">     571</span>              :    */</span>
-<span id="L572"><span class="lineNum">     572</span>              :   void reencryptPath(const QString &amp;dir);</span>
-<span id="L573"><span class="lineNum">     573</span>              :   /**</span>
-<span id="L574"><span class="lineNum">     574</span>              :    * @brief Re-encrypt @p dir under @p settings, the current profile's.</span>
-<span id="L575"><span class="lineNum">     575</span>              :    *</span>
-<span id="L576"><span class="lineNum">     576</span>              :    * This backend re-encrypts also when pass is the active one, and then is</span>
-<span id="L577"><span class="lineNum">     577</span>              :    * not re-initialised on a profile switch: without this it would decrypt</span>
-<span id="L578"><span class="lineNum">     578</span>              :    * the current profile's entries and encrypt them to the recipients and</span>
-<span id="L579"><span class="lineNum">     579</span>              :    * signing policy of the profile it last ran for. The settings are taken</span>
-<span id="L580"><span class="lineNum">     580</span>              :    * only when no run is active, so a running one keeps its own.</span>
-<span id="L581"><span class="lineNum">     581</span>              :    * @param dir Directory path.</span>
-<span id="L582"><span class="lineNum">     582</span>              :    * @param settings The current settings.</span>
-<span id="L583"><span class="lineNum">     583</span>              :    */</span>
-<span id="L584"><span class="lineNum">     584</span>              :   void reencryptPath(const QString &amp;dir, const AppSettings &amp;settings);</span>
-<span id="L585"><span class="lineNum">     585</span>              :   /**</span>
-<span id="L586"><span class="lineNum">     586</span>              :    * @brief Ask a running reencryptPath() to stop.</span>
-<span id="L587"><span class="lineNum">     587</span>              :    *</span>
-<span id="L588"><span class="lineNum">     588</span>              :    * Only sets a flag. The worker starts no further gpg or git process, and</span>
-<span id="L589"><span class="lineNum">     589</span>              :    * the one it is blocked on (gpg waiting on pinentry, say) is terminated by</span>
-<span id="L590"><span class="lineNum">     590</span>              :    * the worker itself, and killed if it is still running after a short grace</span>
-<span id="L591"><span class="lineNum">     591</span>              :    * period, so the cancel takes effect promptly rather than after the current</span>
-<span id="L592"><span class="lineNum">     592</span>              :    * file. The store stays</span>
-<span id="L593"><span class="lineNum">     593</span>              :    * consistent: reencryptSingleFile() only replaces a file once the new</span>
-<span id="L594"><span class="lineNum">     594</span>              :    * ciphertext is verified, so an interrupted file is left untouched, or</span>
-<span id="L595"><span class="lineNum">     595</span>              :    * already re-encrypted but not yet committed when git was the process that</span>
-<span id="L596"><span class="lineNum">     596</span>              :    * was interrupted. The remaining files are left untouched and the</span>
-<span id="L597"><span class="lineNum">     597</span>              :    * interrupted file is not reported as a failure. endReencryptPath() is</span>
-<span id="L598"><span class="lineNum">     598</span>              :    * still emitted when the worker has stopped.</span>
-<span id="L599"><span class="lineNum">     599</span>              :    */</span>
-<span id="L600"><span class="lineNum">     600</span>              :   void cancelReencryptPath();</span>
-<span id="L601"><span class="lineNum">     601</span>              :   /**</span>
-<span id="L602"><span class="lineNum">     602</span>              :    * @brief Re-encrypt @p files in @p dir after the user agreed to it.</span>
-<span id="L603"><span class="lineNum">     603</span>              :    *</span>
-<span id="L604"><span class="lineNum">     604</span>              :    * A run leaves alone an entry encrypted to other keys than its folder had</span>
-<span id="L605"><span class="lineNum">     605</span>              :    * (unexpectedRecipients()): someone who can read one folder could have</span>
-<span id="L606"><span class="lineNum">     606</span>              :    * copied it in from a folder they cannot read, and re-encrypting it would</span>
-<span id="L607"><span class="lineNum">     607</span>              :    * hand them its plaintext. This runs @p dir again with @p files taken as</span>
-<span id="L608"><span class="lineNum">     608</span>              :    * they are.</span>
-<span id="L609"><span class="lineNum">     609</span>              :    * Only entries the last run named, each only while its bytes are those it</span>
-<span id="L610"><span class="lineNum">     610</span>              :    * was named with; the run takes those and nothing else.</span>
-<span id="L611"><span class="lineNum">     611</span>              :    * @param dir The folder of the run that found them.</span>
-<span id="L612"><span class="lineNum">     612</span>              :    * @param files The entries, as unexpectedRecipients() named them.</span>
-<span id="L613"><span class="lineNum">     613</span>              :    * @param settings The current settings, as for reencryptPath().</span>
-<span id="L614"><span class="lineNum">     614</span>              :    */</span>
-<span id="L615"><span class="lineNum">     615</span>              :   void reencryptAlso(const QString &amp;dir, const QStringList &amp;files,</span>
-<span id="L616"><span class="lineNum">     616</span>              :                      const AppSettings &amp;settings);</span>
-<span id="L617"><span class="lineNum">     617</span>              : </span>
-<span id="L618"><span class="lineNum">     618</span>              : signals:</span>
-<span id="L619"><span class="lineNum">     619</span>              :   /**</span>
-<span id="L620"><span class="lineNum">     620</span>              :    * @brief A reencryptPath() run is about to start its worker thread.</span>
-<span id="L621"><span class="lineNum">     621</span>              :    *</span>
-<span id="L622"><span class="lineNum">     622</span>              :    * The main window disables the interface and shows a progress dialog</span>
-<span id="L623"><span class="lineNum">     623</span>              :    * with a Cancel button on it. Always followed by endReencryptPath().</span>
-<span id="L624"><span class="lineNum">     624</span>              :    */</span>
-<span id="L625"><span class="lineNum">     625</span>              :   void startReencryptPath();</span>
-<span id="L626"><span class="lineNum">     626</span>              :   /**</span>
-<span id="L627"><span class="lineNum">     627</span>              :    * @brief A reencryptPath() run is over, whether it finished, failed, was</span>
-<span id="L628"><span class="lineNum">     628</span>              :    * cancelled or was refused; the main window releases the interface.</span>
-<span id="L629"><span class="lineNum">     629</span>              :    *</span>
-<span id="L630"><span class="lineNum">     630</span>              :    * Also emitted without a preceding startReencryptPath() when the folder</span>
-<span id="L631"><span class="lineNum">     631</span>              :    * is refused before anything starts.</span>
-<span id="L632"><span class="lineNum">     632</span>              :    */</span>
-<span id="L633"><span class="lineNum">     633</span>              :   void endReencryptPath();</span>
-<span id="L634"><span class="lineNum">     634</span>              :   /**</span>
-<span id="L635"><span class="lineNum">     635</span>              :    * @brief Re-encryption progress: @p current of @p total files checked.</span>
-<span id="L636"><span class="lineNum">     636</span>              :    *</span>
-<span id="L637"><span class="lineNum">     637</span>              :    * Emitted from the worker thread; connect with a queued (or automatic)</span>
-<span id="L638"><span class="lineNum">     638</span>              :    * connection.</span>
-<span id="L639"><span class="lineNum">     639</span>              :    * @param current Number of files checked so far, including this one.</span>
-<span id="L640"><span class="lineNum">     640</span>              :    * @param total Total number of files found by the scan.</span>
-<span id="L641"><span class="lineNum">     641</span>              :    */</span>
-<span id="L642"><span class="lineNum">     642</span>              :   void reencryptProgress(int current, int total);</span>
-<span id="L643"><span class="lineNum">     643</span>              :   /**</span>
-<span id="L644"><span class="lineNum">     644</span>              :    * @brief A run left @p files alone: re-encrypting one would let someone</span>
-<span id="L645"><span class="lineNum">     645</span>              :    * on its folder's list read it who cannot now, and whom the change of the</span>
-<span id="L646"><span class="lineNum">     646</span>              :    * list did not add. An entry copied in from a folder they cannot read</span>
-<span id="L647"><span class="lineNum">     647</span>              :    * must not reach them without the user's say. reencryptAlso() takes them</span>
-<span id="L648"><span class="lineNum">     648</span>              :    * once the user agreed. Emitted after endReencryptPath().</span>
-<span id="L649"><span class="lineNum">     649</span>              :    * @param dir The folder of the run.</span>
-<span id="L650"><span class="lineNum">     650</span>              :    * @param files The entries left alone, absolute.</span>
-<span id="L651"><span class="lineNum">     651</span>              :    * @param details For each, who would gain it, and who was removed from</span>
-<span id="L652"><span class="lineNum">     652</span>              :    *        the list and still reads it (the run then holds the automatic</span>
-<span id="L653"><span class="lineNum">     653</span>              :    *        push).</span>
-<span id="L654"><span class="lineNum">     654</span>              :    */</span>
-<span id="L655"><span class="lineNum">     655</span>              :   void unexpectedRecipients(const QString &amp;dir, const QStringList &amp;files,</span>
-<span id="L656"><span class="lineNum">     656</span>              :                             const QStringList &amp;details);</span>
-<span id="L657"><span class="lineNum">     657</span>              : </span>
-<span id="L658"><span class="lineNum">     658</span>              :   // Pass interface</span>
-<span id="L659"><span class="lineNum">     659</span>              : public:</span>
-<span id="L660"><span class="lineNum">     660</span>              :   /**</span>
-<span id="L661"><span class="lineNum">     661</span>              :    * @brief Move password file.</span>
-<span id="L662"><span class="lineNum">     662</span>              :    *</span>
-<span id="L663"><span class="lineNum">     663</span>              :    * As `pass mv`, what moved is then re-encrypted for the recipients where</span>
-<span id="L664"><span class="lineNum">     664</span>              :    * it landed, when another `.gpg-id` applies there than where it came from</span>
-<span id="L665"><span class="lineNum">     665</span>              :    * (a folder with its own list takes that along): see reencryptMoved().</span>
-<span id="L666"><span class="lineNum">     666</span>              :    * With Git that happens once the queued git mv has run. No message box</span>
-<span id="L667"><span class="lineNum">     667</span>              :    * opens while the move's Git commands are being queued.</span>
-<span id="L668"><span class="lineNum">     668</span>              :    * @param src Source path.</span>
-<span id="L669"><span class="lineNum">     669</span>              :    * @param dest Destination path.</span>
-<span id="L670"><span class="lineNum">     670</span>              :    * @param force true to overwrite existing destination.</span>
-<span id="L671"><span class="lineNum">     671</span>              :    */</span>
-<span id="L672"><span class="lineNum">     672</span>              :   void Move(const QString src, const QString dest, const bool force) override;</span>
-<span id="L673"><span class="lineNum">     673</span>              :   /**</span>
-<span id="L674"><span class="lineNum">     674</span>              :    * @brief Copy password file.</span>
-<span id="L675"><span class="lineNum">     675</span>              :    * @param src Source path.</span>
-<span id="L676"><span class="lineNum">     676</span>              :    * @param dest Destination path.</span>
-<span id="L677"><span class="lineNum">     677</span>              :    * @param force true to overwrite existing destination.</span>
-<span id="L678"><span class="lineNum">     678</span>              :    */</span>
-<span id="L679"><span class="lineNum">     679</span>              :   void Copy(const QString src, const QString dest, const bool force) override;</span>
-<span id="L680"><span class="lineNum">     680</span>              :   /**</span>
-<span id="L681"><span class="lineNum">     681</span>              :    * @brief Search all password content by GPG-decrypting each .gpg file.</span>
-<span id="L682"><span class="lineNum">     682</span>              :    *</span>
-<span id="L683"><span class="lineNum">     683</span>              :    * Pattern is interpreted as a QRegularExpression (PCRE-like); RealPass::Grep</span>
-<span id="L684"><span class="lineNum">     684</span>              :    * uses the same search, so both backends match alike.</span>
-<span id="L685"><span class="lineNum">     685</span>              :    *</span>
-<span id="L686"><span class="lineNum">     686</span>              :    * @param pattern Search pattern (QRegularExpression).</span>
-<span id="L687"><span class="lineNum">     687</span>              :    * @param caseInsensitive true for case-insensitive search.</span>
-<span id="L688"><span class="lineNum">     688</span>              :    */</span>
-<span id="L689"><span class="lineNum">     689</span>              :   void Grep(QString pattern, bool caseInsensitive) override;</span>
-<span id="L690"><span class="lineNum">     690</span>              :   /**</span>
-<span id="L691"><span class="lineNum">     691</span>              :    * @brief Stop the running search (NativeGrep::cancel()).</span>
-<span id="L692"><span class="lineNum">     692</span>              :    */</span>
-<span id="L693"><span class="lineNum">     693</span> <span class="tlaGNC">          28 :   void CancelGrep() override { m_grep.cancel(); }</span></span>
-<span id="L694"><span class="lineNum">     694</span>              : </span>
-<span id="L695"><span class="lineNum">     695</span>              : private:</span>
-<span id="L696"><span class="lineNum">     696</span>              :   /// Groups the git/gpg processes of one operation (Insert, Remove, Move,</span>
-<span id="L697"><span class="lineNum">     697</span>              :   /// Copy) into a single completion; see finished() and TransactionHelper.</span>
-<span id="L698"><span class="lineNum">     698</span>              :   SimpleTransaction m_transaction;</span>
-<span id="L699"><span class="lineNum">     699</span>              :   /**</span>
-<span id="L700"><span class="lineNum">     700</span>              :    * @brief A move whose re-encryption is decided once it has run.</span>
-<span id="L701"><span class="lineNum">     701</span>              :    */</span>
-<span id="L702"><span class="lineNum">     702</span>              :   struct PendingMove {</span>
-<span id="L703"><span class="lineNum">     703</span>              :     QString src;      ///&lt; What was moved.</span>
-<span id="L704"><span class="lineNum">     704</span>              :     QString destFile; ///&lt; Where to: the entry's `.gpg` file, or the folder.</span>
-<span id="L705"><span class="lineNum">     705</span>              :     QString fromList; ///&lt; The `.gpg-id` that applied to it before.</span>
-<span id="L706"><span class="lineNum">     706</span>              :     /// Whether its git mv succeeded, once that has run (finished()).</span>
-<span id="L707"><span class="lineNum">     707</span>              :     std::optional&lt;bool&gt; landed;</span>
-<span id="L708"><span class="lineNum">     708</span>              :   };</span>
-<span id="L709"><span class="lineNum">     709</span>              :   /// Moves through Git, in order, each settled when its PASS_MOVE ends.</span>
-<span id="L710"><span class="lineNum">     710</span>              :   QQueue&lt;PendingMove&gt; m_pendingMoves;</span>
-<span id="L711"><span class="lineNum">     711</span>              :   /// What settled moves still need re-encrypted: one run each, started by</span>
-<span id="L712"><span class="lineNum">     712</span>              :   /// startMovedReencrypts() once no run is in flight. Pushes wait for them.</span>
-<span id="L713"><span class="lineNum">     713</span>              :   QStringList m_movedToReencrypt;</span>
-<span id="L714"><span class="lineNum">     714</span>              :   /// The deferred push (m_pushAfterReencrypt) includes one asked for by</span>
-<span id="L715"><span class="lineNum">     715</span>              :   /// hand, which a hold (autoPushHeld()) does not stop.</span>
-<span id="L716"><span class="lineNum">     716</span>              :   bool m_deferredPushByHand = false;</span>
-<span id="L717"><span class="lineNum">     717</span>              :   /**</span>
-<span id="L718"><span class="lineNum">     718</span>              :    * @brief Start the runs in m_movedToReencrypt, one at a time, while none</span>
-<span id="L719"><span class="lineNum">     719</span>              :    * is in flight; then send a deferred push once nothing is left.</span>
-<span id="L720"><span class="lineNum">     720</span>              :    */</span>
-<span id="L721"><span class="lineNum">     721</span>              :   void startMovedReencrypts();</span>
-<span id="L722"><span class="lineNum">     722</span>              :   /**</span>
-<span id="L723"><span class="lineNum">     723</span>              :    * @brief Make the push GitPush() deferred, once no run is in flight and</span>
-<span id="L724"><span class="lineNum">     724</span>              :    * no move is waiting; an automatic one only while the store is not held.</span>
-<span id="L725"><span class="lineNum">     725</span>              :    */</span>
-<span id="L726"><span class="lineNum">     726</span>              :   void sendDeferredPush();</span>
-<span id="L727"><span class="lineNum">     727</span>              :   /**</span>
-<span id="L728"><span class="lineNum">     728</span>              :    * @brief Queue a re-encryption of what @p move moved, if it moved and</span>
-<span id="L729"><span class="lineNum">     729</span>              :    * another `.gpg-id` applies where it landed; a folder that has its own</span>
-<span id="L730"><span class="lineNum">     730</span>              :    * list is left as it is. Only that entry or folder, not what is around</span>
-<span id="L731"><span class="lineNum">     731</span>              :    * it; startMovedReencrypts() starts it.</span>
-<span id="L732"><span class="lineNum">     732</span>              :    * @param move The move, as Move() recorded it.</span>
-<span id="L733"><span class="lineNum">     733</span>              :    */</span>
-<span id="L734"><span class="lineNum">     734</span>              :   void reencryptMoved(const PendingMove &amp;move);</span>
-<span id="L735"><span class="lineNum">     735</span>              :   /**</span>
-<span id="L736"><span class="lineNum">     736</span>              :    * @brief Refuse a move of @p src to @p destFile that touches what an</span>
-<span id="L737"><span class="lineNum">     737</span>              :    * earlier move or a re-encryption still has to settle: moving it again</span>
-<span id="L738"><span class="lineNum">     738</span>              :    * meanwhile would leave the run for the place it is no longer at.</span>
-<span id="L739"><span class="lineNum">     739</span>              :    * @param src What is to be moved.</span>
-<span id="L740"><span class="lineNum">     740</span>              :    * @param destFile Where to, as resolveMoveDestination() gave it.</span>
-<span id="L741"><span class="lineNum">     741</span>              :    * @return true if refused (the user told).</span>
-<span id="L742"><span class="lineNum">     742</span>              :    */</span>
-<span id="L743"><span class="lineNum">     743</span>              :   auto refuseOverlappingMove(const QString &amp;src, const QString &amp;destFile)</span>
-<span id="L744"><span class="lineNum">     744</span>              :       -&gt; bool;</span>
-<span id="L745"><span class="lineNum">     745</span>              :   /// Background search over the decrypted store; relays to finishedGrep.</span>
-<span id="L746"><span class="lineNum">     746</span>              :   NativeGrep m_grep;</span>
-<span id="L747"><span class="lineNum">     747</span>              :   /**</span>
-<span id="L748"><span class="lineNum">     748</span>              :    * @brief stdout of the steps of the transaction in flight, collected by</span>
-<span id="L749"><span class="lineNum">     749</span>              :    * finished() and handed on, then cleared, when its last step ends.</span>
-<span id="L750"><span class="lineNum">     750</span>              :    */</span>
-<span id="L751"><span class="lineNum">     751</span>              :   QString m_transactionOutput;</span>
-<span id="L752"><span class="lineNum">     752</span>              : </span>
-<span id="L753"><span class="lineNum">     753</span>              :   /// An Insert() whose gpg is running or queued: the private directory gpg</span>
-<span id="L754"><span class="lineNum">     754</span>              :   /// writes into (removed with it), the entry it is for, and whether an</span>
-<span id="L755"><span class="lineNum">     755</span>              :   /// existing entry may be replaced. Consumed by finished() when the gpg</span>
-<span id="L756"><span class="lineNum">     756</span>              :   /// step ends; one per Insert(), in order.</span>
-<span id="L757"><span class="lineNum">     757</span>              :   struct PendingInsert {</span>
-<span id="L758"><span class="lineNum">     758</span>              :     /** @brief The private directory gpg writes into; removed with this. */</span>
-<span id="L759"><span class="lineNum">     759</span>              :     std::shared_ptr&lt;QTemporaryDir&gt; scratch;</span>
-<span id="L760"><span class="lineNum">     760</span>              :     /** @brief The ciphertext file gpg writes, inside @ref scratch. */</span>
-<span id="L761"><span class="lineNum">     761</span>              :     QString output;</span>
-<span id="L762"><span class="lineNum">     762</span>              :     /** @brief The entry's path in the store, where @ref output goes. */</span>
-<span id="L763"><span class="lineNum">     763</span>              :     QString file;</span>
-<span id="L764"><span class="lineNum">     764</span>              :     /** @brief Whether an entry already at @ref file may be replaced. */</span>
-<span id="L765"><span class="lineNum">     765</span>              :     bool overwrite = false;</span>
-<span id="L766"><span class="lineNum">     766</span>              :   };</span>
-<span id="L767"><span class="lineNum">     767</span>              :   /** @brief The inserts whose gpg step has not ended yet, oldest first. */</span>
-<span id="L768"><span class="lineNum">     768</span>              :   QQueue&lt;PendingInsert&gt; m_pendingInserts;</span>
-<span id="L769"><span class="lineNum">     769</span>              :   /// The insert whose gpg step ended last placed its entry in the store; its</span>
-<span id="L770"><span class="lineNum">     770</span>              :   /// git steps may still fail. Set per gpg completion in finished(), not per</span>
-<span id="L771"><span class="lineNum">     771</span>              :   /// Insert() call, so a second queued insert's failure is not reported with</span>
-<span id="L772"><span class="lineNum">     772</span>              :   /// an earlier insert's answer.</span>
-<span id="L773"><span class="lineNum">     773</span>              :   bool m_insertPlaced = false;</span>
-<span id="L774"><span class="lineNum">     774</span>              : </span>
-<span id="L775"><span class="lineNum">     775</span>              :   /**</span>
-<span id="L776"><span class="lineNum">     776</span>              :    * @brief Bring the ciphertext gpg wrote to @p output into the store as</span>
-<span id="L777"><span class="lineNum">     777</span>              :    * @p file (Util::copyFileReplacing): through a temporary created next to</span>
-<span id="L778"><span class="lineNum">     778</span>              :    * the entry and written by its open handle, then the operating system's</span>
-<span id="L779"><span class="lineNum">     779</span>              :    * rename, which replaces the entry under that name (or, without</span>
-<span id="L780"><span class="lineNum">     780</span>              :    * @p overwrite, fails when one has appeared) and follows nothing. Reports</span>
-<span id="L781"><span class="lineNum">     781</span>              :    * nothing itself: Insert()'s finished() routes the reason through the</span>
-<span id="L782"><span class="lineNum">     782</span>              :    * failed-operation path once the queued git steps are cancelled, and</span>
-<span id="L783"><span class="lineNum">     783</span>              :    * re-encryption lists it in the run's summary.</span>
-<span id="L784"><span class="lineNum">     784</span>              :    * @param output The file gpg wrote, in a directory of QtPass's own.</span>
-<span id="L785"><span class="lineNum">     785</span>              :    * @param file The entry's path.</span>
-<span id="L786"><span class="lineNum">     786</span>              :    * @param overwrite Whether an entry already there may be replaced.</span>
-<span id="L787"><span class="lineNum">     787</span>              :    * @param error Receives why @p file could not be written, if not.</span>
-<span id="L788"><span class="lineNum">     788</span>              :    * @return Whether @p file now holds the new ciphertext.</span>
-<span id="L789"><span class="lineNum">     789</span>              :    */</span>
-<span id="L790"><span class="lineNum">     790</span>              :   auto placeEncryptedFile(const QString &amp;output, const QString &amp;file,</span>
-<span id="L791"><span class="lineNum">     791</span>              :                           bool overwrite, QString *error) -&gt; bool;</span>
-<span id="L792"><span class="lineNum">     792</span>              : </span>
-<span id="L793"><span class="lineNum">     793</span>              :   /**</span>
-<span id="L794"><span class="lineNum">     794</span>              :    * @brief Outcome of one reencryptPath() run; filled on the worker thread and</span>
-<span id="L795"><span class="lineNum">     795</span>              :    * consumed by finishReencrypt() on the owning thread.</span>
-<span id="L796"><span class="lineNum">     796</span>              :    */</span>
-<span id="L797"><span class="lineNum">     797</span>              :   struct ReencryptResult;</span>
-<span id="L798"><span class="lineNum">     798</span>              :   /// Set while a re-encryption run is pending or on the worker thread.</span>
-<span id="L799"><span class="lineNum">     799</span>              :   bool m_reencryptActive = false;</span>
-<span id="L800"><span class="lineNum">     800</span>              :   /// A push was asked for while a run was active (GitPush()); the run makes</span>
-<span id="L801"><span class="lineNum">     801</span>              :   /// it at its end, when every file went through.</span>
-<span id="L802"><span class="lineNum">     802</span>              :   bool m_pushAfterReencrypt = false;</span>
-<span id="L803"><span class="lineNum">     803</span>              :   /// The folder the re-encryption in flight covers, for the push hold.</span>
-<span id="L804"><span class="lineNum">     804</span>              :   QString m_reencryptScope;</span>
-<span id="L805"><span class="lineNum">     805</span>              :   /// Set while finishReencrypt() pushes, so GitPush() does not hold it.</span>
-<span id="L806"><span class="lineNum">     806</span>              :   bool m_reencryptPushing = false;</span>
-<span id="L807"><span class="lineNum">     807</span>              :   /// Set by cancelReencryptPath() and the destructor; read by the worker</span>
-<span id="L808"><span class="lineNum">     808</span>              :   /// between files and polled by Executor::executeBlocking() while the worker</span>
-<span id="L809"><span class="lineNum">     809</span>              :   /// waits on a process, which the worker then ends itself. The flag is the</span>
-<span id="L810"><span class="lineNum">     810</span>              :   /// only thing shared with the worker: its QProcess is not thread-safe and</span>
-<span id="L811"><span class="lineNum">     811</span>              :   /// is never touched from another thread.</span>
-<span id="L812"><span class="lineNum">     812</span>              :   std::atomic&lt;bool&gt; m_reencryptCancel{false};</span>
-<span id="L813"><span class="lineNum">     813</span>              :   /**</span>
-<span id="L814"><span class="lineNum">     814</span>              :    * @brief The re-encryption worker while it runs, null otherwise. The</span>
-<span id="L815"><span class="lineNum">     815</span>              :    * destructor sets m_reencryptCancel and joins it.</span>
-<span id="L816"><span class="lineNum">     816</span>              :    */</span>
-<span id="L817"><span class="lineNum">     817</span>              :   QThread *m_reencryptThread = nullptr;</span>
-<span id="L818"><span class="lineNum">     818</span>              :   /**</span>
-<span id="L819"><span class="lineNum">     819</span>              :    * @brief Start the worker thread once the Executor queue is idle.</span>
-<span id="L820"><span class="lineNum">     820</span>              :    * @param dir Directory passed to reencryptPath().</span>
-<span id="L821"><span class="lineNum">     821</span>              :    */</span>
-<span id="L822"><span class="lineNum">     822</span>              :   void startReencryptWorker(const QString &amp;dir);</span>
-<span id="L823"><span class="lineNum">     823</span>              :   /**</span>
-<span id="L824"><span class="lineNum">     824</span>              :    * @brief Worker-thread body: scan @p dir and re-encrypt stale files.</span>
-<span id="L825"><span class="lineNum">     825</span>              :    * @param dir Directory passed to reencryptPath().</span>
-<span id="L826"><span class="lineNum">     826</span>              :    * @return Counts and the list of files that could not be re-encrypted.</span>
-<span id="L827"><span class="lineNum">     827</span>              :    */</span>
-<span id="L828"><span class="lineNum">     828</span>              :   auto reencryptFiles(const QString &amp;dir) -&gt; ReencryptResult;</span>
-<span id="L829"><span class="lineNum">     829</span>              :   /**</span>
-<span id="L830"><span class="lineNum">     830</span>              :    * @brief Pull before a run, when the store is a Git repository and</span>
-<span id="L831"><span class="lineNum">     831</span>              :    * automatic pulling is on.</span>
-<span id="L832"><span class="lineNum">     832</span>              :    * @return Whether re-encrypting may go ahead: false when a failed pull</span>
-<span id="L833"><span class="lineNum">     833</span>              :    * left unmerged files, the check for them fails, or HEAD is still behind</span>
-<span id="L834"><span class="lineNum">     834</span>              :    * its upstream (the checkout may have stopped half-way).</span>
-<span id="L835"><span class="lineNum">     835</span>              :    */</span>
-<span id="L836"><span class="lineNum">     836</span>              :   auto pullBeforeReencrypt() -&gt; bool;</span>
-<span id="L837"><span class="lineNum">     837</span>              :   /**</span>
-<span id="L838"><span class="lineNum">     838</span>              :    * @brief The entries under @p dir a run considers, telling the user about</span>
-<span id="L839"><span class="lineNum">     839</span>              :    * anything skipped for not being a regular file.</span>
-<span id="L840"><span class="lineNum">     840</span>              :    * @param dir Directory to walk, recursively.</span>
-<span id="L841"><span class="lineNum">     841</span>              :    * @param failed Receives a failure line for every folder that could not be</span>
-<span id="L842"><span class="lineNum">     842</span>              :    *        read: its entries are not in the result, and the run must not</span>
-<span id="L843"><span class="lineNum">     843</span>              :    *        pass for complete.</span>
-<span id="L844"><span class="lineNum">     844</span>              :    * @return The `.gpg` files, links and special files left out.</span>
-<span id="L845"><span class="lineNum">     845</span>              :    */</span>
-<span id="L846"><span class="lineNum">     846</span>              :   auto entriesToReencrypt(const QString &amp;dir, QStringList *failed)</span>
-<span id="L847"><span class="lineNum">     847</span>              :       -&gt; QStringList;</span>
-<span id="L848"><span class="lineNum">     848</span>              :   /**</span>
-<span id="L849"><span class="lineNum">     849</span>              :    * @brief The verified recipients for the folder @p fileName sits in.</span>
-<span id="L850"><span class="lineNum">     850</span>              :    * @param fileName An entry in the folder.</span>
-<span id="L851"><span class="lineNum">     851</span>              :    * @param verified Cache of the `.gpg-id` files already checked.</span>
-<span id="L852"><span class="lineNum">     852</span>              :    * @param gpgId Receives the recipients to encrypt that folder to.</span>
-<span id="L853"><span class="lineNum">     853</span>              :    * @param result Marked cancelled or aborted when the answer is no.</span>
-<span id="L854"><span class="lineNum">     854</span>              :    * @return Whether the run may go on with this folder.</span>
-<span id="L855"><span class="lineNum">     855</span>              :    */</span>
-<span id="L856"><span class="lineNum">     856</span>              :   auto recipientsForDir(const QString &amp;fileName,</span>
-<span id="L857"><span class="lineNum">     857</span>              :                         QHash&lt;QString, QStringList&gt; &amp;verified,</span>
-<span id="L858"><span class="lineNum">     858</span>              :                         QStringList &amp;gpgId, ReencryptResult &amp;result) -&gt; bool;</span>
-<span id="L859"><span class="lineNum">     859</span>              :   /**</span>
-<span id="L860"><span class="lineNum">     860</span>              :    * @brief Deal with what a crashed or failed earlier run left under @p dir</span>
-<span id="L861"><span class="lineNum">     861</span>              :    * before touching anything: stale temporaries (today's staged</span>
-<span id="L862"><span class="lineNum">     862</span>              :    * `.qtpass-XXXXXX.tmp`, 1.8.x's `&lt;entry&gt;.reencrypt.tmp`, the</span>
-<span id="L863"><span class="lineNum">     863</span>              :    * `&lt;entry&gt;.XXXXXX.tmp` of builds in between) are removed unless they were</span>
-<span id="L864"><span class="lineNum">     864</span>              :    * modified within the hour, where they may be another QtPass's write in</span>
-<span id="L865"><span class="lineNum">     865</span>              :    * flight on a shared store; a 1.8.x `&lt;entry&gt;.reencrypt.bak` whose original</span>
-<span id="L866"><span class="lineNum">     866</span>              :    * is missing is put back, one next to a present original is reported and</span>
-<span id="L867"><span class="lineNum">     867</span>              :    * left alone (both are valid ciphertexts, the choice is the user's).</span>
-<span id="L868"><span class="lineNum">     868</span>              :    * Whatever needs a human is reported in one critical(), the list capped.</span>
-<span id="L869"><span class="lineNum">     869</span>              :    * @param dir Directory to scan, recursively.</span>
-<span id="L870"><span class="lineNum">     870</span>              :    * @return false when something was reported that needs a human first.</span>
-<span id="L871"><span class="lineNum">     871</span>              :    */</span>
-<span id="L872"><span class="lineNum">     872</span>              :   auto recoverReencryptLeftovers(const QString &amp;dir) -&gt; bool;</span>
-<span id="L873"><span class="lineNum">     873</span>              :   /**</span>
-<span id="L874"><span class="lineNum">     874</span>              :    * @brief Remove a stale temporary a crashed run left, unless it was</span>
-<span id="L875"><span class="lineNum">     875</span>              :    * modified within the hour: on a shared store it may be another QtPass's</span>
-<span id="L876"><span class="lineNum">     876</span>              :    * write in flight under the same name.</span>
-<span id="L877"><span class="lineNum">     877</span>              :    * @param path The temporary, a regular file.</span>
-<span id="L878"><span class="lineNum">     878</span>              :    */</span>
-<span id="L879"><span class="lineNum">     879</span>              :   void dropStaleTemporary(const QString &amp;path);</span>
-<span id="L880"><span class="lineNum">     880</span>              :   /**</span>
-<span id="L881"><span class="lineNum">     881</span>              :    * @brief Put a 1.8.x backup back in its entry's place when the entry is</span>
-<span id="L882"><span class="lineNum">     882</span>              :    * missing; report it when both exist (both are valid ciphertexts, the</span>
-<span id="L883"><span class="lineNum">     883</span>              :    * choice is the user's) or when the rename fails.</span>
-<span id="L884"><span class="lineNum">     884</span>              :    * @param path The `&lt;entry&gt;.reencrypt.bak` file.</span>
-<span id="L885"><span class="lineNum">     885</span>              :    * @param problems Gets what to tell the user, if anything.</span>
-<span id="L886"><span class="lineNum">     886</span>              :    * @return Whether nothing needs a human first.</span>
-<span id="L887"><span class="lineNum">     887</span>              :    */</span>
-<span id="L888"><span class="lineNum">     888</span>              :   auto restoreBackup(const QString &amp;path, QStringList &amp;problems) -&gt; bool;</span>
-<span id="L889"><span class="lineNum">     889</span>              :   /**</span>
-<span id="L890"><span class="lineNum">     890</span>              :    * @brief Note for the user that a leftover is not a regular file and was</span>
-<span id="L891"><span class="lineNum">     891</span>              :    * left.</span>
-<span id="L892"><span class="lineNum">     892</span>              :    * @param path The leftover.</span>
-<span id="L893"><span class="lineNum">     893</span>              :    * @param problems Gets the sentence for it.</span>
-<span id="L894"><span class="lineNum">     894</span>              :    */</span>
-<span id="L895"><span class="lineNum">     895</span>              :   void reportUnrestorable(const QString &amp;path, QStringList &amp;problems);</span>
-<span id="L896"><span class="lineNum">     896</span>              :   /**</span>
-<span id="L897"><span class="lineNum">     897</span>              :    * @brief Report the outcome of a run and emit endReencryptPath().</span>
-<span id="L898"><span class="lineNum">     898</span>              :    * @param result Outcome produced by reencryptFiles().</span>
-<span id="L899"><span class="lineNum">     899</span>              :    */</span>
-<span id="L900"><span class="lineNum">     900</span>              :   void finishReencrypt(const ReencryptResult &amp;result);</span>
-<span id="L901"><span class="lineNum">     901</span>              : </span>
-<span id="L902"><span class="lineNum">     902</span>              :   /**</span>
-<span id="L903"><span class="lineNum">     903</span>              :    * @brief A `.gpg-id` Init() wrote but could not commit.</span>
-<span id="L904"><span class="lineNum">     904</span>              :    */</span>
-<span id="L905"><span class="lineNum">     905</span> <span class="tlaGNC">           6 :   struct UncommittedGpgId {</span></span>
-<span id="L906"><span class="lineNum">     906</span>              :     QString folder;   ///&lt; The folder whose recipients changed.</span>
-<span id="L907"><span class="lineNum">     907</span>              :     QString gitError; ///&lt; What Git said when the commit failed.</span>
-<span id="L908"><span class="lineNum">     908</span>              :   };</span>
-<span id="L909"><span class="lineNum">     909</span>              :   /// Set by reencryptWithoutGit() for the run it starts and cleared by</span>
-<span id="L910"><span class="lineNum">     910</span>              :   /// finishReencrypt(): that run does no Git at all (no pull, backup</span>
-<span id="L911"><span class="lineNum">     911</span>              :   /// commit, per-entry commit or push) and ends with</span>
-<span id="L912"><span class="lineNum">     912</span>              :   /// reportUncommittedGpgId(). Written only on the owning thread while no</span>
-<span id="L913"><span class="lineNum">     913</span>              :   /// worker runs; the worker only reads it, through reencryptUsesGit().</span>
-<span id="L914"><span class="lineNum">     914</span>              :   std::optional&lt;UncommittedGpgId&gt; m_uncommittedGpgId;</span>
-<span id="L915"><span class="lineNum">     915</span>              :   /**</span>
-<span id="L916"><span class="lineNum">     916</span>              :    * @brief The `.gpg-id` Init() wrote for the run it starts: the recipients</span>
-<span id="L917"><span class="lineNum">     917</span>              :    * the user ticked, as written.</span>
-<span id="L918"><span class="lineNum">     918</span>              :    */</span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">          34 :   struct WrittenGpgId {</span></span>
-<span id="L920"><span class="lineNum">     920</span>              :     QString file;     ///&lt; The list's path.</span>
-<span id="L921"><span class="lineNum">     921</span>              :     QByteArray bytes; ///&lt; What Init() wrote there.</span>
-<span id="L922"><span class="lineNum">     922</span>              :   };</span>
-<span id="L923"><span class="lineNum">     923</span>              :   /// Set by Init() for the run it starts and cleared by finishReencrypt(),</span>
-<span id="L924"><span class="lineNum">     924</span>              :   /// or at once when that run is refused before it starts. After its pull</span>
-<span id="L925"><span class="lineNum">     925</span>              :   /// the worker stops when the list no longer holds these bytes: a merge</span>
-<span id="L926"><span class="lineNum">     926</span>              :   /// changed the recipients the user chose. Written only on the owning</span>
-<span id="L927"><span class="lineNum">     927</span>              :   /// thread while no worker runs; the worker only reads it.</span>
-<span id="L928"><span class="lineNum">     928</span>              :   std::optional&lt;WrittenGpgId&gt; m_writtenGpgId;</span>
-<span id="L929"><span class="lineNum">     929</span>              :   /**</span>
-<span id="L930"><span class="lineNum">     930</span>              :    * @brief The list a folder had before Init() replaced it, for the run it</span>
-<span id="L931"><span class="lineNum">     931</span>              :    * starts. It tells whom the change added (who then gains every entry, as</span>
-<span id="L932"><span class="lineNum">     932</span>              :    * adding someone means) and whom it removed (who may still read an entry</span>
-<span id="L933"><span class="lineNum">     933</span>              :    * left alone). An entry is not compared with it: the worker asks before</span>
-<span id="L934"><span class="lineNum">     934</span>              :    * an entry gains anyone on the new list other than those added.</span>
-<span id="L935"><span class="lineNum">     935</span>              :    */</span>
-<span id="L936"><span class="lineNum">     936</span> <span class="tlaGNC">          20 :   struct PreviousList {</span></span>
-<span id="L937"><span class="lineNum">     937</span>              :     QString gpgIdFile;      ///&lt; The list Init() wrote, which now applies.</span>
-<span id="L938"><span class="lineNum">     938</span>              :     QStringList recipients; ///&lt; The lines that applied there before.</span>
-<span id="L939"><span class="lineNum">     939</span>              :   };</span>
-<span id="L940"><span class="lineNum">     940</span>              :   /// Set by Init() for the run it starts and cleared by finishReencrypt().</span>
-<span id="L941"><span class="lineNum">     941</span>              :   /// Written only on the owning thread while no worker runs.</span>
-<span id="L942"><span class="lineNum">     942</span>              :   std::optional&lt;PreviousList&gt; m_previousList;</span>
-<span id="L943"><span class="lineNum">     943</span>              :   /// Entries or folders the current run re-encrypts whatever they are</span>
-<span id="L944"><span class="lineNum">     944</span>              :   /// encrypted to: what the user moved or copied there. Cleared by</span>
-<span id="L945"><span class="lineNum">     945</span>              :   /// finishReencrypt(); written only on the owning thread while no worker</span>
-<span id="L946"><span class="lineNum">     946</span>              :   /// runs.</span>
-<span id="L947"><span class="lineNum">     947</span>              :   QStringList m_reencryptTrusted;</span>
-<span id="L948"><span class="lineNum">     948</span>              :   /// What the user was shown for an entry: its bytes and its folder's keys.</span>
-<span id="L949"><span class="lineNum">     949</span> <span class="tlaGNC">          12 :   struct Agreed {</span></span>
-<span id="L950"><span class="lineNum">     950</span>              :     QByteArray hash;       ///&lt; SHA-256 of the entry's bytes.</span>
-<span id="L951"><span class="lineNum">     951</span>              :     QSet&lt;QString&gt; readers; ///&lt; The primary keys its list encrypted to.</span>
-<span id="L952"><span class="lineNum">     952</span>              :   };</span>
-<span id="L953"><span class="lineNum">     953</span>              :   /// The entries the user agreed to in reencryptAlso(), with what they were</span>
-<span id="L954"><span class="lineNum">     954</span>              :   /// shown: the run takes only these, and each only while its bytes and its</span>
-<span id="L955"><span class="lineNum">     955</span>              :   /// folder's keys are unchanged. Same lifetime as m_reencryptTrusted.</span>
-<span id="L956"><span class="lineNum">     956</span>              :   QHash&lt;QString, Agreed&gt; m_reencryptAgreed;</span>
-<span id="L957"><span class="lineNum">     957</span>              :   /// What the last run named (unexpectedRecipients()), with what was shown;</span>
-<span id="L958"><span class="lineNum">     958</span>              :   /// reencryptAlso() takes the user's yes from here.</span>
-<span id="L959"><span class="lineNum">     959</span>              :   QHash&lt;QString, Agreed&gt; m_lastUnexpected;</span>
-<span id="L960"><span class="lineNum">     960</span>              :   /// Entries left alone that a recipient taken off their folder's list</span>
-<span id="L961"><span class="lineNum">     961</span>              :   /// still reads, by whom: the automatic push for their folder waits until</span>
-<span id="L962"><span class="lineNum">     962</span>              :   /// a run re-encrypts them, finds nobody removed reading them, or they are</span>
-<span id="L963"><span class="lineNum">     963</span>              :   /// gone. Kept across runs; written only on the owning thread while no</span>
-<span id="L964"><span class="lineNum">     964</span>              :   /// worker runs.</span>
-<span id="L965"><span class="lineNum">     965</span>              :   QHash&lt;QString, QSet&lt;QString&gt;&gt; m_removedReaders;</span>
-<span id="L966"><span class="lineNum">     966</span>              :   /**</span>
-<span id="L967"><span class="lineNum">     967</span>              :    * @brief gitConfigured(), unless the current run is one</span>
-<span id="L968"><span class="lineNum">     968</span>              :    * reencryptWithoutGit() started.</span>
-<span id="L969"><span class="lineNum">     969</span>              :    * @return Whether the re-encryption run may call Git.</span>
-<span id="L970"><span class="lineNum">     970</span>              :    */</span>
-<span id="L971"><span class="lineNum">     971</span>              :   auto reencryptUsesGit() const -&gt; bool;</span>
-<span id="L972"><span class="lineNum">     972</span>              :   /**</span>
-<span id="L973"><span class="lineNum">     973</span>              :    * @brief Re-encrypt @p dir to the `.gpg-id` Init() wrote although its</span>
-<span id="L974"><span class="lineNum">     974</span>              :    * commit failed, without any Git step (they would fail the same way), and</span>
-<span id="L975"><span class="lineNum">     975</span>              :    * tell the user afterwards that the change is not committed.</span>
-<span id="L976"><span class="lineNum">     976</span>              :    * @param dir The folder whose recipients changed.</span>
-<span id="L977"><span class="lineNum">     977</span>              :    * @param gitError What Git said when the commit failed.</span>
-<span id="L978"><span class="lineNum">     978</span>              :    */</span>
-<span id="L979"><span class="lineNum">     979</span>              :   void reencryptWithoutGit(const QString &amp;dir, const QString &amp;gitError);</span>
-<span id="L980"><span class="lineNum">     980</span>              :   /**</span>
-<span id="L981"><span class="lineNum">     981</span>              :    * @brief Tell the user that the recipients of @p dir changed on disk but</span>
-<span id="L982"><span class="lineNum">     982</span>              :    * the change is not committed, and whether the entries were re-encrypted.</span>
-<span id="L983"><span class="lineNum">     983</span>              :    * @param dir The folder whose recipients changed.</span>
-<span id="L984"><span class="lineNum">     984</span>              :    * @param gitError What Git said when the commit failed.</span>
-<span id="L985"><span class="lineNum">     985</span>              :    * @param reencrypted Whether every entry was re-encrypted to the new</span>
-<span id="L986"><span class="lineNum">     986</span>              :    *        recipients; false means some or all are still encrypted to the</span>
-<span id="L987"><span class="lineNum">     987</span>              :    *        previous ones.</span>
-<span id="L988"><span class="lineNum">     988</span>              :    */</span>
-<span id="L989"><span class="lineNum">     989</span>              :   void reportUncommittedGpgId(const QString &amp;dir, const QString &amp;gitError,</span>
-<span id="L990"><span class="lineNum">     990</span>              :                               bool reencrypted);</span>
-<span id="L991"><span class="lineNum">     991</span>              : </span>
-<span id="L992"><span class="lineNum">     992</span>              :   /**</span>
-<span id="L993"><span class="lineNum">     993</span>              :    * @brief Translate @p path for the given @p exe when WSL-routed: wraps in</span>
-<span id="L994"><span class="lineNum">     994</span>              :    * wslpath substitution, otherwise returns @p path unchanged.</span>
-<span id="L995"><span class="lineNum">     995</span>              :    * @param path Native filesystem path.</span>
-<span id="L996"><span class="lineNum">     996</span>              :    * @param exe Executable path (checked for &quot;wsl &quot; prefix).</span>
-<span id="L997"><span class="lineNum">     997</span>              :    * @return Path suitable for the given executable.</span>
-<span id="L998"><span class="lineNum">     998</span>              :    */</span>
-<span id="L999"><span class="lineNum">     999</span>              :   auto translatePathForWsl(const QString &amp;path, const QString &amp;exe) const</span>
-<span id="L1000"><span class="lineNum">    1000</span>              :       -&gt; QString;</span>
-<span id="L1001"><span class="lineNum">    1001</span>              :   /**</span>
-<span id="L1002"><span class="lineNum">    1002</span>              :    * @brief Translate @p path for git when WSL-routed: wraps in wslpath</span>
-<span id="L1003"><span class="lineNum">    1003</span>              :    * substitution, otherwise returns @p path unchanged.</span>
-<span id="L1004"><span class="lineNum">    1004</span>              :    * @param path Native filesystem path.</span>
-<span id="L1005"><span class="lineNum">    1005</span>              :    * @return Path suitable for the configured git executable.</span>
-<span id="L1006"><span class="lineNum">    1006</span>              :    */</span>
-<span id="L1007"><span class="lineNum">    1007</span>              :   auto pgit(const QString &amp;path) const -&gt; QString;</span>
-<span id="L1008"><span class="lineNum">    1008</span>              :   /**</span>
-<span id="L1009"><span class="lineNum">    1009</span>              :    * @brief Translate @p path for gpg when WSL-routed: wraps in wslpath</span>
-<span id="L1010"><span class="lineNum">    1010</span>              :    * substitution, otherwise returns @p path unchanged.</span>
-<span id="L1011"><span class="lineNum">    1011</span>              :    * @param path Native filesystem path.</span>
-<span id="L1012"><span class="lineNum">    1012</span>              :    * @return Path suitable for the configured gpg executable.</span>
-<span id="L1013"><span class="lineNum">    1013</span>              :    */</span>
-<span id="L1014"><span class="lineNum">    1014</span>              :   auto pgpg(const QString &amp;path) const -&gt; QString;</span>
-<span id="L1015"><span class="lineNum">    1015</span>              : };</span>
-<span id="L1016"><span class="lineNum">    1016</span>              : </span>
-<span id="L1017"><span class="lineNum">    1017</span>              : #endif // SRC_IMITATEPASS_H_</span>
+<span id="L529"><span class="lineNum">     529</span>              :   auto readersAnEditWouldAdd(const QString &amp;file) -&gt; EditReaders override;</span>
+<span id="L530"><span class="lineNum">     530</span>              :   /**</span>
+<span id="L531"><span class="lineNum">     531</span>              :    * @brief Remove password.</span>
+<span id="L532"><span class="lineNum">     532</span>              :    * @param file Path to the file or directory to remove.</span>
+<span id="L533"><span class="lineNum">     533</span>              :    * @param isDir true if removing a directory.</span>
+<span id="L534"><span class="lineNum">     534</span>              :    */</span>
+<span id="L535"><span class="lineNum">     535</span>              :   void Remove(QString file, bool isDir) override;</span>
+<span id="L536"><span class="lineNum">     536</span>              :   /**</span>
+<span id="L537"><span class="lineNum">     537</span>              :    * @brief Initialize store.</span>
+<span id="L538"><span class="lineNum">     538</span>              :    *</span>
+<span id="L539"><span class="lineNum">     539</span>              :    * Writes (and signs) the folder's `.gpg-id`, commits it when Git is used</span>
+<span id="L540"><span class="lineNum">     540</span>              :    * and re-encrypts the folder to it. When that commit fails the entries are</span>
+<span id="L541"><span class="lineNum">     541</span>              :    * still re-encrypted, without any Git step, and a critical() afterwards</span>
+<span id="L542"><span class="lineNum">     542</span>              :    * says the change is not committed and whether the re-encryption</span>
+<span id="L543"><span class="lineNum">     543</span>              :    * completed. Nothing is written while `.gpg-id` or `.gpg-id.sig` is</span>
+<span id="L544"><span class="lineNum">     544</span>              :    * there as something other than a regular file (a folder).</span>
+<span id="L545"><span class="lineNum">     545</span>              :    * @param path Root path of the password store.</span>
+<span id="L546"><span class="lineNum">     546</span>              :    * @param users List of recipient GPG keys.</span>
+<span id="L547"><span class="lineNum">     547</span>              :    */</span>
+<span id="L548"><span class="lineNum">     548</span>              :   void Init(QString path, const QList&lt;UserInfo&gt; &amp;users) override;</span>
+<span id="L549"><span class="lineNum">     549</span>              : </span>
+<span id="L550"><span class="lineNum">     550</span>              : protected:</span>
+<span id="L551"><span class="lineNum">     551</span>              :   /**</span>
+<span id="L552"><span class="lineNum">     552</span>              :    * @brief Pass::fullKeyListing() in the calling thread's environment, so a</span>
+<span id="L553"><span class="lineNum">     553</span>              :    *        re-encryption run's worker lists the store's keyring.</span>
+<span id="L554"><span class="lineNum">     554</span>              :    * @param listing Receives the colon listing.</span>
+<span id="L555"><span class="lineNum">     555</span>              :    * @return As Pass::fullKeyListing().</span>
+<span id="L556"><span class="lineNum">     556</span>              :    */</span>
+<span id="L557"><span class="lineNum">     557</span>              :   auto fullKeyListing(QString *listing) -&gt; int override;</span>
+<span id="L558"><span class="lineNum">     558</span>              : </span>
+<span id="L559"><span class="lineNum">     559</span>              : public:</span>
+<span id="L560"><span class="lineNum">     560</span>              :   /**</span>
+<span id="L561"><span class="lineNum">     561</span>              :    * @brief Re-encrypt entire directory.</span>
+<span id="L562"><span class="lineNum">     562</span>              :    *</span>
+<span id="L563"><span class="lineNum">     563</span>              :    * Emits startReencryptPath() synchronously, then runs the scan and the</span>
+<span id="L564"><span class="lineNum">     564</span>              :    * per-file gpg calls on a worker thread. Progress is reported through</span>
+<span id="L565"><span class="lineNum">     565</span>              :    * reencryptProgress(); per-file failures are collected and reported in a</span>
+<span id="L566"><span class="lineNum">     566</span>              :    * single critical() once the run is over, followed by endReencryptPath().</span>
+<span id="L567"><span class="lineNum">     567</span>              :    * A second call while a run is active is ignored. Dot-named entries</span>
+<span id="L568"><span class="lineNum">     568</span>              :    * (`.env.gpg`) are re-encrypted too, as with `pass init`; hidden folders</span>
+<span id="L569"><span class="lineNum">     569</span>              :    * (`.git`, `.stversions`) are not entered.</span>
+<span id="L570"><span class="lineNum">     570</span>              :    * @param dir Directory path, or one entry's `.gpg` file (a move</span>
+<span id="L571"><span class="lineNum">     571</span>              :    *        re-encrypts what it moved, not the folder around it).</span>
+<span id="L572"><span class="lineNum">     572</span>              :    */</span>
+<span id="L573"><span class="lineNum">     573</span>              :   void reencryptPath(const QString &amp;dir);</span>
+<span id="L574"><span class="lineNum">     574</span>              :   /**</span>
+<span id="L575"><span class="lineNum">     575</span>              :    * @brief Re-encrypt @p dir under @p settings, the current profile's.</span>
+<span id="L576"><span class="lineNum">     576</span>              :    *</span>
+<span id="L577"><span class="lineNum">     577</span>              :    * This backend re-encrypts also when pass is the active one, and then is</span>
+<span id="L578"><span class="lineNum">     578</span>              :    * not re-initialised on a profile switch: without this it would decrypt</span>
+<span id="L579"><span class="lineNum">     579</span>              :    * the current profile's entries and encrypt them to the recipients and</span>
+<span id="L580"><span class="lineNum">     580</span>              :    * signing policy of the profile it last ran for. The settings are taken</span>
+<span id="L581"><span class="lineNum">     581</span>              :    * only when no run is active, so a running one keeps its own.</span>
+<span id="L582"><span class="lineNum">     582</span>              :    * @param dir Directory path.</span>
+<span id="L583"><span class="lineNum">     583</span>              :    * @param settings The current settings.</span>
+<span id="L584"><span class="lineNum">     584</span>              :    */</span>
+<span id="L585"><span class="lineNum">     585</span>              :   void reencryptPath(const QString &amp;dir, const AppSettings &amp;settings);</span>
+<span id="L586"><span class="lineNum">     586</span>              :   /**</span>
+<span id="L587"><span class="lineNum">     587</span>              :    * @brief Ask a running reencryptPath() to stop.</span>
+<span id="L588"><span class="lineNum">     588</span>              :    *</span>
+<span id="L589"><span class="lineNum">     589</span>              :    * Only sets a flag. The worker starts no further gpg or git process, and</span>
+<span id="L590"><span class="lineNum">     590</span>              :    * the one it is blocked on (gpg waiting on pinentry, say) is terminated by</span>
+<span id="L591"><span class="lineNum">     591</span>              :    * the worker itself, and killed if it is still running after a short grace</span>
+<span id="L592"><span class="lineNum">     592</span>              :    * period, so the cancel takes effect promptly rather than after the current</span>
+<span id="L593"><span class="lineNum">     593</span>              :    * file. The store stays</span>
+<span id="L594"><span class="lineNum">     594</span>              :    * consistent: reencryptSingleFile() only replaces a file once the new</span>
+<span id="L595"><span class="lineNum">     595</span>              :    * ciphertext is verified, so an interrupted file is left untouched, or</span>
+<span id="L596"><span class="lineNum">     596</span>              :    * already re-encrypted but not yet committed when git was the process that</span>
+<span id="L597"><span class="lineNum">     597</span>              :    * was interrupted. The remaining files are left untouched and the</span>
+<span id="L598"><span class="lineNum">     598</span>              :    * interrupted file is not reported as a failure. endReencryptPath() is</span>
+<span id="L599"><span class="lineNum">     599</span>              :    * still emitted when the worker has stopped.</span>
+<span id="L600"><span class="lineNum">     600</span>              :    */</span>
+<span id="L601"><span class="lineNum">     601</span>              :   void cancelReencryptPath();</span>
+<span id="L602"><span class="lineNum">     602</span>              :   /**</span>
+<span id="L603"><span class="lineNum">     603</span>              :    * @brief Re-encrypt @p files in @p dir after the user agreed to it.</span>
+<span id="L604"><span class="lineNum">     604</span>              :    *</span>
+<span id="L605"><span class="lineNum">     605</span>              :    * A run leaves alone an entry encrypted to other keys than its folder had</span>
+<span id="L606"><span class="lineNum">     606</span>              :    * (unexpectedRecipients()): someone who can read one folder could have</span>
+<span id="L607"><span class="lineNum">     607</span>              :    * copied it in from a folder they cannot read, and re-encrypting it would</span>
+<span id="L608"><span class="lineNum">     608</span>              :    * hand them its plaintext. This runs @p dir again with @p files taken as</span>
+<span id="L609"><span class="lineNum">     609</span>              :    * they are.</span>
+<span id="L610"><span class="lineNum">     610</span>              :    * Only entries the last run named, each only while its bytes are those it</span>
+<span id="L611"><span class="lineNum">     611</span>              :    * was named with; the run takes those and nothing else.</span>
+<span id="L612"><span class="lineNum">     612</span>              :    * @param dir The folder of the run that found them.</span>
+<span id="L613"><span class="lineNum">     613</span>              :    * @param files The entries, as unexpectedRecipients() named them.</span>
+<span id="L614"><span class="lineNum">     614</span>              :    * @param settings The current settings, as for reencryptPath().</span>
+<span id="L615"><span class="lineNum">     615</span>              :    */</span>
+<span id="L616"><span class="lineNum">     616</span>              :   void reencryptAlso(const QString &amp;dir, const QStringList &amp;files,</span>
+<span id="L617"><span class="lineNum">     617</span>              :                      const AppSettings &amp;settings);</span>
+<span id="L618"><span class="lineNum">     618</span>              : </span>
+<span id="L619"><span class="lineNum">     619</span>              : signals:</span>
+<span id="L620"><span class="lineNum">     620</span>              :   /**</span>
+<span id="L621"><span class="lineNum">     621</span>              :    * @brief A reencryptPath() run is about to start its worker thread.</span>
+<span id="L622"><span class="lineNum">     622</span>              :    *</span>
+<span id="L623"><span class="lineNum">     623</span>              :    * The main window disables the interface and shows a progress dialog</span>
+<span id="L624"><span class="lineNum">     624</span>              :    * with a Cancel button on it. Always followed by endReencryptPath().</span>
+<span id="L625"><span class="lineNum">     625</span>              :    */</span>
+<span id="L626"><span class="lineNum">     626</span>              :   void startReencryptPath();</span>
+<span id="L627"><span class="lineNum">     627</span>              :   /**</span>
+<span id="L628"><span class="lineNum">     628</span>              :    * @brief A reencryptPath() run is over, whether it finished, failed, was</span>
+<span id="L629"><span class="lineNum">     629</span>              :    * cancelled or was refused; the main window releases the interface.</span>
+<span id="L630"><span class="lineNum">     630</span>              :    *</span>
+<span id="L631"><span class="lineNum">     631</span>              :    * Also emitted without a preceding startReencryptPath() when the folder</span>
+<span id="L632"><span class="lineNum">     632</span>              :    * is refused before anything starts.</span>
+<span id="L633"><span class="lineNum">     633</span>              :    */</span>
+<span id="L634"><span class="lineNum">     634</span>              :   void endReencryptPath();</span>
+<span id="L635"><span class="lineNum">     635</span>              :   /**</span>
+<span id="L636"><span class="lineNum">     636</span>              :    * @brief Re-encryption progress: @p current of @p total files checked.</span>
+<span id="L637"><span class="lineNum">     637</span>              :    *</span>
+<span id="L638"><span class="lineNum">     638</span>              :    * Emitted from the worker thread; connect with a queued (or automatic)</span>
+<span id="L639"><span class="lineNum">     639</span>              :    * connection.</span>
+<span id="L640"><span class="lineNum">     640</span>              :    * @param current Number of files checked so far, including this one.</span>
+<span id="L641"><span class="lineNum">     641</span>              :    * @param total Total number of files found by the scan.</span>
+<span id="L642"><span class="lineNum">     642</span>              :    */</span>
+<span id="L643"><span class="lineNum">     643</span>              :   void reencryptProgress(int current, int total);</span>
+<span id="L644"><span class="lineNum">     644</span>              :   /**</span>
+<span id="L645"><span class="lineNum">     645</span>              :    * @brief A run left @p files alone: re-encrypting one would let someone</span>
+<span id="L646"><span class="lineNum">     646</span>              :    * on its folder's list read it who cannot now, and whom the change of the</span>
+<span id="L647"><span class="lineNum">     647</span>              :    * list did not add. An entry copied in from a folder they cannot read</span>
+<span id="L648"><span class="lineNum">     648</span>              :    * must not reach them without the user's say. reencryptAlso() takes them</span>
+<span id="L649"><span class="lineNum">     649</span>              :    * once the user agreed. Emitted after endReencryptPath().</span>
+<span id="L650"><span class="lineNum">     650</span>              :    * @param dir The folder of the run.</span>
+<span id="L651"><span class="lineNum">     651</span>              :    * @param files The entries left alone, absolute.</span>
+<span id="L652"><span class="lineNum">     652</span>              :    * @param details For each, who would gain it, and who was removed from</span>
+<span id="L653"><span class="lineNum">     653</span>              :    *        the list and still reads it (the run then holds the automatic</span>
+<span id="L654"><span class="lineNum">     654</span>              :    *        push).</span>
+<span id="L655"><span class="lineNum">     655</span>              :    */</span>
+<span id="L656"><span class="lineNum">     656</span>              :   void unexpectedRecipients(const QString &amp;dir, const QStringList &amp;files,</span>
+<span id="L657"><span class="lineNum">     657</span>              :                             const QStringList &amp;details);</span>
+<span id="L658"><span class="lineNum">     658</span>              : </span>
+<span id="L659"><span class="lineNum">     659</span>              :   // Pass interface</span>
+<span id="L660"><span class="lineNum">     660</span>              : public:</span>
+<span id="L661"><span class="lineNum">     661</span>              :   /**</span>
+<span id="L662"><span class="lineNum">     662</span>              :    * @brief Move password file.</span>
+<span id="L663"><span class="lineNum">     663</span>              :    *</span>
+<span id="L664"><span class="lineNum">     664</span>              :    * As `pass mv`, what moved is then re-encrypted for the recipients where</span>
+<span id="L665"><span class="lineNum">     665</span>              :    * it landed, when another `.gpg-id` applies there than where it came from</span>
+<span id="L666"><span class="lineNum">     666</span>              :    * (a folder with its own list takes that along): see reencryptMoved().</span>
+<span id="L667"><span class="lineNum">     667</span>              :    * With Git that happens once the queued git mv has run. No message box</span>
+<span id="L668"><span class="lineNum">     668</span>              :    * opens while the move's Git commands are being queued.</span>
+<span id="L669"><span class="lineNum">     669</span>              :    * @param src Source path.</span>
+<span id="L670"><span class="lineNum">     670</span>              :    * @param dest Destination path.</span>
+<span id="L671"><span class="lineNum">     671</span>              :    * @param force true to overwrite existing destination.</span>
+<span id="L672"><span class="lineNum">     672</span>              :    */</span>
+<span id="L673"><span class="lineNum">     673</span>              :   void Move(const QString src, const QString dest, const bool force) override;</span>
+<span id="L674"><span class="lineNum">     674</span>              :   /**</span>
+<span id="L675"><span class="lineNum">     675</span>              :    * @brief Copy password file.</span>
+<span id="L676"><span class="lineNum">     676</span>              :    * @param src Source path.</span>
+<span id="L677"><span class="lineNum">     677</span>              :    * @param dest Destination path.</span>
+<span id="L678"><span class="lineNum">     678</span>              :    * @param force true to overwrite existing destination.</span>
+<span id="L679"><span class="lineNum">     679</span>              :    */</span>
+<span id="L680"><span class="lineNum">     680</span>              :   void Copy(const QString src, const QString dest, const bool force) override;</span>
+<span id="L681"><span class="lineNum">     681</span>              :   /**</span>
+<span id="L682"><span class="lineNum">     682</span>              :    * @brief Search all password content by GPG-decrypting each .gpg file.</span>
+<span id="L683"><span class="lineNum">     683</span>              :    *</span>
+<span id="L684"><span class="lineNum">     684</span>              :    * Pattern is interpreted as a QRegularExpression (PCRE-like); RealPass::Grep</span>
+<span id="L685"><span class="lineNum">     685</span>              :    * uses the same search, so both backends match alike.</span>
+<span id="L686"><span class="lineNum">     686</span>              :    *</span>
+<span id="L687"><span class="lineNum">     687</span>              :    * @param pattern Search pattern (QRegularExpression).</span>
+<span id="L688"><span class="lineNum">     688</span>              :    * @param caseInsensitive true for case-insensitive search.</span>
+<span id="L689"><span class="lineNum">     689</span>              :    */</span>
+<span id="L690"><span class="lineNum">     690</span>              :   void Grep(QString pattern, bool caseInsensitive) override;</span>
+<span id="L691"><span class="lineNum">     691</span>              :   /**</span>
+<span id="L692"><span class="lineNum">     692</span>              :    * @brief Stop the running search (NativeGrep::cancel()).</span>
+<span id="L693"><span class="lineNum">     693</span>              :    */</span>
+<span id="L694"><span class="lineNum">     694</span> <span class="tlaGNC">          28 :   void CancelGrep() override { m_grep.cancel(); }</span></span>
+<span id="L695"><span class="lineNum">     695</span>              : </span>
+<span id="L696"><span class="lineNum">     696</span>              : private:</span>
+<span id="L697"><span class="lineNum">     697</span>              :   /// Groups the git/gpg processes of one operation (Insert, Remove, Move,</span>
+<span id="L698"><span class="lineNum">     698</span>              :   /// Copy) into a single completion; see finished() and TransactionHelper.</span>
+<span id="L699"><span class="lineNum">     699</span>              :   SimpleTransaction m_transaction;</span>
+<span id="L700"><span class="lineNum">     700</span>              :   /**</span>
+<span id="L701"><span class="lineNum">     701</span>              :    * @brief A move whose re-encryption is decided once it has run.</span>
+<span id="L702"><span class="lineNum">     702</span>              :    */</span>
+<span id="L703"><span class="lineNum">     703</span>              :   struct PendingMove {</span>
+<span id="L704"><span class="lineNum">     704</span>              :     QString src;      ///&lt; What was moved.</span>
+<span id="L705"><span class="lineNum">     705</span>              :     QString destFile; ///&lt; Where to: the entry's `.gpg` file, or the folder.</span>
+<span id="L706"><span class="lineNum">     706</span>              :     QString fromList; ///&lt; The `.gpg-id` that applied to it before.</span>
+<span id="L707"><span class="lineNum">     707</span>              :     /// Whether its git mv succeeded, once that has run (finished()).</span>
+<span id="L708"><span class="lineNum">     708</span>              :     std::optional&lt;bool&gt; landed;</span>
+<span id="L709"><span class="lineNum">     709</span>              :   };</span>
+<span id="L710"><span class="lineNum">     710</span>              :   /// Moves through Git, in order, each settled when its PASS_MOVE ends.</span>
+<span id="L711"><span class="lineNum">     711</span>              :   QQueue&lt;PendingMove&gt; m_pendingMoves;</span>
+<span id="L712"><span class="lineNum">     712</span>              :   /// What settled moves still need re-encrypted: one run each, started by</span>
+<span id="L713"><span class="lineNum">     713</span>              :   /// startMovedReencrypts() once no run is in flight. Pushes wait for them.</span>
+<span id="L714"><span class="lineNum">     714</span>              :   QStringList m_movedToReencrypt;</span>
+<span id="L715"><span class="lineNum">     715</span>              :   /// The deferred push (m_pushAfterReencrypt) includes one asked for by</span>
+<span id="L716"><span class="lineNum">     716</span>              :   /// hand, which a hold (autoPushHeld()) does not stop.</span>
+<span id="L717"><span class="lineNum">     717</span>              :   bool m_deferredPushByHand = false;</span>
+<span id="L718"><span class="lineNum">     718</span>              :   /**</span>
+<span id="L719"><span class="lineNum">     719</span>              :    * @brief Start the runs in m_movedToReencrypt, one at a time, while none</span>
+<span id="L720"><span class="lineNum">     720</span>              :    * is in flight; then send a deferred push once nothing is left.</span>
+<span id="L721"><span class="lineNum">     721</span>              :    */</span>
+<span id="L722"><span class="lineNum">     722</span>              :   void startMovedReencrypts();</span>
+<span id="L723"><span class="lineNum">     723</span>              :   /**</span>
+<span id="L724"><span class="lineNum">     724</span>              :    * @brief Make the push GitPush() deferred, once no run is in flight and</span>
+<span id="L725"><span class="lineNum">     725</span>              :    * no move is waiting; an automatic one only while the store is not held.</span>
+<span id="L726"><span class="lineNum">     726</span>              :    */</span>
+<span id="L727"><span class="lineNum">     727</span>              :   void sendDeferredPush();</span>
+<span id="L728"><span class="lineNum">     728</span>              :   /**</span>
+<span id="L729"><span class="lineNum">     729</span>              :    * @brief Queue a re-encryption of what @p move moved, if it moved and</span>
+<span id="L730"><span class="lineNum">     730</span>              :    * another `.gpg-id` applies where it landed; a folder that has its own</span>
+<span id="L731"><span class="lineNum">     731</span>              :    * list is left as it is. Only that entry or folder, not what is around</span>
+<span id="L732"><span class="lineNum">     732</span>              :    * it; startMovedReencrypts() starts it.</span>
+<span id="L733"><span class="lineNum">     733</span>              :    * @param move The move, as Move() recorded it.</span>
+<span id="L734"><span class="lineNum">     734</span>              :    */</span>
+<span id="L735"><span class="lineNum">     735</span>              :   void reencryptMoved(const PendingMove &amp;move);</span>
+<span id="L736"><span class="lineNum">     736</span>              :   /**</span>
+<span id="L737"><span class="lineNum">     737</span>              :    * @brief Refuse a move of @p src to @p destFile that touches what an</span>
+<span id="L738"><span class="lineNum">     738</span>              :    * earlier move or a re-encryption still has to settle: moving it again</span>
+<span id="L739"><span class="lineNum">     739</span>              :    * meanwhile would leave the run for the place it is no longer at.</span>
+<span id="L740"><span class="lineNum">     740</span>              :    * @param src What is to be moved.</span>
+<span id="L741"><span class="lineNum">     741</span>              :    * @param destFile Where to, as resolveMoveDestination() gave it.</span>
+<span id="L742"><span class="lineNum">     742</span>              :    * @return true if refused (the user told).</span>
+<span id="L743"><span class="lineNum">     743</span>              :    */</span>
+<span id="L744"><span class="lineNum">     744</span>              :   auto refuseOverlappingMove(const QString &amp;src, const QString &amp;destFile)</span>
+<span id="L745"><span class="lineNum">     745</span>              :       -&gt; bool;</span>
+<span id="L746"><span class="lineNum">     746</span>              :   /// Background search over the decrypted store; relays to finishedGrep.</span>
+<span id="L747"><span class="lineNum">     747</span>              :   NativeGrep m_grep;</span>
+<span id="L748"><span class="lineNum">     748</span>              :   /**</span>
+<span id="L749"><span class="lineNum">     749</span>              :    * @brief stdout of the steps of the transaction in flight, collected by</span>
+<span id="L750"><span class="lineNum">     750</span>              :    * finished() and handed on, then cleared, when its last step ends.</span>
+<span id="L751"><span class="lineNum">     751</span>              :    */</span>
+<span id="L752"><span class="lineNum">     752</span>              :   QString m_transactionOutput;</span>
+<span id="L753"><span class="lineNum">     753</span>              : </span>
+<span id="L754"><span class="lineNum">     754</span>              :   /// An Insert() whose gpg is running or queued: the private directory gpg</span>
+<span id="L755"><span class="lineNum">     755</span>              :   /// writes into (removed with it), the entry it is for, and whether an</span>
+<span id="L756"><span class="lineNum">     756</span>              :   /// existing entry may be replaced. Consumed by finished() when the gpg</span>
+<span id="L757"><span class="lineNum">     757</span>              :   /// step ends; one per Insert(), in order.</span>
+<span id="L758"><span class="lineNum">     758</span>              :   struct PendingInsert {</span>
+<span id="L759"><span class="lineNum">     759</span>              :     /** @brief The private directory gpg writes into; removed with this. */</span>
+<span id="L760"><span class="lineNum">     760</span>              :     std::shared_ptr&lt;QTemporaryDir&gt; scratch;</span>
+<span id="L761"><span class="lineNum">     761</span>              :     /** @brief The ciphertext file gpg writes, inside @ref scratch. */</span>
+<span id="L762"><span class="lineNum">     762</span>              :     QString output;</span>
+<span id="L763"><span class="lineNum">     763</span>              :     /** @brief The entry's path in the store, where @ref output goes. */</span>
+<span id="L764"><span class="lineNum">     764</span>              :     QString file;</span>
+<span id="L765"><span class="lineNum">     765</span>              :     /** @brief Whether an entry already at @ref file may be replaced. */</span>
+<span id="L766"><span class="lineNum">     766</span>              :     bool overwrite = false;</span>
+<span id="L767"><span class="lineNum">     767</span>              :   };</span>
+<span id="L768"><span class="lineNum">     768</span>              :   /** @brief The inserts whose gpg step has not ended yet, oldest first. */</span>
+<span id="L769"><span class="lineNum">     769</span>              :   QQueue&lt;PendingInsert&gt; m_pendingInserts;</span>
+<span id="L770"><span class="lineNum">     770</span>              :   /// The insert whose gpg step ended last placed its entry in the store; its</span>
+<span id="L771"><span class="lineNum">     771</span>              :   /// git steps may still fail. Set per gpg completion in finished(), not per</span>
+<span id="L772"><span class="lineNum">     772</span>              :   /// Insert() call, so a second queued insert's failure is not reported with</span>
+<span id="L773"><span class="lineNum">     773</span>              :   /// an earlier insert's answer.</span>
+<span id="L774"><span class="lineNum">     774</span>              :   bool m_insertPlaced = false;</span>
+<span id="L775"><span class="lineNum">     775</span>              : </span>
+<span id="L776"><span class="lineNum">     776</span>              :   /**</span>
+<span id="L777"><span class="lineNum">     777</span>              :    * @brief Bring the ciphertext gpg wrote to @p output into the store as</span>
+<span id="L778"><span class="lineNum">     778</span>              :    * @p file (Util::copyFileReplacing): through a temporary created next to</span>
+<span id="L779"><span class="lineNum">     779</span>              :    * the entry and written by its open handle, then the operating system's</span>
+<span id="L780"><span class="lineNum">     780</span>              :    * rename, which replaces the entry under that name (or, without</span>
+<span id="L781"><span class="lineNum">     781</span>              :    * @p overwrite, fails when one has appeared) and follows nothing. Reports</span>
+<span id="L782"><span class="lineNum">     782</span>              :    * nothing itself: Insert()'s finished() routes the reason through the</span>
+<span id="L783"><span class="lineNum">     783</span>              :    * failed-operation path once the queued git steps are cancelled, and</span>
+<span id="L784"><span class="lineNum">     784</span>              :    * re-encryption lists it in the run's summary.</span>
+<span id="L785"><span class="lineNum">     785</span>              :    * @param output The file gpg wrote, in a directory of QtPass's own.</span>
+<span id="L786"><span class="lineNum">     786</span>              :    * @param file The entry's path.</span>
+<span id="L787"><span class="lineNum">     787</span>              :    * @param overwrite Whether an entry already there may be replaced.</span>
+<span id="L788"><span class="lineNum">     788</span>              :    * @param error Receives why @p file could not be written, if not.</span>
+<span id="L789"><span class="lineNum">     789</span>              :    * @return Whether @p file now holds the new ciphertext.</span>
+<span id="L790"><span class="lineNum">     790</span>              :    */</span>
+<span id="L791"><span class="lineNum">     791</span>              :   auto placeEncryptedFile(const QString &amp;output, const QString &amp;file,</span>
+<span id="L792"><span class="lineNum">     792</span>              :                           bool overwrite, QString *error) -&gt; bool;</span>
+<span id="L793"><span class="lineNum">     793</span>              : </span>
+<span id="L794"><span class="lineNum">     794</span>              :   /**</span>
+<span id="L795"><span class="lineNum">     795</span>              :    * @brief Outcome of one reencryptPath() run; filled on the worker thread and</span>
+<span id="L796"><span class="lineNum">     796</span>              :    * consumed by finishReencrypt() on the owning thread.</span>
+<span id="L797"><span class="lineNum">     797</span>              :    */</span>
+<span id="L798"><span class="lineNum">     798</span>              :   struct ReencryptResult;</span>
+<span id="L799"><span class="lineNum">     799</span>              :   /// Set while a re-encryption run is pending or on the worker thread.</span>
+<span id="L800"><span class="lineNum">     800</span>              :   bool m_reencryptActive = false;</span>
+<span id="L801"><span class="lineNum">     801</span>              :   /// A push was asked for while a run was active (GitPush()); the run makes</span>
+<span id="L802"><span class="lineNum">     802</span>              :   /// it at its end, when every file went through.</span>
+<span id="L803"><span class="lineNum">     803</span>              :   bool m_pushAfterReencrypt = false;</span>
+<span id="L804"><span class="lineNum">     804</span>              :   /// The folder the re-encryption in flight covers, for the push hold.</span>
+<span id="L805"><span class="lineNum">     805</span>              :   QString m_reencryptScope;</span>
+<span id="L806"><span class="lineNum">     806</span>              :   /// Set while finishReencrypt() pushes, so GitPush() does not hold it.</span>
+<span id="L807"><span class="lineNum">     807</span>              :   bool m_reencryptPushing = false;</span>
+<span id="L808"><span class="lineNum">     808</span>              :   /// Set by cancelReencryptPath() and the destructor; read by the worker</span>
+<span id="L809"><span class="lineNum">     809</span>              :   /// between files and polled by Executor::executeBlocking() while the worker</span>
+<span id="L810"><span class="lineNum">     810</span>              :   /// waits on a process, which the worker then ends itself. The flag is the</span>
+<span id="L811"><span class="lineNum">     811</span>              :   /// only thing shared with the worker: its QProcess is not thread-safe and</span>
+<span id="L812"><span class="lineNum">     812</span>              :   /// is never touched from another thread.</span>
+<span id="L813"><span class="lineNum">     813</span>              :   std::atomic&lt;bool&gt; m_reencryptCancel{false};</span>
+<span id="L814"><span class="lineNum">     814</span>              :   /**</span>
+<span id="L815"><span class="lineNum">     815</span>              :    * @brief The re-encryption worker while it runs, null otherwise. The</span>
+<span id="L816"><span class="lineNum">     816</span>              :    * destructor sets m_reencryptCancel and joins it.</span>
+<span id="L817"><span class="lineNum">     817</span>              :    */</span>
+<span id="L818"><span class="lineNum">     818</span>              :   QThread *m_reencryptThread = nullptr;</span>
+<span id="L819"><span class="lineNum">     819</span>              :   /**</span>
+<span id="L820"><span class="lineNum">     820</span>              :    * @brief Start the worker thread once the Executor queue is idle.</span>
+<span id="L821"><span class="lineNum">     821</span>              :    * @param dir Directory passed to reencryptPath().</span>
+<span id="L822"><span class="lineNum">     822</span>              :    */</span>
+<span id="L823"><span class="lineNum">     823</span>              :   void startReencryptWorker(const QString &amp;dir);</span>
+<span id="L824"><span class="lineNum">     824</span>              :   /**</span>
+<span id="L825"><span class="lineNum">     825</span>              :    * @brief Worker-thread body: scan @p dir and re-encrypt stale files.</span>
+<span id="L826"><span class="lineNum">     826</span>              :    * @param dir Directory passed to reencryptPath().</span>
+<span id="L827"><span class="lineNum">     827</span>              :    * @return Counts and the list of files that could not be re-encrypted.</span>
+<span id="L828"><span class="lineNum">     828</span>              :    */</span>
+<span id="L829"><span class="lineNum">     829</span>              :   auto reencryptFiles(const QString &amp;dir) -&gt; ReencryptResult;</span>
+<span id="L830"><span class="lineNum">     830</span>              :   /**</span>
+<span id="L831"><span class="lineNum">     831</span>              :    * @brief Pull before a run, when the store is a Git repository and</span>
+<span id="L832"><span class="lineNum">     832</span>              :    * automatic pulling is on.</span>
+<span id="L833"><span class="lineNum">     833</span>              :    * @return Whether re-encrypting may go ahead: false when a failed pull</span>
+<span id="L834"><span class="lineNum">     834</span>              :    * left unmerged files, the check for them fails, or HEAD is still behind</span>
+<span id="L835"><span class="lineNum">     835</span>              :    * its upstream (the checkout may have stopped half-way).</span>
+<span id="L836"><span class="lineNum">     836</span>              :    */</span>
+<span id="L837"><span class="lineNum">     837</span>              :   auto pullBeforeReencrypt() -&gt; bool;</span>
+<span id="L838"><span class="lineNum">     838</span>              :   /**</span>
+<span id="L839"><span class="lineNum">     839</span>              :    * @brief The entries under @p dir a run considers, telling the user about</span>
+<span id="L840"><span class="lineNum">     840</span>              :    * anything skipped for not being a regular file.</span>
+<span id="L841"><span class="lineNum">     841</span>              :    * @param dir Directory to walk, recursively.</span>
+<span id="L842"><span class="lineNum">     842</span>              :    * @param failed Receives a failure line for every folder that could not be</span>
+<span id="L843"><span class="lineNum">     843</span>              :    *        read: its entries are not in the result, and the run must not</span>
+<span id="L844"><span class="lineNum">     844</span>              :    *        pass for complete.</span>
+<span id="L845"><span class="lineNum">     845</span>              :    * @return The `.gpg` files, links and special files left out.</span>
+<span id="L846"><span class="lineNum">     846</span>              :    */</span>
+<span id="L847"><span class="lineNum">     847</span>              :   auto entriesToReencrypt(const QString &amp;dir, QStringList *failed)</span>
+<span id="L848"><span class="lineNum">     848</span>              :       -&gt; QStringList;</span>
+<span id="L849"><span class="lineNum">     849</span>              :   /**</span>
+<span id="L850"><span class="lineNum">     850</span>              :    * @brief The verified recipients for the folder @p fileName sits in.</span>
+<span id="L851"><span class="lineNum">     851</span>              :    * @param fileName An entry in the folder.</span>
+<span id="L852"><span class="lineNum">     852</span>              :    * @param verified Cache of the `.gpg-id` files already checked.</span>
+<span id="L853"><span class="lineNum">     853</span>              :    * @param gpgId Receives the recipients to encrypt that folder to.</span>
+<span id="L854"><span class="lineNum">     854</span>              :    * @param result Marked cancelled or aborted when the answer is no.</span>
+<span id="L855"><span class="lineNum">     855</span>              :    * @return Whether the run may go on with this folder.</span>
+<span id="L856"><span class="lineNum">     856</span>              :    */</span>
+<span id="L857"><span class="lineNum">     857</span>              :   auto recipientsForDir(const QString &amp;fileName,</span>
+<span id="L858"><span class="lineNum">     858</span>              :                         QHash&lt;QString, QStringList&gt; &amp;verified,</span>
+<span id="L859"><span class="lineNum">     859</span>              :                         QStringList &amp;gpgId, ReencryptResult &amp;result) -&gt; bool;</span>
+<span id="L860"><span class="lineNum">     860</span>              :   /**</span>
+<span id="L861"><span class="lineNum">     861</span>              :    * @brief Deal with what a crashed or failed earlier run left under @p dir</span>
+<span id="L862"><span class="lineNum">     862</span>              :    * before touching anything: stale temporaries (today's staged</span>
+<span id="L863"><span class="lineNum">     863</span>              :    * `.qtpass-XXXXXX.tmp`, 1.8.x's `&lt;entry&gt;.reencrypt.tmp`, the</span>
+<span id="L864"><span class="lineNum">     864</span>              :    * `&lt;entry&gt;.XXXXXX.tmp` of builds in between) are removed unless they were</span>
+<span id="L865"><span class="lineNum">     865</span>              :    * modified within the hour, where they may be another QtPass's write in</span>
+<span id="L866"><span class="lineNum">     866</span>              :    * flight on a shared store; a 1.8.x `&lt;entry&gt;.reencrypt.bak` whose original</span>
+<span id="L867"><span class="lineNum">     867</span>              :    * is missing is put back, one next to a present original is reported and</span>
+<span id="L868"><span class="lineNum">     868</span>              :    * left alone (both are valid ciphertexts, the choice is the user's).</span>
+<span id="L869"><span class="lineNum">     869</span>              :    * Whatever needs a human is reported in one critical(), the list capped.</span>
+<span id="L870"><span class="lineNum">     870</span>              :    * @param dir Directory to scan, recursively.</span>
+<span id="L871"><span class="lineNum">     871</span>              :    * @return false when something was reported that needs a human first.</span>
+<span id="L872"><span class="lineNum">     872</span>              :    */</span>
+<span id="L873"><span class="lineNum">     873</span>              :   auto recoverReencryptLeftovers(const QString &amp;dir) -&gt; bool;</span>
+<span id="L874"><span class="lineNum">     874</span>              :   /**</span>
+<span id="L875"><span class="lineNum">     875</span>              :    * @brief Remove a stale temporary a crashed run left, unless it was</span>
+<span id="L876"><span class="lineNum">     876</span>              :    * modified within the hour: on a shared store it may be another QtPass's</span>
+<span id="L877"><span class="lineNum">     877</span>              :    * write in flight under the same name.</span>
+<span id="L878"><span class="lineNum">     878</span>              :    * @param path The temporary, a regular file.</span>
+<span id="L879"><span class="lineNum">     879</span>              :    */</span>
+<span id="L880"><span class="lineNum">     880</span>              :   void dropStaleTemporary(const QString &amp;path);</span>
+<span id="L881"><span class="lineNum">     881</span>              :   /**</span>
+<span id="L882"><span class="lineNum">     882</span>              :    * @brief Put a 1.8.x backup back in its entry's place when the entry is</span>
+<span id="L883"><span class="lineNum">     883</span>              :    * missing; report it when both exist (both are valid ciphertexts, the</span>
+<span id="L884"><span class="lineNum">     884</span>              :    * choice is the user's) or when the rename fails.</span>
+<span id="L885"><span class="lineNum">     885</span>              :    * @param path The `&lt;entry&gt;.reencrypt.bak` file.</span>
+<span id="L886"><span class="lineNum">     886</span>              :    * @param problems Gets what to tell the user, if anything.</span>
+<span id="L887"><span class="lineNum">     887</span>              :    * @return Whether nothing needs a human first.</span>
+<span id="L888"><span class="lineNum">     888</span>              :    */</span>
+<span id="L889"><span class="lineNum">     889</span>              :   auto restoreBackup(const QString &amp;path, QStringList &amp;problems) -&gt; bool;</span>
+<span id="L890"><span class="lineNum">     890</span>              :   /**</span>
+<span id="L891"><span class="lineNum">     891</span>              :    * @brief Note for the user that a leftover is not a regular file and was</span>
+<span id="L892"><span class="lineNum">     892</span>              :    * left.</span>
+<span id="L893"><span class="lineNum">     893</span>              :    * @param path The leftover.</span>
+<span id="L894"><span class="lineNum">     894</span>              :    * @param problems Gets the sentence for it.</span>
+<span id="L895"><span class="lineNum">     895</span>              :    */</span>
+<span id="L896"><span class="lineNum">     896</span>              :   void reportUnrestorable(const QString &amp;path, QStringList &amp;problems);</span>
+<span id="L897"><span class="lineNum">     897</span>              :   /**</span>
+<span id="L898"><span class="lineNum">     898</span>              :    * @brief Report the outcome of a run and emit endReencryptPath().</span>
+<span id="L899"><span class="lineNum">     899</span>              :    * @param result Outcome produced by reencryptFiles().</span>
+<span id="L900"><span class="lineNum">     900</span>              :    */</span>
+<span id="L901"><span class="lineNum">     901</span>              :   void finishReencrypt(const ReencryptResult &amp;result);</span>
+<span id="L902"><span class="lineNum">     902</span>              : </span>
+<span id="L903"><span class="lineNum">     903</span>              :   /**</span>
+<span id="L904"><span class="lineNum">     904</span>              :    * @brief A `.gpg-id` Init() wrote but could not commit.</span>
+<span id="L905"><span class="lineNum">     905</span>              :    */</span>
+<span id="L906"><span class="lineNum">     906</span> <span class="tlaGNC">           6 :   struct UncommittedGpgId {</span></span>
+<span id="L907"><span class="lineNum">     907</span>              :     QString folder;   ///&lt; The folder whose recipients changed.</span>
+<span id="L908"><span class="lineNum">     908</span>              :     QString gitError; ///&lt; What Git said when the commit failed.</span>
+<span id="L909"><span class="lineNum">     909</span>              :   };</span>
+<span id="L910"><span class="lineNum">     910</span>              :   /// Set by reencryptWithoutGit() for the run it starts and cleared by</span>
+<span id="L911"><span class="lineNum">     911</span>              :   /// finishReencrypt(): that run does no Git at all (no pull, backup</span>
+<span id="L912"><span class="lineNum">     912</span>              :   /// commit, per-entry commit or push) and ends with</span>
+<span id="L913"><span class="lineNum">     913</span>              :   /// reportUncommittedGpgId(). Written only on the owning thread while no</span>
+<span id="L914"><span class="lineNum">     914</span>              :   /// worker runs; the worker only reads it, through reencryptUsesGit().</span>
+<span id="L915"><span class="lineNum">     915</span>              :   std::optional&lt;UncommittedGpgId&gt; m_uncommittedGpgId;</span>
+<span id="L916"><span class="lineNum">     916</span>              :   /**</span>
+<span id="L917"><span class="lineNum">     917</span>              :    * @brief The `.gpg-id` Init() wrote for the run it starts: the recipients</span>
+<span id="L918"><span class="lineNum">     918</span>              :    * the user ticked, as written.</span>
+<span id="L919"><span class="lineNum">     919</span>              :    */</span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">          36 :   struct WrittenGpgId {</span></span>
+<span id="L921"><span class="lineNum">     921</span>              :     QString file;     ///&lt; The list's path.</span>
+<span id="L922"><span class="lineNum">     922</span>              :     QByteArray bytes; ///&lt; What Init() wrote there.</span>
+<span id="L923"><span class="lineNum">     923</span>              :   };</span>
+<span id="L924"><span class="lineNum">     924</span>              :   /// Set by Init() for the run it starts and cleared by finishReencrypt(),</span>
+<span id="L925"><span class="lineNum">     925</span>              :   /// or at once when that run is refused before it starts. After its pull</span>
+<span id="L926"><span class="lineNum">     926</span>              :   /// the worker stops when the list no longer holds these bytes: a merge</span>
+<span id="L927"><span class="lineNum">     927</span>              :   /// changed the recipients the user chose. Written only on the owning</span>
+<span id="L928"><span class="lineNum">     928</span>              :   /// thread while no worker runs; the worker only reads it.</span>
+<span id="L929"><span class="lineNum">     929</span>              :   std::optional&lt;WrittenGpgId&gt; m_writtenGpgId;</span>
+<span id="L930"><span class="lineNum">     930</span>              :   /**</span>
+<span id="L931"><span class="lineNum">     931</span>              :    * @brief The list a folder had before Init() replaced it, for the run it</span>
+<span id="L932"><span class="lineNum">     932</span>              :    * starts. It tells whom the change added (who then gains every entry, as</span>
+<span id="L933"><span class="lineNum">     933</span>              :    * adding someone means) and whom it removed (who may still read an entry</span>
+<span id="L934"><span class="lineNum">     934</span>              :    * left alone). An entry is not compared with it: the worker asks before</span>
+<span id="L935"><span class="lineNum">     935</span>              :    * an entry gains anyone on the new list other than those added.</span>
+<span id="L936"><span class="lineNum">     936</span>              :    */</span>
+<span id="L937"><span class="lineNum">     937</span> <span class="tlaGNC">          21 :   struct PreviousList {</span></span>
+<span id="L938"><span class="lineNum">     938</span>              :     QString gpgIdFile;      ///&lt; The list Init() wrote, which now applies.</span>
+<span id="L939"><span class="lineNum">     939</span>              :     QStringList recipients; ///&lt; The lines that applied there before.</span>
+<span id="L940"><span class="lineNum">     940</span>              :   };</span>
+<span id="L941"><span class="lineNum">     941</span>              :   /// Set by Init() for the run it starts and cleared by finishReencrypt().</span>
+<span id="L942"><span class="lineNum">     942</span>              :   /// Written only on the owning thread while no worker runs.</span>
+<span id="L943"><span class="lineNum">     943</span>              :   std::optional&lt;PreviousList&gt; m_previousList;</span>
+<span id="L944"><span class="lineNum">     944</span>              :   /// Entries or folders the current run re-encrypts whatever they are</span>
+<span id="L945"><span class="lineNum">     945</span>              :   /// encrypted to: what the user moved or copied there. Cleared by</span>
+<span id="L946"><span class="lineNum">     946</span>              :   /// finishReencrypt(); written only on the owning thread while no worker</span>
+<span id="L947"><span class="lineNum">     947</span>              :   /// runs.</span>
+<span id="L948"><span class="lineNum">     948</span>              :   QStringList m_reencryptTrusted;</span>
+<span id="L949"><span class="lineNum">     949</span>              :   /// What the user was shown for an entry: its bytes and its folder's keys.</span>
+<span id="L950"><span class="lineNum">     950</span> <span class="tlaGNC">          12 :   struct Agreed {</span></span>
+<span id="L951"><span class="lineNum">     951</span>              :     QByteArray hash;       ///&lt; SHA-256 of the entry's bytes.</span>
+<span id="L952"><span class="lineNum">     952</span>              :     QSet&lt;QString&gt; readers; ///&lt; The primary keys its list encrypted to.</span>
+<span id="L953"><span class="lineNum">     953</span>              :   };</span>
+<span id="L954"><span class="lineNum">     954</span>              :   /// The entries the user agreed to in reencryptAlso(), with what they were</span>
+<span id="L955"><span class="lineNum">     955</span>              :   /// shown: the run takes only these, and each only while its bytes and its</span>
+<span id="L956"><span class="lineNum">     956</span>              :   /// folder's keys are unchanged. Same lifetime as m_reencryptTrusted.</span>
+<span id="L957"><span class="lineNum">     957</span>              :   QHash&lt;QString, Agreed&gt; m_reencryptAgreed;</span>
+<span id="L958"><span class="lineNum">     958</span>              :   /// What the last run named (unexpectedRecipients()), with what was shown;</span>
+<span id="L959"><span class="lineNum">     959</span>              :   /// reencryptAlso() takes the user's yes from here.</span>
+<span id="L960"><span class="lineNum">     960</span>              :   QHash&lt;QString, Agreed&gt; m_lastUnexpected;</span>
+<span id="L961"><span class="lineNum">     961</span>              :   /// Entries left alone that a recipient taken off their folder's list</span>
+<span id="L962"><span class="lineNum">     962</span>              :   /// still reads, by whom: the automatic push for their folder waits until</span>
+<span id="L963"><span class="lineNum">     963</span>              :   /// a run re-encrypts them, finds nobody removed reading them, or they are</span>
+<span id="L964"><span class="lineNum">     964</span>              :   /// gone. Kept across runs; written only on the owning thread while no</span>
+<span id="L965"><span class="lineNum">     965</span>              :   /// worker runs.</span>
+<span id="L966"><span class="lineNum">     966</span>              :   QHash&lt;QString, QSet&lt;QString&gt;&gt; m_removedReaders;</span>
+<span id="L967"><span class="lineNum">     967</span>              :   /**</span>
+<span id="L968"><span class="lineNum">     968</span>              :    * @brief gitConfigured(), unless the current run is one</span>
+<span id="L969"><span class="lineNum">     969</span>              :    * reencryptWithoutGit() started.</span>
+<span id="L970"><span class="lineNum">     970</span>              :    * @return Whether the re-encryption run may call Git.</span>
+<span id="L971"><span class="lineNum">     971</span>              :    */</span>
+<span id="L972"><span class="lineNum">     972</span>              :   auto reencryptUsesGit() const -&gt; bool;</span>
+<span id="L973"><span class="lineNum">     973</span>              :   /**</span>
+<span id="L974"><span class="lineNum">     974</span>              :    * @brief Re-encrypt @p dir to the `.gpg-id` Init() wrote although its</span>
+<span id="L975"><span class="lineNum">     975</span>              :    * commit failed, without any Git step (they would fail the same way), and</span>
+<span id="L976"><span class="lineNum">     976</span>              :    * tell the user afterwards that the change is not committed.</span>
+<span id="L977"><span class="lineNum">     977</span>              :    * @param dir The folder whose recipients changed.</span>
+<span id="L978"><span class="lineNum">     978</span>              :    * @param gitError What Git said when the commit failed.</span>
+<span id="L979"><span class="lineNum">     979</span>              :    */</span>
+<span id="L980"><span class="lineNum">     980</span>              :   void reencryptWithoutGit(const QString &amp;dir, const QString &amp;gitError);</span>
+<span id="L981"><span class="lineNum">     981</span>              :   /**</span>
+<span id="L982"><span class="lineNum">     982</span>              :    * @brief Tell the user that the recipients of @p dir changed on disk but</span>
+<span id="L983"><span class="lineNum">     983</span>              :    * the change is not committed, and whether the entries were re-encrypted.</span>
+<span id="L984"><span class="lineNum">     984</span>              :    * @param dir The folder whose recipients changed.</span>
+<span id="L985"><span class="lineNum">     985</span>              :    * @param gitError What Git said when the commit failed.</span>
+<span id="L986"><span class="lineNum">     986</span>              :    * @param reencrypted Whether every entry was re-encrypted to the new</span>
+<span id="L987"><span class="lineNum">     987</span>              :    *        recipients; false means some or all are still encrypted to the</span>
+<span id="L988"><span class="lineNum">     988</span>              :    *        previous ones.</span>
+<span id="L989"><span class="lineNum">     989</span>              :    */</span>
+<span id="L990"><span class="lineNum">     990</span>              :   void reportUncommittedGpgId(const QString &amp;dir, const QString &amp;gitError,</span>
+<span id="L991"><span class="lineNum">     991</span>              :                               bool reencrypted);</span>
+<span id="L992"><span class="lineNum">     992</span>              : </span>
+<span id="L993"><span class="lineNum">     993</span>              :   /**</span>
+<span id="L994"><span class="lineNum">     994</span>              :    * @brief Translate @p path for the given @p exe when WSL-routed: wraps in</span>
+<span id="L995"><span class="lineNum">     995</span>              :    * wslpath substitution, otherwise returns @p path unchanged.</span>
+<span id="L996"><span class="lineNum">     996</span>              :    * @param path Native filesystem path.</span>
+<span id="L997"><span class="lineNum">     997</span>              :    * @param exe Executable path (checked for &quot;wsl &quot; prefix).</span>
+<span id="L998"><span class="lineNum">     998</span>              :    * @return Path suitable for the given executable.</span>
+<span id="L999"><span class="lineNum">     999</span>              :    */</span>
+<span id="L1000"><span class="lineNum">    1000</span>              :   auto translatePathForWsl(const QString &amp;path, const QString &amp;exe) const</span>
+<span id="L1001"><span class="lineNum">    1001</span>              :       -&gt; QString;</span>
+<span id="L1002"><span class="lineNum">    1002</span>              :   /**</span>
+<span id="L1003"><span class="lineNum">    1003</span>              :    * @brief Translate @p path for git when WSL-routed: wraps in wslpath</span>
+<span id="L1004"><span class="lineNum">    1004</span>              :    * substitution, otherwise returns @p path unchanged.</span>
+<span id="L1005"><span class="lineNum">    1005</span>              :    * @param path Native filesystem path.</span>
+<span id="L1006"><span class="lineNum">    1006</span>              :    * @return Path suitable for the configured git executable.</span>
+<span id="L1007"><span class="lineNum">    1007</span>              :    */</span>
+<span id="L1008"><span class="lineNum">    1008</span>              :   auto pgit(const QString &amp;path) const -&gt; QString;</span>
+<span id="L1009"><span class="lineNum">    1009</span>              :   /**</span>
+<span id="L1010"><span class="lineNum">    1010</span>              :    * @brief Translate @p path for gpg when WSL-routed: wraps in wslpath</span>
+<span id="L1011"><span class="lineNum">    1011</span>              :    * substitution, otherwise returns @p path unchanged.</span>
+<span id="L1012"><span class="lineNum">    1012</span>              :    * @param path Native filesystem path.</span>
+<span id="L1013"><span class="lineNum">    1013</span>              :    * @return Path suitable for the configured gpg executable.</span>
+<span id="L1014"><span class="lineNum">    1014</span>              :    */</span>
+<span id="L1015"><span class="lineNum">    1015</span>              :   auto pgpg(const QString &amp;path) const -&gt; QString;</span>
+<span id="L1016"><span class="lineNum">    1016</span>              : };</span>
+<span id="L1017"><span class="lineNum">    1017</span>              : </span>
+<span id="L1018"><span class="lineNum">    1018</span>              : #endif // SRC_IMITATEPASS_H_</span>
         </pre>
               </td>
             </tr>

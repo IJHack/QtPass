@@ -1,6 +1,7 @@
 var class_pass =
 [
     [ "SkippedWalk", "struct_pass_1_1_skipped_walk.html", "struct_pass_1_1_skipped_walk" ],
+    [ "EditReaders", "struct_pass_1_1_edit_readers.html", "struct_pass_1_1_edit_readers" ],
     [ "RecipientsForEditing", "struct_pass_1_1_recipients_for_editing.html", "struct_pass_1_1_recipients_for_editing" ],
     [ "ExpectedList", "struct_pass_1_1_expected_list.html", "struct_pass_1_1_expected_list" ],
     [ "LinkedWalks", "class_pass.html#acd15f7bd7829564d51873c7950e180dc", null ],
@@ -86,6 +87,7 @@ var class_pass =
     [ "pushIsAutomatic", "class_pass.html#a507057c5ae685ca61469c4dae27fd2e6", null ],
     [ "queueInsert", "class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f", null ],
     [ "queueShow", "class_pass.html#a36a6f3e2815272e10ff895edc487d388", null ],
+    [ "readersAnEditWouldAdd", "class_pass.html#adda16c6e58d52ec20b10badf6c0127ca", null ],
     [ "recipientsForEditing", "class_pass.html#a849c5089c91fa9599653d9dad6e4c28c", null ],
     [ "refuseAsNotPartOfStore", "class_pass.html#a587c7c2f547746e11e668cdb769f0f69", null ],
     [ "refuseBusyForExpectedList", "class_pass.html#a876c07a0bb6d00c63f82c4abae0de5e4", null ],

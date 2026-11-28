@@ -1,26 +1,26 @@
 <map id="Executor::executeBlockingRaw" name="Executor::executeBlockingRaw">
-<area shape="rect" id="Node000001" title="executeBlocking() on bytes, for an entry&#39;s plaintext: input is written to stdin and stdout returned e..." alt="" coords="3146,290,3367,318"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a5ebe57567e3a2b016eb918efcc9e59f5" title="execBlocking() on bytes (Executor::executeBlockingRaw()), for an entry&#39;s plaintext,..." alt="" coords="2879,238,3098,266"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3164,286,3064,269,3064,264,3169,287"/>
-<area shape="rect" id="Node000025" href="$class_native_grep.html#aebc3ffea28a2a5a324a90562c1043641" title="Decrypt one .gpg file and return its trimmed lines matching rx." alt="" coords="2905,316,3072,343"/>
-<area shape="poly" id="edge35_Node000001_Node000025" title=" " alt="" coords="3133,316,3073,324,3073,319,3128,316"/>
-<area shape="rect" id="Node000003" href="$class_imitate_pass.html#ade46d444b618d7d45549265b60462662" title="Decrypt ciphertext again and compare it with plaintext, byte for byte, so nothing replaces an entry u..." alt="" coords="2623,186,2831,214"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2898,234,2800,217,2801,212,2903,235"/>
-<area shape="rect" id="Node000022" href="$class_imitate_pass.html#abfbc12c05460d88f0e4ee600f2ebf58a" title="Decrypt fileName for re&#45;encryption." alt="" coords="2633,238,2821,266"/>
-<area shape="poly" id="edge29_Node000002_Node000022" title=" " alt="" coords="2861,252,2822,255,2821,249,2866,252"/>
-<area shape="rect" id="Node000023" href="$class_imitate_pass.html#a82d39a641bb54cc1b8cb9b7168d699e8" title="Encrypt plaintext to recipients, into output." alt="" coords="2640,290,2814,318"/>
-<area shape="poly" id="edge31_Node000002_Node000023" title=" " alt="" coords="2903,269,2801,292,2800,287,2898,270"/>
-<area shape="rect" id="Node000024" href="$class_imitate_pass.html#a3a0985e86f0f6f73d04fe3c1f560f0ba" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2352,150,2567,178"/>
-<area shape="poly" id="edge33_Node000002_Node000024" title=" " alt="" coords="2950,229,2896,202,2830,177,2763,165,2694,158,2567,158,2567,152,2695,153,2764,159,2832,172,2898,197,2955,230"/>
-<area shape="rect" id="Node000004" href="$class_imitate_pass.html#a331fdf170bbd5de247d1e5ee7f6bb65c" title="Re&#45;encrypt single file with new recipients." alt="" coords="2344,226,2575,254"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2618,216,2557,228,2556,223,2612,217"/>
-<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a8117ed7e6ccc1916801d88883ea2819a" title="Worker&#45;thread body: scan dir and re&#45;encrypt stale files." alt="" coords="2099,150,2296,178"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2391,221,2248,181,2248,176,2397,221"/>
-<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="1850,142,2051,186"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2081,164,2052,167,2052,161,2086,164"/>
-<area shape="poly" id="edge28_Node000006_Node000006" title=" " alt="" coords="1989,126,1976,123,1950,120,1927,122,1913,127,1907,133,1908,143,1904,140,1902,132,1910,123,1926,117,1950,115,1977,118,1994,127"/>
+<area shape="rect" id="Node000001" title="executeBlocking() on bytes, for an entry&#39;s plaintext: input is written to stdin and stdout returned e..." alt="" coords="3152,297,3373,324"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a5ebe57567e3a2b016eb918efcc9e59f5" title="execBlocking() on bytes (Executor::executeBlockingRaw()), for an entry&#39;s plaintext,..." alt="" coords="2885,245,3104,272"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3170,293,3070,276,3070,271,3175,293"/>
+<area shape="rect" id="Node000026" href="$class_native_grep.html#aebc3ffea28a2a5a324a90562c1043641" title="Decrypt one .gpg file and return its trimmed lines matching rx." alt="" coords="2911,322,3078,350"/>
+<area shape="poly" id="edge36_Node000001_Node000026" title=" " alt="" coords="3139,322,3079,331,3079,325,3134,323"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#ade46d444b618d7d45549265b60462662" title="Decrypt ciphertext again and compare it with plaintext, byte for byte, so nothing replaces an entry u..." alt="" coords="2626,193,2834,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2903,241,2804,224,2804,219,2908,241"/>
+<area shape="rect" id="Node000022" href="$class_imitate_pass.html#abfbc12c05460d88f0e4ee600f2ebf58a" title="Decrypt fileName for re&#45;encryption." alt="" coords="2636,245,2824,272"/>
+<area shape="poly" id="edge29_Node000002_Node000022" title=" " alt="" coords="2867,259,2824,261,2824,256,2872,259"/>
+<area shape="rect" id="Node000023" href="$class_imitate_pass.html#a82d39a641bb54cc1b8cb9b7168d699e8" title="Encrypt plaintext to recipients, into output." alt="" coords="2643,297,2817,324"/>
+<area shape="poly" id="edge31_Node000002_Node000023" title=" " alt="" coords="2908,276,2805,299,2804,294,2903,276"/>
+<area shape="rect" id="Node000024" href="$class_imitate_pass.html#a3a0985e86f0f6f73d04fe3c1f560f0ba" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2623,141,2837,169"/>
+<area shape="poly" id="edge33_Node000002_Node000024" title=" " alt="" coords="2953,237,2899,211,2836,184,2797,172,2798,166,2838,179,2901,206,2958,238"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#a331fdf170bbd5de247d1e5ee7f6bb65c" title="Re&#45;encrypt single file with new recipients." alt="" coords="2344,245,2575,272"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2642,224,2536,247,2535,242,2637,224"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a8117ed7e6ccc1916801d88883ea2819a" title="Worker&#45;thread body: scan dir and re&#45;encrypt stale files." alt="" coords="2099,148,2296,175"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2364,240,2343,236,2277,207,2223,178,2224,173,2279,202,2345,231,2369,241"/>
+<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="1850,139,2051,184"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2081,161,2052,164,2052,159,2086,161"/>
+<area shape="poly" id="edge28_Node000006_Node000006" title=" " alt="" coords="1989,123,1976,120,1950,118,1927,120,1913,124,1907,130,1908,140,1904,137,1902,129,1910,120,1926,114,1950,112,1977,115,1994,124"/>
 <area shape="rect" id="Node000007" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="1606,169,1802,197"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1832,173,1803,178,1802,173,1837,173"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1832,172,1803,177,1802,172,1837,171"/>
 <area shape="rect" id="Node000008" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="1111,197,1249,225"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1609,166,1544,160,1467,155,1386,157,1307,167,1283,175,1259,186,1225,199,1224,194,1257,182,1281,170,1305,161,1386,151,1467,150,1544,155,1614,166"/>
 <area shape="rect" id="Node000015" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="1117,273,1243,300"/>
@@ -48,7 +48,7 @@
 <area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="318,205,174,248,172,243,322,201"/>
 <area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="253,172,289,174,284,176,255,178"/>
 <area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="166,232,151,227,122,225,94,227,79,232,75,237,82,245,77,246,70,237,76,227,93,222,122,220,153,222,171,230"/>
-<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="754,37,951,14,1065,6,1178,3,1434,3,1503,7,1573,18,1641,34,1706,54,1822,99,1909,141,1903,141,1820,104,1705,59,1640,39,1572,23,1502,12,1433,8,1179,8,1065,11,952,20,755,42"/>
+<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="754,37,951,14,1065,6,1178,3,1434,3,1503,7,1572,17,1640,33,1706,53,1821,97,1908,139,1903,138,1819,102,1704,58,1639,39,1571,23,1502,12,1433,8,1179,8,1065,11,952,20,755,42"/>
 <area shape="poly" id="edge22_Node000018_Node000015" title=" " alt="" coords="1342,320,1243,302,1244,297,1347,320"/>
 <area shape="poly" id="edge25_Node000019_Node000014" title=" " alt="" coords="1288,78,748,62,747,57,1292,75"/>
 <area shape="rect" id="Node000020" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="1102,93,1258,121"/>
@@ -56,16 +56,18 @@
 <area shape="rect" id="Node000021" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="1109,145,1250,173"/>
 <area shape="poly" id="edge26_Node000019_Node000021" title=" " alt="" coords="1356,99,1307,116,1259,134,1224,147,1223,142,1257,130,1305,111,1351,100"/>
 <area shape="poly" id="edge27_Node000021_Node000009" title=" " alt="" coords="1091,168,1055,174,1054,169,1096,167"/>
-<area shape="poly" id="edge30_Node000022_Node000004" title=" " alt="" coords="2615,247,2575,248,2575,243,2620,247"/>
-<area shape="poly" id="edge32_Node000023_Node000004" title=" " alt="" coords="2649,286,2520,257,2521,252,2654,286"/>
-<area shape="poly" id="edge34_Node000024_Node000005" title=" " alt="" coords="2334,164,2297,167,2297,161,2340,164"/>
-<area shape="rect" id="Node000026" href="$class_native_grep.html#a9c2523a0d1d82bc0201c6730bfa13a10" title="Walk storeDir, decrypt every .gpg file and collect the matches." alt="" coords="2643,342,2810,370"/>
-<area shape="poly" id="edge36_Node000025_Node000026" title=" " alt="" coords="2892,339,2811,350,2811,345,2887,340"/>
-<area shape="rect" id="Node000027" href="$class_native_grep.html#a393b6a05c39649304a77151702b76ec7" title="Start a search; finished() follows asynchronously, also for an empty or invalid pattern (with no resu..." alt="" coords="2386,342,2533,370"/>
-<area shape="poly" id="edge37_Node000026_Node000027" title=" " alt="" coords="2625,356,2533,359,2533,353,2630,356"/>
-<area shape="rect" id="Node000028" href="$class_imitate_pass.html#a4c18253700bd6127c546325448f14829" title="Search all password content by GPG&#45;decrypting each .gpg file." alt="" coords="1882,374,2018,402"/>
-<area shape="poly" id="edge38_Node000027_Node000028" title=" " alt="" coords="2374,361,2019,386,2019,381,2369,362"/>
-<area shape="rect" id="Node000029" href="$class_real_pass.html#af2aa9ea3311b5a9470392759e20516b3" title="Search all password content by GPG&#45;decrypting each real .gpg file, as ImitatePass does." alt="" coords="2138,324,2257,351"/>
-<area shape="poly" id="edge40_Node000027_Node000029" title=" " alt="" coords="2368,350,2257,344,2257,339,2374,350"/>
-<area shape="poly" id="edge39_Node000028_Node000009" title=" " alt="" coords="1869,399,1717,412,1623,413,1522,410,1415,400,1307,382,1201,354,1101,314,1053,287,1008,256,944,201,946,196,1011,252,1055,283,1103,310,1203,349,1308,377,1416,395,1522,405,1623,408,1717,407,1864,399"/>
+<area shape="poly" id="edge30_Node000022_Node000004" title=" " alt="" coords="2617,259,2575,261,2575,256,2623,259"/>
+<area shape="poly" id="edge32_Node000023_Node000004" title=" " alt="" coords="2637,293,2535,276,2536,271,2642,294"/>
+<area shape="poly" id="edge35_Node000024_Node000005" title=" " alt="" coords="2605,156,2297,163,2297,157,2610,156"/>
+<area shape="rect" id="Node000025" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="2361,176,2558,221"/>
+<area shape="poly" id="edge34_Node000024_Node000025" title=" " alt="" coords="2628,171,2558,185,2558,180,2623,172"/>
+<area shape="rect" id="Node000027" href="$class_native_grep.html#a9c2523a0d1d82bc0201c6730bfa13a10" title="Walk storeDir, decrypt every .gpg file and collect the matches." alt="" coords="2646,349,2814,376"/>
+<area shape="poly" id="edge37_Node000026_Node000027" title=" " alt="" coords="2898,346,2814,357,2814,352,2893,346"/>
+<area shape="rect" id="Node000028" href="$class_native_grep.html#a393b6a05c39649304a77151702b76ec7" title="Start a search; finished() follows asynchronously, also for an empty or invalid pattern (with no resu..." alt="" coords="2386,349,2533,376"/>
+<area shape="poly" id="edge38_Node000027_Node000028" title=" " alt="" coords="2628,363,2533,365,2533,360,2633,363"/>
+<area shape="rect" id="Node000029" href="$class_imitate_pass.html#a4c18253700bd6127c546325448f14829" title="Search all password content by GPG&#45;decrypting each .gpg file." alt="" coords="1882,374,2018,402"/>
+<area shape="poly" id="edge39_Node000028_Node000029" title=" " alt="" coords="2374,367,2019,387,2019,382,2369,367"/>
+<area shape="rect" id="Node000030" href="$class_real_pass.html#af2aa9ea3311b5a9470392759e20516b3" title="Search all password content by GPG&#45;decrypting each real .gpg file, as ImitatePass does." alt="" coords="2138,324,2257,351"/>
+<area shape="poly" id="edge41_Node000028_Node000030" title=" " alt="" coords="2368,354,2257,346,2257,340,2374,354"/>
+<area shape="poly" id="edge40_Node000029_Node000009" title=" " alt="" coords="1869,399,1717,412,1623,413,1522,410,1415,400,1307,382,1201,354,1101,314,1053,287,1008,256,944,201,946,196,1011,252,1055,283,1103,310,1203,349,1308,377,1416,395,1522,405,1623,408,1717,407,1864,399"/>
 </map>

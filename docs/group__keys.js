@@ -1,5 +1,6 @@
 var group__keys =
 [
+    [ "entryrecord.h", "entryrecord_8h.html", null ],
     [ "gpgkeystate.h", "gpgkeystate_8h.html", null ],
     [ "gpgkeystate_p.h", "gpgkeystate__p_8h.html", null ],
     [ "GpgIdGeneration", "class_gpg_id_generation.html", [
@@ -40,6 +41,12 @@ var group__keys =
       [ "kGenerationPrefix", "class_gpg_id_generation.html#aec962bd7ca805bf9164a35f07ca68c88", null ],
       [ "kMaxGeneration", "class_gpg_id_generation.html#ad1838a8d88e4b98e3f573bf89556a164", null ],
       [ "kStorePrefix", "class_gpg_id_generation.html#ab6b0f551215df432adf31c4ad1e701e9", null ]
+    ] ],
+    [ "EntryRecord", "class_entry_record.html", [
+      [ "known", "class_entry_record.html#ad81b59a218ee4ebd34d5f75a0134642a", null ],
+      [ "recordFile", "class_entry_record.html#a120e527a022ca97cf0a6ebf5809d38c2", null ],
+      [ "remember", "class_entry_record.html#ac88570e9d7fca25adb250ac0d897b8a0", null ],
+      [ "seedStore", "class_entry_record.html#a021e9ee77e5aaa8f3d9a70779aa70125", null ]
     ] ],
     [ "ExportPublicKeyDialog", "class_export_public_key_dialog.html", [
       [ "ExportPublicKeyDialog", "class_export_public_key_dialog.html#a695a1b33857bba491078d1eb813d0dc0", null ],

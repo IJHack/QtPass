@@ -8,6 +8,8 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "configdialog.cpp", "configdialog_8cpp.html", null ],
     [ "configdialog.h", "configdialog_8h.html", "configdialog_8h" ],
     [ "deselectabletreeview.h", "deselectabletreeview_8h.html", null ],
+    [ "entryrecord.cpp", "entryrecord_8cpp.html", null ],
+    [ "entryrecord.h", "entryrecord_8h.html", null ],
     [ "enums.h", "enums_8h.html", "enums_8h" ],
     [ "executor.cpp", "executor_8cpp_source.html", null ],
     [ "executor.h", "executor_8h.html", "executor_8h" ],

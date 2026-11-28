@@ -15,5 +15,6 @@ var searchData=
   ['restoreclipboard_12',['restoreClipboard',['../struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8',1,'AppSettings']]],
   ['restorecursor_13',['restoreCursor',['../struct_grep_search_controller_1_1_finish_outcome.html#ac239184fd57227541a8be6147f6616b8',1,'GrepSearchController::FinishOutcome']]],
   ['revoked_14',['revoked',['../struct_rnp_crypto_1_1_key_info.html#aee7afe54a18baecbe98430898727a882',1,'RnpCrypto::KeyInfo']]],
-  ['running_15',['running',['../class_executor.html#abd923dfe9e21c7914d3973ef3d4ebefc',1,'Executor']]]
+  ['rewritten_15',['rewritten',['../struct_imitate_pass_1_1_reencrypt_result.html#ae739df1e497fdc1380a0d2b409b79a60',1,'ImitatePass::ReencryptResult']]],
+  ['running_16',['running',['../class_executor.html#abd923dfe9e21c7914d3973ef3d4ebefc',1,'Executor']]]
 ];

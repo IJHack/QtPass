@@ -130,6 +130,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:aa2d55a9aad9499e114e002f106a5328f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Files whose recipients were inspected.  <br /></td></tr>
 <tr class="memitem:a361f02fa1e8941a21c36ac5c76412774" id="r_a361f02fa1e8941a21c36ac5c76412774"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a361f02fa1e8941a21c36ac5c76412774">reencrypted</a> = 0</td></tr>
 <tr class="memdesc:a361f02fa1e8941a21c36ac5c76412774"><td class="mdescLeft">&#160;</td><td class="mdescRight">Files rewritten for the current recipients.  <br /></td></tr>
+<tr class="memitem:ae739df1e497fdc1380a0d2b409b79a60" id="r_ae739df1e497fdc1380a0d2b409b79a60"><td class="memItemLeft">QStringList&#160;</td><td class="memItemRight"><a class="el" href="#ae739df1e497fdc1380a0d2b409b79a60">rewritten</a></td></tr>
+<tr class="memdesc:ae739df1e497fdc1380a0d2b409b79a60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Those files, for <a class="el" href="class_entry_record.html" title="Remembers, outside the store, which entry paths this device has saved, so an entry that appeared unde...">EntryRecord</a>.  <br /></td></tr>
 <tr class="memitem:a61a9845141cf4db0ed17e6ec38ee4330" id="r_a61a9845141cf4db0ed17e6ec38ee4330"><td class="memItemLeft">QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a61a9845141cf4db0ed17e6ec38ee4330">failed</a></td></tr>
 <tr class="memitem:a09ae84d683a38f225f9fe3927a614d08" id="r_a09ae84d683a38f225f9fe3927a614d08"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a09ae84d683a38f225f9fe3927a614d08">cancelled</a> = false</td></tr>
 <tr class="memitem:ae0749007d118e1e9eaa3365dae956b03" id="r_ae0749007d118e1e9eaa3365dae956b03"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae0749007d118e1e9eaa3365dae956b03">aborted</a> = false</td></tr>
@@ -145,7 +147,7 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Outcome of one <a class="el" href="class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re-encrypt entire directory.">reencryptPath()</a> run; filled on the worker thread and consumed by <a class="el" href="class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath().">finishReencrypt()</a> on the owning thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01423">1423</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01489">1489</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="ae0749007d118e1e9eaa3365dae956b03" name="ae0749007d118e1e9eaa3365dae956b03"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae0749007d118e1e9eaa3365dae956b03">&#9670;&#160;</a></span>aborted</h2>
@@ -161,7 +163,7 @@ Public Attributes</h2></td></tr>
 
 <p>Stopped early on an error already reported. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01432">1432</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01499">1499</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -178,7 +180,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Stopped early by <a class="el" href="class_imitate_pass.html#a5cbd9d68f47d53b994ec25cecbb27436" title="Ask a running reencryptPath() to stop.">cancelReencryptPath()</a>; the interrupted file, if any, is not in <span class="tt"><a class="el" href="#a61a9845141cf4db0ed17e6ec38ee4330">failed</a></span>. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01430">1430</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01497">1497</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -196,7 +198,7 @@ Public Attributes</h2></td></tr>
 
 <p>Files whose recipients were inspected. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01425">1425</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01491">1491</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -213,7 +215,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>One line per file that could not be re-encrypted: its path, or the reason (which names the path) when there is one to give. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01427">1427</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01494">1494</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -231,7 +233,25 @@ Public Attributes</h2></td></tr>
 
 <p>Files rewritten for the current recipients. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01426">1426</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01492">1492</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae739df1e497fdc1380a0d2b409b79a60" name="ae739df1e497fdc1380a0d2b409b79a60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae739df1e497fdc1380a0d2b409b79a60">&#9670;&#160;</a></span>rewritten</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QStringList ImitatePass::ReencryptResult::rewritten</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Those files, for <a class="el" href="class_entry_record.html" title="Remembers, outside the store, which entry paths this device has saved, so an entry that appeared unde...">EntryRecord</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01493">1493</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -248,7 +268,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Of those, each one a removed recipient still reads, by whom. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01442">1442</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01509">1509</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -266,7 +286,7 @@ Public Attributes</h2></td></tr>
 
 <p><span class="tt">.gpg</span> files found under the directory. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01424">1424</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01490">1490</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -283,7 +303,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Entries left alone: re-encrypting them would give them to someone on the list who cannot read them now (<a class="el" href="class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re-encrypting one would let someone on its folder&#39;s list read it who cannot n...">unexpectedRecipients()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01433">1433</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01500">1500</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -300,7 +320,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>For each of those, who would gain it (and who removed still reads it). </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01436">1436</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01503">1503</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -317,7 +337,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Their contents' SHA-256, which <a class="el" href="class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re-encrypt files in dir after the user agreed to it.">reencryptAlso()</a> holds them to. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01438">1438</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01505">1505</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -334,7 +354,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The list's keys each was named against. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01440">1440</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01507">1507</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -352,7 +372,7 @@ Public Attributes</h2></td></tr>
 
 <p>Entries whose recipients the run judged. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01445">1445</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01512">1512</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>

@@ -1,0 +1,7 @@
+<map id="EntryRecord::recordFile" name="EntryRecord::recordFile">
+<area shape="rect" id="Node000001" title="Where the record is kept." alt="" coords="449,14,621,42"/>
+<area shape="rect" id="Node000002" href="$class_entry_record.html#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded." alt="" coords="250,14,401,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,28,401,30,401,25,436,28"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="5,5,202,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,28,202,30,202,25,237,27"/>
+</map>

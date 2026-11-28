@@ -47,24 +47,24 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="1773" data-view-height="256" data-section-id="dynsection-1">
+<svg id="graph" class="graph" data-view-width="1787" data-view-height="256" data-section-id="dynsection-1">
 <g id="viewport">
 <title>src/gpgidgeneration.h</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s...">
-<polygon fill="#999999" stroke="#666666" points="421.5,-247.75 299.75,-247.75 299.75,-227 421.5,-227 421.5,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="360.62" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/gpgidgeneration.h</text>
+<polygon fill="#999999" stroke="#666666" points="387.75,-247.75 266,-247.75 266,-227 387.75,-227 387.75,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="326.88" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/gpgidgeneration.h</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="gpgidgeneration_8cpp.html" target="_top" xlink:title="Implements the .gpg&#45;id generation header and the per&#45;store record of accepted generations.">
-<polygon fill="white" stroke="#666666" points="246.12,-191 113.12,-191 113.12,-170.25 246.12,-170.25 246.12,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="179.62" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/gpgidgeneration.cpp</text>
+<g id="a_Node000002"><a xlink:href="entryrecord_8cpp.html" target="_top" xlink:title="Implements EntryRecord: a JSON file of hashed entry paths, written under a lock file as the generatio...">
+<polygon fill="white" stroke="#666666" points="109.75,-191 0,-191 0,-170.25 109.75,-170.25 109.75,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="54.88" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/entryrecord.cpp</text>
 </a>
 </g>
 </g>
@@ -72,17 +72,17 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M317.32,-223.28C284.95,-213.49 241.4,-200.31 212.01,-191.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="316.23,-226.6 326.82,-226.15 318.26,-219.9 316.23,-226.6"/>
+<path fill="none" stroke="#63b8ff" d="M266.86,-224.3C217.9,-214.44 149.59,-200.69 103.88,-191.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="265.95,-227.68 276.45,-226.22 267.34,-220.82 265.95,-227.68"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="imitatepass_8cpp.html" target="_top" xlink:title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha...">
-<polygon fill="white" stroke="#666666" points="111.25,-20.75 0,-20.75 0,0 111.25,0 111.25,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="55.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/imitatepass.cpp</text>
+<g id="a_Node000003"><a xlink:href="gpgidgeneration_8cpp.html" target="_top" xlink:title="Implements the .gpg&#45;id generation header and the per&#45;store record of accepted generations.">
+<polygon fill="white" stroke="#666666" points="260.38,-191 127.38,-191 127.38,-170.25 260.38,-170.25 260.38,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="193.88" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/gpgidgeneration.cpp</text>
 </a>
 </g>
 </g>
@@ -90,17 +90,17 @@
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M338.56,-220.1C278.96,-176.13 116.02,-55.93 68.68,-21.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="336.18,-222.69 346.3,-225.81 340.33,-217.06 336.18,-222.69"/>
+<path fill="none" stroke="#63b8ff" d="M292.5,-222.22C268.93,-212.52 238.28,-199.91 217.45,-191.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.12,-225.44 301.7,-226.01 293.78,-218.97 291.12,-225.44"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="pass_8cpp.html" target="_top" xlink:title="Implements what both backends share: the environment the store&#39;s processes run in,...">
-<polygon fill="white" stroke="#666666" points="398.62,-134.25 322.62,-134.25 322.62,-113.5 398.62,-113.5 398.62,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="360.62" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.cpp</text>
+<g id="a_Node000004"><a xlink:href="imitatepass_8cpp.html" target="_top" xlink:title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha...">
+<polygon fill="white" stroke="#666666" points="125.5,-20.75 14.25,-20.75 14.25,0 125.5,0 125.5,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="69.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/imitatepass.cpp</text>
 </a>
 </g>
 </g>
@@ -108,17 +108,17 @@
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node1&#45;&gt;Node4</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M360.62,-215.47C360.62,-191.34 360.62,-152.67 360.62,-134.68"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="357.13,-215.35 360.63,-225.36 364.13,-215.36 357.13,-215.35"/>
+<path fill="none" stroke="#63b8ff" d="M312.24,-217.98C300.97,-204.26 284.69,-185.35 268.88,-170.25 203.97,-108.28 116.87,-44.69 83.59,-21.02"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="309.51,-220.18 318.53,-225.75 314.96,-215.78 309.51,-220.18"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="pass_8h.html" target="_top" xlink:title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,...">
-<polygon fill="white" stroke="#666666" points="663,-191 598.25,-191 598.25,-170.25 663,-170.25 663,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="630.62" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.h</text>
+<g id="a_Node000005"><a xlink:href="pass_8cpp.html" target="_top" xlink:title="Implements what both backends share: the environment the store&#39;s processes run in,...">
+<polygon fill="white" stroke="#666666" points="402.88,-134.25 326.88,-134.25 326.88,-113.5 402.88,-113.5 402.88,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="364.88" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.cpp</text>
 </a>
 </g>
 </g>
@@ -126,215 +126,62 @@
 <g id="edge4_Node000001_Node000005" class="edge">
 <title>Node1&#45;&gt;Node5</title>
 <g id="a_edge4_Node000001_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M420.16,-224.3C474.95,-213.19 554.15,-197.13 598.12,-188.22"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="419.8,-220.81 410.69,-226.22 421.19,-227.67 419.8,-220.81"/>
-</a>
-</g>
-</g>
-<!-- Node25 -->
-<g id="Node000025" class="node">
-<title>Node25</title>
-<g id="a_Node000025"><a xlink:href="profileinit_8cpp.html" target="_top" xlink:title="Implements ProfileInit; the environments its gpg and git processes run in are built by withGpgHome() ...">
-<polygon fill="white" stroke="#666666" points="780.62,-191 680.62,-191 680.62,-170.25 780.62,-170.25 780.62,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="730.62" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/profileinit.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node25 -->
-<g id="edge39_Node000001_Node000025" class="edge">
-<title>Node1&#45;&gt;Node25</title>
-<g id="a_edge39_Node000001_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M432.75,-226.12C495.81,-217.08 589.82,-203.47 671.62,-191 674.5,-190.56 677.44,-190.11 680.42,-189.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="432.64,-222.6 423.23,-227.48 433.63,-229.53 432.64,-222.6"/>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node4 -->
-<g id="edge29_Node000005_Node000004" class="edge">
-<title>Node5&#45;&gt;Node4</title>
-<g id="a_edge29_Node000005_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M586.56,-170.69C534.39,-160.11 448.36,-142.67 398.88,-132.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="585.81,-174.11 596.3,-172.67 587.2,-167.25 585.81,-174.11"/>
+<path fill="none" stroke="#63b8ff" d="M333.77,-216.13C341.98,-192.06 355.35,-152.84 361.54,-134.68"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="330.52,-214.84 330.6,-225.44 337.14,-217.1 330.52,-214.84"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="imitatepass_8h.html" target="_top" xlink:title="ImitatePass, the backend that does what pass does by running gpg and git itself.">
-<polygon fill="white" stroke="#666666" points="516.62,-134.25 416.62,-134.25 416.62,-113.5 516.62,-113.5 516.62,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="466.62" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/imitatepass.h</text>
+<g id="a_Node000006"><a xlink:href="pass_8h.html" target="_top" xlink:title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,...">
+<polygon fill="white" stroke="#666666" points="677.25,-191 612.5,-191 612.5,-170.25 677.25,-170.25 677.25,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="644.88" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.h</text>
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node6 -->
-<g id="edge5_Node000005_Node000006" class="edge">
-<title>Node5&#45;&gt;Node6</title>
-<g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M590.62,-166.27C561.37,-156.51 522.36,-143.48 495.97,-134.67"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="589.28,-169.51 599.87,-169.36 591.49,-162.87 589.28,-169.51"/>
+<!-- Node1&#45;&gt;Node6 -->
+<g id="edge5_Node000001_Node000006" class="edge">
+<title>Node1&#45;&gt;Node6</title>
+<g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M395.39,-224.58C462.43,-213.04 561.65,-195.95 612.4,-187.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="394.85,-221.12 385.59,-226.27 396.03,-228.02 394.85,-221.12"/>
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="passbackendfactory_8cpp.html" target="_top" xlink:title="Implements PassBackendFactory. The backends are held through pointers and constructed on first use,...">
-<polygon fill="white" stroke="#666666" points="417.38,-20.75 267.88,-20.75 267.88,0 417.38,0 417.38,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="342.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passbackendfactory.cpp</text>
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="profileinit_8cpp.html" target="_top" xlink:title="Implements ProfileInit; the environments its gpg and git processes run in are built by withGpgHome() ...">
+<polygon fill="white" stroke="#666666" points="794.88,-191 694.88,-191 694.88,-170.25 794.88,-170.25 794.88,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="744.88" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/profileinit.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node9 -->
-<g id="edge30_Node000005_Node000009" class="edge">
-<title>Node5&#45;&gt;Node9</title>
-<g id="a_edge30_Node000005_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M616.01,-161.31C589.94,-128.82 537.03,-63.8 525.62,-56.75 493.18,-36.71 452.37,-25.51 417.52,-19.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="612.96,-163.1 621.94,-168.72 618.42,-158.72 612.96,-163.1"/>
+<!-- Node1&#45;&gt;Node26 -->
+<g id="edge40_Node000001_Node000026" class="edge">
+<title>Node1&#45;&gt;Node26</title>
+<g id="a_edge40_Node000001_Node000026"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M399.21,-227.92C471.77,-219.27 586.7,-205.14 685.88,-191 688.75,-190.59 691.7,-190.16 694.68,-189.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="398.95,-224.42 389.44,-229.08 399.78,-231.38 398.95,-224.42"/>
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="qtpasssettings_8cpp.html" target="_top" xlink:title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,...">
-<polygon fill="white" stroke="#666666" points="560,-20.75 435.25,-20.75 435.25,0 560,0 560,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="497.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpasssettings.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node10 -->
-<g id="edge32_Node000005_Node000010" class="edge">
-<title>Node5&#45;&gt;Node10</title>
-<g id="a_edge32_Node000005_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M621.92,-159.49C610.13,-133.75 587.24,-88.69 558.62,-56.75 545.68,-42.3 527.49,-29.48 514.34,-21.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="618.65,-160.75 625.92,-168.46 625.04,-157.9 618.65,-160.75"/>
-</a>
-</g>
-</g>
-<!-- Node16 -->
-<g id="Node000016" class="node">
-<title>Node16</title>
-<g id="a_Node000016"><a xlink:href="keygendialog_8cpp.html" target="_top" xlink:title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse...">
-<polygon fill="white" stroke="#666666" points="1489,-20.75 1370.25,-20.75 1370.25,0 1489,0 1489,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1429.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/keygendialog.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node16 -->
-<g id="edge27_Node000005_Node000016" class="edge">
-<title>Node5&#45;&gt;Node16</title>
-<g id="a_edge27_Node000005_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M666.82,-165.88C716.21,-146.93 807.31,-111.27 883.62,-77.5 903.03,-68.91 906.15,-62.33 926.62,-56.75 1113.36,-5.84 1168.22,-41.79 1360.62,-20.75 1363.63,-20.42 1366.71,-20.07 1369.81,-19.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="665.86,-162.5 657.77,-169.34 668.36,-169.04 665.86,-162.5"/>
-</a>
-</g>
-</g>
-<!-- Node18 -->
-<g id="Node000018" class="node">
-<title>Node18</title>
-<g id="a_Node000018"><a xlink:href="passworddialog_8cpp.html" target="_top" xlink:title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali...">
-<polygon fill="white" stroke="#666666" points="1636.62,-20.75 1506.62,-20.75 1506.62,0 1636.62,0 1636.62,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1571.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passworddialog.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node18 -->
-<g id="edge31_Node000005_Node000018" class="edge">
-<title>Node5&#45;&gt;Node18</title>
-<g id="a_edge31_Node000005_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M674.3,-168.43C705.83,-159.99 749.25,-147.61 786.62,-134.25 847.14,-112.63 860.88,-103.57 919.62,-77.5 939.76,-68.57 943.28,-62.19 964.62,-56.75 1194.69,1.93 1261.31,-43.68 1497.62,-20.75 1500.46,-20.47 1503.36,-20.18 1506.28,-19.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="673.49,-165.03 664.72,-170.97 675.28,-171.79 673.49,-165.03"/>
-</a>
-</g>
-</g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="usersdialog_8cpp.html" target="_top" xlink:title="Implements UsersDialog; selectRecipients() matches the .gpg&#45;id lines against the keyring and lists th...">
-<polygon fill="white" stroke="#666666" points="1764.5,-20.75 1654.75,-20.75 1654.75,0 1764.5,0 1764.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1709.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/usersdialog.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node19 -->
-<g id="edge38_Node000005_Node000019" class="edge">
-<title>Node5&#45;&gt;Node19</title>
-<g id="a_edge38_Node000005_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M674.23,-169.79C817.65,-141 855.92,-135.97 997.62,-113.5 1284.97,-67.94 1357.69,-62.44 1645.62,-20.75 1648.51,-20.33 1651.48,-19.9 1654.47,-19.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="673.86,-166.3 664.75,-171.7 675.24,-173.16 673.86,-166.3"/>
-</a>
-</g>
-</g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="nativegrep_8cpp.html" target="_top" xlink:title="Implements NativeGrep: the store walk, the per&#45;file gpg runs and the hand&#45;over of results from the wo...">
-<polygon fill="white" stroke="#666666" points="1112.62,-134.25 1006.62,-134.25 1006.62,-113.5 1112.62,-113.5 1112.62,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1059.62" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/nativegrep.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node21 -->
-<g id="edge28_Node000005_Node000021" class="edge">
-<title>Node5&#45;&gt;Node21</title>
-<g id="a_edge28_Node000005_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M674.44,-169.93C815.11,-146.5 853.81,-151.74 992.62,-134.25 997.05,-133.69 1001.64,-133.09 1006.25,-132.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="674,-166.45 664.72,-171.57 675.17,-173.35 674,-166.45"/>
-</a>
-</g>
-</g>
-<!-- Node22 -->
-<g id="Node000022" class="node">
-<title>Node22</title>
-<g id="a_Node000022"><a xlink:href="realpass_8h.html" target="_top" xlink:title="RealPass, the backend that hands every store operation to the pass command&#45;line tool.">
-<polygon fill="white" stroke="#666666" points="721.38,-134.25 637.88,-134.25 637.88,-113.5 721.38,-113.5 721.38,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="679.62" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.h</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node22 -->
-<g id="edge33_Node000005_Node000022" class="edge">
-<title>Node5&#45;&gt;Node22</title>
-<g id="a_edge33_Node000005_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M646.83,-161.52C654.87,-152.53 664.27,-142.03 670.94,-134.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="644.46,-158.92 640.39,-168.71 649.67,-163.59 644.46,-158.92"/>
-</a>
-</g>
-</g>
-<!-- Node24 -->
-<g id="Node000024" class="node">
-<title>Node24</title>
-<g id="a_Node000024"><a xlink:href="storemodel_8cpp.html" target="_top" xlink:title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro...">
-<polygon fill="white" stroke="#666666" points="1240.12,-134.25 1131.12,-134.25 1131.12,-113.5 1240.12,-113.5 1240.12,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1185.62" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/storemodel.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node24 -->
-<g id="edge37_Node000005_Node000024" class="edge">
-<title>Node5&#45;&gt;Node24</title>
-<g id="a_edge37_Node000005_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M674.57,-170C871.93,-140.43 925.96,-156.38 1121.62,-134.25 1124.64,-133.91 1127.73,-133.54 1130.84,-133.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="674.07,-166.53 664.71,-171.5 675.13,-173.45 674.07,-166.53"/>
-</a>
-</g>
-</g>
-<!-- Node6&#45;&gt;Node3 -->
-<g id="edge7_Node000006_Node000003" class="edge">
-<title>Node6&#45;&gt;Node3</title>
-<g id="a_edge7_Node000006_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M419.08,-109.87C391.6,-101.76 356.63,-90.42 326.62,-77.5 308.95,-69.89 306.73,-63.28 288.62,-56.75 256.79,-45.27 169.89,-29.84 111.69,-20.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="417.94,-113.18 428.52,-112.61 419.89,-106.46 417.94,-113.18"/>
+<!-- Node6&#45;&gt;Node5 -->
+<g id="edge30_Node000006_Node000005" class="edge">
+<title>Node6&#45;&gt;Node5</title>
+<g id="a_edge30_Node000006_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M601.21,-171.09C546.84,-160.46 454.85,-142.47 403.13,-132.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="600.24,-174.46 610.72,-172.95 601.58,-167.59 600.24,-174.46"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="firstrunwizard_8cpp.html" target="_top" xlink:title="Implements FirstRunWizard and its pages; the store is created and initialised in FirstRunWizard::init...">
-<polygon fill="white" stroke="#666666" points="249.75,-20.75 129.5,-20.75 129.5,0 249.75,0 249.75,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="189.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/firstrunwizard.cpp</text>
+<g id="a_Node000007"><a xlink:href="imitatepass_8h.html" target="_top" xlink:title="ImitatePass, the backend that does what pass does by running gpg and git itself.">
+<polygon fill="white" stroke="#666666" points="525.88,-134.25 425.88,-134.25 425.88,-113.5 525.88,-113.5 525.88,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="475.88" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/imitatepass.h</text>
 </a>
 </g>
 </g>
@@ -342,287 +189,458 @@
 <g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M435.2,-108.29C416.19,-99.44 391.48,-87.89 369.62,-77.5 350.46,-68.39 346.29,-64.71 326.62,-56.75 292.02,-42.74 251.29,-29.67 223.28,-21.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="433.48,-111.35 444.03,-112.4 436.43,-105.01 433.48,-111.35"/>
+<path fill="none" stroke="#63b8ff" d="M604.05,-166.4C573.87,-156.62 533.43,-143.52 506.11,-134.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="602.63,-169.62 613.22,-169.37 604.79,-162.96 602.63,-169.62"/>
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="passbackendfactory_8h.html" target="_top" xlink:title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin...">
-<polygon fill="white" stroke="#666666" points="516.75,-77.5 378.5,-77.5 378.5,-56.75 516.75,-56.75 516.75,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="447.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/passbackendfactory.h</text>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="passbackendfactory_8cpp.html" target="_top" xlink:title="Implements PassBackendFactory. The backends are held through pointers and constructed on first use,...">
+<polygon fill="white" stroke="#666666" points="431.62,-20.75 282.12,-20.75 282.12,0 431.62,0 431.62,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="356.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passbackendfactory.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node8 -->
-<g id="edge8_Node000006_Node000008" class="edge">
-<title>Node6&#45;&gt;Node8</title>
-<g id="a_edge8_Node000006_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M459.55,-102.49C456.62,-94.05 453.36,-84.66 450.99,-77.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="456.15,-103.36 462.73,-111.66 462.76,-101.06 456.15,-103.36"/>
+<!-- Node6&#45;&gt;Node10 -->
+<g id="edge31_Node000006_Node000010" class="edge">
+<title>Node6&#45;&gt;Node10</title>
+<g id="a_edge31_Node000006_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M630.26,-161.31C604.19,-128.82 551.28,-63.8 539.88,-56.75 507.43,-36.71 466.62,-25.51 431.77,-19.26"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="627.21,-163.1 636.19,-168.72 632.67,-158.72 627.21,-163.1"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="qtpass_8cpp.html" target="_top" xlink:title="Implements QtPass; init() holds the settings migrations run on every start&#45;up and showTextAsQRCode() ...">
-<polygon fill="white" stroke="#666666" points="663.5,-20.75 577.75,-20.75 577.75,0 663.5,0 663.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="620.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpass.cpp</text>
+<g id="a_Node000011"><a xlink:href="qtpasssettings_8cpp.html" target="_top" xlink:title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,...">
+<polygon fill="white" stroke="#666666" points="574.25,-20.75 449.5,-20.75 449.5,0 574.25,0 574.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="511.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpasssettings.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node11 -->
-<g id="edge13_Node000006_Node000011" class="edge">
+<g id="edge33_Node000006_Node000011" class="edge">
 <title>Node6&#45;&gt;Node11</title>
-<g id="a_edge13_Node000006_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M489.19,-106.53C521.7,-83 580.69,-40.29 607.15,-21.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="487.3,-103.59 481.25,-112.29 491.4,-109.26 487.3,-103.59"/>
-</a>
-</g>
-</g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="qtpasssettings_8h.html" target="_top" xlink:title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend...">
-<polygon fill="white" stroke="#666666" points="762.38,-77.5 648.88,-77.5 648.88,-56.75 762.38,-56.75 762.38,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="705.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpasssettings.h</text>
-</a>
-</g>
-</g>
-<!-- Node6&#45;&gt;Node12 -->
-<g id="edge14_Node000006_Node000012" class="edge">
-<title>Node6&#45;&gt;Node12</title>
-<g id="a_edge14_Node000006_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M520.72,-110.48C563.64,-100.65 622.82,-87.09 662.56,-77.99"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="520.07,-107.04 511.1,-112.69 521.63,-113.86 520.07,-107.04"/>
-</a>
-</g>
-</g>
-<!-- Node8&#45;&gt;Node3 -->
-<g id="edge10_Node000008_Node000003" class="edge">
-<title>Node8&#45;&gt;Node3</title>
-<g id="a_edge10_Node000008_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M366.9,-55.05C300.71,-45.93 204.58,-32.63 120.62,-20.75 117.69,-20.33 114.68,-19.91 111.64,-19.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="366.2,-58.48 376.58,-56.38 367.15,-51.55 366.2,-58.48"/>
-</a>
-</g>
-</g>
-<!-- Node8&#45;&gt;Node7 -->
-<g id="edge9_Node000008_Node000007" class="edge">
-<title>Node8&#45;&gt;Node7</title>
-<g id="a_edge9_Node000008_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M390.11,-53.92C343.72,-44.07 279.29,-30.4 236.11,-21.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="389.21,-57.31 399.72,-55.96 390.67,-50.46 389.21,-57.31"/>
-</a>
-</g>
-</g>
-<!-- Node8&#45;&gt;Node9 -->
-<g id="edge11_Node000008_Node000009" class="edge">
-<title>Node8&#45;&gt;Node9</title>
-<g id="a_edge11_Node000008_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M418.7,-51.04C400.36,-41.48 377.16,-29.38 361.23,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="417.03,-54.12 427.51,-55.64 420.26,-47.91 417.03,-54.12"/>
-</a>
-</g>
-</g>
-<!-- Node8&#45;&gt;Node10 -->
-<g id="edge12_Node000008_Node000010" class="edge">
-<title>Node8&#45;&gt;Node10</title>
-<g id="a_edge12_Node000008_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M464.16,-48.02C472.37,-39.03 481.96,-28.53 488.76,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="461.74,-45.47 457.58,-55.22 466.91,-50.2 461.74,-45.47"/>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node7 -->
-<g id="edge18_Node000012_Node000007" class="edge">
-<title>Node12&#45;&gt;Node7</title>
-<g id="a_edge18_Node000012_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M637,-59.89C549.19,-51.74 392.43,-36.63 258.62,-20.75 255.86,-20.42 253.04,-20.08 250.19,-19.72"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="636.61,-63.37 646.89,-60.8 637.26,-56.4 636.61,-63.37"/>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node9 -->
-<g id="edge21_Node000012_Node000009" class="edge">
-<title>Node12&#45;&gt;Node9</title>
-<g id="a_edge21_Node000012_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M637.44,-55.84C571.67,-45.92 472.81,-31.01 408,-21.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="636.6,-59.25 647.01,-57.28 637.64,-52.33 636.6,-59.25"/>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node10 -->
-<g id="edge24_Node000012_Node000010" class="edge">
-<title>Node12&#45;&gt;Node10</title>
-<g id="a_edge24_Node000012_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M657.32,-53.41C619.98,-43.58 569.05,-30.18 534.84,-21.17"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="656.41,-56.79 666.98,-55.95 658.2,-50.02 656.41,-56.79"/>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node11 -->
-<g id="edge23_Node000012_Node000011" class="edge">
-<title>Node12&#45;&gt;Node11</title>
-<g id="a_edge23_Node000012_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M680.95,-50.23C666.31,-40.8 648.22,-29.15 635.69,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="678.85,-53.04 689.16,-55.52 682.64,-47.16 678.85,-53.04"/>
-</a>
-</g>
-</g>
-<!-- Node13 -->
-<g id="Node000013" class="node">
-<title>Node13</title>
-<g id="a_Node000013"><a xlink:href="main_8cpp.html" target="_top" xlink:title="Program entry point: command&#45;line parsing, the single&#45;instance hand&#45; over, translations and the main ...">
-<polygon fill="white" stroke="#666666" points="770,-20.75 681.25,-20.75 681.25,0 770,0 770,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="725.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">main/main.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node13 -->
-<g id="edge15_Node000012_Node000013" class="edge">
-<title>Node12&#45;&gt;Node13</title>
-<g id="a_edge15_Node000012_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M713.07,-45.74C716.15,-37.3 719.59,-27.91 722.08,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="709.86,-44.32 709.72,-54.92 716.44,-46.72 709.86,-44.32"/>
-</a>
-</g>
-</g>
-<!-- Node14 -->
-<g id="Node000014" class="node">
-<title>Node14</title>
-<g id="a_Node000014"><a xlink:href="clipboardmanager_8cpp.html" target="_top" xlink:title="Implements ClipboardManager and the per&#45;platform clipboard hints that keep secrets out of clipboard h...">
-<polygon fill="white" stroke="#666666" points="929.25,-20.75 788,-20.75 788,0 929.25,0 929.25,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="858.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/clipboardmanager.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node14 -->
-<g id="edge16_Node000012_Node000014" class="edge">
-<title>Node12&#45;&gt;Node14</title>
-<g id="a_edge16_Node000012_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M743.67,-52.51C770.87,-42.78 806.84,-29.9 831.25,-21.17"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="742.64,-49.16 734.4,-55.83 745,-55.75 742.64,-49.16"/>
-</a>
-</g>
-</g>
-<!-- Node15 -->
-<g id="Node000015" class="node">
-<title>Node15</title>
-<g id="a_Node000015"><a xlink:href="configdialog_8cpp.html" target="_top" xlink:title="Implements ConfigDialog: loading and reading the widgets (applySettings(), readSettings()),...">
-<polygon fill="white" stroke="#666666" points="1060,-20.75 947.25,-20.75 947.25,0 1060,0 1060,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1003.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/configdialog.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node15 -->
-<g id="edge17_Node000012_Node000015" class="edge">
-<title>Node12&#45;&gt;Node15</title>
-<g id="a_edge17_Node000012_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M770.36,-54.23C824.07,-44.36 899.53,-30.5 949.93,-21.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="769.94,-50.75 760.73,-56 771.2,-57.64 769.94,-50.75"/>
-</a>
-</g>
-</g>
-<!-- Node12&#45;&gt;Node16 -->
-<g id="edge19_Node000012_Node000016" class="edge">
-<title>Node12&#45;&gt;Node16</title>
-<g id="a_edge19_Node000012_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M774.17,-56.57C1034.49,-30.74 1103.31,-46.06 1360.62,-20.75 1363.63,-20.45 1366.71,-20.13 1369.82,-19.78"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.93,-53.08 764.33,-57.56 774.63,-60.05 773.93,-53.08"/>
+<g id="a_edge33_Node000006_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M636.17,-159.49C624.38,-133.75 601.49,-88.69 572.88,-56.75 559.93,-42.3 541.74,-29.48 528.59,-21.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="632.9,-160.75 640.17,-168.46 639.29,-157.9 632.9,-160.75"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="mainwindow_8cpp.html" target="_top" xlink:title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),...">
-<polygon fill="white" stroke="#666666" points="1193.12,-20.75 1078.12,-20.75 1078.12,0 1193.12,0 1193.12,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1135.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/mainwindow.cpp</text>
+<g id="a_Node000017"><a xlink:href="keygendialog_8cpp.html" target="_top" xlink:title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse...">
+<polygon fill="white" stroke="#666666" points="1503.25,-20.75 1384.5,-20.75 1384.5,0 1503.25,0 1503.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1443.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/keygendialog.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node17 -->
-<g id="edge20_Node000012_Node000017" class="edge">
-<title>Node12&#45;&gt;Node17</title>
-<g id="a_edge20_Node000012_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M774.15,-56.44C905.35,-39.31 940.38,-37.49 1068.62,-20.75 1071.65,-20.35 1074.76,-19.94 1077.89,-19.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.81,-52.96 764.35,-57.73 774.72,-59.9 773.81,-52.96"/>
+<!-- Node6&#45;&gt;Node17 -->
+<g id="edge28_Node000006_Node000017" class="edge">
+<title>Node6&#45;&gt;Node17</title>
+<g id="a_edge28_Node000006_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M681.07,-165.88C730.46,-146.93 821.56,-111.27 897.88,-77.5 917.28,-68.91 920.4,-62.33 940.88,-56.75 1127.61,-5.84 1182.47,-41.79 1374.88,-20.75 1377.88,-20.42 1380.96,-20.07 1384.06,-19.7"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="680.11,-162.5 672.02,-169.34 682.61,-169.04 680.11,-162.5"/>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node18 -->
-<g id="edge22_Node000012_Node000018" class="edge">
-<title>Node12&#45;&gt;Node18</title>
-<g id="a_edge22_Node000012_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M773.86,-56.63C1095.11,-26.51 1179.42,-48.75 1497.62,-20.75 1500.46,-20.5 1503.36,-20.22 1506.28,-19.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.96,-53.1 764.33,-57.53 774.62,-60.07 773.96,-53.1"/>
+<!-- Node19 -->
+<g id="Node000019" class="node">
+<title>Node19</title>
+<g id="a_Node000019"><a xlink:href="passworddialog_8cpp.html" target="_top" xlink:title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali...">
+<polygon fill="white" stroke="#666666" points="1650.88,-20.75 1520.88,-20.75 1520.88,0 1650.88,0 1650.88,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1585.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passworddialog.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node19 -->
-<g id="edge25_Node000012_Node000019" class="edge">
-<title>Node12&#45;&gt;Node19</title>
-<g id="a_edge25_Node000012_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M774.05,-56.63C1160.71,-22.04 1262.23,-56.63 1645.62,-20.75 1648.53,-20.48 1651.51,-20.16 1654.51,-19.82"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.97,-53.12 764.33,-57.51 774.6,-60.09 773.97,-53.12"/>
+<!-- Node6&#45;&gt;Node19 -->
+<g id="edge32_Node000006_Node000019" class="edge">
+<title>Node6&#45;&gt;Node19</title>
+<g id="a_edge32_Node000006_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M688.55,-168.43C720.08,-159.99 763.5,-147.61 800.88,-134.25 861.39,-112.63 875.13,-103.57 933.88,-77.5 954.01,-68.57 957.53,-62.19 978.88,-56.75 1208.94,1.93 1275.56,-43.68 1511.88,-20.75 1514.71,-20.47 1517.61,-20.18 1520.53,-19.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="687.74,-165.03 678.97,-170.97 689.53,-171.79 687.74,-165.03"/>
 </a>
 </g>
 </g>
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="windowstatestore_8cpp.html" target="_top" xlink:title="Implements WindowStateStore on top of QWidget::saveGeometry() / restoreGeometry(); the Wayland check ...">
-<polygon fill="white" stroke="#666666" points="1351.88,-20.75 1211.38,-20.75 1211.38,0 1351.88,0 1351.88,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1281.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/windowstatestore.cpp</text>
+<g id="a_Node000020"><a xlink:href="usersdialog_8cpp.html" target="_top" xlink:title="Implements UsersDialog; selectRecipients() matches the .gpg&#45;id lines against the keyring and lists th...">
+<polygon fill="white" stroke="#666666" points="1778.75,-20.75 1669,-20.75 1669,0 1778.75,0 1778.75,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1723.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/usersdialog.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node20 -->
-<g id="edge26_Node000012_Node000020" class="edge">
-<title>Node12&#45;&gt;Node20</title>
-<g id="a_edge26_Node000012_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M774.09,-56.53C964.55,-35.4 1015.02,-39.71 1202.62,-20.75 1205.37,-20.47 1208.17,-20.18 1211,-19.88"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.89,-53.03 764.34,-57.62 774.67,-59.99 773.89,-53.03"/>
+<!-- Node6&#45;&gt;Node20 -->
+<g id="edge39_Node000006_Node000020" class="edge">
+<title>Node6&#45;&gt;Node20</title>
+<g id="a_edge39_Node000006_Node000020"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M688.48,-169.79C831.9,-141 870.17,-135.97 1011.88,-113.5 1299.22,-67.94 1371.94,-62.44 1659.88,-20.75 1662.76,-20.33 1665.73,-19.9 1668.72,-19.47"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="688.11,-166.3 679,-171.7 689.49,-173.16 688.11,-166.3"/>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node8 -->
-<g id="edge34_Node000022_Node000008" class="edge">
-<title>Node22&#45;&gt;Node8</title>
-<g id="a_edge34_Node000022_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M626.85,-110.42C585.21,-100.59 527.92,-87.07 489.43,-77.99"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="625.87,-113.79 636.41,-112.68 627.48,-106.97 625.87,-113.79"/>
+<!-- Node22 -->
+<g id="Node000022" class="node">
+<title>Node22</title>
+<g id="a_Node000022"><a xlink:href="nativegrep_8cpp.html" target="_top" xlink:title="Implements NativeGrep: the store walk, the per&#45;file gpg runs and the hand&#45;over of results from the wo...">
+<polygon fill="white" stroke="#666666" points="1126.88,-134.25 1020.88,-134.25 1020.88,-113.5 1126.88,-113.5 1126.88,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1073.88" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/nativegrep.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node12 -->
-<g id="edge35_Node000022_Node000012" class="edge">
-<title>Node22&#45;&gt;Node12</title>
-<g id="a_edge35_Node000022_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M689.17,-102.78C693.21,-94.27 697.74,-84.74 701.02,-77.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="686.05,-101.18 684.92,-111.72 692.37,-104.19 686.05,-101.18"/>
+<!-- Node6&#45;&gt;Node22 -->
+<g id="edge29_Node000006_Node000022" class="edge">
+<title>Node6&#45;&gt;Node22</title>
+<g id="a_edge29_Node000006_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M688.69,-169.93C829.36,-146.5 868.06,-151.74 1006.88,-134.25 1011.3,-133.69 1015.89,-133.09 1020.5,-132.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="688.25,-166.45 678.97,-171.57 689.42,-173.35 688.25,-166.45"/>
 </a>
 </g>
 </g>
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="realpass_8cpp.html" target="_top" xlink:title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr...">
-<polygon fill="white" stroke="#666666" points="875,-77.5 780.25,-77.5 780.25,-56.75 875,-56.75 875,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="827.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.cpp</text>
+<g id="a_Node000023"><a xlink:href="realpass_8h.html" target="_top" xlink:title="RealPass, the backend that hands every store operation to the pass command&#45;line tool.">
+<polygon fill="white" stroke="#666666" points="734.62,-134.25 651.12,-134.25 651.12,-113.5 734.62,-113.5 734.62,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="692.88" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.h</text>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node23 -->
-<g id="edge36_Node000022_Node000023" class="edge">
-<title>Node22&#45;&gt;Node23</title>
-<g id="a_edge36_Node000022_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M716.81,-109.12C743.17,-99.37 777.9,-86.52 801.39,-77.83"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="715.67,-105.81 707.5,-112.56 718.1,-112.37 715.67,-105.81"/>
+<!-- Node6&#45;&gt;Node23 -->
+<g id="edge34_Node000006_Node000023" class="edge">
+<title>Node6&#45;&gt;Node23</title>
+<g id="a_edge34_Node000006_Node000023"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M660.99,-161.24C668.82,-152.31 677.9,-141.95 684.37,-134.58"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="658.41,-158.87 654.45,-168.7 663.68,-163.49 658.41,-158.87"/>
+</a>
+</g>
+</g>
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="storemodel_8cpp.html" target="_top" xlink:title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro...">
+<polygon fill="white" stroke="#666666" points="1254.38,-134.25 1145.38,-134.25 1145.38,-113.5 1254.38,-113.5 1254.38,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1199.88" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/storemodel.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node25 -->
+<g id="edge38_Node000006_Node000025" class="edge">
+<title>Node6&#45;&gt;Node25</title>
+<g id="a_edge38_Node000006_Node000025"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M688.82,-170C886.18,-140.43 940.21,-156.38 1135.88,-134.25 1138.89,-133.91 1141.98,-133.54 1145.09,-133.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="688.32,-166.53 678.96,-171.5 689.38,-173.45 688.32,-166.53"/>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node4 -->
+<g id="edge8_Node000007_Node000004" class="edge">
+<title>Node7&#45;&gt;Node4</title>
+<g id="a_edge8_Node000007_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M430.24,-109.73C403.72,-101.55 369.92,-90.19 340.88,-77.5 323.24,-69.79 320.98,-63.28 302.88,-56.75 271.04,-45.27 184.14,-29.84 125.94,-20.26"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="429.09,-113.04 439.68,-112.59 431.13,-106.34 429.09,-113.04"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="firstrunwizard_8cpp.html" target="_top" xlink:title="Implements FirstRunWizard and its pages; the store is created and initialised in FirstRunWizard::init...">
+<polygon fill="white" stroke="#666666" points="264,-20.75 143.75,-20.75 143.75,0 264,0 264,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="203.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/firstrunwizard.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node8 -->
+<g id="edge7_Node000007_Node000008" class="edge">
+<title>Node7&#45;&gt;Node8</title>
+<g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M446.09,-108.16C407.98,-89.35 346.19,-58.92 340.88,-56.75 306.43,-42.69 265.85,-29.67 237.84,-21.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="444.28,-111.17 454.79,-112.46 447.38,-104.89 444.28,-111.17"/>
+</a>
+</g>
+</g>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="passbackendfactory_8h.html" target="_top" xlink:title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin...">
+<polygon fill="white" stroke="#666666" points="531,-77.5 392.75,-77.5 392.75,-56.75 531,-56.75 531,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="461.88" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/passbackendfactory.h</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node9 -->
+<g id="edge9_Node000007_Node000009" class="edge">
+<title>Node7&#45;&gt;Node9</title>
+<g id="a_edge9_Node000007_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M470.59,-102.21C468.45,-93.84 466.08,-84.58 464.36,-77.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="467.13,-102.8 473,-111.62 473.91,-101.07 467.13,-102.8"/>
+</a>
+</g>
+</g>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="qtpass_8cpp.html" target="_top" xlink:title="Implements QtPass; init() holds the settings migrations run on every start&#45;up and showTextAsQRCode() ...">
+<polygon fill="white" stroke="#666666" points="677.75,-20.75 592,-20.75 592,0 677.75,0 677.75,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="634.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpass.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node12 -->
+<g id="edge14_Node000007_Node000012" class="edge">
+<title>Node7&#45;&gt;Node12</title>
+<g id="a_edge14_Node000007_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M498.74,-106.84C532.21,-83.37 593.53,-40.37 620.96,-21.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="497.12,-103.7 490.95,-112.31 501.14,-109.43 497.12,-103.7"/>
+</a>
+</g>
+</g>
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="qtpasssettings_8h.html" target="_top" xlink:title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend...">
+<polygon fill="white" stroke="#666666" points="776.62,-77.5 663.12,-77.5 663.12,-56.75 776.62,-56.75 776.62,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="719.88" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/qtpasssettings.h</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node13 -->
+<g id="edge15_Node000007_Node000013" class="edge">
+<title>Node7&#45;&gt;Node13</title>
+<g id="a_edge15_Node000007_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M530.82,-110.55C574.66,-100.71 635.25,-87.11 675.91,-77.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="530.25,-107.09 521.26,-112.69 531.78,-113.92 530.25,-107.09"/>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node4 -->
+<g id="edge11_Node000009_Node000004" class="edge">
+<title>Node9&#45;&gt;Node4</title>
+<g id="a_edge11_Node000009_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M381.15,-55.05C314.96,-45.93 218.83,-32.63 134.88,-20.75 131.94,-20.33 128.93,-19.91 125.89,-19.47"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="380.45,-58.48 390.83,-56.38 381.4,-51.55 380.45,-58.48"/>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node8 -->
+<g id="edge10_Node000009_Node000008" class="edge">
+<title>Node9&#45;&gt;Node8</title>
+<g id="a_edge10_Node000009_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M404.36,-53.92C357.97,-44.07 293.54,-30.4 250.36,-21.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="403.46,-57.31 413.97,-55.96 404.92,-50.46 403.46,-57.31"/>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node10 -->
+<g id="edge12_Node000009_Node000010" class="edge">
+<title>Node9&#45;&gt;Node10</title>
+<g id="a_edge12_Node000009_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M432.95,-51.04C414.61,-41.48 391.41,-29.38 375.48,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="431.28,-54.12 441.76,-55.64 434.51,-47.91 431.28,-54.12"/>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node11 -->
+<g id="edge13_Node000009_Node000011" class="edge">
+<title>Node9&#45;&gt;Node11</title>
+<g id="a_edge13_Node000009_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M478.41,-48.02C486.62,-39.03 496.21,-28.53 503.01,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="475.99,-45.47 471.83,-55.22 481.16,-50.2 475.99,-45.47"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node8 -->
+<g id="edge19_Node000013_Node000008" class="edge">
+<title>Node13&#45;&gt;Node8</title>
+<g id="a_edge19_Node000013_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M651.25,-59.89C563.44,-51.74 406.68,-36.63 272.88,-20.75 270.11,-20.42 267.29,-20.08 264.44,-19.72"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="650.86,-63.37 661.14,-60.8 651.51,-56.4 650.86,-63.37"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node10 -->
+<g id="edge22_Node000013_Node000010" class="edge">
+<title>Node13&#45;&gt;Node10</title>
+<g id="a_edge22_Node000013_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M651.69,-55.84C585.92,-45.92 487.06,-31.01 422.25,-21.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="650.85,-59.25 661.26,-57.28 651.89,-52.33 650.85,-59.25"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node11 -->
+<g id="edge25_Node000013_Node000011" class="edge">
+<title>Node13&#45;&gt;Node11</title>
+<g id="a_edge25_Node000013_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M671.57,-53.41C634.23,-43.58 583.3,-30.18 549.09,-21.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="670.66,-56.79 681.23,-55.95 672.45,-50.02 670.66,-56.79"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node12 -->
+<g id="edge24_Node000013_Node000012" class="edge">
+<title>Node13&#45;&gt;Node12</title>
+<g id="a_edge24_Node000013_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M695.2,-50.23C680.56,-40.8 662.47,-29.15 649.94,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="693.1,-53.04 703.41,-55.52 696.89,-47.16 693.1,-53.04"/>
+</a>
+</g>
+</g>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="main_8cpp.html" target="_top" xlink:title="Program entry point: command&#45;line parsing, the single&#45;instance hand&#45; over, translations and the main ...">
+<polygon fill="white" stroke="#666666" points="784.25,-20.75 695.5,-20.75 695.5,0 784.25,0 784.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="739.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">main/main.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge16_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge16_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M727.32,-45.74C730.4,-37.3 733.84,-27.91 736.33,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="724.11,-44.32 723.97,-54.92 730.69,-46.72 724.11,-44.32"/>
+</a>
+</g>
+</g>
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a xlink:href="clipboardmanager_8cpp.html" target="_top" xlink:title="Implements ClipboardManager and the per&#45;platform clipboard hints that keep secrets out of clipboard h...">
+<polygon fill="white" stroke="#666666" points="943.5,-20.75 802.25,-20.75 802.25,0 943.5,0 943.5,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="872.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/clipboardmanager.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node15 -->
+<g id="edge17_Node000013_Node000015" class="edge">
+<title>Node13&#45;&gt;Node15</title>
+<g id="a_edge17_Node000013_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M757.92,-52.51C785.12,-42.78 821.09,-29.9 845.5,-21.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="756.89,-49.16 748.65,-55.83 759.25,-55.75 756.89,-49.16"/>
+</a>
+</g>
+</g>
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="configdialog_8cpp.html" target="_top" xlink:title="Implements ConfigDialog: loading and reading the widgets (applySettings(), readSettings()),...">
+<polygon fill="white" stroke="#666666" points="1074.25,-20.75 961.5,-20.75 961.5,0 1074.25,0 1074.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1017.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/configdialog.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node16 -->
+<g id="edge18_Node000013_Node000016" class="edge">
+<title>Node13&#45;&gt;Node16</title>
+<g id="a_edge18_Node000013_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M784.61,-54.23C838.32,-44.36 913.78,-30.5 964.18,-21.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="784.19,-50.75 774.98,-56 785.45,-57.64 784.19,-50.75"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node17 -->
+<g id="edge20_Node000013_Node000017" class="edge">
+<title>Node13&#45;&gt;Node17</title>
+<g id="a_edge20_Node000013_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M788.42,-56.57C1048.74,-30.74 1117.56,-46.06 1374.88,-20.75 1377.88,-20.45 1380.96,-20.13 1384.07,-19.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.18,-53.08 778.58,-57.56 788.88,-60.05 788.18,-53.08"/>
+</a>
+</g>
+</g>
+<!-- Node18 -->
+<g id="Node000018" class="node">
+<title>Node18</title>
+<g id="a_Node000018"><a xlink:href="mainwindow_8cpp.html" target="_top" xlink:title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),...">
+<polygon fill="white" stroke="#666666" points="1207.38,-20.75 1092.38,-20.75 1092.38,0 1207.38,0 1207.38,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1149.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/mainwindow.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node18 -->
+<g id="edge21_Node000013_Node000018" class="edge">
+<title>Node13&#45;&gt;Node18</title>
+<g id="a_edge21_Node000013_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M788.4,-56.44C919.6,-39.31 954.63,-37.49 1082.88,-20.75 1085.9,-20.35 1089.01,-19.94 1092.14,-19.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.06,-52.96 778.6,-57.73 788.97,-59.9 788.06,-52.96"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node19 -->
+<g id="edge23_Node000013_Node000019" class="edge">
+<title>Node13&#45;&gt;Node19</title>
+<g id="a_edge23_Node000013_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M788.11,-56.63C1109.36,-26.51 1193.67,-48.75 1511.88,-20.75 1514.71,-20.5 1517.61,-20.22 1520.53,-19.93"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.21,-53.1 778.58,-57.53 788.87,-60.07 788.21,-53.1"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node20 -->
+<g id="edge26_Node000013_Node000020" class="edge">
+<title>Node13&#45;&gt;Node20</title>
+<g id="a_edge26_Node000013_Node000020"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M788.3,-56.63C1174.96,-22.04 1276.48,-56.63 1659.88,-20.75 1662.78,-20.48 1665.76,-20.16 1668.76,-19.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.22,-53.12 778.58,-57.51 788.85,-60.09 788.22,-53.12"/>
+</a>
+</g>
+</g>
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="windowstatestore_8cpp.html" target="_top" xlink:title="Implements WindowStateStore on top of QWidget::saveGeometry() / restoreGeometry(); the Wayland check ...">
+<polygon fill="white" stroke="#666666" points="1366.12,-20.75 1225.62,-20.75 1225.62,0 1366.12,0 1366.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1295.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/windowstatestore.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node21 -->
+<g id="edge27_Node000013_Node000021" class="edge">
+<title>Node13&#45;&gt;Node21</title>
+<g id="a_edge27_Node000013_Node000021"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M788.34,-56.53C978.8,-35.4 1029.27,-39.71 1216.88,-20.75 1219.62,-20.47 1222.42,-20.18 1225.25,-19.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.14,-53.03 778.59,-57.62 788.92,-59.99 788.14,-53.03"/>
+</a>
+</g>
+</g>
+<!-- Node23&#45;&gt;Node9 -->
+<g id="edge35_Node000023_Node000009" class="edge">
+<title>Node23&#45;&gt;Node9</title>
+<g id="a_edge35_Node000023_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M640.33,-110.42C598.87,-100.59 541.83,-87.07 503.5,-77.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="639.3,-113.77 649.84,-112.67 640.91,-106.96 639.3,-113.77"/>
+</a>
+</g>
+</g>
+<!-- Node23&#45;&gt;Node13 -->
+<g id="edge36_Node000023_Node000013" class="edge">
+<title>Node23&#45;&gt;Node13</title>
+<g id="a_edge36_Node000023_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M702.78,-102.78C706.98,-94.27 711.68,-84.74 715.09,-77.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="699.66,-101.21 698.37,-111.73 705.93,-104.31 699.66,-101.21"/>
+</a>
+</g>
+</g>
+<!-- Node24 -->
+<g id="Node000024" class="node">
+<title>Node24</title>
+<g id="a_Node000024"><a xlink:href="realpass_8cpp.html" target="_top" xlink:title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr...">
+<polygon fill="white" stroke="#666666" points="889.25,-77.5 794.5,-77.5 794.5,-56.75 889.25,-56.75 889.25,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="841.88" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node23&#45;&gt;Node24 -->
+<g id="edge37_Node000023_Node000024" class="edge">
+<title>Node23&#45;&gt;Node24</title>
+<g id="a_edge37_Node000023_Node000024"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M730.28,-109.13C756.73,-99.41 791.55,-86.62 815.22,-77.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="729.11,-105.83 720.93,-112.56 731.53,-112.4 729.11,-105.83"/>
 </a>
 </g>
 </g>

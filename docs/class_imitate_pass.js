@@ -61,6 +61,7 @@ var class_imitate_pass =
     [ "prepareBlocking", "class_imitate_pass.html#a06038deee0bbe31a75b9580e1d2990ae", null ],
     [ "primaryKeysOf", "class_imitate_pass.html#a16040e5942453c908bdaa892357ac08b", null ],
     [ "pullBeforeReencrypt", "class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7", null ],
+    [ "readersAnEditWouldAdd", "class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1", null ],
     [ "recipientsForDir", "class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e", null ],
     [ "recipientsForEntry", "class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3", null ],
     [ "recoverReencryptLeftovers", "class_imitate_pass.html#ae12b9655fdad620c3f6810aed04191ed", null ],

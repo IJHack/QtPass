@@ -1,111 +1,117 @@
 <map id="ImitatePass::execBlocking" name="ImitatePass::execBlocking">
-<area shape="rect" id="Node000001" title="Executor::executeBlocking() for the re&#45;encryption helpers." alt="" coords="3421,350,3612,377"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a4b215c41496b7ab0479878e357bc4dac" title="The start of a git commit for the store: &quot;commit&quot;, and &quot;&#45;S&quot; when git config pass.signcommits is true ..." alt="" coords="3184,323,3368,351"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3402,351,3369,350,3369,345,3407,351"/>
-<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a0057a214bb3597b3da7b56acdaaacb3a" title="Stage and commit a re&#45;encrypted entry, when the store is a Git repository QtPass manages." alt="" coords="2894,203,3131,231"/>
-<area shape="poly" id="edge34_Node000001_Node000003" title=" " alt="" coords="3481,340,3432,311,3372,282,3312,263,3249,248,3132,229,3132,224,3250,243,3313,258,3374,277,3434,306,3486,341"/>
-<area shape="rect" id="Node000022" href="$class_imitate_pass.html#a086365ec85674590afbd883df0b27a80" title="Create git backup commit before re&#45;encryption." alt="" coords="2916,255,3109,299"/>
-<area shape="poly" id="edge35_Node000001_Node000022" title=" " alt="" coords="3466,343,3422,329,3372,314,3304,301,3235,292,3110,282,3110,277,3236,287,3305,296,3373,309,3424,324,3472,344"/>
-<area shape="rect" id="Node000023" href="$class_imitate_pass.html#aae90cebd2128422bd41e32fc292a49a0" title="Stage a .gpg&#45;id and, when given, its .sig, and commit both in one commit, so no commit in the history..." alt="" coords="2920,375,3105,403"/>
-<area shape="poly" id="edge42_Node000001_Node000023" title=" " alt="" coords="3402,369,3106,387,3106,382,3408,369"/>
-<area shape="rect" id="Node000025" href="$class_imitate_pass.html#af5d95620396e55814ba9dbf9a6e93fba" title="Overload capturing stdout (and stderr) without stdin input." alt="" coords="3180,606,3372,633"/>
-<area shape="poly" id="edge36_Node000001_Node000025" title=" " alt="" coords="3507,390,3489,438,3461,492,3423,548,3400,573,3374,595,3352,608,3350,603,3371,591,3396,569,3419,544,3456,489,3484,435,3503,394"/>
-<area shape="rect" id="Node000026" href="$class_imitate_pass.html#a411fdd2b87329a7a462ba91b04bb4eb0" title="Pass::fullKeyListing() in the calling thread&#39;s environment, so a re&#45;encryption run&#39;s worker lists the..." alt="" coords="3179,658,3373,685"/>
-<area shape="poly" id="edge37_Node000001_Node000026" title=" " alt="" coords="3511,391,3496,447,3469,516,3429,586,3404,619,3374,647,3353,660,3352,655,3371,643,3400,615,3424,584,3464,514,3490,446,3507,394"/>
-<area shape="rect" id="Node000027" href="$class_imitate_pass.html#aef532636a761beee3ecdd5dcedbfc834" title="Read recipients from file." alt="" coords="2633,102,2846,129"/>
-<area shape="poly" id="edge38_Node000001_Node000027" title=" " alt="" coords="3498,335,3478,303,3449,263,3413,224,3371,191,3307,159,3239,135,3169,119,3097,108,3028,102,2961,101,2847,105,2846,100,2961,95,3028,97,3098,103,3170,113,3241,130,3310,154,3374,187,3417,220,3453,260,3482,300,3503,337"/>
-<area shape="rect" id="Node000029" href="$class_imitate_pass.html#a568cee878638fa0cbc4c862060ea35b3" title="Check whether git already tracks a file in the store." alt="" coords="3194,427,3358,455"/>
-<area shape="poly" id="edge43_Node000001_Node000029" title=" " alt="" coords="3459,382,3322,429,3321,424,3454,383"/>
-<area shape="rect" id="Node000032" href="$class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588" title="The signer for this store&#39;s .gpg&#45;id, bound to the configured gpg and signing keys and to execBlocking..." alt="" coords="3185,554,3367,581"/>
-<area shape="poly" id="edge47_Node000001_Node000032" title=" " alt="" coords="3489,387,3295,556,3293,551,3484,389"/>
-<area shape="rect" id="Node000040" href="$class_imitate_pass.html#a16040e5942453c908bdaa892357ac08b" title="The primary keys behind key IDs from an entry (ENC_TO)." alt="" coords="2638,154,2840,181"/>
-<area shape="poly" id="edge62_Node000001_Node000040" title=" " alt="" coords="3491,337,3440,288,3407,262,3371,241,3305,213,3235,192,3163,177,3091,167,2955,159,2841,161,2841,156,2955,153,3091,161,3163,171,3236,187,3307,208,3374,236,3410,258,3444,284,3496,339"/>
-<area shape="rect" id="Node000041" href="$class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7" title="Pull before a run, when the store is a Git repository and automatic pulling is on." alt="" coords="2346,39,2585,67"/>
-<area shape="poly" id="edge65_Node000001_Node000041" title=" " alt="" coords="3504,334,3485,292,3458,238,3420,183,3397,159,3371,138,3320,106,3267,80,3211,58,3153,41,3034,19,2915,9,2800,10,2696,17,2605,29,2534,41,2533,36,2605,24,2695,12,2800,5,2915,4,3034,13,3154,36,3212,53,3269,75,3323,102,3374,133,3400,155,3424,180,3462,235,3490,290,3508,337"/>
-<area shape="rect" id="Node000042" href="$class_imitate_pass.html#ad2f55fd94626cc4a10b69e9dc76e1b32" title="Run git with &#45;C &lt;store&gt; in the store, blocking." alt="" coords="3197,710,3355,737"/>
-<area shape="poly" id="edge67_Node000001_Node000042" title=" " alt="" coords="3513,391,3501,457,3476,539,3458,583,3435,625,3407,664,3374,699,3354,712,3353,707,3371,695,3403,661,3430,622,3453,580,3471,537,3496,455,3509,395"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3243,313,3193,279,3130,245,3099,234,3099,229,3132,240,3196,274,3249,314"/>
-<area shape="poly" id="edge29_Node000002_Node000022" title=" " alt="" coords="3195,319,3109,302,3110,296,3200,319"/>
-<area shape="poly" id="edge31_Node000002_Node000023" title=" " alt="" coords="3190,354,3087,377,3086,372,3185,355"/>
-<area shape="rect" id="Node000024" href="$class_imitate_pass.html#a1d83da6a864748b645e1beffc03849ce" title="Commit these paths and nothing else: a change someone staged meanwhile stays staged,..." alt="" coords="2926,323,3100,351"/>
-<area shape="poly" id="edge33_Node000002_Node000024" title=" " alt="" coords="3166,337,3101,340,3100,334,3171,337"/>
-<area shape="rect" id="Node000004" href="$class_imitate_pass.html#a331fdf170bbd5de247d1e5ee7f6bb65c" title="Re&#45;encrypt single file with new recipients." alt="" coords="2350,242,2581,269"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2876,227,2582,250,2581,245,2881,226"/>
-<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a8117ed7e6ccc1916801d88883ea2819a" title="Worker&#45;thread body: scan dir and re&#45;encrypt stale files." alt="" coords="2100,191,2297,219"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2371,238,2276,222,2275,217,2377,238"/>
-<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="1850,183,2051,227"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2082,205,2052,208,2051,202,2087,205"/>
-<area shape="poly" id="edge28_Node000006_Node000006" title=" " alt="" coords="1989,167,1976,164,1950,161,1927,163,1913,168,1907,174,1908,183,1904,181,1902,172,1910,164,1926,158,1950,156,1977,158,1994,168"/>
-<area shape="rect" id="Node000007" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="1606,256,1802,284"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1846,233,1760,258,1758,253,1852,231"/>
-<area shape="rect" id="Node000008" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="1111,307,1249,335"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1612,288,1559,298,1392,313,1250,321,1249,316,1392,308,1558,293,1617,287"/>
-<area shape="rect" id="Node000015" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="1117,510,1243,537"/>
-<area shape="poly" id="edge18_Node000007_Node000015" title=" " alt="" coords="1651,289,1559,324,1487,342,1429,352,1373,367,1307,399,1271,426,1239,456,1193,511,1190,507,1235,453,1268,422,1305,395,1371,362,1427,347,1485,337,1558,318,1646,291"/>
-<area shape="rect" id="Node000016" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="1334,204,1530,232"/>
-<area shape="poly" id="edge19_Node000007_Node000016" title=" " alt="" coords="1610,253,1509,235,1508,230,1616,253"/>
-<area shape="rect" id="Node000017" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="1334,256,1530,284"/>
-<area shape="poly" id="edge20_Node000007_Node000017" title=" " alt="" coords="1588,271,1531,273,1530,268,1593,270"/>
-<area shape="rect" id="Node000018" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="1314,408,1551,436"/>
-<area shape="poly" id="edge21_Node000007_Node000018" title=" " alt="" coords="1682,294,1629,346,1595,371,1559,393,1513,410,1511,405,1557,388,1592,367,1625,342,1677,297"/>
-<area shape="rect" id="Node000019" href="$class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu..." alt="" coords="1306,152,1558,180"/>
-<area shape="poly" id="edge23_Node000007_Node000019" title=" " alt="" coords="1665,248,1616,222,1557,195,1517,183,1517,178,1559,190,1618,217,1670,248"/>
-<area shape="rect" id="Node000009" href="$class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re&#45;encrypting one would let someone on its folder&#39;s list read it who cannot n..." alt="" coords="804,254,1054,281"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1094,304,998,285,997,279,1099,303"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,254,756,281"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="786,269,758,270,756,265,791,267"/>
-<area shape="rect" id="Node000014" href="$class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath()." alt="" coords="540,202,747,229"/>
-<area shape="poly" id="edge16_Node000009_Node000014" title=" " alt="" coords="831,251,724,233,723,227,836,250"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,254,483,281"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="513,269,485,270,482,265,518,266"/>
-<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="428,239,414,235,385,232,358,234,343,239,339,245,346,253,340,254,334,245,339,235,357,229,385,227,415,230,433,238"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,254,239,281"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="269,278,240,279,238,274,273,275"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,330,232,357"/>
-<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="318,288,174,331,171,327,321,284"/>
-<area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="253,256,288,257,284,260,256,261"/>
-<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="166,316,151,311,122,308,94,310,79,315,75,321,82,329,77,330,70,321,76,311,93,305,122,303,153,306,171,313"/>
-<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="704,195,795,169,912,143,1044,122,1112,115,1178,113,1434,113,1553,120,1672,136,1780,158,1871,182,1865,182,1779,163,1671,142,1553,125,1433,118,1179,118,1112,121,1045,127,913,148,796,175,706,199"/>
-<area shape="poly" id="edge22_Node000018_Node000015" title=" " alt="" coords="1350,440,1307,457,1251,484,1204,512,1202,507,1248,479,1305,452,1345,441"/>
-<area shape="poly" id="edge25_Node000019_Node000014" title=" " alt="" coords="1328,184,1258,194,1120,205,981,212,748,218,746,212,981,206,1120,199,1258,189,1333,182"/>
-<area shape="rect" id="Node000020" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="1102,152,1258,180"/>
-<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1288,167,1259,169,1258,164,1293,166"/>
-<area shape="rect" id="Node000021" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="1109,254,1250,281"/>
-<area shape="poly" id="edge26_Node000019_Node000021" title=" " alt="" coords="1320,187,1307,195,1293,205,1284,215,1274,226,1259,238,1224,256,1222,251,1257,233,1270,222,1280,212,1289,201,1305,191,1325,185"/>
-<area shape="poly" id="edge27_Node000021_Node000009" title=" " alt="" coords="1091,268,1055,270,1053,265,1096,267"/>
-<area shape="poly" id="edge30_Node000022_Node000005" title=" " alt="" coords="2898,294,2784,308,2645,314,2494,308,2419,298,2346,284,2309,271,2274,255,2220,222,2220,217,2276,250,2311,266,2347,278,2420,293,2495,302,2645,308,2784,303,2903,293"/>
-<area shape="poly" id="edge32_Node000023_Node000015" title=" " alt="" coords="2924,406,2678,451,2556,469,2467,476,1703,476,1575,480,1448,490,1244,516,1243,511,1447,485,1574,475,1703,470,2467,470,2556,463,2677,446,2919,407"/>
-<area shape="poly" id="edge41_Node000027_Node000005" title=" " alt="" coords="2614,107,2486,110,2415,118,2347,132,2311,144,2276,160,2221,193,2219,188,2274,155,2309,139,2346,126,2415,113,2485,105,2620,106"/>
-<area shape="rect" id="Node000028" href="$class_imitate_pass.html#a3a0985e86f0f6f73d04fe3c1f560f0ba" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2358,140,2573,168"/>
-<area shape="poly" id="edge39_Node000027_Node000028" title=" " alt="" coords="2619,133,2569,142,2568,137,2624,132"/>
-<area shape="poly" id="edge40_Node000028_Node000005" title=" " alt="" coords="2371,172,2276,193,2275,188,2376,171"/>
-<area shape="rect" id="Node000030" href="$class_imitate_pass.html#a181e512eff4b82f5078af432c369d4ee" title="Remove password." alt="" coords="2933,427,3092,455"/>
-<area shape="poly" id="edge44_Node000029_Node000030" title=" " alt="" coords="3176,441,3093,444,3093,438,3182,441"/>
-<area shape="rect" id="Node000031" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="2637,510,2842,537"/>
-<area shape="poly" id="edge45_Node000029_Node000031" title=" " alt="" coords="3183,458,3132,469,2842,512,2842,507,3131,464,3178,458"/>
-<area shape="poly" id="edge46_Node000031_Node000015" title=" " alt="" coords="2619,524,2200,526,1703,526,1244,526,1243,521,1703,521,2200,521,2624,523"/>
-<area shape="poly" id="edge48_Node000032_Node000015" title=" " alt="" coords="3186,589,3181,596,3164,621,3158,646,3157,671,3161,697,3163,724,3162,749,3153,774,3133,798,3084,831,3039,848,2995,853,2951,849,2856,830,2802,821,2741,817,1703,817,1586,821,1492,822,1448,817,1404,804,1356,782,1304,750,1277,727,1254,700,1218,639,1195,581,1183,540,1186,536,1200,579,1223,637,1259,696,1281,723,1308,745,1359,778,1405,799,1449,811,1492,817,1586,816,1703,812,2741,812,2802,815,2857,824,2951,844,2995,848,3038,843,3082,826,3130,794,3149,771,3157,748,3158,724,3155,698,3152,672,3152,645,3159,618,3177,593,3181,591"/>
-<area shape="rect" id="Node000033" href="$class_imitate_pass.html#a70e0a1c01484ea4d62aa659bd444e89e" title="Read a .gpg&#45;id, verify its detached signature and parse the recipients from the bytes that were verif..." alt="" coords="2922,631,3104,675"/>
-<area shape="poly" id="edge49_Node000032_Node000033" title=" " alt="" coords="3209,586,3180,597,3132,614,3080,633,3079,627,3130,609,3178,592,3204,587"/>
-<area shape="rect" id="Node000034" href="$class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3" title="The recipients to encrypt file to: its folder&#39;s .gpg&#45;id, verified when a signing key is set." alt="" coords="2645,681,2834,726"/>
-<area shape="poly" id="edge56_Node000032_Node000034" title=" " alt="" coords="3189,588,3181,596,3171,607,3165,619,3159,643,3153,668,3145,679,3133,690,3098,708,3060,722,3021,730,2982,735,2904,735,2834,727,2835,722,2904,730,2981,730,3020,725,3059,717,3096,704,3130,685,3141,676,3148,666,3154,642,3160,617,3166,604,3178,592,3184,590"/>
-<area shape="rect" id="Node000036" href="$class_imitate_pass.html#a4b2388a7e250b886534e79c7ca131dbf" title="Recipients for the directory of file, from its verified .gpg&#45;id." alt="" coords="2649,561,2830,606"/>
-<area shape="poly" id="edge59_Node000032_Node000036" title=" " alt="" coords="3167,571,2830,584,2830,578,3172,571"/>
-<area shape="rect" id="Node000038" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="2916,528,3109,556"/>
-<area shape="poly" id="edge57_Node000032_Node000038" title=" " alt="" coords="3167,557,3110,554,3110,549,3172,557"/>
-<area shape="rect" id="Node000039" href="$class_imitate_pass.html#a4819b3c68c49968658849aa8535e1f40" title="Write the enabled recipients to a .gpg&#45;id, atomically: a write that fails halfway (full disk,..." alt="" coords="2099,732,2298,760"/>
-<area shape="poly" id="edge60_Node000032_Node000039" title=" " alt="" coords="3187,589,3181,596,3168,614,3161,632,3160,670,3158,707,3149,725,3133,742,3104,758,3068,771,2977,789,2867,797,2746,798,2621,792,2500,783,2298,762,2299,757,2500,778,2621,787,2746,792,2867,792,2976,784,3066,766,3102,753,3130,737,3145,722,3153,706,3155,669,3156,631,3163,611,3177,592,3182,591"/>
-<area shape="poly" id="edge50_Node000033_Node000015" title=" " alt="" coords="2904,650,2467,646,1703,646,1632,643,1560,634,1421,605,1302,571,1218,541,1218,535,1304,566,1423,600,1561,629,1632,638,1703,641,2467,641,2909,650"/>
-<area shape="poly" id="edge51_Node000033_Node000034" title=" " alt="" coords="2909,672,2835,689,2834,683,2904,673"/>
-<area shape="poly" id="edge53_Node000033_Node000036" title=" " alt="" coords="2904,626,2829,609,2830,604,2909,626"/>
-<area shape="rect" id="Node000035" href="$class_imitate_pass.html#a4c62fe3ae4f151582f6360599a610dd6" title="Insert new password." alt="" coords="2394,690,2537,717"/>
-<area shape="poly" id="edge52_Node000034_Node000035" title=" " alt="" coords="2627,704,2537,706,2537,701,2632,704"/>
-<area shape="rect" id="Node000037" href="$class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e" title="The verified recipients for the folder fileName sits in." alt="" coords="2361,370,2570,397"/>
-<area shape="poly" id="edge54_Node000036_Node000037" title=" " alt="" coords="2639,554,2631,551,2581,514,2536,471,2476,400,2478,395,2540,467,2584,510,2634,547,2645,555"/>
-<area shape="poly" id="edge55_Node000037_Node000005" title=" " alt="" coords="2414,363,2345,327,2269,271,2214,222,2216,217,2273,266,2348,323,2419,363"/>
-<area shape="poly" id="edge58_Node000038_Node000031" title=" " alt="" coords="2898,535,2842,533,2842,528,2903,535"/>
-<area shape="poly" id="edge61_Node000039_Node000015" title=" " alt="" coords="2086,761,1923,773,1827,774,1723,769,1617,757,1509,737,1404,706,1305,665,1264,637,1230,602,1204,567,1188,540,1190,535,1209,564,1234,598,1268,633,1307,660,1406,701,1510,731,1617,752,1724,763,1827,768,1923,768,2081,761"/>
-<area shape="poly" id="edge64_Node000040_Node000005" title=" " alt="" coords="2620,177,2585,182,2298,201,2297,196,2584,177,2625,176"/>
-<area shape="poly" id="edge63_Node000040_Node000028" title=" " alt="" coords="2620,162,2573,162,2573,157,2625,162"/>
-<area shape="poly" id="edge66_Node000041_Node000005" title=" " alt="" coords="2380,71,2348,87,2307,112,2270,141,2214,193,2212,189,2266,137,2304,108,2345,83,2375,73"/>
+<area shape="rect" id="Node000001" title="Executor::executeBlocking() for the re&#45;encryption helpers." alt="" coords="3432,492,3623,519"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a4b215c41496b7ab0479878e357bc4dac" title="The start of a git commit for the store: &quot;commit&quot;, and &quot;&#45;S&quot; when git config pass.signcommits is true ..." alt="" coords="3185,416,3369,443"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3463,487,3383,464,3326,447,3326,441,3384,459,3468,487"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a0057a214bb3597b3da7b56acdaaacb3a" title="Stage and commit a re&#45;encrypted entry, when the store is a Git repository QtPass manages." alt="" coords="2885,465,3122,493"/>
+<area shape="poly" id="edge34_Node000001_Node000003" title=" " alt="" coords="3413,500,3123,488,3122,482,3419,500"/>
+<area shape="rect" id="Node000022" href="$class_imitate_pass.html#a086365ec85674590afbd883df0b27a80" title="Create git backup commit before re&#45;encryption." alt="" coords="2907,345,3100,389"/>
+<area shape="poly" id="edge35_Node000001_Node000022" title=" " alt="" coords="3498,481,3448,442,3416,422,3383,407,3311,386,3237,373,3165,367,3101,366,3100,360,3165,362,3237,368,3312,381,3385,402,3419,418,3451,438,3503,482"/>
+<area shape="rect" id="Node000023" href="$class_imitate_pass.html#aae90cebd2128422bd41e32fc292a49a0" title="Stage a .gpg&#45;id and, when given, its .sig, and commit both in one commit, so no commit in the history..." alt="" coords="2911,517,3096,545"/>
+<area shape="poly" id="edge44_Node000001_Node000023" title=" " alt="" coords="3414,511,3097,529,3096,524,3419,511"/>
+<area shape="rect" id="Node000025" href="$class_imitate_pass.html#af5d95620396e55814ba9dbf9a6e93fba" title="Overload capturing stdout (and stderr) without stdin input." alt="" coords="3181,752,3373,779"/>
+<area shape="poly" id="edge36_Node000001_Node000025" title=" " alt="" coords="3519,532,3501,580,3473,636,3435,693,3411,719,3385,741,3362,754,3361,749,3382,737,3408,715,3430,690,3468,634,3496,578,3515,535"/>
+<area shape="rect" id="Node000026" href="$class_imitate_pass.html#a411fdd2b87329a7a462ba91b04bb4eb0" title="Pass::fullKeyListing() in the calling thread&#39;s environment, so a re&#45;encryption run&#39;s worker lists the..." alt="" coords="3180,804,3374,831"/>
+<area shape="poly" id="edge37_Node000001_Node000026" title=" " alt="" coords="3522,533,3507,590,3481,660,3441,732,3415,765,3385,793,3364,806,3362,801,3382,789,3411,761,3436,729,3476,658,3502,588,3518,536"/>
+<area shape="rect" id="Node000027" href="$class_imitate_pass.html#aef532636a761beee3ecdd5dcedbfc834" title="Read recipients from file." alt="" coords="3170,166,3384,194"/>
+<area shape="poly" id="edge38_Node000001_Node000027" title=" " alt="" coords="3512,476,3463,376,3426,315,3382,258,3342,223,3304,197,3305,192,3345,219,3386,254,3430,312,3467,373,3517,479"/>
+<area shape="rect" id="Node000030" href="$class_imitate_pass.html#a568cee878638fa0cbc4c862060ea35b3" title="Check whether git already tracks a file in the store." alt="" coords="3195,700,3359,727"/>
+<area shape="poly" id="edge45_Node000001_Node000030" title=" " alt="" coords="3514,532,3494,570,3465,612,3428,654,3385,689,3360,702,3358,697,3382,685,3424,650,3460,609,3489,567,3510,535"/>
+<area shape="rect" id="Node000033" href="$class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588" title="The signer for this store&#39;s .gpg&#45;id, bound to the configured gpg and signing keys and to execBlocking..." alt="" coords="3186,648,3368,675"/>
+<area shape="poly" id="edge49_Node000001_Node000033" title=" " alt="" coords="3493,527,3302,650,3300,645,3488,529"/>
+<area shape="rect" id="Node000041" href="$class_imitate_pass.html#a16040e5942453c908bdaa892357ac08b" title="The primary keys behind key IDs from an entry (ENC_TO)." alt="" coords="3176,268,3378,295"/>
+<area shape="poly" id="edge66_Node000001_Node000041" title=" " alt="" coords="3502,479,3450,422,3382,356,3340,324,3302,299,3303,293,3343,319,3385,352,3454,418,3507,480"/>
+<area shape="rect" id="Node000042" href="$class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7" title="Pull before a run, when the store is a Git repository and automatic pulling is on." alt="" coords="2346,40,2585,67"/>
+<area shape="poly" id="edge70_Node000001_Node000042" title=" " alt="" coords="3521,475,3510,410,3487,323,3469,277,3445,232,3417,192,3382,157,3333,121,3280,91,3224,67,3166,47,3106,32,3045,21,2924,10,2807,10,2699,17,2605,29,2533,42,2531,37,2605,24,2698,12,2806,4,2924,4,3046,16,3107,27,3167,42,3226,62,3282,87,3336,117,3385,153,3421,188,3450,230,3473,275,3492,321,3515,409,3526,478"/>
+<area shape="rect" id="Node000043" href="$class_imitate_pass.html#ad2f55fd94626cc4a10b69e9dc76e1b32" title="Run git with &#45;C &lt;store&gt; in the store, blocking." alt="" coords="3198,856,3356,883"/>
+<area shape="poly" id="edge72_Node000001_Node000043" title=" " alt="" coords="3524,533,3513,600,3488,683,3470,728,3447,770,3419,810,3385,845,3357,861,3355,856,3382,841,3415,807,3442,768,3465,725,3483,682,3508,599,3520,537"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3184,446,3085,467,3084,462,3179,447"/>
+<area shape="poly" id="edge29_Node000002_Node000022" title=" " alt="" coords="3196,412,3100,392,3101,386,3201,412"/>
+<area shape="poly" id="edge31_Node000002_Node000023" title=" " alt="" coords="3240,450,3185,481,3123,507,3081,519,3080,514,3121,502,3183,476,3235,452"/>
+<area shape="rect" id="Node000024" href="$class_imitate_pass.html#a1d83da6a864748b645e1beffc03849ce" title="Commit these paths and nothing else: a change someone staged meanwhile stays staged,..." alt="" coords="2916,413,3091,441"/>
+<area shape="poly" id="edge33_Node000002_Node000024" title=" " alt="" coords="3167,429,3092,430,3091,425,3172,428"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#a331fdf170bbd5de247d1e5ee7f6bb65c" title="Re&#45;encrypt single file with new recipients." alt="" coords="2350,414,2581,442"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2867,467,2581,442,2581,436,2872,466"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a8117ed7e6ccc1916801d88883ea2819a" title="Worker&#45;thread body: scan dir and re&#45;encrypt stale files." alt="" coords="2100,293,2297,321"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="2408,408,2345,384,2226,324,2226,319,2347,379,2413,409"/>
+<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="1850,285,2051,329"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="2082,307,2052,310,2051,304,2087,306"/>
+<area shape="poly" id="edge28_Node000006_Node000006" title=" " alt="" coords="1989,269,1976,266,1950,263,1927,265,1913,270,1907,276,1908,285,1904,283,1902,274,1910,265,1926,260,1950,258,1977,260,1994,269"/>
+<area shape="rect" id="Node000007" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="1606,346,1802,374"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1832,333,1772,348,1771,343,1837,331"/>
+<area shape="rect" id="Node000008" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="1111,397,1249,425"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1612,378,1559,388,1392,403,1250,411,1249,406,1392,398,1558,383,1617,377"/>
+<area shape="rect" id="Node000015" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="1117,669,1243,697"/>
+<area shape="poly" id="edge18_Node000007_Node000015" title=" " alt="" coords="1683,384,1630,440,1596,467,1560,489,1523,505,1490,512,1431,516,1373,521,1342,530,1307,547,1269,575,1236,609,1191,671,1188,666,1232,606,1266,571,1305,542,1340,525,1372,515,1431,511,1489,507,1521,499,1557,485,1593,462,1627,436,1679,387"/>
+<area shape="rect" id="Node000016" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="1334,294,1530,322"/>
+<area shape="poly" id="edge19_Node000007_Node000016" title=" " alt="" coords="1610,343,1509,325,1508,320,1616,343"/>
+<area shape="rect" id="Node000017" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="1334,346,1530,374"/>
+<area shape="poly" id="edge20_Node000007_Node000017" title=" " alt="" coords="1588,361,1531,363,1530,358,1593,360"/>
+<area shape="rect" id="Node000018" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="1314,448,1551,475"/>
+<area shape="poly" id="edge21_Node000007_Node000018" title=" " alt="" coords="1666,381,1615,409,1559,432,1501,450,1499,445,1557,427,1613,404,1661,383"/>
+<area shape="rect" id="Node000019" href="$class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu..." alt="" coords="1306,242,1558,270"/>
+<area shape="poly" id="edge23_Node000007_Node000019" title=" " alt="" coords="1665,338,1616,312,1557,285,1517,273,1517,268,1559,280,1618,307,1670,338"/>
+<area shape="rect" id="Node000009" href="$class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re&#45;encrypting one would let someone on its folder&#39;s list read it who cannot n..." alt="" coords="804,345,1054,373"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1093,394,1000,376,999,371,1098,393"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,345,756,373"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="786,360,758,361,756,356,791,358"/>
+<area shape="rect" id="Node000014" href="$class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath()." alt="" coords="540,242,747,270"/>
+<area shape="poly" id="edge16_Node000009_Node000014" title=" " alt="" coords="871,340,685,273,684,268,876,338"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,345,483,373"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="513,360,485,361,482,357,518,358"/>
+<area shape="poly" id="edge11_Node000011_Node000011" title=" " alt="" coords="428,331,414,326,385,324,358,326,343,331,339,336,346,344,340,345,334,336,339,326,357,321,385,318,415,321,433,329"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,345,239,373"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="269,369,240,370,237,366,273,366"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,421,232,449"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="318,380,174,423,171,418,321,375"/>
+<area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="253,348,288,349,284,352,256,352"/>
+<area shape="poly" id="edge15_Node000013_Node000013" title=" " alt="" coords="166,407,151,402,122,400,94,402,79,407,75,412,82,420,77,421,70,412,76,402,93,397,122,394,153,397,171,405"/>
+<area shape="poly" id="edge17_Node000014_Node000006" title=" " alt="" coords="753,237,951,214,1065,206,1178,203,1434,203,1558,211,1680,231,1790,256,1881,284,1875,284,1789,262,1679,236,1557,216,1433,208,1179,208,1065,212,952,220,755,242"/>
+<area shape="poly" id="edge22_Node000018_Node000015" title=" " alt="" coords="1330,480,1308,496,1284,515,1264,537,1229,587,1204,634,1188,670,1185,666,1199,631,1225,584,1260,534,1281,511,1304,491,1325,483"/>
+<area shape="poly" id="edge25_Node000019_Node000014" title=" " alt="" coords="1288,258,748,259,747,254,1292,255"/>
+<area shape="rect" id="Node000020" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="1102,293,1258,321"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1342,275,1253,295,1252,290,1347,273"/>
+<area shape="rect" id="Node000021" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="1109,345,1250,373"/>
+<area shape="poly" id="edge26_Node000019_Node000021" title=" " alt="" coords="1318,277,1307,285,1293,296,1284,309,1275,321,1259,334,1235,347,1232,342,1257,330,1271,318,1279,305,1289,293,1305,281,1323,275"/>
+<area shape="poly" id="edge27_Node000021_Node000009" title=" " alt="" coords="1091,360,1055,361,1053,356,1096,358"/>
+<area shape="poly" id="edge30_Node000022_Node000005" title=" " alt="" coords="2889,362,2641,351,2346,328,2298,323,2298,318,2347,323,2642,346,2894,362"/>
+<area shape="poly" id="edge32_Node000023_Node000015" title=" " alt="" coords="2893,541,2697,558,2467,566,1703,566,1632,569,1561,578,1423,606,1304,641,1219,671,1217,666,1302,636,1421,601,1560,572,1632,563,1703,560,2467,560,2697,553,2898,541"/>
+<area shape="poly" id="edge43_Node000027_Node000005" title=" " alt="" coords="3225,160,3177,145,3122,132,3056,124,3004,122,2885,132,2731,146,2611,160,2494,185,2347,231,2278,262,2222,295,2220,290,2275,258,2345,226,2493,179,2610,154,2731,140,2885,127,3004,117,3056,119,3123,127,3178,140,3231,160"/>
+<area shape="rect" id="Node000028" href="$class_imitate_pass.html#a3a0985e86f0f6f73d04fe3c1f560f0ba" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2896,141,3111,169"/>
+<area shape="poly" id="edge39_Node000027_Node000028" title=" " alt="" coords="3152,169,3111,168,3111,162,3157,169"/>
+<area shape="rect" id="Node000029" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="2637,225,2833,269"/>
+<area shape="poly" id="edge42_Node000027_Node000029" title=" " alt="" coords="3152,196,2834,238,2833,232,3157,195"/>
+<area shape="poly" id="edge41_Node000028_Node000005" title=" " alt="" coords="2880,172,2633,215,2428,257,2261,295,2260,290,2427,252,2632,210,2885,171"/>
+<area shape="poly" id="edge40_Node000028_Node000029" title=" " alt="" coords="2932,173,2886,189,2789,227,2788,221,2884,184,2927,174"/>
+<area shape="rect" id="Node000031" href="$class_imitate_pass.html#a181e512eff4b82f5078af432c369d4ee" title="Remove password." alt="" coords="2924,992,3083,1019"/>
+<area shape="poly" id="edge46_Node000030_Node000031" title=" " alt="" coords="3184,730,3172,742,3153,770,3145,799,3145,827,3149,856,3153,886,3153,916,3145,946,3124,975,3106,990,3084,1000,3083,994,3103,985,3120,972,3140,943,3147,915,3147,886,3143,857,3139,828,3140,798,3148,768,3168,738,3179,732"/>
+<area shape="rect" id="Node000032" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="2633,890,2837,918"/>
+<area shape="poly" id="edge47_Node000030_Node000032" title=" " alt="" coords="3184,730,3172,742,3156,765,3149,789,3149,813,3152,838,3154,862,3153,887,3144,910,3124,932,3080,957,3032,970,2982,973,2931,969,2882,960,2837,948,2767,921,2768,916,2839,943,2883,955,2932,964,2982,968,3031,965,3078,952,3121,928,3139,907,3147,886,3149,862,3146,838,3144,813,3144,788,3151,763,3168,738,3179,732"/>
+<area shape="poly" id="edge48_Node000032_Node000015" title=" " alt="" coords="2615,904,2200,907,1703,907,1641,909,1588,915,1495,925,1452,925,1407,918,1358,902,1305,875,1280,856,1257,834,1222,784,1197,735,1184,699,1187,695,1202,733,1227,781,1262,831,1283,852,1307,870,1361,897,1408,913,1452,919,1495,919,1587,909,1641,904,1703,902,2200,902,2620,904"/>
+<area shape="poly" id="edge50_Node000033_Node000015" title=" " alt="" coords="3178,683,3172,690,3160,705,3153,721,3150,754,3146,787,3139,803,3124,818,3075,850,3029,869,2986,877,2942,877,2850,865,2796,859,2736,856,1703,856,1626,851,1550,838,1476,817,1405,793,1285,741,1205,700,1206,695,1287,737,1407,788,1477,812,1551,832,1627,846,1703,851,2736,851,2797,854,2850,860,2943,872,2985,872,3028,864,3072,846,3121,814,3134,800,3141,786,3145,753,3148,720,3155,702,3168,686,3173,685"/>
+<area shape="poly" id="edge59_Node000033_Node000029" title=" " alt="" coords="3202,643,3005,594,2884,559,2850,526,2822,488,2799,448,2779,406,2752,328,2739,272,2742,267,2757,327,2784,404,2803,445,2827,485,2854,522,2886,554,3006,588,3208,643"/>
+<area shape="rect" id="Node000034" href="$class_imitate_pass.html#a70e0a1c01484ea4d62aa659bd444e89e" title="Read a .gpg&#45;id, verify its detached signature and parse the recipients from the bytes that were verif..." alt="" coords="2912,670,3095,715"/>
+<area shape="poly" id="edge51_Node000033_Node000034" title=" " alt="" coords="3173,673,3095,685,3095,679,3168,674"/>
+<area shape="rect" id="Node000035" href="$class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3" title="The recipients to encrypt file to: its folder&#39;s .gpg&#45;id, verified when a signing key is set." alt="" coords="2640,721,2830,765"/>
+<area shape="poly" id="edge60_Node000033_Node000035" title=" " alt="" coords="3190,680,3172,691,3158,700,3149,710,3139,721,3123,729,3048,750,2971,760,2896,761,2830,758,2830,752,2896,756,2970,754,3047,745,3121,724,3136,716,3145,707,3154,696,3169,686,3185,681"/>
+<area shape="rect" id="Node000037" href="$class_imitate_pass.html#a4b2388a7e250b886534e79c7ca131dbf" title="Recipients for the directory of file, from its verified .gpg&#45;id." alt="" coords="2645,601,2825,645"/>
+<area shape="poly" id="edge63_Node000033_Node000037" title=" " alt="" coords="3168,654,2825,632,2825,627,3173,654"/>
+<area shape="rect" id="Node000039" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="2907,890,3100,918"/>
+<area shape="poly" id="edge61_Node000033_Node000039" title=" " alt="" coords="3177,683,3172,690,3156,712,3149,734,3147,757,3149,780,3150,803,3149,827,3141,851,3124,874,3097,893,3095,887,3120,870,3137,848,3144,826,3145,803,3143,780,3142,757,3143,733,3151,710,3168,686,3172,685"/>
+<area shape="rect" id="Node000040" href="$class_imitate_pass.html#a4819b3c68c49968658849aa8535e1f40" title="Write the enabled recipients to a .gpg&#45;id, atomically: a write that fails halfway (full disk,..." alt="" coords="2099,772,2298,799"/>
+<area shape="poly" id="edge64_Node000033_Node000040" title=" " alt="" coords="3182,682,3172,690,3156,709,3150,728,3142,749,3124,766,3094,780,3057,792,2965,808,2857,817,2737,819,2496,812,2299,798,2299,792,2496,806,2737,814,2856,811,2965,803,3055,787,3092,775,3121,762,3138,746,3145,727,3152,706,3169,686,3177,683"/>
+<area shape="poly" id="edge52_Node000034_Node000015" title=" " alt="" coords="2894,690,2467,686,1703,686,1244,686,1243,680,1703,680,2467,680,2900,689"/>
+<area shape="poly" id="edge53_Node000034_Node000029" title=" " alt="" coords="2949,660,2915,636,2883,602,2853,559,2827,512,2785,417,2756,332,2740,272,2743,267,2761,330,2790,415,2832,510,2858,556,2887,599,2918,632,2954,662"/>
+<area shape="poly" id="edge54_Node000034_Node000035" title=" " alt="" coords="2899,712,2830,728,2830,722,2894,713"/>
+<area shape="poly" id="edge56_Node000034_Node000037" title=" " alt="" coords="2897,665,2824,649,2824,643,2902,666"/>
+<area shape="rect" id="Node000036" href="$class_imitate_pass.html#a4c62fe3ae4f151582f6360599a610dd6" title="Insert new password." alt="" coords="2394,729,2537,757"/>
+<area shape="poly" id="edge55_Node000035_Node000036" title=" " alt="" coords="2622,743,2537,746,2537,740,2627,743"/>
+<area shape="rect" id="Node000038" href="$class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e" title="The verified recipients for the folder fileName sits in." alt="" coords="2361,477,2570,505"/>
+<area shape="poly" id="edge57_Node000037_Node000038" title=" " alt="" coords="2671,593,2495,508,2496,503,2676,594"/>
+<area shape="poly" id="edge58_Node000038_Node000005" title=" " alt="" coords="2382,471,2345,456,2301,424,2262,386,2210,324,2211,319,2266,383,2304,420,2348,451,2388,472"/>
+<area shape="poly" id="edge62_Node000039_Node000032" title=" " alt="" coords="2889,904,2837,907,2837,902,2894,904"/>
+<area shape="poly" id="edge65_Node000040_Node000015" title=" " alt="" coords="2081,777,1736,750,1306,704,1243,696,1243,690,1306,699,1736,744,2087,777"/>
+<area shape="poly" id="edge69_Node000041_Node000005" title=" " alt="" coords="3158,285,2298,307,2297,302,3163,284"/>
+<area shape="poly" id="edge67_Node000041_Node000028" title=" " alt="" coords="3229,261,3036,172,3036,167,3234,261"/>
+<area shape="poly" id="edge68_Node000041_Node000029" title=" " alt="" coords="3158,274,2834,256,2833,251,3163,274"/>
+<area shape="poly" id="edge71_Node000042_Node000005" title=" " alt="" coords="2369,73,2348,88,2320,111,2296,138,2254,197,2225,253,2207,295,2203,291,2220,251,2250,194,2291,135,2317,107,2345,83,2364,75"/>
 </map>

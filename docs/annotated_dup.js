@@ -9,6 +9,7 @@ var annotated_dup =
     [ "ConfigDialog", "class_config_dialog.html", "class_config_dialog" ],
     [ "DeselectableTreeView", "class_deselectable_tree_view.html", "class_deselectable_tree_view" ],
     [ "DoneWizardPage", "class_done_wizard_page.html", "class_done_wizard_page" ],
+    [ "EntryRecord", "class_entry_record.html", "class_entry_record" ],
     [ "Executor", "class_executor.html", "class_executor" ],
     [ "ExportPublicKeyDialog", "class_export_public_key_dialog.html", "class_export_public_key_dialog" ],
     [ "FieldLabel", "class_field_label.html", "class_field_label" ],

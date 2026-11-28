@@ -1,0 +1,5 @@
+<map id="EntryRecord::recordFile" name="EntryRecord::recordFile">
+<area shape="rect" id="Node000001" title="Where the record is kept." alt="" coords="5,5,178,33"/>
+<area shape="rect" id="Node000002" href="$class_gpg_id_generation.html#ae5b416ea3d26c3787b2af8e2e640e758" title="The file the accepted generations are recorded in, so a refusal can name it: removing it forgets what..." alt="" coords="226,5,429,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,17,213,19,207,19,178,22"/>
+</map>

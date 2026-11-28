@@ -1,66 +1,68 @@
 <map id="src/gpgidgeneration.h" name="src/gpgidgeneration.h">
-<area shape="rect" id="Node000001" title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s..." alt="" coords="405,5,567,33"/>
-<area shape="rect" id="Node000002" href="$gpgidgeneration_8cpp.html" title="Implements the .gpg&#45;id generation header and the per&#45;store record of accepted generations." alt="" coords="156,81,334,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="426,40,289,83,287,78,431,36"/>
-<area shape="rect" id="Node000003" href="$imitatepass_8cpp.html" title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha..." alt="" coords="5,308,154,336"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="458,44,98,310,95,305,455,40"/>
-<area shape="rect" id="Node000004" href="$pass_8cpp.html" title="Implements what both backends share: the environment the store&#39;s processes run in,..." alt="" coords="436,157,537,184"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="488,46,489,157,484,155,484,50"/>
-<area shape="rect" id="Node000005" href="$pass_8h.html" title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,..." alt="" coords="803,81,889,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="566,34,805,84,800,86,566,39"/>
-<area shape="rect" id="Node000025" href="$profileinit_8cpp.html" title="Implements ProfileInit; the environments its gpg and git processes run in are built by withGpgHome() ..." alt="" coords="913,81,1046,109"/>
-<area shape="poly" id="edge39_Node000001_Node000025" title=" " alt="" coords="582,32,901,78,915,83,910,83,900,84,582,37"/>
-<area shape="poly" id="edge29_Node000005_Node000004" title=" " alt="" coords="785,109,538,161,537,156,790,107"/>
-<area shape="rect" id="Node000006" href="$imitatepass_8h.html" title="ImitatePass, the backend that does what pass does by running gpg and git itself." alt="" coords="561,157,694,184"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="795,113,667,159,666,154,790,115"/>
-<area shape="rect" id="Node000009" href="$passbackendfactory_8cpp.html" title="Implements PassBackendFactory. The backends are held through pointers and constructed on first use,..." alt="" coords="362,308,562,336"/>
-<area shape="poly" id="edge30_Node000005_Node000009" title=" " alt="" coords="829,119,761,205,708,262,673,280,636,294,562,313,562,307,635,289,671,275,705,258,757,201,824,122"/>
-<area shape="rect" id="Node000010" href="$qtpasssettings_8cpp.html" title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,..." alt="" coords="586,308,752,336"/>
-<area shape="poly" id="edge32_Node000005_Node000010" title=" " alt="" coords="837,122,803,190,779,227,752,262,722,289,692,310,690,305,719,285,748,258,775,224,798,187,832,125"/>
-<area shape="rect" id="Node000016" href="$keygendialog_8cpp.html" title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse..." alt="" coords="1832,308,1991,336"/>
-<area shape="poly" id="edge27_Node000005_Node000016" title=" " alt="" coords="895,112,1027,164,1185,230,1213,245,1242,257,1327,278,1401,290,1466,295,1527,296,1656,296,1731,298,1820,305,1834,310,1829,309,1819,311,1731,303,1656,301,1527,302,1466,300,1400,295,1326,283,1240,263,1210,250,1182,235,1025,168,894,117"/>
-<area shape="rect" id="Node000018" href="$passworddialog_8cpp.html" title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali..." alt="" coords="2014,308,2188,336"/>
-<area shape="poly" id="edge31_Node000005_Node000018" title=" " alt="" coords="905,108,1055,154,1145,190,1233,230,1262,245,1292,257,1398,281,1488,294,1568,299,1644,299,1801,296,1894,298,2002,305,2016,309,2011,309,2002,311,1894,303,1801,301,1644,305,1568,304,1487,299,1397,286,1291,263,1260,250,1230,235,1143,195,1053,159,904,114"/>
-<area shape="rect" id="Node000019" href="$usersdialog_8cpp.html" title="Implements UsersDialog; selectRecipients() matches the .gpg&#45;id lines against the keyring and lists th..." alt="" coords="2212,308,2358,336"/>
-<area shape="poly" id="edge38_Node000005_Node000019" title=" " alt="" coords="904,107,1121,147,1336,182,1768,245,2200,305,2214,310,2209,310,2199,311,1767,251,1335,187,1120,153,904,112"/>
-<area shape="rect" id="Node000021" href="$nativegrep_8cpp.html" title="Implements NativeGrep: the store walk, the per&#45;file gpg runs and the hand&#45;over of results from the wo..." alt="" coords="1348,157,1489,184"/>
-<area shape="poly" id="edge28_Node000005_Node000021" title=" " alt="" coords="905,106,1024,124,1118,133,1329,154,1350,159,1344,159,1329,159,1117,139,1024,129,905,112"/>
-<area shape="rect" id="Node000022" href="$realpass_8h.html" title="RealPass, the backend that hands every store operation to the pass command&#45;line tool." alt="" coords="856,157,967,184"/>
-<area shape="poly" id="edge33_Node000005_Node000022" title=" " alt="" coords="869,118,902,157,897,156,867,123"/>
-<area shape="rect" id="Node000024" href="$storemodel_8cpp.html" title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro..." alt="" coords="1514,157,1659,184"/>
-<area shape="poly" id="edge37_Node000005_Node000024" title=" " alt="" coords="905,106,1072,126,1204,134,1335,140,1501,154,1516,158,1510,158,1501,159,1334,145,1204,139,1072,132,905,112"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="567,188,505,211,442,235,417,249,391,262,286,288,155,311,154,306,285,283,389,258,414,244,440,230,503,206,562,190"/>
-<area shape="rect" id="Node000007" href="$firstrunwizard_8cpp.html" title="Implements FirstRunWizard and its pages; the store is created and initialised in FirstRunWizard::init..." alt="" coords="178,308,338,336"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="588,190,499,235,442,262,304,310,302,305,440,258,497,230,583,192"/>
-<area shape="rect" id="Node000008" href="$passbackendfactory_8h.html" title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin..." alt="" coords="510,232,694,260"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="620,197,608,234,605,230,616,201"/>
-<area shape="rect" id="Node000011" href="$qtpass_8cpp.html" title="Implements QtPass; init() holds the settings migrations run on every start&#45;up and showTextAsQRCode() ..." alt="" coords="776,308,890,336"/>
-<area shape="poly" id="edge13_Node000006_Node000011" title=" " alt="" coords="659,191,818,308,812,307,657,196"/>
-<area shape="rect" id="Node000012" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="870,232,1022,260"/>
-<area shape="poly" id="edge14_Node000006_Node000012" title=" " alt="" coords="700,186,891,231,886,232,699,191"/>
-<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="495,265,167,311,155,312,154,307,166,305,494,260"/>
-<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="528,264,321,310,320,305,523,264"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="566,267,488,310,486,305,561,268"/>
-<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="625,269,660,308,654,307,623,274"/>
-<area shape="poly" id="edge18_Node000012_Node000007" title=" " alt="" coords="857,256,626,281,350,311,339,312,339,307,350,305,625,275,852,256"/>
-<area shape="poly" id="edge21_Node000012_Node000009" title=" " alt="" coords="858,261,550,310,549,305,853,261"/>
-<area shape="poly" id="edge24_Node000012_Node000010" title=" " alt="" coords="884,264,719,310,718,305,879,265"/>
-<area shape="poly" id="edge23_Node000012_Node000011" title=" " alt="" coords="916,268,854,310,852,305,911,269"/>
-<area shape="rect" id="Node000013" href="$main_8cpp.html" title="Program entry point: command&#45;line parsing, the single&#45;instance hand&#45; over, translations and the main ..." alt="" coords="914,308,1032,336"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="958,272,970,309,966,306,955,277"/>
-<area shape="rect" id="Node000014" href="$clipboardmanager_8cpp.html" title="Implements ClipboardManager and the per&#45;platform clipboard hints that keep secrets out of clipboard h..." alt="" coords="1056,308,1244,336"/>
-<area shape="poly" id="edge16_Node000012_Node000014" title=" " alt="" coords="997,263,1116,308,1111,307,996,268"/>
-<area shape="rect" id="Node000015" href="$configdialog_8cpp.html" title="Implements ConfigDialog: loading and reading the widgets (applySettings(), readSettings()),..." alt="" coords="1268,308,1419,336"/>
-<area shape="poly" id="edge17_Node000012_Node000015" title=" " alt="" coords="1033,261,1275,307,1269,307,1032,266"/>
-<area shape="poly" id="edge19_Node000012_Node000016" title=" " alt="" coords="1038,258,1258,275,1430,282,1602,288,1820,305,1834,309,1829,309,1819,311,1601,294,1430,287,1258,280,1037,263"/>
-<area shape="rect" id="Node000017" href="$mainwindow_8cpp.html" title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),..." alt="" coords="1443,308,1596,336"/>
-<area shape="poly" id="edge20_Node000012_Node000017" title=" " alt="" coords="1038,258,1431,305,1445,310,1440,309,1430,311,1037,263"/>
-<area shape="poly" id="edge22_Node000012_Node000018" title=" " alt="" coords="1037,257,1309,277,1521,282,1733,288,2002,305,2016,309,2011,309,2002,311,1733,293,1521,288,1309,282,1037,263"/>
-<area shape="poly" id="edge25_Node000012_Node000019" title=" " alt="" coords="1037,257,1215,271,1365,278,1620,281,1875,284,2024,291,2200,305,2214,309,2209,309,2199,311,2024,297,1875,289,1620,286,1365,283,1214,276,1037,263"/>
-<area shape="rect" id="Node000020" href="$windowstatestore_8cpp.html" title="Implements WindowStateStore on top of QWidget::saveGeometry() / restoreGeometry(); the Wayland check ..." alt="" coords="1620,308,1808,336"/>
-<area shape="poly" id="edge26_Node000012_Node000020" title=" " alt="" coords="1038,258,1199,273,1325,283,1609,305,1623,309,1617,309,1609,311,1324,288,1198,279,1037,263"/>
-<area shape="poly" id="edge34_Node000022_Node000008" title=" " alt="" coords="844,188,658,234,657,229,839,189"/>
-<area shape="poly" id="edge35_Node000022_Node000012" title=" " alt="" coords="926,196,942,233,938,231,923,201"/>
-<area shape="rect" id="Node000023" href="$realpass_8cpp.html" title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr..." alt="" coords="1046,232,1172,260"/>
-<area shape="poly" id="edge36_Node000022_Node000023" title=" " alt="" coords="961,188,1077,232,1071,232,961,193"/>
+<area shape="rect" id="Node000001" title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s..." alt="" coords="360,5,522,33"/>
+<area shape="rect" id="Node000002" href="$entryrecord_8cpp.html" title="Implements EntryRecord: a JSON file of hashed entry paths, written under a lock file as the generatio..." alt="" coords="5,81,152,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="360,39,145,83,143,78,362,34"/>
+<area shape="rect" id="Node000003" href="$gpgidgeneration_8cpp.html" title="Implements the .gpg&#45;id generation header and the per&#45;store record of accepted generations." alt="" coords="175,81,352,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="393,41,297,83,294,78,398,38"/>
+<area shape="rect" id="Node000004" href="$imitatepass_8cpp.html" title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha..." alt="" coords="24,308,173,336"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="424,43,366,111,297,172,226,229,118,310,115,305,223,225,293,168,362,107,420,47"/>
+<area shape="rect" id="Node000005" href="$pass_8cpp.html" title="Implements what both backends share: the environment the store&#39;s processes run in,..." alt="" coords="441,157,542,184"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="452,45,490,157,485,155,449,50"/>
+<area shape="rect" id="Node000006" href="$pass_8h.html" title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,..." alt="" coords="822,81,908,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="533,34,824,85,819,87,533,39"/>
+<area shape="rect" id="Node000026" href="$profileinit_8cpp.html" title="Implements ProfileInit; the environments its gpg and git processes run in are built by withGpgHome() ..." alt="" coords="932,81,1065,109"/>
+<area shape="poly" id="edge40_Node000001_Node000026" title=" " alt="" coords="538,29,920,78,934,83,929,83,919,84,538,34"/>
+<area shape="poly" id="edge30_Node000006_Node000005" title=" " alt="" coords="804,108,543,162,542,157,809,107"/>
+<area shape="rect" id="Node000007" href="$imitatepass_8h.html" title="ImitatePass, the backend that does what pass does by running gpg and git itself." alt="" coords="573,157,706,184"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="813,113,681,159,679,154,808,115"/>
+<area shape="rect" id="Node000010" href="$passbackendfactory_8cpp.html" title="Implements PassBackendFactory. The backends are held through pointers and constructed on first use,..." alt="" coords="382,308,581,336"/>
+<area shape="poly" id="edge31_Node000006_Node000010" title=" " alt="" coords="848,119,780,205,727,262,692,280,655,294,581,313,581,307,654,289,690,275,724,258,776,201,843,122"/>
+<area shape="rect" id="Node000011" href="$qtpasssettings_8cpp.html" title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,..." alt="" coords="605,308,771,336"/>
+<area shape="poly" id="edge33_Node000006_Node000011" title=" " alt="" coords="856,122,822,190,798,227,771,262,741,289,711,310,709,305,738,285,767,258,794,224,817,187,851,125"/>
+<area shape="rect" id="Node000017" href="$keygendialog_8cpp.html" title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse..." alt="" coords="1851,308,2010,336"/>
+<area shape="poly" id="edge28_Node000006_Node000017" title=" " alt="" coords="914,112,1046,164,1204,230,1232,245,1261,257,1346,278,1420,290,1485,295,1546,296,1675,296,1750,298,1839,305,1853,310,1848,309,1838,311,1750,303,1675,301,1546,302,1485,300,1419,295,1345,283,1259,263,1229,250,1201,235,1044,168,913,117"/>
+<area shape="rect" id="Node000019" href="$passworddialog_8cpp.html" title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali..." alt="" coords="2033,308,2206,336"/>
+<area shape="poly" id="edge32_Node000006_Node000019" title=" " alt="" coords="924,108,1074,154,1164,190,1252,230,1281,245,1311,257,1417,281,1507,294,1587,299,1663,299,1820,296,1913,298,2021,305,2035,309,2030,309,2021,311,1913,303,1820,301,1663,305,1587,304,1506,299,1416,286,1310,263,1279,250,1249,235,1162,195,1072,159,923,114"/>
+<area shape="rect" id="Node000020" href="$usersdialog_8cpp.html" title="Implements UsersDialog; selectRecipients() matches the .gpg&#45;id lines against the keyring and lists th..." alt="" coords="2231,308,2377,336"/>
+<area shape="poly" id="edge39_Node000006_Node000020" title=" " alt="" coords="923,107,1140,147,1355,182,1787,245,2219,305,2233,310,2228,310,2218,311,1786,251,1354,187,1139,153,923,112"/>
+<area shape="rect" id="Node000022" href="$nativegrep_8cpp.html" title="Implements NativeGrep: the store walk, the per&#45;file gpg runs and the hand&#45;over of results from the wo..." alt="" coords="1366,157,1508,184"/>
+<area shape="poly" id="edge29_Node000006_Node000022" title=" " alt="" coords="924,106,1043,124,1137,133,1348,154,1369,159,1363,159,1348,159,1136,139,1043,129,924,112"/>
+<area shape="rect" id="Node000023" href="$realpass_8h.html" title="RealPass, the backend that hands every store operation to the pass command&#45;line tool." alt="" coords="874,157,985,184"/>
+<area shape="poly" id="edge34_Node000006_Node000023" title=" " alt="" coords="888,118,920,157,915,155,886,123"/>
+<area shape="rect" id="Node000025" href="$storemodel_8cpp.html" title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro..." alt="" coords="1532,157,1678,184"/>
+<area shape="poly" id="edge38_Node000006_Node000025" title=" " alt="" coords="924,106,1091,126,1223,134,1354,140,1520,154,1535,158,1529,158,1520,159,1353,145,1223,139,1091,132,924,112"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="582,189,522,211,461,235,436,249,410,262,305,288,174,311,173,306,304,283,408,258,433,244,459,230,520,206,576,190"/>
+<area shape="rect" id="Node000008" href="$firstrunwizard_8cpp.html" title="Implements FirstRunWizard and its pages; the store is created and initialised in FirstRunWizard::init..." alt="" coords="197,308,357,336"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="603,191,461,262,389,289,323,310,322,305,387,284,459,258,598,192"/>
+<area shape="rect" id="Node000009" href="$passbackendfactory_8h.html" title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin..." alt="" coords="529,232,713,260"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="635,198,626,234,623,230,631,201"/>
+<area shape="rect" id="Node000012" href="$qtpass_8cpp.html" title="Implements QtPass; init() holds the settings migrations run on every start&#45;up and showTextAsQRCode() ..." alt="" coords="795,308,909,336"/>
+<area shape="poly" id="edge14_Node000007_Node000012" title=" " alt="" coords="671,191,836,308,831,307,669,196"/>
+<area shape="rect" id="Node000013" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="890,232,1041,260"/>
+<area shape="poly" id="edge15_Node000007_Node000013" title=" " alt="" coords="713,186,909,232,904,232,713,191"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="514,265,186,311,174,312,173,307,185,305,513,260"/>
+<area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="547,264,340,310,339,305,542,264"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="585,267,507,310,505,305,580,268"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="644,269,679,308,673,307,642,274"/>
+<area shape="poly" id="edge19_Node000013_Node000008" title=" " alt="" coords="876,256,645,281,369,311,358,312,358,307,369,305,644,275,871,256"/>
+<area shape="poly" id="edge22_Node000013_Node000010" title=" " alt="" coords="877,261,569,310,568,305,872,261"/>
+<area shape="poly" id="edge25_Node000013_Node000011" title=" " alt="" coords="903,264,738,310,737,305,898,265"/>
+<area shape="poly" id="edge24_Node000013_Node000012" title=" " alt="" coords="935,268,873,310,871,305,930,269"/>
+<area shape="rect" id="Node000014" href="$main_8cpp.html" title="Program entry point: command&#45;line parsing, the single&#45;instance hand&#45; over, translations and the main ..." alt="" coords="933,308,1051,336"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="977,272,989,309,985,306,974,277"/>
+<area shape="rect" id="Node000015" href="$clipboardmanager_8cpp.html" title="Implements ClipboardManager and the per&#45;platform clipboard hints that keep secrets out of clipboard h..." alt="" coords="1075,308,1263,336"/>
+<area shape="poly" id="edge17_Node000013_Node000015" title=" " alt="" coords="1016,263,1135,308,1130,307,1015,268"/>
+<area shape="rect" id="Node000016" href="$configdialog_8cpp.html" title="Implements ConfigDialog: loading and reading the widgets (applySettings(), readSettings()),..." alt="" coords="1287,308,1438,336"/>
+<area shape="poly" id="edge18_Node000013_Node000016" title=" " alt="" coords="1052,261,1294,307,1288,307,1051,266"/>
+<area shape="poly" id="edge20_Node000013_Node000017" title=" " alt="" coords="1057,258,1277,275,1449,282,1621,288,1839,305,1853,309,1848,309,1838,311,1620,294,1449,287,1277,280,1056,263"/>
+<area shape="rect" id="Node000018" href="$mainwindow_8cpp.html" title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),..." alt="" coords="1462,308,1615,336"/>
+<area shape="poly" id="edge21_Node000013_Node000018" title=" " alt="" coords="1057,258,1450,305,1464,310,1459,309,1449,311,1056,263"/>
+<area shape="poly" id="edge23_Node000013_Node000019" title=" " alt="" coords="1056,257,1328,277,1540,282,1752,288,2021,305,2035,309,2030,309,2021,311,1752,293,1540,288,1328,282,1056,263"/>
+<area shape="poly" id="edge26_Node000013_Node000020" title=" " alt="" coords="1056,257,1234,271,1384,278,1639,281,1894,284,2043,291,2219,305,2233,309,2228,309,2218,311,2043,297,1894,289,1639,286,1384,283,1233,276,1056,263"/>
+<area shape="rect" id="Node000021" href="$windowstatestore_8cpp.html" title="Implements WindowStateStore on top of QWidget::saveGeometry() / restoreGeometry(); the Wayland check ..." alt="" coords="1640,308,1827,336"/>
+<area shape="poly" id="edge27_Node000013_Node000021" title=" " alt="" coords="1057,258,1218,273,1344,283,1628,305,1642,309,1636,309,1628,311,1343,288,1217,279,1056,263"/>
+<area shape="poly" id="edge35_Node000023_Node000009" title=" " alt="" coords="862,188,677,234,676,229,856,189"/>
+<area shape="poly" id="edge36_Node000023_Node000013" title=" " alt="" coords="944,196,961,233,956,231,941,201"/>
+<area shape="rect" id="Node000024" href="$realpass_8cpp.html" title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr..." alt="" coords="1065,232,1191,260"/>
+<area shape="poly" id="edge37_Node000023_Node000024" title=" " alt="" coords="979,188,1095,232,1090,232,979,193"/>
 </map>
