@@ -320,6 +320,31 @@ public:
    */
   static auto signingKeyOrExported(const QString &passSigningKey) -> QString;
   /**
+   * @brief The gpg `-r` argument for one recipient line: a bare mail
+   *        address in gpg's exact form, `<address>`; anything else as
+   *        written.
+   *
+   * gpg reads a bare address as a case-insensitive substring of the user
+   * ID: `bob@example.com` also matches `notbob@example.com`, and once Bob's
+   * key is unusable gpg takes that one without a word. In angle brackets
+   * only that address matches. Lines with their own gpg prefix (`=`, `<`,
+   * `@`, `*`, `+`, `#`, `&`), spaces, or no `@` are left alone.
+   * @param line One recipient line.
+   * @return The argument.
+   */
+  static auto exactRecipientArg(const QString &line) -> QString;
+  /**
+   * @brief The `-r` argument for one recipient line, as this backend's
+   *        encryption hands it to gpg: the probe (probeKeys()) must reach
+   *        what the encryption will. The native backend matches a bare
+   *        address exactly (exactRecipientArg()).
+   * @param line One recipient line.
+   * @return The argument.
+   */
+  virtual auto recipientArgument(const QString &line) const -> QString {
+    return exactRecipientArg(line);
+  }
+  /**
    * @brief List GPG keys.
    * @param keystring Search pattern.
    * @param secret Include secret keys.

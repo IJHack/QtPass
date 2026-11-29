@@ -261,7 +261,8 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
                       pgpg(file)};
   for (auto &r : recipients) {
     args.append("-r");
-    args.append(r);
+    // A bare address as gpg's exact form, not a pattern.
+    args.append(exactRecipientArg(r));
   }
   if (overwrite) {
     args.append("--yes");
@@ -858,7 +859,7 @@ auto ImitatePass::reencryptSingleFile(const QString &fileName,
       "--no-encrypt-to", "--output", pgpg(tempPath)};
   for (const auto &i : recipients) {
     args.append("-r");
-    args.append(i);
+    args.append(exactRecipientArg(i));
   }
   args.append("-");
   result = Executor::executeBlocking(m_settings.gpgExecutable, args,

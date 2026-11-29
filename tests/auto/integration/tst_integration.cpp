@@ -310,6 +310,7 @@ private Q_SLOTS:
 
   // ImitatePass backend
   void imitatePass_insertAndShow();
+  void imitatePass_addressLineMatchesOnlyThatAddress();
   void imitatePass_insertAndGrep();
   void imitatePass_grepSkipsUndecryptableFiles();
   void imitatePass_insertMoveAndShow();
@@ -393,7 +394,10 @@ void tst_integration::initTestCase() {
     QVERIFY2(
         agentConf.write(agentPayload) == agentPayload.size(),
         qPrintable("Cannot write gpg-agent.conf: " + agentConf.errorString()));
-    const QByteArray gpgPayload = "pinentry-mode loopback\nbatch\nno-tty\n";
+    // auto-key-locate local: a recipient the keyring lacks is not looked up
+    // on the network (WKD, keyservers), which offline takes tens of seconds.
+    const QByteArray gpgPayload =
+        "pinentry-mode loopback\nbatch\nno-tty\nauto-key-locate local\n";
     QFile gpgConf(QDir::cleanPath(m_gnupgHome.path() + "/gpg.conf"));
     QVERIFY2(gpgConf.open(QIODevice::WriteOnly | QIODevice::Text),
              qPrintable("Cannot open gpg.conf: " + gpgConf.errorString()));
@@ -521,6 +525,42 @@ void tst_integration::imitatePass_insertAndShow() {
            "decrypted output should contain password");
   QVERIFY2(decrypted.contains("testuser"),
            "decrypted output should contain user");
+}
+
+/**
+ * @brief With real gpg: an address line encrypts only to a key with exactly
+ *        that address. "test2@localhost" used to match the key of
+ *        "qtpass-test2@localhost" as a substring and encrypt to it; now
+ *        nothing is encrypted, while the full address still works (scan
+ *        finding ANT-2026-989BJN2S).
+ */
+void tst_integration::imitatePass_addressLineMatchesOnlyThatAddress() {
+  QTemporaryDir storeDir;
+  ImitatePass pass;
+  INIT_IMITATE_STORE_OR_FAIL(storeDir, pass);
+  const auto writeList = [&storeDir](const QByteArray &line) {
+    QFile list(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id")));
+    return list.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+           list.write(line + '\n') > 0;
+  };
+
+  QVERIFY(writeList("test2@localhost"));
+  QSignalSpy failed(&pass, &Pass::insertFailed);
+  QSignalSpy done(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("lookalike"), QStringLiteral("secret\n"), false);
+  QVERIFY2(waitForSignal(failed), "a look-alike address must not encrypt");
+  QCOMPARE(done.count(), 0);
+  QVERIFY(!QFile::exists(
+      QDir(storeDir.path()).filePath(QStringLiteral("lookalike.gpg"))));
+
+  QVERIFY(writeList("qtpass-test2@localhost"));
+  pass.Insert(QStringLiteral("exact"), QStringLiteral("secret\n"), false);
+  QVERIFY2(waitForSignal(done), "the full address still encrypts");
+  const QStringList ids = recipientKeyIds(
+      m_gnupgHome.path(),
+      QDir(storeDir.path()).filePath(QStringLiteral("exact.gpg")));
+  QCOMPARE(ids, QStringList{
+                    encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2)});
 }
 
 void tst_integration::imitatePass_insertAndGrep() {

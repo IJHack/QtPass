@@ -1558,7 +1558,7 @@ auto Pass::probeKeys(const QStringList &recipients, bool inStoreEnvironment)
                    QStringLiteral("--output"),
                    translatePathForWsl(probe, m_settings.gpgExecutable)};
   for (const QString &r : recipients) {
-    args << QStringLiteral("-r") << r;
+    args << QStringLiteral("-r") << recipientArgument(r);
   }
   args << QStringLiteral("--")
        << translatePathForWsl(plain, m_settings.gpgExecutable);
@@ -1587,4 +1587,12 @@ auto Pass::signingKeyOrExported(const QString &passSigningKey) -> QString {
   return QProcessEnvironment::systemEnvironment()
       .value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY"))
       .trimmed();
+}
+
+auto Pass::exactRecipientArg(const QString &line) -> QString {
+  static const QRegularExpression bareAddress(
+      QStringLiteral("^[^=<>@*+#&\\s][^<>@\\s]*@[^<>@\\s]+$"));
+  return bareAddress.match(line).hasMatch()
+             ? QLatin1Char('<') + line + QLatin1Char('>')
+             : line;
 }
