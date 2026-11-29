@@ -210,6 +210,8 @@ void FirstRunWizard::accept() {
     return;
   }
   m_settings.passStore = Util::normalizeFolderPath(store);
+  // A profile's store opens as that profile, with its signing key.
+  QtPassSettings::takeProfileOfStore(m_settings, QtPassSettings::getProfiles());
   QtPassSettings::save(m_settings);
   // Chosen now: a later run (the store lost its list) keeps these choices.
   QtPassSettings::getInstance()->remove(SettingsConstants::firstRunPending);

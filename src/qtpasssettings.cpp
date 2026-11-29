@@ -65,6 +65,58 @@ auto QtPassSettings::activeProfileFlag(std::optional<bool> Profile::*flag)
   return active == profiles.constEnd() ? std::nullopt : (*active).*flag;
 }
 
+namespace {
+/// File names compare the way the platform's file system compares them.
+#ifdef Q_OS_WIN
+constexpr auto kStoreCase = Qt::CaseInsensitive;
+#else
+constexpr auto kStoreCase = Qt::CaseSensitive;
+#endif
+
+/**
+ * @brief A folder as compared with a profile's store: resolved when it
+ *        exists, cleaned otherwise.
+ * @param path A folder.
+ * @return The path to compare.
+ */
+auto comparableFolder(const QString &path) -> QString {
+  const QString real = QFileInfo(path).canonicalFilePath();
+  return real.isEmpty() ? QDir::cleanPath(QDir(path).absolutePath()) : real;
+}
+} // namespace
+
+void QtPassSettings::takeProfileOfStore(AppSettings &settings,
+                                        const Profiles &profiles) {
+  if (settings.passStore.isEmpty()) {
+    return;
+  }
+  const QString store = comparableFolder(settings.passStore);
+  QString inside;
+  int insideLength = -1;
+  for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {
+    if (i.key().isEmpty() || i.value().path.isEmpty()) {
+      continue;
+    }
+    const QString root = comparableFolder(i.value().path);
+    if (store.compare(root, kStoreCase) == 0) {
+      settings.activeProfile = i.key();
+      settings.passSigningKey = i.value().signingKey;
+      return;
+    }
+    // Inside a signed profile's store: its lists are signed with that key.
+    // The deepest such store wins.
+    if (!i.value().signingKey.isEmpty() &&
+        store.startsWith(root + QLatin1Char('/'), kStoreCase) &&
+        root.size() > insideLength) {
+      inside = i.value().signingKey;
+      insideLength = static_cast<int>(root.size());
+    }
+  }
+  if (!inside.isEmpty()) {
+    settings.passSigningKey = inside;
+  }
+}
+
 auto QtPassSettings::loadEffective() -> AppSettings {
   AppSettings s = load();
   const Profiles profiles = getProfiles();

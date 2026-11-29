@@ -182,6 +182,7 @@ private Q_SLOTS:
   void passBackendWarnsOfARepositoryAboveTheStore();
   void signingKeyMustBeAFullFingerprint();
   void activeProfileSigningKeyAppliedOnOk();
+  void okOpensATypedProfileStoreAsThatProfile();
   void okKeepsTheGitPageWhileAFlaggedProfileIsActive();
   void activeProfileFollowsRenameAndDeletion();
   void deleteLeavesTheFormOnTheHighlightedProfile();
@@ -2664,6 +2665,45 @@ void tst_configdialog::newProfileInitialisationFailureIsReported() {
       !QFile::exists(QDir(folder.path()).filePath(QStringLiteral(".gpg-id"))),
       "the .gpg-id written before the failure is taken back, so saving "
       "the profile again retries");
+}
+
+/**
+ * @brief A signed profile's store typed in the store field while an
+ *        unsigned profile is active opens as that profile, with its signing
+ *        key, when Settings is accepted (scan finding ANT-2026-499FI4VU).
+ */
+void tst_configdialog::okOpensATypedProfileStoreAsThatProfile() {
+  const SettingsRestorer restorer;
+  QTemporaryDir lab;
+  QTemporaryDir team;
+  QVERIFY(lab.isValid() && team.isValid());
+  Profiles profiles;
+  Profile labProfile;
+  labProfile.path = lab.path();
+  Profile teamProfile;
+  teamProfile.path = team.path();
+  teamProfile.signingKey =
+      QStringLiteral("ABCDEF0123456789ABCDEF0123456789ABCDEF01");
+  profiles.insert(QStringLiteral("lab"), labProfile);
+  profiles.insert(QStringLiteral("team"), teamProfile);
+  QtPassSettings::setProfiles(profiles);
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passStore = lab.path();
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  }
+
+  ConfigDialog dialog(nullptr);
+  auto *store = dialog.findChild<QLineEdit *>(QStringLiteral("storePath"));
+  QVERIFY(store != nullptr);
+  store->setText(team.path());
+  dialog.accept();
+
+  const AppSettings after = QtPassSettings::load();
+  QCOMPARE(after.activeProfile, QStringLiteral("team"));
+  QCOMPARE(after.passSigningKey, teamProfile.signingKey);
 }
 
 QTEST_MAIN(tst_configdialog)

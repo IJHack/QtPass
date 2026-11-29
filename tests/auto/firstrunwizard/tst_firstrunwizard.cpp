@@ -78,6 +78,7 @@ private slots:
   void aLaterRunKeepsTheSavedChoices();
   void finishCreatesAndInitialisesTheStore();
   void finishLeavesAnExistingStoreAlone();
+  void finishOpensAProfilesStoreAsThatProfile();
   void secretKeysAreEmptyWhenGpgFails();
   void programsPageLooksUpAMovedGpgOnPath();
   void browseButtonFillsTheProgramField();
@@ -1104,6 +1105,46 @@ void tst_firstrunwizard::finishPutsAnExistingStoreUnderGit() {
   const AppSettings saved = QtPassSettings::load();
   QVERIFY2(saved.useGit, "Git is saved as on");
   QCOMPARE(QDir::cleanPath(saved.passStore), QDir::cleanPath(store.path()));
+}
+
+/**
+ * @brief A signed profile's store chosen in the wizard while an unsigned
+ *        profile is active opens as that profile, with its signing key:
+ *        the `.gpg-id` checks stay on (scan finding ANT-2026-499FI4VU).
+ */
+void tst_firstrunwizard::finishOpensAProfilesStoreAsThatProfile() {
+  QTemporaryDir lab;
+  QTemporaryDir team;
+  for (const QTemporaryDir *store : {&lab, &team}) {
+    QFile gpgId(QDir(store->path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(gpgId.open(QIODevice::WriteOnly));
+    gpgId.write("AAAABBBBCCCCDDDD\n");
+  }
+  Profiles profiles;
+  Profile labProfile;
+  labProfile.path = lab.path();
+  Profile teamProfile;
+  teamProfile.path = team.path();
+  teamProfile.signingKey = QStringLiteral("TEAMKEY");
+  profiles.insert(QStringLiteral("lab"), labProfile);
+  profiles.insert(QStringLiteral("team"), teamProfile);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([] { QtPassSettings::setProfiles({}); });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passSigningKey.clear();
+    s.passStore = team.path();
+    QtPassSettings::save(s);
+  }
+
+  FirstRunWizard w;
+  walkToDone(w);
+  w.accept();
+  QCOMPARE(w.result(), int(QDialog::Accepted));
+  const AppSettings after = QtPassSettings::load();
+  QCOMPARE(after.activeProfile, QStringLiteral("team"));
+  QCOMPARE(after.passSigningKey, QStringLiteral("TEAMKEY"));
 }
 
 QTEST_MAIN(tst_firstrunwizard)

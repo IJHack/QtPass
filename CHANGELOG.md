@@ -167,6 +167,13 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- A store folder typed in the first-run wizard or in Settings now opens as
+  the profile it belongs to, with that profile's signing key. It kept the
+  profile that was active before, so a signed profile's store typed under a
+  profile without a signing key was opened with every recipient-list
+  signature check off, and someone who could push to it could add their key
+  to its list unnoticed. A folder inside a signed profile's store takes that
+  profile's signing key (scan finding ANT-2026-499FI4VU).
 - An entry or folder whose name starts with `:` is now handled as part of
   the store. Qt takes such a name for a built-in resource path and left it
   out of the store's path, so QtPass checked the store root's recipient
