@@ -3,6 +3,7 @@
 #include "executor.h"
 #include <QCoreApplication>
 #include <QDir>
+#include <QTimer>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QTextCodec>
 #endif
@@ -10,6 +11,9 @@
 #include <QStringDecoder>
 #endif
 #include <utility>
+#ifdef Q_OS_UNIX
+#include <csignal>
+#endif
 
 #ifdef QT_DEBUG
 #include "debughelper.h"
@@ -410,6 +414,41 @@ auto Executor::environment() const -> QProcessEnvironment {
  *
  * @return  id of the cancelled process or -1 on error
  */
+auto Executor::stopRunning() -> bool {
+  if (!running || m_process.state() == QProcess::NotRunning) {
+    return false;
+  }
+  const qint64 pid = m_process.processId();
+  // With Qt 6.7 or newer each command runs in a session of its own
+  // (detachFromTerminal()), so its children go with it.
+  const auto signalSession = [pid](int signal) {
+#if defined(Q_OS_UNIX) && QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    if (pid > 0) {
+      ::kill(-static_cast<pid_t>(pid), signal);
+    }
+#else
+    Q_UNUSED(signal);
+#endif
+  };
+  // Not blocking: finished() comes through the event loop as for any run,
+  // and the queue moves on from there.
+#ifdef Q_OS_UNIX
+  signalSession(SIGTERM);
+#endif
+  m_process.terminate();
+  QTimer::singleShot(1000, this, [this, pid, signalSession]() {
+    if (m_process.processId() != pid ||
+        m_process.state() == QProcess::NotRunning) {
+      return;
+    }
+#ifdef Q_OS_UNIX
+    signalSession(SIGKILL);
+#endif
+    m_process.kill();
+  });
+  return true;
+}
+
 auto Executor::cancelNext() -> int {
   if (running || m_execQueue.isEmpty()) {
     return -1; // Return -1 to indicate no process was cancelled

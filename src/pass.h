@@ -437,6 +437,12 @@ public:
    * @return true when no command waits or runs.
    */
   [[nodiscard]] auto isIdle() const -> bool { return exec.isIdle(); }
+  /**
+   * @brief Stop the queued command that is running now
+   *        (Executor::stopRunning()); it then ends as a failed run.
+   * @return Whether one was running.
+   */
+  auto stopRunning() -> bool { return exec.stopRunning(); }
 
   /**
    * @brief Whether a Git push of this backend is queued or running.

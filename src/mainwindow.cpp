@@ -159,6 +159,14 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_uiWatchdog.setInterval(UiWatchdogMs);
   connect(&m_uiWatchdog, &QTimer::timeout, this, [this]() {
     showStatusMessage(tr("Operation timed out; re-enabling interface."));
+    // What still runs can be stopped: a store entry built to keep gpg busy
+    // holds up everything queued behind it. No timer stops it by itself, as
+    // a decrypt may be waiting for a passphrase.
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && !pass->isIdle()) {
+      m_stopButton->show();
+      m_stopPoll.start();
+    }
     // Drop any in-flight OTP request so a late finishedShow cannot be mistaken
     // for the answer to it.
     cancelOtpRequest();
@@ -347,6 +355,29 @@ void MainWindow::initStatusBar() {
                      .scaledToHeight(statusBar()->height());
   auto *logoApp = new QLabel(statusBar());
   logoApp->setPixmap(logo);
+  m_stopButton = new QPushButton(tr("Stop"), statusBar());
+  m_stopButton->setObjectName(QStringLiteral("stopButton"));
+  m_stopButton->setToolTip(
+      tr("Stop the gpg, git or pass run that is still going"));
+  m_stopButton->hide();
+  connect(m_stopButton, &QPushButton::clicked, this, [this]() {
+    m_stopButton->hide();
+    m_stopPoll.stop();
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && pass->stopRunning()) {
+      showStatusMessage(tr("Stopping the run that was still going."));
+    }
+  });
+  // Nothing left to stop once the queue is empty.
+  m_stopPoll.setInterval(500);
+  connect(&m_stopPoll, &QTimer::timeout, this, [this]() {
+    Pass *pass = QtPassSettings::getPass();
+    if (pass == nullptr || pass->isIdle()) {
+      m_stopButton->hide();
+      m_stopPoll.stop();
+    }
+  });
+  statusBar()->addPermanentWidget(m_stopButton);
   statusBar()->addPermanentWidget(logoApp);
 }
 
