@@ -247,6 +247,7 @@ auto GpgIdSigner::readOwnFile(const QString &path, qint64 maxBytes) const
 
 auto GpgIdSigner::verify(const QByteArray &contents,
                          const QString &signatureFile) const -> bool {
+  m_refusal.clear();
   if (!enabled()) {
     return true;
   }
@@ -341,26 +342,51 @@ auto GpgIdSigner::verify(const QByteArray &contents,
 
 auto GpgIdSigner::heldByOneKey(const QString &signingFingerprint) const
     -> bool {
-  // --no-options: a list-filter in gpg.conf hides key blocks from the
-  // listing, also with --with-colons, and could hide the second one.
+  // A list-filter in gpg.conf hides key blocks from the listing, also with
+  // --with-colons, and could hide the second one: one given here replaces
+  // it and selects every key. The rest of gpg.conf stays, so the keyrings
+  // listed are those the verification read.
   QString listing;
-  if (run({QStringLiteral("--no-options"), QStringLiteral("--batch"),
-           QStringLiteral("--with-colons"), QStringLiteral("--list-keys"),
-           QStringLiteral("--"), signingFingerprint},
+  if (run({QStringLiteral("--batch"), QStringLiteral("--list-filter"),
+           QStringLiteral("select=key_size>0"), QStringLiteral("--with-colons"),
+           QStringLiteral("--list-keys"), QStringLiteral("--"),
+           signingFingerprint},
           &listing, nullptr, QString()) != 0) {
     qCDebug(lcQtPass) << "Refusing the signature: gpg cannot list the key"
                       << signingFingerprint;
     return false;
   }
-  const QStringList lines = listing.split(QLatin1Char('\n'));
-  const auto blocks =
-      std::count_if(lines.cbegin(), lines.cend(), [](const QString &line) {
-        return line.startsWith(QLatin1String("pub:"));
-      });
-  if (blocks != 1) {
-    qCDebug(lcQtPass) << "Refusing the signature:" << blocks
+  // Each block by its first user ID, or its key ID when it has none.
+  QStringList holders;
+  bool named = true;
+  for (const QString &line : listing.split(QLatin1Char('\n'))) {
+    const QStringList field = line.split(QLatin1Char(':'));
+    if (field.value(0) == QLatin1String("pub")) {
+      holders << field.value(4);
+      named = false;
+    } else if (field.value(0) == QLatin1String("uid") && !named &&
+               !holders.isEmpty()) {
+      holders.last() = QStringLiteral("%1 (%2)").arg(
+          Util::displayable(field.value(9)), holders.last());
+      named = true;
+    }
+  }
+  if (holders.size() != 1) {
+    qCDebug(lcQtPass) << "Refusing the signature:" << holders.size()
                       << "key blocks hold the signing key"
                       << signingFingerprint;
+    if (holders.size() > 1) {
+      m_refusal =
+          QCoreApplication::translate(
+              "GpgIdSigner",
+              "The signing key %1 is held by more than one key: %2. "
+              "gpg may judge a signature by any of them, so no "
+              "signed recipient list is accepted. A key that holds "
+              "someone else's signing key as a subkey was made to "
+              "do so: look at it, and delete it if you did not "
+              "expect it.")
+              .arg(signingFingerprint, holders.join(QStringLiteral(", ")));
+    }
     return false;
   }
   return true;

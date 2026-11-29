@@ -486,12 +486,26 @@ void tst_gpgidsigner::verifyRefusesASigningKeyTwoBlocksHold() {
   const Call listed = gpg.calls.last();
   QVERIFY(listed.args.contains(QStringLiteral("--list-keys")));
   QCOMPARE(listed.args.last(), kFpr);
-  // Without gpg.conf: a list-filter there could hide the second block.
-  QCOMPARE(listed.args.first(), QStringLiteral("--no-options"));
+  // A list-filter of its own, selecting every key: one in gpg.conf could
+  // hide the second block. gpg.conf itself stays, for its keyrings.
+  const int filter = listed.args.indexOf(QStringLiteral("--list-filter"));
+  QVERIFY(filter >= 0);
+  QCOMPARE(listed.args.value(filter + 1), QStringLiteral("select=key_size>0"));
+  QVERIFY(!listed.args.contains(QStringLiteral("--no-options")));
+  QVERIFY(signer.refusal().isEmpty());
 
-  gpg.listing +=
-      QStringLiteral("pub:u:255:22:FEDCBA0987654321:1:::u:::scESC:\n");
+  gpg.listing =
+      QStringLiteral("pub:u:255:22:1234567890ABCDEF:1:::u:::scESC:\n"
+                     "uid:u::::1::H::Owner <owner@example.invalid>:\n"
+                     "pub:u:255:22:FEDCBA0987654321:1:::u:::scESC:\n"
+                     "uid:u::::1::H::Thief <thief@example.invalid>:\n");
   QVERIFY2(!signer.verify(kGpgId, sigPath()), "two blocks: refused");
+  // The refusal names both holders and what to do.
+  QVERIFY2(signer.refusal().contains(QStringLiteral("Owner")) &&
+               signer.refusal().contains(QStringLiteral("Thief")) &&
+               signer.refusal().contains(QStringLiteral("FEDCBA0987654321")) &&
+               signer.refusal().contains(QStringLiteral("delete it")),
+           qPrintable(signer.refusal()));
   gpg.listing.clear();
   QVERIFY2(!signer.verify(kGpgId, sigPath()), "no block listed: refused");
 }

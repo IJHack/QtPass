@@ -108,6 +108,13 @@ public:
    * @return The list from the constructor.
    */
   auto keys() const -> const QStringList & { return m_keys; }
+  /**
+   * @brief Why the last verify() refused a signature gpg called good, for
+   *        the user: the signing key held by more than one key block, with
+   *        their names and what to do. Empty for any other outcome.
+   * @return The explanation, translated.
+   */
+  auto refusal() const -> QString { return m_refusal; }
 
   /**
    * @brief Whether gpg has the secret key that sign() will use, i.e. the
@@ -206,6 +213,8 @@ private:
    * any of them verifies.
    */
   QStringList m_keys;
+  /// See refusal(); set by the last verify().
+  mutable QString m_refusal;
   /**
    * @brief Read a list or signature of the store: under m_storeRoot when
    *        set (see setStoreRoot()).

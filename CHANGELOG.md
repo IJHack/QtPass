@@ -172,8 +172,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   the signing key and reports a revocation only for that one, so someone
   holding a revoked signing key's secret could bind it as a subkey of their
   own key and have gpg call a list they signed good. Such a signature is now
-  refused, as a recipient line held by more than one key already is (scan
-  finding ANT-2026-51HP7K09).
+  refused, as a recipient line held by more than one key already is, and the
+  message names both keys. Lost convenience: binding a key as a subkey needs
+  only its public part, so anyone whose key update you import can make every
+  signed list be refused this way; delete the key that claims your signing
+  key to undo it (scan finding ANT-2026-51HP7K09).
 - A mail address in a recipient list now encrypts only to a key with exactly
   that address. gpg reads a bare address as part of a user ID, so
   `bob@example.com` also matched a key for `notbob@example.com`, and once
