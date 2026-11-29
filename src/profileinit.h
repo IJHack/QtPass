@@ -57,7 +57,9 @@ public:
    * backend, i.e. the profile has to be the active store; @p note says so.
    * @param dir Directory to initialise; created if missing.
    * @param users Key list; only entries with enabled == true are written.
-   * @param s Settings for the gpg/git executables and the signing key.
+   * @param settings Settings for the gpg/git executables and the signing
+   *        key; with no signing key set, one exported for pass counts
+   *        (GpgIdSigner::settingOrExported()).
    * @param useGit Whether to create a repository and commit the file.
    * @param note Receives a translated message for the user (empty on a quiet
    *             success): the error, or the warning about existing entries.
@@ -65,8 +67,8 @@ public:
    *         place.
    */
   static auto initialise(const QString &dir, const QList<UserInfo> &users,
-                         const AppSettings &s, bool useGit, QString *note)
-      -> bool;
+                         const AppSettings &settings, bool useGit,
+                         QString *note) -> bool;
 
   /**
    * @brief Put an existing store under Git: `git init`, stage the `.gpg`

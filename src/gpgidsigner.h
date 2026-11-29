@@ -84,6 +84,20 @@ public:
   static auto keysFromSetting(const QString &passSigningKey) -> QStringList;
 
   /**
+   * @brief The signing key to use: the setting, or with none set, the
+   *        PASSWORD_STORE_SIGNING_KEY exported for pass.
+   *
+   * pass checks `.gpg-id.sig` against that variable. QtPass removed it from
+   * the environment of every pass it ran whenever its own setting was
+   * empty, and checked nothing itself: a list someone appended their key to
+   * was used without a word. An exported key now counts as the setting.
+   * @param passSigningKey The setting.
+   * @return The setting when it names a key, else the exported variable;
+   *         empty when neither does.
+   */
+  static auto settingOrExported(const QString &passSigningKey) -> QString;
+
+  /**
    * @brief Whether any signing key is configured at all.
    * @return true when sign() will do something.
    */

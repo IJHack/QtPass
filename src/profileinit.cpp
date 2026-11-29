@@ -163,8 +163,11 @@ auto ProfileInit::needsInit(const QString &path) -> bool {
 }
 
 auto ProfileInit::initialise(const QString &dir, const QList<UserInfo> &users,
-                             const AppSettings &s, bool useGit, QString *note)
-    -> bool {
+                             const AppSettings &settings, bool useGit,
+                             QString *note) -> bool {
+  // A key exported for pass counts when none is set, as in Pass::init().
+  AppSettings s = settings;
+  s.passSigningKey = GpgIdSigner::settingOrExported(s.passSigningKey);
   QString scratch;
   QString &out = note != nullptr ? *note : scratch;
   out.clear();

@@ -151,6 +151,8 @@ It is only needed if you want to create **detached signatures** for your `.gpg-i
 
 Common mistake: Putting your GPG key ID here will cause "Signature does not exist" errors when saving passwords. Leave it empty unless you specifically need signature verification.
 
+If you exported `PASSWORD_STORE_SIGNING_KEY` for `pass`, QtPass uses that key whenever the field is empty, for the `pass` backend and for its own checks, as `pass` does on the command line. You cannot turn signature checks off in QtPass while the variable is exported: unset it, or start QtPass without it, if you need to.
+
 ### How do I import someone else's GPG key?
 
 Open the **Users** dialog (the _Users_ button in the toolbar) and click **Import key**. You can:

@@ -10,6 +10,7 @@
 #include "util.h"
 #include <QCoreApplication>
 #include <QFile>
+#include <QProcessEnvironment>
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <algorithm>
@@ -38,6 +39,16 @@ auto GpgIdSigner::keysFromSetting(const QString &passSigningKey)
     key = key.toUpper();
   }
   return keys;
+}
+
+auto GpgIdSigner::settingOrExported(const QString &passSigningKey) -> QString {
+  const QString own = passSigningKey.trimmed();
+  if (!own.isEmpty()) {
+    return own;
+  }
+  return QProcessEnvironment::systemEnvironment()
+      .value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY"))
+      .trimmed();
 }
 
 auto GpgIdSigner::run(const QStringList &args, QString *out, QString *err,

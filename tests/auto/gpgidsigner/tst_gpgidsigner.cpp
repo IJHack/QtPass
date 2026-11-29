@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Anne Jan Brouwer
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QFile>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QtTest>
 #include <optional>
@@ -106,6 +107,7 @@ class tst_gpgidsigner : public QObject {
 
 private slots:
   void keysFromSettingSplitsOnSpaces();
+  void anExportedKeyCountsWhenNoneIsSet();
   void noKeysMeansNothingToSignAndVerifyPasses();
   void haveSecretKeyReadsTheKeyRecords();
   void haveSecretKeyFailsOnGpgError();
@@ -772,6 +774,30 @@ void tst_gpgidsigner::withAStoreRootNoFolderLinkIsFollowed() {
   QVERIFY(!signer.verify(kGpgId, gpgId + QStringLiteral(".sig")));
   QCOMPARE(gpg.calls.size(), 1);
 #endif
+}
+
+/**
+ * @brief The setting wins; with none set, the key exported for pass counts;
+ *        with neither, none (scan finding ANT-2026-3RLKFIL7).
+ */
+void tst_gpgidsigner::anExportedKeyCountsWhenNoneIsSet() {
+  // PASSWORD_STORE_SIGNING_KEY as exported for pass, put back after.
+  const QByteArray was = qgetenv("PASSWORD_STORE_SIGNING_KEY");
+  const bool had = qEnvironmentVariableIsSet("PASSWORD_STORE_SIGNING_KEY");
+  const auto restore = qScopeGuard([was, had] {
+    if (had) {
+      qputenv("PASSWORD_STORE_SIGNING_KEY", was);
+    } else {
+      qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+    }
+  });
+  qputenv("PASSWORD_STORE_SIGNING_KEY", " EXPORTEDKEY ");
+  QCOMPARE(GpgIdSigner::settingOrExported(QStringLiteral("OWNKEY")),
+           QStringLiteral("OWNKEY"));
+  QCOMPARE(GpgIdSigner::settingOrExported(QStringLiteral("  ")),
+           QStringLiteral("EXPORTEDKEY"));
+  qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+  QVERIFY(GpgIdSigner::settingOrExported(QString()).isEmpty());
 }
 
 QTEST_MAIN(tst_gpgidsigner)

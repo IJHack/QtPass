@@ -170,6 +170,11 @@ void Pass::beforeExecute(PROCESS /*id*/) {}
 
 void Pass::init(const AppSettings &settings) {
   m_settings = settings;
+  // A key exported for pass counts when none is set here: pass checks the
+  // list against it, and so do QtPass's own checks. Dropping it turned every
+  // check off.
+  m_settings.passSigningKey =
+      GpgIdSigner::settingOrExported(m_settings.passSigningKey);
 #ifdef __APPLE__
   // If it exists, prepend gpgtools to PATH
   if (QFile(QStringLiteral("/usr/local/MacGPG2/bin")).exists())
