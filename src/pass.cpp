@@ -689,6 +689,18 @@ auto Pass::entryReaders(const QString &path) -> QStringList {
   return ids;
 }
 
+auto Pass::exactRecipientArg(const QString &line) -> QString {
+  static const QRegularExpression bareAddress(
+      QStringLiteral("^[^=<>@*+#&\\s][^<>@\\s]*@[^<>@\\s]+$"));
+  return bareAddress.match(line).hasMatch()
+             ? QLatin1Char('<') + line + QLatin1Char('>')
+             : line;
+}
+
+auto Pass::recipientArgument(const QString &line) const -> QString {
+  return exactRecipientArg(line);
+}
+
 auto Pass::encryptionReaches(const QStringList &recipients)
     -> std::optional<QStringList> {
   if (recipients.isEmpty()) {
@@ -714,7 +726,7 @@ auto Pass::encryptionReaches(const QStringList &recipients)
                    probe,
                    QStringLiteral("--encrypt")};
   for (const QString &recipient : recipients) {
-    args << QStringLiteral("-r") << recipient;
+    args << QStringLiteral("-r") << recipientArgument(recipient);
   }
   if (Executor::executeBlocking(gpg, args, QStringLiteral("probe")) != 0) {
     return std::nullopt;

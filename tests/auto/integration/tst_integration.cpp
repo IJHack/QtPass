@@ -391,6 +391,7 @@ private Q_SLOTS:
   // ImitatePass backend
   void imitatePass_insertAndShow();
   void imitatePass_addressLineMatchesOnlyThatAddress();
+  void imitatePass_usersDialogTicksNoLookAlike();
   void imitatePass_insertAndGrep();
   void imitatePass_grepSkipsUndecryptableFiles();
   void imitatePass_insertMoveAndShow();
@@ -656,6 +657,38 @@ void tst_integration::imitatePass_addressLineMatchesOnlyThatAddress() {
       QDir(storeDir.path()).filePath(QStringLiteral("exact.gpg")));
   QCOMPARE(ids, QStringList{
                     encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2)});
+}
+
+/**
+ * @brief With real gpg: the Users dialog ticks no key for an address line
+ *        that only a look-alike's user ID contains. "test2@localhost" used
+ *        to reach the key of "qtpass-test2@localhost" through the probe and
+ *        tick it, and OK wrote that key into the list (Henk on #2401, scan
+ *        finding ANT-2026-989BJN2S).
+ */
+void tst_integration::imitatePass_usersDialogTicksNoLookAlike() {
+  QTemporaryDir storeDir;
+  ImitatePass pass;
+  INIT_IMITATE_STORE_OR_FAIL(storeDir, pass);
+  {
+    QFile list(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    QVERIFY(list.write("test2@localhost\n") > 0);
+  }
+  const AppSettings s = QtPassSettings::load();
+  UsersDialog dialog(&pass, s, storeDir.path());
+  auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+  QVERIFY(list != nullptr);
+  bool seen = false;
+  for (int i = 0; i < list->count(); ++i) {
+    QListWidgetItem *item = list->item(i);
+    if (item->text().contains(QStringLiteral("qtpass-test2@localhost"))) {
+      seen = true;
+      QVERIFY2(item->checkState() == Qt::Unchecked,
+               "a look-alike's key must not be ticked");
+    }
+  }
+  QVERIFY2(seen, "the second test key is listed");
 }
 
 void tst_integration::imitatePass_insertAndGrep() {

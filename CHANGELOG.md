@@ -173,10 +173,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   Bob's key had expired or was missing, the entry was encrypted to that
   other key without a word; a signed list did not help, as it signs the
   address. The native backend now hands an address to gpg in angle brackets,
-  gpg's exact form. Lost convenience: a line that relied on matching part of
-  an address matches nothing; write the whole address or the key's
-  fingerprint. The pass backend passes the lines to gpg itself and is
-  unchanged (scan finding ANT-2026-989BJN2S).
+  gpg's exact form, and the Users dialog ticks keys by the same rule, so it
+  no longer ticks such a key and writes it into the list. Lost convenience:
+  a line that relied on matching part of an address matches nothing; write
+  the whole address or the key's fingerprint. The pass backend passes the
+  lines to gpg itself and is unchanged (scan finding ANT-2026-989BJN2S).
 - A signing key exported for pass in `PASSWORD_STORE_SIGNING_KEY` now counts
   when no signing key is set in QtPass. QtPass removed the variable from the
   environment of every pass it ran whenever its own field was empty, which
