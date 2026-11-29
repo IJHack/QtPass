@@ -1202,20 +1202,30 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
     QSKIP("gpg is not installed");
   }
   // The victim's own public key, with one certification by an unknown key
-  // whose hashed revocable subpacket is one byte short.
-  const QString block = QStringLiteral(
-      "-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
-      "\n"
-      "xjMEawyFRhYJKwYBBAHaRw8BAQdAJUf3+lugWMSlcXUp8U3alZQ3oT41cAU9hBn3\n"
-      "/WPU/LjNH1ZpY3RpbSA8dmljdGltQGV4YW1wbGUuaW52YWxpZD7CYAQQFggACAEH\n"
-      "BQJlU/EAAAoJEBEiM0RVZneIEjQBAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB\n"
-      "AQEBAQEBAQABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAcKvBBMWCgBX\n"
-      "FiEEo6cVmacR1BqWDeL2Q8/YVJ0Bi34FAmsMhUYbFIAAAAAABAAObWFudTIsMi41\n"
-      "KzEuMTIsMiwyAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEEPP2FSd\n"
-      "AYt+dSwBAPtelKFQ4kKB3S3Rv8Gc7cuAg5Pglwtm6Dd2FU/cLEgfAQClcj19fS/C\n"
-      "+OxX4cKVQ143liPE4I4jWtTNpFLIQsz9Bg==\n"
-      "=vp0Y\n"
-      "-----END PGP PUBLIC KEY BLOCK-----\n");
+  // whose hashed revocable subpacket is one byte short. Test data, not a
+  // secret: the base64 lines only look like tokens to gitleaks.
+  const QString block =
+      QStringLiteral("-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
+                     "\n"
+                     "xjMEawyFRhYJKwYBBAHaRw8BAQdAJUf3+"
+                     "lugWMSlcXUp8U3alZQ3oT41cAU9hBn3\n" // gitleaks:allow
+                     "/WPU/"
+                     "LjNH1ZpY3RpbSA8dmljdGltQGV4YW1wbGUuaW52YWxpZD7CYAQQFggACA"
+                     "EH\n" // gitleaks:allow
+                     "BQJlU/"
+                     "EAAAoJEBEiM0RVZneIEjQBAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+                     "B\n" // gitleaks:allow
+                     "AQEBAQEBAQABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAcKvB"
+                     "BMWCgBX\n" // gitleaks:allow
+                     "FiEEo6cVmacR1BqWDeL2Q8/"
+                     "YVJ0Bi34FAmsMhUYbFIAAAAAABAAObWFudTIsMi41\n" // gitleaks:allow
+                     "KzEuMTIsMiwyAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJE"
+                     "EPP2FSd\n" // gitleaks:allow
+                     "AYt+dSwBAPtelKFQ4kKB3S3Rv8Gc7cuAg5Pglwtm6Dd2FU/"
+                     "cLEgfAQClcj19fS/C\n"                    // gitleaks:allow
+                     "+OxX4cKVQ143liPE4I4jWtTNpFLIQsz9Bg==\n" // gitleaks:allow
+                     "=vp0Y\n"
+                     "-----END PGP PUBLIC KEY BLOCK-----\n");
   QTemporaryDir home;
   QVERIFY(home.isValid());
   const QByteArray was = qgetenv("GNUPGHOME");
