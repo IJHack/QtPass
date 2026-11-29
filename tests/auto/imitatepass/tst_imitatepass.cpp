@@ -137,6 +137,8 @@ private Q_SLOTS:
   void aFingerprintHeldByTwoKeysIsNotEncryptedTo();
   void aKeyringThatCannotBeListedRefusesTheSave();
   void theSaveChecksTheKeyringItEncryptsWith();
+  void reencryptChecksReadersInAnyLanguage();
+  void reencryptTakesARotatedSubkeyForTheSameReader();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -804,6 +806,114 @@ void tst_imitatepass::theSaveChecksTheKeyringItEncryptsWith() {
   QVERIFY2(critical.first().at(1).toString().contains(
                QStringLiteral("held by more than one key")),
            qPrintable(critical.first().at(1).toString()));
+#endif
+}
+
+/// A fake gpg whose "ciphertext" lists its recipients: an encryption writes
+/// its -r arguments, a --list-only answers with ENC_TO status lines and
+/// French messages on stderr. --list-keys prints @p listing.
+static QString writeListingGpg(const QString &dir, const QString &logPath,
+                               const QString &listing) {
+  const QString script = QDir(dir).filePath(QStringLiteral("listing-gpg.sh"));
+  QFile f(script);
+  if (!f.open(QIODevice::WriteOnly | QIODevice::Text))
+    return {};
+  QTextStream out(&f);
+  out << "#!/bin/sh\n"
+      << "printf '%s\\n' \"$*\" >> '" << logPath << "'\n"
+      << "out=''; recips=''; prev=''; last=''\n"
+      << "for x in \"$@\"; do\n"
+      << "  [ \"$prev\" = '--output' ] && out=\"$x\"\n"
+      << "  [ \"$prev\" = '-r' ] && recips=\"$recips $x\"\n"
+      << "  prev=\"$x\"; last=\"$x\"\n"
+      << "done\n"
+      << "case \"$*\" in\n"
+      << "  *--list-keys*) printf '" << listing << "';;\n"
+      << "  *--list-only*) for id in $(cat \"$last\"); do "
+         "echo \"[GNUPG:] ENC_TO $id 1 0\"; "
+         "echo \"gpg: la clef publique est $id\" >&2; done;;\n"
+      << "  *' -d '*|*' -d') printf 'plaintext\\n';;\n"
+      << "  *-eq*) cat >/dev/null; echo \"$recips\" > \"$out\";;\n"
+      << "esac\nexit 0\n";
+  out.flush();
+  f.close();
+  if (!QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                         QFile::ExeOwner))
+    return {};
+  return script;
+}
+
+/**
+ * @brief Who reads an entry is taken from gpg's status lines, not from its
+ *        messages, which a French locale words differently: a planted copy
+ *        is still left and named (Henk on #2387, scan finding
+ *        ANT-2026-SEN4VBBB).
+ */
+void tst_imitatepass::reencryptChecksReadersInAnyLanguage() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString gpg = writeListingGpg(storeDir.path(), logPath, QString());
+  QVERIFY(!gpg.isEmpty());
+  {
+    QFile list(QDir(storeDir.path()).filePath(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("AAAAAAAAAAAAAAAA\nBBBBBBBBBBBBBBBB\n") > 0);
+    QFile entry(QDir(storeDir.path()).filePath("planted.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+    QVERIFY(entry.write("AAAAAAAAAAAAAAAA\n") > 0);
+  }
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), gpg));
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(storeDir.path());
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(),
+           QStringList{QDir(storeDir.path()).filePath("planted.gpg")});
+#endif
+}
+
+/**
+ * @brief An entry encrypted to a key's old encryption subkey, whose list now
+ *        reaches the new one, has no new reader: readers are compared by
+ *        primary key (Henk on #2387, scan finding ANT-2026-SEN4VBBB).
+ */
+void tst_imitatepass::reencryptTakesARotatedSubkeyForTheSameReader() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  // Key A with an old and a new encryption subkey; the list names the new
+  // one (as gpg would pick it), the entry the old one.
+  const QString listing =
+      QStringLiteral("pub:u:255:22:AAAAAAAAAAAAAAAA:1:::u::::\\n"
+                     "fpr:::::::::AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:\\n"
+                     "sub:u:255:18:1111111111111111:1::::::e:\\n"
+                     "sub:u:255:18:2222222222222222:1::::::e:\\n");
+  const QString gpg = writeListingGpg(storeDir.path(), logPath, listing);
+  QVERIFY(!gpg.isEmpty());
+  {
+    QFile list(QDir(storeDir.path()).filePath(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("2222222222222222\n") > 0);
+    QFile entry(QDir(storeDir.path()).filePath("old.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+    QVERIFY(entry.write("1111111111111111\n") > 0);
+  }
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), gpg));
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(storeDir.path());
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCOMPARE(unexpected.count(), 0);
 #endif
 }
 

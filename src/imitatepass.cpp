@@ -1011,6 +1011,78 @@ auto ImitatePass::createBackupCommit() -> bool {
  * @param dir - Root directory to scan recursively for `.gpg` files.
  * @return void
  */
+auto ImitatePass::recipientIdsOf(const QString &file) -> QStringList {
+  QString status;
+  if (Executor::executeBlocking(
+          m_settings.gpgExecutable,
+          {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
+           QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
+           QStringLiteral("--max-output"), QStringLiteral("1"),
+           QStringLiteral("--status-fd=1"),
+           QStringLiteral("--keyid-format=long"), QStringLiteral("--"),
+           pgpg(file)},
+          QString(), &status) != 0) {
+    return {};
+  }
+  static const QRegularExpression encTo(
+      QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
+  QStringList ids;
+  for (const QString &line :
+       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+    const QRegularExpressionMatch match = encTo.match(line);
+    if (match.hasMatch()) {
+      ids << match.captured(1).toUpper();
+    }
+  }
+  return ids;
+}
+
+auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
+                                QHash<QString, QString> &primaries)
+    -> QSet<QString> {
+  if (primaries.isEmpty()) {
+    QString out;
+    if (Executor::executeBlocking(m_settings.gpgExecutable,
+                                  {QStringLiteral("--batch"),
+                                   QStringLiteral("--no-tty"),
+                                   QStringLiteral("--with-colons"),
+                                   QStringLiteral("--fixed-list-mode"),
+                                   QStringLiteral("--with-fingerprint"),
+                                   QStringLiteral("--list-keys")},
+                                  &out) == 0) {
+      QString primary;
+      QStringList pending;
+      bool inPrimary = false;
+      for (const QString &line : out.split(Util::newLinesRegex())) {
+        const QStringList f = line.split(QLatin1Char(':'));
+        const QString type = f.value(0);
+        if (type == QLatin1String("pub")) {
+          inPrimary = true;
+          primary.clear();
+          pending = {f.value(4).toUpper()};
+        } else if (type == QLatin1String("sub")) {
+          inPrimary = false;
+          pending << f.value(4).toUpper();
+        } else if (type == QLatin1String("fpr") && inPrimary &&
+                   primary.isEmpty()) {
+          primary = f.value(9).toUpper();
+        }
+        if (!primary.isEmpty()) {
+          for (const QString &id : std::as_const(pending)) {
+            primaries.insert(id, primary);
+          }
+          pending.clear();
+        }
+      }
+    }
+  }
+  QSet<QString> keys;
+  for (const QString &id : ids) {
+    keys.insert(primaries.value(id, id));
+  }
+  return keys;
+}
+
 auto ImitatePass::probeKeys(const QStringList &recipients) -> QSet<QString> {
   QSet<QString> keys;
   if (recipients.isEmpty()) {
@@ -1040,8 +1112,8 @@ auto ImitatePass::probeKeys(const QStringList &recipients) -> QSet<QString> {
                                 QStringLiteral("probe")) != 0) {
     return keys;
   }
-  for (const QString &id : getKeysFromFile(probe)) {
-    keys.insert(id.toUpper());
+  for (const QString &id : recipientIdsOf(probe)) {
+    keys.insert(id);
   }
   return keys;
 }
@@ -1116,6 +1188,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
   QSet<QString> now;
   QSet<QString> before;
   QStringList unexpected;
+  QHash<QString, QString> primaries;
   for (const QString &folder : std::as_const(unreadable)) {
     failCount++;
     emit critical(tr("Re-encryption failed"),
@@ -1163,15 +1236,19 @@ void ImitatePass::reencryptPath(const QString &dir) {
         [&cleaned](const QString &path) {
           return cleaned == path || cleaned.startsWith(path + QLatin1Char('/'));
         });
-    if (!actualKeys.isEmpty() && !trusted) {
-      QSet<QString> readers;
-      for (const QString &id : std::as_const(actualKeys)) {
-        readers.insert(id.toUpper());
-      }
-      QSet<QString> gaining = now;
+    // The entry's recipients from gpg's status lines, not its translated
+    // messages, and every key by its primary, so a rotated subkey is the
+    // same reader.
+    const QStringList readerIds =
+        trusted ? QStringList() : recipientIdsOf(fileName);
+    if (!readerIds.isEmpty()) {
+      const QSet<QString> readers = primaryKeysOf(
+          QSet<QString>(readerIds.cbegin(), readerIds.cend()), primaries);
+      const QSet<QString> nowKeys = primaryKeysOf(now, primaries);
+      QSet<QString> gaining = nowKeys;
       gaining.subtract(readers);
-      QSet<QString> added = now;
-      added.subtract(before);
+      QSet<QString> added = nowKeys;
+      added.subtract(primaryKeysOf(before, primaries));
       gaining.subtract(added);
       // A list the probe cannot read gives no answer: left for the user.
       if (now.isEmpty() || !gaining.isEmpty()) {

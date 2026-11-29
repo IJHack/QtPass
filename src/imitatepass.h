@@ -367,6 +367,24 @@ private:
    *         say.
    */
   auto probeKeys(const QStringList &recipients) -> QSet<QString>;
+  /**
+   * @brief The long key IDs @p file is encrypted to, from gpg's status lines
+   *        (ENC_TO), which read the same in every language, unlike its
+   *        messages.
+   * @param file An entry or probe.
+   * @return The IDs in upper case; empty when gpg could not tell.
+   */
+  auto recipientIdsOf(const QString &file) -> QStringList;
+  /**
+   * @brief Each ID's primary key fingerprint, from one listing of the
+   *        keyring per run (@p primaries, filled on first use), so a key
+   *        that rotated its encryption subkey is still the same reader.
+   * @param ids Key or subkey IDs.
+   * @param primaries The listing, ID to primary fingerprint.
+   * @return The primaries; an ID the keyring does not know stays itself.
+   */
+  auto primaryKeysOf(const QSet<QString> &ids,
+                     QHash<QString, QString> &primaries) -> QSet<QString>;
   /// The list Init() replaced and its file, for the run it starts: whom the
   /// change added gains every entry, as adding someone means.
   QStringList m_previousRecipients;
