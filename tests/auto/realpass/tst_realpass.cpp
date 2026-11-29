@@ -2980,6 +2980,18 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
       pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
                                  QDir(store).filePath("team")),
       QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Renaming team/ re-encrypts the folder itself: the planted copy in it
+  // would gain B under team/'s own list, which moves along.
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("team"),
+                                 QDir(store).filePath("team2")),
+      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // An entry whose recipients gpg cannot list is asked about.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/odd")));
+  QVERIFY(write(QStringLiteral("odd/.gpg-id"), a));
+  QVERIFY(write(QStringLiteral("odd/blank.gpg"), QString()));
+  QCOMPARE(pass.entriesInitWouldWiden(QStringLiteral("odd"), {ua}),
+           QStringList{QDir(store).filePath(QStringLiteral("odd/blank.gpg"))});
   // Renaming an entry in place re-encrypts no folder.
   QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
                                      QDir(store).filePath("renamed"))

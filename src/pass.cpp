@@ -666,7 +666,8 @@ auto Pass::entryReaders(const QString &path) -> QStringList {
            QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
            QStringLiteral("--max-output"), QStringLiteral("1"),
            QStringLiteral("--status-fd=1"),
-           QStringLiteral("--keyid-format=long"), QStringLiteral("--"), path},
+           QStringLiteral("--keyid-format=long"), QStringLiteral("--"),
+           Executor::translatePathForWsl(path, m_settings.gpgExecutable)},
           QString(), &status) != 0) {
     return {};
   }

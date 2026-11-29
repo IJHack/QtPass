@@ -590,10 +590,9 @@ void UsersDialog::accept() {
   if (m_initOnAccept) {
     // The pass backend re-encrypts every entry itself: asked first when one
     // would gain a reader it does not have.
-    const QStringList widened =
-        m_pass->entriesInitWouldWiden(m_dir, m_userList);
-    if (!widened.isEmpty() &&
-        !PlainMessageBox::askToGiveNewReaders(this, m_passStore, widened)) {
+    if (!PlainMessageBox::confirmPassRun(this, m_passStore, [this] {
+          return m_pass->entriesInitWouldWiden(m_dir, m_userList);
+        })) {
       return;
     }
     if (m_listRead) {

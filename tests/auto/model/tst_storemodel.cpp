@@ -2,11 +2,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <memory>
 
+#include <QAbstractButton>
+#include <QApplication>
 #include <QDataStream>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFileSystemModel>
+#include <QMessageBox>
 #include <QMimeData>
+#include <QTimer>
 #include <QtTest>
 
 #include "../../../src/pass.h"
@@ -41,6 +45,7 @@ private Q_SLOTS:
   void dropIgnoreActionAcceptsWithoutCallingTheBackend();
   void dropFileOntoFolderMovesItIntoTheFolder();
   void dropFileOntoFolderWithCopyActionCopies();
+  void dropAsksBeforeAPassRunGivesEntriesNewReaders();
   void dropFolderOntoFolderNestsIt();
   void lessThan();
   void lessThanDirsFirst();
@@ -589,6 +594,51 @@ void tst_storemodel::dropFileOntoFolderMovesItIntoTheFolder() {
   QCOMPARE(pass.ops.first().src, QDir::cleanPath(fx.filePath));
   QCOMPARE(pass.ops.first().dest, QDir::cleanPath(fx.folderPath));
   QVERIFY2(!pass.ops.first().force, "dropping into a folder never forces");
+}
+
+/**
+ * @brief A drop that the pass backend says would give an entry already in
+ *        the destination a new reader asks first: No moves nothing, Yes
+ *        moves (scan finding ANT-2026-SEN4VBBB).
+ */
+void tst_storemodel::dropAsksBeforeAPassRunGivesEntriesNewReaders() {
+  class WideningPass : public RecordingPass {
+  public:
+    auto entriesMoveWouldWiden(const QString &, const QString &)
+        -> QStringList override {
+      return {planted};
+    }
+    QString planted;
+  };
+  DropFixture fx;
+  WideningPass pass;
+  pass.planted = fx.folderPath + QStringLiteral("/planted.gpg");
+  fx.sm.setPass(&pass);
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  int asked = 0;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    ++asked;
+    box->button(answer)->click();
+  });
+  poker.start();
+  auto mime = makeMimeData(StoreDragItem::ItemKind::File, fx.filePath);
+  QVERIFY(
+      !fx.sm.dropMimeData(mime.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(asked, 1);
+  QVERIFY2(pass.ops.isEmpty(), "No moves nothing");
+  answer = QMessageBox::Yes;
+  auto again = makeMimeData(StoreDragItem::ItemKind::File, fx.filePath);
+  QVERIFY(
+      fx.sm.dropMimeData(again.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(asked, 2);
+  QCOMPARE(pass.ops.size(), 1);
 }
 
 void tst_storemodel::dropFileOntoFolderWithCopyActionCopies() {

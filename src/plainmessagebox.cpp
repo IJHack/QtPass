@@ -7,6 +7,7 @@
  */
 #include "plainmessagebox.h"
 #include "util.h"
+#include <QApplication>
 #include <QCoreApplication>
 #include <QDir>
 
@@ -163,4 +164,13 @@ auto PlainMessageBox::askToGiveNewReaders(QWidget *parent, const QString &store,
           "now:\n\n%1\n\nAn entry copied in from another folder can end up "
           "here this way. Go on anyway?")
           .arg(listed.join(QLatin1Char('\n'))));
+}
+
+auto PlainMessageBox::confirmPassRun(QWidget *parent, const QString &store,
+                                     const std::function<QStringList()> &check)
+    -> bool {
+  QApplication::setOverrideCursor(Qt::WaitCursor);
+  const QStringList entries = check();
+  QApplication::restoreOverrideCursor();
+  return entries.isEmpty() || askToGiveNewReaders(parent, store, entries);
 }

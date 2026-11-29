@@ -2048,11 +2048,11 @@ void MainWindow::renameFolder() {
   if (!confirmPathInStore(destDir)) {
     return;
   }
-  if (const QStringList widened =
-          QtPassSettings::getPass()->entriesMoveWouldWiden(srcDir, destDir);
-      !widened.isEmpty() &&
-      !PlainMessageBox::askToGiveNewReaders(
-          this, QtPassSettings::getPassStore(), widened)) {
+  if (!PlainMessageBox::confirmPassRun(
+          this, QtPassSettings::getPassStore(), [&srcDir, &destDir] {
+            return QtPassSettings::getPass()->entriesMoveWouldWiden(srcDir,
+                                                                    destDir);
+          })) {
     return;
   }
   QtPassSettings::getPass()->Move(srcDir, destDir, false);
@@ -2093,11 +2093,11 @@ void MainWindow::renamePassword() {
   if (!confirmPathInStore(newFile)) {
     return;
   }
-  if (const QStringList widened =
-          QtPassSettings::getPass()->entriesMoveWouldWiden(file, newFile);
-      !widened.isEmpty() &&
-      !PlainMessageBox::askToGiveNewReaders(
-          this, QtPassSettings::getPassStore(), widened)) {
+  if (!PlainMessageBox::confirmPassRun(
+          this, QtPassSettings::getPassStore(), [&file, &newFile] {
+            return QtPassSettings::getPass()->entriesMoveWouldWiden(file,
+                                                                    newFile);
+          })) {
     return;
   }
   QtPassSettings::getPass()->Move(file, newFile, false);

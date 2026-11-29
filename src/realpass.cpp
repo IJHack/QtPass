@@ -382,9 +382,10 @@ auto RealPass::entryWouldGain(
     return true;
   }
   const QStringList ids = entryReaders(entry);
-  // Recipients gpg cannot list: no entry gpg can decrypt either.
+  // Recipients gpg could not list (the listing failed for this path while
+  // pass may still decrypt it): no answer, so asked about.
   if (ids.isEmpty()) {
-    return false;
+    return true;
   }
   QSet<QString> gaining = *now;
   for (const QString &id : ids) {
@@ -437,16 +438,43 @@ auto RealPass::entriesInitWouldWiden(const QString &dir,
 
 auto RealPass::entriesMoveWouldWiden(const QString &src, const QString &dest)
     -> QStringList {
-  // pass re-encrypts what lands, and when it lands in a folder, that whole
-  // folder: what is already there may be someone else's copy.
+  // pass ends a mv or cp with reencrypt_path on where it landed: a folder
+  // moved or copied, renamed included, is re-encrypted itself, and when it
+  // lands in an existing folder, that whole folder is. What already lies in
+  // the destination, and what someone else pushed into the folder that
+  // moves, may be someone else's copy; the folder itself is the user's.
   const PassMoveTarget target = passMoveTarget(src, dest);
-  if (!QFileInfo(target.newPath).isDir()) {
-    return {};
-  }
   QHash<QString, std::optional<QSet<QString>>> probes;
   QStringList widened;
   QStringList unreadable;
-  for (const QString &sub : passFoldersUnder(target.newPath, unreadable)) {
+  if (QFileInfo(target.newPath).isDir()) {
+    for (const QString &sub : passFoldersUnder(target.newPath, unreadable)) {
+      const QFileInfoList entries = QDir(sub).entryInfoList(
+          {QStringLiteral("*.gpg")}, QDir::Files | QDir::Hidden);
+      for (const QFileInfo &entry : entries) {
+        if (entry.isSymLink()) {
+          continue;
+        }
+        const QString path = entry.absoluteFilePath();
+        const QStringList list = getRecipientList(path, m_settings.passStore);
+        if (entryWouldGain(path, list, list, probes)) {
+          widened << path;
+        }
+      }
+    }
+  }
+  const QFileInfo srcInfo(src);
+  if (!srcInfo.isDir() || srcInfo.isSymLink()) {
+    return widened;
+  }
+  // Inside the folder that moves: an entry keeps a list that moves along
+  // with it (one inside the folder), and otherwise gets the list where the
+  // folder lands. Whom that adds gains every entry, as a move means.
+  const QString from = QDir::cleanPath(srcInfo.absoluteFilePath());
+  const QStringList landing =
+      getRecipientList(Util::joinPath(target.written, QStringLiteral("x.gpg")),
+                       m_settings.passStore);
+  for (const QString &sub : passFoldersUnder(from, unreadable)) {
     const QFileInfoList entries = QDir(sub).entryInfoList(
         {QStringLiteral("*.gpg")}, QDir::Files | QDir::Hidden);
     for (const QFileInfo &entry : entries) {
@@ -454,8 +482,12 @@ auto RealPass::entriesMoveWouldWiden(const QString &src, const QString &dest)
         continue;
       }
       const QString path = entry.absoluteFilePath();
-      const QStringList list = getRecipientList(path, m_settings.passStore);
-      if (entryWouldGain(path, list, list, probes)) {
+      const QString list =
+          QDir::cleanPath(getGpgIdPath(path, m_settings.passStore));
+      const QStringList current = getRecipientList(path, m_settings.passStore);
+      const bool alongWith = list.startsWith(from + QLatin1Char('/'));
+      const QStringList targetList = alongWith ? current : landing;
+      if (entryWouldGain(path, targetList, current, probes)) {
         widened << path;
       }
     }

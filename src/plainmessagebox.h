@@ -10,6 +10,8 @@
 
 #include <QMessageBox>
 
+#include <functional>
+
 /**
  * @ingroup ui
  * @brief Message boxes whose text is shown as the text it is.
@@ -62,6 +64,18 @@ auto askYes(QWidget *parent, const QString &title, const QString &text) -> bool;
  */
 auto askToGiveNewReaders(QWidget *parent, const QString &store,
                          const QStringList &entries) -> bool;
+
+/**
+ * @brief Run @p check (which lists the entries a pass run would give new
+ *        readers, one gpg call each) under a wait cursor, and ask about what
+ *        it finds (askToGiveNewReaders()).
+ * @param parent The parent widget.
+ * @param store The store root, for naming the entries.
+ * @param check Lists the entries.
+ * @return Whether to go on: nothing found, or the user agreed.
+ */
+auto confirmPassRun(QWidget *parent, const QString &store,
+                    const std::function<QStringList()> &check) -> bool;
 
 /**
  * @brief Show a warning in plain text.
