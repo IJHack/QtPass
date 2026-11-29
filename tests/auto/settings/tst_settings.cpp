@@ -873,6 +873,28 @@ void tst_settings::storeTakesItsProfile() {
   QCOMPARE(s.activeProfile, QStringLiteral("lab"));
   QCOMPARE(s.passSigningKey, QStringLiteral("INNERKEY"));
 
+  // Two profiles on one folder: the active one is kept; else the signed
+  // one wins, whatever the names.
+  Profile archive;
+  archive.path = dir.filePath(QStringLiteral("team"));
+  profiles.insert(QStringLiteral("archive"), archive);
+  s.activeProfile = QStringLiteral("team");
+  s.passStore = dir.filePath(QStringLiteral("team"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  s.activeProfile = QStringLiteral("lab");
+  s.passSigningKey.clear();
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  s.activeProfile = QStringLiteral("archive");
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("archive"));
+  QVERIFY(s.passSigningKey.isEmpty());
+  profiles.remove(QStringLiteral("archive"));
+  s.activeProfile = QStringLiteral("lab");
+
   // Nobody's store: nothing changes.
   s.passSigningKey.clear();
   s.passStore = dir.filePath(QStringLiteral("other"));

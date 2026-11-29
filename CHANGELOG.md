@@ -172,8 +172,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   profile that was active before, so a signed profile's store typed under a
   profile without a signing key was opened with every recipient-list
   signature check off, and someone who could push to it could add their key
-  to its list unnoticed. A folder inside a signed profile's store takes that
-  profile's signing key (scan finding ANT-2026-499FI4VU).
+  to its list unnoticed. Of several profiles on one folder, the active one
+  is kept, else one with a signing key is taken; a folder inside a signed
+  profile's store takes that profile's signing key. Not covered: a folder
+  above a signed profile's store, and on macOS a folder that does not exist
+  yet is compared in the case it was typed (scan finding ANT-2026-499FI4VU).
 - An entry or folder whose name starts with `:` is now handled as part of
   the store. Qt takes such a name for a built-in resource path and left it
   out of the store's path, so QtPass checked the store root's recipient

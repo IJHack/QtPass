@@ -122,8 +122,11 @@ public:
    * profile, and so the signing key, that was active before: a signed
    * profile's store typed under an unsigned profile was opened with every
    * `.gpg-id` check off. When @p settings.passStore is a profile's store,
-   * that profile becomes active with its signing key; when it lies inside
-   * the store of a profile with a signing key, that key is taken.
+   * that profile becomes active with its signing key (of several on one
+   * folder: the active one, else one with a signing key, else the first by
+   * name); when it lies inside the store of a profile with a signing key,
+   * that key is taken. A folder above a signed profile's store is not
+   * looked at.
    * @param settings The settings to adjust; passStore is read.
    * @param profiles The profiles to look in.
    */
