@@ -124,9 +124,10 @@ public:
    * `.gpg-id` check off. When @p settings.passStore is a profile's store,
    * that profile becomes active with its signing key (of several on one
    * folder: the active one, else one with a signing key, else the first by
-   * name); when it lies inside the store of a profile with a signing key,
-   * that key is taken. A folder above a signed profile's store is not
-   * looked at.
+   * name). A folder inside or above a signed profile's store is not
+   * looked at: a signed list names the folder it was written for, so a
+   * store opened inside another with that store's key would refuse its
+   * lists.
    * @param settings The settings to adjust; passStore is read.
    * @param profiles The profiles to look in.
    */

@@ -79,6 +79,7 @@ private slots:
   void finishCreatesAndInitialisesTheStore();
   void finishLeavesAnExistingStoreAlone();
   void finishOpensAProfilesStoreAsThatProfile();
+  void finishSignsANewProfileStoreWithItsKey();
   void secretKeysAreEmptyWhenGpgFails();
   void programsPageLooksUpAMovedGpgOnPath();
   void browseButtonFillsTheProgramField();
@@ -1145,6 +1146,58 @@ void tst_firstrunwizard::finishOpensAProfilesStoreAsThatProfile() {
   const AppSettings after = QtPassSettings::load();
   QCOMPARE(after.activeProfile, QStringLiteral("team"));
   QCOMPARE(after.passSigningKey, QStringLiteral("TEAMKEY"));
+}
+
+/**
+ * @brief A signed profile's store that the wizard creates gets its list
+ *        signed with that profile's key: the profile is taken before the
+ *        list is written (CodeRabbit on #2397, scan finding
+ *        ANT-2026-499FI4VU).
+ */
+void tst_firstrunwizard::finishSignsANewProfileStoreWithItsKey() {
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  const QString store = scratch.filePath(QStringLiteral("team"));
+  const QString log = scratch.filePath(QStringLiteral("gpg.log"));
+  // The stand-in, logging every call.
+  const QString gpg = scratch.filePath(QStringLiteral("gpg"));
+  {
+    QFile wrapper(gpg);
+    QVERIFY(wrapper.open(QIODevice::WriteOnly));
+    wrapper.write(QByteArray("#!/bin/sh\necho \"$*\" >> '") + log.toUtf8() +
+                  "'\nexec '" + m_gpg.toUtf8() + "' \"$@\"\n");
+  }
+  QVERIFY(QFile::setPermissions(gpg, QFile::ReadOwner | QFile::WriteOwner |
+                                         QFile::ExeOwner));
+  Profiles profiles;
+  Profile lab;
+  lab.path = scratch.filePath(QStringLiteral("lab"));
+  Profile team;
+  team.path = store;
+  team.signingKey = QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  profiles.insert(QStringLiteral("lab"), lab);
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([] { QtPassSettings::setProfiles({}); });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passSigningKey.clear();
+    s.passStore = store;
+    s.gpgExecutable = gpg;
+    QtPassSettings::save(s);
+  }
+
+  FirstRunWizard w;
+  walkToDone(w);
+  ModalRun run = driveModals([&]() { w.accept(); });
+  Q_UNUSED(run)
+  QFile calls(log);
+  QVERIFY(calls.open(QIODevice::ReadOnly));
+  const QString all = QString::fromUtf8(calls.readAll());
+  QVERIFY2(all.contains(QStringLiteral(
+               "--local-user 13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9")),
+           qPrintable(all));
 }
 
 QTEST_MAIN(tst_firstrunwizard)

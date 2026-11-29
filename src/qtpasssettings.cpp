@@ -118,9 +118,6 @@ void QtPassSettings::takeProfileOfStore(AppSettings &settings,
   if (settings.passStore.isEmpty()) {
     return;
   }
-  const QString store = comparableFolder(settings.passStore);
-  QString inside;
-  int insideLength = -1;
   // Several profiles can share a folder. The active one wins when it is
   // among them (an OK that changed nothing changes nothing); else one with
   // a signing key wins over one without, so a typed folder never opens
@@ -130,7 +127,6 @@ void QtPassSettings::takeProfileOfStore(AppSettings &settings,
     if (i.key().isEmpty() || i.value().path.isEmpty()) {
       continue;
     }
-    const QString root = comparableFolder(i.value().path);
     if (sameFolder(settings.passStore, i.value().path)) {
       if (i.key() == settings.activeProfile) {
         exact = i.key();
@@ -140,24 +136,11 @@ void QtPassSettings::takeProfileOfStore(AppSettings &settings,
                               !i.value().signingKey.isEmpty())) {
         exact = i.key();
       }
-      continue;
-    }
-    // Inside a signed profile's store: its lists are signed with that key.
-    // The deepest such store wins.
-    if (!i.value().signingKey.isEmpty() &&
-        store.startsWith(root + QLatin1Char('/'), kStoreCase) &&
-        root.size() > insideLength) {
-      inside = i.value().signingKey;
-      insideLength = static_cast<int>(root.size());
     }
   }
   if (!exact.isEmpty()) {
     settings.activeProfile = exact;
     settings.passSigningKey = profiles.value(exact).signingKey;
-    return;
-  }
-  if (!inside.isEmpty()) {
-    settings.passSigningKey = inside;
   }
 }
 

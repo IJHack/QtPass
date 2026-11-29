@@ -832,16 +832,15 @@ void tst_settings::secretFieldNamesDefaultWhenMissingOrEmpty() {
 
 /**
  * @brief A store folder that is a profile's makes that profile active, with
- *        its signing key; one inside a signed profile's store takes the
- *        deepest such key; any other keeps what it had (scan finding
- *        ANT-2026-499FI4VU).
+ *        its signing key; any other, one inside a signed profile's store
+ *        included, keeps what it had (scan finding ANT-2026-499FI4VU).
  */
 void tst_settings::storeTakesItsProfile() {
   QTemporaryDir root;
   QVERIFY(root.isValid());
   const QDir dir(root.path());
   QVERIFY(dir.mkpath(QStringLiteral("lab")));
-  QVERIFY(dir.mkpath(QStringLiteral("team/inner/deep")));
+  QVERIFY(dir.mkpath(QStringLiteral("team/inner")));
   QVERIFY(dir.mkpath(QStringLiteral("other")));
   Profiles profiles;
   Profile lab;
@@ -849,12 +848,8 @@ void tst_settings::storeTakesItsProfile() {
   Profile team;
   team.path = dir.filePath(QStringLiteral("team"));
   team.signingKey = QStringLiteral("TEAMKEY");
-  Profile inner;
-  inner.path = dir.filePath(QStringLiteral("team/inner"));
-  inner.signingKey = QStringLiteral("INNERKEY");
   profiles.insert(QStringLiteral("lab"), lab);
   profiles.insert(QStringLiteral("team"), team);
-  profiles.insert(QStringLiteral("inner"), inner);
 
   AppSettings s;
   s.activeProfile = QStringLiteral("lab");
@@ -869,11 +864,12 @@ void tst_settings::storeTakesItsProfile() {
   QCOMPARE(s.activeProfile, QStringLiteral("lab"));
   QVERIFY(s.passSigningKey.isEmpty());
 
-  // Inside team/inner: the deepest signed store's key; the profile stays.
-  s.passStore = dir.filePath(QStringLiteral("team/inner/deep"));
+  // Inside a signed profile's store: not looked at (a signed list names
+  // the folder it was written for).
+  s.passStore = dir.filePath(QStringLiteral("team/inner"));
   QtPassSettings::takeProfileOfStore(s, profiles);
   QCOMPARE(s.activeProfile, QStringLiteral("lab"));
-  QCOMPARE(s.passSigningKey, QStringLiteral("INNERKEY"));
+  QVERIFY(s.passSigningKey.isEmpty());
 
   // Two profiles on one folder: the active one is kept; else the signed
   // one wins, whatever the names.
@@ -930,13 +926,6 @@ void tst_settings::storeTypedInAnotherCaseTakesItsProfile() {
   s.passStore = dir.filePath(QStringLiteral("TEAM"));
   QtPassSettings::takeProfileOfStore(s, profiles);
   QCOMPARE(s.activeProfile, QStringLiteral("team"));
-  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
-  // Inside it, typed in another case: its key.
-  QVERIFY(dir.mkpath(QStringLiteral("team/sub")));
-  s.activeProfile = QStringLiteral("lab");
-  s.passSigningKey.clear();
-  s.passStore = dir.filePath(QStringLiteral("TEAM/sub"));
-  QtPassSettings::takeProfileOfStore(s, profiles);
   QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
 }
 
