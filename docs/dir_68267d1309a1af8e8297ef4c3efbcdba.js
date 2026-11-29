@@ -35,7 +35,7 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "importkeydialog.h", "importkeydialog_8h.html", "importkeydialog_8h" ],
     [ "keygendialog.cpp", "keygendialog_8cpp.html", "keygendialog_8cpp" ],
     [ "keygendialog.h", "keygendialog_8h.html", null ],
-    [ "mainwindow.cpp", "mainwindow_8cpp.html", null ],
+    [ "mainwindow.cpp", "mainwindow_8cpp.html", "mainwindow_8cpp" ],
     [ "mainwindow.h", "mainwindow_8h.html", null ],
     [ "menubarpeek.cpp", "menubarpeek_8cpp.html", null ],
     [ "menubarpeek.h", "menubarpeek_8h.html", null ],

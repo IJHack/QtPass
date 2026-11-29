@@ -1,0 +1,6 @@
+<map id="Pass::runningSerial" name="Pass::runningSerial">
+<area shape="rect" id="Node000001" title="Which run is going (Executor::runningSerial())." alt="" coords="5,29,150,57"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a55be45debf8d8f9b1b0fa24c11c59c4a" title="Which run is going: a number no other run of this executor had." alt="" coords="198,29,369,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,41,184,43,179,43,150,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="248,28,242,20,247,11,261,5,283,3,308,5,322,14,317,14,306,10,283,8,262,10,250,15,247,20,253,30"/>
+</map>

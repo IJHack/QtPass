@@ -1,0 +1,5 @@
+<map id="Pass::stopRunning" name="Pass::stopRunning">
+<area shape="rect" id="Node000001" title="Stop the queued command that is running now (Executor::stopRunning()); it then ends as a failed run." alt="" coords="5,5,145,33"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a262c7cd623a736a911bc7194a54c706c" title="Stop the command that is running, if any: terminate it (its whole process group on Unix),..." alt="" coords="193,5,359,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,17,180,19,174,19,145,22"/>
+</map>

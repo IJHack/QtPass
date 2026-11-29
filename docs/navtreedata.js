@@ -66,14 +66,14 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"class_first_run_wizard.html#a14958ddb0cfbdc353e4ca77c9418f92ca60ce1c6692a23daad6b62bcac3f63e47",
-"class_main_window.html#a02ec9927bda826675653c0af916c8f33",
-"class_pass.html#a66d554f693ae3069381483cb229bb193",
-"class_qt_pass.html#abd2dacf3e88b411ef39ec78f49bbdd2d",
-"class_store_wizard_page.html#a35c334a83f1ff63cc39b32564d706947",
-"functions_func_r.html",
-"rnpcrypto_8h_source.html",
-"struct_store_drag_item.html#a67b80e2d0b8d10ca06559f0551e7e106"
+"class_first_run_wizard.html",
+"class_keygen_dialog.html#af674d915b30db393f7dd6c0824ef363d",
+"class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9",
+"class_qt_pass.html#a8f03731a98c5de1cc086c10479d63dbb",
+"class_store_tree.html#aae9afb31b40b43ba2dcbc006f9e8e8bb",
+"functions_func_i.html",
+"qtpasssettings_8cpp_source.html",
+"struct_rnp_crypto_1_1_key_info.html#a4385215e8fe04c72597970bd64b4c864"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

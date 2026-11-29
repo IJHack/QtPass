@@ -316,6 +316,7 @@ var group__ui =
       [ "m_refreshAfterPush", "class_main_window.html#a928b1974ed88173cf93c164f0a613795", null ],
       [ "m_refreshAfterPushOwner", "class_main_window.html#a1a503a37be4b655f1696008b225d9491", null ],
       [ "m_shownFile", "class_main_window.html#aaba13f61c81edb811a593818518cf831", null ],
+      [ "m_stopButton", "class_main_window.html#aa25aef2c0667650b7b28291f0ca583ae", null ],
       [ "m_themeSwitched", "class_main_window.html#a6e89bee83cd89b0e4e08ca966ee6c898", null ],
       [ "m_tray", "class_main_window.html#ae70281ce55cf133f26b92d2f066f038a", null ],
       [ "m_tree", "class_main_window.html#a542c3ac7e7c9c53875db4db4768b9c2c", null ],

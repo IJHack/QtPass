@@ -35,10 +35,13 @@ var class_executor =
     [ "resolveExecutable", "class_executor.html#a96a40ee14be47ac090dea92e621d7be7", null ],
     [ "runBlocking", "class_executor.html#ae60746042ffc5c3eb343a2911a6bb896", null ],
     [ "runBlockingRaw", "class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2", null ],
+    [ "runningId", "class_executor.html#a78c8ba8bc37b3c67f606c2f96a4ebb0b", null ],
+    [ "runningSerial", "class_executor.html#a55be45debf8d8f9b1b0fa24c11c59c4a", null ],
     [ "setChildUmask", "class_executor.html#a9f717e2a6f4b5ed7a0ef6f833a80d880", null ],
     [ "setEnvironment", "class_executor.html#ae542d7fba49e96e26fb93c52a9860b22", null ],
     [ "starting", "class_executor.html#acfcfc18b0b973791530302eb8179e038", null ],
     [ "startProcess", "class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10", null ],
+    [ "stopRunning", "class_executor.html#a262c7cd623a736a911bc7194a54c706c", null ],
     [ "translatePathForWsl", "class_executor.html#a5440c036f0ef72157c9cd1d6dff43f86", null ],
     [ "wslExecArgs", "class_executor.html#a9eb4d0403edeab54a94cba4ba3cc3dfd", null ],
     [ "kMaxStderrBytes", "class_executor.html#a3f93c8c34e0ed6c0a951e0793ccaf85c", null ],
@@ -49,6 +52,8 @@ var class_executor =
     [ "m_outputLossless", "class_executor.html#a8fb276cf46b2059d31040b29eeac9ddc", null ],
     [ "m_pendingErrors", "class_executor.html#a5c333622022bd27ab87b0c581496f66f", null ],
     [ "m_process", "class_executor.html#af165b60b2641b431ca57c506e5c5d9e8", null ],
+    [ "m_runSerial", "class_executor.html#ad9d3ec10de87b7dee285335a22af6b79", null ],
     [ "m_stderr", "class_executor.html#a6785b67b963065668dc9874def9c72e4", null ],
+    [ "m_stoppedRun", "class_executor.html#a4010f95bc5a1b0f5c7125536bd2bbcd6", null ],
     [ "running", "class_executor.html#abd923dfe9e21c7914d3973ef3d4ebefc", null ]
 ];

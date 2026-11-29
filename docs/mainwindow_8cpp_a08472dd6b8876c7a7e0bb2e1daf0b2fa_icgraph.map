@@ -1,0 +1,23 @@
+<map id="runLabel" name="runLabel">
+<area shape="rect" id="Node000001" title="What the Stop button calls a run." alt="" coords="1092,57,1169,85"/>
+<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="1164,42,1153,38,1130,36,1109,38,1097,43,1094,48,1099,58,1095,56,1089,48,1094,39,1108,33,1130,31,1155,33,1169,42"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="804,7,1044,34"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1074,58,983,38,984,32,1079,58"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#ab03270fd7d6947737a5e3d57684c8547" title="Welcome message and the permanent logo in the status bar." alt="" coords="546,57,742,85"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1073,71,742,74,742,69,1079,71"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="835,108,1013,136"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="1079,84,984,110,983,105,1074,85"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,5,756,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="786,20,757,22,756,17,791,20"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,57,483,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="553,37,458,59,457,54,559,36"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,42,414,38,385,36,358,38,343,43,339,48,346,58,341,56,334,48,339,39,357,33,385,31,415,33,433,42"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,57,239,85"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,81,239,83,239,77,274,80"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,133,232,161"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="322,90,173,135,172,130,317,89"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,60,289,62,284,63,255,65"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,118,151,114,122,112,94,114,79,119,75,124,82,133,77,132,70,124,76,115,93,109,122,107,153,109,171,118"/>
+<area shape="poly" id="edge10_Node000007_Node000004" title=" " alt="" coords="527,71,484,74,483,69,532,71"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="817,118,682,113,531,99,460,88,460,83,531,94,682,108,822,118"/>
+</map>

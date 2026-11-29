@@ -135,6 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mainwindow_8cp
 <code>#include &quot;<a class="el" href="passworddisplaypanel_8h_source.html">passworddisplaypanel.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="pathvalidator_8h_source.html">pathvalidator.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="plainmessagebox_8h_source.html">plainmessagebox.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="processinfo_8h_source.html">processinfo.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="processoutputpanel_8h_source.html">processoutputpanel.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="qpushbuttonasqrcode_8h_source.html">qpushbuttonasqrcode.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="qpushbuttonshowpassword_8h_source.html">qpushbuttonshowpassword.h</a>&quot;</code><br />
@@ -187,11 +188,66 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('mainwindow_8cp
 </div>
 </div>
 <p><a href="mainwindow_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a08472dd6b8876c7a7e0bb2e1daf0b2fa" id="r_a08472dd6b8876c7a7e0bb2e1daf0b2fa"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a08472dd6b8876c7a7e0bb2e1daf0b2fa">runLabel</a> (<a class="el" href="namespace_enums.html#ac8b64f00258db4fec59578fddbe8ea69">Enums::PROCESS</a> pid) -&gt; QString</td></tr>
+<tr class="memdesc:a08472dd6b8876c7a7e0bb2e1daf0b2fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the Stop button calls a run.  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implements <a class="el" href="class_main_window.html" title="Main application window orchestrating UI, user interactions, and external process handlers.">MainWindow</a>; the backend signal wiring lives in connectBackends() and connectPassSignals(), the decrypted-entry rendering in passShowHandler(). </p>
 
 <p class="definition">Definition in file <a class="el" href="mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a08472dd6b8876c7a7e0bb2e1daf0b2fa" name="a08472dd6b8876c7a7e0bb2e1daf0b2fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08472dd6b8876c7a7e0bb2e1daf0b2fa">&#9670;&#160;</a></span>runLabel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto runLabel </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_enums.html#ac8b64f00258db4fec59578fddbe8ea69">Enums::PROCESS</a></td>          <td class="paramname"><span class="paramname"><em>pid</em></span></td><td>)</td>
+          <td> -&gt; QString</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What the Stop button calls a run. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pid</td><td>The kind of command that runs. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Its command line label ("git pull", "pass init"); "a decrypt" for a decrypt, whose label the output panel leaves empty; "a command" when the kind is unknown. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="mainwindow_8cpp_source.html#l00078">78</a> of file <a class="el" href="mainwindow_8cpp_source.html">mainwindow.cpp</a>.</p>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary">
+</div>
+<div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="mainwindow_8cpp_a08472dd6b8876c7a7e0bb2e1daf0b2fa_cgraph.svg" width="491" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
+</div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="mainwindow_8cpp_a08472dd6b8876c7a7e0bb2e1daf0b2fa_icgraph.svg" width="100%" height="425"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

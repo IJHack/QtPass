@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 22:27:33</td>
+            <td class="headerValue">2026-11-29 23:26:05</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -178,9 +178,9 @@
 <span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">        1686 :   return execBlocking(app, args, QString(), process_out, process_err);</span></span>
 <span id="L106"><span class="lineNum">     106</span>              : }</span>
 <span id="L107"><span class="lineNum">     107</span>              : </span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1135 : auto ImitatePass::translatePathForWsl(const QString &amp;path,</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1137 : auto ImitatePass::translatePathForWsl(const QString &amp;path,</span></span>
 <span id="L109"><span class="lineNum">     109</span>              :                                       const QString &amp;exe) const -&gt; QString {</span>
-<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        1135 :   return Executor::translatePathForWsl(path, exe);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        1137 :   return Executor::translatePathForWsl(path, exe);</span></span>
 <span id="L111"><span class="lineNum">     111</span>              : }</span>
 <span id="L112"><span class="lineNum">     112</span>              : </span>
 <span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">         206 : auto ImitatePass::storeGit(const QStringList &amp;args, QString *out) -&gt; bool {</span></span>
@@ -199,19 +199,19 @@
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">         552 :   return translatePathForWsl(path, m_settings.gitExecutable);</span></span>
 <span id="L127"><span class="lineNum">     127</span>              : }</span>
 <span id="L128"><span class="lineNum">     128</span>              : </span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         583 : auto ImitatePass::pgpg(const QString &amp;path) const -&gt; QString {</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         583 :   return translatePathForWsl(path, m_settings.gpgExecutable);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         585 : auto ImitatePass::pgpg(const QString &amp;path) const -&gt; QString {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         585 :   return translatePathForWsl(path, m_settings.gpgExecutable);</span></span>
 <span id="L131"><span class="lineNum">     131</span>              : }</span>
 <span id="L132"><span class="lineNum">     132</span>              : </span>
 <span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">           2 : void ImitatePass::GitInit() {</span></span>
 <span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">           8 :   executeGit(GIT_INIT, {&quot;init&quot;, pgit(m_settings.passStore)});</span></span>
 <span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">           4 : }</span></span>
 <span id="L136"><span class="lineNum">     136</span>              : </span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">           8 : void ImitatePass::GitPull() {</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">           8 :   if (gitReady()) {</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          32 :     executeGit(GIT_PULL, {&quot;pull&quot;});</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">          13 : void ImitatePass::GitPull() {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          13 :   if (gitReady()) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          52 :     executeGit(GIT_PULL, {&quot;pull&quot;});</span></span>
 <span id="L140"><span class="lineNum">     140</span>              :   }</span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">           8 : }</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          13 : }</span></span>
 <span id="L142"><span class="lineNum">     142</span>              : </span>
 <span id="L143"><span class="lineNum">     143</span>              : // Blocks until git finishes.</span>
 <span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">           5 : void ImitatePass::GitPull_b(int timeoutMs) {</span></span>
@@ -287,16 +287,16 @@
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">         163 :   sendDeferredPush();</span></span>
 <span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         175 : }</span></span>
 <span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">          80 : void ImitatePass::Show(QString file) {</span></span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         160 :   if (refuseLinkedPath(file + &quot;.gpg&quot;)) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">          82 : void ImitatePass::Show(QString file) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         164 :   if (refuseLinkedPath(file + &quot;.gpg&quot;)) {</span></span>
 <span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           4 :     return;</span></span>
 <span id="L220"><span class="lineNum">     220</span>              :   }</span>
 <span id="L221"><span class="lineNum">     221</span>              :   queueShow(file);</span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          76 :   file = m_settings.passStore + file + &quot;.gpg&quot;;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          78 :   file = m_settings.passStore + file + &quot;.gpg&quot;;</span></span>
 <span id="L223"><span class="lineNum">     223</span>              :   QStringList args = {&quot;-d&quot;,      &quot;--quiet&quot;,    &quot;--yes&quot;, &quot;--no-encrypt-to&quot;,</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">         988 :                       &quot;--batch&quot;, &quot;--use-agent&quot;};</span></span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         228 :   args &lt;&lt; maxOutputArgs() &lt;&lt; QStringLiteral(&quot;--&quot;) &lt;&lt; pgpg(file);</span></span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         152 :   executeGpg(PASS_SHOW, args);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">        1014 :                       &quot;--batch&quot;, &quot;--use-agent&quot;};</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         234 :   args &lt;&lt; maxOutputArgs() &lt;&lt; QStringLiteral(&quot;--&quot;) &lt;&lt; pgpg(file);</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         156 :   executeGpg(PASS_SHOW, args);</span></span>
 <span id="L227"><span class="lineNum">     227</span>              : }</span>
 <span id="L228"><span class="lineNum">     228</span>              : </span>
 <span id="L229"><span class="lineNum">     229</span>              : namespace {</span>
@@ -2626,11 +2626,11 @@
 <span id="L2553"><span class="lineNum">    2553</span>              :   }</span>
 <span id="L2554"><span class="lineNum">    2554</span> <span class="tlaGNC">          17 : }</span></span>
 <span id="L2555"><span class="lineNum">    2555</span>              : </span>
-<span id="L2556"><span class="lineNum">    2556</span> <span class="tlaGNC">         177 : void ImitatePass::executeGpg(PROCESS id, const QStringList &amp;args, QString input,</span></span>
+<span id="L2556"><span class="lineNum">    2556</span> <span class="tlaGNC">         179 : void ImitatePass::executeGpg(PROCESS id, const QStringList &amp;args, QString input,</span></span>
 <span id="L2557"><span class="lineNum">    2557</span>              :                              bool readStdout, bool readStderr) {</span>
-<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaGNC">         177 :   executeWrapper(id, m_settings.gpgExecutable, args, std::move(input),</span></span>
+<span id="L2558"><span class="lineNum">    2558</span> <span class="tlaGNC">         179 :   executeWrapper(id, m_settings.gpgExecutable, args, std::move(input),</span></span>
 <span id="L2559"><span class="lineNum">    2559</span>              :                  readStdout, readStderr);</span>
-<span id="L2560"><span class="lineNum">    2560</span> <span class="tlaGNC">         177 : }</span></span>
+<span id="L2560"><span class="lineNum">    2560</span> <span class="tlaGNC">         179 : }</span></span>
 <span id="L2561"><span class="lineNum">    2561</span>              : </span>
 <span id="L2562"><span class="lineNum">    2562</span>              : // useGit can be on with no gitExecutable (fresh setup, git removed later);</span>
 <span id="L2563"><span class="lineNum">    2563</span>              : // handing that to the Executor used to wedge the queue (#1682).</span>
@@ -2640,31 +2640,31 @@
 <span id="L2567"><span class="lineNum">    2567</span>              : </span>
 <span id="L2568"><span class="lineNum">    2568</span>              : // Tells the user once per operation why git was skipped, so the store</span>
 <span id="L2569"><span class="lineNum">    2569</span>              : // silently drifting from git does not go unnoticed.</span>
-<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">         234 : auto ImitatePass::gitReady() -&gt; bool {</span></span>
-<span id="L2571"><span class="lineNum">    2571</span> <span class="tlaGNC">         234 :   if (m_settings.useGit &amp;&amp; m_settings.gitExecutable.isEmpty()) {</span></span>
+<span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">         239 : auto ImitatePass::gitReady() -&gt; bool {</span></span>
+<span id="L2571"><span class="lineNum">    2571</span> <span class="tlaGNC">         239 :   if (m_settings.useGit &amp;&amp; m_settings.gitExecutable.isEmpty()) {</span></span>
 <span id="L2572"><span class="lineNum">    2572</span> <span class="tlaGNC">           8 :     emit statusMsg(tr(&quot;Git executable not configured, skipping git&quot;), 3000);</span></span>
 <span id="L2573"><span class="lineNum">    2573</span> <span class="tlaGNC">           8 :     return false;</span></span>
 <span id="L2574"><span class="lineNum">    2574</span>              :   }</span>
 <span id="L2575"><span class="lineNum">    2575</span>              :   return m_settings.useGit;</span>
 <span id="L2576"><span class="lineNum">    2576</span>              : }</span>
 <span id="L2577"><span class="lineNum">    2577</span>              : </span>
-<span id="L2578"><span class="lineNum">    2578</span> <span class="tlaGNC">         109 : void ImitatePass::executeGit(PROCESS id, const QStringList &amp;args, QString input,</span></span>
+<span id="L2578"><span class="lineNum">    2578</span> <span class="tlaGNC">         114 : void ImitatePass::executeGit(PROCESS id, const QStringList &amp;args, QString input,</span></span>
 <span id="L2579"><span class="lineNum">    2579</span>              :                              bool readStdout, bool readStderr) {</span>
 <span id="L2580"><span class="lineNum">    2580</span>              :   // Callers check gitReady() first; an empty executable that still gets here</span>
 <span id="L2581"><span class="lineNum">    2581</span>              :   // is reported by the Executor instead of wedging the queue (#1682).</span>
-<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">         109 :   executeWrapper(id, m_settings.gitExecutable, args, std::move(input),</span></span>
+<span id="L2582"><span class="lineNum">    2582</span> <span class="tlaGNC">         114 :   executeWrapper(id, m_settings.gitExecutable, args, std::move(input),</span></span>
 <span id="L2583"><span class="lineNum">    2583</span>              :                  readStdout, readStderr);</span>
-<span id="L2584"><span class="lineNum">    2584</span> <span class="tlaGNC">         109 : }</span></span>
+<span id="L2584"><span class="lineNum">    2584</span> <span class="tlaGNC">         114 : }</span></span>
 <span id="L2585"><span class="lineNum">    2585</span>              : </span>
 <span id="L2586"><span class="lineNum">    2586</span>              : // Only PASS_* processes reach Pass::finished, so to the interface this looks</span>
 <span id="L2587"><span class="lineNum">    2587</span>              : // the same as RealPass.</span>
-<span id="L2588"><span class="lineNum">    2588</span> <span class="tlaGNC">         279 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
+<span id="L2588"><span class="lineNum">    2588</span> <span class="tlaGNC">         286 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
 <span id="L2589"><span class="lineNum">    2589</span>              :                            const QString &amp;err) {</span>
-<span id="L2590"><span class="lineNum">    2590</span> <span class="tlaGNC">         279 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
+<span id="L2590"><span class="lineNum">    2590</span> <span class="tlaGNC">         286 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
 <span id="L2591"><span class="lineNum">    2591</span>              :   QString error = err;</span>
 <span id="L2592"><span class="lineNum">    2592</span>              :   // A move's git mv runs first in its transaction, so in order: the first</span>
 <span id="L2593"><span class="lineNum">    2593</span>              :   // pending move without an answer is this one's.</span>
-<span id="L2594"><span class="lineNum">    2594</span> <span class="tlaGNC">         279 :   if (id == GIT_MOVE) {</span></span>
+<span id="L2594"><span class="lineNum">    2594</span> <span class="tlaGNC">         286 :   if (id == GIT_MOVE) {</span></span>
 <span id="L2595"><span class="lineNum">    2595</span> <span class="tlaGNC">          17 :     for (PendingMove &amp;move : m_pendingMoves) {</span></span>
 <span id="L2596"><span class="lineNum">    2596</span> <span class="tlaGNC">          17 :       if (!move.landed) {</span></span>
 <span id="L2597"><span class="lineNum">    2597</span> <span class="tlaGNC">          17 :         move.landed = exitCode == 0;</span></span>
@@ -2672,7 +2672,7 @@
 <span id="L2599"><span class="lineNum">    2599</span>              :       }</span>
 <span id="L2600"><span class="lineNum">    2600</span>              :     }</span>
 <span id="L2601"><span class="lineNum">    2601</span>              :   }</span>
-<span id="L2602"><span class="lineNum">    2602</span> <span class="tlaGNC">         279 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
+<span id="L2602"><span class="lineNum">    2602</span> <span class="tlaGNC">         286 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
 <span id="L2603"><span class="lineNum">    2603</span>              :     // Insert()'s gpg step: place the ciphertext before the queued git steps</span>
 <span id="L2604"><span class="lineNum">    2604</span>              :     // run (the executor starts the next item only after this returns). On</span>
 <span id="L2605"><span class="lineNum">    2605</span>              :     // failure it fails like a gpg error: git steps cancelled below.</span>
@@ -2705,15 +2705,15 @@
 <span id="L2632"><span class="lineNum">    2632</span>              :       }</span>
 <span id="L2633"><span class="lineNum">    2633</span>              :     }</span>
 <span id="L2634"><span class="lineNum">    2634</span> <span class="tlaGNC">         101 :   }</span></span>
-<span id="L2635"><span class="lineNum">    2635</span> <span class="tlaGNC">         279 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
-<span id="L2636"><span class="lineNum">    2636</span> <span class="tlaGNC">         279 :   m_transactionOutput.append(out);</span></span>
+<span id="L2635"><span class="lineNum">    2635</span> <span class="tlaGNC">         286 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
+<span id="L2636"><span class="lineNum">    2636</span> <span class="tlaGNC">         286 :   m_transactionOutput.append(out);</span></span>
 <span id="L2637"><span class="lineNum">    2637</span>              : </span>
-<span id="L2638"><span class="lineNum">    2638</span> <span class="tlaGNC">         279 :   if (exitCode == 0) {</span></span>
-<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">         237 :     if (pid == INVALID) {</span></span>
+<span id="L2638"><span class="lineNum">    2638</span> <span class="tlaGNC">         286 :   if (exitCode == 0) {</span></span>
+<span id="L2639"><span class="lineNum">    2639</span> <span class="tlaGNC">         239 :     if (pid == INVALID) {</span></span>
 <span id="L2640"><span class="lineNum">    2640</span>              :       return;</span>
 <span id="L2641"><span class="lineNum">    2641</span>              :     }</span>
 <span id="L2642"><span class="lineNum">    2642</span>              :   } else {</span>
-<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">          49 :     while (pid == INVALID) {</span></span>
+<span id="L2643"><span class="lineNum">    2643</span> <span class="tlaGNC">          54 :     while (pid == INVALID) {</span></span>
 <span id="L2644"><span class="lineNum">    2644</span> <span class="tlaGNC">           7 :       id = exec.cancelNext();</span></span>
 <span id="L2645"><span class="lineNum">    2645</span> <span class="tlaGNC">           7 :       if (id == -1) {</span></span>
 <span id="L2646"><span class="lineNum">    2646</span>              :         //  this is probably irrecoverable and shall not happen</span>
@@ -2723,9 +2723,9 @@
 <span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">           7 :       pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
 <span id="L2651"><span class="lineNum">    2651</span>              :     }</span>
 <span id="L2652"><span class="lineNum">    2652</span>              :   }</span>
-<span id="L2653"><span class="lineNum">    2653</span> <span class="tlaGNC">         227 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
-<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">         227 :   m_transactionOutput.clear();</span></span>
-<span id="L2655"><span class="lineNum">    2655</span> <span class="tlaGNC">         227 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
+<span id="L2653"><span class="lineNum">    2653</span> <span class="tlaGNC">         234 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
+<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">         234 :   m_transactionOutput.clear();</span></span>
+<span id="L2655"><span class="lineNum">    2655</span> <span class="tlaGNC">         234 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
 <span id="L2656"><span class="lineNum">    2656</span> <span class="tlaGNC">          17 :     reencryptMoved(m_pendingMoves.dequeue());</span></span>
 <span id="L2657"><span class="lineNum">    2657</span> <span class="tlaGNC">          17 :     startMovedReencrypts();</span></span>
 <span id="L2658"><span class="lineNum">    2658</span>              :   }</span>
@@ -2743,9 +2743,9 @@
 <span id="L2670"><span class="lineNum">    2670</span> <span class="tlaGNC">         173 :   return Util::copyFileReplacing(output, file, overwrite, error);</span></span>
 <span id="L2671"><span class="lineNum">    2671</span>              : }</span>
 <span id="L2672"><span class="lineNum">    2672</span>              : </span>
-<span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">         290 : void ImitatePass::beforeExecute(PROCESS id) {</span></span>
-<span id="L2674"><span class="lineNum">    2674</span> <span class="tlaGNC">         290 :   m_transaction.transactionAdd(id);</span></span>
-<span id="L2675"><span class="lineNum">    2675</span> <span class="tlaGNC">         290 : }</span></span>
+<span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">         297 : void ImitatePass::beforeExecute(PROCESS id) {</span></span>
+<span id="L2674"><span class="lineNum">    2674</span> <span class="tlaGNC">         297 :   m_transaction.transactionAdd(id);</span></span>
+<span id="L2675"><span class="lineNum">    2675</span> <span class="tlaGNC">         297 : }</span></span>
 <span id="L2676"><span class="lineNum">    2676</span>              : </span>
 <span id="L2677"><span class="lineNum">    2677</span>              : // PCRE, as for RealPass (see Pass::Grep). Runs on a NativeGrep thread; the</span>
 <span id="L2678"><span class="lineNum">    2678</span>              : // result arrives on this thread as finishedGrep.</span>
