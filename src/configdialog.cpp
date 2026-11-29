@@ -613,6 +613,10 @@ void ConfigDialog::followActiveProfile(const Profiles &profiles) {
     // QtPass keeps accepting unsigned (or badly signed) .gpg-id lists.
     s.passSigningKey = active->signingKey;
   }
+  // A store typed in the store field that is another profile's opens as
+  // that profile, with its signing key; one inside a signed profile's store
+  // takes that key.
+  QtPassSettings::takeProfileOfStore(s, profiles);
   QtPassSettings::save(s);
 }
 

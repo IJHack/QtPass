@@ -78,6 +78,9 @@ private slots:
   void aLaterRunKeepsTheSavedChoices();
   void finishCreatesAndInitialisesTheStore();
   void finishLeavesAnExistingStoreAlone();
+  void finishOpensAProfilesStoreAsThatProfile();
+  void finishSignsANewProfileStoreWithItsKey();
+  void finishMatchesTheStoreAsItIsSaved();
   void secretKeysAreEmptyWhenGpgFails();
   void programsPageLooksUpAMovedGpgOnPath();
   void browseButtonFillsTheProgramField();
@@ -1104,6 +1107,158 @@ void tst_firstrunwizard::finishPutsAnExistingStoreUnderGit() {
   const AppSettings saved = QtPassSettings::load();
   QVERIFY2(saved.useGit, "Git is saved as on");
   QCOMPARE(QDir::cleanPath(saved.passStore), QDir::cleanPath(store.path()));
+}
+
+/**
+ * @brief A signed profile's store chosen in the wizard while an unsigned
+ *        profile is active opens as that profile, with its signing key:
+ *        the `.gpg-id` checks stay on (scan finding ANT-2026-499FI4VU).
+ */
+void tst_firstrunwizard::finishOpensAProfilesStoreAsThatProfile() {
+  QTemporaryDir lab;
+  QTemporaryDir team;
+  for (const QTemporaryDir *store : {&lab, &team}) {
+    QFile gpgId(QDir(store->path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(gpgId.open(QIODevice::WriteOnly));
+    gpgId.write("AAAABBBBCCCCDDDD\n");
+  }
+  Profiles profiles;
+  Profile labProfile;
+  labProfile.path = lab.path();
+  Profile teamProfile;
+  teamProfile.path = team.path();
+  teamProfile.signingKey = QStringLiteral("TEAMKEY");
+  profiles.insert(QStringLiteral("lab"), labProfile);
+  profiles.insert(QStringLiteral("team"), teamProfile);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([] { QtPassSettings::setProfiles({}); });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passSigningKey.clear();
+    s.passStore = team.path();
+    QtPassSettings::save(s);
+  }
+
+  FirstRunWizard w;
+  walkToDone(w);
+  w.accept();
+  QCOMPARE(w.result(), int(QDialog::Accepted));
+  const AppSettings after = QtPassSettings::load();
+  QCOMPARE(after.activeProfile, QStringLiteral("team"));
+  QCOMPARE(after.passSigningKey, QStringLiteral("TEAMKEY"));
+}
+
+/**
+ * @brief A signed profile's store that the wizard creates gets its list
+ *        signed with that profile's key: the profile is taken before the
+ *        list is written (CodeRabbit on #2397, scan finding
+ *        ANT-2026-499FI4VU).
+ */
+void tst_firstrunwizard::finishSignsANewProfileStoreWithItsKey() {
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  const QString store = scratch.filePath(QStringLiteral("team"));
+  const QString log = scratch.filePath(QStringLiteral("gpg.log"));
+  // The stand-in, logging every call.
+  const QString gpg = scratch.filePath(QStringLiteral("gpg"));
+  {
+    QFile wrapper(gpg);
+    QVERIFY(wrapper.open(QIODevice::WriteOnly));
+    wrapper.write(QByteArray("#!/bin/sh\necho \"$*\" >> '") + log.toUtf8() +
+                  "'\nexec '" + m_gpg.toUtf8() + "' \"$@\"\n");
+  }
+  QVERIFY(QFile::setPermissions(gpg, QFile::ReadOwner | QFile::WriteOwner |
+                                         QFile::ExeOwner));
+  Profiles profiles;
+  Profile lab;
+  lab.path = scratch.filePath(QStringLiteral("lab"));
+  Profile team;
+  team.path = store;
+  team.signingKey = QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  profiles.insert(QStringLiteral("lab"), lab);
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([] { QtPassSettings::setProfiles({}); });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passSigningKey.clear();
+    s.passStore = store;
+    s.gpgExecutable = gpg;
+    QtPassSettings::save(s);
+  }
+
+  FirstRunWizard w;
+  walkToDone(w);
+  ModalRun run = driveModals([&]() { w.accept(); });
+  Q_UNUSED(run)
+  QFile calls(log);
+  QVERIFY(calls.open(QIODevice::ReadOnly));
+  const QString all = QString::fromUtf8(calls.readAll());
+  QVERIFY2(all.contains(QStringLiteral(
+               "--local-user 13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9")),
+           qPrintable(all));
+}
+
+/**
+ * @brief The store is matched as it is saved, cleaned: typed through a link
+ *        followed by "..", it can name another folder than the one saved
+ *        (CodeRabbit on #2397, scan finding ANT-2026-499FI4VU).
+ */
+void tst_firstrunwizard::finishMatchesTheStoreAsItIsSaved() {
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  const QDir dir(scratch.path());
+  QVERIFY(dir.mkpath(QStringLiteral("root/team")));
+  QVERIFY(dir.mkpath(QStringLiteral("else/child")));
+  QVERIFY(dir.mkpath(QStringLiteral("else/team")));
+  for (const QString &store :
+       {QStringLiteral("root/team"), QStringLiteral("else/team")}) {
+    QFile gpgId(dir.filePath(store + QStringLiteral("/.gpg-id")));
+    QVERIFY(gpgId.open(QIODevice::WriteOnly));
+    gpgId.write("AAAABBBBCCCCDDDD\n");
+  }
+  QVERIFY(QFile::link(dir.filePath(QStringLiteral("else/child")),
+                      dir.filePath(QStringLiteral("root/link"))));
+  Profiles profiles;
+  Profile lab;
+  lab.path = dir.filePath(QStringLiteral("lab"));
+  Profile team;
+  team.path = dir.filePath(QStringLiteral("root/team"));
+  team.signingKey = QStringLiteral("TEAMKEY");
+  profiles.insert(QStringLiteral("lab"), lab);
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([] { QtPassSettings::setProfiles({}); });
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  }
+
+  FirstRunWizard w;
+  w.restart();
+  for (int i = 0; i < 4; ++i) {
+    if (w.currentId() == FirstRunWizard::StorePage) {
+      // Typed on the store page: saved cleaned as root/team, while through
+      // the link it is else/team.
+      QLineEdit *path = lineEdit(w.currentPage(), 0);
+      QVERIFY(path != nullptr);
+      path->setText(dir.filePath(QStringLiteral("root/link/../team")));
+      emit path->textEdited(path->text());
+    }
+    QVERIFY(w.currentPage()->isComplete());
+    w.next();
+  }
+  w.accept();
+  QCOMPARE(w.result(), int(QDialog::Accepted));
+  const AppSettings after = QtPassSettings::load();
+  QCOMPARE(QDir::cleanPath(after.passStore),
+           dir.filePath(QStringLiteral("root/team")));
+  QCOMPARE(after.activeProfile, QStringLiteral("team"));
+  QCOMPARE(after.passSigningKey, QStringLiteral("TEAMKEY"));
 }
 
 QTEST_MAIN(tst_firstrunwizard)

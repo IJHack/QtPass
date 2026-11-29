@@ -65,6 +65,85 @@ auto QtPassSettings::activeProfileFlag(std::optional<bool> Profile::*flag)
   return active == profiles.constEnd() ? std::nullopt : (*active).*flag;
 }
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
+namespace {
+/// Spellings compare without case where file systems usually ignore it
+/// (Windows, macOS). On a macOS volume that tells case apart, two folders
+/// differing only in case then count as one profile's store: the safe way
+/// round here, a signing key applied rather than dropped.
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+constexpr auto kStoreCase = Qt::CaseInsensitive;
+#else
+constexpr auto kStoreCase = Qt::CaseSensitive;
+#endif
+
+/**
+ * @brief A folder as compared with a profile's store: resolved when it
+ *        exists, cleaned otherwise.
+ * @param path A folder.
+ * @return The path to compare.
+ */
+auto comparableFolder(const QString &path) -> QString {
+  const QString real = QFileInfo(path).canonicalFilePath();
+  return real.isEmpty() ? QDir::cleanPath(QDir(path).absolutePath()) : real;
+}
+
+/**
+ * @brief Whether @p a and @p b are one folder: decided by the file system
+ *        when both exist (whatever case each is spelled in), else by
+ *        comparing the spellings.
+ * @param a One folder.
+ * @param b The other.
+ * @return true when they are the same folder.
+ */
+auto sameFolder(const QString &a, const QString &b) -> bool {
+#ifndef Q_OS_WIN
+  struct stat first{};
+  struct stat second{};
+  if (::stat(QFile::encodeName(a).constData(), &first) == 0 &&
+      ::stat(QFile::encodeName(b).constData(), &second) == 0) {
+    return first.st_dev == second.st_dev && first.st_ino == second.st_ino;
+  }
+#endif
+  return comparableFolder(a).compare(comparableFolder(b), kStoreCase) == 0;
+}
+
+} // namespace
+
+void QtPassSettings::takeProfileOfStore(AppSettings &settings,
+                                        const Profiles &profiles) {
+  if (settings.passStore.isEmpty()) {
+    return;
+  }
+  // Several profiles can share a folder. The active one wins when it is
+  // among them (an OK that changed nothing changes nothing); else one with
+  // a signing key wins over one without, so a typed folder never opens
+  // unsigned while a signed profile claims it; else the first by name.
+  QString exact;
+  for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {
+    if (i.key().isEmpty() || i.value().path.isEmpty()) {
+      continue;
+    }
+    if (sameFolder(settings.passStore, i.value().path)) {
+      if (i.key() == settings.activeProfile) {
+        exact = i.key();
+        break;
+      }
+      if (exact.isEmpty() || (profiles.value(exact).signingKey.isEmpty() &&
+                              !i.value().signingKey.isEmpty())) {
+        exact = i.key();
+      }
+    }
+  }
+  if (!exact.isEmpty()) {
+    settings.activeProfile = exact;
+    settings.passSigningKey = profiles.value(exact).signingKey;
+  }
+}
+
 auto QtPassSettings::loadEffective() -> AppSettings {
   AppSettings s = load();
   const Profiles profiles = getProfiles();

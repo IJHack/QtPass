@@ -116,6 +116,24 @@ public:
    */
   static auto loadEffective() -> AppSettings;
   /**
+   * @brief Make @p settings use the profile whose store it opens.
+   *
+   * A store folder typed in the first-run wizard or in Settings kept the
+   * profile, and so the signing key, that was active before: a signed
+   * profile's store typed under an unsigned profile was opened with every
+   * `.gpg-id` check off. When @p settings.passStore is a profile's store,
+   * that profile becomes active with its signing key (of several on one
+   * folder: the active one, else one with a signing key, else the first by
+   * name). A folder inside or above a signed profile's store is not
+   * looked at: a signed list names the folder it was written for, so a
+   * store opened inside another with that store's key would refuse its
+   * lists.
+   * @param settings The settings to adjust; passStore is read.
+   * @param profiles The profiles to look in.
+   */
+  static void takeProfileOfStore(AppSettings &settings,
+                                 const Profiles &profiles);
+  /**
    * @brief Persist an AppSettings value object to the singleton store.
    *
    * Writes via SettingsSerializer and invalidates the cached Pass backend so a

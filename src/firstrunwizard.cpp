@@ -201,12 +201,25 @@ void FirstRunWizard::accept() {
     return;
   }
   const QString store = QDir::cleanPath(m_settings.passStore);
+  // A profile's store opens as that profile, with its signing key: taken
+  // before a new store's list is written, so it is signed with that key.
+  // A refused or failed setup puts the previous choice back for a retry.
+  const QString wasActive = m_settings.activeProfile;
+  const QString wasKey = m_settings.passSigningKey;
+  const QString wasStore = m_settings.passStore;
+  // Matched as it is saved: the typed spelling can name another folder (a
+  // link followed by "..").
+  m_settings.passStore = Util::normalizeFolderPath(store);
+  QtPassSettings::takeProfileOfStore(m_settings, QtPassSettings::getProfiles());
   const bool needsGit =
       m_settings.useGit && !QDir(store).exists(QStringLiteral(".git"));
   const bool ready = !isStore(store) ? initialiseStore(store)
                      : needsGit      ? initialiseGit(store)
                                      : true;
   if (!ready) {
+    m_settings.activeProfile = wasActive;
+    m_settings.passSigningKey = wasKey;
+    m_settings.passStore = wasStore;
     return;
   }
   m_settings.passStore = Util::normalizeFolderPath(store);
