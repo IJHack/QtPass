@@ -1154,8 +1154,17 @@ void tst_imitatepass::aRevokedOrTwiceHeldSigningKeyVouchesForNothing() {
   QVERIFY2(!pass.verifyGpgIdFile(gpgId), "revoked: refused");
 
   QVERIFY(write(extra, QByteArray()));
-  QVERIFY(write(blocks, one + "pub:u:4096:1:Y:1:::u:::scSC:\n"));
+  QVERIFY(write(blocks, "pub:u:4096:1:AAAAAAAAAAAAAAAA:1:::u:::scSC:\n"
+                        "uid:u::::1::H::Owner <o@example.invalid>:\n"
+                        "pub:u:4096:1:BBBBBBBBBBBBBBBB:1:::u:::scSC:\n"
+                        "uid:u::::1::H::Thief <t@example.invalid>:\n"));
   QVERIFY2(!pass.verifyGpgIdFile(gpgId), "two blocks: refused");
+  // The message names both holders and what to do.
+  const QString why = pass.refusalFor(gpgId);
+  QVERIFY2(why.contains(QStringLiteral("Owner")) &&
+               why.contains(QStringLiteral("Thief")) &&
+               why.contains(QStringLiteral("delete it")),
+           qPrintable(why));
 #endif
 }
 

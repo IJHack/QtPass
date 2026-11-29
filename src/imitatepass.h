@@ -47,6 +47,17 @@ protected:
    */
   auto signingKeyHeldOnce(const QString &fingerprint) -> bool;
   /**
+   * @brief The message for a list verifyGpgIdFile() refused: why, when the
+   *        signing key is held by more than one key block (naming them and
+   *        what to do); else that the signature is invalid.
+   * @param gpgIdFile The list.
+   * @return The message, translated.
+   */
+  auto refusalFor(const QString &gpgIdFile) const -> QString;
+  /// Why the last verifyGpgIdFile() refused a good signature; see
+  /// refusalFor().
+  QString m_verifyRefusal;
+  /**
    * @brief Verify .gpg-id file exists and is valid.
    * @param file Path to check.
    * @return true if valid.

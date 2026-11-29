@@ -320,6 +320,13 @@ public:
    */
   static auto signingKeyOrExported(const QString &passSigningKey) -> QString;
   /**
+   * @brief A user ID as a message may show it: no control characters, and no
+   *        angle brackets that a message box could take for markup.
+   * @param uid The user ID field of a colon listing.
+   * @return The cleaned name.
+   */
+  static auto plainUserId(const QString &uid) -> QString;
+  /**
    * @brief The gpg `-r` argument for one recipient line: a bare mail
    *        address in gpg's exact form, `<address>`; anything else as
    *        written.

@@ -231,8 +231,7 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
   file = file + ".gpg";
   QString gpgIdPath = Pass::getGpgIdPath(file, m_settings.passStore);
   if (!verifyGpgIdFile(gpgIdPath)) {
-    emit critical(tr("Check .gpg-id file signature!"),
-                  tr("Signature for %1 is invalid.").arg(gpgIdPath));
+    emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdPath));
     return;
   }
   transactionHelper trans(this, PASS_INSERT);
@@ -463,8 +462,7 @@ auto ImitatePass::signGpgIdFile(const QString &gpgIdFile,
     return false;
   }
   if (!verifyGpgIdFile(gpgIdFile)) {
-    emit critical(tr("Check .gpg-id file signature!"),
-                  tr("Signature for %1 is invalid.").arg(gpgIdFile));
+    emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdFile));
     return false;
   }
   return true;
@@ -638,6 +636,7 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
  * @return was verification successful?
  */
 auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
+  m_verifyRefusal.clear();
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
   QStringList signingKeys =
       m_settings.passSigningKey.split(" ", Qt::SkipEmptyParts);
@@ -730,24 +729,50 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
 }
 
 auto ImitatePass::signingKeyHeldOnce(const QString &fingerprint) -> bool {
-  // --no-options: a list-filter in gpg.conf hides key blocks from the
-  // listing, also with --with-colons, and could hide the second one.
+  // A list-filter in gpg.conf hides key blocks from the listing, also with
+  // --with-colons, and could hide the second one: one given here replaces
+  // it and selects every key. The rest of gpg.conf stays, so the keyrings
+  // listed are those the verification read.
   QString listing;
   if (Executor::executeBlocking(
           m_settings.gpgExecutable,
-          {QStringLiteral("--no-options"), QStringLiteral("--batch"),
-           QStringLiteral("--with-colons"), QStringLiteral("--list-keys"),
-           QStringLiteral("--"), fingerprint},
+          {QStringLiteral("--batch"), QStringLiteral("--list-filter"),
+           QStringLiteral("select=key_size>0"), QStringLiteral("--with-colons"),
+           QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint},
           &listing) != 0) {
     return false;
   }
-  int blocks = 0;
+  // Each block by its first user ID, or its key ID when it has none.
+  QStringList holders;
+  bool named = true;
   for (const QString &line : listing.split(QLatin1Char('\n'))) {
-    if (line.startsWith(QLatin1String("pub:"))) {
-      ++blocks;
+    const QStringList field = line.split(QLatin1Char(':'));
+    if (field.value(0) == QLatin1String("pub")) {
+      holders << field.value(4);
+      named = false;
+    } else if (field.value(0) == QLatin1String("uid") && !named &&
+               !holders.isEmpty()) {
+      holders.last() = QStringLiteral("%1 (%2)").arg(
+          Pass::plainUserId(field.value(9)), holders.last());
+      named = true;
     }
   }
-  return blocks == 1;
+  if (holders.size() > 1) {
+    m_verifyRefusal =
+        tr("The signing key %1 is held by more than one key: %2. gpg may "
+           "judge a signature by any of them, so no signed recipient list is "
+           "accepted. A key that holds someone else's signing key as a "
+           "subkey was made to do so: look at it, and delete it if you did "
+           "not expect it.")
+            .arg(fingerprint, holders.join(QStringLiteral(", ")));
+  }
+  return holders.size() == 1;
+}
+
+auto ImitatePass::refusalFor(const QString &gpgIdFile) const -> QString {
+  return m_verifyRefusal.isEmpty()
+             ? tr("Signature for %1 is invalid.").arg(gpgIdFile)
+             : m_verifyRefusal;
 }
 
 /**
@@ -767,8 +792,7 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
   // carry a different directory's list, which would re-encrypt to wrong keys.
   if (!gpgIdFilesVerified.contains(gpgIdPath)) {
     if (!verifyGpgIdFile(gpgIdPath)) {
-      emit critical(tr("Check .gpg-id file signature!"),
-                    tr("Signature for %1 is invalid.").arg(gpgIdPath));
+      emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdPath));
       return false;
     }
     // Once per list: a line two key blocks hold may encrypt to either. In
