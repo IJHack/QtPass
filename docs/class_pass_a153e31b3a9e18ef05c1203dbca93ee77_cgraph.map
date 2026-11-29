@@ -1,0 +1,5 @@
+<map id="Pass::recipientArgument" name="Pass::recipientArgument">
+<area shape="rect" id="Node000001" title="The &#45;r argument for one recipient line, as this backend&#39;s encryption hands it to gpg: the probe (encr..." alt="" coords="5,5,185,33"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a6b4e7ca8a30d89e3ba12bf780844082d" title="A bare mail address in gpg&#39;s exact form, &lt;address&gt;; any other line as written." alt="" coords="233,5,410,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,17,220,19,214,19,185,22"/>
+</map>

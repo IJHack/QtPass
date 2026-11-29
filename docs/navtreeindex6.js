@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"functions_func_u.html":[3,3,1,20],
+"functions_func_v.html":[3,3,1,21],
+"functions_func_w.html":[3,3,1,22],
 "functions_func_~.html":[3,3,1,23],
 "functions_g.html":[3,3,0,7],
 "functions_h.html":[3,3,0,8],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "rnpcrypto_8h.html":[4,0,1,78],
 "rnpcrypto_8h_source.html":[4,0,1,78],
 "secretlineedit_8cpp.html":[4,0,1,79],
-"secretlineedit_8cpp_source.html":[4,0,1,79],
-"secretlineedit_8h.html":[4,0,1,80],
-"secretlineedit_8h_source.html":[4,0,1,80],
-"secretplaintextedit_8cpp.html":[4,0,1,81]
+"secretlineedit_8cpp_source.html":[4,0,1,79]
 };

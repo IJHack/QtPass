@@ -68,12 +68,12 @@ var NAVTREEINDEX =
 "annotated.html",
 "class_first_run_wizard.html#a14958ddb0cfbdc353e4ca77c9418f92ca60ce1c6692a23daad6b62bcac3f63e47",
 "class_main_window.html#a083c74efb3eabf7f2ccd7fa691bf8841",
-"class_pass.html#a6cca7cd5646a752c16dac59df6e53581",
-"class_qt_pass_settings.html",
-"class_store_wizard_page.html#abaaf1e540ea6366d352a691eea7a3db5",
-"functions_func_~.html",
-"secretplaintextedit_8cpp_source.html",
-"struct_totp_1_1_settings.html"
+"class_pass.html#a6a9aa8dc4ff288ce256351b671533a84",
+"class_qt_pass.html#ae856718a4e0fdd5f200a655b291e5f04",
+"class_store_wizard_page.html#a8089e9bf2ad6987d309fcccfde5b2eff",
+"functions_func_u.html",
+"secretlineedit_8h.html",
+"struct_store_drag_item.html#a6f0117fb57988969a4954b64c60e11d4a88183b946cc5f0e8c96b2e66e1c74a7e"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

@@ -167,6 +167,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a42e9cac7145a8a360085120311b607cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entries a <span class="tt">pass <a class="el" href="class_pass.html#aa0971162be08e9090e278b9f0a0aae09" title="Initialize the Pass instance with a settings snapshot.">init</a></span> of <code class="param">dir</code> with <code class="param">users</code> would hand to someone who cannot read them now (an entry copied in from a folder they are not on), less whom the change adds. pass re-encrypts every entry itself, so the caller asks before it runs. None by default; the pass backend tells.  <br /></td></tr>
 <tr class="memitem:a4ee1795c882f58dec609e19fceec490a" id="r_a4ee1795c882f58dec609e19fceec490a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a4ee1795c882f58dec609e19fceec490a">entriesMoveWouldWiden</a> (const QString &amp;src, const QString &amp;dest) -&gt; QStringList override</td></tr>
 <tr class="memdesc:a4ee1795c882f58dec609e19fceec490a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entries already in the place a <span class="tt">pass mv</span> or <span class="tt">pass cp</span> of <code class="param">src</code> to <code class="param">dest</code> re-encrypts (the whole destination folder) that would gain a reader they do not have. What is moved or copied itself is the user's own and not counted. None by default.  <br /></td></tr>
+<tr class="memitem:a26f90051f7ecf590712f5f3ed357defd" id="r_a26f90051f7ecf590712f5f3ed357defd"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a26f90051f7ecf590712f5f3ed357defd">recipientArgument</a> (const QString &amp;line) const -&gt; QString override</td></tr>
+<tr class="memdesc:a26f90051f7ecf590712f5f3ed357defd"><td class="mdescLeft">&#160;</td><td class="mdescRight">As written: pass hands each line to gpg itself, so the probe must reach what pass will.  <br /></td></tr>
 <tr class="memitem:a12a7e631a5040eee70da06585fe047ba" id="r_a12a7e631a5040eee70da06585fe047ba"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a12a7e631a5040eee70da06585fe047ba">Init</a> (QString path, const QList&lt; <a class="el" href="struct_user_info.html">UserInfo</a> &gt; &amp;users) override</td></tr>
 <tr class="memdesc:a12a7e631a5040eee70da06585fe047ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize password store.  <br /></td></tr>
 <tr class="memitem:acbbb510bd58cdceae53d34985453fc83" id="r_acbbb510bd58cdceae53d34985453fc83"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acbbb510bd58cdceae53d34985453fc83">Move</a> (const QString src, const QString dest, const bool force) override</td></tr>
@@ -230,6 +232,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a57cc7915c4d3f4a795b0ec8ad4056482 inherit pub_static_methods_class_pass"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if GPG supports Ed25519 encryption.  <br /></td></tr>
 <tr class="memitem:a126c484e0780c5ac98a57007a4daa926 inherit pub_static_methods_class_pass" id="r_a126c484e0780c5ac98a57007a4daa926"><td class="memItemLeft">static QString&#160;</td><td class="memItemRight"><a class="el" href="class_pass.html#a126c484e0780c5ac98a57007a4daa926">getDefaultKeyTemplate</a> (const QString &amp;gpgExecutable={})</td></tr>
 <tr class="memdesc:a126c484e0780c5ac98a57007a4daa926 inherit pub_static_methods_class_pass"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get default key template for new GPG keys.  <br /></td></tr>
+<tr class="memitem:a6b4e7ca8a30d89e3ba12bf780844082d inherit pub_static_methods_class_pass" id="r_a6b4e7ca8a30d89e3ba12bf780844082d"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="class_pass.html#a6b4e7ca8a30d89e3ba12bf780844082d">exactRecipientArg</a> (const QString &amp;line) -&gt; QString</td></tr>
+<tr class="memdesc:a6b4e7ca8a30d89e3ba12bf780844082d inherit pub_static_methods_class_pass"><td class="mdescLeft">&#160;</td><td class="mdescRight">A bare mail address in gpg's exact form, <span class="tt">&lt;address&gt;</span>; any other line as written.  <br /></td></tr>
 <tr class="memitem:a509ee483ff6aeabd3d6afd0cf22709bb inherit pub_static_methods_class_pass" id="r_a509ee483ff6aeabd3d6afd0cf22709bb"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="class_pass.html#a509ee483ff6aeabd3d6afd0cf22709bb">keyLinesHeldTwiceIn</a> (const QStringList &amp;lines, const QString &amp;listing) -&gt; QHash&lt; QString, QStringList &gt;</td></tr>
 <tr class="memdesc:a509ee483ff6aeabd3d6afd0cf22709bb inherit pub_static_methods_class_pass"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_pass.html#a8aa9a79a66c5ee38e2f70692ff8f94d4" title="The key ID and fingerprint lines of a recipient list that more than one key block holds,...">keyLinesHeldTwice()</a> on a listing already made.  <br /></td></tr>
 <tr class="memitem:a3058d3741957dc2afd1d763f0a084d49 inherit pub_static_methods_class_pass" id="r_a3058d3741957dc2afd1d763f0a084d49"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="class_pass.html#a3058d3741957dc2afd1d763f0a084d49">describeKeyLinesHeldTwice</a> (const std::optional&lt; QHash&lt; QString, QStringList &gt; &gt; &amp;held) -&gt; QString</td></tr>
@@ -570,7 +574,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_pass.html#a109a1abbd06afe20ed85c2fc9b46427c">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="realpass_8h_source.html#l00591">591</a> of file <a class="el" href="realpass_8h_source.html">realpass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="realpass_8h_source.html#l00601">601</a> of file <a class="el" href="realpass_8h_source.html">realpass.h</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -899,7 +903,7 @@ Additional Inherited Members</h2></td></tr>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
 <div id="dynsection-13-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_real_pass_a19444a1a8133930a9f32ccf6a5f2629d_cgraph.svg" width="100%" height="527"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_real_pass_a19444a1a8133930a9f32ccf6a5f2629d_cgraph.svg" width="100%" height="520"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
@@ -1820,6 +1824,44 @@ Additional Inherited Members</h2></td></tr>
 <div id="dynsection-40-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_real_pass_a7f4e533ac300c1a6acbecf7c54642719_icgraph.svg" width="100%" height="454"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
+
+</div>
+</div>
+<a id="a26f90051f7ecf590712f5f3ed357defd" name="a26f90051f7ecf590712f5f3ed357defd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f90051f7ecf590712f5f3ed357defd">&#9670;&#160;</a></span>recipientArgument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto RealPass::recipientArgument </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>line</em></span></td><td>)</td>
+          <td> const -&gt; QString</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>As written: pass hands each line to gpg itself, so the probe must reach what pass will. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line</td><td>One recipient line. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code class="param">line</code>. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="class_pass.html#a153e31b3a9e18ef05c1203dbca93ee77">Pass</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="realpass_8h_source.html#l00548">548</a> of file <a class="el" href="realpass_8h_source.html">realpass.h</a>.</p>
 
 </div>
 </div>

@@ -30,6 +30,7 @@ var class_real_pass =
     [ "passMoveOrCopy", "class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794", null ],
     [ "passMoveTarget", "class_real_pass.html#a31a3137e7df0e1e3929f0c9e30e18662", null ],
     [ "passName", "class_real_pass.html#a7f4e533ac300c1a6acbecf7c54642719", null ],
+    [ "recipientArgument", "class_real_pass.html#a26f90051f7ecf590712f5f3ed357defd", null ],
     [ "reencryptFailed", "class_real_pass.html#ae82ad79b6a4d5d87548cc14247d22779", null ],
     [ "reencryptFailed", "class_real_pass.html#a5e54561fccd028576a58b17731907880", null ],
     [ "refuseIgnoredThatMoves", "class_real_pass.html#a2fd6d533c480d182529f809467a050eb", null ],

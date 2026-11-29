@@ -42,18 +42,18 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryMed">81.8&nbsp;%</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">11</td>
-            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">11</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 15:31:09</td>
+            <td class="headerValue">2026-11-29 20:17:09</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">2</td>
-            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">2</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span>              :  * This is used as a fallback when RealPass cannot be initialized.</span>
 <span id="L40"><span class="lineNum">      40</span>              :  */</span>
 <span id="L41"><span class="lineNum">      41</span>              : class ImitatePass : public Pass {</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         750 :   Q_OBJECT</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         753 :   Q_OBJECT</span></span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              :   friend class tst_util;</span>
 <span id="L45"><span class="lineNum">      45</span>              :   friend class tst_imitatepass;</span>
@@ -450,12 +450,12 @@
 <span id="L377"><span class="lineNum">     377</span>              :      */</span>
 <span id="L378"><span class="lineNum">     378</span>              :     TransactionHelper(SimpleTransaction *trans, PROCESS result)</span>
 <span id="L379"><span class="lineNum">     379</span>              :         : m_transaction(trans), m_result(result) {</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         119 :       m_transaction-&gt;transactionStart();</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         119 :     }</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         122 :       m_transaction-&gt;transactionStart();</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         122 :     }</span></span>
 <span id="L382"><span class="lineNum">     382</span>              :     /**</span>
 <span id="L383"><span class="lineNum">     383</span>              :      * @brief End transaction on destruction.</span>
 <span id="L384"><span class="lineNum">     384</span>              :      */</span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         119 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         122 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
 <span id="L386"><span class="lineNum">     386</span>              :   };</span>
 <span id="L387"><span class="lineNum">     387</span>              : </span>
 <span id="L388"><span class="lineNum">     388</span>              : protected:</span>
@@ -539,9 +539,9 @@
 <span id="L466"><span class="lineNum">     466</span>              :    * @param err Not needed: the placement is known, not inferred.</span>
 <span id="L467"><span class="lineNum">     467</span>              :    * @return true when the entry is in the store.</span>
 <span id="L468"><span class="lineNum">     468</span>              :    */</span>
-<span id="L469"><span class="lineNum">     469</span> <span class="tlaUNC">           0 :   [[nodiscard]] auto insertWritten(const QString &amp;err) const -&gt; bool override {</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">           1 :   [[nodiscard]] auto insertWritten(const QString &amp;err) const -&gt; bool override {</span></span>
 <span id="L470"><span class="lineNum">     470</span>              :     Q_UNUSED(err);</span>
-<span id="L471"><span class="lineNum">     471</span> <span class="tlaUNC">           0 :     return m_insertPlaced;</span></span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">           1 :     return m_insertPlaced;</span></span>
 <span id="L472"><span class="lineNum">     472</span>              :   }</span>
 <span id="L473"><span class="lineNum">     473</span>              : </span>
 <span id="L474"><span class="lineNum">     474</span>              :   /**</span>
