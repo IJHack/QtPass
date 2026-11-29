@@ -11,9 +11,14 @@
 #include "storemodel.h"
 #include <QFileInfo>
 #include <QFileSystemModel>
+#include <QFileSystemWatcher>
 #include <QModelIndex>
 #include <QObject>
+#include <QSet>
 #include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <memory>
 
 class Pass;
 class QTreeView;
@@ -29,6 +34,14 @@ class QTreeView;
  * system model, the proxy and the view together (this sequence used to be
  * spelled out five times); dirFor()/fileFor() are the two path mappings
  * that were duplicated across MainWindow and Util.
+ *
+ * The file system model does not watch the store itself: when files in a
+ * folder it lists change, Qt finds each changed row by a linear search, so
+ * a pulled commit that rewrote N entries of one folder froze the window for
+ * on the order of N² comparisons (half a minute for 20000). StoreTree
+ * watches the folders the model has listed instead and, once they have
+ * been quiet for a moment, builds a fresh model (reload()), which costs
+ * time linear in what it lists.
  */
 class StoreTree : public QObject {
   Q_OBJECT
@@ -49,6 +62,14 @@ public:
    * @param path Password store directory.
    */
   void setStore(const QString &path);
+
+  /**
+   * @brief List the store again in a fresh file system model and swap it in
+   *        once the store root and every expanded folder are listed,
+   *        keeping the expanded folders, the current entry and the scroll
+   *        position. Runs by itself a moment after a listed folder changed.
+   */
+  void reload();
 
   /**
    * @brief Hand the proxy the backend it drops onto.
@@ -130,19 +151,65 @@ public:
   [[nodiscard]] auto store() const -> QString { return m_store; }
   /// @return The proxy the view shows.
   [[nodiscard]] auto proxy() -> StoreModel & { return m_proxy; }
-  /// @return The file system model under the proxy.
-  [[nodiscard]] auto fileSystem() -> QFileSystemModel & { return m_fs; }
+  /// @return The file system model under the proxy; reload() replaces it.
+  [[nodiscard]] auto fileSystem() -> QFileSystemModel & { return *m_fs; }
   /// @return The tree view.
   [[nodiscard]] auto view() const -> QTreeView * { return m_view; }
 
+signals:
+  /**
+   * @brief The file system model the view shows finished listing a folder;
+   *        also once for the store root after reload() swapped models.
+   * @param path Absolute folder path.
+   */
+  void directoryLoaded(const QString &path);
+
 private:
+  /**
+   * @brief A file system model as the tree uses it: `*.gpg` only, and not
+   *        watching (see the class description).
+   * @return The new model, not rooted yet.
+   */
+  auto makeModel() -> std::unique_ptr<QFileSystemModel>;
+  /**
+   * @brief Hide the size, type and date columns and sort by name, once a
+   *        source model is attached.
+   */
+  void setUpColumns();
+  /**
+   * @brief Watch @p dir from now on, as the shown model has listed it.
+   * @param dir Absolute folder path.
+   */
+  void watchDir(const QString &dir);
+  /**
+   * @brief Swap in the model reload() built, restoring the view.
+   */
+  void swapInFresh();
+
   /** @brief The tree view this object drives; owned by the main window. */
   QTreeView *m_view;
   /**
    * @brief Source model over the store directory, filtered to `*.gpg`;
-   *        re-rooted by setStore().
+   *        re-rooted by setStore(), replaced by reload().
    */
-  QFileSystemModel m_fs;
+  std::unique_ptr<QFileSystemModel> m_fs;
+  /**
+   * @brief The model reload() replaced, kept until the next one: a caller
+   *        still holding it reads stale rows instead of freed memory.
+   */
+  std::unique_ptr<QFileSystemModel> m_retired;
+  /** @brief The model reload() is building, until it is swapped in. */
+  std::unique_ptr<QFileSystemModel> m_fresh;
+  /** @brief Folders m_fresh still has to list before the swap. */
+  QSet<QString> m_freshPending;
+  /** @brief A reload() came while m_fresh was built: run one after it. */
+  bool m_reloadAgain = false;
+  /** @brief Ends the wait for m_fresh: it is swapped in as it is. */
+  QTimer m_freshDeadline;
+  /** @brief The folders the shown model has listed. */
+  QFileSystemWatcher m_watcher;
+  /** @brief Waits for the watched folders to be quiet, then reload(). */
+  QTimer m_reloadTimer;
   /**
    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the
    *        search filter and handles drag and drop.

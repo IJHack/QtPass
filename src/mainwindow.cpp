@@ -1448,12 +1448,12 @@ void MainWindow::applySearchText(const QString &text) {
   // Disconnected at once: with deleteLater() alone, a folder that finished
   // loading before the deletion still ran the open, or ran it twice.
   const auto stop = [this, pending] {
-    disconnect(&m_tree->fileSystem(), nullptr, pending, nullptr);
+    disconnect(m_tree, nullptr, pending, nullptr);
     disconnect(ui->lineEdit, nullptr, pending, nullptr);
     pending->deleteLater();
   };
   connect(ui->lineEdit, &QLineEdit::textChanged, pending, stop);
-  connect(&m_tree->fileSystem(), &QFileSystemModel::directoryLoaded, pending,
+  connect(m_tree, &StoreTree::directoryLoaded, pending,
           [this, stop](const QString &) {
             searchTimer.stop();
             onTimeoutSearch();

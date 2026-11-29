@@ -9,39 +9,181 @@
 #include "util.h"
 #include <QDir>
 #include <QHeaderView>
+#include <QScrollBar>
 #include <QTreeView>
+#include <algorithm>
 
 StoreTree::StoreTree(QTreeView *view, QObject *parent)
-    : QObject(parent), m_view(view) {
-  m_fs.setNameFilters(QStringList() << QStringLiteral("*.gpg"));
-  m_fs.setNameFilterDisables(false);
-
+    : QObject(parent), m_view(view), m_fs(makeModel()) {
   m_view->setModel(&m_proxy);
   m_view->setHeaderHidden(true);
   m_view->setIndentation(15);
   m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
   m_view->setContextMenuPolicy(Qt::CustomContextMenu);
+
+  // A burst of changes (a pull, a re-encryption) ends in one reload.
+  m_reloadTimer.setSingleShot(true);
+  m_reloadTimer.setInterval(300);
+  connect(&m_watcher, &QFileSystemWatcher::directoryChanged, &m_reloadTimer,
+          qOverload<>(&QTimer::start));
+  connect(&m_reloadTimer, &QTimer::timeout, this, &StoreTree::reload);
+  m_freshDeadline.setSingleShot(true);
+  m_freshDeadline.setInterval(3000);
+  connect(&m_freshDeadline, &QTimer::timeout, this, &StoreTree::swapInFresh);
+}
+
+auto StoreTree::makeModel() -> std::unique_ptr<QFileSystemModel> {
+  auto model = std::make_unique<QFileSystemModel>();
+  model->setNameFilters(QStringList() << QStringLiteral("*.gpg"));
+  model->setNameFilterDisables(false);
+  model->setOption(QFileSystemModel::DontWatchForChanges, true);
+  QFileSystemModel *raw = model.get();
+  connect(raw, &QFileSystemModel::directoryLoaded, this,
+          [this, raw](const QString &path) {
+            if (raw == m_fs.get()) {
+              watchDir(path);
+              emit directoryLoaded(path);
+            } else if (raw == m_fresh.get()) {
+              m_freshPending.remove(QDir::cleanPath(path));
+              if (m_freshPending.isEmpty()) {
+                // Out of the model's own signal: the swap deletes models.
+                QTimer::singleShot(0, this, &StoreTree::swapInFresh);
+              }
+            }
+          });
+  return model;
+}
+
+void StoreTree::setUpColumns() {
+  // Columns exist only once a source model is attached: hiding the size,
+  // type and date ones is a no-op before that point, and addressing header
+  // section 0 without any sections crashes on Qt 6.8.
+  m_view->setColumnHidden(1, true);
+  m_view->setColumnHidden(2, true);
+  m_view->setColumnHidden(3, true);
+  m_view->header()->setSectionResizeMode(0, QHeaderView::Stretch);
+  m_view->sortByColumn(0, Qt::AscendingOrder);
+}
+
+void StoreTree::watchDir(const QString &dir) {
+  const QString clean = QDir::cleanPath(dir);
+  if (!m_watcher.directories().contains(clean)) {
+    m_watcher.addPath(clean);
+  }
+}
+
+void StoreTree::reload() {
+  if (m_store.isEmpty()) {
+    return;
+  }
+  if (m_fresh != nullptr) {
+    // One build at a time. What changed meanwhile may be missing from it:
+    // list once more after the swap.
+    m_reloadAgain = true;
+    return;
+  }
+  m_reloadTimer.stop();
+  m_fresh = makeModel();
+  m_freshPending.clear();
+  const QString root = QDir::cleanPath(m_store);
+  m_fresh->setRootPath(root);
+  m_freshPending.insert(root);
+  m_fresh->fetchMore(m_fresh->index(root));
+  // The expanded folders that still exist, so the swap can show them
+  // expanded at once.
+  for (const QString &dir : m_watcher.directories()) {
+    if (dir == root || !QFileInfo(dir).isDir()) {
+      continue;
+    }
+    const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
+    if (!shown.isValid() || !m_view->isExpanded(shown)) {
+      continue;
+    }
+    m_freshPending.insert(dir);
+    m_fresh->fetchMore(m_fresh->index(dir));
+  }
+  m_freshDeadline.start();
+}
+
+void StoreTree::swapInFresh() {
+  m_freshDeadline.stop();
+  if (m_fresh == nullptr) {
+    return;
+  }
+  // What the view shows now, by path.
+  QStringList expanded;
+  for (const QString &dir : m_watcher.directories()) {
+    const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
+    if (shown.isValid() && m_view->isExpanded(shown)) {
+      expanded << dir;
+    }
+  }
+  // Parents first, so each expand finds its row.
+  std::sort(expanded.begin(), expanded.end(),
+            [](const QString &a, const QString &b) {
+              return a.count(QLatin1Char('/')) < b.count(QLatin1Char('/'));
+            });
+  const QString current =
+      m_fs->filePath(m_proxy.mapToSource(m_view->currentIndex()));
+  const int scroll = m_view->verticalScrollBar()->value();
+
+  m_retired = std::move(m_fs);
+  m_fs = std::move(m_fresh);
+  m_freshPending.clear();
+  m_proxy.setModelAndStore(m_fs.get(), m_store);
+  setUpColumns();
+  m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
+  const QStringList watched = m_watcher.directories();
+  if (!watched.isEmpty()) {
+    m_watcher.removePaths(watched);
+  }
+  watchDir(m_store);
+  for (const QString &dir : std::as_const(expanded)) {
+    const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
+    if (shown.isValid()) {
+      m_view->expand(shown);
+      watchDir(dir);
+    }
+  }
+  if (!current.isEmpty()) {
+    const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(current));
+    if (shown.isValid()) {
+      m_view->setCurrentIndex(shown);
+    }
+  }
+  m_view->verticalScrollBar()->setValue(scroll);
+  emit directoryLoaded(m_store);
+  if (m_reloadAgain) {
+    m_reloadAgain = false;
+    m_reloadTimer.start();
+  }
 }
 
 void StoreTree::setStore(const QString &path) {
   m_store = path;
-  const QModelIndex rootDir = m_fs.setRootPath(path);
-  m_fs.fetchMore(rootDir);
+  // A build for the previous store is dropped; the folders watched were
+  // that store's.
+  m_freshDeadline.stop();
+  m_fresh.reset();
+  m_freshPending.clear();
+  m_reloadAgain = false;
+  if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {
+    m_watcher.removePaths(watched);
+  }
+  const QModelIndex rootDir = m_fs->setRootPath(path);
+  m_fs->fetchMore(rootDir);
   if (m_proxy.sourceModel() == nullptr) {
-    m_proxy.setModelAndStore(&m_fs, path);
-    // Columns exist only once a source model is attached: hiding the size,
-    // type and date ones is a no-op before that point, and addressing header
-    // section 0 without any sections crashes on Qt 6.8.
-    m_view->setColumnHidden(1, true);
-    m_view->setColumnHidden(2, true);
-    m_view->setColumnHidden(3, true);
-    m_view->header()->setSectionResizeMode(0, QHeaderView::Stretch);
-    m_view->sortByColumn(0, Qt::AscendingOrder);
+    m_proxy.setModelAndStore(m_fs.get(), path);
+    setUpColumns();
   } else {
     m_proxy.setStore(path);
   }
   m_proxy.setFilterRegularExpression(QRegularExpression());
   m_view->setRootIndex(m_proxy.rootIndexFor(path));
+  // The root is listed already when the model knew this store before.
+  if (QFileInfo(path).isDir()) {
+    watchDir(path);
+  }
 }
 
 void StoreTree::setPass(Pass *pass) { m_proxy.setPass(pass); }
@@ -58,7 +200,7 @@ auto StoreTree::dirFor(const QModelIndex &index, bool forPass) const
   if (!index.isValid()) {
     return forPass ? QString() : abspath;
   }
-  const QFileInfo info = m_fs.fileInfo(m_proxy.mapToSource(index));
+  const QFileInfo info = m_fs->fileInfo(m_proxy.mapToSource(index));
   QString filePath =
       info.isFile() ? info.absolutePath() : info.absoluteFilePath();
   if (forPass) {
@@ -74,10 +216,11 @@ auto StoreTree::currentDir(bool forPass) const -> QString {
 
 auto StoreTree::fileFor(const QModelIndex &index, bool forPass) const
     -> QString {
-  if (!index.isValid() || !m_fs.fileInfo(m_proxy.mapToSource(index)).isFile()) {
+  if (!index.isValid() ||
+      !m_fs->fileInfo(m_proxy.mapToSource(index)).isFile()) {
     return {};
   }
-  QString filePath = m_fs.filePath(m_proxy.mapToSource(index));
+  QString filePath = m_fs->filePath(m_proxy.mapToSource(index));
   if (forPass) {
     filePath = QDir(m_store).relativeFilePath(filePath);
     filePath.replace(Util::endsWithGpg(), "");
@@ -90,11 +233,11 @@ auto StoreTree::currentFile(bool forPass) const -> QString {
 }
 
 auto StoreTree::fileInfo(const QModelIndex &index) const -> QFileInfo {
-  return m_fs.fileInfo(m_proxy.mapToSource(index));
+  return m_fs->fileInfo(m_proxy.mapToSource(index));
 }
 
 auto StoreTree::indexFor(const QString &path) const -> QModelIndex {
-  const QModelIndex src = m_fs.index(path);
+  const QModelIndex src = m_fs->index(path);
   return src.isValid() ? m_proxy.mapFromSource(src) : QModelIndex();
 }
 

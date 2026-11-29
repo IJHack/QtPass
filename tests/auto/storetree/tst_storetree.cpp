@@ -5,6 +5,7 @@
 #include <QFileSystemModel>
 #include <QHeaderView>
 #include <QRegularExpression>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <QtTest>
@@ -30,6 +31,9 @@ private slots:
   void searchNeverMatchesAnEarlierStore();
   void aStoreReachedThroughALinkStillLists();
   void aLinkInsideTheStoreIsListedButNeverEntered();
+  void theTreeFollowsChangesWithoutQtWatchingThem();
+  void aBurstOfChangesIsOneReload();
+  void aReloadAskedForDuringOneRunsAfterIt();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -305,6 +309,110 @@ void tst_storetree::aLinkInsideTheStoreIsListedButNeverEntered() {
   QVERIFY2(listed.contains(m_store + QStringLiteral("/folder/inner.gpg")),
            qPrintable(listed.join(", ")));
 #endif
+}
+
+/**
+ * @brief The file system model does not watch the store: Qt finds each
+ *        changed row of a watched folder by a linear search, so a pulled
+ *        commit rewriting N entries of one folder froze the window for N²
+ *        comparisons (scan finding ANT-2026-OJ33F28Z). StoreTree watches the
+ *        listed folders itself and lists the store again: an added and a
+ *        removed entry show, and the expanded folder and the current entry
+ *        stay.
+ */
+void tst_storetree::theTreeFollowsChangesWithoutQtWatchingThem() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(tree.fileSystem().testOption(QFileSystemModel::DontWatchForChanges));
+  const QModelIndex folder = waitFor(tree, m_store + QStringLiteral("/folder"));
+  view.expand(folder);
+  const QString inner = m_store + QStringLiteral("/folder/inner.gpg");
+  view.setCurrentIndex(waitFor(tree, inner));
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/added.gpg"));
+  QVERIFY(QFile::remove(m_store + QStringLiteral("/top.gpg")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QVERIFY(tree.fileSystem().testOption(QFileSystemModel::DontWatchForChanges));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/added.gpg")).isValid());
+  QVERIFY2(!tree.indexFor(m_store + QStringLiteral("/top.gpg")).isValid(),
+           "a removed entry is gone");
+  const QModelIndex folderNow =
+      tree.indexFor(m_store + QStringLiteral("/folder"));
+  QVERIFY(folderNow.isValid());
+  QVERIFY2(view.isExpanded(folderNow), "the expanded folder stays expanded");
+  QCOMPARE(tree.fileFor(view.currentIndex(), false), inner);
+  QCOMPARE(view.rootIndex(), tree.rootIndex());
+  QVERIFY(view.isColumnHidden(1) && view.isColumnHidden(2) &&
+          view.isColumnHidden(3));
+}
+
+/**
+ * @brief A burst of changes, as a pull that rewrites many entries, ends in
+ *        one listing of the store, not one per change.
+ */
+void tst_storetree::aBurstOfChangesIsOneReload() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  const int n = 2000;
+  const QString prefix(120, QLatin1Char('x'));
+  for (int i = 0; i < n; ++i) {
+    makeEntry(QStringLiteral("%1%2.gpg").arg(prefix).arg(i));
+  }
+  QVERIFY(waitFor(tree,
+                  m_store + QStringLiteral("/%1%2.gpg").arg(prefix).arg(n - 1))
+              .isValid());
+  QTest::qWait(1000);
+  QSignalSpy loaded(&tree, &StoreTree::directoryLoaded);
+  const QFileSystemModel *before = &tree.fileSystem();
+  // As git does: every entry replaced by a new file.
+  for (int i = 0; i < n; ++i) {
+    const QString path =
+        QDir(m_store).filePath(QStringLiteral("%1%2.gpg").arg(prefix).arg(i));
+    QFile f(path + QStringLiteral(".new"));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("y");
+    f.close();
+    QVERIFY(QFile::remove(path));
+    QVERIFY(QFile::rename(path + QStringLiteral(".new"), path));
+    // Spread over a second, as a pull writes: the window keeps running.
+    if (i % 200 == 199) {
+      QTest::qWait(100);
+    }
+  }
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QTest::qWait(1500);
+  int swaps = 0;
+  for (const QList<QVariant> &args : std::as_const(loaded)) {
+    swaps += args.at(0).toString() == m_store ? 1 : 0;
+  }
+  QVERIFY2(swaps >= 1 && swaps <= 2, qPrintable(QString::number(swaps)));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/%1%2.gpg").arg(prefix).arg(0))
+          .isValid());
+}
+
+/**
+ * @brief A reload() asked for while one is being built runs after it: what
+ *        changed meanwhile may be missing from the first.
+ */
+void tst_storetree::aReloadAskedForDuringOneRunsAfterIt() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  QTest::qWait(500);
+  const QFileSystemModel *first = &tree.fileSystem();
+  tree.reload();
+  tree.reload();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != first, 10000);
+  const QFileSystemModel *second = &tree.fileSystem();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != second, 10000);
 }
 
 QTEST_MAIN(tst_storetree)
