@@ -343,8 +343,8 @@ auto RealPass::entryWouldGain(const QString &entry, const QStringList &target,
   const auto probe = [this, &probes](const QStringList &lines) {
     const QString key = lines.join(QLatin1Char('\n'));
     if (!probes.reach.contains(key)) {
-      probes.reach.insert(key,
-                          primaryKeysOf(probeKeys(lines), probes.primaries));
+      probes.reach.insert(
+          key, primaryKeysOf(probeKeys(lines, true), probes.primaries, true));
     }
     return probes.reach.value(key);
   };
@@ -353,14 +353,14 @@ auto RealPass::entryWouldGain(const QString &entry, const QStringList &target,
   if (now.isEmpty()) {
     return true;
   }
-  const QStringList ids = recipientIdsOf(entry);
+  const QStringList ids = recipientIdsOf(entry, true);
   // Recipients gpg could not list give none either.
   if (ids.isEmpty()) {
     return true;
   }
   QSet<QString> gaining = now;
-  gaining.subtract(
-      primaryKeysOf(QSet<QString>(ids.cbegin(), ids.cend()), probes.primaries));
+  gaining.subtract(primaryKeysOf(QSet<QString>(ids.cbegin(), ids.cend()),
+                                 probes.primaries, true));
   if (target != before) {
     const QSet<QString> old = probe(before);
     if (!old.isEmpty()) {

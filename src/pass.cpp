@@ -1447,7 +1447,8 @@ auto Pass::translatePathForWsl(const QString &path, const QString &exe) const
   return (rc == 0 && !translated.isEmpty()) ? translated : normalizedPath;
 }
 
-auto Pass::recipientIdsOf(const QString &file) -> QStringList {
+auto Pass::recipientIdsOf(const QString &file, bool inStoreEnvironment)
+    -> QStringList {
   QString status;
   if (gpgBlocking({QStringLiteral("--batch"), QStringLiteral("--no-tty"),
                    QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
@@ -1455,7 +1456,7 @@ auto Pass::recipientIdsOf(const QString &file) -> QStringList {
                    QStringLiteral("--status-fd=1"),
                    QStringLiteral("--keyid-format=long"), QStringLiteral("--"),
                    translatePathForWsl(file, m_settings.gpgExecutable)},
-                  &status) != 0) {
+                  &status, inStoreEnvironment) != 0) {
     return {};
   }
   static const QRegularExpression encTo(
@@ -1473,6 +1474,7 @@ auto Pass::recipientIdsOf(const QString &file) -> QStringList {
 
 auto Pass::primaryKeysOf(const QSet<QString> &ids,
                          QHash<QString, QString> &primaries,
+                         bool inStoreEnvironment,
                          QHash<QString, QString> *names) -> QSet<QString> {
   if (primaries.isEmpty()) {
     QString out;
@@ -1481,7 +1483,7 @@ auto Pass::primaryKeysOf(const QSet<QString> &ids,
                      QStringLiteral("--fixed-list-mode"),
                      QStringLiteral("--with-fingerprint"),
                      QStringLiteral("--list-keys")},
-                    &out) == 0) {
+                    &out, inStoreEnvironment) == 0) {
       QString primary;
       QStringList pending;
       bool inPrimary = false;
@@ -1520,7 +1522,8 @@ auto Pass::primaryKeysOf(const QSet<QString> &ids,
   return keys;
 }
 
-auto Pass::probeKeys(const QStringList &recipients) -> QSet<QString> {
+auto Pass::probeKeys(const QStringList &recipients, bool inStoreEnvironment)
+    -> QSet<QString> {
   QSet<QString> keys;
   if (recipients.isEmpty()) {
     return keys;
@@ -1555,17 +1558,18 @@ auto Pass::probeKeys(const QStringList &recipients) -> QSet<QString> {
   }
   args << QStringLiteral("--")
        << translatePathForWsl(plain, m_settings.gpgExecutable);
-  if (gpgBlocking(args, nullptr) != 0) {
+  if (gpgBlocking(args, nullptr, inStoreEnvironment) != 0) {
     return keys;
   }
-  for (const QString &id : recipientIdsOf(probe)) {
+  for (const QString &id : recipientIdsOf(probe, inStoreEnvironment)) {
     keys.insert(id);
   }
   return keys;
 }
 
-auto Pass::gpgBlocking(const QStringList &args, QString *out) -> int {
-  return probesInStoreEnvironment()
+auto Pass::gpgBlocking(const QStringList &args, QString *out,
+                       bool inStoreEnvironment) -> int {
+  return inStoreEnvironment
              ? Executor::executeBlocking(env, m_settings.gpgExecutable, args,
                                          out)
              : Executor::executeBlocking(m_settings.gpgExecutable, args, out);
