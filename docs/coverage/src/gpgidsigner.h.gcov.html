@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 21:19:36</td>
+            <td class="headerValue">2026-11-29 22:27:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -146,7 +146,7 @@
 <span id="L73"><span class="lineNum">      73</span>              :    * of the name is not followed (Util::readRegularFile()).</span>
 <span id="L74"><span class="lineNum">      74</span>              :    * @param root The store root as configured.</span>
 <span id="L75"><span class="lineNum">      75</span>              :    */</span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         814 :   void setStoreRoot(const QString &amp;root) { m_storeRoot = root; }</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         816 :   void setStoreRoot(const QString &amp;root) { m_storeRoot = root; }</span></span>
 <span id="L77"><span class="lineNum">      77</span>              : </span>
 <span id="L78"><span class="lineNum">      78</span>              :   /**</span>
 <span id="L79"><span class="lineNum">      79</span>              :    * @brief Split the settings value into keys, upper-cased the way gpg</span>
@@ -174,123 +174,148 @@
 <span id="L101"><span class="lineNum">     101</span>              :    * @brief Whether any signing key is configured at all.</span>
 <span id="L102"><span class="lineNum">     102</span>              :    * @return true when sign() will do something.</span>
 <span id="L103"><span class="lineNum">     103</span>              :    */</span>
-<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">         213 :   auto enabled() const -&gt; bool { return !m_keys.isEmpty(); }</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">         214 :   auto enabled() const -&gt; bool { return !m_keys.isEmpty(); }</span></span>
 <span id="L105"><span class="lineNum">     105</span>              : </span>
 <span id="L106"><span class="lineNum">     106</span>              :   /**</span>
 <span id="L107"><span class="lineNum">     107</span>              :    * @brief The keys this signer was given.</span>
 <span id="L108"><span class="lineNum">     108</span>              :    * @return The list from the constructor.</span>
 <span id="L109"><span class="lineNum">     109</span>              :    */</span>
 <span id="L110"><span class="lineNum">     110</span>              :   auto keys() const -&gt; const QStringList &amp; { return m_keys; }</span>
-<span id="L111"><span class="lineNum">     111</span>              : </span>
-<span id="L112"><span class="lineNum">     112</span>              :   /**</span>
-<span id="L113"><span class="lineNum">     113</span>              :    * @brief Whether gpg has the secret key that sign() will use, i.e. the</span>
-<span id="L114"><span class="lineNum">     114</span>              :    * first configured key. Configured as a subkey, that subkey must sign;</span>
-<span id="L115"><span class="lineNum">     115</span>              :    * as a primary key, it or one of its subkeys (gpg's --local-user picks</span>
-<span id="L116"><span class="lineNum">     116</span>              :    * one). Signing means able to, not revoked or expired, and with the</span>
-<span id="L117"><span class="lineNum">     117</span>              :    * secret part present (not a stub).</span>
-<span id="L118"><span class="lineNum">     118</span>              :    * @return true when signing can work; false when no key is configured.</span>
-<span id="L119"><span class="lineNum">     119</span>              :    */</span>
-<span id="L120"><span class="lineNum">     120</span>              :   auto haveSecretKey() const -&gt; bool;</span>
-<span id="L121"><span class="lineNum">     121</span>              : </span>
-<span id="L122"><span class="lineNum">     122</span>              :   /**</span>
-<span id="L123"><span class="lineNum">     123</span>              :    * @brief Write `&lt;file&gt;.sig`, a detached signature by the first key over</span>
-<span id="L124"><span class="lineNum">     124</span>              :    * @p contents, the bytes the caller just wrote as @p gpgIdFile.</span>
-<span id="L125"><span class="lineNum">     125</span>              :    *</span>
-<span id="L126"><span class="lineNum">     126</span>              :    * gpg signs what it is fed on stdin, not what is under the file's name by</span>
-<span id="L127"><span class="lineNum">     127</span>              :    * the time it reads it (a co-writer of the store could have swapped the</span>
-<span id="L128"><span class="lineNum">     128</span>              :    * list between the write and the signing, and the user's key would have</span>
-<span id="L129"><span class="lineNum">     129</span>              :    * vouched for theirs), and writes the signature into a directory of</span>
-<span id="L130"><span class="lineNum">     130</span>              :    * QtPass's own; the signature then goes next to the list through</span>
-<span id="L131"><span class="lineNum">     131</span>              :    * Util::writeFileReplacing(), never by opening the `.sig` name.</span>
+<span id="L111"><span class="lineNum">     111</span>              :   /**</span>
+<span id="L112"><span class="lineNum">     112</span>              :    * @brief Why the last verify() refused a signature gpg called good, for</span>
+<span id="L113"><span class="lineNum">     113</span>              :    *        the user: the signing key held by more than one key block, with</span>
+<span id="L114"><span class="lineNum">     114</span>              :    *        their names and what to do. Empty for any other outcome.</span>
+<span id="L115"><span class="lineNum">     115</span>              :    * @return The explanation, translated.</span>
+<span id="L116"><span class="lineNum">     116</span>              :    */</span>
+<span id="L117"><span class="lineNum">     117</span>              :   auto refusal() const -&gt; QString { return m_refusal; }</span>
+<span id="L118"><span class="lineNum">     118</span>              : </span>
+<span id="L119"><span class="lineNum">     119</span>              :   /**</span>
+<span id="L120"><span class="lineNum">     120</span>              :    * @brief Whether gpg has the secret key that sign() will use, i.e. the</span>
+<span id="L121"><span class="lineNum">     121</span>              :    * first configured key. Configured as a subkey, that subkey must sign;</span>
+<span id="L122"><span class="lineNum">     122</span>              :    * as a primary key, it or one of its subkeys (gpg's --local-user picks</span>
+<span id="L123"><span class="lineNum">     123</span>              :    * one). Signing means able to, not revoked or expired, and with the</span>
+<span id="L124"><span class="lineNum">     124</span>              :    * secret part present (not a stub).</span>
+<span id="L125"><span class="lineNum">     125</span>              :    * @return true when signing can work; false when no key is configured.</span>
+<span id="L126"><span class="lineNum">     126</span>              :    */</span>
+<span id="L127"><span class="lineNum">     127</span>              :   auto haveSecretKey() const -&gt; bool;</span>
+<span id="L128"><span class="lineNum">     128</span>              : </span>
+<span id="L129"><span class="lineNum">     129</span>              :   /**</span>
+<span id="L130"><span class="lineNum">     130</span>              :    * @brief Write `&lt;file&gt;.sig`, a detached signature by the first key over</span>
+<span id="L131"><span class="lineNum">     131</span>              :    * @p contents, the bytes the caller just wrote as @p gpgIdFile.</span>
 <span id="L132"><span class="lineNum">     132</span>              :    *</span>
-<span id="L133"><span class="lineNum">     133</span>              :    * Only the first key signs, as `--local-user`: gpg then fails when that</span>
-<span id="L134"><span class="lineNum">     134</span>              :    * secret key is missing, where `--default-key` would quietly sign with</span>
-<span id="L135"><span class="lineNum">     135</span>              :    * another one. The new signature is verified against @p contents the way</span>
-<span id="L136"><span class="lineNum">     136</span>              :    * verify() does before it is placed; one that is not by a configured key</span>
-<span id="L137"><span class="lineNum">     137</span>              :    * is not written.</span>
-<span id="L138"><span class="lineNum">     138</span>              :    * @param gpgIdFile The `.gpg-id` the signature is for; `&lt;gpgIdFile&gt;.sig`</span>
-<span id="L139"><span class="lineNum">     139</span>              :    *        is written.</span>
-<span id="L140"><span class="lineNum">     140</span>              :    * @param contents The exact bytes of that file, as written. UTF-8 text,</span>
-<span id="L141"><span class="lineNum">     141</span>              :    *        as a recipient list is; anything else is refused, as verify()</span>
-<span id="L142"><span class="lineNum">     142</span>              :    *        refuses it.</span>
-<span id="L143"><span class="lineNum">     143</span>              :    * @param error Receives gpg's stderr, or the reason, when it fails.</span>
-<span id="L144"><span class="lineNum">     144</span>              :    * @return true when the signature is in place and verified. Does nothing</span>
-<span id="L145"><span class="lineNum">     145</span>              :    *         and returns true when no key is configured.</span>
-<span id="L146"><span class="lineNum">     146</span>              :    */</span>
-<span id="L147"><span class="lineNum">     147</span>              :   auto sign(const QString &amp;gpgIdFile, const QByteArray &amp;contents,</span>
-<span id="L148"><span class="lineNum">     148</span>              :             QString *error = nullptr) const -&gt; bool;</span>
-<span id="L149"><span class="lineNum">     149</span>              : </span>
-<span id="L150"><span class="lineNum">     150</span>              :   /**</span>
-<span id="L151"><span class="lineNum">     151</span>              :    * @brief Check a detached signature against the given bytes: gpg must</span>
-<span id="L152"><span class="lineNum">     152</span>              :    * report a VALIDSIG whose key or primary-key fingerprint is one of the</span>
-<span id="L153"><span class="lineNum">     153</span>              :    * configured keys.</span>
-<span id="L154"><span class="lineNum">     154</span>              :    *</span>
-<span id="L155"><span class="lineNum">     155</span>              :    * The data goes to gpg on stdin, so the caller verifies exactly the bytes</span>
-<span id="L156"><span class="lineNum">     156</span>              :    * it is about to use as the recipient list; verifying a path and reading</span>
-<span id="L157"><span class="lineNum">     157</span>              :    * it again afterwards would let anyone who can write to the store swap</span>
-<span id="L158"><span class="lineNum">     158</span>              :    * the file in between (#1842).</span>
-<span id="L159"><span class="lineNum">     159</span>              :    * @param contents The `.gpg-id` bytes.</span>
-<span id="L160"><span class="lineNum">     160</span>              :    * @param signatureFile The `.gpg-id.sig` next to it.</span>
-<span id="L161"><span class="lineNum">     161</span>              :    * @return true when the signature is good, or when no key is configured.</span>
-<span id="L162"><span class="lineNum">     162</span>              :    */</span>
-<span id="L163"><span class="lineNum">     163</span>              :   auto verify(const QByteArray &amp;contents, const QString &amp;signatureFile) const</span>
-<span id="L164"><span class="lineNum">     164</span>              :       -&gt; bool;</span>
-<span id="L165"><span class="lineNum">     165</span>              : </span>
-<span id="L166"><span class="lineNum">     166</span>              :   /**</span>
-<span id="L167"><span class="lineNum">     167</span>              :    * @brief Read @p gpgIdFile and verify it against `&lt;file&gt;.sig`.</span>
-<span id="L168"><span class="lineNum">     168</span>              :    * @param gpgIdFile The `.gpg-id`.</span>
-<span id="L169"><span class="lineNum">     169</span>              :    * @param contents Receives the bytes that were verified, so the caller can</span>
-<span id="L170"><span class="lineNum">     170</span>              :    *        parse those and nothing else.</span>
-<span id="L171"><span class="lineNum">     171</span>              :    * @return true when the signature is good, or when no key is configured.</span>
-<span id="L172"><span class="lineNum">     172</span>              :    *         false when the file cannot be read.</span>
-<span id="L173"><span class="lineNum">     173</span>              :    */</span>
-<span id="L174"><span class="lineNum">     174</span>              :   auto verifyFile(const QString &amp;gpgIdFile, QByteArray *contents) const -&gt; bool;</span>
-<span id="L175"><span class="lineNum">     175</span>              : </span>
-<span id="L176"><span class="lineNum">     176</span>              :   /**</span>
-<span id="L177"><span class="lineNum">     177</span>              :    * @brief Pick the fingerprints out of gpg's `--status-fd` VALIDSIG line.</span>
-<span id="L178"><span class="lineNum">     178</span>              :    * @param statusOutput gpg's status output.</span>
-<span id="L179"><span class="lineNum">     179</span>              :    * @return The signing key's fingerprint and the primary key's fingerprint,</span>
-<span id="L180"><span class="lineNum">     180</span>              :    *         or an empty list when there is no VALIDSIG, or when gpg says the</span>
-<span id="L181"><span class="lineNum">     181</span>              :    *         key that made that signature is revoked (REVKEYSIG, KEYREVOKED).</span>
-<span id="L182"><span class="lineNum">     182</span>              :    */</span>
-<span id="L183"><span class="lineNum">     183</span>              :   static auto validSigFingerprints(const QString &amp;statusOutput) -&gt; QStringList;</span>
-<span id="L184"><span class="lineNum">     184</span>              : </span>
-<span id="L185"><span class="lineNum">     185</span>              : private:</span>
-<span id="L186"><span class="lineNum">     186</span>              :   /** @brief The gpg executable, as configured. */</span>
-<span id="L187"><span class="lineNum">     187</span>              :   QString m_gpg;</span>
-<span id="L188"><span class="lineNum">     188</span>              :   /**</span>
-<span id="L189"><span class="lineNum">     189</span>              :    * @brief The configured signing keys. The first one signs; a signature by</span>
-<span id="L190"><span class="lineNum">     190</span>              :    * any of them verifies.</span>
-<span id="L191"><span class="lineNum">     191</span>              :    */</span>
-<span id="L192"><span class="lineNum">     192</span>              :   QStringList m_keys;</span>
+<span id="L133"><span class="lineNum">     133</span>              :    * gpg signs what it is fed on stdin, not what is under the file's name by</span>
+<span id="L134"><span class="lineNum">     134</span>              :    * the time it reads it (a co-writer of the store could have swapped the</span>
+<span id="L135"><span class="lineNum">     135</span>              :    * list between the write and the signing, and the user's key would have</span>
+<span id="L136"><span class="lineNum">     136</span>              :    * vouched for theirs), and writes the signature into a directory of</span>
+<span id="L137"><span class="lineNum">     137</span>              :    * QtPass's own; the signature then goes next to the list through</span>
+<span id="L138"><span class="lineNum">     138</span>              :    * Util::writeFileReplacing(), never by opening the `.sig` name.</span>
+<span id="L139"><span class="lineNum">     139</span>              :    *</span>
+<span id="L140"><span class="lineNum">     140</span>              :    * Only the first key signs, as `--local-user`: gpg then fails when that</span>
+<span id="L141"><span class="lineNum">     141</span>              :    * secret key is missing, where `--default-key` would quietly sign with</span>
+<span id="L142"><span class="lineNum">     142</span>              :    * another one. The new signature is verified against @p contents the way</span>
+<span id="L143"><span class="lineNum">     143</span>              :    * verify() does before it is placed; one that is not by a configured key</span>
+<span id="L144"><span class="lineNum">     144</span>              :    * is not written.</span>
+<span id="L145"><span class="lineNum">     145</span>              :    * @param gpgIdFile The `.gpg-id` the signature is for; `&lt;gpgIdFile&gt;.sig`</span>
+<span id="L146"><span class="lineNum">     146</span>              :    *        is written.</span>
+<span id="L147"><span class="lineNum">     147</span>              :    * @param contents The exact bytes of that file, as written. UTF-8 text,</span>
+<span id="L148"><span class="lineNum">     148</span>              :    *        as a recipient list is; anything else is refused, as verify()</span>
+<span id="L149"><span class="lineNum">     149</span>              :    *        refuses it.</span>
+<span id="L150"><span class="lineNum">     150</span>              :    * @param error Receives gpg's stderr, or the reason, when it fails.</span>
+<span id="L151"><span class="lineNum">     151</span>              :    * @return true when the signature is in place and verified. Does nothing</span>
+<span id="L152"><span class="lineNum">     152</span>              :    *         and returns true when no key is configured.</span>
+<span id="L153"><span class="lineNum">     153</span>              :    */</span>
+<span id="L154"><span class="lineNum">     154</span>              :   auto sign(const QString &amp;gpgIdFile, const QByteArray &amp;contents,</span>
+<span id="L155"><span class="lineNum">     155</span>              :             QString *error = nullptr) const -&gt; bool;</span>
+<span id="L156"><span class="lineNum">     156</span>              : </span>
+<span id="L157"><span class="lineNum">     157</span>              :   /**</span>
+<span id="L158"><span class="lineNum">     158</span>              :    * @brief Check a detached signature against the given bytes: gpg must</span>
+<span id="L159"><span class="lineNum">     159</span>              :    * report a VALIDSIG whose key or primary-key fingerprint is one of the</span>
+<span id="L160"><span class="lineNum">     160</span>              :    * configured keys.</span>
+<span id="L161"><span class="lineNum">     161</span>              :    *</span>
+<span id="L162"><span class="lineNum">     162</span>              :    * The data goes to gpg on stdin, so the caller verifies exactly the bytes</span>
+<span id="L163"><span class="lineNum">     163</span>              :    * it is about to use as the recipient list; verifying a path and reading</span>
+<span id="L164"><span class="lineNum">     164</span>              :    * it again afterwards would let anyone who can write to the store swap</span>
+<span id="L165"><span class="lineNum">     165</span>              :    * the file in between (#1842).</span>
+<span id="L166"><span class="lineNum">     166</span>              :    * @param contents The `.gpg-id` bytes.</span>
+<span id="L167"><span class="lineNum">     167</span>              :    * @param signatureFile The `.gpg-id.sig` next to it.</span>
+<span id="L168"><span class="lineNum">     168</span>              :    * @return true when the signature is good, or when no key is configured.</span>
+<span id="L169"><span class="lineNum">     169</span>              :    */</span>
+<span id="L170"><span class="lineNum">     170</span>              :   auto verify(const QByteArray &amp;contents, const QString &amp;signatureFile) const</span>
+<span id="L171"><span class="lineNum">     171</span>              :       -&gt; bool;</span>
+<span id="L172"><span class="lineNum">     172</span>              : </span>
+<span id="L173"><span class="lineNum">     173</span>              :   /**</span>
+<span id="L174"><span class="lineNum">     174</span>              :    * @brief Read @p gpgIdFile and verify it against `&lt;file&gt;.sig`.</span>
+<span id="L175"><span class="lineNum">     175</span>              :    * @param gpgIdFile The `.gpg-id`.</span>
+<span id="L176"><span class="lineNum">     176</span>              :    * @param contents Receives the bytes that were verified, so the caller can</span>
+<span id="L177"><span class="lineNum">     177</span>              :    *        parse those and nothing else.</span>
+<span id="L178"><span class="lineNum">     178</span>              :    * @return true when the signature is good, or when no key is configured.</span>
+<span id="L179"><span class="lineNum">     179</span>              :    *         false when the file cannot be read.</span>
+<span id="L180"><span class="lineNum">     180</span>              :    */</span>
+<span id="L181"><span class="lineNum">     181</span>              :   auto verifyFile(const QString &amp;gpgIdFile, QByteArray *contents) const -&gt; bool;</span>
+<span id="L182"><span class="lineNum">     182</span>              : </span>
+<span id="L183"><span class="lineNum">     183</span>              :   /**</span>
+<span id="L184"><span class="lineNum">     184</span>              :    * @brief Pick the fingerprints out of gpg's `--status-fd` VALIDSIG line.</span>
+<span id="L185"><span class="lineNum">     185</span>              :    * @param statusOutput gpg's status output.</span>
+<span id="L186"><span class="lineNum">     186</span>              :    * @return The signing key's fingerprint and the primary key's fingerprint,</span>
+<span id="L187"><span class="lineNum">     187</span>              :    *         or an empty list when there is no VALIDSIG, or when gpg says the</span>
+<span id="L188"><span class="lineNum">     188</span>              :    *         key that made that signature is revoked (REVKEYSIG, KEYREVOKED).</span>
+<span id="L189"><span class="lineNum">     189</span>              :    */</span>
+<span id="L190"><span class="lineNum">     190</span>              :   static auto validSigFingerprints(const QString &amp;statusOutput) -&gt; QStringList;</span>
+<span id="L191"><span class="lineNum">     191</span>              : </span>
+<span id="L192"><span class="lineNum">     192</span>              : private:</span>
 <span id="L193"><span class="lineNum">     193</span>              :   /**</span>
-<span id="L194"><span class="lineNum">     194</span>              :    * @brief Read a list or signature of the store: under m_storeRoot when</span>
-<span id="L195"><span class="lineNum">     195</span>              :    *        set (see setStoreRoot()).</span>
-<span id="L196"><span class="lineNum">     196</span>              :    * @param path The file.</span>
-<span id="L197"><span class="lineNum">     197</span>              :    * @param maxBytes The most bytes accepted.</span>
-<span id="L198"><span class="lineNum">     198</span>              :    * @return The contents, or nothing when it cannot be read that way.</span>
-<span id="L199"><span class="lineNum">     199</span>              :    */</span>
-<span id="L200"><span class="lineNum">     200</span>              :   [[nodiscard]] auto readOwnFile(const QString &amp;path, qint64 maxBytes) const</span>
-<span id="L201"><span class="lineNum">     201</span>              :       -&gt; std::optional&lt;QByteArray&gt;;</span>
-<span id="L202"><span class="lineNum">     202</span>              :   /** @brief See setStoreRoot(); empty when not set. */</span>
-<span id="L203"><span class="lineNum">     203</span>              :   QString m_storeRoot;</span>
-<span id="L204"><span class="lineNum">     204</span>              :   /** @brief How gpg is run; replaced by a fake in the unit tests. */</span>
-<span id="L205"><span class="lineNum">     205</span>              :   Exec m_exec;</span>
-<span id="L206"><span class="lineNum">     206</span>              : </span>
-<span id="L207"><span class="lineNum">     207</span>              :   /**</span>
-<span id="L208"><span class="lineNum">     208</span>              :    * @brief Run gpg with @p args through m_exec.</span>
-<span id="L209"><span class="lineNum">     209</span>              :    * @param args Arguments for gpg.</span>
-<span id="L210"><span class="lineNum">     210</span>              :    * @param out If non-null, receives stdout.</span>
-<span id="L211"><span class="lineNum">     211</span>              :    * @param err If non-null, receives stderr.</span>
-<span id="L212"><span class="lineNum">     212</span>              :    * @param input Data for gpg's stdin; empty for none.</span>
-<span id="L213"><span class="lineNum">     213</span>              :    * @return gpg's exit code.</span>
+<span id="L194"><span class="lineNum">     194</span>              :    * @brief Whether exactly one key block holds the key that made a</span>
+<span id="L195"><span class="lineNum">     195</span>              :    *        signature.</span>
+<span id="L196"><span class="lineNum">     196</span>              :    *</span>
+<span id="L197"><span class="lineNum">     197</span>              :    * gpg judges a signature by the block it picks for the signing key, and</span>
+<span id="L198"><span class="lineNum">     198</span>              :    * reports a revocation only for that block. Someone holding a revoked</span>
+<span id="L199"><span class="lineNum">     199</span>              :    * signing key's secret could bind it as a subkey of their own key: gpg</span>
+<span id="L200"><span class="lineNum">     200</span>              :    * could then pick their block, where it is not revoked, and call the</span>
+<span id="L201"><span class="lineNum">     201</span>              :    * signature good. A signing key two blocks hold is refused, as a</span>
+<span id="L202"><span class="lineNum">     202</span>              :    * recipient line two blocks hold is (Pass::keyLinesHeldTwice()).</span>
+<span id="L203"><span class="lineNum">     203</span>              :    * @param signingFingerprint The fingerprint VALIDSIG names first.</span>
+<span id="L204"><span class="lineNum">     204</span>              :    * @return true when gpg lists one block for it; false for none, more, or</span>
+<span id="L205"><span class="lineNum">     205</span>              :    *         when gpg cannot list.</span>
+<span id="L206"><span class="lineNum">     206</span>              :    */</span>
+<span id="L207"><span class="lineNum">     207</span>              :   auto heldByOneKey(const QString &amp;signingFingerprint) const -&gt; bool;</span>
+<span id="L208"><span class="lineNum">     208</span>              : </span>
+<span id="L209"><span class="lineNum">     209</span>              :   /** @brief The gpg executable, as configured. */</span>
+<span id="L210"><span class="lineNum">     210</span>              :   QString m_gpg;</span>
+<span id="L211"><span class="lineNum">     211</span>              :   /**</span>
+<span id="L212"><span class="lineNum">     212</span>              :    * @brief The configured signing keys. The first one signs; a signature by</span>
+<span id="L213"><span class="lineNum">     213</span>              :    * any of them verifies.</span>
 <span id="L214"><span class="lineNum">     214</span>              :    */</span>
-<span id="L215"><span class="lineNum">     215</span>              :   auto run(const QStringList &amp;args, QString *out = nullptr,</span>
-<span id="L216"><span class="lineNum">     216</span>              :            QString *err = nullptr, const QString &amp;input = QString()) const</span>
-<span id="L217"><span class="lineNum">     217</span>              :       -&gt; int;</span>
-<span id="L218"><span class="lineNum">     218</span>              : };</span>
-<span id="L219"><span class="lineNum">     219</span>              : </span>
-<span id="L220"><span class="lineNum">     220</span>              : #endif // SRC_GPGIDSIGNER_H_</span>
+<span id="L215"><span class="lineNum">     215</span>              :   QStringList m_keys;</span>
+<span id="L216"><span class="lineNum">     216</span>              :   /// See refusal(); set by the last verify().</span>
+<span id="L217"><span class="lineNum">     217</span>              :   mutable QString m_refusal;</span>
+<span id="L218"><span class="lineNum">     218</span>              :   /**</span>
+<span id="L219"><span class="lineNum">     219</span>              :    * @brief Read a list or signature of the store: under m_storeRoot when</span>
+<span id="L220"><span class="lineNum">     220</span>              :    *        set (see setStoreRoot()).</span>
+<span id="L221"><span class="lineNum">     221</span>              :    * @param path The file.</span>
+<span id="L222"><span class="lineNum">     222</span>              :    * @param maxBytes The most bytes accepted.</span>
+<span id="L223"><span class="lineNum">     223</span>              :    * @return The contents, or nothing when it cannot be read that way.</span>
+<span id="L224"><span class="lineNum">     224</span>              :    */</span>
+<span id="L225"><span class="lineNum">     225</span>              :   [[nodiscard]] auto readOwnFile(const QString &amp;path, qint64 maxBytes) const</span>
+<span id="L226"><span class="lineNum">     226</span>              :       -&gt; std::optional&lt;QByteArray&gt;;</span>
+<span id="L227"><span class="lineNum">     227</span>              :   /** @brief See setStoreRoot(); empty when not set. */</span>
+<span id="L228"><span class="lineNum">     228</span>              :   QString m_storeRoot;</span>
+<span id="L229"><span class="lineNum">     229</span>              :   /** @brief How gpg is run; replaced by a fake in the unit tests. */</span>
+<span id="L230"><span class="lineNum">     230</span>              :   Exec m_exec;</span>
+<span id="L231"><span class="lineNum">     231</span>              : </span>
+<span id="L232"><span class="lineNum">     232</span>              :   /**</span>
+<span id="L233"><span class="lineNum">     233</span>              :    * @brief Run gpg with @p args through m_exec.</span>
+<span id="L234"><span class="lineNum">     234</span>              :    * @param args Arguments for gpg.</span>
+<span id="L235"><span class="lineNum">     235</span>              :    * @param out If non-null, receives stdout.</span>
+<span id="L236"><span class="lineNum">     236</span>              :    * @param err If non-null, receives stderr.</span>
+<span id="L237"><span class="lineNum">     237</span>              :    * @param input Data for gpg's stdin; empty for none.</span>
+<span id="L238"><span class="lineNum">     238</span>              :    * @return gpg's exit code.</span>
+<span id="L239"><span class="lineNum">     239</span>              :    */</span>
+<span id="L240"><span class="lineNum">     240</span>              :   auto run(const QStringList &amp;args, QString *out = nullptr,</span>
+<span id="L241"><span class="lineNum">     241</span>              :            QString *err = nullptr, const QString &amp;input = QString()) const</span>
+<span id="L242"><span class="lineNum">     242</span>              :       -&gt; int;</span>
+<span id="L243"><span class="lineNum">     243</span>              : };</span>
+<span id="L244"><span class="lineNum">     244</span>              : </span>
+<span id="L245"><span class="lineNum">     245</span>              : #endif // SRC_GPGIDSIGNER_H_</span>
         </pre>
               </td>
             </tr>

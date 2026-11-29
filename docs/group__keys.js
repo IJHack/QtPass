@@ -64,9 +64,11 @@ var group__keys =
       [ "GpgIdSigner", "class_gpg_id_signer.html#a4861ba0784a1a7644ca697e3a72cd5b5", null ],
       [ "enabled", "class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0", null ],
       [ "haveSecretKey", "class_gpg_id_signer.html#aefa1594ea06e773745d73b9752d2dda7", null ],
+      [ "heldByOneKey", "class_gpg_id_signer.html#ab6a7091fd332bc9c877c17295a90dc90", null ],
       [ "keys", "class_gpg_id_signer.html#a772cffc3e742e90ae31d253e012494e8", null ],
       [ "keysFromSetting", "class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6", null ],
       [ "readOwnFile", "class_gpg_id_signer.html#ad3a4aac2f2738560981e3eb288344620", null ],
+      [ "refusal", "class_gpg_id_signer.html#a74efea9ce04bdb81e72795429fde7abc", null ],
       [ "run", "class_gpg_id_signer.html#a291af0865f896e7b0f7c2595de6dc3ea", null ],
       [ "setStoreRoot", "class_gpg_id_signer.html#a1d248e69d1932396ff09b5499bd3bd59", null ],
       [ "settingOrExported", "class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06", null ],
@@ -78,6 +80,7 @@ var group__keys =
       [ "m_exec", "class_gpg_id_signer.html#a10d57b933201068f3e3157133fab5112", null ],
       [ "m_gpg", "class_gpg_id_signer.html#abe8786dc6b8604cba9326ddda0abb0b8", null ],
       [ "m_keys", "class_gpg_id_signer.html#a71d5846abc8be14dcc76600b8ff847db", null ],
+      [ "m_refusal", "class_gpg_id_signer.html#a3aa76735c3bf22b5eeafe272803054da", null ],
       [ "m_storeRoot", "class_gpg_id_signer.html#ac240d00b2ef02842efc31b8e45c98b37", null ]
     ] ],
     [ "ImportKeyDialog", "class_import_key_dialog.html", [

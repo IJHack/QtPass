@@ -1,55 +1,58 @@
 <map id="GpgIdSigner::run" name="GpgIdSigner::run">
-<area shape="rect" id="Node000001" title="Run gpg with args through m_exec." alt="" coords="1940,128,2069,156"/>
-<area shape="rect" id="Node000002" href="$class_gpg_id_signer.html#aefa1594ea06e773745d73b9752d2dda7" title="Whether gpg has the secret key that sign() will use, i.e. the first configured key...." alt="" coords="1687,180,1892,208"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1932,160,1850,182,1849,177,1927,160"/>
-<area shape="rect" id="Node000004" href="$class_gpg_id_signer.html#a2b57de99acd94df386ea1a0e52efbbe7" title="Write &lt;file&gt;.sig, a detached signature by the first key over contents, the bytes the caller just wrot..." alt="" coords="1487,77,1622,105"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1930,124,1892,119,1748,103,1623,96,1622,91,1748,98,1892,114,1935,124"/>
-<area shape="rect" id="Node000015" href="$class_gpg_id_signer.html#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary&#45;k..." alt="" coords="1717,128,1862,156"/>
-<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="1922,142,1863,144,1862,139,1927,142"/>
-<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="774,180,900,208"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1669,195,901,196,901,191,1674,193"/>
-<area shape="rect" id="Node000005" href="$class_profile_init.html#afe19dd50dc653f56630443479959eb9e" title="Sign the list just written as gpgIdFile, over the bytes contents that were written." alt="" coords="1248,77,1404,105"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1469,91,1405,94,1404,89,1474,91"/>
-<area shape="rect" id="Node000013" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="1229,129,1422,157"/>
-<area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="1478,108,1391,131,1390,126,1473,110"/>
-<area shape="rect" id="Node000006" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="1005,77,1152,105"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1229,92,1153,94,1152,89,1235,91"/>
-<area shape="rect" id="Node000007" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="753,21,921,66"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="989,74,922,63,922,57,994,74"/>
-<area shape="rect" id="Node000011" href="$class_first_run_wizard.html#a165af79e3e899444d7b653ae980084c0" title="Make store a password store for the ticked keys: create the folder when it is missing,..." alt="" coords="745,90,929,135"/>
-<area shape="poly" id="edge11_Node000006_Node000011" title=" " alt="" coords="988,99,930,107,929,102,993,98"/>
-<area shape="rect" id="Node000008" href="$class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create..." alt="" coords="510,21,678,66"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="734,44,679,46,678,41,740,43"/>
-<area shape="rect" id="Node000009" href="$class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,..." alt="" coords="249,29,443,57"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="492,44,444,46,443,41,497,42"/>
-<area shape="rect" id="Node000010" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,29,201,57"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="231,45,202,46,200,41,235,42"/>
-<area shape="poly" id="edge10_Node000010_Node000010" title=" " alt="" coords="143,15,130,10,103,8,78,10,64,15,60,20,66,28,61,29,55,20,60,11,77,5,103,3,131,5,148,13"/>
-<area shape="rect" id="Node000012" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="509,99,679,126"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="727,113,680,115,679,110,732,112"/>
-<area shape="rect" id="Node000014" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="977,129,1181,157"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1211,143,1182,146,1181,141,1216,143"/>
-<area shape="poly" id="edge15_Node000014_Node000003" title=" " alt="" coords="992,161,901,183,900,178,997,160"/>
-<area shape="poly" id="edge17_Node000015_Node000004" title=" " alt="" coords="1705,124,1622,108,1622,103,1710,124"/>
-<area shape="rect" id="Node000016" href="$class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f" title="Read gpgIdFile and verify it against &lt;file&gt;.sig." alt="" coords="1470,129,1639,157"/>
-<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="1699,143,1639,145,1639,140,1704,142"/>
-<area shape="poly" id="edge29_Node000016_Node000013" title=" " alt="" coords="1453,143,1423,146,1423,141,1458,143"/>
-<area shape="rect" id="Node000017" href="$class_pass.html#a849c5089c91fa9599653d9dad6e4c28c" title="The recipients a dialog may preselect for editing the list of dir." alt="" coords="1232,260,1419,288"/>
-<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="1518,164,1353,262,1351,257,1513,166"/>
-<area shape="rect" id="Node000018" href="$class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29" title="Whether the folder&#39;s recipient list reads differently now from when loadRecipients() read it: a pull,..." alt="" coords="986,282,1172,327"/>
-<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="1219,287,1172,296,1172,290,1214,288"/>
-<area shape="rect" id="Node000022" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="492,349,696,377"/>
-<area shape="poly" id="edge24_Node000017_Node000022" title=" " alt="" coords="1290,295,1239,322,1182,342,1052,364,921,375,799,377,697,373,697,368,799,371,921,369,1051,359,1180,337,1237,317,1285,296"/>
-<area shape="rect" id="Node000023" href="$class_pass.html#aa326b1fc7fa60136eac3181a0b983816" title="Refuse an Init() under initIfUnchanged() when the folder&#39;s list no longer reads as the caller read it..." alt="" coords="989,231,1168,258"/>
-<area shape="poly" id="edge26_Node000017_Node000023" title=" " alt="" coords="1214,261,1169,258,1169,253,1219,261"/>
-<area shape="rect" id="Node000019" href="$class_users_dialog.html#aa1630582c14afcef9ad80398752762a4" title="Handle dialog acceptance." alt="" coords="761,295,913,322"/>
-<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="968,306,913,310,913,305,973,306"/>
-<area shape="rect" id="Node000020" href="$class_users_dialog.html#a56e762c68f4ae6faf7e50c227598e0f1" title="Connect dialog signals." alt="" coords="491,296,697,324"/>
-<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="743,309,698,312,698,307,748,309"/>
-<area shape="rect" id="Node000021" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="252,321,440,349"/>
-<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="473,322,440,328,440,323,478,322"/>
-<area shape="poly" id="edge25_Node000022_Node000021" title=" " alt="" coords="474,350,440,348,440,343,479,350"/>
-<area shape="poly" id="edge27_Node000023_Node000003" title=" " alt="" coords="992,227,901,210,901,204,997,227"/>
-<area shape="rect" id="Node000024" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="783,232,891,260"/>
-<area shape="poly" id="edge28_Node000023_Node000024" title=" " alt="" coords="971,245,892,248,892,243,976,245"/>
+<area shape="rect" id="Node000001" title="Run gpg with args through m_exec." alt="" coords="2191,204,2321,232"/>
+<area shape="rect" id="Node000002" href="$class_gpg_id_signer.html#aefa1594ea06e773745d73b9752d2dda7" title="Whether gpg has the secret key that sign() will use, i.e. the first configured key...." alt="" coords="1687,128,1892,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2209,197,2143,176,2079,164,2013,155,1893,146,1893,141,2014,150,2080,159,2144,171,2214,198"/>
+<area shape="rect" id="Node000004" href="$class_gpg_id_signer.html#ab6a7091fd332bc9c877c17295a90dc90" title="Whether exactly one key block holds the key that made a signature." alt="" coords="1940,280,2143,308"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="2208,237,2144,264,2091,282,2090,277,2142,259,2203,239"/>
+<area shape="rect" id="Node000005" href="$class_gpg_id_signer.html#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary&#45;k..." alt="" coords="1717,231,1862,258"/>
+<area shape="poly" id="edge31_Node000001_Node000005" title=" " alt="" coords="2173,223,1863,243,1862,238,2179,222"/>
+<area shape="rect" id="Node000006" href="$class_gpg_id_signer.html#a2b57de99acd94df386ea1a0e52efbbe7" title="Write &lt;file&gt;.sig, a detached signature by the first key over contents, the bytes the caller just wrot..." alt="" coords="1487,179,1622,206"/>
+<area shape="poly" id="edge30_Node000001_Node000006" title=" " alt="" coords="2173,213,2143,214,1623,197,1623,191,2143,209,2179,213"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="774,179,900,206"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1668,140,1357,146,1167,154,977,170,901,182,900,176,976,165,1167,149,1357,141,1674,140"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1949,276,1862,261,1863,256,1955,277"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1706,227,1620,210,1621,204,1711,227"/>
+<area shape="rect" id="Node000017" href="$class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f" title="Read gpgIdFile and verify it against &lt;file&gt;.sig." alt="" coords="1470,231,1639,258"/>
+<area shape="poly" id="edge18_Node000005_Node000017" title=" " alt="" coords="1699,245,1639,247,1639,242,1704,244"/>
+<area shape="rect" id="Node000007" href="$class_profile_init.html#afe19dd50dc653f56630443479959eb9e" title="Sign the list just written as gpgIdFile, over the bytes contents that were written." alt="" coords="1248,179,1404,206"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1469,193,1404,195,1404,190,1474,192"/>
+<area shape="rect" id="Node000015" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="1229,231,1422,258"/>
+<area shape="poly" id="edge15_Node000006_Node000015" title=" " alt="" coords="1478,210,1391,233,1390,227,1473,211"/>
+<area shape="rect" id="Node000008" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="1005,77,1152,105"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1273,172,1114,108,1115,103,1279,172"/>
+<area shape="rect" id="Node000009" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="753,21,921,66"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="989,74,922,63,922,57,994,74"/>
+<area shape="rect" id="Node000013" href="$class_first_run_wizard.html#a165af79e3e899444d7b653ae980084c0" title="Make store a password store for the ticked keys: create the folder when it is missing,..." alt="" coords="745,90,929,135"/>
+<area shape="poly" id="edge13_Node000008_Node000013" title=" " alt="" coords="988,99,930,107,929,102,993,98"/>
+<area shape="rect" id="Node000010" href="$class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create..." alt="" coords="510,21,678,66"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="734,44,679,46,678,41,740,43"/>
+<area shape="rect" id="Node000011" href="$class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,..." alt="" coords="249,29,443,57"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="492,44,444,46,443,41,497,42"/>
+<area shape="rect" id="Node000012" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,29,201,57"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="231,45,202,46,200,41,235,42"/>
+<area shape="poly" id="edge12_Node000012_Node000012" title=" " alt="" coords="143,15,130,10,103,8,78,10,64,15,60,20,66,28,61,29,55,20,60,11,77,5,103,3,131,5,148,13"/>
+<area shape="rect" id="Node000014" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="509,99,679,126"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="727,113,680,115,679,110,732,112"/>
+<area shape="rect" id="Node000016" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="977,179,1181,206"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="1239,227,1148,210,1148,204,1244,227"/>
+<area shape="poly" id="edge17_Node000016_Node000003" title=" " alt="" coords="958,193,901,195,900,190,964,192"/>
+<area shape="poly" id="edge29_Node000017_Node000015" title=" " alt="" coords="1453,245,1423,247,1423,242,1458,244"/>
+<area shape="rect" id="Node000018" href="$class_pass.html#a849c5089c91fa9599653d9dad6e4c28c" title="The recipients a dialog may preselect for editing the list of dir." alt="" coords="1232,287,1419,314"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="1483,262,1386,289,1385,283,1478,263"/>
+<area shape="rect" id="Node000019" href="$class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29" title="Whether the folder&#39;s recipient list reads differently now from when loadRecipients() read it: a pull,..." alt="" coords="986,282,1172,327"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="1214,302,1172,306,1172,300,1219,302"/>
+<area shape="rect" id="Node000023" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="492,349,696,377"/>
+<area shape="poly" id="edge24_Node000018_Node000023" title=" " alt="" coords="1269,319,1181,342,1051,357,920,365,697,368,697,363,920,360,1051,352,1181,337,1264,320"/>
+<area shape="rect" id="Node000024" href="$class_pass.html#aa326b1fc7fa60136eac3181a0b983816" title="Refuse an Init() under initIfUnchanged() when the folder&#39;s list no longer reads as the caller read it..." alt="" coords="989,231,1168,258"/>
+<area shape="poly" id="edge26_Node000018_Node000024" title=" " alt="" coords="1244,283,1143,262,1143,256,1249,283"/>
+<area shape="rect" id="Node000020" href="$class_users_dialog.html#aa1630582c14afcef9ad80398752762a4" title="Handle dialog acceptance." alt="" coords="761,295,913,322"/>
+<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="968,306,913,310,913,305,973,306"/>
+<area shape="rect" id="Node000021" href="$class_users_dialog.html#a56e762c68f4ae6faf7e50c227598e0f1" title="Connect dialog signals." alt="" coords="491,296,697,324"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="743,309,698,312,698,307,748,309"/>
+<area shape="rect" id="Node000022" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="252,321,440,349"/>
+<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="473,322,440,328,440,323,478,322"/>
+<area shape="poly" id="edge25_Node000023_Node000022" title=" " alt="" coords="474,350,440,348,440,343,479,350"/>
+<area shape="poly" id="edge27_Node000024_Node000003" title=" " alt="" coords="993,227,900,209,901,203,999,227"/>
+<area shape="rect" id="Node000025" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="783,231,891,258"/>
+<area shape="poly" id="edge28_Node000024_Node000025" title=" " alt="" coords="971,245,892,247,892,242,976,244"/>
 </map>

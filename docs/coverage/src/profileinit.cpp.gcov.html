@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 21:19:36</td>
+            <td class="headerValue">2026-11-29 22:27:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -102,16 +102,16 @@
 <span id="L29"><span class="lineNum">      29</span>              : /// stays. The new store's .gpg-id is signed, and a signed commit made, with</span>
 <span id="L30"><span class="lineNum">      30</span>              : /// the keyring QtPass uses everywhere else, where the signing key may be</span>
 <span id="L31"><span class="lineNum">      31</span>              : /// the only place it is.</span>
-<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         295 : auto withGpgHome(QProcessEnvironment env, const AppSettings &amp;s)</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         297 : auto withGpgHome(QProcessEnvironment env, const AppSettings &amp;s)</span></span>
 <span id="L33"><span class="lineNum">      33</span>              :     -&gt; QProcessEnvironment {</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         295 :   if (!s.gpgHome.isEmpty()) {</span></span>
-<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          12 :     QDir home(s.gpgHome);</span></span>
-<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          12 :     home.makeAbsolute();</span></span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">          12 :     if (home.exists()) {</span></span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">          18 :       env.insert(QStringLiteral(&quot;GNUPGHOME&quot;), home.path());</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         297 :   if (!s.gpgHome.isEmpty()) {</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          13 :     QDir home(s.gpgHome);</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          13 :     home.makeAbsolute();</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">          13 :     if (home.exists()) {</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">          20 :       env.insert(QStringLiteral(&quot;GNUPGHOME&quot;), home.path());</span></span>
 <span id="L39"><span class="lineNum">      39</span>              :     }</span>
-<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          12 :   }</span></span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         295 :   return env;</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          13 :   }</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         297 :   return env;</span></span>
 <span id="L42"><span class="lineNum">      42</span>              : }</span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              : /// As Pass::updateEnv() sets it for the active store: git in @p dir does not</span>
@@ -197,11 +197,11 @@
 <span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">          30 :       s.gpgExecutable, GpgIdSigner::keysFromSetting(s.passSigningKey),</span></span>
 <span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          66 :       [s](const QString &amp;app, const QStringList &amp;args, const QString &amp;input,</span></span>
 <span id="L126"><span class="lineNum">     126</span>              :           QString *out, QString *err) {</span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          18 :         QProcess gpg;</span></span>
-<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          18 :         gpg.setProcessEnvironment(</span></span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          36 :             withGpgHome(QProcessEnvironment::systemEnvironment(), s));</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          36 :         return Executor::executeBlocking(gpg, app, args, input, out, err);</span></span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          48 :       });</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          20 :         QProcess gpg;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          20 :         gpg.setProcessEnvironment(</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">          40 :             withGpgHome(QProcessEnvironment::systemEnvironment(), s));</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          40 :         return Executor::executeBlocking(gpg, app, args, input, out, err);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          50 :       });</span></span>
 <span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          15 :   signer.setStoreRoot(s.passStore);</span></span>
 <span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          15 :   return signer;</span></span>
 <span id="L134"><span class="lineNum">     134</span>              : }</span>

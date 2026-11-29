@@ -1702,398 +1702,403 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="line"><a id="l01530" name="l01530"></a><span class="lineno"><a class="line" href="class_pass.html#aa048c50cd2e6fa95033b4c69910e04bb"> 1530</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#aa048c50cd2e6fa95033b4c69910e04bb">Pass::verifySignedList</a>(<span class="keyword">const</span> <a class="code hl_class" href="class_gpg_id_signer.html">GpgIdSigner</a> &amp;signer, <span class="keyword">const</span> QString &amp;gpgIdFile,</div>
 <div class="line"><a id="l01531" name="l01531"></a><span class="lineno"> 1531</span>                            QByteArray *contents, QString *why) <span class="keyword">const</span> -&gt; <span class="keywordtype">bool</span> {</div>
 <div class="line"><a id="l01532" name="l01532"></a><span class="lineno"> 1532</span>  <span class="keywordflow">if</span> (!signer.verifyFile(gpgIdFile, contents)) {</div>
-<div class="line"><a id="l01533" name="l01533"></a><span class="lineno"> 1533</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01534" name="l01534"></a><span class="lineno"> 1534</span>  }</div>
-<div class="line"><a id="l01535" name="l01535"></a><span class="lineno"> 1535</span>  <span class="comment">// Authentic and unmodified is not the same as current: an older signed</span></div>
-<div class="line"><a id="l01536" name="l01536"></a><span class="lineno"> 1536</span>  <span class="comment">// list put back into the store is refused once this device has seen a</span></div>
-<div class="line"><a id="l01537" name="l01537"></a><span class="lineno"> 1537</span>  <span class="comment">// newer one, and one signed for another folder is refused here.</span></div>
-<div class="line"><a id="l01538" name="l01538"></a><span class="lineno"> 1538</span>  QString reason;</div>
-<div class="line"><a id="l01539" name="l01539"></a><span class="lineno"> 1539</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="class_gpg_id_generation.html#a0cd43291d31707b298c9e86226a79387">GpgIdGeneration::accept</a>(gpgIdFile, *contents, <a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.passStore,</div>
-<div class="line"><a id="l01540" name="l01540"></a><span class="lineno"> 1540</span>                              &amp;reason) != <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a382ab522931673c11e398ead1b7b1678">GpgIdGeneration::Verdict::Accepted</a>) {</div>
-<div class="line"><a id="l01541" name="l01541"></a><span class="lineno"> 1541</span>    <span class="keywordflow">if</span> (why != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01542" name="l01542"></a><span class="lineno"> 1542</span>      *why = reason;</div>
-<div class="line"><a id="l01543" name="l01543"></a><span class="lineno"> 1543</span>    }</div>
-<div class="line"><a id="l01544" name="l01544"></a><span class="lineno"> 1544</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l01545" name="l01545"></a><span class="lineno"> 1545</span>  }</div>
-<div class="line"><a id="l01546" name="l01546"></a><span class="lineno"> 1546</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l01547" name="l01547"></a><span class="lineno"> 1547</span>}</div>
+<div class="line"><a id="l01533" name="l01533"></a><span class="lineno"> 1533</span>    <span class="comment">// A good signature refused for its key (held by two key blocks) says</span></div>
+<div class="line"><a id="l01534" name="l01534"></a><span class="lineno"> 1534</span>    <span class="comment">// why, and what to do.</span></div>
+<div class="line"><a id="l01535" name="l01535"></a><span class="lineno"> 1535</span>    <span class="keywordflow">if</span> (why != <span class="keyword">nullptr</span> &amp;&amp; !signer.refusal().isEmpty()) {</div>
+<div class="line"><a id="l01536" name="l01536"></a><span class="lineno"> 1536</span>      *why = signer.refusal();</div>
+<div class="line"><a id="l01537" name="l01537"></a><span class="lineno"> 1537</span>    }</div>
+<div class="line"><a id="l01538" name="l01538"></a><span class="lineno"> 1538</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01539" name="l01539"></a><span class="lineno"> 1539</span>  }</div>
+<div class="line"><a id="l01540" name="l01540"></a><span class="lineno"> 1540</span>  <span class="comment">// Authentic and unmodified is not the same as current: an older signed</span></div>
+<div class="line"><a id="l01541" name="l01541"></a><span class="lineno"> 1541</span>  <span class="comment">// list put back into the store is refused once this device has seen a</span></div>
+<div class="line"><a id="l01542" name="l01542"></a><span class="lineno"> 1542</span>  <span class="comment">// newer one, and one signed for another folder is refused here.</span></div>
+<div class="line"><a id="l01543" name="l01543"></a><span class="lineno"> 1543</span>  QString reason;</div>
+<div class="line"><a id="l01544" name="l01544"></a><span class="lineno"> 1544</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="class_gpg_id_generation.html#a0cd43291d31707b298c9e86226a79387">GpgIdGeneration::accept</a>(gpgIdFile, *contents, <a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.passStore,</div>
+<div class="line"><a id="l01545" name="l01545"></a><span class="lineno"> 1545</span>                              &amp;reason) != <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a382ab522931673c11e398ead1b7b1678">GpgIdGeneration::Verdict::Accepted</a>) {</div>
+<div class="line"><a id="l01546" name="l01546"></a><span class="lineno"> 1546</span>    <span class="keywordflow">if</span> (why != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01547" name="l01547"></a><span class="lineno"> 1547</span>      *why = reason;</div>
+<div class="line"><a id="l01548" name="l01548"></a><span class="lineno"> 1548</span>    }</div>
+<div class="line"><a id="l01549" name="l01549"></a><span class="lineno"> 1549</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l01550" name="l01550"></a><span class="lineno"> 1550</span>  }</div>
+<div class="line"><a id="l01551" name="l01551"></a><span class="lineno"> 1551</span>  <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l01552" name="l01552"></a><span class="lineno"> 1552</span>}</div>
 </div>
-<div class="line"><a id="l01548" name="l01548"></a><span class="lineno"> 1548</span> </div>
-<div class="foldopen" id="foldopen01549" data-start="{" data-end="}">
-<div class="line"><a id="l01549" name="l01549"></a><span class="lineno"><a class="line" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c"> 1549</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">Pass::skippedGpgId</a>(<span class="keyword">const</span> QString &amp;forFile, <span class="keyword">const</span> QString &amp;passStore,</div>
-<div class="line"><a id="l01550" name="l01550"></a><span class="lineno"> 1550</span>                        QString *recordError, <a class="code hl_typedef" href="class_pass.html#a754fdd2e5663b70b6ac8856aa3ae5294">SkippedWalks</a> *walks)</div>
-<div class="line"><a id="l01551" name="l01551"></a><span class="lineno"> 1551</span>    -&gt; std::optional&lt;QString&gt; {</div>
-<div class="line"><a id="l01552" name="l01552"></a><span class="lineno"> 1552</span>  <span class="keyword">const</span> GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</div>
-<div class="line"><a id="l01553" name="l01553"></a><span class="lineno"> 1553</span>  <span class="comment">// A folder&#39;s answer depends only on it and the folders above it: kept</span></div>
-<div class="line"><a id="l01554" name="l01554"></a><span class="lineno"> 1554</span>  <span class="comment">// for every folder climbed, a tree check asks each one record lookup,</span></div>
-<div class="line"><a id="l01555" name="l01555"></a><span class="lineno"> 1555</span>  <span class="comment">// where climbing again from every folder cost depth squared.</span></div>
-<div class="line"><a id="l01556" name="l01556"></a><span class="lineno"> 1556</span>  QStringList climbed;</div>
-<div class="line"><a id="l01557" name="l01557"></a><span class="lineno"> 1557</span>  <span class="comment">// By value: on a hit they come out of walks, which the inserts below</span></div>
-<div class="line"><a id="l01558" name="l01558"></a><span class="lineno"> 1558</span>  <span class="comment">// may rehash.</span></div>
-<div class="line"><a id="l01559" name="l01559"></a><span class="lineno"> 1559</span>  <span class="keyword">const</span> <span class="keyword">auto</span> answer = [&amp;climbed, walks, recordError](</div>
-<div class="line"><a id="l01560" name="l01560"></a><span class="lineno"> 1560</span>                          std::optional&lt;QString&gt; skipped, QString why) {</div>
-<div class="line"><a id="l01561" name="l01561"></a><span class="lineno"> 1561</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01562" name="l01562"></a><span class="lineno"> 1562</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;folder : std::as_const(climbed)) {</div>
-<div class="line"><a id="l01563" name="l01563"></a><span class="lineno"> 1563</span>        walks-&gt;insert(folder, {skipped, why});</div>
-<div class="line"><a id="l01564" name="l01564"></a><span class="lineno"> 1564</span>      }</div>
-<div class="line"><a id="l01565" name="l01565"></a><span class="lineno"> 1565</span>    }</div>
-<div class="line"><a id="l01566" name="l01566"></a><span class="lineno"> 1566</span>    <span class="keywordflow">if</span> (recordError != <span class="keyword">nullptr</span> &amp;&amp; !why.isEmpty()) {</div>
-<div class="line"><a id="l01567" name="l01567"></a><span class="lineno"> 1567</span>      *recordError = why;</div>
-<div class="line"><a id="l01568" name="l01568"></a><span class="lineno"> 1568</span>    }</div>
-<div class="line"><a id="l01569" name="l01569"></a><span class="lineno"> 1569</span>    <span class="keywordflow">return</span> skipped;</div>
-<div class="line"><a id="l01570" name="l01570"></a><span class="lineno"> 1570</span>  };</div>
-<div class="line"><a id="l01571" name="l01571"></a><span class="lineno"> 1571</span>  <span class="comment">// The same walk as nearestGpgId(), stopping at the list it finds, and</span></div>
-<div class="line"><a id="l01572" name="l01572"></a><span class="lineno"> 1572</span>  <span class="comment">// short of the store root: the root&#39;s own list has no parent to fall</span></div>
-<div class="line"><a id="l01573" name="l01573"></a><span class="lineno"> 1573</span>  <span class="comment">// back to, and the signature check refuses it when it is missing. It</span></div>
-<div class="line"><a id="l01574" name="l01574"></a><span class="lineno"> 1574</span>  <span class="comment">// starts at the folder asked for, not at its nearest existing one: a</span></div>
-<div class="line"><a id="l01575" name="l01575"></a><span class="lineno"> 1575</span>  <span class="comment">// folder removed together with its list is asked of the record too.</span></div>
-<div class="line"><a id="l01576" name="l01576"></a><span class="lineno"> 1576</span>  QString dir = lookup.folder;</div>
-<div class="line"><a id="l01577" name="l01577"></a><span class="lineno"> 1577</span>  <span class="keywordflow">while</span> (dir.startsWith(lookup.storePrefix, kPathCase)) {</div>
-<div class="line"><a id="l01578" name="l01578"></a><span class="lineno"> 1578</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01579" name="l01579"></a><span class="lineno"> 1579</span>      <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> known = walks-&gt;constFind(dir);</div>
-<div class="line"><a id="l01580" name="l01580"></a><span class="lineno"> 1580</span>          known != walks-&gt;constEnd()) {</div>
-<div class="line"><a id="l01581" name="l01581"></a><span class="lineno"> 1581</span>        <span class="keywordflow">return</span> answer(known-&gt;skipped, known-&gt;recordError);</div>
-<div class="line"><a id="l01582" name="l01582"></a><span class="lineno"> 1582</span>      }</div>
-<div class="line"><a id="l01583" name="l01583"></a><span class="lineno"> 1583</span>    }</div>
-<div class="line"><a id="l01584" name="l01584"></a><span class="lineno"> 1584</span>    climbed &lt;&lt; dir;</div>
-<div class="line"><a id="l01585" name="l01585"></a><span class="lineno"> 1585</span>    <span class="keyword">const</span> QFileInfo candidate(dir + QStringLiteral(<span class="stringliteral">&quot;/.gpg-id&quot;</span>));</div>
-<div class="line"><a id="l01586" name="l01586"></a><span class="lineno"> 1586</span>    <span class="keywordflow">if</span> (isOwnGpgId(candidate)) {</div>
-<div class="line"><a id="l01587" name="l01587"></a><span class="lineno"> 1587</span>      <span class="keywordflow">return</span> answer(std::nullopt, QString());</div>
+<div class="line"><a id="l01553" name="l01553"></a><span class="lineno"> 1553</span> </div>
+<div class="foldopen" id="foldopen01554" data-start="{" data-end="}">
+<div class="line"><a id="l01554" name="l01554"></a><span class="lineno"><a class="line" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c"> 1554</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">Pass::skippedGpgId</a>(<span class="keyword">const</span> QString &amp;forFile, <span class="keyword">const</span> QString &amp;passStore,</div>
+<div class="line"><a id="l01555" name="l01555"></a><span class="lineno"> 1555</span>                        QString *recordError, <a class="code hl_typedef" href="class_pass.html#a754fdd2e5663b70b6ac8856aa3ae5294">SkippedWalks</a> *walks)</div>
+<div class="line"><a id="l01556" name="l01556"></a><span class="lineno"> 1556</span>    -&gt; std::optional&lt;QString&gt; {</div>
+<div class="line"><a id="l01557" name="l01557"></a><span class="lineno"> 1557</span>  <span class="keyword">const</span> GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</div>
+<div class="line"><a id="l01558" name="l01558"></a><span class="lineno"> 1558</span>  <span class="comment">// A folder&#39;s answer depends only on it and the folders above it: kept</span></div>
+<div class="line"><a id="l01559" name="l01559"></a><span class="lineno"> 1559</span>  <span class="comment">// for every folder climbed, a tree check asks each one record lookup,</span></div>
+<div class="line"><a id="l01560" name="l01560"></a><span class="lineno"> 1560</span>  <span class="comment">// where climbing again from every folder cost depth squared.</span></div>
+<div class="line"><a id="l01561" name="l01561"></a><span class="lineno"> 1561</span>  QStringList climbed;</div>
+<div class="line"><a id="l01562" name="l01562"></a><span class="lineno"> 1562</span>  <span class="comment">// By value: on a hit they come out of walks, which the inserts below</span></div>
+<div class="line"><a id="l01563" name="l01563"></a><span class="lineno"> 1563</span>  <span class="comment">// may rehash.</span></div>
+<div class="line"><a id="l01564" name="l01564"></a><span class="lineno"> 1564</span>  <span class="keyword">const</span> <span class="keyword">auto</span> answer = [&amp;climbed, walks, recordError](</div>
+<div class="line"><a id="l01565" name="l01565"></a><span class="lineno"> 1565</span>                          std::optional&lt;QString&gt; skipped, QString why) {</div>
+<div class="line"><a id="l01566" name="l01566"></a><span class="lineno"> 1566</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01567" name="l01567"></a><span class="lineno"> 1567</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;folder : std::as_const(climbed)) {</div>
+<div class="line"><a id="l01568" name="l01568"></a><span class="lineno"> 1568</span>        walks-&gt;insert(folder, {skipped, why});</div>
+<div class="line"><a id="l01569" name="l01569"></a><span class="lineno"> 1569</span>      }</div>
+<div class="line"><a id="l01570" name="l01570"></a><span class="lineno"> 1570</span>    }</div>
+<div class="line"><a id="l01571" name="l01571"></a><span class="lineno"> 1571</span>    <span class="keywordflow">if</span> (recordError != <span class="keyword">nullptr</span> &amp;&amp; !why.isEmpty()) {</div>
+<div class="line"><a id="l01572" name="l01572"></a><span class="lineno"> 1572</span>      *recordError = why;</div>
+<div class="line"><a id="l01573" name="l01573"></a><span class="lineno"> 1573</span>    }</div>
+<div class="line"><a id="l01574" name="l01574"></a><span class="lineno"> 1574</span>    <span class="keywordflow">return</span> skipped;</div>
+<div class="line"><a id="l01575" name="l01575"></a><span class="lineno"> 1575</span>  };</div>
+<div class="line"><a id="l01576" name="l01576"></a><span class="lineno"> 1576</span>  <span class="comment">// The same walk as nearestGpgId(), stopping at the list it finds, and</span></div>
+<div class="line"><a id="l01577" name="l01577"></a><span class="lineno"> 1577</span>  <span class="comment">// short of the store root: the root&#39;s own list has no parent to fall</span></div>
+<div class="line"><a id="l01578" name="l01578"></a><span class="lineno"> 1578</span>  <span class="comment">// back to, and the signature check refuses it when it is missing. It</span></div>
+<div class="line"><a id="l01579" name="l01579"></a><span class="lineno"> 1579</span>  <span class="comment">// starts at the folder asked for, not at its nearest existing one: a</span></div>
+<div class="line"><a id="l01580" name="l01580"></a><span class="lineno"> 1580</span>  <span class="comment">// folder removed together with its list is asked of the record too.</span></div>
+<div class="line"><a id="l01581" name="l01581"></a><span class="lineno"> 1581</span>  QString dir = lookup.folder;</div>
+<div class="line"><a id="l01582" name="l01582"></a><span class="lineno"> 1582</span>  <span class="keywordflow">while</span> (dir.startsWith(lookup.storePrefix, kPathCase)) {</div>
+<div class="line"><a id="l01583" name="l01583"></a><span class="lineno"> 1583</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01584" name="l01584"></a><span class="lineno"> 1584</span>      <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> known = walks-&gt;constFind(dir);</div>
+<div class="line"><a id="l01585" name="l01585"></a><span class="lineno"> 1585</span>          known != walks-&gt;constEnd()) {</div>
+<div class="line"><a id="l01586" name="l01586"></a><span class="lineno"> 1586</span>        <span class="keywordflow">return</span> answer(known-&gt;skipped, known-&gt;recordError);</div>
+<div class="line"><a id="l01587" name="l01587"></a><span class="lineno"> 1587</span>      }</div>
 <div class="line"><a id="l01588" name="l01588"></a><span class="lineno"> 1588</span>    }</div>
-<div class="line"><a id="l01589" name="l01589"></a><span class="lineno"> 1589</span>    <span class="comment">// A link under the name (dangling or not), or nothing under it where</span></div>
-<div class="line"><a id="l01590" name="l01590"></a><span class="lineno"> 1590</span>    <span class="comment">// this device accepted a list before: both are the folder&#39;s list gone,</span></div>
-<div class="line"><a id="l01591" name="l01591"></a><span class="lineno"> 1591</span>    <span class="comment">// not a folder that never had one.</span></div>
-<div class="line"><a id="l01592" name="l01592"></a><span class="lineno"> 1592</span>    <span class="keywordflow">if</span> (candidate.isSymLink() || candidate.isJunction()) {</div>
-<div class="line"><a id="l01593" name="l01593"></a><span class="lineno"> 1593</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(), QString());</div>
-<div class="line"><a id="l01594" name="l01594"></a><span class="lineno"> 1594</span>    }</div>
-<div class="line"><a id="l01595" name="l01595"></a><span class="lineno"> 1595</span>    <span class="comment">// An unreadable record is not &quot;never seen&quot;: whether a list was accepted</span></div>
-<div class="line"><a id="l01596" name="l01596"></a><span class="lineno"> 1596</span>    <span class="comment">// here cannot be told, so this folder is refused too (fail closed), with</span></div>
-<div class="line"><a id="l01597" name="l01597"></a><span class="lineno"> 1597</span>    <span class="comment">// the record&#39;s own reason for the caller to show.</span></div>
-<div class="line"><a id="l01598" name="l01598"></a><span class="lineno"> 1598</span>    QString why;</div>
-<div class="line"><a id="l01599" name="l01599"></a><span class="lineno"> 1599</span>    <span class="keyword">const</span> std::optional&lt;bool&gt; seen =</div>
-<div class="line"><a id="l01600" name="l01600"></a><span class="lineno"> 1600</span>        <a class="code hl_function" href="class_gpg_id_generation.html#aa3fa72700010970eb5cec52fc489a936">GpgIdGeneration::seen</a>(candidate.absoluteFilePath(), &amp;why);</div>
-<div class="line"><a id="l01601" name="l01601"></a><span class="lineno"> 1601</span>    <span class="keywordflow">if</span> (!seen) {</div>
-<div class="line"><a id="l01602" name="l01602"></a><span class="lineno"> 1602</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(),</div>
-<div class="line"><a id="l01603" name="l01603"></a><span class="lineno"> 1603</span>                    why.isEmpty()</div>
-<div class="line"><a id="l01604" name="l01604"></a><span class="lineno"> 1604</span>                        ? tr(<span class="stringliteral">&quot;The generation record of the recipient lists &quot;</span></div>
-<div class="line"><a id="l01605" name="l01605"></a><span class="lineno"> 1605</span>                             <span class="stringliteral">&quot;cannot be read.&quot;</span>)</div>
-<div class="line"><a id="l01606" name="l01606"></a><span class="lineno"> 1606</span>                        : why);</div>
-<div class="line"><a id="l01607" name="l01607"></a><span class="lineno"> 1607</span>    }</div>
-<div class="line"><a id="l01608" name="l01608"></a><span class="lineno"> 1608</span>    <span class="keywordflow">if</span> (*seen) {</div>
-<div class="line"><a id="l01609" name="l01609"></a><span class="lineno"> 1609</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(), QString());</div>
-<div class="line"><a id="l01610" name="l01610"></a><span class="lineno"> 1610</span>    }</div>
-<div class="line"><a id="l01611" name="l01611"></a><span class="lineno"> 1611</span>    <span class="keyword">const</span> QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());</div>
-<div class="line"><a id="l01612" name="l01612"></a><span class="lineno"> 1612</span>    <span class="keywordflow">if</span> (parent == dir) {</div>
-<div class="line"><a id="l01613" name="l01613"></a><span class="lineno"> 1613</span>      <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01614" name="l01614"></a><span class="lineno"> 1614</span>    }</div>
-<div class="line"><a id="l01615" name="l01615"></a><span class="lineno"> 1615</span>    dir = parent;</div>
-<div class="line"><a id="l01616" name="l01616"></a><span class="lineno"> 1616</span>  }</div>
-<div class="line"><a id="l01617" name="l01617"></a><span class="lineno"> 1617</span>  <span class="keywordflow">return</span> answer(std::nullopt, QString());</div>
-<div class="line"><a id="l01618" name="l01618"></a><span class="lineno"> 1618</span>}</div>
+<div class="line"><a id="l01589" name="l01589"></a><span class="lineno"> 1589</span>    climbed &lt;&lt; dir;</div>
+<div class="line"><a id="l01590" name="l01590"></a><span class="lineno"> 1590</span>    <span class="keyword">const</span> QFileInfo candidate(dir + QStringLiteral(<span class="stringliteral">&quot;/.gpg-id&quot;</span>));</div>
+<div class="line"><a id="l01591" name="l01591"></a><span class="lineno"> 1591</span>    <span class="keywordflow">if</span> (isOwnGpgId(candidate)) {</div>
+<div class="line"><a id="l01592" name="l01592"></a><span class="lineno"> 1592</span>      <span class="keywordflow">return</span> answer(std::nullopt, QString());</div>
+<div class="line"><a id="l01593" name="l01593"></a><span class="lineno"> 1593</span>    }</div>
+<div class="line"><a id="l01594" name="l01594"></a><span class="lineno"> 1594</span>    <span class="comment">// A link under the name (dangling or not), or nothing under it where</span></div>
+<div class="line"><a id="l01595" name="l01595"></a><span class="lineno"> 1595</span>    <span class="comment">// this device accepted a list before: both are the folder&#39;s list gone,</span></div>
+<div class="line"><a id="l01596" name="l01596"></a><span class="lineno"> 1596</span>    <span class="comment">// not a folder that never had one.</span></div>
+<div class="line"><a id="l01597" name="l01597"></a><span class="lineno"> 1597</span>    <span class="keywordflow">if</span> (candidate.isSymLink() || candidate.isJunction()) {</div>
+<div class="line"><a id="l01598" name="l01598"></a><span class="lineno"> 1598</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(), QString());</div>
+<div class="line"><a id="l01599" name="l01599"></a><span class="lineno"> 1599</span>    }</div>
+<div class="line"><a id="l01600" name="l01600"></a><span class="lineno"> 1600</span>    <span class="comment">// An unreadable record is not &quot;never seen&quot;: whether a list was accepted</span></div>
+<div class="line"><a id="l01601" name="l01601"></a><span class="lineno"> 1601</span>    <span class="comment">// here cannot be told, so this folder is refused too (fail closed), with</span></div>
+<div class="line"><a id="l01602" name="l01602"></a><span class="lineno"> 1602</span>    <span class="comment">// the record&#39;s own reason for the caller to show.</span></div>
+<div class="line"><a id="l01603" name="l01603"></a><span class="lineno"> 1603</span>    QString why;</div>
+<div class="line"><a id="l01604" name="l01604"></a><span class="lineno"> 1604</span>    <span class="keyword">const</span> std::optional&lt;bool&gt; seen =</div>
+<div class="line"><a id="l01605" name="l01605"></a><span class="lineno"> 1605</span>        <a class="code hl_function" href="class_gpg_id_generation.html#aa3fa72700010970eb5cec52fc489a936">GpgIdGeneration::seen</a>(candidate.absoluteFilePath(), &amp;why);</div>
+<div class="line"><a id="l01606" name="l01606"></a><span class="lineno"> 1606</span>    <span class="keywordflow">if</span> (!seen) {</div>
+<div class="line"><a id="l01607" name="l01607"></a><span class="lineno"> 1607</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(),</div>
+<div class="line"><a id="l01608" name="l01608"></a><span class="lineno"> 1608</span>                    why.isEmpty()</div>
+<div class="line"><a id="l01609" name="l01609"></a><span class="lineno"> 1609</span>                        ? tr(<span class="stringliteral">&quot;The generation record of the recipient lists &quot;</span></div>
+<div class="line"><a id="l01610" name="l01610"></a><span class="lineno"> 1610</span>                             <span class="stringliteral">&quot;cannot be read.&quot;</span>)</div>
+<div class="line"><a id="l01611" name="l01611"></a><span class="lineno"> 1611</span>                        : why);</div>
+<div class="line"><a id="l01612" name="l01612"></a><span class="lineno"> 1612</span>    }</div>
+<div class="line"><a id="l01613" name="l01613"></a><span class="lineno"> 1613</span>    <span class="keywordflow">if</span> (*seen) {</div>
+<div class="line"><a id="l01614" name="l01614"></a><span class="lineno"> 1614</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath(), QString());</div>
+<div class="line"><a id="l01615" name="l01615"></a><span class="lineno"> 1615</span>    }</div>
+<div class="line"><a id="l01616" name="l01616"></a><span class="lineno"> 1616</span>    <span class="keyword">const</span> QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());</div>
+<div class="line"><a id="l01617" name="l01617"></a><span class="lineno"> 1617</span>    <span class="keywordflow">if</span> (parent == dir) {</div>
+<div class="line"><a id="l01618" name="l01618"></a><span class="lineno"> 1618</span>      <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01619" name="l01619"></a><span class="lineno"> 1619</span>    }</div>
+<div class="line"><a id="l01620" name="l01620"></a><span class="lineno"> 1620</span>    dir = parent;</div>
+<div class="line"><a id="l01621" name="l01621"></a><span class="lineno"> 1621</span>  }</div>
+<div class="line"><a id="l01622" name="l01622"></a><span class="lineno"> 1622</span>  <span class="keywordflow">return</span> answer(std::nullopt, QString());</div>
+<div class="line"><a id="l01623" name="l01623"></a><span class="lineno"> 1623</span>}</div>
 </div>
-<div class="line"><a id="l01619" name="l01619"></a><span class="lineno"> 1619</span> </div>
-<div class="foldopen" id="foldopen01620" data-start="{" data-end="}">
-<div class="line"><a id="l01620" name="l01620"></a><span class="lineno"><a class="line" href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77"> 1620</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77">Pass::linkedGpgId</a>(<span class="keyword">const</span> QString &amp;forFile, <span class="keyword">const</span> QString &amp;passStore,</div>
-<div class="line"><a id="l01621" name="l01621"></a><span class="lineno"> 1621</span>                       <a class="code hl_typedef" href="class_pass.html#acd15f7bd7829564d51873c7950e180dc">LinkedWalks</a> *walks) -&gt; std::optional&lt;QString&gt; {</div>
-<div class="line"><a id="l01622" name="l01622"></a><span class="lineno"> 1622</span>  <span class="keyword">const</span> GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</div>
-<div class="line"><a id="l01623" name="l01623"></a><span class="lineno"> 1623</span>  <span class="comment">// As in skippedGpgId(): a folder&#39;s answer depends only on it and the</span></div>
-<div class="line"><a id="l01624" name="l01624"></a><span class="lineno"> 1624</span>  <span class="comment">// folders above it, so a tree check climbs each folder once instead of</span></div>
-<div class="line"><a id="l01625" name="l01625"></a><span class="lineno"> 1625</span>  <span class="comment">// once per folder below it.</span></div>
-<div class="line"><a id="l01626" name="l01626"></a><span class="lineno"> 1626</span>  QStringList climbed;</div>
-<div class="line"><a id="l01627" name="l01627"></a><span class="lineno"> 1627</span>  <span class="keyword">const</span> <span class="keyword">auto</span> answer = [&amp;climbed, walks](std::optional&lt;QString&gt; linked) {</div>
-<div class="line"><a id="l01628" name="l01628"></a><span class="lineno"> 1628</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01629" name="l01629"></a><span class="lineno"> 1629</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;folder : std::as_const(climbed)) {</div>
-<div class="line"><a id="l01630" name="l01630"></a><span class="lineno"> 1630</span>        walks-&gt;insert(folder, linked);</div>
-<div class="line"><a id="l01631" name="l01631"></a><span class="lineno"> 1631</span>      }</div>
-<div class="line"><a id="l01632" name="l01632"></a><span class="lineno"> 1632</span>    }</div>
-<div class="line"><a id="l01633" name="l01633"></a><span class="lineno"> 1633</span>    <span class="keywordflow">return</span> linked;</div>
-<div class="line"><a id="l01634" name="l01634"></a><span class="lineno"> 1634</span>  };</div>
-<div class="line"><a id="l01635" name="l01635"></a><span class="lineno"> 1635</span>  <span class="comment">// The walk of nearestGpgId(), root included, stopping at the list it</span></div>
-<div class="line"><a id="l01636" name="l01636"></a><span class="lineno"> 1636</span>  <span class="comment">// finds.</span></div>
-<div class="line"><a id="l01637" name="l01637"></a><span class="lineno"> 1637</span>  QDir dir = lookup.start;</div>
-<div class="line"><a id="l01638" name="l01638"></a><span class="lineno"> 1638</span>  <span class="keywordflow">while</span> (dir.exists()) {</div>
-<div class="line"><a id="l01639" name="l01639"></a><span class="lineno"> 1639</span>    <span class="keyword">const</span> QString here = QDir::cleanPath(dir.absolutePath());</div>
-<div class="line"><a id="l01640" name="l01640"></a><span class="lineno"> 1640</span>    <span class="keywordflow">if</span> (!isAtOrUnder(here, lookup.storeDir, lookup.storePrefix)) {</div>
-<div class="line"><a id="l01641" name="l01641"></a><span class="lineno"> 1641</span>      <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01642" name="l01642"></a><span class="lineno"> 1642</span>    }</div>
-<div class="line"><a id="l01643" name="l01643"></a><span class="lineno"> 1643</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l01644" name="l01644"></a><span class="lineno"> 1644</span>      <span class="comment">// By value: the inserts in answer() may rehash walks.</span></div>
-<div class="line"><a id="l01645" name="l01645"></a><span class="lineno"> 1645</span>      <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> known = walks-&gt;constFind(here);</div>
-<div class="line"><a id="l01646" name="l01646"></a><span class="lineno"> 1646</span>          known != walks-&gt;constEnd()) {</div>
-<div class="line"><a id="l01647" name="l01647"></a><span class="lineno"> 1647</span>        <span class="keywordflow">return</span> answer(std::optional&lt;QString&gt;(*known));</div>
-<div class="line"><a id="l01648" name="l01648"></a><span class="lineno"> 1648</span>      }</div>
-<div class="line"><a id="l01649" name="l01649"></a><span class="lineno"> 1649</span>    }</div>
-<div class="line"><a id="l01650" name="l01650"></a><span class="lineno"> 1650</span>    climbed &lt;&lt; here;</div>
-<div class="line"><a id="l01651" name="l01651"></a><span class="lineno"> 1651</span>    <span class="keyword">const</span> QFileInfo candidate(dir.absoluteFilePath(<span class="stringliteral">&quot;.gpg-id&quot;</span>));</div>
-<div class="line"><a id="l01652" name="l01652"></a><span class="lineno"> 1652</span>    <span class="keywordflow">if</span> (isOwnGpgId(candidate)) {</div>
-<div class="line"><a id="l01653" name="l01653"></a><span class="lineno"> 1653</span>      <span class="keywordflow">return</span> answer(std::nullopt);</div>
+<div class="line"><a id="l01624" name="l01624"></a><span class="lineno"> 1624</span> </div>
+<div class="foldopen" id="foldopen01625" data-start="{" data-end="}">
+<div class="line"><a id="l01625" name="l01625"></a><span class="lineno"><a class="line" href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77"> 1625</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77">Pass::linkedGpgId</a>(<span class="keyword">const</span> QString &amp;forFile, <span class="keyword">const</span> QString &amp;passStore,</div>
+<div class="line"><a id="l01626" name="l01626"></a><span class="lineno"> 1626</span>                       <a class="code hl_typedef" href="class_pass.html#acd15f7bd7829564d51873c7950e180dc">LinkedWalks</a> *walks) -&gt; std::optional&lt;QString&gt; {</div>
+<div class="line"><a id="l01627" name="l01627"></a><span class="lineno"> 1627</span>  <span class="keyword">const</span> GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</div>
+<div class="line"><a id="l01628" name="l01628"></a><span class="lineno"> 1628</span>  <span class="comment">// As in skippedGpgId(): a folder&#39;s answer depends only on it and the</span></div>
+<div class="line"><a id="l01629" name="l01629"></a><span class="lineno"> 1629</span>  <span class="comment">// folders above it, so a tree check climbs each folder once instead of</span></div>
+<div class="line"><a id="l01630" name="l01630"></a><span class="lineno"> 1630</span>  <span class="comment">// once per folder below it.</span></div>
+<div class="line"><a id="l01631" name="l01631"></a><span class="lineno"> 1631</span>  QStringList climbed;</div>
+<div class="line"><a id="l01632" name="l01632"></a><span class="lineno"> 1632</span>  <span class="keyword">const</span> <span class="keyword">auto</span> answer = [&amp;climbed, walks](std::optional&lt;QString&gt; linked) {</div>
+<div class="line"><a id="l01633" name="l01633"></a><span class="lineno"> 1633</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01634" name="l01634"></a><span class="lineno"> 1634</span>      <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;folder : std::as_const(climbed)) {</div>
+<div class="line"><a id="l01635" name="l01635"></a><span class="lineno"> 1635</span>        walks-&gt;insert(folder, linked);</div>
+<div class="line"><a id="l01636" name="l01636"></a><span class="lineno"> 1636</span>      }</div>
+<div class="line"><a id="l01637" name="l01637"></a><span class="lineno"> 1637</span>    }</div>
+<div class="line"><a id="l01638" name="l01638"></a><span class="lineno"> 1638</span>    <span class="keywordflow">return</span> linked;</div>
+<div class="line"><a id="l01639" name="l01639"></a><span class="lineno"> 1639</span>  };</div>
+<div class="line"><a id="l01640" name="l01640"></a><span class="lineno"> 1640</span>  <span class="comment">// The walk of nearestGpgId(), root included, stopping at the list it</span></div>
+<div class="line"><a id="l01641" name="l01641"></a><span class="lineno"> 1641</span>  <span class="comment">// finds.</span></div>
+<div class="line"><a id="l01642" name="l01642"></a><span class="lineno"> 1642</span>  QDir dir = lookup.start;</div>
+<div class="line"><a id="l01643" name="l01643"></a><span class="lineno"> 1643</span>  <span class="keywordflow">while</span> (dir.exists()) {</div>
+<div class="line"><a id="l01644" name="l01644"></a><span class="lineno"> 1644</span>    <span class="keyword">const</span> QString here = QDir::cleanPath(dir.absolutePath());</div>
+<div class="line"><a id="l01645" name="l01645"></a><span class="lineno"> 1645</span>    <span class="keywordflow">if</span> (!isAtOrUnder(here, lookup.storeDir, lookup.storePrefix)) {</div>
+<div class="line"><a id="l01646" name="l01646"></a><span class="lineno"> 1646</span>      <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01647" name="l01647"></a><span class="lineno"> 1647</span>    }</div>
+<div class="line"><a id="l01648" name="l01648"></a><span class="lineno"> 1648</span>    <span class="keywordflow">if</span> (walks != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l01649" name="l01649"></a><span class="lineno"> 1649</span>      <span class="comment">// By value: the inserts in answer() may rehash walks.</span></div>
+<div class="line"><a id="l01650" name="l01650"></a><span class="lineno"> 1650</span>      <span class="keywordflow">if</span> (<span class="keyword">const</span> <span class="keyword">auto</span> known = walks-&gt;constFind(here);</div>
+<div class="line"><a id="l01651" name="l01651"></a><span class="lineno"> 1651</span>          known != walks-&gt;constEnd()) {</div>
+<div class="line"><a id="l01652" name="l01652"></a><span class="lineno"> 1652</span>        <span class="keywordflow">return</span> answer(std::optional&lt;QString&gt;(*known));</div>
+<div class="line"><a id="l01653" name="l01653"></a><span class="lineno"> 1653</span>      }</div>
 <div class="line"><a id="l01654" name="l01654"></a><span class="lineno"> 1654</span>    }</div>
-<div class="line"><a id="l01655" name="l01655"></a><span class="lineno"> 1655</span>    <span class="keywordflow">if</span> (candidate.isSymLink() || candidate.isJunction()) {</div>
-<div class="line"><a id="l01656" name="l01656"></a><span class="lineno"> 1656</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath());</div>
-<div class="line"><a id="l01657" name="l01657"></a><span class="lineno"> 1657</span>    }</div>
-<div class="line"><a id="l01658" name="l01658"></a><span class="lineno"> 1658</span>    <span class="keywordflow">if</span> (!dir.cdUp()) {</div>
-<div class="line"><a id="l01659" name="l01659"></a><span class="lineno"> 1659</span>      <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01660" name="l01660"></a><span class="lineno"> 1660</span>    }</div>
-<div class="line"><a id="l01661" name="l01661"></a><span class="lineno"> 1661</span>  }</div>
-<div class="line"><a id="l01662" name="l01662"></a><span class="lineno"> 1662</span>  <span class="keywordflow">return</span> answer(std::nullopt);</div>
-<div class="line"><a id="l01663" name="l01663"></a><span class="lineno"> 1663</span>}</div>
+<div class="line"><a id="l01655" name="l01655"></a><span class="lineno"> 1655</span>    climbed &lt;&lt; here;</div>
+<div class="line"><a id="l01656" name="l01656"></a><span class="lineno"> 1656</span>    <span class="keyword">const</span> QFileInfo candidate(dir.absoluteFilePath(<span class="stringliteral">&quot;.gpg-id&quot;</span>));</div>
+<div class="line"><a id="l01657" name="l01657"></a><span class="lineno"> 1657</span>    <span class="keywordflow">if</span> (isOwnGpgId(candidate)) {</div>
+<div class="line"><a id="l01658" name="l01658"></a><span class="lineno"> 1658</span>      <span class="keywordflow">return</span> answer(std::nullopt);</div>
+<div class="line"><a id="l01659" name="l01659"></a><span class="lineno"> 1659</span>    }</div>
+<div class="line"><a id="l01660" name="l01660"></a><span class="lineno"> 1660</span>    <span class="keywordflow">if</span> (candidate.isSymLink() || candidate.isJunction()) {</div>
+<div class="line"><a id="l01661" name="l01661"></a><span class="lineno"> 1661</span>      <span class="keywordflow">return</span> answer(candidate.absoluteFilePath());</div>
+<div class="line"><a id="l01662" name="l01662"></a><span class="lineno"> 1662</span>    }</div>
+<div class="line"><a id="l01663" name="l01663"></a><span class="lineno"> 1663</span>    <span class="keywordflow">if</span> (!dir.cdUp()) {</div>
+<div class="line"><a id="l01664" name="l01664"></a><span class="lineno"> 1664</span>      <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01665" name="l01665"></a><span class="lineno"> 1665</span>    }</div>
+<div class="line"><a id="l01666" name="l01666"></a><span class="lineno"> 1666</span>  }</div>
+<div class="line"><a id="l01667" name="l01667"></a><span class="lineno"> 1667</span>  <span class="keywordflow">return</span> answer(std::nullopt);</div>
+<div class="line"><a id="l01668" name="l01668"></a><span class="lineno"> 1668</span>}</div>
 </div>
-<div class="line"><a id="l01664" name="l01664"></a><span class="lineno"> 1664</span> </div>
-<div class="line"><a id="l01665" name="l01665"></a><span class="lineno"> 1665</span><span class="keyword">namespace </span>{</div>
-<div class="line"><a id="l01666" name="l01666"></a><span class="lineno"> 1666</span></div>
-<div class="line"><a id="l01669" name="l01669"></a><span class="lineno"> 1669</span><span class="keyword">auto</span> judgedRecipients(<a class="code hl_enumeration" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9">GpgIdGeneration::Verdict</a> verdict,</div>
-<div class="line"><a id="l01670" name="l01670"></a><span class="lineno"> 1670</span>                      <span class="keyword">const</span> QByteArray &amp;contents, <span class="keyword">const</span> QString &amp;gpgIdPath,</div>
-<div class="line"><a id="l01671" name="l01671"></a><span class="lineno"> 1671</span>                      <span class="keyword">const</span> QString &amp;why) -&gt; <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">Pass::RecipientsForEditing</a> {</div>
-<div class="line"><a id="l01672" name="l01672"></a><span class="lineno"> 1672</span>  <span class="keyword">using </span>RecipientsForEditing = <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">Pass::RecipientsForEditing</a>;</div>
-<div class="line"><a id="l01673" name="l01673"></a><span class="lineno"> 1673</span>  RecipientsForEditing result;</div>
-<div class="line"><a id="l01674" name="l01674"></a><span class="lineno"> 1674</span>  <span class="keywordflow">switch</span> (verdict) {</div>
-<div class="line"><a id="l01675" name="l01675"></a><span class="lineno"> 1675</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a382ab522931673c11e398ead1b7b1678">GpgIdGeneration::Verdict::Accepted</a>:</div>
-<div class="line"><a id="l01676" name="l01676"></a><span class="lineno"> 1676</span>    result.state = RecipientsForEditing::State::Verified;</div>
-<div class="line"><a id="l01677" name="l01677"></a><span class="lineno"> 1677</span>    result.recipients = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(contents, gpgIdPath);</div>
-<div class="line"><a id="l01678" name="l01678"></a><span class="lineno"> 1678</span>    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01679" name="l01679"></a><span class="lineno"> 1679</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a446c9e952debe114c86bbd9e5eea7d61">GpgIdGeneration::Verdict::Rollback</a>:</div>
-<div class="line"><a id="l01680" name="l01680"></a><span class="lineno"> 1680</span>    <span class="comment">// Authentic and this folder&#39;s, only older: the recovery goes through</span></div>
-<div class="line"><a id="l01681" name="l01681"></a><span class="lineno"> 1681</span>    <span class="comment">// this dialog, so it is preselected, with the reason in view.</span></div>
-<div class="line"><a id="l01682" name="l01682"></a><span class="lineno"> 1682</span>    result.state = RecipientsForEditing::State::VerifiedRollback;</div>
-<div class="line"><a id="l01683" name="l01683"></a><span class="lineno"> 1683</span>    result.recipients = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(contents, gpgIdPath);</div>
-<div class="line"><a id="l01684" name="l01684"></a><span class="lineno"> 1684</span>    result.warning = why;</div>
-<div class="line"><a id="l01685" name="l01685"></a><span class="lineno"> 1685</span>    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01686" name="l01686"></a><span class="lineno"> 1686</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9aedac80248b7bf68ccfaa9c78bfb81c32">GpgIdGeneration::Verdict::Unbound</a>:</div>
-<div class="line"><a id="l01687" name="l01687"></a><span class="lineno"> 1687</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9af1d4ac54357cc0932f385d56814ba7e4">GpgIdGeneration::Verdict::Conflict</a>:</div>
-<div class="line"><a id="l01688" name="l01688"></a><span class="lineno"> 1688</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9ad39adbc2bce77d81dc875fe79e8610e9">GpgIdGeneration::Verdict::WrongFolder</a>:</div>
-<div class="line"><a id="l01689" name="l01689"></a><span class="lineno"> 1689</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9ae037bb4b2fc6b1868bafa9f762c26365">GpgIdGeneration::Verdict::WrongStore</a>:</div>
-<div class="line"><a id="l01690" name="l01690"></a><span class="lineno"> 1690</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a0dc7301026e66d38061d7eaba481c9a5">GpgIdGeneration::Verdict::Malformed</a>:</div>
-<div class="line"><a id="l01691" name="l01691"></a><span class="lineno"> 1691</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a390ae4f038021219bbd1af349d76b737">GpgIdGeneration::Verdict::RecordUnavailable</a>:</div>
-<div class="line"><a id="l01692" name="l01692"></a><span class="lineno"> 1692</span>    <span class="comment">// Signed, but not shown to be this folder&#39;s list, not a list to trust,</span></div>
-<div class="line"><a id="l01693" name="l01693"></a><span class="lineno"> 1693</span>    <span class="comment">// or nothing to judge it by: preselecting it would sign it in.</span></div>
-<div class="line"><a id="l01694" name="l01694"></a><span class="lineno"> 1694</span>    result.state = RecipientsForEditing::State::Rejected;</div>
-<div class="line"><a id="l01695" name="l01695"></a><span class="lineno"> 1695</span>    result.warning =</div>
-<div class="line"><a id="l01696" name="l01696"></a><span class="lineno"> 1696</span>        Pass::tr(<span class="stringliteral">&quot;%1 Nothing is preselected: saving would sign whatever is &quot;</span></div>
-<div class="line"><a id="l01697" name="l01697"></a><span class="lineno"> 1697</span>                 <span class="stringliteral">&quot;in it. Select the recipients yourself.&quot;</span>)</div>
-<div class="line"><a id="l01698" name="l01698"></a><span class="lineno"> 1698</span>            .arg(why);</div>
-<div class="line"><a id="l01699" name="l01699"></a><span class="lineno"> 1699</span>    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l01700" name="l01700"></a><span class="lineno"> 1700</span>  }</div>
-<div class="line"><a id="l01701" name="l01701"></a><span class="lineno"> 1701</span>  <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01702" name="l01702"></a><span class="lineno"> 1702</span>}</div>
-<div class="line"><a id="l01703" name="l01703"></a><span class="lineno"> 1703</span> </div>
-<div class="line"><a id="l01704" name="l01704"></a><span class="lineno"> 1704</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l01705" name="l01705"></a><span class="lineno"> 1705</span> </div>
-<div class="foldopen" id="foldopen01706" data-start="{" data-end="}">
-<div class="line"><a id="l01706" name="l01706"></a><span class="lineno"><a class="line" href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c"> 1706</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c">Pass::recipientsForEditing</a>(<span class="keyword">const</span> QString &amp;dir, <span class="keyword">const</span> QString &amp;passStore)</div>
-<div class="line"><a id="l01707" name="l01707"></a><span class="lineno"> 1707</span>    -&gt; <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">RecipientsForEditing</a> {</div>
-<div class="line"><a id="l01708" name="l01708"></a><span class="lineno"> 1708</span>  <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">RecipientsForEditing</a> result;</div>
-<div class="line"><a id="l01709" name="l01709"></a><span class="lineno"> 1709</span>  <span class="keyword">const</span> QString folder = dir.isEmpty() ? QString() : dir;</div>
-<div class="line"><a id="l01710" name="l01710"></a><span class="lineno"> 1710</span>  <span class="keyword">const</span> QString gpgIdPath = <a class="code hl_function" href="class_pass.html#a229cc680077f9ad2cfa0484a8aa20efe">getGpgIdPath</a>(folder, passStore);</div>
-<div class="line"><a id="l01711" name="l01711"></a><span class="lineno"> 1711</span>  <a class="code hl_class" href="class_gpg_id_signer.html">GpgIdSigner</a> signer(<a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.gpgExecutable,</div>
-<div class="line"><a id="l01712" name="l01712"></a><span class="lineno"> 1712</span>                     <a class="code hl_function" href="class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6">GpgIdSigner::keysFromSetting</a>(<a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.passSigningKey));</div>
-<div class="line"><a id="l01713" name="l01713"></a><span class="lineno"> 1713</span>  signer.<a class="code hl_function" href="class_gpg_id_signer.html#a1d248e69d1932396ff09b5499bd3bd59">setStoreRoot</a>(passStore);</div>
-<div class="line"><a id="l01714" name="l01714"></a><span class="lineno"> 1714</span>  <span class="keywordflow">if</span> (!signer.<a class="code hl_function" href="class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0">enabled</a>()) {</div>
-<div class="line"><a id="l01715" name="l01715"></a><span class="lineno"> 1715</span>    <span class="comment">// A list that is there but cannot be read as one (too large, not a</span></div>
-<div class="line"><a id="l01716" name="l01716"></a><span class="lineno"> 1716</span>    <span class="comment">// regular file, unreadable) is not an empty list: preselecting nothing</span></div>
-<div class="line"><a id="l01717" name="l01717"></a><span class="lineno"> 1717</span>    <span class="comment">// without a word would let OK write a new list over it, and later</span></div>
-<div class="line"><a id="l01718" name="l01718"></a><span class="lineno"> 1718</span>    <span class="comment">// re-encryptions drop whoever it named.</span></div>
-<div class="line"><a id="l01719" name="l01719"></a><span class="lineno"> 1719</span>    <span class="comment">// Read once and parsed from those bytes: a second read could find</span></div>
-<div class="line"><a id="l01720" name="l01720"></a><span class="lineno"> 1720</span>    <span class="comment">// something else under the name. A link counts as there, dangling too.</span></div>
-<div class="line"><a id="l01721" name="l01721"></a><span class="lineno"> 1721</span>    <span class="keyword">const</span> QFileInfo info(gpgIdPath);</div>
-<div class="line"><a id="l01722" name="l01722"></a><span class="lineno"> 1722</span>    <span class="keywordflow">if</span> (!info.exists() &amp;&amp; !info.isSymLink()) {</div>
-<div class="line"><a id="l01723" name="l01723"></a><span class="lineno"> 1723</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a">RecipientsForEditing::State::Unsigned</a>;</div>
-<div class="line"><a id="l01724" name="l01724"></a><span class="lineno"> 1724</span>      <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01725" name="l01725"></a><span class="lineno"> 1725</span>    }</div>
-<div class="line"><a id="l01726" name="l01726"></a><span class="lineno"> 1726</span>    <span class="keyword">const</span> std::optional&lt;QByteArray&gt; bytes = <a class="code hl_function" href="class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b">Util::readRegularFileInStore</a>(</div>
-<div class="line"><a id="l01727" name="l01727"></a><span class="lineno"> 1727</span>        passStore, gpgIdPath, <a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>);</div>
-<div class="line"><a id="l01728" name="l01728"></a><span class="lineno"> 1728</span>    <span class="keywordflow">if</span> (!bytes) {</div>
-<div class="line"><a id="l01729" name="l01729"></a><span class="lineno"> 1729</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
-<div class="line"><a id="l01730" name="l01730"></a><span class="lineno"> 1730</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
-<div class="line"><a id="l01731" name="l01731"></a><span class="lineno"> 1731</span>          tr(<span class="stringliteral">&quot;%1 cannot be read as a recipient list (a regular file of at &quot;</span></div>
-<div class="line"><a id="l01732" name="l01732"></a><span class="lineno"> 1732</span>             <span class="stringliteral">&quot;most %2), so nothing is preselected. Check it before choosing &quot;</span></div>
-<div class="line"><a id="l01733" name="l01733"></a><span class="lineno"> 1733</span>             <span class="stringliteral">&quot;recipients here: OK writes a new list over it.&quot;</span>)</div>
-<div class="line"><a id="l01734" name="l01734"></a><span class="lineno"> 1734</span>              .arg(gpgIdPath,</div>
-<div class="line"><a id="l01735" name="l01735"></a><span class="lineno"> 1735</span>                   QLocale().formattedDataSize(<a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>));</div>
-<div class="line"><a id="l01736" name="l01736"></a><span class="lineno"> 1736</span>      <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01737" name="l01737"></a><span class="lineno"> 1737</span>    }</div>
-<div class="line"><a id="l01738" name="l01738"></a><span class="lineno"> 1738</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a">RecipientsForEditing::State::Unsigned</a>;</div>
-<div class="line"><a id="l01739" name="l01739"></a><span class="lineno"> 1739</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a1d5f75f32ae50b5189f5f9579e4ea2e5">recipients</a> = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">parseRecipients</a>(*bytes, gpgIdPath);</div>
-<div class="line"><a id="l01740" name="l01740"></a><span class="lineno"> 1740</span>    <span class="keyword">const</span> QString misread = <a class="code hl_function" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">passReadsDifferently</a>(*bytes);</div>
-<div class="line"><a id="l01741" name="l01741"></a><span class="lineno"> 1741</span>    <span class="keywordflow">if</span> (!misread.isEmpty()) {</div>
-<div class="line"><a id="l01742" name="l01742"></a><span class="lineno"> 1742</span>      <span class="comment">//: %1 is the list&#39;s path, %2 says what is wrong with it.</span></div>
-<div class="line"><a id="l01743" name="l01743"></a><span class="lineno"> 1743</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
-<div class="line"><a id="l01744" name="l01744"></a><span class="lineno"> 1744</span>          tr(<span class="stringliteral">&quot;pass reads %1 differently from this dialog (%2), so it may &quot;</span></div>
-<div class="line"><a id="l01745" name="l01745"></a><span class="lineno"> 1745</span>             <span class="stringliteral">&quot;encrypt to recipients not shown here. QtPass will not encrypt &quot;</span></div>
-<div class="line"><a id="l01746" name="l01746"></a><span class="lineno"> 1746</span>             <span class="stringliteral">&quot;with it through pass: check the recipients, then OK writes the &quot;</span></div>
-<div class="line"><a id="l01747" name="l01747"></a><span class="lineno"> 1747</span>             <span class="stringliteral">&quot;list anew.&quot;</span>)</div>
-<div class="line"><a id="l01748" name="l01748"></a><span class="lineno"> 1748</span>              .arg(gpgIdPath, misread);</div>
-<div class="line"><a id="l01749" name="l01749"></a><span class="lineno"> 1749</span>    }</div>
-<div class="line"><a id="l01750" name="l01750"></a><span class="lineno"> 1750</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01751" name="l01751"></a><span class="lineno"> 1751</span>  }</div>
-<div class="line"><a id="l01752" name="l01752"></a><span class="lineno"> 1752</span>  QString recordError;</div>
-<div class="line"><a id="l01753" name="l01753"></a><span class="lineno"> 1753</span>  <span class="keywordflow">if</span> (<span class="keyword">const</span> std::optional&lt;QString&gt; skipped =</div>
-<div class="line"><a id="l01754" name="l01754"></a><span class="lineno"> 1754</span>          <a class="code hl_function" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">skippedGpgId</a>(folder, passStore, &amp;recordError)) {</div>
-<div class="line"><a id="l01755" name="l01755"></a><span class="lineno"> 1755</span>    <span class="comment">// The folder&#39;s own list was removed or replaced by a link (or the record</span></div>
-<div class="line"><a id="l01756" name="l01756"></a><span class="lineno"> 1756</span>    <span class="comment">// that would tell cannot be read): the list the walk found further up</span></div>
-<div class="line"><a id="l01757" name="l01757"></a><span class="lineno"> 1757</span>    <span class="comment">// was not signed for this folder, so preselecting it would sign it in</span></div>
-<div class="line"><a id="l01758" name="l01758"></a><span class="lineno"> 1758</span>    <span class="comment">// here with one click.</span></div>
-<div class="line"><a id="l01759" name="l01759"></a><span class="lineno"> 1759</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
-<div class="line"><a id="l01760" name="l01760"></a><span class="lineno"> 1760</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
-<div class="line"><a id="l01761" name="l01761"></a><span class="lineno"> 1761</span>        recordError.isEmpty()</div>
-<div class="line"><a id="l01762" name="l01762"></a><span class="lineno"> 1762</span>            ? tr(<span class="stringliteral">&quot;The recipient list %1 is missing or is not a regular file, &quot;</span></div>
-<div class="line"><a id="l01763" name="l01763"></a><span class="lineno"> 1763</span>                 <span class="stringliteral">&quot;so nothing is preselected: the list of a parent folder was &quot;</span></div>
-<div class="line"><a id="l01764" name="l01764"></a><span class="lineno"> 1764</span>                 <span class="stringliteral">&quot;not signed for this one. Select this folder&#39;s recipients &quot;</span></div>
-<div class="line"><a id="l01765" name="l01765"></a><span class="lineno"> 1765</span>                 <span class="stringliteral">&quot;yourself; OK writes and signs a fresh list.&quot;</span>)</div>
-<div class="line"><a id="l01766" name="l01766"></a><span class="lineno"> 1766</span>                  .arg(*skipped)</div>
-<div class="line"><a id="l01767" name="l01767"></a><span class="lineno"> 1767</span>            : tr(<span class="stringliteral">&quot;%1 Nothing is preselected: whether %2 was removed cannot &quot;</span></div>
-<div class="line"><a id="l01768" name="l01768"></a><span class="lineno"> 1768</span>                 <span class="stringliteral">&quot;be told.&quot;</span>)</div>
-<div class="line"><a id="l01769" name="l01769"></a><span class="lineno"> 1769</span>                  .arg(recordError, *skipped);</div>
-<div class="line"><a id="l01770" name="l01770"></a><span class="lineno"> 1770</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01771" name="l01771"></a><span class="lineno"> 1771</span>  }</div>
-<div class="line"><a id="l01772" name="l01772"></a><span class="lineno"> 1772</span>  <span class="keywordflow">if</span> (!QFileInfo::exists(gpgIdPath)) {</div>
-<div class="line"><a id="l01773" name="l01773"></a><span class="lineno"> 1773</span>    <span class="comment">// A folder without a list yet (new store, new profile): nothing to</span></div>
-<div class="line"><a id="l01774" name="l01774"></a><span class="lineno"> 1774</span>    <span class="comment">// verify and nothing to preselect.</span></div>
-<div class="line"><a id="l01775" name="l01775"></a><span class="lineno"> 1775</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073a3f68e67dc6c397aaa9d1c24c356f754f">RecipientsForEditing::State::Verified</a>;</div>
-<div class="line"><a id="l01776" name="l01776"></a><span class="lineno"> 1776</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01777" name="l01777"></a><span class="lineno"> 1777</span>  }</div>
-<div class="line"><a id="l01778" name="l01778"></a><span class="lineno"> 1778</span>  QByteArray contents;</div>
-<div class="line"><a id="l01779" name="l01779"></a><span class="lineno"> 1779</span>  <span class="keywordflow">if</span> (!signer.<a class="code hl_function" href="class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f">verifyFile</a>(gpgIdPath, &amp;contents)) {</div>
-<div class="line"><a id="l01780" name="l01780"></a><span class="lineno"> 1780</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
-<div class="line"><a id="l01781" name="l01781"></a><span class="lineno"> 1781</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
-<div class="line"><a id="l01782" name="l01782"></a><span class="lineno"> 1782</span>        tr(<span class="stringliteral">&quot;The recipient list %1 does not verify against the signing key, &quot;</span></div>
-<div class="line"><a id="l01783" name="l01783"></a><span class="lineno"> 1783</span>           <span class="stringliteral">&quot;so nothing is preselected: saving would sign whatever is in it. &quot;</span></div>
-<div class="line"><a id="l01784" name="l01784"></a><span class="lineno"> 1784</span>           <span class="stringliteral">&quot;Select the recipients yourself; OK writes and signs a fresh list.&quot;</span>)</div>
-<div class="line"><a id="l01785" name="l01785"></a><span class="lineno"> 1785</span>            .arg(gpgIdPath);</div>
-<div class="line"><a id="l01786" name="l01786"></a><span class="lineno"> 1786</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l01787" name="l01787"></a><span class="lineno"> 1787</span>  }</div>
-<div class="line"><a id="l01788" name="l01788"></a><span class="lineno"> 1788</span>  QString why;</div>
-<div class="line"><a id="l01789" name="l01789"></a><span class="lineno"> 1789</span>  <span class="keyword">const</span> <a class="code hl_enumeration" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9">GpgIdGeneration::Verdict</a> verdict =</div>
-<div class="line"><a id="l01790" name="l01790"></a><span class="lineno"> 1790</span>      <a class="code hl_function" href="class_gpg_id_generation.html#a0cd43291d31707b298c9e86226a79387">GpgIdGeneration::accept</a>(gpgIdPath, contents, passStore, &amp;why);</div>
-<div class="line"><a id="l01791" name="l01791"></a><span class="lineno"> 1791</span>  <span class="keywordflow">return</span> judgedRecipients(verdict, contents, gpgIdPath, why);</div>
-<div class="line"><a id="l01792" name="l01792"></a><span class="lineno"> 1792</span>}</div>
+<div class="line"><a id="l01669" name="l01669"></a><span class="lineno"> 1669</span> </div>
+<div class="line"><a id="l01670" name="l01670"></a><span class="lineno"> 1670</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l01671" name="l01671"></a><span class="lineno"> 1671</span></div>
+<div class="line"><a id="l01674" name="l01674"></a><span class="lineno"> 1674</span><span class="keyword">auto</span> judgedRecipients(<a class="code hl_enumeration" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9">GpgIdGeneration::Verdict</a> verdict,</div>
+<div class="line"><a id="l01675" name="l01675"></a><span class="lineno"> 1675</span>                      <span class="keyword">const</span> QByteArray &amp;contents, <span class="keyword">const</span> QString &amp;gpgIdPath,</div>
+<div class="line"><a id="l01676" name="l01676"></a><span class="lineno"> 1676</span>                      <span class="keyword">const</span> QString &amp;why) -&gt; <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">Pass::RecipientsForEditing</a> {</div>
+<div class="line"><a id="l01677" name="l01677"></a><span class="lineno"> 1677</span>  <span class="keyword">using </span>RecipientsForEditing = <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">Pass::RecipientsForEditing</a>;</div>
+<div class="line"><a id="l01678" name="l01678"></a><span class="lineno"> 1678</span>  RecipientsForEditing result;</div>
+<div class="line"><a id="l01679" name="l01679"></a><span class="lineno"> 1679</span>  <span class="keywordflow">switch</span> (verdict) {</div>
+<div class="line"><a id="l01680" name="l01680"></a><span class="lineno"> 1680</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a382ab522931673c11e398ead1b7b1678">GpgIdGeneration::Verdict::Accepted</a>:</div>
+<div class="line"><a id="l01681" name="l01681"></a><span class="lineno"> 1681</span>    result.state = RecipientsForEditing::State::Verified;</div>
+<div class="line"><a id="l01682" name="l01682"></a><span class="lineno"> 1682</span>    result.recipients = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(contents, gpgIdPath);</div>
+<div class="line"><a id="l01683" name="l01683"></a><span class="lineno"> 1683</span>    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01684" name="l01684"></a><span class="lineno"> 1684</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a446c9e952debe114c86bbd9e5eea7d61">GpgIdGeneration::Verdict::Rollback</a>:</div>
+<div class="line"><a id="l01685" name="l01685"></a><span class="lineno"> 1685</span>    <span class="comment">// Authentic and this folder&#39;s, only older: the recovery goes through</span></div>
+<div class="line"><a id="l01686" name="l01686"></a><span class="lineno"> 1686</span>    <span class="comment">// this dialog, so it is preselected, with the reason in view.</span></div>
+<div class="line"><a id="l01687" name="l01687"></a><span class="lineno"> 1687</span>    result.state = RecipientsForEditing::State::VerifiedRollback;</div>
+<div class="line"><a id="l01688" name="l01688"></a><span class="lineno"> 1688</span>    result.recipients = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(contents, gpgIdPath);</div>
+<div class="line"><a id="l01689" name="l01689"></a><span class="lineno"> 1689</span>    result.warning = why;</div>
+<div class="line"><a id="l01690" name="l01690"></a><span class="lineno"> 1690</span>    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01691" name="l01691"></a><span class="lineno"> 1691</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9aedac80248b7bf68ccfaa9c78bfb81c32">GpgIdGeneration::Verdict::Unbound</a>:</div>
+<div class="line"><a id="l01692" name="l01692"></a><span class="lineno"> 1692</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9af1d4ac54357cc0932f385d56814ba7e4">GpgIdGeneration::Verdict::Conflict</a>:</div>
+<div class="line"><a id="l01693" name="l01693"></a><span class="lineno"> 1693</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9ad39adbc2bce77d81dc875fe79e8610e9">GpgIdGeneration::Verdict::WrongFolder</a>:</div>
+<div class="line"><a id="l01694" name="l01694"></a><span class="lineno"> 1694</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9ae037bb4b2fc6b1868bafa9f762c26365">GpgIdGeneration::Verdict::WrongStore</a>:</div>
+<div class="line"><a id="l01695" name="l01695"></a><span class="lineno"> 1695</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a0dc7301026e66d38061d7eaba481c9a5">GpgIdGeneration::Verdict::Malformed</a>:</div>
+<div class="line"><a id="l01696" name="l01696"></a><span class="lineno"> 1696</span>  <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a390ae4f038021219bbd1af349d76b737">GpgIdGeneration::Verdict::RecordUnavailable</a>:</div>
+<div class="line"><a id="l01697" name="l01697"></a><span class="lineno"> 1697</span>    <span class="comment">// Signed, but not shown to be this folder&#39;s list, not a list to trust,</span></div>
+<div class="line"><a id="l01698" name="l01698"></a><span class="lineno"> 1698</span>    <span class="comment">// or nothing to judge it by: preselecting it would sign it in.</span></div>
+<div class="line"><a id="l01699" name="l01699"></a><span class="lineno"> 1699</span>    result.state = RecipientsForEditing::State::Rejected;</div>
+<div class="line"><a id="l01700" name="l01700"></a><span class="lineno"> 1700</span>    result.warning =</div>
+<div class="line"><a id="l01701" name="l01701"></a><span class="lineno"> 1701</span>        Pass::tr(<span class="stringliteral">&quot;%1 Nothing is preselected: saving would sign whatever is &quot;</span></div>
+<div class="line"><a id="l01702" name="l01702"></a><span class="lineno"> 1702</span>                 <span class="stringliteral">&quot;in it. Select the recipients yourself.&quot;</span>)</div>
+<div class="line"><a id="l01703" name="l01703"></a><span class="lineno"> 1703</span>            .arg(why);</div>
+<div class="line"><a id="l01704" name="l01704"></a><span class="lineno"> 1704</span>    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l01705" name="l01705"></a><span class="lineno"> 1705</span>  }</div>
+<div class="line"><a id="l01706" name="l01706"></a><span class="lineno"> 1706</span>  <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01707" name="l01707"></a><span class="lineno"> 1707</span>}</div>
+<div class="line"><a id="l01708" name="l01708"></a><span class="lineno"> 1708</span> </div>
+<div class="line"><a id="l01709" name="l01709"></a><span class="lineno"> 1709</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l01710" name="l01710"></a><span class="lineno"> 1710</span> </div>
+<div class="foldopen" id="foldopen01711" data-start="{" data-end="}">
+<div class="line"><a id="l01711" name="l01711"></a><span class="lineno"><a class="line" href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c"> 1711</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c">Pass::recipientsForEditing</a>(<span class="keyword">const</span> QString &amp;dir, <span class="keyword">const</span> QString &amp;passStore)</div>
+<div class="line"><a id="l01712" name="l01712"></a><span class="lineno"> 1712</span>    -&gt; <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">RecipientsForEditing</a> {</div>
+<div class="line"><a id="l01713" name="l01713"></a><span class="lineno"> 1713</span>  <a class="code hl_struct" href="struct_pass_1_1_recipients_for_editing.html">RecipientsForEditing</a> result;</div>
+<div class="line"><a id="l01714" name="l01714"></a><span class="lineno"> 1714</span>  <span class="keyword">const</span> QString folder = dir.isEmpty() ? QString() : dir;</div>
+<div class="line"><a id="l01715" name="l01715"></a><span class="lineno"> 1715</span>  <span class="keyword">const</span> QString gpgIdPath = <a class="code hl_function" href="class_pass.html#a229cc680077f9ad2cfa0484a8aa20efe">getGpgIdPath</a>(folder, passStore);</div>
+<div class="line"><a id="l01716" name="l01716"></a><span class="lineno"> 1716</span>  <a class="code hl_class" href="class_gpg_id_signer.html">GpgIdSigner</a> signer(<a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.gpgExecutable,</div>
+<div class="line"><a id="l01717" name="l01717"></a><span class="lineno"> 1717</span>                     <a class="code hl_function" href="class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6">GpgIdSigner::keysFromSetting</a>(<a class="code hl_variable" href="class_pass.html#a21a21503b387384833ebd2271bd18592">m_settings</a>.passSigningKey));</div>
+<div class="line"><a id="l01718" name="l01718"></a><span class="lineno"> 1718</span>  signer.<a class="code hl_function" href="class_gpg_id_signer.html#a1d248e69d1932396ff09b5499bd3bd59">setStoreRoot</a>(passStore);</div>
+<div class="line"><a id="l01719" name="l01719"></a><span class="lineno"> 1719</span>  <span class="keywordflow">if</span> (!signer.<a class="code hl_function" href="class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0">enabled</a>()) {</div>
+<div class="line"><a id="l01720" name="l01720"></a><span class="lineno"> 1720</span>    <span class="comment">// A list that is there but cannot be read as one (too large, not a</span></div>
+<div class="line"><a id="l01721" name="l01721"></a><span class="lineno"> 1721</span>    <span class="comment">// regular file, unreadable) is not an empty list: preselecting nothing</span></div>
+<div class="line"><a id="l01722" name="l01722"></a><span class="lineno"> 1722</span>    <span class="comment">// without a word would let OK write a new list over it, and later</span></div>
+<div class="line"><a id="l01723" name="l01723"></a><span class="lineno"> 1723</span>    <span class="comment">// re-encryptions drop whoever it named.</span></div>
+<div class="line"><a id="l01724" name="l01724"></a><span class="lineno"> 1724</span>    <span class="comment">// Read once and parsed from those bytes: a second read could find</span></div>
+<div class="line"><a id="l01725" name="l01725"></a><span class="lineno"> 1725</span>    <span class="comment">// something else under the name. A link counts as there, dangling too.</span></div>
+<div class="line"><a id="l01726" name="l01726"></a><span class="lineno"> 1726</span>    <span class="keyword">const</span> QFileInfo info(gpgIdPath);</div>
+<div class="line"><a id="l01727" name="l01727"></a><span class="lineno"> 1727</span>    <span class="keywordflow">if</span> (!info.exists() &amp;&amp; !info.isSymLink()) {</div>
+<div class="line"><a id="l01728" name="l01728"></a><span class="lineno"> 1728</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a">RecipientsForEditing::State::Unsigned</a>;</div>
+<div class="line"><a id="l01729" name="l01729"></a><span class="lineno"> 1729</span>      <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01730" name="l01730"></a><span class="lineno"> 1730</span>    }</div>
+<div class="line"><a id="l01731" name="l01731"></a><span class="lineno"> 1731</span>    <span class="keyword">const</span> std::optional&lt;QByteArray&gt; bytes = <a class="code hl_function" href="class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b">Util::readRegularFileInStore</a>(</div>
+<div class="line"><a id="l01732" name="l01732"></a><span class="lineno"> 1732</span>        passStore, gpgIdPath, <a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>);</div>
+<div class="line"><a id="l01733" name="l01733"></a><span class="lineno"> 1733</span>    <span class="keywordflow">if</span> (!bytes) {</div>
+<div class="line"><a id="l01734" name="l01734"></a><span class="lineno"> 1734</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
+<div class="line"><a id="l01735" name="l01735"></a><span class="lineno"> 1735</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
+<div class="line"><a id="l01736" name="l01736"></a><span class="lineno"> 1736</span>          tr(<span class="stringliteral">&quot;%1 cannot be read as a recipient list (a regular file of at &quot;</span></div>
+<div class="line"><a id="l01737" name="l01737"></a><span class="lineno"> 1737</span>             <span class="stringliteral">&quot;most %2), so nothing is preselected. Check it before choosing &quot;</span></div>
+<div class="line"><a id="l01738" name="l01738"></a><span class="lineno"> 1738</span>             <span class="stringliteral">&quot;recipients here: OK writes a new list over it.&quot;</span>)</div>
+<div class="line"><a id="l01739" name="l01739"></a><span class="lineno"> 1739</span>              .arg(gpgIdPath,</div>
+<div class="line"><a id="l01740" name="l01740"></a><span class="lineno"> 1740</span>                   QLocale().formattedDataSize(<a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>));</div>
+<div class="line"><a id="l01741" name="l01741"></a><span class="lineno"> 1741</span>      <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01742" name="l01742"></a><span class="lineno"> 1742</span>    }</div>
+<div class="line"><a id="l01743" name="l01743"></a><span class="lineno"> 1743</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a">RecipientsForEditing::State::Unsigned</a>;</div>
+<div class="line"><a id="l01744" name="l01744"></a><span class="lineno"> 1744</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a1d5f75f32ae50b5189f5f9579e4ea2e5">recipients</a> = <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">parseRecipients</a>(*bytes, gpgIdPath);</div>
+<div class="line"><a id="l01745" name="l01745"></a><span class="lineno"> 1745</span>    <span class="keyword">const</span> QString misread = <a class="code hl_function" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">passReadsDifferently</a>(*bytes);</div>
+<div class="line"><a id="l01746" name="l01746"></a><span class="lineno"> 1746</span>    <span class="keywordflow">if</span> (!misread.isEmpty()) {</div>
+<div class="line"><a id="l01747" name="l01747"></a><span class="lineno"> 1747</span>      <span class="comment">//: %1 is the list&#39;s path, %2 says what is wrong with it.</span></div>
+<div class="line"><a id="l01748" name="l01748"></a><span class="lineno"> 1748</span>      result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
+<div class="line"><a id="l01749" name="l01749"></a><span class="lineno"> 1749</span>          tr(<span class="stringliteral">&quot;pass reads %1 differently from this dialog (%2), so it may &quot;</span></div>
+<div class="line"><a id="l01750" name="l01750"></a><span class="lineno"> 1750</span>             <span class="stringliteral">&quot;encrypt to recipients not shown here. QtPass will not encrypt &quot;</span></div>
+<div class="line"><a id="l01751" name="l01751"></a><span class="lineno"> 1751</span>             <span class="stringliteral">&quot;with it through pass: check the recipients, then OK writes the &quot;</span></div>
+<div class="line"><a id="l01752" name="l01752"></a><span class="lineno"> 1752</span>             <span class="stringliteral">&quot;list anew.&quot;</span>)</div>
+<div class="line"><a id="l01753" name="l01753"></a><span class="lineno"> 1753</span>              .arg(gpgIdPath, misread);</div>
+<div class="line"><a id="l01754" name="l01754"></a><span class="lineno"> 1754</span>    }</div>
+<div class="line"><a id="l01755" name="l01755"></a><span class="lineno"> 1755</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01756" name="l01756"></a><span class="lineno"> 1756</span>  }</div>
+<div class="line"><a id="l01757" name="l01757"></a><span class="lineno"> 1757</span>  QString recordError;</div>
+<div class="line"><a id="l01758" name="l01758"></a><span class="lineno"> 1758</span>  <span class="keywordflow">if</span> (<span class="keyword">const</span> std::optional&lt;QString&gt; skipped =</div>
+<div class="line"><a id="l01759" name="l01759"></a><span class="lineno"> 1759</span>          <a class="code hl_function" href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">skippedGpgId</a>(folder, passStore, &amp;recordError)) {</div>
+<div class="line"><a id="l01760" name="l01760"></a><span class="lineno"> 1760</span>    <span class="comment">// The folder&#39;s own list was removed or replaced by a link (or the record</span></div>
+<div class="line"><a id="l01761" name="l01761"></a><span class="lineno"> 1761</span>    <span class="comment">// that would tell cannot be read): the list the walk found further up</span></div>
+<div class="line"><a id="l01762" name="l01762"></a><span class="lineno"> 1762</span>    <span class="comment">// was not signed for this folder, so preselecting it would sign it in</span></div>
+<div class="line"><a id="l01763" name="l01763"></a><span class="lineno"> 1763</span>    <span class="comment">// here with one click.</span></div>
+<div class="line"><a id="l01764" name="l01764"></a><span class="lineno"> 1764</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
+<div class="line"><a id="l01765" name="l01765"></a><span class="lineno"> 1765</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
+<div class="line"><a id="l01766" name="l01766"></a><span class="lineno"> 1766</span>        recordError.isEmpty()</div>
+<div class="line"><a id="l01767" name="l01767"></a><span class="lineno"> 1767</span>            ? tr(<span class="stringliteral">&quot;The recipient list %1 is missing or is not a regular file, &quot;</span></div>
+<div class="line"><a id="l01768" name="l01768"></a><span class="lineno"> 1768</span>                 <span class="stringliteral">&quot;so nothing is preselected: the list of a parent folder was &quot;</span></div>
+<div class="line"><a id="l01769" name="l01769"></a><span class="lineno"> 1769</span>                 <span class="stringliteral">&quot;not signed for this one. Select this folder&#39;s recipients &quot;</span></div>
+<div class="line"><a id="l01770" name="l01770"></a><span class="lineno"> 1770</span>                 <span class="stringliteral">&quot;yourself; OK writes and signs a fresh list.&quot;</span>)</div>
+<div class="line"><a id="l01771" name="l01771"></a><span class="lineno"> 1771</span>                  .arg(*skipped)</div>
+<div class="line"><a id="l01772" name="l01772"></a><span class="lineno"> 1772</span>            : tr(<span class="stringliteral">&quot;%1 Nothing is preselected: whether %2 was removed cannot &quot;</span></div>
+<div class="line"><a id="l01773" name="l01773"></a><span class="lineno"> 1773</span>                 <span class="stringliteral">&quot;be told.&quot;</span>)</div>
+<div class="line"><a id="l01774" name="l01774"></a><span class="lineno"> 1774</span>                  .arg(recordError, *skipped);</div>
+<div class="line"><a id="l01775" name="l01775"></a><span class="lineno"> 1775</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01776" name="l01776"></a><span class="lineno"> 1776</span>  }</div>
+<div class="line"><a id="l01777" name="l01777"></a><span class="lineno"> 1777</span>  <span class="keywordflow">if</span> (!QFileInfo::exists(gpgIdPath)) {</div>
+<div class="line"><a id="l01778" name="l01778"></a><span class="lineno"> 1778</span>    <span class="comment">// A folder without a list yet (new store, new profile): nothing to</span></div>
+<div class="line"><a id="l01779" name="l01779"></a><span class="lineno"> 1779</span>    <span class="comment">// verify and nothing to preselect.</span></div>
+<div class="line"><a id="l01780" name="l01780"></a><span class="lineno"> 1780</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073a3f68e67dc6c397aaa9d1c24c356f754f">RecipientsForEditing::State::Verified</a>;</div>
+<div class="line"><a id="l01781" name="l01781"></a><span class="lineno"> 1781</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01782" name="l01782"></a><span class="lineno"> 1782</span>  }</div>
+<div class="line"><a id="l01783" name="l01783"></a><span class="lineno"> 1783</span>  QByteArray contents;</div>
+<div class="line"><a id="l01784" name="l01784"></a><span class="lineno"> 1784</span>  <span class="keywordflow">if</span> (!signer.<a class="code hl_function" href="class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f">verifyFile</a>(gpgIdPath, &amp;contents)) {</div>
+<div class="line"><a id="l01785" name="l01785"></a><span class="lineno"> 1785</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a3f96b1dadf17eadef0828bc59c5a1ff3">state</a> = <a class="code hl_enumvalue" href="struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699">RecipientsForEditing::State::Rejected</a>;</div>
+<div class="line"><a id="l01786" name="l01786"></a><span class="lineno"> 1786</span>    result.<a class="code hl_variable" href="struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc">warning</a> =</div>
+<div class="line"><a id="l01787" name="l01787"></a><span class="lineno"> 1787</span>        tr(<span class="stringliteral">&quot;The recipient list %1 does not verify against the signing key, &quot;</span></div>
+<div class="line"><a id="l01788" name="l01788"></a><span class="lineno"> 1788</span>           <span class="stringliteral">&quot;so nothing is preselected: saving would sign whatever is in it. &quot;</span></div>
+<div class="line"><a id="l01789" name="l01789"></a><span class="lineno"> 1789</span>           <span class="stringliteral">&quot;Select the recipients yourself; OK writes and signs a fresh list.&quot;</span>)</div>
+<div class="line"><a id="l01790" name="l01790"></a><span class="lineno"> 1790</span>            .arg(gpgIdPath);</div>
+<div class="line"><a id="l01791" name="l01791"></a><span class="lineno"> 1791</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l01792" name="l01792"></a><span class="lineno"> 1792</span>  }</div>
+<div class="line"><a id="l01793" name="l01793"></a><span class="lineno"> 1793</span>  QString why;</div>
+<div class="line"><a id="l01794" name="l01794"></a><span class="lineno"> 1794</span>  <span class="keyword">const</span> <a class="code hl_enumeration" href="class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9">GpgIdGeneration::Verdict</a> verdict =</div>
+<div class="line"><a id="l01795" name="l01795"></a><span class="lineno"> 1795</span>      <a class="code hl_function" href="class_gpg_id_generation.html#a0cd43291d31707b298c9e86226a79387">GpgIdGeneration::accept</a>(gpgIdPath, contents, passStore, &amp;why);</div>
+<div class="line"><a id="l01796" name="l01796"></a><span class="lineno"> 1796</span>  <span class="keywordflow">return</span> judgedRecipients(verdict, contents, gpgIdPath, why);</div>
+<div class="line"><a id="l01797" name="l01797"></a><span class="lineno"> 1797</span>}</div>
 </div>
-<div class="line"><a id="l01793" name="l01793"></a><span class="lineno"> 1793</span> </div>
-<div class="foldopen" id="foldopen01794" data-start="{" data-end="}">
-<div class="line"><a id="l01794" name="l01794"></a><span class="lineno"><a class="line" href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703"> 1794</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703">Pass::getRecipientList</a>(<span class="keyword">const</span> QString &amp;for_file, <span class="keyword">const</span> QString &amp;passStore)</div>
-<div class="line"><a id="l01795" name="l01795"></a><span class="lineno"> 1795</span>    -&gt; QStringList {</div>
-<div class="line"><a id="l01796" name="l01796"></a><span class="lineno"> 1796</span>  <span class="keyword">const</span> QString gpgIdPath = <a class="code hl_function" href="class_pass.html#a229cc680077f9ad2cfa0484a8aa20efe">getGpgIdPath</a>(for_file, passStore);</div>
-<div class="line"><a id="l01797" name="l01797"></a><span class="lineno"> 1797</span>  <span class="comment">// The root .gpg-id comes back whatever it is; a link is not a list.</span></div>
-<div class="line"><a id="l01798" name="l01798"></a><span class="lineno"> 1798</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d">Util::isLinkedFolder</a>(gpgIdPath)) {</div>
-<div class="line"><a id="l01799" name="l01799"></a><span class="lineno"> 1799</span>    <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l01800" name="l01800"></a><span class="lineno"> 1800</span>  }</div>
-<div class="line"><a id="l01801" name="l01801"></a><span class="lineno"> 1801</span>  <span class="keyword">const</span> std::optional&lt;QByteArray&gt; bytes =</div>
-<div class="line"><a id="l01802" name="l01802"></a><span class="lineno"> 1802</span>      <a class="code hl_function" href="class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b">Util::readRegularFileInStore</a>(passStore, gpgIdPath, <a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>);</div>
-<div class="line"><a id="l01803" name="l01803"></a><span class="lineno"> 1803</span>  <span class="keywordflow">if</span> (!bytes) {</div>
+<div class="line"><a id="l01798" name="l01798"></a><span class="lineno"> 1798</span> </div>
+<div class="foldopen" id="foldopen01799" data-start="{" data-end="}">
+<div class="line"><a id="l01799" name="l01799"></a><span class="lineno"><a class="line" href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703"> 1799</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703">Pass::getRecipientList</a>(<span class="keyword">const</span> QString &amp;for_file, <span class="keyword">const</span> QString &amp;passStore)</div>
+<div class="line"><a id="l01800" name="l01800"></a><span class="lineno"> 1800</span>    -&gt; QStringList {</div>
+<div class="line"><a id="l01801" name="l01801"></a><span class="lineno"> 1801</span>  <span class="keyword">const</span> QString gpgIdPath = <a class="code hl_function" href="class_pass.html#a229cc680077f9ad2cfa0484a8aa20efe">getGpgIdPath</a>(for_file, passStore);</div>
+<div class="line"><a id="l01802" name="l01802"></a><span class="lineno"> 1802</span>  <span class="comment">// The root .gpg-id comes back whatever it is; a link is not a list.</span></div>
+<div class="line"><a id="l01803" name="l01803"></a><span class="lineno"> 1803</span>  <span class="keywordflow">if</span> (<a class="code hl_function" href="class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d">Util::isLinkedFolder</a>(gpgIdPath)) {</div>
 <div class="line"><a id="l01804" name="l01804"></a><span class="lineno"> 1804</span>    <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l01805" name="l01805"></a><span class="lineno"> 1805</span>  }</div>
-<div class="line"><a id="l01806" name="l01806"></a><span class="lineno"> 1806</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">parseRecipients</a>(*bytes, gpgIdPath);</div>
-<div class="line"><a id="l01807" name="l01807"></a><span class="lineno"> 1807</span>}</div>
+<div class="line"><a id="l01806" name="l01806"></a><span class="lineno"> 1806</span>  <span class="keyword">const</span> std::optional&lt;QByteArray&gt; bytes =</div>
+<div class="line"><a id="l01807" name="l01807"></a><span class="lineno"> 1807</span>      <a class="code hl_function" href="class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b">Util::readRegularFileInStore</a>(passStore, gpgIdPath, <a class="code hl_variable" href="class_util.html#a8ba8f3a6d040fd6ec7f2291431404f6a">Util::kMaxGpgIdBytes</a>);</div>
+<div class="line"><a id="l01808" name="l01808"></a><span class="lineno"> 1808</span>  <span class="keywordflow">if</span> (!bytes) {</div>
+<div class="line"><a id="l01809" name="l01809"></a><span class="lineno"> 1809</span>    <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l01810" name="l01810"></a><span class="lineno"> 1810</span>  }</div>
+<div class="line"><a id="l01811" name="l01811"></a><span class="lineno"> 1811</span>  <span class="keywordflow">return</span> <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">parseRecipients</a>(*bytes, gpgIdPath);</div>
+<div class="line"><a id="l01812" name="l01812"></a><span class="lineno"> 1812</span>}</div>
 </div>
-<div class="line"><a id="l01808" name="l01808"></a><span class="lineno"> 1808</span> </div>
-<div class="foldopen" id="foldopen01809" data-start="{" data-end="}">
-<div class="line"><a id="l01809" name="l01809"></a><span class="lineno"><a class="line" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f"> 1809</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(<span class="keyword">const</span> QByteArray &amp;contents,</div>
-<div class="line"><a id="l01810" name="l01810"></a><span class="lineno"> 1810</span>                           <span class="keyword">const</span> QString &amp;sourceName) -&gt; QStringList {</div>
-<div class="line"><a id="l01811" name="l01811"></a><span class="lineno"> 1811</span>  QStringList recipients;</div>
-<div class="line"><a id="l01812" name="l01812"></a><span class="lineno"> 1812</span>  <span class="keyword">const</span> QString text = QString::fromUtf8(contents);</div>
-<div class="line"><a id="l01813" name="l01813"></a><span class="lineno"> 1813</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;line : text.split(QLatin1Char(<span class="charliteral">&#39;\n&#39;</span>))) {</div>
-<div class="line"><a id="l01814" name="l01814"></a><span class="lineno"> 1814</span>    QString recipient = line.split(QLatin1Char(<span class="charliteral">&#39;#&#39;</span>)).first().trimmed();</div>
-<div class="line"><a id="l01815" name="l01815"></a><span class="lineno"> 1815</span>    <span class="keywordflow">if</span> (recipient.isEmpty()) {</div>
-<div class="line"><a id="l01816" name="l01816"></a><span class="lineno"> 1816</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l01817" name="l01817"></a><span class="lineno"> 1817</span>    }</div>
-<div class="line"><a id="l01818" name="l01818"></a><span class="lineno"> 1818</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="class_util.html#aba7296e41ef990d5d945d5ed8cd99bd5">Util::isValidKeyId</a>(recipient)) {</div>
-<div class="line"><a id="l01819" name="l01819"></a><span class="lineno"> 1819</span>      <span class="comment">// Never drop a recipient silently: the list is written back verbatim</span></div>
-<div class="line"><a id="l01820" name="l01820"></a><span class="lineno"> 1820</span>      <span class="comment">// by UsersDialog, so a skipped line disappears from .gpg-id.</span></div>
-<div class="line"><a id="l01821" name="l01821"></a><span class="lineno"> 1821</span>      qCWarning(lcQtPass) &lt;&lt; <span class="stringliteral">&quot;Skipping unusable recipient in&quot;</span> &lt;&lt; sourceName</div>
-<div class="line"><a id="l01822" name="l01822"></a><span class="lineno"> 1822</span>                          &lt;&lt; <span class="stringliteral">&quot;:&quot;</span> &lt;&lt; recipient;</div>
-<div class="line"><a id="l01823" name="l01823"></a><span class="lineno"> 1823</span>      <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l01824" name="l01824"></a><span class="lineno"> 1824</span>    }</div>
-<div class="line"><a id="l01825" name="l01825"></a><span class="lineno"> 1825</span>    recipients += recipient;</div>
-<div class="line"><a id="l01826" name="l01826"></a><span class="lineno"> 1826</span>  }</div>
-<div class="line"><a id="l01827" name="l01827"></a><span class="lineno"> 1827</span>  <span class="keywordflow">return</span> recipients;</div>
-<div class="line"><a id="l01828" name="l01828"></a><span class="lineno"> 1828</span>}</div>
+<div class="line"><a id="l01813" name="l01813"></a><span class="lineno"> 1813</span> </div>
+<div class="foldopen" id="foldopen01814" data-start="{" data-end="}">
+<div class="line"><a id="l01814" name="l01814"></a><span class="lineno"><a class="line" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f"> 1814</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a>(<span class="keyword">const</span> QByteArray &amp;contents,</div>
+<div class="line"><a id="l01815" name="l01815"></a><span class="lineno"> 1815</span>                           <span class="keyword">const</span> QString &amp;sourceName) -&gt; QStringList {</div>
+<div class="line"><a id="l01816" name="l01816"></a><span class="lineno"> 1816</span>  QStringList recipients;</div>
+<div class="line"><a id="l01817" name="l01817"></a><span class="lineno"> 1817</span>  <span class="keyword">const</span> QString text = QString::fromUtf8(contents);</div>
+<div class="line"><a id="l01818" name="l01818"></a><span class="lineno"> 1818</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> QString &amp;line : text.split(QLatin1Char(<span class="charliteral">&#39;\n&#39;</span>))) {</div>
+<div class="line"><a id="l01819" name="l01819"></a><span class="lineno"> 1819</span>    QString recipient = line.split(QLatin1Char(<span class="charliteral">&#39;#&#39;</span>)).first().trimmed();</div>
+<div class="line"><a id="l01820" name="l01820"></a><span class="lineno"> 1820</span>    <span class="keywordflow">if</span> (recipient.isEmpty()) {</div>
+<div class="line"><a id="l01821" name="l01821"></a><span class="lineno"> 1821</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l01822" name="l01822"></a><span class="lineno"> 1822</span>    }</div>
+<div class="line"><a id="l01823" name="l01823"></a><span class="lineno"> 1823</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="class_util.html#aba7296e41ef990d5d945d5ed8cd99bd5">Util::isValidKeyId</a>(recipient)) {</div>
+<div class="line"><a id="l01824" name="l01824"></a><span class="lineno"> 1824</span>      <span class="comment">// Never drop a recipient silently: the list is written back verbatim</span></div>
+<div class="line"><a id="l01825" name="l01825"></a><span class="lineno"> 1825</span>      <span class="comment">// by UsersDialog, so a skipped line disappears from .gpg-id.</span></div>
+<div class="line"><a id="l01826" name="l01826"></a><span class="lineno"> 1826</span>      qCWarning(lcQtPass) &lt;&lt; <span class="stringliteral">&quot;Skipping unusable recipient in&quot;</span> &lt;&lt; sourceName</div>
+<div class="line"><a id="l01827" name="l01827"></a><span class="lineno"> 1827</span>                          &lt;&lt; <span class="stringliteral">&quot;:&quot;</span> &lt;&lt; recipient;</div>
+<div class="line"><a id="l01828" name="l01828"></a><span class="lineno"> 1828</span>      <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l01829" name="l01829"></a><span class="lineno"> 1829</span>    }</div>
+<div class="line"><a id="l01830" name="l01830"></a><span class="lineno"> 1830</span>    recipients += recipient;</div>
+<div class="line"><a id="l01831" name="l01831"></a><span class="lineno"> 1831</span>  }</div>
+<div class="line"><a id="l01832" name="l01832"></a><span class="lineno"> 1832</span>  <span class="keywordflow">return</span> recipients;</div>
+<div class="line"><a id="l01833" name="l01833"></a><span class="lineno"> 1833</span>}</div>
 </div>
-<div class="line"><a id="l01829" name="l01829"></a><span class="lineno"> 1829</span> </div>
-<div class="foldopen" id="foldopen01830" data-start="{" data-end="}">
-<div class="line"><a id="l01830" name="l01830"></a><span class="lineno"><a class="line" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb"> 1830</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">Pass::passReadsDifferently</a>(<span class="keyword">const</span> QByteArray &amp;contents) -&gt; QString {</div>
-<div class="line"><a id="l01831" name="l01831"></a><span class="lineno"> 1831</span>  <span class="keywordflow">if</span> (contents.startsWith(<span class="stringliteral">&quot;\xEF\xBB\xBF&quot;</span>)) {</div>
-<div class="line"><a id="l01832" name="l01832"></a><span class="lineno"> 1832</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it starts with a byte-order mark&quot;</span>);</div>
-<div class="line"><a id="l01833" name="l01833"></a><span class="lineno"> 1833</span>  }</div>
-<div class="line"><a id="l01834" name="l01834"></a><span class="lineno"> 1834</span>  <span class="keywordflow">if</span> (contents.contains(<span class="charliteral">&#39;\0&#39;</span>)) {</div>
-<div class="line"><a id="l01835" name="l01835"></a><span class="lineno"> 1835</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it holds a NUL byte&quot;</span>);</div>
-<div class="line"><a id="l01836" name="l01836"></a><span class="lineno"> 1836</span>  }</div>
-<div class="line"><a id="l01837" name="l01837"></a><span class="lineno"> 1837</span>  <span class="keywordflow">if</span> (contents.contains(<span class="charliteral">&#39;\r&#39;</span>)) {</div>
-<div class="line"><a id="l01838" name="l01838"></a><span class="lineno"> 1838</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it has Windows line ends (a carriage return)&quot;</span>);</div>
-<div class="line"><a id="l01839" name="l01839"></a><span class="lineno"> 1839</span>  }</div>
-<div class="line"><a id="l01840" name="l01840"></a><span class="lineno"> 1840</span>  <span class="keyword">const</span> QString text = QString::fromUtf8(contents);</div>
-<div class="line"><a id="l01841" name="l01841"></a><span class="lineno"> 1841</span>  <span class="keywordflow">if</span> (text.toUtf8() != contents) {</div>
-<div class="line"><a id="l01842" name="l01842"></a><span class="lineno"> 1842</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it is not valid UTF-8&quot;</span>);</div>
-<div class="line"><a id="l01843" name="l01843"></a><span class="lineno"> 1843</span>  }</div>
-<div class="line"><a id="l01844" name="l01844"></a><span class="lineno"> 1844</span>  <span class="keyword">const</span> QStringList lines = text.split(QLatin1Char(<span class="charliteral">&#39;\n&#39;</span>));</div>
-<div class="line"><a id="l01845" name="l01845"></a><span class="lineno"> 1845</span>  <span class="keywordflow">for</span> (qsizetype i = 0; i &lt; lines.size(); ++i) {</div>
-<div class="line"><a id="l01846" name="l01846"></a><span class="lineno"> 1846</span>    <span class="keyword">const</span> QString &amp;line = lines.at(i);</div>
-<div class="line"><a id="l01847" name="l01847"></a><span class="lineno"> 1847</span>    <span class="keyword">const</span> QString recipient = line.left(line.indexOf(QLatin1Char(<span class="charliteral">&#39;#&#39;</span>)));</div>
-<div class="line"><a id="l01848" name="l01848"></a><span class="lineno"> 1848</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QChar c : recipient) {</div>
-<div class="line"><a id="l01849" name="l01849"></a><span class="lineno"> 1849</span>      <span class="comment">// read strips blanks and tabs; trimmed() strips every space.</span></div>
-<div class="line"><a id="l01850" name="l01850"></a><span class="lineno"> 1850</span>      <span class="keywordflow">if</span> (c.isSpace() &amp;&amp; c != QLatin1Char(<span class="charliteral">&#39; &#39;</span>) &amp;&amp; c != QLatin1Char(<span class="charliteral">&#39;\t&#39;</span>)) {</div>
-<div class="line"><a id="l01851" name="l01851"></a><span class="lineno"> 1851</span>        <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;line %1 holds whitespace other than blanks and tabs&quot;</span>)</div>
-<div class="line"><a id="l01852" name="l01852"></a><span class="lineno"> 1852</span>            .arg(i + 1);</div>
-<div class="line"><a id="l01853" name="l01853"></a><span class="lineno"> 1853</span>      }</div>
-<div class="line"><a id="l01854" name="l01854"></a><span class="lineno"> 1854</span>    }</div>
-<div class="line"><a id="l01855" name="l01855"></a><span class="lineno"> 1855</span>    <span class="keyword">const</span> QString trimmed = recipient.trimmed();</div>
-<div class="line"><a id="l01856" name="l01856"></a><span class="lineno"> 1856</span>    <span class="keywordflow">if</span> (trimmed.startsWith(QLatin1Char(<span class="charliteral">&#39;-&#39;</span>))) {</div>
-<div class="line"><a id="l01857" name="l01857"></a><span class="lineno"> 1857</span>      <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;line %1 starts with a dash&quot;</span>).arg(i + 1);</div>
-<div class="line"><a id="l01858" name="l01858"></a><span class="lineno"> 1858</span>    }</div>
-<div class="line"><a id="l01859" name="l01859"></a><span class="lineno"> 1859</span>    <span class="comment">// The text after the last line feed: read hands it over but the loop</span></div>
-<div class="line"><a id="l01860" name="l01860"></a><span class="lineno"> 1860</span>    <span class="comment">// ends without using it.</span></div>
-<div class="line"><a id="l01861" name="l01861"></a><span class="lineno"> 1861</span>    <span class="keywordflow">if</span> (i == lines.size() - 1 &amp;&amp; !trimmed.isEmpty()) {</div>
-<div class="line"><a id="l01862" name="l01862"></a><span class="lineno"> 1862</span>      <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;its last line has no line end&quot;</span>);</div>
+<div class="line"><a id="l01834" name="l01834"></a><span class="lineno"> 1834</span> </div>
+<div class="foldopen" id="foldopen01835" data-start="{" data-end="}">
+<div class="line"><a id="l01835" name="l01835"></a><span class="lineno"><a class="line" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb"> 1835</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">Pass::passReadsDifferently</a>(<span class="keyword">const</span> QByteArray &amp;contents) -&gt; QString {</div>
+<div class="line"><a id="l01836" name="l01836"></a><span class="lineno"> 1836</span>  <span class="keywordflow">if</span> (contents.startsWith(<span class="stringliteral">&quot;\xEF\xBB\xBF&quot;</span>)) {</div>
+<div class="line"><a id="l01837" name="l01837"></a><span class="lineno"> 1837</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it starts with a byte-order mark&quot;</span>);</div>
+<div class="line"><a id="l01838" name="l01838"></a><span class="lineno"> 1838</span>  }</div>
+<div class="line"><a id="l01839" name="l01839"></a><span class="lineno"> 1839</span>  <span class="keywordflow">if</span> (contents.contains(<span class="charliteral">&#39;\0&#39;</span>)) {</div>
+<div class="line"><a id="l01840" name="l01840"></a><span class="lineno"> 1840</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it holds a NUL byte&quot;</span>);</div>
+<div class="line"><a id="l01841" name="l01841"></a><span class="lineno"> 1841</span>  }</div>
+<div class="line"><a id="l01842" name="l01842"></a><span class="lineno"> 1842</span>  <span class="keywordflow">if</span> (contents.contains(<span class="charliteral">&#39;\r&#39;</span>)) {</div>
+<div class="line"><a id="l01843" name="l01843"></a><span class="lineno"> 1843</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it has Windows line ends (a carriage return)&quot;</span>);</div>
+<div class="line"><a id="l01844" name="l01844"></a><span class="lineno"> 1844</span>  }</div>
+<div class="line"><a id="l01845" name="l01845"></a><span class="lineno"> 1845</span>  <span class="keyword">const</span> QString text = QString::fromUtf8(contents);</div>
+<div class="line"><a id="l01846" name="l01846"></a><span class="lineno"> 1846</span>  <span class="keywordflow">if</span> (text.toUtf8() != contents) {</div>
+<div class="line"><a id="l01847" name="l01847"></a><span class="lineno"> 1847</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;it is not valid UTF-8&quot;</span>);</div>
+<div class="line"><a id="l01848" name="l01848"></a><span class="lineno"> 1848</span>  }</div>
+<div class="line"><a id="l01849" name="l01849"></a><span class="lineno"> 1849</span>  <span class="keyword">const</span> QStringList lines = text.split(QLatin1Char(<span class="charliteral">&#39;\n&#39;</span>));</div>
+<div class="line"><a id="l01850" name="l01850"></a><span class="lineno"> 1850</span>  <span class="keywordflow">for</span> (qsizetype i = 0; i &lt; lines.size(); ++i) {</div>
+<div class="line"><a id="l01851" name="l01851"></a><span class="lineno"> 1851</span>    <span class="keyword">const</span> QString &amp;line = lines.at(i);</div>
+<div class="line"><a id="l01852" name="l01852"></a><span class="lineno"> 1852</span>    <span class="keyword">const</span> QString recipient = line.left(line.indexOf(QLatin1Char(<span class="charliteral">&#39;#&#39;</span>)));</div>
+<div class="line"><a id="l01853" name="l01853"></a><span class="lineno"> 1853</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QChar c : recipient) {</div>
+<div class="line"><a id="l01854" name="l01854"></a><span class="lineno"> 1854</span>      <span class="comment">// read strips blanks and tabs; trimmed() strips every space.</span></div>
+<div class="line"><a id="l01855" name="l01855"></a><span class="lineno"> 1855</span>      <span class="keywordflow">if</span> (c.isSpace() &amp;&amp; c != QLatin1Char(<span class="charliteral">&#39; &#39;</span>) &amp;&amp; c != QLatin1Char(<span class="charliteral">&#39;\t&#39;</span>)) {</div>
+<div class="line"><a id="l01856" name="l01856"></a><span class="lineno"> 1856</span>        <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;line %1 holds whitespace other than blanks and tabs&quot;</span>)</div>
+<div class="line"><a id="l01857" name="l01857"></a><span class="lineno"> 1857</span>            .arg(i + 1);</div>
+<div class="line"><a id="l01858" name="l01858"></a><span class="lineno"> 1858</span>      }</div>
+<div class="line"><a id="l01859" name="l01859"></a><span class="lineno"> 1859</span>    }</div>
+<div class="line"><a id="l01860" name="l01860"></a><span class="lineno"> 1860</span>    <span class="keyword">const</span> QString trimmed = recipient.trimmed();</div>
+<div class="line"><a id="l01861" name="l01861"></a><span class="lineno"> 1861</span>    <span class="keywordflow">if</span> (trimmed.startsWith(QLatin1Char(<span class="charliteral">&#39;-&#39;</span>))) {</div>
+<div class="line"><a id="l01862" name="l01862"></a><span class="lineno"> 1862</span>      <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;line %1 starts with a dash&quot;</span>).arg(i + 1);</div>
 <div class="line"><a id="l01863" name="l01863"></a><span class="lineno"> 1863</span>    }</div>
-<div class="line"><a id="l01864" name="l01864"></a><span class="lineno"> 1864</span>  }</div>
-<div class="line"><a id="l01865" name="l01865"></a><span class="lineno"> 1865</span>  <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l01866" name="l01866"></a><span class="lineno"> 1866</span>}</div>
+<div class="line"><a id="l01864" name="l01864"></a><span class="lineno"> 1864</span>    <span class="comment">// The text after the last line feed: read hands it over but the loop</span></div>
+<div class="line"><a id="l01865" name="l01865"></a><span class="lineno"> 1865</span>    <span class="comment">// ends without using it.</span></div>
+<div class="line"><a id="l01866" name="l01866"></a><span class="lineno"> 1866</span>    <span class="keywordflow">if</span> (i == lines.size() - 1 &amp;&amp; !trimmed.isEmpty()) {</div>
+<div class="line"><a id="l01867" name="l01867"></a><span class="lineno"> 1867</span>      <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;its last line has no line end&quot;</span>);</div>
+<div class="line"><a id="l01868" name="l01868"></a><span class="lineno"> 1868</span>    }</div>
+<div class="line"><a id="l01869" name="l01869"></a><span class="lineno"> 1869</span>  }</div>
+<div class="line"><a id="l01870" name="l01870"></a><span class="lineno"> 1870</span>  <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l01871" name="l01871"></a><span class="lineno"> 1871</span>}</div>
 </div>
-<div class="line"><a id="l01867" name="l01867"></a><span class="lineno"> 1867</span> </div>
-<div class="line"><a id="l01868" name="l01868"></a><span class="lineno"> 1868</span><span class="comment">/* Copyright (C) 2017 Jason A. Donenfeld &lt;Jason@zx2c4.com&gt;. All Rights Reserved.</span></div>
-<div class="line"><a id="l01869" name="l01869"></a><span class="lineno"> 1869</span><span class="comment"> */</span></div>
-<div class="line"><a id="l01870" name="l01870"></a><span class="lineno"> 1870</span> </div>
-<div class="foldopen" id="foldopen01871" data-start="{" data-end="}">
-<div class="line"><a id="l01871" name="l01871"></a><span class="lineno"><a class="line" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b"> 1871</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">Pass::boundedRandom</a>(quint32 bound) -&gt; quint32 {</div>
-<div class="line"><a id="l01872" name="l01872"></a><span class="lineno"> 1872</span>  <span class="keywordflow">if</span> (bound &lt; 2) {</div>
-<div class="line"><a id="l01873" name="l01873"></a><span class="lineno"> 1873</span>    <span class="keywordflow">return</span> 0;</div>
-<div class="line"><a id="l01874" name="l01874"></a><span class="lineno"> 1874</span>  }</div>
+<div class="line"><a id="l01872" name="l01872"></a><span class="lineno"> 1872</span> </div>
+<div class="line"><a id="l01873" name="l01873"></a><span class="lineno"> 1873</span><span class="comment">/* Copyright (C) 2017 Jason A. Donenfeld &lt;Jason@zx2c4.com&gt;. All Rights Reserved.</span></div>
+<div class="line"><a id="l01874" name="l01874"></a><span class="lineno"> 1874</span><span class="comment"> */</span></div>
 <div class="line"><a id="l01875" name="l01875"></a><span class="lineno"> 1875</span> </div>
-<div class="line"><a id="l01876" name="l01876"></a><span class="lineno"> 1876</span>  quint32 randval;</div>
-<div class="line"><a id="l01877" name="l01877"></a><span class="lineno"> 1877</span>  <span class="comment">// arc4random_uniform-style rejection against modulo bias: drop values</span></div>
-<div class="line"><a id="l01878" name="l01878"></a><span class="lineno"> 1878</span>  <span class="comment">// below 2^32 % bound, which (1 + ~bound) % bound computes in quint32.</span></div>
-<div class="line"><a id="l01879" name="l01879"></a><span class="lineno"> 1879</span>  <span class="keyword">const</span> quint32 rejectionThreshold = (1 + ~bound) % bound;</div>
+<div class="foldopen" id="foldopen01876" data-start="{" data-end="}">
+<div class="line"><a id="l01876" name="l01876"></a><span class="lineno"><a class="line" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b"> 1876</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">Pass::boundedRandom</a>(quint32 bound) -&gt; quint32 {</div>
+<div class="line"><a id="l01877" name="l01877"></a><span class="lineno"> 1877</span>  <span class="keywordflow">if</span> (bound &lt; 2) {</div>
+<div class="line"><a id="l01878" name="l01878"></a><span class="lineno"> 1878</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><a id="l01879" name="l01879"></a><span class="lineno"> 1879</span>  }</div>
 <div class="line"><a id="l01880" name="l01880"></a><span class="lineno"> 1880</span> </div>
-<div class="line"><a id="l01881" name="l01881"></a><span class="lineno"> 1881</span>  <span class="keywordflow">do</span> {</div>
-<div class="line"><a id="l01882" name="l01882"></a><span class="lineno"> 1882</span>    randval = QRandomGenerator::system()-&gt;generate();</div>
-<div class="line"><a id="l01883" name="l01883"></a><span class="lineno"> 1883</span>  } <span class="keywordflow">while</span> (randval &lt; rejectionThreshold);</div>
-<div class="line"><a id="l01884" name="l01884"></a><span class="lineno"> 1884</span> </div>
-<div class="line"><a id="l01885" name="l01885"></a><span class="lineno"> 1885</span>  <span class="keywordflow">return</span> randval % bound;</div>
-<div class="line"><a id="l01886" name="l01886"></a><span class="lineno"> 1886</span>}</div>
+<div class="line"><a id="l01881" name="l01881"></a><span class="lineno"> 1881</span>  quint32 randval;</div>
+<div class="line"><a id="l01882" name="l01882"></a><span class="lineno"> 1882</span>  <span class="comment">// arc4random_uniform-style rejection against modulo bias: drop values</span></div>
+<div class="line"><a id="l01883" name="l01883"></a><span class="lineno"> 1883</span>  <span class="comment">// below 2^32 % bound, which (1 + ~bound) % bound computes in quint32.</span></div>
+<div class="line"><a id="l01884" name="l01884"></a><span class="lineno"> 1884</span>  <span class="keyword">const</span> quint32 rejectionThreshold = (1 + ~bound) % bound;</div>
+<div class="line"><a id="l01885" name="l01885"></a><span class="lineno"> 1885</span> </div>
+<div class="line"><a id="l01886" name="l01886"></a><span class="lineno"> 1886</span>  <span class="keywordflow">do</span> {</div>
+<div class="line"><a id="l01887" name="l01887"></a><span class="lineno"> 1887</span>    randval = QRandomGenerator::system()-&gt;generate();</div>
+<div class="line"><a id="l01888" name="l01888"></a><span class="lineno"> 1888</span>  } <span class="keywordflow">while</span> (randval &lt; rejectionThreshold);</div>
+<div class="line"><a id="l01889" name="l01889"></a><span class="lineno"> 1889</span> </div>
+<div class="line"><a id="l01890" name="l01890"></a><span class="lineno"> 1890</span>  <span class="keywordflow">return</span> randval % bound;</div>
+<div class="line"><a id="l01891" name="l01891"></a><span class="lineno"> 1891</span>}</div>
 </div>
-<div class="line"><a id="l01887" name="l01887"></a><span class="lineno"> 1887</span> </div>
-<div class="foldopen" id="foldopen01888" data-start="{" data-end="}">
-<div class="line"><a id="l01888" name="l01888"></a><span class="lineno"><a class="line" href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0"> 1888</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0">Pass::generateRandomPassword</a>(<span class="keyword">const</span> QString &amp;charset, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> length)</div>
-<div class="line"><a id="l01889" name="l01889"></a><span class="lineno"> 1889</span>    -&gt; QString {</div>
-<div class="line"><a id="l01890" name="l01890"></a><span class="lineno"> 1890</span>  <span class="keywordflow">if</span> (charset.isEmpty() || length == 0U) {</div>
-<div class="line"><a id="l01891" name="l01891"></a><span class="lineno"> 1891</span>    <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l01892" name="l01892"></a><span class="lineno"> 1892</span>  }</div>
-<div class="line"><a id="l01893" name="l01893"></a><span class="lineno"> 1893</span>  QString out;</div>
-<div class="line"><a id="l01894" name="l01894"></a><span class="lineno"> 1894</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; length; ++i) {</div>
-<div class="line"><a id="l01895" name="l01895"></a><span class="lineno"> 1895</span>    out.append(charset.at(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(</div>
-<div class="line"><a id="l01896" name="l01896"></a><span class="lineno"> 1896</span>        <a class="code hl_function" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">boundedRandom</a>(<span class="keyword">static_cast&lt;</span>quint32<span class="keyword">&gt;</span>(charset.length())))));</div>
+<div class="line"><a id="l01892" name="l01892"></a><span class="lineno"> 1892</span> </div>
+<div class="foldopen" id="foldopen01893" data-start="{" data-end="}">
+<div class="line"><a id="l01893" name="l01893"></a><span class="lineno"><a class="line" href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0"> 1893</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0">Pass::generateRandomPassword</a>(<span class="keyword">const</span> QString &amp;charset, <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> length)</div>
+<div class="line"><a id="l01894" name="l01894"></a><span class="lineno"> 1894</span>    -&gt; QString {</div>
+<div class="line"><a id="l01895" name="l01895"></a><span class="lineno"> 1895</span>  <span class="keywordflow">if</span> (charset.isEmpty() || length == 0U) {</div>
+<div class="line"><a id="l01896" name="l01896"></a><span class="lineno"> 1896</span>    <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l01897" name="l01897"></a><span class="lineno"> 1897</span>  }</div>
-<div class="line"><a id="l01898" name="l01898"></a><span class="lineno"> 1898</span>  <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l01899" name="l01899"></a><span class="lineno"> 1899</span>}</div>
+<div class="line"><a id="l01898" name="l01898"></a><span class="lineno"> 1898</span>  QString out;</div>
+<div class="line"><a id="l01899" name="l01899"></a><span class="lineno"> 1899</span>  <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> i = 0; i &lt; length; ++i) {</div>
+<div class="line"><a id="l01900" name="l01900"></a><span class="lineno"> 1900</span>    out.append(charset.at(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(</div>
+<div class="line"><a id="l01901" name="l01901"></a><span class="lineno"> 1901</span>        <a class="code hl_function" href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">boundedRandom</a>(<span class="keyword">static_cast&lt;</span>quint32<span class="keyword">&gt;</span>(charset.length())))));</div>
+<div class="line"><a id="l01902" name="l01902"></a><span class="lineno"> 1902</span>  }</div>
+<div class="line"><a id="l01903" name="l01903"></a><span class="lineno"> 1903</span>  <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l01904" name="l01904"></a><span class="lineno"> 1904</span>}</div>
 </div>
-<div class="line"><a id="l01900" name="l01900"></a><span class="lineno"> 1900</span> </div>
-<div class="foldopen" id="foldopen01901" data-start="{" data-end="}">
-<div class="line"><a id="l01901" name="l01901"></a><span class="lineno"><a class="line" href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2"> 1901</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2">Pass::pullTimedOut</a>(<span class="keywordtype">int</span> timeoutMs) -&gt; QString {</div>
-<div class="line"><a id="l01902" name="l01902"></a><span class="lineno"> 1902</span>  <span class="comment">// The count in a variable first: older lupdate versions lose a tr() with</span></div>
-<div class="line"><a id="l01903" name="l01903"></a><span class="lineno"> 1903</span>  <span class="comment">// template arguments among its arguments.</span></div>
-<div class="line"><a id="l01904" name="l01904"></a><span class="lineno"> 1904</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> seconds = (timeoutMs + 999) / 1000;</div>
-<div class="line"><a id="l01905" name="l01905"></a><span class="lineno"> 1905</span>  <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Git pull did not finish within %n second(s); editing the entry &quot;</span></div>
-<div class="line"><a id="l01906" name="l01906"></a><span class="lineno"> 1906</span>            <span class="stringliteral">&quot;as it is here.&quot;</span>,</div>
-<div class="line"><a id="l01907" name="l01907"></a><span class="lineno"> 1907</span>            <span class="keyword">nullptr</span>, seconds);</div>
-<div class="line"><a id="l01908" name="l01908"></a><span class="lineno"> 1908</span>}</div>
+<div class="line"><a id="l01905" name="l01905"></a><span class="lineno"> 1905</span> </div>
+<div class="foldopen" id="foldopen01906" data-start="{" data-end="}">
+<div class="line"><a id="l01906" name="l01906"></a><span class="lineno"><a class="line" href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2"> 1906</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2">Pass::pullTimedOut</a>(<span class="keywordtype">int</span> timeoutMs) -&gt; QString {</div>
+<div class="line"><a id="l01907" name="l01907"></a><span class="lineno"> 1907</span>  <span class="comment">// The count in a variable first: older lupdate versions lose a tr() with</span></div>
+<div class="line"><a id="l01908" name="l01908"></a><span class="lineno"> 1908</span>  <span class="comment">// template arguments among its arguments.</span></div>
+<div class="line"><a id="l01909" name="l01909"></a><span class="lineno"> 1909</span>  <span class="keyword">const</span> <span class="keywordtype">int</span> seconds = (timeoutMs + 999) / 1000;</div>
+<div class="line"><a id="l01910" name="l01910"></a><span class="lineno"> 1910</span>  <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Git pull did not finish within %n second(s); editing the entry &quot;</span></div>
+<div class="line"><a id="l01911" name="l01911"></a><span class="lineno"> 1911</span>            <span class="stringliteral">&quot;as it is here.&quot;</span>,</div>
+<div class="line"><a id="l01912" name="l01912"></a><span class="lineno"> 1912</span>            <span class="keyword">nullptr</span>, seconds);</div>
+<div class="line"><a id="l01913" name="l01913"></a><span class="lineno"> 1913</span>}</div>
 </div>
 <div class="ttc" id="aclass_entry_record_html_a021e9ee77e5aaa8f3d9a70779aa70125"><div class="ttname"><a href="class_entry_record.html#a021e9ee77e5aaa8f3d9a70779aa70125">EntryRecord::seedStore</a></div><div class="ttdeci">static void seedStore(const QString &amp;storeRoot)</div><div class="ttdoc">Record every entry of a store the first time it is seen; later calls for the same store do nothing....</div><div class="ttdef"><b>Definition</b> <a href="entryrecord_8cpp_source.html#l00186">entryrecord.cpp:186</a></div></div>
 <div class="ttc" id="aclass_executor_html_a157a5a1a3a64e3feed5d7a33da53f0c2"><div class="ttname"><a href="class_executor.html#a157a5a1a3a64e3feed5d7a33da53f0c2">Executor::lastOutputLossless</a></div><div class="ttdeci">auto lastOutputLossless() const -&gt; bool</div><div class="ttdoc">Whether the stdout of the item whose finished() or error() is being emitted encodes back (toUtf8(),...</div><div class="ttdef"><b>Definition</b> <a href="executor_8h_source.html#l00596">executor.h:596</a></div></div>
@@ -2122,21 +2127,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="ttc" id="aclass_gpg_id_signer_html_a1d248e69d1932396ff09b5499bd3bd59"><div class="ttname"><a href="class_gpg_id_signer.html#a1d248e69d1932396ff09b5499bd3bd59">GpgIdSigner::setStoreRoot</a></div><div class="ttdeci">void setStoreRoot(const QString &amp;root)</div><div class="ttdoc">The store the lists and signatures this signer reads belong to.</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8h_source.html#l00076">gpgidsigner.h:76</a></div></div>
 <div class="ttc" id="aclass_gpg_id_signer_html_a2157ca742c6ae1d1971a01f0dc7f86f0"><div class="ttname"><a href="class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0">GpgIdSigner::enabled</a></div><div class="ttdeci">auto enabled() const -&gt; bool</div><div class="ttdoc">Whether any signing key is configured at all.</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8h_source.html#l00104">gpgidsigner.h:104</a></div></div>
 <div class="ttc" id="aclass_gpg_id_signer_html_a45718128b6b878f3ff1d736eeeb49b06"><div class="ttname"><a href="class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06">GpgIdSigner::settingOrExported</a></div><div class="ttdeci">static auto settingOrExported(const QString &amp;passSigningKey) -&gt; QString</div><div class="ttdoc">The signing key to use: the setting, or with none set, the PASSWORD_STORE_SIGNING_KEY exported for pa...</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8cpp_source.html#l00044">gpgidsigner.cpp:44</a></div></div>
-<div class="ttc" id="aclass_gpg_id_signer_html_aa22ae26377898dfe7fb0c780d451719f"><div class="ttname"><a href="class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f">GpgIdSigner::verifyFile</a></div><div class="ttdeci">auto verifyFile(const QString &amp;gpgIdFile, QByteArray *contents) const -&gt; bool</div><div class="ttdoc">Read gpgIdFile and verify it against &lt;file&gt;.sig.</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8cpp_source.html#l00342">gpgidsigner.cpp:342</a></div></div>
+<div class="ttc" id="aclass_gpg_id_signer_html_aa22ae26377898dfe7fb0c780d451719f"><div class="ttname"><a href="class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f">GpgIdSigner::verifyFile</a></div><div class="ttdeci">auto verifyFile(const QString &amp;gpgIdFile, QByteArray *contents) const -&gt; bool</div><div class="ttdoc">Read gpgIdFile and verify it against &lt;file&gt;.sig.</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8cpp_source.html#l00404">gpgidsigner.cpp:404</a></div></div>
 <div class="ttc" id="aclass_gpg_id_signer_html_ad3a52326de6aaea36bbb4394576708b6"><div class="ttname"><a href="class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6">GpgIdSigner::keysFromSetting</a></div><div class="ttdeci">static auto keysFromSetting(const QString &amp;passSigningKey) -&gt; QStringList</div><div class="ttdoc">Split the settings value into keys, upper-cased the way gpg prints fingerprints.</div><div class="ttdef"><b>Definition</b> <a href="gpgidsigner_8cpp_source.html#l00033">gpgidsigner.cpp:33</a></div></div>
 <div class="ttc" id="aclass_pass_html_a0037d3169c1c0fc270270cde4b8d25d2"><div class="ttname"><a href="class_pass.html#a0037d3169c1c0fc270270cde4b8d25d2">Pass::storeEnvironment</a></div><div class="ttdeci">auto storeEnvironment() const -&gt; QProcessEnvironment</div><div class="ttdoc">The environment QtPass runs the store&#39;s processes in.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00124">pass.h:124</a></div></div>
 <div class="ttc" id="aclass_pass_html_a0275a17b1db5eb68be8c3b00168dfeb0"><div class="ttname"><a href="class_pass.html#a0275a17b1db5eb68be8c3b00168dfeb0">Pass::exportPublicKeys</a></div><div class="ttdeci">auto exportPublicKeys(const QString &amp;gpg, const QStringList &amp;keys, QString *out, QString *err) -&gt; int</div><div class="ttdoc">gpg --armor --export of keys, in the store&#39;s environment: the keyring keyLinesHeldTwice() reads.</div><div class="ttdef"><b>Definition</b> <a href="#l00556">pass.cpp:556</a></div></div>
 <div class="ttc" id="aclass_pass_html_a0345d3ffdb213234031e9c84fe8ca7c6"><div class="ttname"><a href="class_pass.html#a0345d3ffdb213234031e9c84fe8ca7c6">Pass::startingExecuteWrapper</a></div><div class="ttdeci">void startingExecuteWrapper()</div><div class="ttdoc">Emitted each time a queued process is about to start, and by the refusals that go on to emit processE...</div></div>
 <div class="ttc" id="aclass_pass_html_a0a580982bcc672c58aad1289d05c4951"><div class="ttname"><a href="class_pass.html#a0a580982bcc672c58aad1289d05c4951">Pass::beforeExecute</a></div><div class="ttdeci">virtual void beforeExecute(PROCESS id)</div><div class="ttdoc">Hook invoked just before a wrapped command is dispatched.</div><div class="ttdef"><b>Definition</b> <a href="#l00169">pass.cpp:169</a></div></div>
 <div class="ttc" id="aclass_pass_html_a0c29f7bd4ca235d00d9dac6a37e14f4f"><div class="ttname"><a href="class_pass.html#a0c29f7bd4ca235d00d9dac6a37e14f4f">Pass::GenerateGPGKeys</a></div><div class="ttdeci">void GenerateGPGKeys(QString batch)</div><div class="ttdoc">Generate GPG keys using batch script.</div><div class="ttdef"><b>Definition</b> <a href="#l00419">pass.cpp:419</a></div></div>
-<div class="ttc" id="aclass_pass_html_a0f50a74f9ba237e4509b47ad1a6bdf6c"><div class="ttname"><a href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">Pass::skippedGpgId</a></div><div class="ttdeci">static auto skippedGpgId(const QString &amp;forFile, const QString &amp;passStore, QString *recordError=nullptr, SkippedWalks *walks=nullptr) -&gt; std::optional&lt; QString &gt;</div><div class="ttdoc">The folder list getGpgIdPath() passed over on its way up to the one it returns, if it passed one over...</div><div class="ttdef"><b>Definition</b> <a href="#l01549">pass.cpp:1549</a></div></div>
+<div class="ttc" id="aclass_pass_html_a0f50a74f9ba237e4509b47ad1a6bdf6c"><div class="ttname"><a href="class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c">Pass::skippedGpgId</a></div><div class="ttdeci">static auto skippedGpgId(const QString &amp;forFile, const QString &amp;passStore, QString *recordError=nullptr, SkippedWalks *walks=nullptr) -&gt; std::optional&lt; QString &gt;</div><div class="ttdoc">The folder list getGpgIdPath() passed over on its way up to the one it returns, if it passed one over...</div><div class="ttdef"><b>Definition</b> <a href="#l01554">pass.cpp:1554</a></div></div>
 <div class="ttc" id="aclass_pass_html_a126c484e0780c5ac98a57007a4daa926"><div class="ttname"><a href="class_pass.html#a126c484e0780c5ac98a57007a4daa926">Pass::getDefaultKeyTemplate</a></div><div class="ttdeci">static QString getDefaultKeyTemplate(const QString &amp;gpgExecutable={})</div><div class="ttdoc">Get default key template for new GPG keys.</div><div class="ttdef"><b>Definition</b> <a href="#l00316">pass.cpp:316</a></div></div>
 <div class="ttc" id="aclass_pass_html_a13859dd31b009e6d362546d1c96dc303"><div class="ttname"><a href="class_pass.html#a13859dd31b009e6d362546d1c96dc303">Pass::finishedAnyWithPid</a></div><div class="ttdeci">void finishedAnyWithPid(const QString &amp;out, const QString &amp;err, Enums::PROCESS pid)</div><div class="ttdoc">A process of any kind finished successfully and its output cannot contain a secret.</div></div>
 <div class="ttc" id="aclass_pass_html_a14d258f93b689ff92cea0d11b136eb83"><div class="ttname"><a href="class_pass.html#a14d258f93b689ff92cea0d11b136eb83">Pass::finishedInsert</a></div><div class="ttdeci">void finishedInsert(const QString &amp;out, const QString &amp;err)</div><div class="ttdoc">An Insert() succeeded: the entry is in the store and, with Git in use, committed.</div></div>
 <div class="ttc" id="aclass_pass_html_a1526999ab49ca03ff5da126bbab21215"><div class="ttname"><a href="class_pass.html#a1526999ab49ca03ff5da126bbab21215">Pass::pinStoreGitAttributes</a></div><div class="ttdeci">void pinStoreGitAttributes()</div><div class="ttdoc">Pin byte-for-byte Git attributes for the store&#39;s encrypted files.</div><div class="ttdef"><b>Definition</b> <a href="#l01056">pass.cpp:1056</a></div></div>
 <div class="ttc" id="aclass_pass_html_a153e31b3a9e18ef05c1203dbca93ee77"><div class="ttname"><a href="class_pass.html#a153e31b3a9e18ef05c1203dbca93ee77">Pass::recipientArgument</a></div><div class="ttdeci">virtual auto recipientArgument(const QString &amp;line) const -&gt; QString</div><div class="ttdoc">The -r argument for one recipient line, as this backend&#39;s encryption hands it to gpg: the probe (encr...</div><div class="ttdef"><b>Definition</b> <a href="#l00700">pass.cpp:700</a></div></div>
 <div class="ttc" id="aclass_pass_html_a21a21503b387384833ebd2271bd18592"><div class="ttname"><a href="class_pass.html#a21a21503b387384833ebd2271bd18592">Pass::m_settings</a></div><div class="ttdeci">AppSettings m_settings</div><div class="ttdoc">Application settings snapshot injected at init() time.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00145">pass.h:145</a></div></div>
-<div class="ttc" id="aclass_pass_html_a21da5fca64287d0e305b4ad36af154eb"><div class="ttname"><a href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">Pass::passReadsDifferently</a></div><div class="ttdeci">static auto passReadsDifferently(const QByteArray &amp;contents) -&gt; QString</div><div class="ttdoc">Why pass would read a .gpg-id differently from parseRecipients(), if it would.</div><div class="ttdef"><b>Definition</b> <a href="#l01830">pass.cpp:1830</a></div></div>
+<div class="ttc" id="aclass_pass_html_a21da5fca64287d0e305b4ad36af154eb"><div class="ttname"><a href="class_pass.html#a21da5fca64287d0e305b4ad36af154eb">Pass::passReadsDifferently</a></div><div class="ttdeci">static auto passReadsDifferently(const QByteArray &amp;contents) -&gt; QString</div><div class="ttdoc">Why pass would read a .gpg-id differently from parseRecipients(), if it would.</div><div class="ttdef"><b>Definition</b> <a href="#l01835">pass.cpp:1835</a></div></div>
 <div class="ttc" id="aclass_pass_html_a229cc680077f9ad2cfa0484a8aa20efe"><div class="ttname"><a href="class_pass.html#a229cc680077f9ad2cfa0484a8aa20efe">Pass::getGpgIdPath</a></div><div class="ttdeci">static auto getGpgIdPath(const QString &amp;for_file, const QString &amp;passStore) -&gt; QString</div><div class="ttdoc">Get .gpg-id file path for a password file.</div><div class="ttdef"><b>Definition</b> <a href="#l01486">pass.cpp:1486</a></div></div>
 <div class="ttc" id="aclass_pass_html_a23d86a80c0e1772771f097062dc0ab7c"><div class="ttname"><a href="class_pass.html#a23d86a80c0e1772771f097062dc0ab7c">Pass::handleProcessError</a></div><div class="ttdeci">void handleProcessError(PROCESS pid, int exitCode, const QString &amp;out, const QString &amp;err)</div><div class="ttdoc">Report a process that exited non-zero; called by finished().</div><div class="ttdef"><b>Definition</b> <a href="#l00892">pass.cpp:892</a></div></div>
 <div class="ttc" id="aclass_pass_html_a251c0062d1fbb7b0d817fc62b9b59202"><div class="ttname"><a href="class_pass.html#a251c0062d1fbb7b0d817fc62b9b59202">Pass::encryptionReaches</a></div><div class="ttdeci">virtual auto encryptionReaches(const QStringList &amp;recipients) -&gt; std::optional&lt; QStringList &gt;</div><div class="ttdoc">The keys a gpg encryption to recipients reaches: a throwaway encryption outside the store,...</div><div class="ttdef"><b>Definition</b> <a href="#l00704">pass.cpp:704</a></div></div>
@@ -2156,7 +2161,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="ttc" id="aclass_pass_html_a4a2fc7833af61945b684295de61894cd"><div class="ttname"><a href="class_pass.html#a4a2fc7833af61945b684295de61894cd">Pass::PathSpelling</a></div><div class="ttdeci">PathSpelling</div><div class="ttdoc">How a path handed to refuseLinkedPath() is spelled.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00845">pass.h:845</a></div></div>
 <div class="ttc" id="aclass_pass_html_a4a2fc7833af61945b684295de61894cda61aa63eb3ac1c3408640463ee5fe8aa3"><div class="ttname"><a href="class_pass.html#a4a2fc7833af61945b684295de61894cda61aa63eb3ac1c3408640463ee5fe8aa3">Pass::PathSpelling::Configured</a></div><div class="ttdeci">@ Configured</div><div class="ttdoc">As the store is configured or relative to it, the class&#39;s path rule. A path spelled through the targe...</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00851">pass.h:851</a></div></div>
 <div class="ttc" id="aclass_pass_html_a4eacc551780f56bf955370f168ad4f74"><div class="ttname"><a href="class_pass.html#a4eacc551780f56bf955370f168ad4f74">Pass::fullKeyListing</a></div><div class="ttdeci">virtual auto fullKeyListing(QString *listing) -&gt; int</div><div class="ttdoc">The whole public keyring as keyLinesHeldTwice() reads it.</div><div class="ttdef"><b>Definition</b> <a href="#l00543">pass.cpp:543</a></div></div>
-<div class="ttc" id="aclass_pass_html_a4f63e4e86c7ffec6df333e466fb38c3b"><div class="ttname"><a href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">Pass::boundedRandom</a></div><div class="ttdeci">auto boundedRandom(quint32 bound) -&gt; quint32</div><div class="ttdoc">Generate random number in range.</div><div class="ttdef"><b>Definition</b> <a href="#l01871">pass.cpp:1871</a></div></div>
+<div class="ttc" id="aclass_pass_html_a4f63e4e86c7ffec6df333e466fb38c3b"><div class="ttname"><a href="class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b">Pass::boundedRandom</a></div><div class="ttdeci">auto boundedRandom(quint32 bound) -&gt; quint32</div><div class="ttdoc">Generate random number in range.</div><div class="ttdef"><b>Definition</b> <a href="#l01876">pass.cpp:1876</a></div></div>
 <div class="ttc" id="aclass_pass_html_a4f8a565d9693da516f7b10e3d7652ae8"><div class="ttname"><a href="class_pass.html#a4f8a565d9693da516f7b10e3d7652ae8">Pass::insertFailed</a></div><div class="ttdeci">void insertFailed(const QString &amp;err, bool written)</div><div class="ttdoc">Emitted when an Insert() fails through a queued command, before the generic processErrorExit(): the p...</div></div>
 <div class="ttc" id="aclass_pass_html_a507057c5ae685ca61469c4dae27fd2e6"><div class="ttname"><a href="class_pass.html#a507057c5ae685ca61469c4dae27fd2e6">Pass::pushIsAutomatic</a></div><div class="ttdeci">auto pushIsAutomatic() const -&gt; bool</div><div class="ttdoc">Whether the GitPush() running now is an automatic one.</div><div class="ttdef"><b>Definition</b> <a href="#l01283">pass.cpp:1283</a></div></div>
 <div class="ttc" id="aclass_pass_html_a509ee483ff6aeabd3d6afd0cf22709bb"><div class="ttname"><a href="class_pass.html#a509ee483ff6aeabd3d6afd0cf22709bb">Pass::keyLinesHeldTwiceIn</a></div><div class="ttdeci">static auto keyLinesHeldTwiceIn(const QStringList &amp;lines, const QString &amp;listing) -&gt; QHash&lt; QString, QStringList &gt;</div><div class="ttdoc">keyLinesHeldTwice() on a listing already made.</div><div class="ttdef"><b>Definition</b> <a href="#l00609">pass.cpp:609</a></div></div>
@@ -2183,8 +2188,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="ttc" id="aclass_pass_html_a7b5fa97ca6f3795512ac7c10db5c8f09"><div class="ttname"><a href="class_pass.html#a7b5fa97ca6f3795512ac7c10db5c8f09">Pass::GitPush</a></div><div class="ttdeci">virtual void GitPush()=0</div><div class="ttdoc">Push changes to remote Git repository.</div></div>
 <div class="ttc" id="aclass_pass_html_a8013cd33049cae275127c5045e3e50bb"><div class="ttname"><a href="class_pass.html#a8013cd33049cae275127c5045e3e50bb">Pass::m_expectedListRefused</a></div><div class="ttdeci">bool m_expectedListRefused</div><div class="ttdoc">Set when refuseChangedList() or refuseBusyForExpectedList() refused during initIfUnchanged().</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l01098">pass.h:1098</a></div></div>
 <div class="ttc" id="aclass_pass_html_a835378925ada56acd922899f64e85933"><div class="ttname"><a href="class_pass.html#a835378925ada56acd922899f64e85933">Pass::finishedGitPush</a></div><div class="ttdeci">void finishedGitPush(const QString &amp;out, const QString &amp;err)</div><div class="ttdoc">git push succeeded.</div></div>
-<div class="ttc" id="aclass_pass_html_a849c5089c91fa9599653d9dad6e4c28c"><div class="ttname"><a href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c">Pass::recipientsForEditing</a></div><div class="ttdeci">auto recipientsForEditing(const QString &amp;dir, const QString &amp;passStore) -&gt; RecipientsForEditing</div><div class="ttdoc">The recipients a dialog may preselect for editing the list of dir.</div><div class="ttdef"><b>Definition</b> <a href="#l01706">pass.cpp:1706</a></div></div>
-<div class="ttc" id="aclass_pass_html_a8655e3d4568673b5f7fe7d035d8e0d77"><div class="ttname"><a href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77">Pass::linkedGpgId</a></div><div class="ttdeci">static auto linkedGpgId(const QString &amp;forFile, const QString &amp;passStore, LinkedWalks *walks=nullptr) -&gt; std::optional&lt; QString &gt;</div><div class="ttdoc">The link or junction under the name .gpg-id that getGpgIdPath() skips on its way up from forFile,...</div><div class="ttdef"><b>Definition</b> <a href="#l01620">pass.cpp:1620</a></div></div>
+<div class="ttc" id="aclass_pass_html_a849c5089c91fa9599653d9dad6e4c28c"><div class="ttname"><a href="class_pass.html#a849c5089c91fa9599653d9dad6e4c28c">Pass::recipientsForEditing</a></div><div class="ttdeci">auto recipientsForEditing(const QString &amp;dir, const QString &amp;passStore) -&gt; RecipientsForEditing</div><div class="ttdoc">The recipients a dialog may preselect for editing the list of dir.</div><div class="ttdef"><b>Definition</b> <a href="#l01711">pass.cpp:1711</a></div></div>
+<div class="ttc" id="aclass_pass_html_a8655e3d4568673b5f7fe7d035d8e0d77"><div class="ttname"><a href="class_pass.html#a8655e3d4568673b5f7fe7d035d8e0d77">Pass::linkedGpgId</a></div><div class="ttdeci">static auto linkedGpgId(const QString &amp;forFile, const QString &amp;passStore, LinkedWalks *walks=nullptr) -&gt; std::optional&lt; QString &gt;</div><div class="ttdoc">The link or junction under the name .gpg-id that getGpgIdPath() skips on its way up from forFile,...</div><div class="ttdef"><b>Definition</b> <a href="#l01625">pass.cpp:1625</a></div></div>
 <div class="ttc" id="aclass_pass_html_a876c07a0bb6d00c63f82c4abae0de5e4"><div class="ttname"><a href="class_pass.html#a876c07a0bb6d00c63f82c4abae0de5e4">Pass::refuseBusyForExpectedList</a></div><div class="ttdeci">auto refuseBusyForExpectedList() -&gt; bool</div><div class="ttdoc">Refuse an Init() under initIfUnchanged() while the executor has work queued or running,...</div><div class="ttdef"><b>Definition</b> <a href="#l01450">pass.cpp:1450</a></div></div>
 <div class="ttc" id="aclass_pass_html_a8aa9a79a66c5ee38e2f70692ff8f94d4"><div class="ttname"><a href="class_pass.html#a8aa9a79a66c5ee38e2f70692ff8f94d4">Pass::keyLinesHeldTwice</a></div><div class="ttdeci">auto keyLinesHeldTwice(const QStringList &amp;lines) -&gt; std::optional&lt; QHash&lt; QString, QStringList &gt; &gt;</div><div class="ttdoc">The key ID and fingerprint lines of a recipient list that more than one key block holds,...</div><div class="ttdef"><b>Definition</b> <a href="#l00588">pass.cpp:588</a></div></div>
 <div class="ttc" id="aclass_pass_html_a903a833ade1109f9cb75e3bbeab8d0af"><div class="ttname"><a href="class_pass.html#a903a833ade1109f9cb75e3bbeab8d0af">Pass::exec</a></div><div class="ttdeci">Executor exec</div><div class="ttdoc">Internal command executor for queuing and running subprocesses.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00149">pass.h:149</a></div></div>
@@ -2203,7 +2208,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="ttc" id="aclass_pass_html_ab99111861b84c7efcda725c53946b2ca"><div class="ttname"><a href="class_pass.html#ab99111861b84c7efcda725c53946b2ca">Pass::setEnvVar</a></div><div class="ttdeci">void setEnvVar(const QString &amp;name, const QString &amp;value)</div><div class="ttdoc">Set or remove an environment variable.</div><div class="ttdef"><b>Definition</b> <a href="#l00973">pass.cpp:973</a></div></div>
 <div class="ttc" id="aclass_pass_html_abaa0009c06b9b53f6c5963763532c7d9"><div class="ttname"><a href="class_pass.html#abaa0009c06b9b53f6c5963763532c7d9">Pass::loggableArgs</a></div><div class="ttdeci">static auto loggableArgs(const QStringList &amp;args) -&gt; QStringList</div><div class="ttdoc">The arguments as they may appear in the debug log: the value of --passphrase and friends,...</div><div class="ttdef"><b>Definition</b> <a href="#l00141">pass.cpp:141</a></div></div>
 <div class="ttc" id="aclass_pass_html_ac41904b0c2ba9f6bca6ef08b4bdb63e1"><div class="ttname"><a href="class_pass.html#ac41904b0c2ba9f6bca6ef08b4bdb63e1">Pass::autoPushHeld</a></div><div class="ttdeci">auto autoPushHeld() const -&gt; bool</div><div class="ttdoc">Whether automatic pushes of the current store are held because its last re-encryption did not finish ...</div><div class="ttdef"><b>Definition</b> <a href="#l01268">pass.cpp:1268</a></div></div>
-<div class="ttc" id="aclass_pass_html_ac4f20d4ca8f4069365ce1a74be811be2"><div class="ttname"><a href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2">Pass::pullTimedOut</a></div><div class="ttdeci">static auto pullTimedOut(int timeoutMs) -&gt; QString</div><div class="ttdoc">The status-bar text for a blocking pull stopped at its deadline.</div><div class="ttdef"><b>Definition</b> <a href="#l01901">pass.cpp:1901</a></div></div>
+<div class="ttc" id="aclass_pass_html_ac4f20d4ca8f4069365ce1a74be811be2"><div class="ttname"><a href="class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2">Pass::pullTimedOut</a></div><div class="ttdeci">static auto pullTimedOut(int timeoutMs) -&gt; QString</div><div class="ttdoc">The status-bar text for a blocking pull stopped at its deadline.</div><div class="ttdef"><b>Definition</b> <a href="#l01906">pass.cpp:1906</a></div></div>
 <div class="ttc" id="aclass_pass_html_ac679a086b289cdb9245906948ba0458a"><div class="ttname"><a href="class_pass.html#ac679a086b289cdb9245906948ba0458a">Pass::updateEnv</a></div><div class="ttdeci">void updateEnv()</div><div class="ttdoc">Update environment for subprocesses.</div><div class="ttdef"><b>Definition</b> <a href="#l00980">pass.cpp:980</a></div></div>
 <div class="ttc" id="aclass_pass_html_ac6fe8aec534ce7415eb23d45dca27e63"><div class="ttname"><a href="class_pass.html#ac6fe8aec534ce7415eb23d45dca27e63">Pass::finishedInit</a></div><div class="ttdeci">void finishedInit(const QString &amp;out, const QString &amp;err)</div><div class="ttdoc">An Init() succeeded: the folder&#39;s .gpg-id holds the new recipient list.</div></div>
 <div class="ttc" id="aclass_pass_html_acd15f7bd7829564d51873c7950e180dc"><div class="ttname"><a href="class_pass.html#acd15f7bd7829564d51873c7950e180dc">Pass::LinkedWalks</a></div><div class="ttdeci">QHash&lt; QString, std::optional&lt; QString &gt; &gt; LinkedWalks</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00168">pass.h:168</a></div></div>
@@ -2215,16 +2220,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pass_8cpp_sour
 <div class="ttc" id="aclass_pass_html_ae2ce1c54d65a0d00db42a0ffc139c393"><div class="ttname"><a href="class_pass.html#ae2ce1c54d65a0d00db42a0ffc139c393">Pass::generateGPGKeysFailed</a></div><div class="ttdeci">void generateGPGKeysFailed(const QString &amp;err)</div><div class="ttdoc">Emitted when GPG key generation fails, alongside the generic processErrorExit(); lets the keygen dial...</div></div>
 <div class="ttc" id="aclass_pass_html_ae6e6a7bafd0f0753db6bae3205c22c72"><div class="ttname"><a href="class_pass.html#ae6e6a7bafd0f0753db6bae3205c22c72">Pass::kMaxPlaintextBytes</a></div><div class="ttdeci">static constexpr qint64 kMaxPlaintextBytes</div><div class="ttdoc">Most bytes of plaintext a gpg decryption may produce.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00511">pass.h:511</a></div></div>
 <div class="ttc" id="aclass_pass_html_ae90247bfa03db35b4e4d4449b0a0065e"><div class="ttname"><a href="class_pass.html#ae90247bfa03db35b4e4d4449b0a0065e">Pass::m_insertsPending</a></div><div class="ttdeci">int m_insertsPending</div><div class="ttdoc">Inserts that have started queueing but not yet reported; see queueInsert.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l01102">pass.h:1102</a></div></div>
-<div class="ttc" id="aclass_pass_html_ae97e7a760b71609933dd3fe3a4629703"><div class="ttname"><a href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703">Pass::getRecipientList</a></div><div class="ttdeci">static auto getRecipientList(const QString &amp;for_file, const QString &amp;passStore) -&gt; QStringList</div><div class="ttdoc">Get list of recipients for a password file.</div><div class="ttdef"><b>Definition</b> <a href="#l01794">pass.cpp:1794</a></div></div>
+<div class="ttc" id="aclass_pass_html_ae97e7a760b71609933dd3fe3a4629703"><div class="ttname"><a href="class_pass.html#ae97e7a760b71609933dd3fe3a4629703">Pass::getRecipientList</a></div><div class="ttdeci">static auto getRecipientList(const QString &amp;for_file, const QString &amp;passStore) -&gt; QStringList</div><div class="ttdoc">Get list of recipients for a password file.</div><div class="ttdef"><b>Definition</b> <a href="#l01799">pass.cpp:1799</a></div></div>
 <div class="ttc" id="aclass_pass_html_aee98d184ed11013a9a9dc08d05fbb1a2"><div class="ttname"><a href="class_pass.html#aee98d184ed11013a9a9dc08d05fbb1a2">Pass::Init</a></div><div class="ttdeci">virtual void Init(QString path, const QList&lt; UserInfo &gt; &amp;users)=0</div><div class="ttdoc">Initialize new password store.</div></div>
 <div class="ttc" id="aclass_pass_html_aef20faec56cbdf08fa1530f7bb7ba106"><div class="ttname"><a href="class_pass.html#aef20faec56cbdf08fa1530f7bb7ba106">Pass::LinkScope</a></div><div class="ttdeci">LinkScope</div><div class="ttdoc">What refuseLinkedPath() judges.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00835">pass.h:835</a></div></div>
 <div class="ttc" id="aclass_pass_html_aef20faec56cbdf08fa1530f7bb7ba106a9dfea5717834feff13a2ac97b9d63b1d"><div class="ttname"><a href="class_pass.html#aef20faec56cbdf08fa1530f7bb7ba106a9dfea5717834feff13a2ac97b9d63b1d">Pass::LinkScope::EntryAndParents</a></div><div class="ttdeci">@ EntryAndParents</div><div class="ttdoc">The entry itself and every folder above it in the store.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00837">pass.h:837</a></div></div>
 <div class="ttc" id="aclass_pass_html_af08e80e76ffd6581f35e701e6c8b533e"><div class="ttname"><a href="class_pass.html#af08e80e76ffd6581f35e701e6c8b533e">Pass::finishedRemove</a></div><div class="ttdeci">void finishedRemove(const QString &amp;out, const QString &amp;err)</div><div class="ttdoc">A Remove() succeeded; the entry or folder is gone from the store.</div></div>
 <div class="ttc" id="aclass_pass_html_af1859cdb9fb7f506d92740f3370acd0b"><div class="ttname"><a href="class_pass.html#af1859cdb9fb7f506d92740f3370acd0b">Pass::refuseUnfinishedGitOperation</a></div><div class="ttdeci">auto refuseUnfinishedGitOperation() -&gt; bool</div><div class="ttdoc">Refuse to change the store while git is mid-rebase, -merge, -cherry-pick or -revert.</div><div class="ttdef"><b>Definition</b> <a href="#l01464">pass.cpp:1464</a></div></div>
 <div class="ttc" id="aclass_pass_html_af310a136a6d9ec695c490215eef4d937"><div class="ttname"><a href="class_pass.html#af310a136a6d9ec695c490215eef4d937">Pass::m_pendingShows</a></div><div class="ttdeci">QQueue&lt; QString &gt; m_pendingShows</div><div class="ttdoc">Files of the Show() calls still in flight, oldest first.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l01100">pass.h:1100</a></div></div>
-<div class="ttc" id="aclass_pass_html_af96d0b4d081c5e1801e84f568ccb8d0f"><div class="ttname"><a href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a></div><div class="ttdeci">static auto parseRecipients(const QByteArray &amp;contents, const QString &amp;sourceName) -&gt; QStringList</div><div class="ttdoc">Parse the contents of a .gpg-id: one recipient per line, # starts a comment, unusable lines are logge...</div><div class="ttdef"><b>Definition</b> <a href="#l01809">pass.cpp:1809</a></div></div>
+<div class="ttc" id="aclass_pass_html_af96d0b4d081c5e1801e84f568ccb8d0f"><div class="ttname"><a href="class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f">Pass::parseRecipients</a></div><div class="ttdeci">static auto parseRecipients(const QByteArray &amp;contents, const QString &amp;sourceName) -&gt; QStringList</div><div class="ttdoc">Parse the contents of a .gpg-id: one recipient per line, # starts a comment, unusable lines are logge...</div><div class="ttdef"><b>Definition</b> <a href="#l01814">pass.cpp:1814</a></div></div>
 <div class="ttc" id="aclass_pass_html_afea04fa657d65846e2772b0b25c96276"><div class="ttname"><a href="class_pass.html#afea04fa657d65846e2772b0b25c96276">Pass::refuseFolderOutsideStore</a></div><div class="ttdeci">auto refuseFolderOutsideStore(const QString &amp;folder, QString *relative=nullptr) -&gt; bool</div><div class="ttdoc">Refuse recipients for a folder outside the store, as pass refuses a path with .. in it.</div><div class="ttdef"><b>Definition</b> <a href="#l01324">pass.cpp:1324</a></div></div>
-<div class="ttc" id="aclass_pass_html_aff660edce34d33f5a2adfa8c130470f0"><div class="ttname"><a href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0">Pass::generateRandomPassword</a></div><div class="ttdeci">auto generateRandomPassword(const QString &amp;charset, unsigned int length) -&gt; QString</div><div class="ttdoc">Generate random password from charset.</div><div class="ttdef"><b>Definition</b> <a href="#l01888">pass.cpp:1888</a></div></div>
+<div class="ttc" id="aclass_pass_html_aff660edce34d33f5a2adfa8c130470f0"><div class="ttname"><a href="class_pass.html#aff660edce34d33f5a2adfa8c130470f0">Pass::generateRandomPassword</a></div><div class="ttdeci">auto generateRandomPassword(const QString &amp;charset, unsigned int length) -&gt; QString</div><div class="ttdoc">Generate random password from charset.</div><div class="ttdef"><b>Definition</b> <a href="#l01893">pass.cpp:1893</a></div></div>
 <div class="ttc" id="aclass_path_validator_html_a3e074708091e613100680afe2e7d4eb7"><div class="ttname"><a href="class_path_validator.html#a3e074708091e613100680afe2e7d4eb7">PathValidator::storeRelativePath</a></div><div class="ttdeci">static auto storeRelativePath(const QString &amp;storeRoot, const QString &amp;candidate) -&gt; std::optional&lt; QString &gt;</div><div class="ttdoc">Where candidate lies in the store, judged as isPathInStore() judges it.</div><div class="ttdef"><b>Definition</b> <a href="pathvalidator_8cpp_source.html#l00018">pathvalidator.cpp:18</a></div></div>
 <div class="ttc" id="aclass_path_validator_html_aef01daad215a9c0ffb7b0bbaaada4fa7"><div class="ttname"><a href="class_path_validator.html#aef01daad215a9c0ffb7b0bbaaada4fa7">PathValidator::isTargetSpelled</a></div><div class="ttdeci">static auto isTargetSpelled(const QString &amp;storeRoot, const QString &amp;path) -&gt; bool</div><div class="ttdoc">Whether path is spelled through the target of a store root that is itself a link, rather than from th...</div><div class="ttdef"><b>Definition</b> <a href="pathvalidator_8cpp_source.html#l00073">pathvalidator.cpp:73</a></div></div>
 <div class="ttc" id="aclass_util_html_a303cdce7f33f076823a0581defb52ca4"><div class="ttname"><a href="class_util.html#a303cdce7f33f076823a0581defb52ca4">Util::isUnderLink</a></div><div class="ttdeci">static auto isUnderLink(const QString &amp;path, const QString &amp;storeRoot, bool includeSelf=true) -&gt; bool</div><div class="ttdoc">Whether the way from storeRoot down to path passes through a symbolic link or NTFS junction: path its...</div><div class="ttdef"><b>Definition</b> <a href="util_8cpp_source.html#l01114">util.cpp:1114</a></div></div>

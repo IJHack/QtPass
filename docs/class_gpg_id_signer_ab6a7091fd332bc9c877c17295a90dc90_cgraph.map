@@ -1,0 +1,7 @@
+<map id="GpgIdSigner::heldByOneKey" name="GpgIdSigner::heldByOneKey">
+<area shape="rect" id="Node000001" title="Whether exactly one key block holds the key that made a signature." alt="" coords="5,32,209,60"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="258,5,385,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,30,245,28,240,29,210,36"/>
+<area shape="rect" id="Node000003" href="$class_gpg_id_signer.html#a291af0865f896e7b0f7c2595de6dc3ea" title="Run gpg with args through m_exec." alt="" coords="257,57,386,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,55,244,62,238,62,209,61"/>
+</map>

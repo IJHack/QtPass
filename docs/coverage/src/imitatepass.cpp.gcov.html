@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 21:19:36</td>
+            <td class="headerValue">2026-11-29 22:27:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -124,44 +124,44 @@
 <span id="L51"><span class="lineNum">      51</span>              : using Enums::PASS_SHOW;</span>
 <span id="L52"><span class="lineNum">      52</span>              : using Enums::PROCESS_COUNT;</span>
 <span id="L53"><span class="lineNum">      53</span>              : </span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">         248 : ImitatePass::ImitatePass() : m_grep(this) {</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">         248 :   connect(&amp;m_grep, &amp;NativeGrep::finished, this, &amp;ImitatePass::finishedGrep);</span></span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">         248 : }</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">         249 : ImitatePass::ImitatePass() : m_grep(this) {</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">         249 :   connect(&amp;m_grep, &amp;NativeGrep::finished, this, &amp;ImitatePass::finishedGrep);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">         249 : }</span></span>
 <span id="L57"><span class="lineNum">      57</span>              : </span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         255 : ImitatePass::~ImitatePass() {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         256 : ImitatePass::~ImitatePass() {</span></span>
 <span id="L59"><span class="lineNum">      59</span>              :   // Grep workers wind down meanwhile; m_grep's destructor waits for them.</span>
-<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">         248 :   m_grep.cancel();</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">         249 :   m_grep.cancel();</span></span>
 <span id="L61"><span class="lineNum">      61</span>              :   // The re-encryption worker calls members, so join it with no timeout; it</span>
 <span id="L62"><span class="lineNum">      62</span>              :   // ends its own blocked process on the flag (see execBlocking()).</span>
-<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         248 :   if (m_reencryptThread &amp;&amp; m_reencryptThread-&gt;isRunning()) {</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         249 :   if (m_reencryptThread &amp;&amp; m_reencryptThread-&gt;isRunning()) {</span></span>
 <span id="L64"><span class="lineNum">      64</span>              :     m_reencryptCancel.store(true);</span>
 <span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">           5 :     m_reencryptThread-&gt;wait();</span></span>
 <span id="L66"><span class="lineNum">      66</span>              :   }</span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         751 : }</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         754 : }</span></span>
 <span id="L68"><span class="lineNum">      68</span>              : </span>
 <span id="L69"><span class="lineNum">      69</span>              : // The helpers are shared by the owning thread and the worker; thread affinity</span>
 <span id="L70"><span class="lineNum">      70</span>              : // tells them apart. Only the worker touches its QProcess, so a cancel can</span>
 <span id="L71"><span class="lineNum">      71</span>              : // never hit an exited process or a reused pid.</span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1414 : auto ImitatePass::prepareBlocking(QProcess &amp;process)</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1514 : auto ImitatePass::prepareBlocking(QProcess &amp;process)</span></span>
 <span id="L73"><span class="lineNum">      73</span>              :     -&gt; const std::atomic_bool * {</span>
 <span id="L74"><span class="lineNum">      74</span>              :   // In the store's environment: the git ceiling QtPass's own does not</span>
 <span id="L75"><span class="lineNum">      75</span>              :   // carry.</span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1414 :   if (QThread::currentThread() == thread()) {</span></span>
-<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         588 :     process.setProcessEnvironment(storeEnvironment());</span></span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         588 :     return nullptr;</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1514 :   if (QThread::currentThread() == thread()) {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         680 :     process.setProcessEnvironment(storeEnvironment());</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         680 :     return nullptr;</span></span>
 <span id="L79"><span class="lineNum">      79</span>              :   }</span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">         826 :   process.setProcessEnvironment(withCurrentGitPin(m_reencryptEnv));</span></span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         826 :   return &amp;m_reencryptCancel;</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">         834 :   process.setProcessEnvironment(withCurrentGitPin(m_reencryptEnv));</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         834 :   return &amp;m_reencryptCancel;</span></span>
 <span id="L82"><span class="lineNum">      82</span>              : }</span>
 <span id="L83"><span class="lineNum">      83</span>              : </span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        1077 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        1177 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L85"><span class="lineNum">      85</span>              :                                const QString &amp;input, QString *process_out,</span>
 <span id="L86"><span class="lineNum">      86</span>              :                                QString *process_err) -&gt; int {</span>
-<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1077 :   QProcess process;</span></span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">        1077 :   const std::atomic_bool *cancel = prepareBlocking(process);</span></span>
-<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        1077 :   return Executor::executeBlocking(process, app, args, input, process_out,</span></span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        1077 :                                    process_err, cancel);</span></span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        1077 : }</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1177 :   QProcess process;</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">        1177 :   const std::atomic_bool *cancel = prepareBlocking(process);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        1177 :   return Executor::executeBlocking(process, app, args, input, process_out,</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        1177 :                                    process_err, cancel);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        1177 : }</span></span>
 <span id="L92"><span class="lineNum">      92</span>              : </span>
 <span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">         333 : auto ImitatePass::execBlockingRaw(const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L94"><span class="lineNum">      94</span>              :                                   const QByteArray &amp;input,</span>
@@ -331,17 +331,17 @@
 <span id="L258"><span class="lineNum">     258</span>              : </span>
 <span id="L259"><span class="lineNum">     259</span>              : } // namespace</span>
 <span id="L260"><span class="lineNum">     260</span>              : </span>
-<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">         112 : auto ImitatePass::recipientsForEntry(const QString &amp;file,</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">         113 : auto ImitatePass::recipientsForEntry(const QString &amp;file,</span></span>
 <span id="L262"><span class="lineNum">     262</span>              :                                      QStringList *recipients) -&gt; bool {</span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         112 :   recipients-&gt;clear();</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         112 :   if (refuseSkippedGpgId(file, gpgIdSigner().enabled())) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         113 :   recipients-&gt;clear();</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         113 :   if (refuseSkippedGpgId(file, gpgIdSigner().enabled())) {</span></span>
 <span id="L265"><span class="lineNum">     265</span>              :     return false;</span>
 <span id="L266"><span class="lineNum">     266</span>              :   }</span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         110 :   QString why;</span></span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         220 :   if (!loadVerifiedRecipients(Pass::getGpgIdPath(file, m_settings.passStore),</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         111 :   QString why;</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         222 :   if (!loadVerifiedRecipients(Pass::getGpgIdPath(file, m_settings.passStore),</span></span>
 <span id="L269"><span class="lineNum">     269</span>              :                               recipients, &amp;why)) {</span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           5 :     emit critical(tr(&quot;Check .gpg-id file signature!&quot;), why);</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           5 :     return false;</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           6 :     emit critical(tr(&quot;Check .gpg-id file signature!&quot;), why);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           6 :     return false;</span></span>
 <span id="L272"><span class="lineNum">     272</span>              :   }</span>
 <span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">         105 :   if (recipients-&gt;isEmpty()) {</span></span>
 <span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           2 :     emit critical(tr(&quot;Can not edit&quot;),</span></span>
@@ -417,25 +417,25 @@
 <span id="L344"><span class="lineNum">     344</span>              :   return {named(gaining), false};</span>
 <span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">          22 : }</span></span>
 <span id="L346"><span class="lineNum">     346</span>              : </span>
-<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         117 : void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         118 : void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {</span></span>
 <span id="L348"><span class="lineNum">     348</span>              :   // The dialog names a new entry relative to the store; gpg used to resolve</span>
 <span id="L349"><span class="lineNum">     349</span>              :   // that in its working directory. Everything below works on the one path.</span>
-<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">         117 :   file = QDir::cleanPath(Util::joinPath(m_settings.passStore, file) + &quot;.gpg&quot;);</span></span>
-<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">         117 :   if (refuseLinkedPath(file)) {</span></span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">          98 :     return;</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">         118 :   file = QDir::cleanPath(Util::joinPath(m_settings.passStore, file) + &quot;.gpg&quot;);</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">         118 :   if (refuseLinkedPath(file)) {</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">          99 :     return;</span></span>
 <span id="L353"><span class="lineNum">     353</span>              :   }</span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         115 :   if (refuseUnfinishedGitOperation()) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         116 :   if (refuseUnfinishedGitOperation()) {</span></span>
 <span id="L355"><span class="lineNum">     355</span>              :     return;</span>
 <span id="L356"><span class="lineNum">     356</span>              :   }</span>
 <span id="L357"><span class="lineNum">     357</span>              :   // gpg used to refuse an existing output without --yes; it writes</span>
 <span id="L358"><span class="lineNum">     358</span>              :   // elsewhere now, so the check is ours here, and again at the rename.</span>
-<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         113 :   const QFileInfo target(file);</span></span>
-<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         113 :   if (!overwrite &amp;&amp; (target.exists() || target.isSymLink())) {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         114 :   const QFileInfo target(file);</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         114 :   if (!overwrite &amp;&amp; (target.exists() || target.isSymLink())) {</span></span>
 <span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           3 :     emit critical(tr(&quot;Cannot add&quot;), tr(&quot;%1 already exists.&quot;).arg(file));</span></span>
 <span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">           1 :     return;</span></span>
 <span id="L363"><span class="lineNum">     363</span>              :   }</span>
-<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">         112 :   QStringList recipients;</span></span>
-<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">         112 :   if (!recipientsForEntry(file, &amp;recipients)) {</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">         113 :   QStringList recipients;</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">         113 :   if (!recipientsForEntry(file, &amp;recipients)) {</span></span>
 <span id="L366"><span class="lineNum">     366</span>              :     return;</span>
 <span id="L367"><span class="lineNum">     367</span>              :   }</span>
 <span id="L368"><span class="lineNum">     368</span>              :   // gpg never opens a store path for output: a co-writer could make it a link</span>
@@ -474,7 +474,7 @@
 <span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">         114 :   executeGit(GIT_ADD, {&quot;add&quot;, &quot;-f&quot;, &quot;--&quot;, pgit(file)});</span></span>
 <span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">          75 :   gitCommit(file, QString(overwrite ? &quot;Edit&quot; : &quot;Add&quot;) + &quot; for &quot; +</span></span>
 <span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">          57 :                       commitName(file) + &quot; using QtPass.&quot;);</span></span>
-<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">         233 : }</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">         234 : }</span></span>
 <span id="L405"><span class="lineNum">     405</span>              : </span>
 <span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">          81 : auto ImitatePass::commitArgs() -&gt; QStringList {</span></span>
 <span id="L407"><span class="lineNum">     407</span>              :   // As pass's git_commit(): -S when the store (or the user's git config)</span>
@@ -564,15 +564,15 @@
 <span id="L491"><span class="lineNum">     491</span>              :   }</span>
 <span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">           5 : }</span></span>
 <span id="L493"><span class="lineNum">     493</span>              : </span>
-<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         597 : auto ImitatePass::gpgIdSigner() -&gt; GpgIdSigner {</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         599 : auto ImitatePass::gpgIdSigner() -&gt; GpgIdSigner {</span></span>
 <span id="L495"><span class="lineNum">     495</span>              :   GpgIdSigner signer{m_settings.gpgExecutable,</span>
-<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">        1194 :                      GpgIdSigner::keysFromSetting(m_settings.passSigningKey),</span></span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         597 :                      [this](const QString &amp;app, const QStringList &amp;args,</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">        1198 :                      GpgIdSigner::keysFromSetting(m_settings.passSigningKey),</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         599 :                      [this](const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L498"><span class="lineNum">     498</span>              :                             const QString &amp;input, QString *out, QString *err) {</span>
-<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         157 :                        return execBlocking(app, args, input, out, err);</span></span>
-<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         597 :                      }};</span></span>
-<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         597 :   signer.setStoreRoot(m_settings.passStore);</span></span>
-<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         597 :   return signer;</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">         257 :                        return execBlocking(app, args, input, out, err);</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">         599 :                      }};</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">         599 :   signer.setStoreRoot(m_settings.passStore);</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">         599 :   return signer;</span></span>
 <span id="L503"><span class="lineNum">     503</span>              : }</span>
 <span id="L504"><span class="lineNum">     504</span>              : </span>
 <span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">          28 : auto ImitatePass::addGenerationHeader(const QString &amp;gpgIdFile,</span></span>
@@ -955,22 +955,22 @@
 <span id="L882"><span class="lineNum">     882</span>              :   }</span>
 <span id="L883"><span class="lineNum">     883</span> <span class="tlaGNC">          46 : }</span></span>
 <span id="L884"><span class="lineNum">     884</span>              : </span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">         256 : auto ImitatePass::loadVerifiedRecipients(const QString &amp;gpgIdFile,</span></span>
+<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">         257 : auto ImitatePass::loadVerifiedRecipients(const QString &amp;gpgIdFile,</span></span>
 <span id="L886"><span class="lineNum">     886</span>              :                                          QStringList *recipients, QString *why)</span>
 <span id="L887"><span class="lineNum">     887</span>              :     -&gt; bool {</span>
-<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">         256 :   recipients-&gt;clear();</span></span>
-<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">         256 :   if (why != nullptr) {</span></span>
-<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">         426 :     *why = tr(&quot;Signature for %1 is invalid.&quot;).arg(gpgIdFile);</span></span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">         257 :   recipients-&gt;clear();</span></span>
+<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">         257 :   if (why != nullptr) {</span></span>
+<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">         428 :     *why = tr(&quot;Signature for %1 is invalid.&quot;).arg(gpgIdFile);</span></span>
 <span id="L891"><span class="lineNum">     891</span>              :   }</span>
 <span id="L892"><span class="lineNum">     892</span>              :   // A link under the .gpg-id name is not the store's list: with signing</span>
 <span id="L893"><span class="lineNum">     893</span>              :   // off it reads as missing, with signing on verifyFile() refuses it.</span>
-<span id="L894"><span class="lineNum">     894</span> <span class="tlaGNC">         256 :   if (Util::isLinkedFolder(gpgIdFile)) {</span></span>
+<span id="L894"><span class="lineNum">     894</span> <span class="tlaGNC">         257 :   if (Util::isLinkedFolder(gpgIdFile)) {</span></span>
 <span id="L895"><span class="lineNum">     895</span> <span class="tlaGNC">           1 :     return !gpgIdSigner().enabled();</span></span>
 <span id="L896"><span class="lineNum">     896</span>              :   }</span>
-<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">         255 :   QByteArray contents;</span></span>
-<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">         255 :   const GpgIdSigner signer = gpgIdSigner();</span></span>
-<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">         255 :   if (signer.enabled()) {</span></span>
-<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">          56 :     if (!verifySignedList(signer, gpgIdFile, &amp;contents, why)) {</span></span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">         256 :   QByteArray contents;</span></span>
+<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">         256 :   const GpgIdSigner signer = gpgIdSigner();</span></span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">         256 :   if (signer.enabled()) {</span></span>
+<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">          57 :     if (!verifySignedList(signer, gpgIdFile, &amp;contents, why)) {</span></span>
 <span id="L901"><span class="lineNum">     901</span>              :       return false;</span>
 <span id="L902"><span class="lineNum">     902</span>              :     }</span>
 <span id="L903"><span class="lineNum">     903</span>              :   } else {</span>
@@ -995,7 +995,7 @@
 <span id="L922"><span class="lineNum">     922</span>              :   }</span>
 <span id="L923"><span class="lineNum">     923</span> <span class="tlaGNC">         226 :   *recipients = Pass::parseRecipients(contents, gpgIdFile);</span></span>
 <span id="L924"><span class="lineNum">     924</span> <span class="tlaGNC">         226 :   return true;</span></span>
-<span id="L925"><span class="lineNum">     925</span> <span class="tlaGNC">         255 : }</span></span>
+<span id="L925"><span class="lineNum">     925</span> <span class="tlaGNC">         256 : }</span></span>
 <span id="L926"><span class="lineNum">     926</span>              : </span>
 <span id="L927"><span class="lineNum">     927</span> <span class="tlaGNC">          42 : void ImitatePass::reportUnrestorable(const QString &amp;path,</span></span>
 <span id="L928"><span class="lineNum">     928</span>              :                                      QStringList &amp;problems) {</span>

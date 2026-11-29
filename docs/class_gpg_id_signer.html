@@ -139,6 +139,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2157ca742c6ae1d1971a01f0dc7f86f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether any signing key is configured at all.  <br /></td></tr>
 <tr class="memitem:a772cffc3e742e90ae31d253e012494e8" id="r_a772cffc3e742e90ae31d253e012494e8"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a772cffc3e742e90ae31d253e012494e8">keys</a> () const -&gt; const QStringList &amp;</td></tr>
 <tr class="memdesc:a772cffc3e742e90ae31d253e012494e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The keys this signer was given.  <br /></td></tr>
+<tr class="memitem:a74efea9ce04bdb81e72795429fde7abc" id="r_a74efea9ce04bdb81e72795429fde7abc"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a74efea9ce04bdb81e72795429fde7abc">refusal</a> () const -&gt; QString</td></tr>
+<tr class="memdesc:a74efea9ce04bdb81e72795429fde7abc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why the last <a class="el" href="#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary-k...">verify()</a> refused a signature gpg called good, for the user: the signing key held by more than one key block, with their names and what to do. Empty for any other outcome.  <br /></td></tr>
 <tr class="memitem:aefa1594ea06e773745d73b9752d2dda7" id="r_aefa1594ea06e773745d73b9752d2dda7"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#aefa1594ea06e773745d73b9752d2dda7">haveSecretKey</a> () const -&gt; bool</td></tr>
 <tr class="memdesc:aefa1594ea06e773745d73b9752d2dda7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether gpg has the secret key that <a class="el" href="#a2b57de99acd94df386ea1a0e52efbbe7" title="Write &lt;file&gt;.sig, a detached signature by the first key over contents, the bytes the caller just wrot...">sign()</a> will use, i.e. the first configured key. Configured as a subkey, that subkey must sign; as a primary key, it or one of its subkeys (gpg's &ndash;local-user picks one). Signing means able to, not revoked or expired, and with the secret part present (not a stub).  <br /></td></tr>
 <tr class="memitem:a2b57de99acd94df386ea1a0e52efbbe7" id="r_a2b57de99acd94df386ea1a0e52efbbe7"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a2b57de99acd94df386ea1a0e52efbbe7">sign</a> (const QString &amp;gpgIdFile, const QByteArray &amp;contents, QString *error=nullptr) const -&gt; bool</td></tr>
@@ -164,6 +166,8 @@ Static Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:ab6a7091fd332bc9c877c17295a90dc90" id="r_ab6a7091fd332bc9c877c17295a90dc90"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab6a7091fd332bc9c877c17295a90dc90">heldByOneKey</a> (const QString &amp;signingFingerprint) const -&gt; bool</td></tr>
+<tr class="memdesc:ab6a7091fd332bc9c877c17295a90dc90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether exactly one key block holds the key that made a signature.  <br /></td></tr>
 <tr class="memitem:ad3a4aac2f2738560981e3eb288344620" id="r_ad3a4aac2f2738560981e3eb288344620"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ad3a4aac2f2738560981e3eb288344620">readOwnFile</a> (const QString &amp;path, qint64 maxBytes) const -&gt; std::optional&lt; QByteArray &gt;</td></tr>
 <tr class="memdesc:ad3a4aac2f2738560981e3eb288344620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a list or signature of the store: under m_storeRoot when set (see <a class="el" href="#a1d248e69d1932396ff09b5499bd3bd59" title="The store the lists and signatures this signer reads belong to.">setStoreRoot()</a>).  <br /></td></tr>
 <tr class="memitem:a291af0865f896e7b0f7c2595de6dc3ea" id="r_a291af0865f896e7b0f7c2595de6dc3ea"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a291af0865f896e7b0f7c2595de6dc3ea">run</a> (const QStringList &amp;args, QString *out=nullptr, QString *err=nullptr, const QString &amp;input=QString()) const -&gt; int</td></tr>
@@ -175,6 +179,8 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:abe8786dc6b8604cba9326ddda0abb0b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The gpg executable, as configured.  <br /></td></tr>
 <tr class="memitem:a71d5846abc8be14dcc76600b8ff847db" id="r_a71d5846abc8be14dcc76600b8ff847db"><td class="memItemLeft">QStringList&#160;</td><td class="memItemRight"><a class="el" href="#a71d5846abc8be14dcc76600b8ff847db">m_keys</a></td></tr>
 <tr class="memdesc:a71d5846abc8be14dcc76600b8ff847db"><td class="mdescLeft">&#160;</td><td class="mdescRight">The configured signing keys. The first one signs; a signature by any of them verifies.  <br /></td></tr>
+<tr class="memitem:a3aa76735c3bf22b5eeafe272803054da" id="r_a3aa76735c3bf22b5eeafe272803054da"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a3aa76735c3bf22b5eeafe272803054da">m_refusal</a></td></tr>
+<tr class="memdesc:a3aa76735c3bf22b5eeafe272803054da"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <a class="el" href="#a74efea9ce04bdb81e72795429fde7abc" title="Why the last verify() refused a signature gpg called good, for the user: the signing key held by more...">refusal()</a>; set by the last <a class="el" href="#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary-k...">verify()</a>.  <br /></td></tr>
 <tr class="memitem:ac240d00b2ef02842efc31b8e45c98b37" id="r_ac240d00b2ef02842efc31b8e45c98b37"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#ac240d00b2ef02842efc31b8e45c98b37">m_storeRoot</a></td></tr>
 <tr class="memdesc:ac240d00b2ef02842efc31b8e45c98b37"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <a class="el" href="#a1d248e69d1932396ff09b5499bd3bd59" title="The store the lists and signatures this signer reads belong to.">setStoreRoot()</a>; empty when not set.  <br /></td></tr>
 <tr class="memitem:a10d57b933201068f3e3157133fab5112" id="r_a10d57b933201068f3e3157133fab5112"><td class="memItemLeft"><a class="el" href="#a52ccd27a0762288e12daefd627d3da09">Exec</a>&#160;</td><td class="memItemRight"><a class="el" href="#a10d57b933201068f3e3157133fab5112">m_exec</a></td></tr>
@@ -330,6 +336,54 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ab6a7091fd332bc9c877c17295a90dc90" name="ab6a7091fd332bc9c877c17295a90dc90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6a7091fd332bc9c877c17295a90dc90">&#9670;&#160;</a></span>heldByOneKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto GpgIdSigner::heldByOneKey </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>signingFingerprint</em></span></td><td>)</td>
+          <td> const -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether exactly one key block holds the key that made a signature. </p>
+<p>gpg judges a signature by the block it picks for the signing key, and reports a revocation only for that block. Someone holding a revoked signing key's secret could bind it as a subkey of their own key: gpg could then pick their block, where it is not revoked, and call the signature good. A signing key two blocks hold is refused, as a recipient line two blocks hold is (<a class="el" href="class_pass.html#a8aa9a79a66c5ee38e2f70692ff8f94d4" title="The key ID and fingerprint lines of a recipient list that more than one key block holds,...">Pass::keyLinesHeldTwice()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">signingFingerprint</td><td>The fingerprint VALIDSIG names first. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when gpg lists one block for it; false for none, more, or when gpg cannot list. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00343">343</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary">
+</div>
+<div id="dynsection-5-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ab6a7091fd332bc9c877c17295a90dc90_cgraph.svg" width="392" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
+</div>
+<div id="dynsection-6-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ab6a7091fd332bc9c877c17295a90dc90_icgraph.svg" width="100%" height="572"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a772cffc3e742e90ae31d253e012494e8" name="a772cffc3e742e90ae31d253e012494e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a772cffc3e742e90ae31d253e012494e8">&#9670;&#160;</a></span>keys()</h2>
 
@@ -357,10 +411,10 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The list from the constructor. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00110">110</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary">
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
 </div>
-<div id="dynsection-5-content" class="dyncontent hidden">
+<div id="dynsection-7-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a772cffc3e742e90ae31d253e012494e8_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -399,16 +453,16 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The keys, without empties. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00033">33</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ad3a52326de6aaea36bbb4394576708b6_cgraph.svg" width="415" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-9-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ad3a52326de6aaea36bbb4394576708b6_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -452,18 +506,48 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The contents, or nothing when it cannot be read that way. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00241">241</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
 </div>
-<div id="dynsection-8-content" class="dyncontent hidden">
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ad3a4aac2f2738560981e3eb288344620_cgraph.svg" width="100%" height="377"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary">
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary">
 </div>
-<div id="dynsection-9-content" class="dyncontent hidden">
+<div id="dynsection-11-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_ad3a4aac2f2738560981e3eb288344620_icgraph.svg" width="100%" height="572"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
+
+</div>
+</div>
+<a id="a74efea9ce04bdb81e72795429fde7abc" name="a74efea9ce04bdb81e72795429fde7abc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74efea9ce04bdb81e72795429fde7abc">&#9670;&#160;</a></span>refusal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto GpgIdSigner::refusal </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const -&gt; QString</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Why the last <a class="el" href="#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary-k...">verify()</a> refused a signature gpg called good, for the user: the signing key held by more than one key block, with their names and what to do. Empty for any other outcome. </p>
+<dl class="section return"><dt>Returns</dt><dd>The explanation, translated. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00117">117</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
 
 </div>
 </div>
@@ -517,10 +601,10 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>gpg's exit code. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00054">54</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-10-summary" class="dynsummary">
+<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary">
 </div>
-<div id="dynsection-10-content" class="dyncontent hidden">
+<div id="dynsection-12-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a291af0865f896e7b0f7c2595de6dc3ea_icgraph.svg" width="100%" height="587"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -558,10 +642,10 @@ Private Attributes</h2></td></tr>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00076">76</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
-<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary">
+<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-13-summary" class="dynsummary">
 </div>
-<div id="dynsection-11-content" class="dyncontent hidden">
+<div id="dynsection-13-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a1d248e69d1932396ff09b5499bd3bd59_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -600,10 +684,10 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The setting when it names a key, else the exported variable; empty when neither does. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00044">44</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary">
+<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary">
 </div>
-<div id="dynsection-12-content" class="dyncontent hidden">
+<div id="dynsection-14-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a45718128b6b878f3ff1d736eeeb49b06_icgraph.svg" width="100%" height="478"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -646,16 +730,16 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true when the signature is in place and verified. Does nothing and returns true when no key is configured. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00142">142</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-13-summary" class="dynsummary">
+<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-15-summary" class="dynsummary">
 </div>
-<div id="dynsection-13-content" class="dyncontent hidden">
+<div id="dynsection-15-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a2b57de99acd94df386ea1a0e52efbbe7_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary">
+<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary">
 </div>
-<div id="dynsection-14-content" class="dyncontent hidden">
+<div id="dynsection-16-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a2b57de99acd94df386ea1a0e52efbbe7_icgraph.svg" width="100%" height="444"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -694,10 +778,10 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The signing key's fingerprint and the primary key's fingerprint, or an empty list when there is no VALIDSIG, or when gpg says the key that made that signature is revoked (REVKEYSIG, KEYREVOKED). </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00206">206</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary">
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
 </div>
-<div id="dynsection-15-content" class="dyncontent hidden">
+<div id="dynsection-17-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_a07ad9a63bb51e600fbec248d3028c2f0_icgraph.svg" width="100%" height="572"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -733,16 +817,16 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true when the signature is good, or when no key is configured. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00248">248</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary">
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary">
 </div>
-<div id="dynsection-16-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_adf8bf20ff4e46bdb5b8b8b7ff8c2d858_cgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-18-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_adf8bf20ff4e46bdb5b8b8b7ff8c2d858_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary">
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
 </div>
-<div id="dynsection-17-content" class="dyncontent hidden">
+<div id="dynsection-19-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_adf8bf20ff4e46bdb5b8b8b7ff8c2d858_icgraph.svg" width="100%" height="572"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -777,17 +861,17 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the signature is good, or when no key is configured. false when the file cannot be read. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00342">342</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
-<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-18-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8cpp_source.html#l00404">404</a> of file <a class="el" href="gpgidsigner_8cpp_source.html">gpgidsigner.cpp</a>.</p>
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary">
 </div>
-<div id="dynsection-18-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_aa22ae26377898dfe7fb0c780d451719f_cgraph.svg" width="100%" height="556"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-20-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_aa22ae26377898dfe7fb0c780d451719f_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary">
+<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary">
 </div>
-<div id="dynsection-19-content" class="dyncontent hidden">
+<div id="dynsection-21-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_gpg_id_signer_aa22ae26377898dfe7fb0c780d451719f_icgraph.svg" width="100%" height="457"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -843,7 +927,7 @@ Private Attributes</h2></td></tr>
 
 <p>How gpg is run; replaced by a fake in the unit tests. </p>
 
-<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00205">205</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00230">230</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
 
 </div>
 </div>
@@ -869,7 +953,7 @@ Private Attributes</h2></td></tr>
 
 <p>The gpg executable, as configured. </p>
 
-<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00187">187</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00210">210</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
 
 </div>
 </div>
@@ -895,7 +979,33 @@ Private Attributes</h2></td></tr>
 
 <p>The configured signing keys. The first one signs; a signature by any of them verifies. </p>
 
-<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00192">192</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00215">215</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
+
+</div>
+</div>
+<a id="a3aa76735c3bf22b5eeafe272803054da" name="a3aa76735c3bf22b5eeafe272803054da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3aa76735c3bf22b5eeafe272803054da">&#9670;&#160;</a></span>m_refusal</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString GpgIdSigner::m_refusal</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>See <a class="el" href="#a74efea9ce04bdb81e72795429fde7abc" title="Why the last verify() refused a signature gpg called good, for the user: the signing key held by more...">refusal()</a>; set by the last <a class="el" href="#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary-k...">verify()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00217">217</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
 
 </div>
 </div>
@@ -921,7 +1031,7 @@ Private Attributes</h2></td></tr>
 
 <p>See <a class="el" href="#a1d248e69d1932396ff09b5499bd3bd59" title="The store the lists and signatures this signer reads belong to.">setStoreRoot()</a>; empty when not set. </p>
 
-<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00203">203</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gpgidsigner_8h_source.html#l00228">228</a> of file <a class="el" href="gpgidsigner_8h_source.html">gpgidsigner.h</a>.</p>
 
 </div>
 </div>

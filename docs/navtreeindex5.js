@@ -1,5 +1,8 @@
 var NAVTREEINDEX5 =
 {
+"class_store_wizard_page.html#a35c334a83f1ff63cc39b32564d706947":[1,5,6,7],
+"class_store_wizard_page.html#a3beb73b4e5575bcaa12dae36d6c24c01":[1,5,6,5],
+"class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8":[1,5,6,1],
 "class_store_wizard_page.html#a8089e9bf2ad6987d309fcccfde5b2eff":[1,5,6,3],
 "class_store_wizard_page.html#aa588d7e82031fbeda97582e6f0840319":[1,5,6,2],
 "class_store_wizard_page.html#aae5d59844d129b96be47ff6749ff7e7c":[1,5,6,6],
@@ -246,8 +249,5 @@ var NAVTREEINDEX5 =
 "functions_func_n.html":[3,3,1,13],
 "functions_func_o.html":[3,3,1,14],
 "functions_func_p.html":[3,3,1,15],
-"functions_func_q.html":[3,3,1,16],
-"functions_func_r.html":[3,3,1,17],
-"functions_func_s.html":[3,3,1,18],
-"functions_func_t.html":[3,3,1,19]
+"functions_func_q.html":[3,3,1,16]
 };

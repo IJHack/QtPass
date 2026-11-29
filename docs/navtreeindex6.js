@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"functions_func_r.html":[3,3,1,17],
+"functions_func_s.html":[3,3,1,18],
+"functions_func_t.html":[3,3,1,19],
 "functions_func_u.html":[3,3,1,20],
 "functions_func_v.html":[3,3,1,21],
 "functions_func_w.html":[3,3,1,22],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "realpass_8h_source.html":[4,0,1,76],
 "rnpcrypto_8cpp.html":[4,0,1,77],
 "rnpcrypto_8cpp_source.html":[4,0,1,77],
-"rnpcrypto_8h.html":[4,0,1,78],
-"rnpcrypto_8h_source.html":[4,0,1,78],
-"secretlineedit_8cpp.html":[4,0,1,79],
-"secretlineedit_8cpp_source.html":[4,0,1,79]
+"rnpcrypto_8h.html":[4,0,1,78]
 };

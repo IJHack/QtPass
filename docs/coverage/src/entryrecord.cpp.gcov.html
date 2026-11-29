@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 21:19:36</td>
+            <td class="headerValue">2026-11-29 22:27:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -104,7 +104,7 @@
 <span id="L31"><span class="lineNum">      31</span>              : /**</span>
 <span id="L32"><span class="lineNum">      32</span>              :  * @brief The record: hashed entry paths and hashed store roots seeded.</span>
 <span id="L33"><span class="lineNum">      33</span>              :  */</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         472 : struct Record {</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         474 : struct Record {</span></span>
 <span id="L35"><span class="lineNum">      35</span>              :   QJsonObject entries; ///&lt; Path hash to 1.</span>
 <span id="L36"><span class="lineNum">      36</span>              :   QJsonObject stores;  ///&lt; Store root hash to 1.</span>
 <span id="L37"><span class="lineNum">      37</span>              : };</span>
@@ -113,43 +113,43 @@
 <span id="L40"><span class="lineNum">      40</span>              :  * @brief Read the record.</span>
 <span id="L41"><span class="lineNum">      41</span>              :  * @return It, empty when there is none yet; nothing when it cannot be read.</span>
 <span id="L42"><span class="lineNum">      42</span>              :  */</span>
-<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">         237 : auto load() -&gt; std::optional&lt;Record&gt; {</span></span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         237 :   const QString path = EntryRecord::recordFile();</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         237 :   if (!QFileInfo::exists(path)) {</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">         238 : auto load() -&gt; std::optional&lt;Record&gt; {</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         238 :   const QString path = EntryRecord::recordFile();</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         238 :   if (!QFileInfo::exists(path)) {</span></span>
 <span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">          16 :     return Record{};</span></span>
 <span id="L47"><span class="lineNum">      47</span>              :   }</span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">         229 :   QFile file(path);</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         229 :   if (!file.open(QIODevice::ReadOnly)) {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">         230 :   QFile file(path);</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         230 :   if (!file.open(QIODevice::ReadOnly)) {</span></span>
 <span id="L50"><span class="lineNum">      50</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
 <span id="L51"><span class="lineNum">      51</span>              :   }</span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">         229 :   QJsonParseError parse{};</span></span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">         229 :   const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &amp;parse);</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">         457 :   if (parse.error != QJsonParseError::NoError || !doc.isObject() ||</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">         457 :       doc.object().value(QLatin1String(&quot;format&quot;)).toInt() != kRecordFormat) {</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">         230 :   QJsonParseError parse{};</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">         230 :   const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &amp;parse);</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">         459 :   if (parse.error != QJsonParseError::NoError || !doc.isObject() ||</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">         459 :       doc.object().value(QLatin1String(&quot;format&quot;)).toInt() != kRecordFormat) {</span></span>
 <span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">           1 :     return std::nullopt;</span></span>
 <span id="L57"><span class="lineNum">      57</span>              :   }</span>
-<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         684 :   return Record{doc.object().value(QLatin1String(&quot;entries&quot;)).toObject(),</span></span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">         456 :                 doc.object().value(QLatin1String(&quot;stores&quot;)).toObject()};</span></span>
-<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">         229 : }</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         687 :   return Record{doc.object().value(QLatin1String(&quot;entries&quot;)).toObject(),</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">         458 :                 doc.object().value(QLatin1String(&quot;stores&quot;)).toObject()};</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">         230 : }</span></span>
 <span id="L61"><span class="lineNum">      61</span>              : </span>
 <span id="L62"><span class="lineNum">      62</span>              : /**</span>
 <span id="L63"><span class="lineNum">      63</span>              :  * @brief Write the record, owner-only, replacing it whole.</span>
 <span id="L64"><span class="lineNum">      64</span>              :  * @param record What to write.</span>
 <span id="L65"><span class="lineNum">      65</span>              :  * @return Whether it was written.</span>
 <span id="L66"><span class="lineNum">      66</span>              :  */</span>
-<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         224 : auto save(const Record &amp;record) -&gt; bool {</span></span>
-<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">         224 :   QJsonObject root;</span></span>
-<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         224 :   root.insert(QLatin1String(&quot;format&quot;), kRecordFormat);</span></span>
-<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">         224 :   root.insert(QLatin1String(&quot;entries&quot;), record.entries);</span></span>
-<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">         224 :   root.insert(QLatin1String(&quot;stores&quot;), record.stores);</span></span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">         224 :   QSaveFile file(EntryRecord::recordFile());</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">         224 :   if (!file.open(QIODevice::WriteOnly)) {</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         225 : auto save(const Record &amp;record) -&gt; bool {</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">         225 :   QJsonObject root;</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">         225 :   root.insert(QLatin1String(&quot;format&quot;), kRecordFormat);</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">         225 :   root.insert(QLatin1String(&quot;entries&quot;), record.entries);</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">         225 :   root.insert(QLatin1String(&quot;stores&quot;), record.stores);</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">         225 :   QSaveFile file(EntryRecord::recordFile());</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">         225 :   if (!file.open(QIODevice::WriteOnly)) {</span></span>
 <span id="L74"><span class="lineNum">      74</span>              :     return false;</span>
 <span id="L75"><span class="lineNum">      75</span>              :   }</span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         224 :   file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
-<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         224 :   const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);</span></span>
-<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         224 :   return file.write(bytes) == bytes.size() &amp;&amp; file.commit();</span></span>
-<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">         224 : }</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         225 :   file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         225 :   const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         225 :   return file.write(bytes) == bytes.size() &amp;&amp; file.commit();</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">         225 : }</span></span>
 <span id="L80"><span class="lineNum">      80</span>              : </span>
 <span id="L81"><span class="lineNum">      81</span>              : /**</span>
 <span id="L82"><span class="lineNum">      82</span>              :  * @brief Add the `*.gpg` entries in @p dir and its folders to @p found, up</span>
@@ -160,21 +160,21 @@
 <span id="L87"><span class="lineNum">      87</span>              :  * @param limit At most this many entries in all.</span>
 <span id="L88"><span class="lineNum">      88</span>              :  * @param found Receives the entries' absolute paths.</span>
 <span id="L89"><span class="lineNum">      89</span>              :  */</span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">          62 : void collectEntries(const QString &amp;dir, int limit, QStringList &amp;found) {</span></span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">         124 :   const QFileInfoList children = QDir(dir).entryInfoList(</span></span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          62 :       QDir::Dirs | QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);</span></span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">         212 :   for (const QFileInfo &amp;child : children) {</span></span>
-<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">         150 :     if (found.size() &gt;= limit) {</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">          63 : void collectEntries(const QString &amp;dir, int limit, QStringList &amp;found) {</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">         126 :   const QFileInfoList children = QDir(dir).entryInfoList(</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          63 :       QDir::Dirs | QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">         216 :   for (const QFileInfo &amp;child : children) {</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">         153 :     if (found.size() &gt;= limit) {</span></span>
 <span id="L95"><span class="lineNum">      95</span>              :       return;</span>
 <span id="L96"><span class="lineNum">      96</span>              :     }</span>
 <span id="L97"><span class="lineNum">      97</span>              :     // A junction is no link to Qt on Windows, so it is named here too.</span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         300 :     if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink() ||</span></span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         103 :         child.isJunction()) {</span></span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">          47 :       continue;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         306 :     if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink() ||</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         104 :         child.isJunction()) {</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">          49 :       continue;</span></span>
 <span id="L101"><span class="lineNum">     101</span>              :     }</span>
-<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">         103 :     if (child.isDir()) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">         104 :     if (child.isDir()) {</span></span>
 <span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">          32 :       collectEntries(child.absoluteFilePath(), limit, found);</span></span>
-<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">          87 :     } else if (child.fileName().endsWith(QLatin1String(&quot;.gpg&quot;),</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">          88 :     } else if (child.fileName().endsWith(QLatin1String(&quot;.gpg&quot;),</span></span>
 <span id="L105"><span class="lineNum">     105</span>              :                                          Qt::CaseInsensitive)) {</span>
 <span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">         134 :       found &lt;&lt; child.absoluteFilePath();</span></span>
 <span id="L107"><span class="lineNum">     107</span>              :     }</span>
@@ -188,46 +188,46 @@
 <span id="L115"><span class="lineNum">     115</span>              :  * @param limit At most this many.</span>
 <span id="L116"><span class="lineNum">     116</span>              :  * @return Their absolute paths.</span>
 <span id="L117"><span class="lineNum">     117</span>              :  */</span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">         239 : auto entriesOf(const QString &amp;path, int limit) -&gt; QStringList {</span></span>
-<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">         239 :   const QFileInfo info(path);</span></span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         239 :   if (info.isSymLink()) {</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">         240 : auto entriesOf(const QString &amp;path, int limit) -&gt; QStringList {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">         240 :   const QFileInfo info(path);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">         240 :   if (info.isSymLink()) {</span></span>
 <span id="L121"><span class="lineNum">     121</span> <span class="tlaUNC">           0 :     return {};</span></span>
 <span id="L122"><span class="lineNum">     122</span>              :   }</span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">         239 :   if (!info.isDir()) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">         240 :   if (!info.isDir()) {</span></span>
 <span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">         386 :     return {info.absoluteFilePath()};</span></span>
 <span id="L125"><span class="lineNum">     125</span>              :   }</span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          46 :   QStringList found;</span></span>
-<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          46 :   collectEntries(path, limit, found);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          47 :   QStringList found;</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          47 :   collectEntries(path, limit, found);</span></span>
 <span id="L128"><span class="lineNum">     128</span>              :   return found;</span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         432 : }</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         433 : }</span></span>
 <span id="L130"><span class="lineNum">     130</span>              : </span>
 <span id="L131"><span class="lineNum">     131</span>              : /**</span>
 <span id="L132"><span class="lineNum">     132</span>              :  * @brief Run @p change on the record under its lock and save it.</span>
 <span id="L133"><span class="lineNum">     133</span>              :  * @param change Edits the record; returns whether anything changed.</span>
 <span id="L134"><span class="lineNum">     134</span>              :  */</span>
-<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         226 : template &lt;typename Change&gt; void update(Change change) {</span></span>
-<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">         226 :   const QString path = EntryRecord::recordFile();</span></span>
-<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         678 :   QDir().mkpath(QFileInfo(path).absolutePath());</span></span>
-<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">         452 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
-<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">         226 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         227 : template &lt;typename Change&gt; void update(Change change) {</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">         227 :   const QString path = EntryRecord::recordFile();</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         681 :   QDir().mkpath(QFileInfo(path).absolutePath());</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">         454 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">         227 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
 <span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">           4 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record busy, not updated:&quot; &lt;&lt; path;</span></span>
 <span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">           2 :     return;</span></span>
 <span id="L142"><span class="lineNum">     142</span>              :   }</span>
-<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">         224 :   std::optional&lt;Record&gt; record = load();</span></span>
-<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">         224 :   if (!record) {</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">         225 :   std::optional&lt;Record&gt; record = load();</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">         225 :   if (!record) {</span></span>
 <span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record unreadable, not updated:&quot; &lt;&lt; path;</span></span>
 <span id="L146"><span class="lineNum">     146</span>              :     return;</span>
 <span id="L147"><span class="lineNum">     147</span>              :   }</span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         224 :   if (change(*record) &amp;&amp; !save(*record)) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         225 :   if (change(*record) &amp;&amp; !save(*record)) {</span></span>
 <span id="L149"><span class="lineNum">     149</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record not written:&quot; &lt;&lt; path;</span></span>
 <span id="L150"><span class="lineNum">     150</span>              :   }</span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         226 : }</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         227 : }</span></span>
 <span id="L152"><span class="lineNum">     152</span>              : </span>
 <span id="L153"><span class="lineNum">     153</span>              : } // namespace</span>
 <span id="L154"><span class="lineNum">     154</span>              : </span>
-<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">         704 : auto EntryRecord::recordFile() -&gt; QString {</span></span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">        2112 :   return QFileInfo(GpgIdGeneration::recordFile()).absolutePath() +</span></span>
-<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1408 :          QStringLiteral(&quot;/QtPass-entries.json&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">         707 : auto EntryRecord::recordFile() -&gt; QString {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">        2121 :   return QFileInfo(GpgIdGeneration::recordFile()).absolutePath() +</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">        1414 :          QStringLiteral(&quot;/QtPass-entries.json&quot;);</span></span>
 <span id="L158"><span class="lineNum">     158</span>              : }</span>
 <span id="L159"><span class="lineNum">     159</span>              : </span>
 <span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">          13 : auto EntryRecord::known(const QString &amp;entryFile) -&gt; bool {</span></span>
@@ -256,35 +256,35 @@
 <span id="L183"><span class="lineNum">     183</span>              :   });</span>
 <span id="L184"><span class="lineNum">     184</span>              : }</span>
 <span id="L185"><span class="lineNum">     185</span>              : </span>
-<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          48 : void EntryRecord::seedStore(const QString &amp;storeRoot) {</span></span>
-<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          96 :   if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          49 : void EntryRecord::seedStore(const QString &amp;storeRoot) {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          98 :   if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {</span></span>
 <span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           9 :     return;</span></span>
 <span id="L189"><span class="lineNum">     189</span>              :   }</span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          48 :   const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          49 :   const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));</span></span>
 <span id="L191"><span class="lineNum">     191</span>              :   // One try per store and run, the first open: a seed that could not be</span>
 <span id="L192"><span class="lineNum">     192</span>              :   // written (the record busy or unreadable) is not retried at a later</span>
 <span id="L193"><span class="lineNum">     193</span>              :   // init(), which may come after a pull and would take what the pull</span>
 <span id="L194"><span class="lineNum">     194</span>              :   // brought as saved. The store then stays unseeded, and an edit asks.</span>
 <span id="L195"><span class="lineNum">     195</span>              :   {</span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          55 :     static QMutex mutex;</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">          55 :     static QSet&lt;QString&gt; tried;</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          56 :     static QMutex mutex;</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">          56 :     static QSet&lt;QString&gt; tried;</span></span>
 <span id="L198"><span class="lineNum">     198</span>              :     const QMutexLocker locker(&amp;mutex);</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          48 :     if (tried.contains(store)) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          49 :     if (tried.contains(store)) {</span></span>
 <span id="L200"><span class="lineNum">     200</span>              :       return;</span>
 <span id="L201"><span class="lineNum">     201</span>              :     }</span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          39 :     tried.insert(store);</span></span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          48 :   }</span></span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          39 :   update([&amp;storeRoot, &amp;store](Record &amp;record) {</span></span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          37 :     if (record.stores.contains(store)) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          40 :     tried.insert(store);</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          49 :   }</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          40 :   update([&amp;storeRoot, &amp;store](Record &amp;record) {</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          38 :     if (record.stores.contains(store)) {</span></span>
 <span id="L206"><span class="lineNum">     206</span>              :       return false;</span>
 <span id="L207"><span class="lineNum">     207</span>              :     }</span>
 <span id="L208"><span class="lineNum">     208</span>              :     // A store root may itself be a link (a synced folder): walked where it</span>
 <span id="L209"><span class="lineNum">     209</span>              :     // points; links below it are still left out.</span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          37 :     const QString root = QFileInfo(storeRoot).canonicalFilePath();</span></span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         134 :     for (const QString &amp;entry : entriesOf(root, kMaxSeeded)) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          38 :     const QString root = QFileInfo(storeRoot).canonicalFilePath();</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         136 :     for (const QString &amp;entry : entriesOf(root, kMaxSeeded)) {</span></span>
 <span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">         120 :       record.entries.insert(GpgIdGeneration::key(entry), 1);</span></span>
 <span id="L213"><span class="lineNum">     213</span>              :     }</span>
-<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          37 :     record.stores.insert(store, 1);</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          38 :     record.stores.insert(store, 1);</span></span>
 <span id="L215"><span class="lineNum">     215</span>              :     return true;</span>
 <span id="L216"><span class="lineNum">     216</span>              :   });</span>
 <span id="L217"><span class="lineNum">     217</span>              : }</span>
