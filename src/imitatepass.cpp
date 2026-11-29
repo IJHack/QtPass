@@ -1059,7 +1059,7 @@ auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
         if (type == QLatin1String("pub")) {
           inPrimary = true;
           primary.clear();
-          pending = {f.value(4).toUpper()};
+          pending = QStringList{f.value(4).toUpper()};
         } else if (type == QLatin1String("sub")) {
           inPrimary = false;
           pending << f.value(4).toUpper();
