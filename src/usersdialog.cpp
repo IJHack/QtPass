@@ -8,6 +8,7 @@
 #include "usersdialog.h"
 #include "importkeydialog.h"
 #include "pass.h"
+#include "plainmessagebox.h"
 #include "qtpasssettings.h"
 #include "ui_usersdialog.h"
 #include "util.h"
@@ -587,6 +588,13 @@ void UsersDialog::accept() {
     return;
   }
   if (m_initOnAccept) {
+    // The pass backend re-encrypts every entry itself: asked first when one
+    // would gain a reader it does not have.
+    if (!PlainMessageBox::confirmPassRun(this, m_passStore, [this] {
+          return m_pass->entriesInitWouldWiden(m_dir, m_userList);
+        })) {
+      return;
+    }
     if (m_listRead) {
       // Compared again by the backend at the last point before it writes:
       // a pull in a terminal can still land between here and there.

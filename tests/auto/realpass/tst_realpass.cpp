@@ -91,6 +91,7 @@ private slots:
   void linkedFolderGitFailureIsReported();
   void insertRefusesAFingerprintHeldByTwoKeys();
   void initRefusesAChildListHeldByTwoKeys();
+  void passRunsAreCheckedForEntriesThatWouldGainReaders();
 
 private:
   struct Call {
@@ -2899,6 +2900,102 @@ void tst_realpass::initRefusesAChildListHeldByTwoKeys() {
            qPrintable(critical.first().at(1).toString()));
   QTest::qWait(200);
   QVERIFY2(!QFile::exists(ran), "pass must not run");
+#endif
+}
+
+/**
+ * @brief pass re-encrypts every entry itself, so the pass backend names, before
+ *        it runs, the entries a `pass init` or a move into a folder would hand
+ *        to someone who cannot read them now: a copy planted from elsewhere,
+ *        not an entry the change merely adds someone to (scan finding
+ *        ANT-2026-SEN4VBBB).
+ */
+void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString a = QStringLiteral("AAAAAAAAAAAAAAAA");
+  const QString b = QStringLiteral("BBBBBBBBBBBBBBBB");
+  // A fake gpg whose "ciphertext" lists its recipients: an encryption writes
+  // the -r arguments, a --list-only reads them back as ENC_TO lines.
+  const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\n"
+            "out=''; recips=''; prev=''; last=''\n"
+            "for x in \"$@\"; do\n"
+            "  [ \"$prev\" = '--output' ] && out=\"$x\"\n"
+            "  [ \"$prev\" = '-r' ] && recips=\"$recips $x\"\n"
+            "  prev=\"$x\"; last=\"$x\"\n"
+            "done\n"
+            "case \"$*\" in\n"
+            "  *--encrypt*) cat >/dev/null; echo \"$recips\" > \"$out\";;\n"
+            "  *--list-only*) for id in $(cat \"$last\"); do "
+            "echo \"[GNUPG:] ENC_TO $id 1 0\"; done;;\n"
+            "esac\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const QString store = QDir(tmp.path()).filePath(QStringLiteral("store"));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/team")));
+  const auto write = [&store](const QString &name, const QString &text) {
+    QFile f(QDir(store).filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(text.toUtf8() + '\n') > 0;
+  };
+  QVERIFY(write(QStringLiteral(".gpg-id"), a));
+  QVERIFY(write(QStringLiteral("own.gpg"), a));
+  QVERIFY(write(QStringLiteral("team/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("team/shared.gpg"), a + QLatin1Char(' ') + b));
+  QVERIFY(write(QStringLiteral("team/planted.gpg"), a));
+
+  AppSettings settings = m_settings;
+  settings.gpgExecutable = gpg;
+  settings.passStore = store + QLatin1Char('/');
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  UserInfo ua;
+  ua.key_id = a;
+  ua.enabled = true;
+  UserInfo ub;
+  ub.key_id = b;
+  ub.enabled = true;
+
+  // Saving team/'s recipients unchanged: the planted copy would gain B.
+  QCOMPARE(
+      pass.entriesInitWouldWiden(QStringLiteral("team"), {ua, ub}),
+      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Adding B at the top gives own.gpg to B, as adding someone means; team/
+  // keeps its own list, under which the planted copy still gains B.
+  QCOMPARE(
+      pass.entriesInitWouldWiden(QString(), {ua, ub}),
+      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Moving an entry into team/: pass re-encrypts the folder, the planted
+  // copy with it.
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                 QDir(store).filePath("team")),
+      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Renaming team/ re-encrypts the folder itself: the planted copy in it
+  // would gain B under team/'s own list, which moves along.
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("team"),
+                                 QDir(store).filePath("team2")),
+      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // An entry whose recipients gpg cannot list is asked about.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/odd")));
+  QVERIFY(write(QStringLiteral("odd/.gpg-id"), a));
+  QVERIFY(write(QStringLiteral("odd/blank.gpg"), QString()));
+  QCOMPARE(pass.entriesInitWouldWiden(QStringLiteral("odd"), {ua}),
+           QStringList{QDir(store).filePath(QStringLiteral("odd/blank.gpg"))});
+  // Renaming an entry in place re-encrypts no folder.
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                     QDir(store).filePath("renamed"))
+              .isEmpty());
 #endif
 }
 

@@ -10,6 +10,8 @@
 
 #include <QMessageBox>
 
+#include <functional>
+
 /**
  * @ingroup ui
  * @brief Message boxes whose text is shown as the text it is.
@@ -49,6 +51,31 @@ auto show(QWidget *parent, QMessageBox::Icon icon, const QString &title,
  * @return Whether Yes was clicked.
  */
 auto askYes(QWidget *parent, const QString &title, const QString &text) -> bool;
+
+/**
+ * @brief Ask whether to go on although entries would gain readers: with the
+ *        pass backend, pass re-encrypts every entry of a folder itself, so a
+ *        copy someone planted from a folder you are not on would be handed
+ *        to this folder's recipients.
+ * @param parent The parent widget.
+ * @param store The store root, for naming the entries.
+ * @param entries The entries, absolute paths.
+ * @return Whether to go on.
+ */
+auto askToGiveNewReaders(QWidget *parent, const QString &store,
+                         const QStringList &entries) -> bool;
+
+/**
+ * @brief Run @p check (which lists the entries a pass run would give new
+ *        readers, one gpg call each) under a wait cursor, and ask about what
+ *        it finds (askToGiveNewReaders()).
+ * @param parent The parent widget.
+ * @param store The store root, for naming the entries.
+ * @param check Lists the entries.
+ * @return Whether to go on: nothing found, or the user agreed.
+ */
+auto confirmPassRun(QWidget *parent, const QString &store,
+                    const std::function<QStringList()> &check) -> bool;
 
 /**
  * @brief Show a warning in plain text.

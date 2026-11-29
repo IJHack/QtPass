@@ -284,6 +284,45 @@ public:
     return {};
   }
   /**
+   * @brief Entries a `pass init` of @p dir with @p users would hand to
+   *        someone who cannot read them now (an entry copied in from a
+   *        folder they are not on), less whom the change adds. pass
+   *        re-encrypts every entry itself, so the caller asks before it
+   *        runs. None by default; the pass backend tells.
+   * @param dir The folder, as Init() gets it.
+   * @param users The recipients Init() would write.
+   * @return The entries' absolute paths.
+   */
+  virtual auto entriesInitWouldWiden(const QString &dir,
+                                     const QList<UserInfo> &users)
+      -> QStringList {
+    Q_UNUSED(dir)
+    Q_UNUSED(users)
+    return {};
+  }
+  /**
+   * @brief Entries already in the place a `pass mv` or `pass cp` of @p src
+   *        to @p dest re-encrypts (the whole destination folder) that would
+   *        gain a reader they do not have. What is moved or copied itself is
+   *        the user's own and not counted. None by default.
+   * @param src The entry or folder moved or copied.
+   * @param dest Where it goes.
+   * @return The entries' absolute paths.
+   */
+  virtual auto entriesMoveWouldWiden(const QString &src, const QString &dest)
+      -> QStringList {
+    Q_UNUSED(src)
+    Q_UNUSED(dest)
+    return {};
+  }
+  /**
+   * @brief The long key IDs an entry is encrypted to, as gpg lists them
+   *        without anyone's secret key (ENC_TO).
+   * @param path The entry.
+   * @return The IDs in upper case; empty when gpg could not tell.
+   */
+  auto entryReaders(const QString &path) -> QStringList;
+  /**
    * @brief The entry whose insert is reporting now: set while
    * finishedInsert() or insertFailed() goes out, empty otherwise.
    *

@@ -10,6 +10,8 @@
 
 #include "nativegrep.h"
 #include "pass.h"
+#include <QHash>
+#include <optional>
 
 class GpgIdSigner;
 #include <QQueue>
@@ -165,6 +167,21 @@ class RealPass : public Pass {
    * @return Their lines, together.
    */
   auto listLinesUnder(const QString &dir, const QString &except) -> QStringList;
+  /**
+   * @brief Whether pass re-encrypting @p entry to @p target would hand it to
+   *        someone who cannot read it now, less whom the change from
+   *        @p before to @p target adds.
+   * @param entry The entry.
+   * @param target The list pass would encrypt it to.
+   * @param before The list that applied to it until now.
+   * @param probes Probes of lists made so far, by their joined lines.
+   * @return true when it would gain such a reader, or the target list
+   *         cannot be probed.
+   */
+  auto entryWouldGain(const QString &entry, const QStringList &target,
+                      const QStringList &before,
+                      QHash<QString, std::optional<QSet<QString>>> &probes)
+      -> bool;
 
   /**
    * @brief Refuse to have pass encrypt @p file when the walk to its list
@@ -518,6 +535,10 @@ public:
    *        file.
    */
   void Remove(QString file, bool isDir) override;
+  auto entriesInitWouldWiden(const QString &dir, const QList<UserInfo> &users)
+      -> QStringList override;
+  auto entriesMoveWouldWiden(const QString &src, const QString &dest)
+      -> QStringList override;
   /**
    * @brief Initialize password store.
    * @param path Store root path.

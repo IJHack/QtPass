@@ -110,6 +110,7 @@ private slots:
   void aListWithAGoneKeyStillTicksOnlyWhatEachLineReaches();
   void perLineProbesTakeAddressesFirstAndKeepTheRest();
   void aFingerprintHeldByTwoKeysIsKeptAsWritten();
+  void okAsksBeforeAPassRunGivesEntriesNewReaders();
   void aLineNamingASubkeyOrAnotherUidTicksItsKey();
   void unusualLinesPastTheLookupCapAreListedUnticked();
   void recipientByShortOrLongIdIsNotListedAsNotFound();
@@ -596,6 +597,63 @@ void tst_usersdialog::aFingerprintHeldByTwoKeysIsKeptAsWritten() {
   QVERIFY2(dialog.findChild<QLabel *>(QStringLiteral("heldTwiceWarning")) !=
                nullptr,
            "the dialog says which key is held twice");
+}
+
+/**
+ * @brief With the pass backend, OK asks before `pass init` re-encrypts an
+ *        entry that would gain a reader it does not have: No keeps the
+ *        dialog open and runs nothing, Yes saves (scan finding
+ *        ANT-2026-SEN4VBBB).
+ */
+void tst_usersdialog::okAsksBeforeAPassRunGivesEntriesNewReaders() {
+  class WideningPass : public RecordingPass {
+  public:
+    using RecordingPass::RecordingPass;
+    auto entriesInitWouldWiden(const QString &, const QList<UserInfo> &)
+        -> QStringList override {
+      return {planted};
+    }
+    QString planted;
+  };
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+  gpgId.write("31850CF72D9CDDE9\n");
+  gpgId.close();
+  AppSettings s = m_settings;
+  s.passStore = store.path() + QLatin1Char('/');
+  s.passSigningKey.clear();
+  WideningPass pass(s);
+  pass.planted = QDir(store.path()).filePath(QStringLiteral("planted.gpg"));
+
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  QStringList texts;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&texts, &answer]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    texts << box->text();
+    box->button(answer)->click();
+  });
+  poker.start();
+
+  UsersDialog dialog(&pass, s, s.passStore);
+  dialog.accept();
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().contains(QStringLiteral("planted")),
+           qPrintable(texts.first()));
+  QVERIFY(pass.initCalls.isEmpty());
+  QVERIFY2(dialog.result() != QDialog::Accepted, "No keeps the dialog open");
+
+  answer = QMessageBox::Yes;
+  dialog.accept();
+  QCOMPARE(texts.size(), 2);
+  QCOMPARE(pass.initCalls.size(), 1);
 }
 
 /**
