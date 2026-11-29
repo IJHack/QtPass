@@ -730,11 +730,14 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
 }
 
 auto ImitatePass::signingKeyHeldOnce(const QString &fingerprint) -> bool {
+  // --no-options: a list-filter in gpg.conf hides key blocks from the
+  // listing, also with --with-colons, and could hide the second one.
   QString listing;
   if (Executor::executeBlocking(
           m_settings.gpgExecutable,
-          {QStringLiteral("--batch"), QStringLiteral("--with-colons"),
-           QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint},
+          {QStringLiteral("--no-options"), QStringLiteral("--batch"),
+           QStringLiteral("--with-colons"), QStringLiteral("--list-keys"),
+           QStringLiteral("--"), fingerprint},
           &listing) != 0) {
     return false;
   }
