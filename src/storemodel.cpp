@@ -390,6 +390,14 @@ auto StoreModel::performDrop(const QString &cleanedSrc,
   if (!m_pass) {
     return false;
   }
+  // The pass backend re-encrypts the whole destination folder: asked first
+  // when an entry already there would gain a reader it does not have.
+  if (const QStringList widened =
+          m_pass->entriesMoveWouldWiden(cleanedSrc, cleanedDest);
+      !widened.isEmpty() && !PlainMessageBox::askToGiveNewReaders(
+                                QApplication::activeWindow(), store, widened)) {
+    return false;
+  }
   if (action == Qt::MoveAction) {
     m_pass->Move(cleanedSrc, cleanedDest, force);
   } else if (action == Qt::CopyAction) {

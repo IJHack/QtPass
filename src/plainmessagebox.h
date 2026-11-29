@@ -51,6 +51,19 @@ auto show(QWidget *parent, QMessageBox::Icon icon, const QString &title,
 auto askYes(QWidget *parent, const QString &title, const QString &text) -> bool;
 
 /**
+ * @brief Ask whether to go on although entries would gain readers: with the
+ *        pass backend, pass re-encrypts every entry of a folder itself, so a
+ *        copy someone planted from a folder you are not on would be handed
+ *        to this folder's recipients.
+ * @param parent The parent widget.
+ * @param store The store root, for naming the entries.
+ * @param entries The entries, absolute paths.
+ * @return Whether to go on.
+ */
+auto askToGiveNewReaders(QWidget *parent, const QString &store,
+                         const QStringList &entries) -> bool;
+
+/**
  * @brief Show a warning in plain text.
  * @param parent The parent widget.
  * @param title The window title.

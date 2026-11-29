@@ -234,6 +234,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   public key" refuses to send a key that another key holds. Lost
   convenience: such a folder cannot be saved to until the key that claims
   the other's is deleted (scan finding ANT-2026-ZQIJE21W).
+- With the pass backend too, saving a folder's recipients, and moving or
+  copying into a folder, now ask before an entry there would become readable
+  by someone on its recipient list who cannot read it now, and whom the
+  change does not add: a copy someone pushed in from a folder you are not
+  on, say. pass re-encrypts every entry itself, so QtPass checks before it
+  runs and names those entries; No runs nothing, Yes lets pass go on as
+  before. Who reads an entry is judged by the recipient IDs it carries, as
+  with the native backend (scan finding ANT-2026-SEN4VBBB).
 - The Users dialog ticks only the keys a folder's list actually encrypts to.
   It ticked every key a keyring search found for the list's lines, and that
   search also finds keys that only resemble a recipient: someone whose key

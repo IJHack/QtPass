@@ -7,6 +7,8 @@
  */
 #include "plainmessagebox.h"
 #include "util.h"
+#include <QCoreApplication>
+#include <QDir>
 
 namespace {
 /// Lines and characters of a message a box shows whole.
@@ -134,4 +136,31 @@ void PlainMessageBox::warning(QWidget *parent, const QString &title,
 void PlainMessageBox::critical(QWidget *parent, const QString &title,
                                const QString &text) {
   show(parent, QMessageBox::Critical, title, text);
+}
+
+auto PlainMessageBox::askToGiveNewReaders(QWidget *parent, const QString &store,
+                                          const QStringList &entries) -> bool {
+  QStringList names;
+  for (const QString &entry : entries) {
+    names << QDir(store).relativeFilePath(entry);
+  }
+  names.sort();
+  constexpr int kMaxListed = 15;
+  QStringList listed = names.mid(0, kMaxListed);
+  if (names.size() > kMaxListed) {
+    listed << QCoreApplication::translate(
+        "PlainMessageBox", "... and %n more", nullptr,
+        static_cast<int>(names.size() - kMaxListed));
+  }
+  return askYes(
+      parent,
+      QCoreApplication::translate("PlainMessageBox",
+                                  "Give these entries new readers?"),
+      QCoreApplication::translate(
+          "PlainMessageBox",
+          "pass re-encrypts every entry here, and these would become "
+          "readable by someone on their recipient list who cannot read them "
+          "now:\n\n%1\n\nAn entry copied in from another folder can end up "
+          "here this way. Go on anyway?")
+          .arg(listed.join(QLatin1Char('\n'))));
 }

@@ -654,6 +654,35 @@ auto Pass::describeKeyLinesHeldTwice(
             "it.");
 }
 
+auto Pass::entryReaders(const QString &path) -> QStringList {
+  // As ImitatePass::getKeysFromFile(): --decrypt --list-only, capped, so
+  // data that is not encrypted goes nowhere.
+  QProcess process;
+  process.setProcessEnvironment(storeEnvironment());
+  QString status;
+  if (Executor::executeBlocking(
+          process, m_settings.gpgExecutable,
+          {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
+           QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
+           QStringLiteral("--max-output"), QStringLiteral("1"),
+           QStringLiteral("--status-fd=1"),
+           QStringLiteral("--keyid-format=long"), QStringLiteral("--"), path},
+          QString(), &status) != 0) {
+    return {};
+  }
+  static const QRegularExpression encTo(
+      QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
+  QStringList ids;
+  for (const QString &line :
+       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+    const QRegularExpressionMatch match = encTo.match(line);
+    if (match.hasMatch()) {
+      ids << match.captured(1).toUpper();
+    }
+  }
+  return ids;
+}
+
 auto Pass::encryptionReaches(const QStringList &recipients)
     -> std::optional<QStringList> {
   if (recipients.isEmpty()) {
