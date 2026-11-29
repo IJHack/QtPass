@@ -333,10 +333,35 @@ auto GpgIdSigner::verify(const QByteArray &contents,
   const QStringList fingerprints = validSigFingerprints(out);
   for (const QString &key : m_keys) {
     if (fingerprints.contains(key)) {
-      return true;
+      return heldByOneKey(fingerprints.value(0));
     }
   }
   return false;
+}
+
+auto GpgIdSigner::heldByOneKey(const QString &signingFingerprint) const
+    -> bool {
+  QString listing;
+  if (run({QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+           QStringLiteral("--list-keys"), QStringLiteral("--"),
+           signingFingerprint},
+          &listing, nullptr, QString()) != 0) {
+    qCDebug(lcQtPass) << "Refusing the signature: gpg cannot list the key"
+                      << signingFingerprint;
+    return false;
+  }
+  const QStringList lines = listing.split(QLatin1Char('\n'));
+  const auto blocks =
+      std::count_if(lines.cbegin(), lines.cend(), [](const QString &line) {
+        return line.startsWith(QLatin1String("pub:"));
+      });
+  if (blocks != 1) {
+    qCDebug(lcQtPass) << "Refusing the signature:" << blocks
+                      << "key blocks hold the signing key"
+                      << signingFingerprint;
+    return false;
+  }
+  return true;
 }
 
 auto GpgIdSigner::verifyFile(const QString &gpgIdFile,

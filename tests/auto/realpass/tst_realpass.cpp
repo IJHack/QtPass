@@ -714,7 +714,9 @@ void tst_realpass::folderWithAnUnreadableNameIsRefusedBeforePassRuns() {
     f.write(QStringLiteral(
                 "#!/bin/sh\ncat >/dev/null\n"
                 "printf '[GNUPG:] VALIDSIG %1 2026-09-19 1758200000 0 4 0 1 "
-                "10 00 %1\\n'\nexit 0\n")
+                "10 00 %1\\n'\n"
+                // and, for the key listing, the one block holding it
+                "printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'\nexit 0\n")
                 .arg(signer)
                 .toUtf8());
     f.close();
@@ -798,7 +800,9 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
     f.write(QStringLiteral(
                 "#!/bin/sh\ncat >/dev/null\n"
                 "printf '[GNUPG:] VALIDSIG %1 2026-09-19 1758200000 0 4 0 1 "
-                "10 00 %1\\n'\nexit 0\n")
+                "10 00 %1\\n'\n"
+                // and, for the key listing, the one block holding it
+                "printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'\nexit 0\n")
                 .arg(signer)
                 .toUtf8());
     f.close();

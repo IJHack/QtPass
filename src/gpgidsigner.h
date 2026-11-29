@@ -183,6 +183,22 @@ public:
   static auto validSigFingerprints(const QString &statusOutput) -> QStringList;
 
 private:
+  /**
+   * @brief Whether exactly one key block holds the key that made a
+   *        signature.
+   *
+   * gpg judges a signature by the block it picks for the signing key, and
+   * reports a revocation only for that block. Someone holding a revoked
+   * signing key's secret could bind it as a subkey of their own key: gpg
+   * could then pick their block, where it is not revoked, and call the
+   * signature good. A signing key two blocks hold is refused, as a
+   * recipient line two blocks hold is (Pass::keyLinesHeldTwice()).
+   * @param signingFingerprint The fingerprint VALIDSIG names first.
+   * @return true when gpg lists one block for it; false for none, more, or
+   *         when gpg cannot list.
+   */
+  auto heldByOneKey(const QString &signingFingerprint) const -> bool;
+
   /** @brief The gpg executable, as configured. */
   QString m_gpg;
   /**

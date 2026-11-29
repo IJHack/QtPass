@@ -203,7 +203,8 @@ class tst_imitatepass : public QObject {
         << "for a in \"$@\"; do\n"
         << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;; "
            "--verify) mode=verify;; --detach-sign) mode=sign;; "
-           "--list-secret-keys) mode=seckeys;; esac\n"
+           "--list-secret-keys) mode=seckeys;; --list-keys) mode=listkeys;; "
+           "esac\n"
         << "  [ \"$prev\" = '--output' ] && outfile=\"$a\"\n"
         << "  prev=\"$a\"\n"
         << "done\n"
@@ -213,7 +214,10 @@ class tst_imitatepass : public QObject {
            "\"$outfile\";;\n"
         << "  sign) cat >/dev/null; printf 'sig' > \"$outfile\";;\n"
         << "  seckeys) printf 'sec:u:4096:1:X:1::::::scSC:::+:\\nfpr:::::::::"
-        << kSigner << ":\\n';;\n"
+        << kSigner
+        << ":\\n';;\n"
+        // The one key block that holds the signing key (GpgIdSigner checks).
+        << "  listkeys) printf 'pub:u:4096:1:X:1:::u:::scSC:\\n';;\n"
         << "  verify) cat >/dev/null\n";
     if (!swapGpgIdTo.isEmpty()) {
       out << "    printf '" << swapGpgIdTo << "\\n' > '"
@@ -280,6 +284,9 @@ class tst_imitatepass : public QObject {
          QStringLiteral(
              "printf 'sec:u:4096:1:X:1::::::scSC:::+:\\nfpr:::::::::%1:\\n'")
              .arg(kSigner)},
+        // The one key block that holds the signing key (GpgIdSigner checks).
+        {QStringLiteral("listkeys"),
+         QStringLiteral("printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'")},
         {QStringLiteral("verify"),
          QStringLiteral("cat >/dev/null; printf '[GNUPG:] VALIDSIG %1 "
                         "2026-09-19 1758200000 0 4 0 1 10 00 %1\\n'")
@@ -293,7 +300,8 @@ class tst_imitatepass : public QObject {
         << "for a in \"$@\"; do\n"
         << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;; "
            "--verify) mode=verify;; --detach-sign) mode=sign;; "
-           "--list-secret-keys) mode=seckeys;; esac\n"
+           "--list-secret-keys) mode=seckeys;; --list-keys) mode=listkeys;; "
+           "esac\n"
         << "  [ \"$prev\" = '--output' ] && outfile=\"$a\"\n"
         << "  prev=\"$a\"; last=\"$a\"\n"
         << "done\n"
