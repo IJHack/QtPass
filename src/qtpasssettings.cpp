@@ -65,9 +65,16 @@ auto QtPassSettings::activeProfileFlag(std::optional<bool> Profile::*flag)
   return active == profiles.constEnd() ? std::nullopt : (*active).*flag;
 }
 
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
 namespace {
-/// File names compare the way the platform's file system compares them.
-#ifdef Q_OS_WIN
+/// Spellings compare without case where file systems usually ignore it
+/// (Windows, macOS). On a macOS volume that tells case apart, two folders
+/// differing only in case then count as one profile's store: the safe way
+/// round here, a signing key applied rather than dropped.
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
 constexpr auto kStoreCase = Qt::CaseInsensitive;
 #else
 constexpr auto kStoreCase = Qt::CaseSensitive;
@@ -83,6 +90,27 @@ auto comparableFolder(const QString &path) -> QString {
   const QString real = QFileInfo(path).canonicalFilePath();
   return real.isEmpty() ? QDir::cleanPath(QDir(path).absolutePath()) : real;
 }
+
+/**
+ * @brief Whether @p a and @p b are one folder: decided by the file system
+ *        when both exist (whatever case each is spelled in), else by
+ *        comparing the spellings.
+ * @param a One folder.
+ * @param b The other.
+ * @return true when they are the same folder.
+ */
+auto sameFolder(const QString &a, const QString &b) -> bool {
+#ifndef Q_OS_WIN
+  struct stat first{};
+  struct stat second{};
+  if (::stat(QFile::encodeName(a).constData(), &first) == 0 &&
+      ::stat(QFile::encodeName(b).constData(), &second) == 0) {
+    return first.st_dev == second.st_dev && first.st_ino == second.st_ino;
+  }
+#endif
+  return comparableFolder(a).compare(comparableFolder(b), kStoreCase) == 0;
+}
+
 } // namespace
 
 void QtPassSettings::takeProfileOfStore(AppSettings &settings,
@@ -103,7 +131,7 @@ void QtPassSettings::takeProfileOfStore(AppSettings &settings,
       continue;
     }
     const QString root = comparableFolder(i.value().path);
-    if (store.compare(root, kStoreCase) == 0) {
+    if (sameFolder(settings.passStore, i.value().path)) {
       if (i.key() == settings.activeProfile) {
         exact = i.key();
         break;

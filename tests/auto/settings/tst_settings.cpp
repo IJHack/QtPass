@@ -4,6 +4,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -57,6 +58,7 @@ private Q_SLOTS:
   void serializerPasswordCharsSelection();
   void facadePasswordCharsSelectionOutOfRange();
   void storeTakesItsProfile();
+  void storeTypedInAnotherCaseTakesItsProfile();
 
 private:
 };
@@ -901,6 +903,41 @@ void tst_settings::storeTakesItsProfile() {
   QtPassSettings::takeProfileOfStore(s, profiles);
   QCOMPARE(s.activeProfile, QStringLiteral("lab"));
   QVERIFY(s.passSigningKey.isEmpty());
+}
+
+/**
+ * @brief A profile's store typed in another case is still that profile's
+ *        where the file system ignores case (Windows, and most macOS
+ *        volumes): the file system decides, not the spelling. Skipped where
+ *        the file system tells case apart (scan finding ANT-2026-499FI4VU,
+ *        Henk on #2397).
+ */
+void tst_settings::storeTypedInAnotherCaseTakesItsProfile() {
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const QDir dir(root.path());
+  QVERIFY(dir.mkpath(QStringLiteral("team")));
+  if (!QFileInfo(dir.filePath(QStringLiteral("TEAM"))).isDir()) {
+    QSKIP("this file system tells case apart");
+  }
+  Profiles profiles;
+  Profile team;
+  team.path = dir.filePath(QStringLiteral("team"));
+  team.signingKey = QStringLiteral("TEAMKEY");
+  profiles.insert(QStringLiteral("team"), team);
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = dir.filePath(QStringLiteral("TEAM"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  // Inside it, typed in another case: its key.
+  QVERIFY(dir.mkpath(QStringLiteral("team/sub")));
+  s.activeProfile = QStringLiteral("lab");
+  s.passSigningKey.clear();
+  s.passStore = dir.filePath(QStringLiteral("TEAM/sub"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
 }
 
 QTEST_MAIN(tst_settings)
