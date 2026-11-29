@@ -437,6 +437,29 @@ public:
    * @return true when no command waits or runs.
    */
   [[nodiscard]] auto isIdle() const -> bool { return exec.isIdle(); }
+  /**
+   * @brief Stop the queued command that is running now
+   *        (Executor::stopRunning()); it then ends as a failed run.
+   * @return Whether one was running.
+   */
+  auto stopRunning() -> bool { return exec.stopRunning(); }
+  /**
+   * @brief Which run is going (Executor::runningSerial()).
+   * @return A number no other run had, or 0 when nothing runs.
+   */
+  [[nodiscard]] auto runningSerial() const -> quint64 {
+    return exec.runningSerial();
+  }
+  /**
+   * @brief What kind of command is running now.
+   * @return Its Enums::PROCESS, or Enums::INVALID when nothing runs.
+   */
+  [[nodiscard]] auto runningProcess() const -> Enums::PROCESS {
+    const int id = exec.runningId();
+    return id >= 0 && id < Enums::PROCESS_COUNT
+               ? static_cast<Enums::PROCESS>(id)
+               : Enums::INVALID;
+  }
 
   /**
    * @brief Whether a Git push of this backend is queued or running.

@@ -51,6 +51,20 @@
 #include <QUrl>
 #include <utility>
 
+// The output panel leaves a decrypt and a code without a label.
+auto MainWindow::runLabel(Enums::PROCESS pid) -> QString {
+  if (pid == Enums::PASS_SHOW) {
+    return QCoreApplication::translate("MainWindow", "a decrypt");
+  }
+  if (pid == Enums::PASS_OTP_GENERATE) {
+    return QStringLiteral("pass otp"); // no-tr
+  }
+  const QString label = getProcessName(pid);
+  return label.isEmpty()
+             ? QCoreApplication::translate("MainWindow", "a command")
+             : label;
+}
+
 /**
  * @brief MainWindow::MainWindow handles all of the main functionality and also
  * the main window.
@@ -159,6 +173,16 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_uiWatchdog.setInterval(UiWatchdogMs);
   connect(&m_uiWatchdog, &QTimer::timeout, this, [this]() {
     showStatusMessage(tr("Operation timed out; re-enabling interface."));
+    // What still runs can be stopped: a store entry built to keep gpg busy
+    // holds up everything queued behind it. No timer stops it by itself, as
+    // a decrypt may be waiting for a passphrase.
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && !pass->isIdle()) {
+      m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                   .arg(runLabel(pass->runningProcess())));
+      m_stopButton->show();
+      m_stopPoll.start();
+    }
     // Drop any in-flight OTP request so a late finishedShow cannot be mistaken
     // for the answer to it.
     cancelOtpRequest();
@@ -347,6 +371,64 @@ void MainWindow::initStatusBar() {
                      .scaledToHeight(statusBar()->height());
   auto *logoApp = new QLabel(statusBar());
   logoApp->setPixmap(logo);
+  m_stopButton = new QPushButton(tr("Stop"), statusBar());
+  m_stopButton->setObjectName(QStringLiteral("stopButton"));
+  m_stopButton->setToolTip(
+      tr("Stop the gpg, git or pass run that is still going"));
+  m_stopButton->hide();
+  connect(m_stopButton, &QPushButton::clicked, this, [this]() {
+    Pass *pass = QtPassSettings::getPass();
+    if (pass == nullptr || pass->isIdle()) {
+      m_stopButton->hide();
+      m_stopPoll.stop();
+      return;
+    }
+    const Enums::PROCESS pid = pass->runningProcess();
+    const quint64 run = pass->runningSerial();
+    const QString label = runLabel(pid);
+    // A decrypt or a search changes nothing. Anything else may be half done
+    // when stopped: some entries re-encrypted and others not, a Git step cut
+    // off with its lock left behind.
+    const bool writes = pid != Enums::PASS_SHOW && pid != Enums::PASS_GREP;
+    if (writes) {
+      const auto answer = QMessageBox::question(
+          this, tr("Stop %1?").arg(label),
+          tr("%1 has not finished. Stopping it can leave its change half "
+             "done: some entries re-encrypted and others not, or a Git step "
+             "cut off, after which Git may refuse to run until "
+             ".git/index.lock is removed.\n\nStop it anyway?")
+              .arg(label),
+          QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+      // The queue may have moved on while the question was open: stop
+      // nothing but what was asked about.
+      if (answer != QMessageBox::Yes || pass->runningSerial() != run) {
+        return;
+      }
+    }
+    m_stopButton->hide();
+    m_stopPoll.stop();
+    if (pass->stopRunning()) {
+      showStatusMessage(
+          writes ? tr("Stopped %1 before it finished; the store may be "
+                      "partly changed.")
+                       .arg(label)
+                 : tr("Stopped %1.").arg(label));
+    }
+  });
+  // Nothing left to stop once the queue is empty.
+  m_stopPoll.setInterval(500);
+  connect(&m_stopPoll, &QTimer::timeout, this, [this]() {
+    Pass *pass = QtPassSettings::getPass();
+    if (pass == nullptr || pass->isIdle()) {
+      m_stopButton->hide();
+      m_stopPoll.stop();
+      return;
+    }
+    // The button names what it stops, also once the queue moved on.
+    m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                 .arg(runLabel(pass->runningProcess())));
+  });
+  statusBar()->addPermanentWidget(m_stopButton);
   statusBar()->addPermanentWidget(logoApp);
 }
 

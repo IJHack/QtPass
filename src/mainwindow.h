@@ -31,6 +31,7 @@ class MainWindow;
 }
 
 class QDockWidget;
+class QPushButton;
 class QTextEdit;
 class QToolButton;
 class QTreeWidgetItem;
@@ -52,6 +53,8 @@ class TrayIcon;
  */
 class MainWindow : public QMainWindow {
   Q_OBJECT
+
+  friend class tst_mainwindow;
 
 public:
   /**
@@ -397,6 +400,11 @@ private:
   // Re-enables the UI if a backend operation disables it but never reports
   // completion (see setUiElementsEnabled).
   QTimer m_uiWatchdog;
+  /// Shown in the status bar once the watchdog fired while a run still
+  /// goes: stops it (Pass::stopRunning()).
+  QPushButton *m_stopButton = nullptr;
+  /// Hides m_stopButton once the backend is idle.
+  QTimer m_stopPoll;
   static constexpr int UiWatchdogMs = 30000;
   // QPointer so it auto-clears if the keygen dialog is destroyed (e.g. the user
   // closes it) while an async gpg --gen-key is still running; a raw pointer
@@ -452,6 +460,14 @@ private:
 
   static auto getProcessName(Enums::PROCESS pid) -> QString;
   static auto isSensitiveProcess(Enums::PROCESS pid) -> bool;
+  /**
+   * @brief What the Stop button calls a run.
+   * @param pid The kind of command that runs.
+   * @return Its command line label ("git pull", "pass init"); "a decrypt" for
+   *         a decrypt and "pass otp" for a code; "a command" when the kind
+   *         is unknown.
+   */
+  static auto runLabel(Enums::PROCESS pid) -> QString;
 };
 
 #endif // SRC_MAINWINDOW_H_

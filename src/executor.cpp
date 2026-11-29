@@ -3,6 +3,7 @@
 #include "executor.h"
 #include <QCoreApplication>
 #include <QDir>
+#include <QTimer>
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include <QTextCodec>
 #endif
@@ -10,6 +11,9 @@
 #include <QStringDecoder>
 #endif
 #include <utility>
+#ifdef Q_OS_UNIX
+#include <csignal>
+#endif
 
 #ifdef QT_DEBUG
 #include "debughelper.h"
@@ -151,6 +155,7 @@ void Executor::executeNext() {
   }
 
   running = true;
+  ++m_runSerial;
   if (!i.workingDir.isEmpty()) {
     m_process.setWorkingDirectory(i.workingDir);
   }
@@ -410,6 +415,55 @@ auto Executor::environment() const -> QProcessEnvironment {
  *
  * @return  id of the cancelled process or -1 on error
  */
+auto Executor::stopRunning() -> bool {
+  if (!running || m_process.state() == QProcess::NotRunning) {
+    return false;
+  }
+  const qint64 pid = m_process.processId();
+  const quint64 run = m_runSerial;
+  // Reported as stopped whatever it exits with (finished()): a command that
+  // exits 0 on SIGTERM did not do its work.
+  m_stoppedRun = run;
+  // With Qt 6.7 or newer each command runs in a session of its own
+  // (detachFromTerminal()), so its children go with it.
+  const auto signalSession = [pid](int signal) {
+#if defined(Q_OS_UNIX) && QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+    if (pid > 0) {
+      ::kill(-static_cast<pid_t>(pid), signal);
+    }
+#else
+    Q_UNUSED(signal);
+#endif
+  };
+  // Not blocking: finished() comes through the event loop as for any run,
+  // and the queue moves on from there.
+#ifdef Q_OS_UNIX
+  signalSession(SIGTERM);
+#endif
+  m_process.terminate();
+  QTimer::singleShot(1000, this, [this, pid, run, signalSession]() {
+    const bool stillThisRun =
+        running && m_runSerial == run && m_process.processId() == pid;
+#ifdef Q_OS_UNIX
+    // Also once the leader is gone: a child that ignored SIGTERM goes on in
+    // the old session while the queue has moved on. Not when the pid came
+    // back as the next run's own (and so its session's) id. That a pid is
+    // taken within the second by some other process that leads a group of
+    // its own is not ruled out: unlikely, and the price of reaching the
+    // child.
+    const bool pidReused =
+        !stillThisRun && running && m_process.processId() == pid;
+    if (!pidReused) {
+      signalSession(SIGKILL);
+    }
+#endif
+    if (stillThisRun) {
+      m_process.kill();
+    }
+  });
+  return true;
+}
+
 auto Executor::cancelNext() -> int {
   if (running || m_execQueue.isEmpty()) {
     return -1; // Return -1 to indicate no process was cancelled
@@ -426,7 +480,20 @@ auto Executor::cancelNext() -> int {
 void Executor::finished(int exitCode, QProcess::ExitStatus exitStatus) {
   execQueueItem i = m_execQueue.dequeue();
   running = false;
-  if (exitStatus == QProcess::NormalExit) {
+  const bool stopped = m_stoppedRun != 0 && m_stoppedRun == m_runSerial;
+  m_stoppedRun = 0;
+  if (stopped) {
+    // A stopped run failed, also when it exited 0 on SIGTERM.
+    QString output;
+    if (i.readStdout) {
+      output = decodeAssumingUtf8(m_process.readAllStandardOutput());
+    }
+    QString err = decodeAssumingUtf8(m_process.readAllStandardError());
+    if (err.trimmed().isEmpty()) {
+      err = tr("%1 was stopped").arg(i.app);
+    }
+    emit error(i.id, -1, output, err);
+  } else if (exitStatus == QProcess::NormalExit) {
     QString output;
     QString err;
     if (i.readStdout) {

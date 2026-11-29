@@ -65,6 +65,12 @@ class Executor : public QObject {
   /// error()s of failed starts posted but not delivered yet; nothing new
   /// starts while there is one (executeNext()).
   int m_pendingErrors = 0;
+  /// Counts the commands started, so a run can be told from the next one of
+  /// the same kind (runningSerial()).
+  quint64 m_runSerial = 0;
+  /// The run stopRunning() was called for, 0 for none: it ends as a failure
+  /// whatever it exits with.
+  quint64 m_stoppedRun = 0;
   void executeNext();
   void startProcess(const QString &app, const QStringList &args);
   static void startProcessBlocking(QProcess &internal, const QString &app,
@@ -227,6 +233,35 @@ public:
    * @return The id of the cancelled command, or -1 if the queue was empty.
    */
   auto cancelNext() -> int;
+
+  /**
+   * @brief Stop the command that is running, if any: terminate it (its
+   *        whole session on Unix with Qt 6.7 or newer), and kill it if it is
+   *        still running a second later. It then ends as a failed run, and
+   *        the queue moves on.
+   *
+   * Nothing else limits a queued command: a store entry crafted to keep gpg
+   * busy for minutes held up every later show, save and Git step, while a
+   * decrypt that waits for a passphrase must not be cut off by a timer.
+   * @return Whether a command was running.
+   */
+  auto stopRunning() -> bool;
+
+  /**
+   * @brief Which run is going: a number no other run of this executor had.
+   * @return It, or 0 when nothing runs.
+   */
+  [[nodiscard]] auto runningSerial() const -> quint64 {
+    return running ? m_runSerial : 0;
+  }
+
+  /**
+   * @brief The id of the command that is running.
+   * @return The id given to execute(), or -1 when nothing runs.
+   */
+  [[nodiscard]] auto runningId() const -> int {
+    return running && !m_execQueue.isEmpty() ? m_execQueue.head().id : -1;
+  }
 
   /**
    * @brief Whether nothing is queued or running.
