@@ -2,9 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QApplication>
 #include <QClipboard>
+#include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QProcess>
 #include <QPushButton>
 #include <QScopeGuard>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QTimer>
 #include <QtTest>
 
 #include "../../../src/importkeydialog.h"
@@ -18,6 +23,7 @@ private Q_SLOTS:
   void parseGpgImportOutputPrefersStatusOverHumanLine();
   void parseGpgImportOutputPrefersImportOkOverImported();
   void initialKeyIdEmpty();
+  void aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone();
   void importButtonStartsDisabled();
   void parseGpgImportOutputMixedCaseFingerprint();
   void parseGpgImportOutputMultiDigitReasonCode();
@@ -343,6 +349,233 @@ void tst_importkeydialog::pasteButtonSetsTextFromClipboard() {
   pasteButton->click();
 
   QCOMPARE(edit->toPlainText(), payload);
+}
+
+namespace {
+/**
+ * @brief A new public key with one certification by an unknown key whose
+ *        hashed "revocable" subpacket (type 7) lacks its content byte,
+ *        armored. gpg imports such a block with exit 2 and keeps the
+ *        signature.
+ * @param gpg The gpg to make the key with, in a scratch home of its own.
+ * @return The armored block; empty when gpg failed.
+ */
+auto keyWithABrokenCertification(const QString &gpg) -> QString {
+  QTemporaryDir home;
+  if (!home.isValid()) {
+    return {};
+  }
+  const auto run = [&gpg, &home](const QStringList &args, QByteArray *out) {
+    QProcess p;
+    p.start(gpg, QStringList{QStringLiteral("--homedir"), home.path(),
+                             QStringLiteral("--batch")} +
+                     args);
+    if (!p.waitForFinished(60000) || p.exitCode() != 0) {
+      return false;
+    }
+    if (out != nullptr) {
+      *out = p.readAllStandardOutput();
+    }
+    return true;
+  };
+  QByteArray key;
+  const bool made =
+      run({QStringLiteral("--pinentry-mode"), QStringLiteral("loopback"),
+           QStringLiteral("--passphrase="), QStringLiteral("--quick-gen-key"),
+           QStringLiteral("Victim <victim@example.invalid>"),
+           QStringLiteral("ed25519"), QStringLiteral("default"),
+           QStringLiteral("never")},
+          nullptr) &&
+      run({QStringLiteral("--export")}, &key);
+  {
+    QProcess kill;
+    kill.start(QStringLiteral("gpgconf"),
+               {QStringLiteral("--homedir"), home.path(),
+                QStringLiteral("--kill"), QStringLiteral("all")});
+    kill.waitForFinished(5000);
+  }
+  if (!made || key.isEmpty()) {
+    return {};
+  }
+  // A v4 certification (0x10) by EdDSA over SHA-256: hashed subpackets
+  // "revocable" with no content byte and a creation time, unhashed an
+  // issuer ID nobody holds, then two dummy MPIs.
+  QByteArray sig;
+  sig.append(char(4)).append(char(0x10)).append(char(22)).append(char(8));
+  const QByteArray hashed = QByteArray::fromHex("0107"
+                                                "05026553f100");
+  const QByteArray unhashed = QByteArray::fromHex("09101122334455667788");
+  sig.append(char(0)).append(char(hashed.size())).append(hashed);
+  sig.append(char(0)).append(char(unhashed.size())).append(unhashed);
+  sig.append(QByteArray::fromHex("1234"));
+  for (int i = 0; i < 2; ++i) {
+    sig.append(QByteArray::fromHex("0100")).append(QByteArray(32, '\x01'));
+  }
+  // Insert it after the user ID packet (tag 13). gpg writes old-format
+  // packet headers for most packets and new-format ones for some.
+  QByteArray out;
+  int pos = 0;
+  bool placed = false;
+  while (pos < key.size()) {
+    const int start = pos;
+    const auto header = static_cast<unsigned char>(key.at(pos++));
+    if ((header & 0x80) == 0) {
+      return {};
+    }
+    const auto byteAt = [&key](int at) {
+      return static_cast<unsigned char>(key.at(at));
+    };
+    int tag = 0;
+    int length = 0;
+    if ((header & 0x40) != 0) {
+      tag = header & 0x3f;
+      const auto first = byteAt(pos);
+      if (first < 192) {
+        length = first;
+        pos += 1;
+      } else if (first < 224) {
+        length = ((first - 192) << 8) + byteAt(pos + 1) + 192;
+        pos += 2;
+      } else {
+        return {};
+      }
+    } else {
+      tag = (header >> 2) & 0x0f;
+      switch (header & 0x03) {
+      case 0:
+        length = byteAt(pos);
+        pos += 1;
+        break;
+      case 1:
+        length = (byteAt(pos) << 8) | byteAt(pos + 1);
+        pos += 2;
+        break;
+      default:
+        return {};
+      }
+    }
+    pos += length;
+    out.append(key.mid(start, pos - start));
+    if (tag == 13 && !placed) {
+      out.append(char(0xc2)).append(char(sig.size())).append(sig);
+      placed = true;
+    }
+  }
+  if (!placed) {
+    return {};
+  }
+  // The armor: base64 in lines of 64, and the CRC-24 checksum.
+  quint32 crc = 0xB704CE;
+  for (const char c : std::as_const(out)) {
+    crc ^= static_cast<quint32>(static_cast<unsigned char>(c)) << 16;
+    for (int i = 0; i < 8; ++i) {
+      crc <<= 1;
+      if ((crc & 0x1000000) != 0) {
+        crc ^= 0x1864CFB;
+      }
+    }
+  }
+  crc &= 0xFFFFFF;
+  QByteArray crcBytes;
+  crcBytes.append(char(crc >> 16))
+      .append(char((crc >> 8) & 0xff))
+      .append(char(crc & 0xff));
+  const QString body = QString::fromLatin1(out.toBase64());
+  QString armored = QStringLiteral("-----BEGIN PGP PUBLIC KEY BLOCK-----\n\n");
+  for (int i = 0; i < body.size(); i += 64) {
+    armored += body.mid(i, 64) + QLatin1Char('\n');
+  }
+  armored += QLatin1Char('=') + QString::fromLatin1(crcBytes.toBase64()) +
+             QStringLiteral("\n-----END PGP PUBLIC KEY BLOCK-----\n");
+  return armored;
+}
+} // namespace
+
+/**
+ * @brief A key block with a certification gpg cannot parse (a "revocable"
+ *        subpacket without its content byte) is refused before anything
+ *        reaches the keyring: gpg --import merges such a signature, exits 2,
+ *        and every later gpg run that reads the key then exits 2 as well.
+ *        With real gpg, in an empty GnuPG home (scan finding
+ *        ANT-2026-T7LG2V4L).
+ */
+void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
+#ifdef Q_OS_WIN
+  QSKIP("drives a real gpg with a scratch GnuPG home");
+#endif
+  const QString gpg = QStandardPaths::findExecutable(QStringLiteral("gpg"));
+  if (gpg.isEmpty()) {
+    QSKIP("gpg is not installed");
+  }
+  // The victim's own public key, with one certification by an unknown key
+  // whose hashed revocable subpacket is one byte short; built here, as a
+  // key block in the source looks like a token to secret scanners.
+  const QString block = keyWithABrokenCertification(gpg);
+  QVERIFY2(!block.isEmpty(), "gpg could not make the test key");
+  QTemporaryDir home;
+  QVERIFY(home.isValid());
+  const QByteArray was = qgetenv("GNUPGHOME");
+  const bool had = qEnvironmentVariableIsSet("GNUPGHOME");
+  qputenv("GNUPGHOME", home.path().toLocal8Bit());
+  // gpg's own words, untranslated, to tell its refusal from another error.
+  const QByteArray wasLang = qgetenv("LC_ALL");
+  const bool hadLang = qEnvironmentVariableIsSet("LC_ALL");
+  qputenv("LC_ALL", "C");
+  const auto restoreLang = qScopeGuard([&wasLang, hadLang] {
+    if (hadLang) {
+      qputenv("LC_ALL", wasLang);
+    } else {
+      qunsetenv("LC_ALL");
+    }
+  });
+  const auto restore = qScopeGuard([&was, had, &home] {
+    QProcess kill;
+    kill.start(QStringLiteral("gpgconf"),
+               {QStringLiteral("--homedir"), home.path(),
+                QStringLiteral("--kill"), QStringLiteral("all")});
+    kill.waitForFinished(5000);
+    if (had) {
+      qputenv("GNUPGHOME", was);
+    } else {
+      qunsetenv("GNUPGHOME");
+    }
+  });
+
+  ImportKeyDialog dialog(gpg);
+  int warnings = 0;
+  QString warned;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&warnings, &warned]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box != nullptr) {
+      ++warnings;
+      warned = box->text();
+      box->close();
+    }
+  });
+  poker.start();
+  auto *edit =
+      dialog.findChild<QPlainTextEdit *>(QStringLiteral("inputTextEdit"));
+  QVERIFY(edit != nullptr);
+  edit->setPlainText(block);
+  QVERIFY(QMetaObject::invokeMethod(&dialog, "on_importButton_clicked",
+                                    Qt::DirectConnection));
+  QCOMPARE(warnings, 1);
+  // The dry run refused the packet, not another error.
+  QVERIFY2(warned.contains(QStringLiteral("could not read this key cleanly")) &&
+               warned.contains(QStringLiteral("subpacket of type 7 too short")),
+           qPrintable(warned));
+  QVERIFY(dialog.importedKeyId().isEmpty());
+
+  QProcess list;
+  list.start(gpg, {QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+                   QStringLiteral("--list-keys")});
+  QVERIFY(list.waitForFinished(30000));
+  QCOMPARE(list.exitCode(), 0);
+  QVERIFY2(!QString::fromUtf8(list.readAllStandardOutput())
+                .contains(QStringLiteral("pub:")),
+           "no key was imported");
 }
 
 QTEST_MAIN(tst_importkeydialog)
