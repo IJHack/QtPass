@@ -135,6 +135,10 @@ void Pass::beforeExecute(PROCESS /*id*/) {}
  */
 void Pass::init(const AppSettings &settings) {
   m_settings = settings;
+  // A key exported for pass counts when none is set here: pass checks the
+  // list against it, and so do QtPass's own checks. Dropping it turned every
+  // check off.
+  m_settings.passSigningKey = signingKeyOrExported(m_settings.passSigningKey);
 #ifdef __APPLE__
   // If it exists, prepend gpgtools to PATH
   if (QFile(QStringLiteral("/usr/local/MacGPG2/bin")).exists())
@@ -1573,4 +1577,14 @@ auto Pass::gpgBlocking(const QStringList &args, QString *out,
              ? Executor::executeBlocking(env, m_settings.gpgExecutable, args,
                                          out)
              : Executor::executeBlocking(m_settings.gpgExecutable, args, out);
+}
+
+auto Pass::signingKeyOrExported(const QString &passSigningKey) -> QString {
+  const QString own = passSigningKey.trimmed();
+  if (!own.isEmpty()) {
+    return own;
+  }
+  return QProcessEnvironment::systemEnvironment()
+      .value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY"))
+      .trimmed();
 }

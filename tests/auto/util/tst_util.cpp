@@ -7,6 +7,7 @@
 #include <QList>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -232,6 +233,7 @@ private Q_SLOTS:
   void gpgHomeMissingFallsBackAndWarns();
   void gpgHomeClearedRestoresInheritedValue();
   void updateEnvSetsExpectedVars();
+  void updateEnvKeepsAnExportedSigningKey();
   void updateEnvEmptyCustomCharsetFallsBackToAllChars();
   void updateEnvWslenvContainsRequiredVars();
   void gpgOptsCarryTheOutputLimitAfterTheUsersOwn();
@@ -3703,6 +3705,48 @@ void tst_util::joinPathTakesAColonNameForAName() {
            QStringLiteral("/abs/x"));
   QVERIFY(!Util::isAbsoluteFsPath(QStringLiteral(":team/.gpg-id")));
   QVERIFY(Util::isAbsoluteFsPath(QDir::rootPath()));
+}
+
+/**
+ * @brief With no signing key set, the one exported for pass counts: it
+ *        stays in the environment pass runs in, and the setting wins when
+ *        set (scan finding ANT-2026-3RLKFIL7).
+ */
+void tst_util::updateEnvKeepsAnExportedSigningKey() {
+  const QByteArray was = qgetenv("PASSWORD_STORE_SIGNING_KEY");
+  const bool had = qEnvironmentVariableIsSet("PASSWORD_STORE_SIGNING_KEY");
+  const auto restore = qScopeGuard([was, had] {
+    if (had) {
+      qputenv("PASSWORD_STORE_SIGNING_KEY", was);
+    } else {
+      qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+    }
+  });
+  qputenv("PASSWORD_STORE_SIGNING_KEY", " EXPORTEDKEY ");
+  QCOMPARE(Pass::signingKeyOrExported(QStringLiteral("OWNKEY")),
+           QStringLiteral("OWNKEY"));
+  QCOMPARE(Pass::signingKeyOrExported(QStringLiteral(" ")),
+           QStringLiteral("EXPORTEDKEY"));
+
+  TestPass pass;
+  QTemporaryDir tmpDir;
+  QVERIFY(tmpDir.isValid());
+  PassStoreGuard storeGuard(QtPassSettings::getPassStore());
+  QtPassSettings::setPassStore(tmpDir.path());
+  AppSettings s = QtPassSettings::load();
+  s.passSigningKey.clear();
+  pass.init(s);
+  QCOMPARE(
+      pass.environment().value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY")),
+      QStringLiteral("EXPORTEDKEY"));
+  s.passSigningKey = QStringLiteral("OWNKEY");
+  pass.init(s);
+  QCOMPARE(
+      pass.environment().value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY")),
+      QStringLiteral("OWNKEY"));
+
+  qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+  QVERIFY(Pass::signingKeyOrExported(QString()).isEmpty());
 }
 
 QTEST_MAIN(tst_util)
