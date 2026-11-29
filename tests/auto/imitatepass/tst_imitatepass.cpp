@@ -144,6 +144,7 @@ private Q_SLOTS:
   void reencryptChecksReadersInAnyLanguage();
   void reencryptTakesARotatedSubkeyForTheSameReader();
   void editNamesWhomTheListWouldAdd();
+  void editQuestionAsksTheKeyringTheSaveUses();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -973,6 +974,70 @@ void tst_imitatepass::editNamesWhomTheListWouldAdd() {
            QStringList());
   QCOMPARE(
       pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/blank")).size(), 1);
+#endif
+}
+
+/**
+ * @brief The edit question asks the keyring the save encrypts with: Insert()
+ *        runs gpg through the executor, whose environment carries a
+ *        configured GnuPG home, so the question's probe and listings run
+ *        there too (Henk and the maintainer on #2393).
+ */
+void tst_imitatepass::editQuestionAsksTheKeyringTheSaveUses() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QDir store(storeDir.path());
+  const QString homeLog = store.filePath(QStringLiteral("homes"));
+  const QString home = store.filePath(QStringLiteral("gnupg"));
+  QVERIFY(QDir().mkpath(home));
+  // Logs the GNUPGHOME of each call, then behaves like writeListingGpg().
+  const QString gpg = store.filePath(QStringLiteral("home-gpg.sh"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\necho \"$GNUPGHOME\" >> '") +
+            homeLog.toUtf8() +
+            "'\n"
+            "out=''; recips=''; prev=''; last=''\n"
+            "for x in \"$@\"; do\n"
+            "  [ \"$prev\" = '--output' ] && out=\"$x\"\n"
+            "  [ \"$prev\" = '-r' ] && recips=\"$recips $x\"\n"
+            "  prev=\"$x\"; last=\"$x\"\n"
+            "done\n"
+            "case \"$*\" in\n"
+            "  *--list-keys*) ;;\n"
+            "  *--list-only*) for id in $(cat \"$last\"); do "
+            "echo \"[GNUPG:] ENC_TO $id 1 0\"; done;;\n"
+            "  *-eq*) cat >/dev/null; echo \"$recips\" > \"$out\";;\n"
+            "esac\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto write = [&store](const QString &name, const QByteArray &bytes) {
+    QFile f(store.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(write(".gpg-id", "AAAAAAAAAAAAAAAA\nBBBBBBBBBBBBBBBB\n"));
+  QVERIFY(write("entry.gpg", "AAAAAAAAAAAAAAAA\n"));
+  AppSettings settings = settingsFor(storeDir.path(), gpg);
+  settings.gpgHome = home;
+  ImitatePass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("entry")),
+           QStringList{QStringLiteral("BBBBBBBBBBBBBBBB")});
+  QFile seen(homeLog);
+  QVERIFY(seen.open(QIODevice::ReadOnly));
+  const QStringList homes = QString::fromUtf8(seen.readAll())
+                                .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+  QVERIFY(!homes.isEmpty());
+  for (const QString &h : homes) {
+    QCOMPARE(h, home);
+  }
 #endif
 }
 

@@ -1005,8 +1005,10 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   if (recipients.isEmpty()) {
     return {};
   }
-  const QSet<QString> now = probeKeys(recipients);
-  const QStringList ids = recipientIdsOf(path);
+  // In the store's environment: the save runs gpg through the executor,
+  // which carries a configured GnuPG home.
+  const QSet<QString> now = probeKeys(recipients, true);
+  const QStringList ids = recipientIdsOf(path, true);
   // A list the probe cannot read, an entry whose recipients gpg cannot list
   // (no IDs) and one encrypted with hidden recipients (only zero IDs) give
   // no answer: asked about, as the re-encryption does.
@@ -1019,9 +1021,9 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   }
   QHash<QString, QString> primaries;
   QHash<QString, QString> names;
-  QSet<QString> gaining = primaryKeysOf(now, primaries, &names);
+  QSet<QString> gaining = primaryKeysOf(now, primaries, true, &names);
   gaining.subtract(primaryKeysOf(QSet<QString>(ids.cbegin(), ids.cend()),
-                                 primaries, &names));
+                                 primaries, true, &names));
   // With each key's ID: two keys can carry the same name, and a list that
   // swapped one for the other while the question was open must not read as
   // unchanged.
@@ -1128,10 +1130,11 @@ void ImitatePass::reencryptPath(const QString &dir) {
       const QString list =
           QDir::cleanPath(Pass::getGpgIdPath(fileName, m_settings.passStore));
       if (!probed.contains(list)) {
-        const QSet<QString> current = probeKeys(gpgId);
+        // In the inherited environment, as reencryptSingleFile() runs gpg.
+        const QSet<QString> current = probeKeys(gpgId, false);
         QSet<QString> old = current;
         if (list == m_previousGpgIdFile && !m_previousRecipients.isEmpty()) {
-          old = probeKeys(m_previousRecipients);
+          old = probeKeys(m_previousRecipients, false);
           if (old.isEmpty()) {
             old = current;
           }
@@ -1157,7 +1160,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // messages, and every key by its primary, so a rotated subkey is the
     // same reader.
     const QStringList readerIds =
-        trusted ? QStringList() : recipientIdsOf(fileName);
+        trusted ? QStringList() : recipientIdsOf(fileName, false);
     // Recipients gpg could not list give no answer either: left for the
     // user, as a list the probe cannot read is.
     if (!trusted && readerIds.isEmpty()) {
@@ -1165,13 +1168,14 @@ void ImitatePass::reencryptPath(const QString &dir) {
       continue;
     }
     if (!readerIds.isEmpty()) {
-      const QSet<QString> readers = primaryKeysOf(
-          QSet<QString>(readerIds.cbegin(), readerIds.cend()), primaries);
-      const QSet<QString> nowKeys = primaryKeysOf(now, primaries);
+      const QSet<QString> readers =
+          primaryKeysOf(QSet<QString>(readerIds.cbegin(), readerIds.cend()),
+                        primaries, false);
+      const QSet<QString> nowKeys = primaryKeysOf(now, primaries, false);
       QSet<QString> gaining = nowKeys;
       gaining.subtract(readers);
       QSet<QString> added = nowKeys;
-      added.subtract(primaryKeysOf(before, primaries));
+      added.subtract(primaryKeysOf(before, primaries, false));
       gaining.subtract(added);
       // A list the probe cannot read gives no answer: left for the user.
       if (now.isEmpty() || !gaining.isEmpty()) {

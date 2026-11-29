@@ -415,50 +415,54 @@ protected:
    * @brief The key IDs a gpg encryption to @p recipients reaches: a
    *        throwaway encryption outside the store, read back.
    * @param recipients The lines of a recipient list.
+   * @param inStoreEnvironment As for gpgBlocking().
    * @return The (sub)key IDs; empty when gpg could not encrypt or did not
    *         say.
    */
-  auto probeKeys(const QStringList &recipients) -> QSet<QString>;
+  auto probeKeys(const QStringList &recipients, bool inStoreEnvironment)
+      -> QSet<QString>;
   /**
-   * @brief Whether the probe and its listings (probeKeys(),
-   *        recipientIdsOf(), primaryKeysOf()) run gpg in the store's
-   *        environment (`env`, which carries a configured GnuPG home) or in
-   *        the inherited one: each backend asks the keyring the encryption
-   *        it checks will use. The native backend encrypts in the inherited
-   *        environment.
-   * @return false here.
-   */
-  [[nodiscard]] virtual auto probesInStoreEnvironment() const -> bool {
-    return false;
-  }
-  /**
-   * @brief Run gpg blocking for the probe, in the environment
-   *        probesInStoreEnvironment() names.
+   * @brief Run gpg blocking for the probe and its listings (probeKeys(),
+   *        recipientIdsOf(), primaryKeysOf()).
+   *
+   * Each caller asks the keyring the encryption it checks will use. In the
+   * store's environment (`env`, which carries a configured GnuPG home): an
+   * Insert(), which runs through the executor, and pass. In the inherited
+   * one: the native re-encryption (reencryptSingleFile()), which runs gpg
+   * that way itself.
    * @param args The arguments.
    * @param out Receives stdout when not null.
+   * @param inStoreEnvironment Run in `env` rather than the inherited
+   *        environment.
    * @return gpg's exit code; -1 when it did not run.
    */
-  auto gpgBlocking(const QStringList &args, QString *out) -> int;
+  auto gpgBlocking(const QStringList &args, QString *out,
+                   bool inStoreEnvironment) -> int;
   /**
    * @brief The long key IDs @p file is encrypted to, from gpg's status lines
    *        (ENC_TO), which read the same in every language, unlike its
    *        messages.
    * @param file An entry or probe.
+   * @param inStoreEnvironment As for gpgBlocking().
    * @return The IDs in upper case; empty when gpg could not tell.
    */
-  auto recipientIdsOf(const QString &file) -> QStringList;
+  auto recipientIdsOf(const QString &file, bool inStoreEnvironment)
+      -> QStringList;
   /**
    * @brief Each ID's primary key fingerprint, from one listing of the
    *        keyring per run (@p primaries, filled on first use), so a key
    *        that rotated its encryption subkey is still the same reader.
    * @param ids Key or subkey IDs.
    * @param primaries The listing, ID to primary fingerprint.
+   * @param inStoreEnvironment As for gpgBlocking(); the same for every call
+   *        that shares @p primaries.
    * @param names When given, filled from that same listing with each
    *        primary fingerprint's first user ID.
    * @return The primaries; an ID the keyring does not know stays itself.
    */
   auto primaryKeysOf(const QSet<QString> &ids,
                      QHash<QString, QString> &primaries,
+                     bool inStoreEnvironment,
                      QHash<QString, QString> *names = nullptr) -> QSet<QString>;
   /**
    * @brief The whole public keyring as keyLinesHeldTwice() reads it.

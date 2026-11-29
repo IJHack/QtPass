@@ -116,14 +116,6 @@ class RealPass : public Pass {
    */
   [[nodiscard]] static auto passEntriesUnder(const QString &folder)
       -> QStringList;
-  /**
-   * @brief The probe runs in the store's environment: pass runs gpg there,
-   *        with a configured GnuPG home.
-   * @return true.
-   */
-  [[nodiscard]] auto probesInStoreEnvironment() const -> bool override {
-    return true;
-  }
 
   /// The entry the last Insert() writes, and whether it existed beforehand.
   QString m_insertTarget;
