@@ -359,6 +359,13 @@ void MainWindow::connectPassSignals(Pass *pass) {
   // The profile box comes back when the queue is done, also after the
   // watchdog released the rest of the interface early.
   connect(pass, &Pass::idle, this, &MainWindow::updateProfileBoxEnabled);
+  // The button names what it stops, also once the queue moved on.
+  connect(pass, &Pass::startingExecuteWrapper, this, [this, pass]() {
+    if (m_stopButton != nullptr && !m_stopButton->isHidden()) {
+      m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                   .arg(runLabel(pass->runningProcess())));
+    }
+  });
   // Nothing left to stop.
   connect(pass, &Pass::idle, this, [this]() {
     if (m_stopButton != nullptr) {
@@ -535,6 +542,7 @@ void MainWindow::initStatusBar() {
       return;
     }
     const Enums::PROCESS pid = pass->runningProcess();
+    const quint64 run = pass->runningSerial();
     const QString label = runLabel(pid);
     // A decrypt or a search changes nothing. Anything else may be half done
     // when stopped: some entries re-encrypted and others not, a Git step cut
@@ -551,7 +559,7 @@ void MainWindow::initStatusBar() {
           QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
       // The queue may have moved on while the question was open: stop
       // nothing but what was asked about.
-      if (answer != QMessageBox::Yes || pass->runningProcess() != pid) {
+      if (answer != QMessageBox::Yes || pass->runningSerial() != run) {
         return;
       }
     }

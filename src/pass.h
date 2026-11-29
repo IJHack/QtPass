@@ -716,6 +716,13 @@ public:
    */
   auto stopRunning() -> bool { return exec.stopRunning(); }
   /**
+   * @brief Which run is going (Executor::runningSerial()).
+   * @return A number no other run had, or 0 when nothing runs.
+   */
+  [[nodiscard]] auto runningSerial() const -> quint64 {
+    return exec.runningSerial();
+  }
+  /**
    * @brief What kind of command is running now.
    * @return Its Enums::PROCESS, or Enums::INVALID when nothing runs.
    */
