@@ -1283,6 +1283,12 @@ void tst_mainwindow::emptyingTheSearchLeavesNothingCurrent() {
  *        flags of its own falls back to (scan finding ANT-2026-VB865RAT).
  */
 void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
+  // The slot's name follows the Qt version (see mainwindow.h).
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+  const char *const kProfileSlot = "on_profileBox_currentIndexChanged";
+#else
+  const char *const kProfileSlot = "on_profileBox_currentTextChanged";
+#endif
   QTemporaryDir other;
   QVERIFY(other.isValid());
   QHash<QString, QHash<QString, QString>> profiles;
@@ -1316,8 +1322,7 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
     QtPassSettings::save(s);
   });
 
-  QVERIFY(QMetaObject::invokeMethod(m_window.data(),
-                                    "on_profileBox_currentTextChanged",
+  QVERIFY(QMetaObject::invokeMethod(m_window.data(), kProfileSlot,
                                     Q_ARG(QString, QStringLiteral("team"))));
   QCOMPARE(QtPassSettings::load().activeProfile, QStringLiteral("team"));
   const AppSettings inTeam = QtPassSettings::loadEffective();
@@ -1327,8 +1332,7 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
   QVERIFY2(!page.useGit && !page.autoPush && !page.autoPull,
            "the Git page keeps its own values while team is active");
 
-  QVERIFY(QMetaObject::invokeMethod(m_window.data(),
-                                    "on_profileBox_currentTextChanged",
+  QVERIFY(QMetaObject::invokeMethod(m_window.data(), kProfileSlot,
                                     Q_ARG(QString, QStringLiteral("private"))));
   const AppSettings back = QtPassSettings::loadEffective();
   QVERIFY2(!back.useGit && !back.autoPush && !back.autoPull,
