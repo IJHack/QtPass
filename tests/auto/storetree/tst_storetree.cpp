@@ -434,8 +434,11 @@ void tst_storetree::aFolderCollapsedDuringAReloadStaysWatched() {
   view.collapse(tree.indexFor(m_store + QStringLiteral("/folder")));
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
   view.expand(tree.indexFor(m_store + QStringLiteral("/folder")));
+  // The entry must come by a reload, not by a listing still under way.
   QTest::qWait(500);
+  const QFileSystemModel *listed = &tree.fileSystem();
   makeEntry(QStringLiteral("folder/later.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
   QVERIFY(
       waitFor(tree, m_store + QStringLiteral("/folder/later.gpg")).isValid());
 }
@@ -462,8 +465,11 @@ void tst_storetree::aStoreShownAgainIsListedAfresh() {
   view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
   QVERIFY(waitFor(tree, m_store + QStringLiteral("/folder/meanwhile.gpg"))
               .isValid());
+  // The entry must come by a reload, not by a listing still under way.
   QTest::qWait(500);
+  const QFileSystemModel *listed = &tree.fileSystem();
   makeEntry(QStringLiteral("folder/back.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
   QVERIFY(
       waitFor(tree, m_store + QStringLiteral("/folder/back.gpg")).isValid());
 }
