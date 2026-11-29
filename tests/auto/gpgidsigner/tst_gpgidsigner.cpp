@@ -486,6 +486,8 @@ void tst_gpgidsigner::verifyRefusesASigningKeyTwoBlocksHold() {
   const Call listed = gpg.calls.last();
   QVERIFY(listed.args.contains(QStringLiteral("--list-keys")));
   QCOMPARE(listed.args.last(), kFpr);
+  // Without gpg.conf: a list-filter there could hide the second block.
+  QCOMPARE(listed.args.first(), QStringLiteral("--no-options"));
 
   gpg.listing +=
       QStringLiteral("pub:u:255:22:FEDCBA0987654321:1:::u:::scESC:\n");

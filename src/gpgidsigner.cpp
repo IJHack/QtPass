@@ -341,10 +341,12 @@ auto GpgIdSigner::verify(const QByteArray &contents,
 
 auto GpgIdSigner::heldByOneKey(const QString &signingFingerprint) const
     -> bool {
+  // --no-options: a list-filter in gpg.conf hides key blocks from the
+  // listing, also with --with-colons, and could hide the second one.
   QString listing;
-  if (run({QStringLiteral("--batch"), QStringLiteral("--with-colons"),
-           QStringLiteral("--list-keys"), QStringLiteral("--"),
-           signingFingerprint},
+  if (run({QStringLiteral("--no-options"), QStringLiteral("--batch"),
+           QStringLiteral("--with-colons"), QStringLiteral("--list-keys"),
+           QStringLiteral("--"), signingFingerprint},
           &listing, nullptr, QString()) != 0) {
     qCDebug(lcQtPass) << "Refusing the signature: gpg cannot list the key"
                       << signingFingerprint;
