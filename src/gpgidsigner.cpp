@@ -345,13 +345,22 @@ auto GpgIdSigner::heldByOneKey(const QString &signingFingerprint) const
   // A list-filter in gpg.conf hides key blocks from the listing, also with
   // --with-colons, and could hide the second one: one given here replaces
   // it and selects every key. The rest of gpg.conf stays, so the keyrings
-  // listed are those the verification read.
+  // listed are those the verification read. A gpg older than 2.4 knows no
+  // --list-filter, and so none in gpg.conf either: listed without it.
+  const QStringList listArgs{
+      QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+      QStringLiteral("--list-keys"), QStringLiteral("--"), signingFingerprint};
   QString listing;
-  if (run({QStringLiteral("--batch"), QStringLiteral("--list-filter"),
-           QStringLiteral("select=key_size>0"), QStringLiteral("--with-colons"),
-           QStringLiteral("--list-keys"), QStringLiteral("--"),
-           signingFingerprint},
-          &listing, nullptr, QString()) != 0) {
+  QString listErr;
+  int rc = run(QStringList{QStringLiteral("--list-filter"),
+                           QStringLiteral("select=key_size>0")} +
+                   listArgs,
+               &listing, &listErr, QString());
+  if (rc != 0 && listErr.contains(QLatin1String("list-filter"))) {
+    listing.clear();
+    rc = run(listArgs, &listing, nullptr, QString());
+  }
+  if (rc != 0) {
     qCDebug(lcQtPass) << "Refusing the signature: gpg cannot list the key"
                       << signingFingerprint;
     return false;

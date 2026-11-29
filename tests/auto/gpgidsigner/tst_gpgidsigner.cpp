@@ -39,6 +39,9 @@ class tst_gpgidsigner : public QObject {
     std::optional<QString> verifyOut;
     /// What the signature file of the last --verify call held when gpg ran.
     QByteArray verifiedSig;
+    /// When set, a --list-keys call with --list-filter fails as a gpg older
+    /// than 2.4 does, not knowing the option.
+    bool noListFilter = false;
     /// What a --list-keys call prints: by default the one block that holds
     /// the signing key.
     QString listing =
@@ -54,6 +57,11 @@ class tst_gpgidsigner : public QObject {
               f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
         }
         if (args.contains(QStringLiteral("--list-keys"))) {
+          if (noListFilter && args.contains(QStringLiteral("--list-filter"))) {
+            if (e)
+              *e = QStringLiteral("gpg: invalid option \"--list-filter\"\n");
+            return 2;
+          }
           if (o)
             *o = listing;
           return 0;
@@ -127,6 +135,7 @@ private slots:
   void signReplacesALinkUnderTheSignatureNameAsAnEntry();
   void verifyPassesArgsAndAcceptsEitherFingerprint();
   void verifyRefusesASigningKeyTwoBlocksHold();
+  void anOlderGpgListsTheSigningKeyWithoutAFilter();
   void verifyRefusesACommitOrTagObject();
   void verifyFileHandsBackTheBytesItVerified();
   void verifyFileReadsOnlyARegularFileOfBoundedSize();
@@ -508,6 +517,26 @@ void tst_gpgidsigner::verifyRefusesASigningKeyTwoBlocksHold() {
            qPrintable(signer.refusal()));
   gpg.listing.clear();
   QVERIFY2(!signer.verify(kGpgId, sigPath()), "no block listed: refused");
+}
+
+/**
+ * @brief gpg before 2.4 does not know --list-filter (CodeRabbit on #2405):
+ *        the signing key is then listed without it, as such a gpg cannot
+ *        apply one from gpg.conf either, and a good signature still
+ *        verifies (scan finding ANT-2026-51HP7K09).
+ */
+void tst_gpgidsigner::anOlderGpgListsTheSigningKeyWithoutAFilter() {
+  FakeGpg gpg;
+  gpg.out = validSig(kFpr, kPrimary);
+  gpg.noListFilter = true;
+  const GpgIdSigner signer(QStringLiteral("gpg"), {kPrimary}, gpg.exec());
+  QVERIFY2(signer.verify(kGpgId, sigPath()), "one block, listed plainly");
+  const Call last = gpg.calls.last();
+  QVERIFY(last.args.contains(QStringLiteral("--list-keys")));
+  QVERIFY(!last.args.contains(QStringLiteral("--list-filter")));
+  gpg.listing +=
+      QStringLiteral("pub:u:255:22:FEDCBA0987654321:1:::u:::scESC:\n");
+  QVERIFY2(!signer.verify(kGpgId, sigPath()), "two blocks still refused");
 }
 
 void tst_gpgidsigner::verifyRefusesACommitOrTagObject() {
