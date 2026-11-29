@@ -190,7 +190,7 @@ private:
   QTreeView *m_view;
   /**
    * @brief Source model over the store directory, filtered to `*.gpg`;
-   *        re-rooted by setStore(), replaced by reload().
+   *        replaced by setStore() and reload().
    */
   std::unique_ptr<QFileSystemModel> m_fs;
   /**

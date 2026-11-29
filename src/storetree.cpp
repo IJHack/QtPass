@@ -27,6 +27,14 @@ StoreTree::StoreTree(QTreeView *view, QObject *parent)
   connect(&m_watcher, &QFileSystemWatcher::directoryChanged, &m_reloadTimer,
           qOverload<>(&QTimer::start));
   connect(&m_reloadTimer, &QTimer::timeout, this, &StoreTree::reload);
+  // Also when a folder is expanded: the model does not always report a
+  // listing (one it made while looking up a path, say).
+  connect(m_view, &QTreeView::expanded, this, [this](const QModelIndex &index) {
+    const QFileInfo info = m_fs->fileInfo(m_proxy.mapToSource(index));
+    if (info.isDir()) {
+      watchDir(info.absoluteFilePath());
+    }
+  });
   m_freshDeadline.setSingleShot(true);
   m_freshDeadline.setInterval(3000);
   connect(&m_freshDeadline, &QTimer::timeout, this, &StoreTree::swapInFresh);
@@ -137,12 +145,13 @@ void StoreTree::swapInFresh() {
   if (!watched.isEmpty()) {
     m_watcher.removePaths(watched);
   }
+  // The expanded folders are watched again as they are expanded below; one
+  // expanded later is watched then.
   watchDir(m_store);
   for (const QString &dir : std::as_const(expanded)) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
     if (shown.isValid()) {
       m_view->expand(shown);
-      watchDir(dir);
     }
   }
   if (!current.isEmpty()) {
@@ -170,17 +179,20 @@ void StoreTree::setStore(const QString &path) {
   if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {
     m_watcher.removePaths(watched);
   }
+  // A fresh model for every store: one that listed this store before keeps
+  // its folders cached and would show them as they were, unwatched while
+  // another store was shown.
+  if (m_proxy.sourceModel() != nullptr) {
+    m_retired = std::move(m_fs);
+    m_fs = makeModel();
+  }
   const QModelIndex rootDir = m_fs->setRootPath(path);
   m_fs->fetchMore(rootDir);
-  if (m_proxy.sourceModel() == nullptr) {
-    m_proxy.setModelAndStore(m_fs.get(), path);
-    setUpColumns();
-  } else {
-    m_proxy.setStore(path);
-  }
+  m_proxy.setModelAndStore(m_fs.get(), path);
+  setUpColumns();
   m_proxy.setFilterRegularExpression(QRegularExpression());
   m_view->setRootIndex(m_proxy.rootIndexFor(path));
-  // The root is listed already when the model knew this store before.
+  // Not left to directoryLoaded alone: the root may be listed before then.
   if (QFileInfo(path).isDir()) {
     watchDir(path);
   }

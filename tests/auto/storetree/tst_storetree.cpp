@@ -34,6 +34,8 @@ private slots:
   void theTreeFollowsChangesWithoutQtWatchingThem();
   void aBurstOfChangesIsOneReload();
   void aReloadAskedForDuringOneRunsAfterIt();
+  void aFolderCollapsedDuringAReloadStaysWatched();
+  void aStoreShownAgainIsListedAfresh();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -413,6 +415,57 @@ void tst_storetree::aReloadAskedForDuringOneRunsAfterIt() {
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != first, 10000);
   const QFileSystemModel *second = &tree.fileSystem();
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != second, 10000);
+}
+
+/**
+ * @brief A folder the new model listed but that was collapsed by the swap
+ *        is still watched: expanded later, the model does not list it again.
+ */
+void tst_storetree::aFolderCollapsedDuringAReloadStaysWatched() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/inner.gpg")).isValid());
+  QTest::qWait(500);
+  const QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  view.collapse(tree.indexFor(m_store + QStringLiteral("/folder")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  view.expand(tree.indexFor(m_store + QStringLiteral("/folder")));
+  QTest::qWait(500);
+  makeEntry(QStringLiteral("folder/later.gpg"));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/later.gpg")).isValid());
+}
+
+/**
+ * @brief A store shown again after another is listed afresh: a model that
+ *        listed it before kept its folders as they were, unwatched while
+ *        the other store was shown.
+ */
+void tst_storetree::aStoreShownAgainIsListedAfresh() {
+  const QString other = QDir(m_dir.path()).filePath(QStringLiteral("other"));
+  QVERIFY(QDir().mkpath(other));
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/inner.gpg")).isValid());
+  tree.setStore(other);
+  QTest::qWait(300);
+  makeEntry(QStringLiteral("folder/meanwhile.gpg"));
+  QTest::qWait(500);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/folder/meanwhile.gpg"))
+              .isValid());
+  QTest::qWait(500);
+  makeEntry(QStringLiteral("folder/back.gpg"));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/back.gpg")).isValid());
 }
 
 QTEST_MAIN(tst_storetree)
