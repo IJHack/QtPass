@@ -1,0 +1,9 @@
+<map id="PlainMessageBox::askToGiveNewReaders" name="PlainMessageBox::askToGiveNewReaders">
+<area shape="rect" id="Node000001" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re&#45;encrypts eve..." alt="" coords="5,5,217,50"/>
+<area shape="rect" id="Node000002" href="$namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d" title="Ask a yes/no question in plain text." alt="" coords="265,14,453,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,25,251,28,246,28,217,30"/>
+<area shape="rect" id="Node000003" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="501,14,679,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="453,25,488,28,483,28,453,30"/>
+<area shape="rect" id="Node000004" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="727,14,855,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="680,25,714,28,709,28,680,30"/>
+</map>

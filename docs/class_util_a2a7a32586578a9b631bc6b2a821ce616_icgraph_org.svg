@@ -89,19 +89,19 @@
 </a>
 </g>
 </g>
-<!-- Node39 -->
-<g id="Node000039" class="node">
-<title>Node39</title>
-<g id="a_Node000039"><a xlink:href="class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" target="_top" xlink:title="Check if a specific index should be shown.">
+<!-- Node40 -->
+<g id="Node000040" class="node">
+<title>Node40</title>
+<g id="a_Node000040"><a xlink:href="class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" target="_top" xlink:title="Check if a specific index should be shown.">
 <polygon fill="white" stroke="#666666" points="2321.25,-35.75 2198,-35.75 2198,-15 2321.25,-15 2321.25,-35.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2259.62" y="-22.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::showThis</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node39 -->
-<g id="edge53_Node000001_Node000039" class="edge">
-<title>Node1&#45;&gt;Node39</title>
-<g id="a_edge53_Node000001_Node000039"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node40 -->
+<g id="edge54_Node000001_Node000040" class="edge">
+<title>Node1&#45;&gt;Node40</title>
+<g id="a_edge54_Node000001_Node000040"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2398.91,-146.17C2365.17,-116.7 2299.64,-59.46 2272.67,-35.9"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2396.55,-148.76 2406.39,-152.7 2401.16,-143.49 2396.55,-148.76"/>
 </a>
@@ -724,8 +724,8 @@
 <g id="Node000033" class="node">
 <title>Node33</title>
 <g id="a_Node000033"><a xlink:href="class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" target="_top" xlink:title="Insert new password.">
-<polygon fill="white" stroke="#666666" points="1897,-78.75 1803.75,-78.75 1803.75,-58 1897,-58 1897,-78.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1850.38" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Insert</text>
+<polygon fill="white" stroke="#666666" points="1897,-72.75 1803.75,-72.75 1803.75,-52 1897,-52 1897,-72.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1850.38" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Insert</text>
 </a>
 </g>
 </g>
@@ -733,8 +733,8 @@
 <g id="edge46_Node000032_Node000033" class="edge">
 <title>Node32&#45;&gt;Node33</title>
 <g id="a_edge46_Node000032_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M2189.33,-104.06C2106.06,-95.27 1968.67,-80.76 1897.43,-73.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2188.89,-107.53 2199.2,-105.1 2189.63,-100.57 2188.89,-107.53"/>
+<path fill="none" stroke="#63b8ff" d="M2189.33,-103.04C2106.06,-93.02 1968.67,-76.49 1897.43,-67.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2188.86,-106.51 2199.21,-104.23 2189.7,-99.56 2188.86,-106.51"/>
 </a>
 </g>
 </g>
@@ -756,19 +756,19 @@
 </a>
 </g>
 </g>
-<!-- Node38 -->
-<g id="Node000038" class="node">
-<title>Node38</title>
-<g id="a_Node000038"><a xlink:href="class_real_pass.html#ad5e65cd9ab22595c77a2dec8e0b8cfb0" target="_top" xlink:title="Refuse, and tell the user, when the store&#45;relative name of path holds a line feed or carriage return.">
+<!-- Node39 -->
+<g id="Node000039" class="node">
+<title>Node39</title>
+<g id="a_Node000039"><a xlink:href="class_real_pass.html#ad5e65cd9ab22595c77a2dec8e0b8cfb0" target="_top" xlink:title="Refuse, and tell the user, when the store&#45;relative name of path holds a line feed or carriage return.">
 <polygon fill="white" stroke="#666666" points="2148.88,-59.75 1974.62,-59.75 1974.62,-39 2148.88,-39 2148.88,-59.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2061.75" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::refuseLineBreakName</text>
 </a>
 </g>
 </g>
-<!-- Node32&#45;&gt;Node38 -->
-<g id="edge51_Node000032_Node000038" class="edge">
-<title>Node32&#45;&gt;Node38</title>
-<g id="a_edge51_Node000032_Node000038"><a xlink:title=" ">
+<!-- Node32&#45;&gt;Node39 -->
+<g id="edge52_Node000032_Node000039" class="edge">
+<title>Node32&#45;&gt;Node39</title>
+<g id="a_edge52_Node000032_Node000039"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2219.23,-96.73C2198.9,-89.36 2173.62,-80.51 2150.75,-73.38 2135.94,-68.75 2119.57,-64.15 2105.01,-60.23"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2217.95,-99.99 2228.55,-100.12 2220.35,-93.41 2217.95,-99.99"/>
 </a>
@@ -777,9 +777,10 @@
 <!-- Node35 -->
 <g id="Node000035" class="node">
 <title>Node35</title>
-<g id="a_Node000035"><a xlink:href="class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" target="_top" xlink:title="Shared implementation of Move and Copy via pass mv/pass cp.">
-<polygon fill="white" stroke="#666666" points="1925.88,-135.75 1774.88,-135.75 1774.88,-115 1925.88,-115 1925.88,-135.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1850.38" y="-122.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::passMoveOrCopy</text>
+<g id="a_Node000035"><a xlink:href="class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" target="_top" xlink:title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f...">
+<polygon fill="white" stroke="#666666" points="1928.5,-130.12 1772.25,-130.12 1772.25,-96.62 1928.5,-96.62 1928.5,-130.12"/>
+<text xml:space="preserve" text-anchor="start" x="1780.25" y="-116.62" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::entriesMoveWould</text>
+<text xml:space="preserve" text-anchor="middle" x="1850.38" y="-103.88" font-family="Helvetica,sans-Serif" font-size="10.00">Widen</text>
 </a>
 </g>
 </g>
@@ -787,78 +788,96 @@
 <g id="edge48_Node000034_Node000035" class="edge">
 <title>Node34&#45;&gt;Node35</title>
 <g id="a_edge48_Node000034_Node000035"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1977.92,-125.38C1960.87,-125.38 1943,-125.38 1926.25,-125.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1977.47,-128.88 1987.47,-125.38 1977.47,-121.88 1977.47,-128.88"/>
+<path fill="none" stroke="#63b8ff" d="M1977.91,-120.63C1961.71,-119.7 1944.78,-118.73 1928.77,-117.81"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1977.29,-124.1 1987.48,-121.18 1977.69,-117.11 1977.29,-124.1"/>
 </a>
 </g>
 </g>
 <!-- Node36 -->
 <g id="Node000036" class="node">
 <title>Node36</title>
-<g id="a_Node000036"><a xlink:href="class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" target="_top" xlink:title="Copy password file or directory.">
-<polygon fill="white" stroke="#666666" points="1698,-115.75 1607.75,-115.75 1607.75,-95 1698,-95 1698,-115.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1652.88" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Copy</text>
+<g id="a_Node000036"><a xlink:href="class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" target="_top" xlink:title="Shared implementation of Move and Copy via pass mv/pass cp.">
+<polygon fill="white" stroke="#666666" points="1925.88,-168.75 1774.88,-168.75 1774.88,-148 1925.88,-148 1925.88,-168.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1850.38" y="-155.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::passMoveOrCopy</text>
 </a>
 </g>
 </g>
-<!-- Node35&#45;&gt;Node36 -->
-<g id="edge49_Node000035_Node000036" class="edge">
-<title>Node35&#45;&gt;Node36</title>
-<g id="a_edge49_Node000035_Node000036"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1763.34,-116.57C1740.88,-114.28 1717.58,-111.89 1698.28,-109.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1762.82,-120.04 1773.12,-117.57 1763.53,-113.07 1762.82,-120.04"/>
+<!-- Node34&#45;&gt;Node36 -->
+<g id="edge49_Node000034_Node000036" class="edge">
+<title>Node34&#45;&gt;Node36</title>
+<g id="a_edge49_Node000034_Node000036"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1980.67,-138C1960.76,-141.14 1939.59,-144.47 1920.26,-147.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1981.07,-141.48 1990.41,-136.46 1979.98,-134.56 1981.07,-141.48"/>
 </a>
 </g>
 </g>
 <!-- Node37 -->
 <g id="Node000037" class="node">
 <title>Node37</title>
-<g id="a_Node000037"><a xlink:href="class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" target="_top" xlink:title="Move password file or directory.">
-<polygon fill="white" stroke="#666666" points="1699.12,-154.75 1606.62,-154.75 1606.62,-134 1699.12,-134 1699.12,-154.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1652.88" y="-141.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Move</text>
+<g id="a_Node000037"><a xlink:href="class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" target="_top" xlink:title="Copy password file or directory.">
+<polygon fill="white" stroke="#666666" points="1698,-148.75 1607.75,-148.75 1607.75,-128 1698,-128 1698,-148.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1652.88" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Copy</text>
 </a>
 </g>
 </g>
-<!-- Node35&#45;&gt;Node37 -->
-<g id="edge50_Node000035_Node000037" class="edge">
-<title>Node35&#45;&gt;Node37</title>
-<g id="a_edge50_Node000035_Node000037"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1763.23,-133.75C1741.24,-135.88 1718.46,-138.1 1699.42,-139.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1763.51,-137.24 1773.12,-132.79 1762.83,-130.27 1763.51,-137.24"/>
+<!-- Node36&#45;&gt;Node37 -->
+<g id="edge50_Node000036_Node000037" class="edge">
+<title>Node36&#45;&gt;Node37</title>
+<g id="a_edge50_Node000036_Node000037"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1763.34,-149.57C1740.88,-147.28 1717.58,-144.89 1698.28,-142.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1762.82,-153.04 1773.12,-150.57 1763.53,-146.07 1762.82,-153.04"/>
 </a>
 </g>
 </g>
-<!-- Node38&#45;&gt;Node33 -->
-<g id="edge52_Node000038_Node000033" class="edge">
-<title>Node38&#45;&gt;Node33</title>
-<g id="a_edge52_Node000038_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1963.18,-58.23C1940.26,-60.31 1916.89,-62.43 1897.47,-64.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1963.23,-61.74 1972.87,-57.35 1962.6,-54.77 1963.23,-61.74"/>
+<!-- Node38 -->
+<g id="Node000038" class="node">
+<title>Node38</title>
+<g id="a_Node000038"><a xlink:href="class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" target="_top" xlink:title="Move password file or directory.">
+<polygon fill="white" stroke="#666666" points="1699.12,-187.75 1606.62,-187.75 1606.62,-167 1699.12,-167 1699.12,-187.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1652.88" y="-174.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::Move</text>
 </a>
 </g>
 </g>
-<!-- Node39&#45;&gt;Node39 -->
-<g id="edge55_Node000039_Node000039" class="edge">
-<title>Node39&#45;&gt;Node39</title>
-<g id="a_edge55_Node000039_Node000039"><a xlink:title=" ">
+<!-- Node36&#45;&gt;Node38 -->
+<g id="edge51_Node000036_Node000038" class="edge">
+<title>Node36&#45;&gt;Node38</title>
+<g id="a_edge51_Node000036_Node000038"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1763.23,-166.75C1741.24,-168.88 1718.46,-171.1 1699.42,-172.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1763.51,-170.24 1773.12,-165.79 1762.83,-163.27 1763.51,-170.24"/>
+</a>
+</g>
+</g>
+<!-- Node39&#45;&gt;Node33 -->
+<g id="edge53_Node000039_Node000033" class="edge">
+<title>Node39&#45;&gt;Node33</title>
+<g id="a_edge53_Node000039_Node000033"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1963.18,-55.43C1940.26,-56.86 1916.89,-58.31 1897.47,-59.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1963.11,-58.94 1972.87,-54.83 1962.67,-51.96 1963.11,-58.94"/>
+</a>
+</g>
+</g>
+<!-- Node40&#45;&gt;Node40 -->
+<g id="edge56_Node000040_Node000040" class="edge">
+<title>Node40&#45;&gt;Node40</title>
+<g id="a_edge56_Node000040_Node000040"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2287.98,-47.24C2284.22,-51.08 2274.77,-53.75 2259.62,-53.75 2231.93,-53.75 2223.28,-44.81 2233.66,-36.15"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2291.43,-46.67 2285.91,-37.63 2284.59,-48.14 2291.43,-46.67"/>
 </a>
 </g>
 </g>
-<!-- Node40 -->
-<g id="Node000040" class="node">
-<title>Node40</title>
-<g id="a_Node000040"><a xlink:href="class_store_model.html#a02542fddfeea1874e849c0bb1d94f6c1" target="_top" xlink:title="Filter whether a row should be displayed.">
+<!-- Node41 -->
+<g id="Node000041" class="node">
+<title>Node41</title>
+<g id="a_Node000041"><a xlink:href="class_store_model.html#a02542fddfeea1874e849c0bb1d94f6c1" target="_top" xlink:title="Filter whether a row should be displayed.">
 <polygon fill="white" stroke="#666666" points="2141.38,-20.75 1982.12,-20.75 1982.12,0 2141.38,0 2141.38,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="2061.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::filterAcceptsRow</text>
 </a>
 </g>
 </g>
-<!-- Node39&#45;&gt;Node40 -->
-<g id="edge54_Node000039_Node000040" class="edge">
-<title>Node39&#45;&gt;Node40</title>
-<g id="a_edge54_Node000039_Node000040"><a xlink:title=" ">
+<!-- Node40&#45;&gt;Node41 -->
+<g id="edge55_Node000040_Node000041" class="edge">
+<title>Node40&#45;&gt;Node41</title>
+<g id="a_edge55_Node000040_Node000041"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M2186.27,-19.83C2171.73,-18.72 2156.39,-17.55 2141.65,-16.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="2185.98,-23.32 2196.21,-20.6 2186.51,-16.34 2185.98,-23.32"/>
 </a>

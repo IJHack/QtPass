@@ -1,0 +1,9 @@
+<map id="Pass::entryReaders" name="Pass::entryReaders">
+<area shape="rect" id="Node000001" title="The long key IDs an entry is encrypted to, as gpg lists them without anyone&#39;s secret key (ENC_TO)." alt="" coords="501,48,646,76"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#a19444a1a8133930a9f32ccf6a5f2629d" title="Whether pass re&#45;encrypting entry to target would hand it to someone who cannot read it now,..." alt="" coords="262,48,453,76"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="483,63,454,65,453,60,488,62"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#a42e9cac7145a8a360085120311b607cc" title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied..." alt="" coords="13,5,206,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,47,207,44,206,39,249,46"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="5,75,214,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="244,78,215,85,214,80,249,77"/>
+</map>

@@ -1,11 +1,17 @@
 <map id="Pass::encryptionReaches" name="Pass::encryptionReaches">
-<area shape="rect" id="Node000001" title="The keys a gpg encryption to recipients reaches: a throwaway encryption outside the store,..." alt="" coords="756,36,939,64"/>
-<area shape="rect" id="Node000002" href="$class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31" title="Tick the keys the folder is encrypted to, and list recipients no key in the keyring answers to,..." alt="" coords="493,36,708,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="738,50,709,52,709,47,743,50"/>
-<area shape="rect" id="Node000003" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="241,5,445,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="475,35,446,34,446,29,480,35"/>
-<area shape="rect" id="Node000005" href="$class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906" title="Import a GPG key and refresh the list." alt="" coords="244,57,442,102"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="480,64,443,71,442,65,475,64"/>
-<area shape="rect" id="Node000004" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,5,193,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="223,20,194,22,193,17,228,19"/>
+<area shape="rect" id="Node000001" title="The keys a gpg encryption to recipients reaches: a throwaway encryption outside the store,..." alt="" coords="760,114,943,142"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#a19444a1a8133930a9f32ccf6a5f2629d" title="Whether pass re&#45;encrypting entry to target would hand it to someone who cannot read it now,..." alt="" coords="509,83,700,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="742,115,701,112,701,106,747,114"/>
+<area shape="rect" id="Node000005" href="$class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31" title="Tick the keys the folder is encrypted to, and list recipients no key in the keyring answers to,..." alt="" coords="497,143,712,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="742,141,713,147,712,142,748,140"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#a42e9cac7145a8a360085120311b607cc" title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied..." alt="" coords="248,5,442,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="533,79,431,53,431,48,538,78"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="241,75,449,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="491,97,450,100,449,94,496,97"/>
+<area shape="rect" id="Node000006" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="243,143,447,171"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="479,157,448,160,447,154,484,157"/>
+<area shape="rect" id="Node000008" href="$class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906" title="Import a GPG key and refresh the list." alt="" coords="246,195,444,239"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="530,174,445,197,444,191,524,175"/>
+<area shape="rect" id="Node000007" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,143,193,171"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="225,158,193,160,193,154,230,156"/>
 </map>

@@ -122,11 +122,12 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plainmessagebo
 <p>QMessageBox helpers that force Qt::PlainText so store-controlled names can never be read as rich-text markup.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;QMessageBox&gt;</code><br />
+<code>#include &lt;functional&gt;</code><br />
 </div><div class="textblock"><div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for plainmessagebox.h:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
 <div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="plainmessagebox_8h__incl.svg" width="183" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="plainmessagebox_8h__incl.svg" width="235" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>This graph shows which files directly or indirectly include this file:</div>
 <div id="dynsection-1-summary" class="dynsummary">
@@ -148,6 +149,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a36ac74290030890f3f598053cc220071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a modal message box with plain text and wait for it.  <br /></td></tr>
 <tr class="memitem:a8318c464158a9aa6772cc33831c8842d" id="r_a8318c464158a9aa6772cc33831c8842d"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d">PlainMessageBox::askYes</a> (QWidget *parent, const QString &amp;title, const QString &amp;text) -&gt; bool</td></tr>
 <tr class="memdesc:a8318c464158a9aa6772cc33831c8842d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ask a yes/no question in plain text.  <br /></td></tr>
+<tr class="memitem:ab1743eaecaf7e80fa4d279467f8b8cfa" id="r_ab1743eaecaf7e80fa4d279467f8b8cfa"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa">PlainMessageBox::askToGiveNewReaders</a> (QWidget *parent, const QString &amp;store, const QStringList &amp;entries) -&gt; bool</td></tr>
+<tr class="memdesc:ab1743eaecaf7e80fa4d279467f8b8cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts every entry of a folder itself, so a copy someone planted from a folder you are not on would be handed to this folder's recipients.  <br /></td></tr>
+<tr class="memitem:a18ae60a1d409f292e2f90c7fab41ecbc" id="r_a18ae60a1d409f292e2f90c7fab41ecbc"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc">PlainMessageBox::confirmPassRun</a> (QWidget *parent, const QString &amp;store, const std::function&lt; QStringList()&gt; &amp;check) -&gt; bool</td></tr>
+<tr class="memdesc:a18ae60a1d409f292e2f90c7fab41ecbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run <code class="param">check</code> (which lists the entries a pass run would give new readers, one gpg call each) under a wait cursor, and ask about what it finds (<a class="el" href="namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts eve...">askToGiveNewReaders()</a>).  <br /></td></tr>
 <tr class="memitem:aadbbbc27060fbd8854115dd8d7aa4849" id="r_aadbbbc27060fbd8854115dd8d7aa4849"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849">PlainMessageBox::warning</a> (QWidget *parent, const QString &amp;title, const QString &amp;text)</td></tr>
 <tr class="memdesc:aadbbbc27060fbd8854115dd8d7aa4849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a warning in plain text.  <br /></td></tr>
 <tr class="memitem:ae9796117699b84c7f457dcfa9cdc4335" id="r_ae9796117699b84c7f457dcfa9cdc4335"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335">PlainMessageBox::critical</a> (QWidget *parent, const QString &amp;title, const QString &amp;text)</td></tr>

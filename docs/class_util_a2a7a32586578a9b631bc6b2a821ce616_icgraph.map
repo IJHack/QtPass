@@ -8,8 +8,8 @@
 <area shape="poly" id="edge43_Node000001_Node000030" title=" " alt="" coords="3145,734,3084,736,3084,731,3150,734"/>
 <area shape="rect" id="Node000032" href="$class_real_pass.html#a7f4e533ac300c1a6acbecf7c54642719" title="path as pass names it: relative to the store, without the .gpg pass appends itself." alt="" coords="2940,791,3096,818"/>
 <area shape="poly" id="edge45_Node000001_Node000032" title=" " alt="" coords="3176,753,3063,793,3062,787,3171,754"/>
-<area shape="rect" id="Node000039" href="$class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown." alt="" coords="2936,905,3100,933"/>
-<area shape="poly" id="edge53_Node000001_Node000039" title=" " alt="" coords="3206,757,3037,908,3034,903,3201,759"/>
+<area shape="rect" id="Node000040" href="$class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown." alt="" coords="2936,905,3100,933"/>
+<area shape="poly" id="edge54_Node000001_Node000040" title=" " alt="" coords="3206,757,3037,908,3034,903,3201,759"/>
 <area shape="rect" id="Node000003" href="$class_imitate_pass.html#a0057a214bb3597b3da7b56acdaaacb3a" title="Stage and commit a re&#45;encrypted entry, when the store is a Git repository QtPass manages." alt="" coords="2636,280,2873,308"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2973,406,2783,311,2784,306,2978,406"/>
 <area shape="rect" id="Node000008" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="1363,413,1501,441"/>
@@ -78,20 +78,22 @@
 <area shape="poly" id="edge42_Node000029_Node000028" title=" " alt="" coords="2636,678,2503,673,2357,659,2285,648,2285,643,2358,654,2504,667,2641,678"/>
 <area shape="rect" id="Node000031" href="$class_store_tree.html#a62c3481cf1a8554c312594e67be27d95" title="fileFor() applied to the view&#39;s current index." alt="" coords="2675,720,2834,748"/>
 <area shape="poly" id="edge44_Node000030_Node000031" title=" " alt="" coords="2935,734,2835,736,2834,731,2940,734"/>
-<area shape="rect" id="Node000033" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="2410,848,2535,876"/>
-<area shape="poly" id="edge46_Node000032_Node000033" title=" " alt="" coords="2927,814,2535,858,2535,853,2922,814"/>
+<area shape="rect" id="Node000033" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="2410,856,2535,884"/>
+<area shape="poly" id="edge46_Node000032_Node000033" title=" " alt="" coords="2927,815,2535,865,2535,860,2922,816"/>
 <area shape="rect" id="Node000034" href="$class_real_pass.html#a31a3137e7df0e1e3929f0c9e30e18662" title="Name src and dest for pass mv/pass cp, and work out where pass 1.7.4 then puts the source." alt="" coords="2658,772,2851,800"/>
 <area shape="poly" id="edge47_Node000032_Node000034" title=" " alt="" coords="2922,798,2851,795,2851,790,2927,798"/>
-<area shape="rect" id="Node000038" href="$class_real_pass.html#ad5e65cd9ab22595c77a2dec8e0b8cfb0" title="Refuse, and tell the user, when the store&#45;relative name of path holds a line feed or carriage return." alt="" coords="2638,873,2870,901"/>
-<area shape="poly" id="edge51_Node000032_Node000038" title=" " alt="" coords="2967,824,2874,858,2812,875,2812,870,2872,853,2962,824"/>
-<area shape="rect" id="Node000035" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="2372,772,2573,800"/>
-<area shape="poly" id="edge48_Node000034_Node000035" title=" " alt="" coords="2640,786,2574,788,2574,783,2645,786"/>
-<area shape="rect" id="Node000036" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="2149,799,2269,826"/>
-<area shape="poly" id="edge49_Node000035_Node000036" title=" " alt="" coords="2359,797,2270,809,2269,804,2354,798"/>
-<area shape="rect" id="Node000037" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="2148,747,2271,774"/>
-<area shape="poly" id="edge50_Node000035_Node000037" title=" " alt="" coords="2354,775,2271,769,2271,764,2359,775"/>
-<area shape="poly" id="edge52_Node000038_Node000033" title=" " alt="" coords="2620,875,2535,870,2535,865,2626,875"/>
-<area shape="poly" id="edge55_Node000039_Node000039" title=" " alt="" coords="3053,889,3042,886,3018,884,2996,886,2984,891,2981,896,2986,906,2981,904,2975,896,2980,887,2995,881,3018,879,3043,881,3059,891"/>
-<area shape="rect" id="Node000040" href="$class_store_model.html#a02542fddfeea1874e849c0bb1d94f6c1" title="Filter whether a row should be displayed." alt="" coords="2648,925,2860,953"/>
-<area shape="poly" id="edge54_Node000039_Node000040" title=" " alt="" coords="2923,926,2861,934,2861,928,2918,927"/>
+<area shape="rect" id="Node000039" href="$class_real_pass.html#ad5e65cd9ab22595c77a2dec8e0b8cfb0" title="Refuse, and tell the user, when the store&#45;relative name of path holds a line feed or carriage return." alt="" coords="2638,873,2870,901"/>
+<area shape="poly" id="edge52_Node000032_Node000039" title=" " alt="" coords="2967,824,2874,858,2812,875,2812,870,2872,853,2962,824"/>
+<area shape="rect" id="Node000035" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="2368,780,2577,824"/>
+<area shape="poly" id="edge48_Node000034_Node000035" title=" " alt="" coords="2640,792,2577,799,2577,793,2645,792"/>
+<area shape="rect" id="Node000036" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="2372,728,2573,756"/>
+<area shape="poly" id="edge49_Node000034_Node000036" title=" " alt="" coords="2644,769,2566,759,2566,754,2649,769"/>
+<area shape="rect" id="Node000037" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="2149,755,2269,782"/>
+<area shape="poly" id="edge50_Node000036_Node000037" title=" " alt="" coords="2359,753,2270,765,2269,760,2354,754"/>
+<area shape="rect" id="Node000038" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="2148,703,2271,730"/>
+<area shape="poly" id="edge51_Node000036_Node000038" title=" " alt="" coords="2354,731,2271,725,2271,720,2359,731"/>
+<area shape="poly" id="edge53_Node000039_Node000033" title=" " alt="" coords="2620,879,2535,876,2535,871,2626,879"/>
+<area shape="poly" id="edge56_Node000040_Node000040" title=" " alt="" coords="3053,889,3042,886,3018,884,2996,886,2984,891,2981,896,2986,906,2981,904,2975,896,2980,887,2995,881,3018,879,3043,881,3059,891"/>
+<area shape="rect" id="Node000041" href="$class_store_model.html#a02542fddfeea1874e849c0bb1d94f6c1" title="Filter whether a row should be displayed." alt="" coords="2648,925,2860,953"/>
+<area shape="poly" id="edge55_Node000040_Node000041" title=" " alt="" coords="2923,926,2861,934,2861,928,2918,927"/>
 </map>

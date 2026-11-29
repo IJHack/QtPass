@@ -128,6 +128,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a36ac74290030890f3f598053cc220071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a modal message box with plain text and wait for it.  <br /></td></tr>
 <tr class="memitem:a8318c464158a9aa6772cc33831c8842d" id="r_a8318c464158a9aa6772cc33831c8842d"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8318c464158a9aa6772cc33831c8842d">askYes</a> (QWidget *parent, const QString &amp;title, const QString &amp;text) -&gt; bool</td></tr>
 <tr class="memdesc:a8318c464158a9aa6772cc33831c8842d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ask a yes/no question in plain text.  <br /></td></tr>
+<tr class="memitem:ab1743eaecaf7e80fa4d279467f8b8cfa" id="r_ab1743eaecaf7e80fa4d279467f8b8cfa"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab1743eaecaf7e80fa4d279467f8b8cfa">askToGiveNewReaders</a> (QWidget *parent, const QString &amp;store, const QStringList &amp;entries) -&gt; bool</td></tr>
+<tr class="memdesc:ab1743eaecaf7e80fa4d279467f8b8cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts every entry of a folder itself, so a copy someone planted from a folder you are not on would be handed to this folder's recipients.  <br /></td></tr>
+<tr class="memitem:a18ae60a1d409f292e2f90c7fab41ecbc" id="r_a18ae60a1d409f292e2f90c7fab41ecbc"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a18ae60a1d409f292e2f90c7fab41ecbc">confirmPassRun</a> (QWidget *parent, const QString &amp;store, const std::function&lt; QStringList()&gt; &amp;check) -&gt; bool</td></tr>
+<tr class="memdesc:a18ae60a1d409f292e2f90c7fab41ecbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run <code class="param">check</code> (which lists the entries a pass run would give new readers, one gpg call each) under a wait cursor, and ask about what it finds (<a class="el" href="#ab1743eaecaf7e80fa4d279467f8b8cfa" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts eve...">askToGiveNewReaders()</a>).  <br /></td></tr>
 <tr class="memitem:aadbbbc27060fbd8854115dd8d7aa4849" id="r_aadbbbc27060fbd8854115dd8d7aa4849"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aadbbbc27060fbd8854115dd8d7aa4849">warning</a> (QWidget *parent, const QString &amp;title, const QString &amp;text)</td></tr>
 <tr class="memdesc:aadbbbc27060fbd8854115dd8d7aa4849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a warning in plain text.  <br /></td></tr>
 <tr class="memitem:ae9796117699b84c7f457dcfa9cdc4335" id="r_ae9796117699b84c7f457dcfa9cdc4335"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae9796117699b84c7f457dcfa9cdc4335">critical</a> (QWidget *parent, const QString &amp;title, const QString &amp;text)</td></tr>
@@ -137,6 +141,57 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Message boxes whose text is shown as the text it is. </p>
 <p>QMessageBox's static helpers read their text as rich text when it looks like it (Qt::AutoText). A message quoting a name from the store would then be markup that other writers of a shared store control: a folder named <span class="tt">&lt;img src="</span> with <span class="tt">dev/zero"&gt;.gpg</span> beneath it has Qt read /dev/zero without end. These set Qt::PlainText before the text, for every message that quotes a path, a field or anything else from the store. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ab1743eaecaf7e80fa4d279467f8b8cfa" name="ab1743eaecaf7e80fa4d279467f8b8cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1743eaecaf7e80fa4d279467f8b8cfa">&#9670;&#160;</a></span>askToGiveNewReaders()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto PlainMessageBox::askToGiveNewReaders </td>
+          <td>(</td>
+          <td class="paramtype">QWidget *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>store</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>entries</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts every entry of a folder itself, so a copy someone planted from a folder you are not on would be handed to this folder's recipients. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>The parent widget. </td></tr>
+    <tr><td class="paramname">store</td><td>The store root, for naming the entries. </td></tr>
+    <tr><td class="paramname">entries</td><td>The entries, absolute paths. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether to go on. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00142">142</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ab1743eaecaf7e80fa4d279467f8b8cfa_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary">
+</div>
+<div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ab1743eaecaf7e80fa4d279467f8b8cfa_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a8318c464158a9aa6772cc33831c8842d" name="a8318c464158a9aa6772cc33831c8842d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8318c464158a9aa6772cc33831c8842d">&#9670;&#160;</a></span>askYes()</h2>
 
@@ -172,18 +227,69 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether Yes was clicked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00123">123</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-0-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00126">126</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
 </div>
-<div id="dynsection-0-content" class="dyncontent hidden">
+<div id="dynsection-2-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-1-summary" class="dynsummary">
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary">
 </div>
-<div id="dynsection-1-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_icgraph.svg" width="100%" height="497"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-3-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a18ae60a1d409f292e2f90c7fab41ecbc" name="a18ae60a1d409f292e2f90c7fab41ecbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18ae60a1d409f292e2f90c7fab41ecbc">&#9670;&#160;</a></span>confirmPassRun()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto PlainMessageBox::confirmPassRun </td>
+          <td>(</td>
+          <td class="paramtype">QWidget *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>store</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::function&lt; QStringList()&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>check</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run <code class="param">check</code> (which lists the entries a pass run would give new readers, one gpg call each) under a wait cursor, and ask about what it finds (<a class="el" href="#ab1743eaecaf7e80fa4d279467f8b8cfa" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re-encrypts eve...">askToGiveNewReaders()</a>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>The parent widget. </td></tr>
+    <tr><td class="paramname">store</td><td>The store root, for naming the entries. </td></tr>
+    <tr><td class="paramname">check</td><td>Lists the entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether to go on: nothing found, or the user agreed. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00169">169</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
+</div>
+<div id="dynsection-4-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a18ae60a1d409f292e2f90c7fab41ecbc_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary">
+</div>
+<div id="dynsection-5-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a18ae60a1d409f292e2f90c7fab41ecbc_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -222,17 +328,17 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00134">134</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00137">137</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
 </div>
-<div id="dynsection-2-content" class="dyncontent hidden">
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ae9796117699b84c7f457dcfa9cdc4335_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary">
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
 </div>
-<div id="dynsection-3-content" class="dyncontent hidden">
+<div id="dynsection-7-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ae9796117699b84c7f457dcfa9cdc4335_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -285,17 +391,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The button clicked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00092">92</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00095">95</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-4-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a36ac74290030890f3f598053cc220071_cgraph.svg" width="364" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary">
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
 </div>
-<div id="dynsection-5-content" class="dyncontent hidden">
+<div id="dynsection-9-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a36ac74290030890f3f598053cc220071_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -335,17 +441,17 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00129">129</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00132">132</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_aadbbbc27060fbd8854115dd8d7aa4849_cgraph.svg" width="610" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-11-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_aadbbbc27060fbd8854115dd8d7aa4849_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

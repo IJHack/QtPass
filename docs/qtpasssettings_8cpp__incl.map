@@ -1,165 +1,167 @@
 <map id="src/qtpasssettings.cpp" name="src/qtpasssettings.cpp">
-<area shape="rect" id="Node000001" title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,..." alt="" coords="2646,5,2812,33"/>
-<area shape="rect" id="Node000002" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="467,81,596,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2643,23,1896,47,816,84,612,92,610,87,815,78,1896,42,2648,22"/>
-<area shape="rect" id="Node000023" href="$pass_8h.html" title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,..." alt="" coords="1916,232,1979,260"/>
-<area shape="poly" id="edge84_Node000001_Node000023" title=" " alt="" coords="2650,33,2584,54,2521,83,2491,109,2473,136,2455,162,2441,175,2422,187,2386,200,2338,211,2219,228,2095,239,1995,245,1994,240,2095,234,2219,223,2337,206,2385,195,2420,182,2438,171,2451,159,2469,133,2487,105,2518,79,2582,49,2645,34"/>
-<area shape="rect" id="Node000028" title=" " alt="" coords="2722,384,2781,411"/>
-<area shape="poly" id="edge107_Node000001_Node000028" title=" " alt="" coords="2670,33,2631,48,2600,65,2590,74,2584,84,2583,95,2588,107,2607,129,2626,145,2647,156,2668,163,2714,169,2761,168,2808,167,2855,173,2877,180,2899,192,2919,208,2938,231,2946,249,2952,275,2950,306,2936,337,2907,365,2871,383,2832,393,2797,398,2796,392,2831,388,2869,378,2904,360,2932,334,2945,305,2947,276,2941,251,2933,234,2915,212,2896,196,2875,185,2854,178,2808,172,2761,173,2713,174,2667,168,2645,161,2623,149,2603,133,2584,110,2578,96,2578,83,2585,71,2597,60,2629,43,2665,34"/>
-<area shape="rect" id="Node000044" href="$passbackendfactory_8h.html" title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin..." alt="" coords="2042,81,2203,109"/>
-<area shape="poly" id="edge85_Node000001_Node000044" title=" " alt="" coords="2643,31,2219,85,2218,79,2648,30"/>
-<area shape="rect" id="Node000046" href="$settingsserializer_8h.html" title="SettingsSerializer: the flat AppSettings fields to and from their QSettings keys, without side effect..." alt="" coords="645,232,789,260"/>
-<area shape="poly" id="edge89_Node000001_Node000046" title=" " alt="" coords="2642,26,2404,45,2055,73,1648,111,1233,159,997,196,800,231,799,226,996,191,1233,154,1647,106,2054,67,2404,40,2648,25"/>
-<area shape="rect" id="Node000047" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="2483,232,2537,260"/>
-<area shape="poly" id="edge91_Node000001_Node000047" title=" " alt="" coords="2648,28,2591,49,2566,64,2544,83,2525,114,2514,150,2510,186,2510,219,2506,215,2505,186,2509,149,2520,112,2540,79,2563,59,2589,44,2643,29"/>
-<area shape="rect" id="Node000049" title=" " alt="" coords="2598,81,2732,109"/>
-<area shape="poly" id="edge99_Node000001_Node000049" title=" " alt="" coords="2720,32,2688,71,2685,67,2715,35"/>
-<area shape="rect" id="Node000050" title=" " alt="" coords="2756,81,2830,109"/>
-<area shape="poly" id="edge100_Node000001_Node000050" title=" " alt="" coords="2741,31,2774,70,2769,68,2739,36"/>
-<area shape="rect" id="Node000051" title=" " alt="" coords="2854,81,2927,109"/>
-<area shape="poly" id="edge101_Node000001_Node000051" title=" " alt="" coords="2758,31,2851,75,2845,74,2757,36"/>
-<area shape="rect" id="Node000052" title=" " alt="" coords="2950,81,3001,109"/>
-<area shape="poly" id="edge102_Node000001_Node000052" title=" " alt="" coords="2777,31,2938,80,2933,80,2777,36"/>
-<area shape="rect" id="Node000053" title=" " alt="" coords="3024,81,3079,109"/>
-<area shape="poly" id="edge103_Node000001_Node000053" title=" " alt="" coords="2801,31,2897,51,3012,80,3007,80,2896,56,2800,36"/>
-<area shape="rect" id="Node000054" title=" " alt="" coords="3103,81,3182,109"/>
-<area shape="poly" id="edge104_Node000001_Node000054" title=" " alt="" coords="2812,30,2938,50,3090,81,3084,80,2937,56,2812,35"/>
-<area shape="rect" id="Node000055" title=" " alt="" coords="3206,81,3332,109"/>
-<area shape="poly" id="edge105_Node000001_Node000055" title=" " alt="" coords="2813,28,3193,80,3188,81,2813,33"/>
-<area shape="rect" id="Node000056" title=" " alt="" coords="3357,81,3432,109"/>
-<area shape="poly" id="edge106_Node000001_Node000056" title=" " alt="" coords="2812,22,3047,40,3192,57,3344,81,3339,81,3192,62,3046,46,2812,28"/>
-<area shape="rect" id="Node000003" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="626,308,736,336"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="534,107,551,177,567,219,591,258,614,281,641,301,635,300,610,285,587,262,563,222,546,178,532,111"/>
-<area shape="rect" id="Node000004" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="86,384,164,411"/>
-<area shape="poly" id="edge12_Node000002_Node000004" title=" " alt="" coords="465,101,347,109,208,121,88,138,48,148,27,159,12,184,8,212,14,241,26,271,63,327,103,372,98,374,59,330,21,273,9,242,3,212,7,182,23,155,46,143,87,132,208,116,347,104,469,98"/>
-<area shape="rect" id="Node000006" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="293,384,474,411"/>
-<area shape="poly" id="edge67_Node000002_Node000006" title=" " alt="" coords="465,102,221,122,107,138,69,148,49,159,37,177,30,195,31,212,36,229,47,246,62,262,104,292,155,318,212,342,320,378,315,380,210,347,153,323,101,296,59,266,43,249,31,232,25,213,25,194,32,175,46,155,67,143,106,133,220,117,469,98"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="853,384,949,411"/>
-<area shape="poly" id="edge78_Node000002_Node000008" title=" " alt="" coords="596,104,697,123,812,151,866,168,914,187,952,208,978,231,987,249,989,269,986,288,978,308,955,345,927,375,925,370,950,341,973,306,981,287,984,268,982,251,973,234,949,212,912,192,864,173,810,156,696,128,597,109"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="498,384,562,411"/>
-<area shape="poly" id="edge80_Node000002_Node000009" title=" " alt="" coords="520,107,503,132,490,158,476,206,472,246,477,286,490,335,498,353,510,372,505,371,494,356,485,337,471,287,467,246,471,205,485,156,499,129,516,111"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="586,384,645,411"/>
-<area shape="poly" id="edge82_Node000002_Node000010" title=" " alt="" coords="533,107,535,143,541,184,555,236,572,287,606,370,601,369,567,289,550,238,536,185,530,143,530,111"/>
-<area shape="rect" id="Node000012" href="$imitatepass_8h.html" title="ImitatePass, the backend that does what pass does by running gpg and git itself." alt="" coords="1244,157,1355,184"/>
-<area shape="poly" id="edge13_Node000002_Node000012" title=" " alt="" coords="596,100,1231,161,1227,164,596,105"/>
-<area shape="rect" id="Node000025" title=" " alt="" coords="2131,384,2196,411"/>
-<area shape="poly" id="edge79_Node000002_Node000025" title=" " alt="" coords="596,94,903,97,1332,105,1547,113,1736,123,1883,137,1934,145,1968,154,2029,182,2073,211,2109,251,2146,307,2159,337,2164,370,2160,367,2153,339,2141,309,2105,254,2070,215,2027,186,1967,159,1933,150,1882,142,1736,129,1546,118,1332,111,903,102,597,99"/>
-<area shape="rect" id="Node000038" href="$profile_8h.html" title="One named password store (Profile) and the name&#45;to&#45;profile map (Profiles) the settings trade in." alt="" coords="760,308,834,336"/>
-<area shape="poly" id="edge68_Node000002_Node000038" title=" " alt="" coords="540,107,591,193,635,258,681,281,747,305,742,305,679,286,631,262,586,196,538,112"/>
-<area shape="rect" id="Node000040" href="$realpass_8h.html" title="RealPass, the backend that hands every store operation to the pass command&#45;line tool." alt="" coords="1867,157,1956,184"/>
-<area shape="poly" id="edge72_Node000002_Node000040" title=" " alt="" coords="596,97,1853,163,1851,169,596,102"/>
-<area shape="rect" id="Node000041" title=" " alt="" coords="60,157,208,184"/>
-<area shape="poly" id="edge77_Node000002_Node000041" title=" " alt="" coords="465,110,221,156,220,151,468,106"/>
-<area shape="rect" id="Node000042" title=" " alt="" coords="232,157,316,184"/>
-<area shape="poly" id="edge81_Node000002_Node000042" title=" " alt="" coords="483,111,332,155,330,151,488,108"/>
-<area shape="rect" id="Node000043" title=" " alt="" coords="341,157,418,184"/>
-<area shape="poly" id="edge83_Node000002_Node000043" title=" " alt="" coords="502,111,421,152,419,147,507,108"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="623,332,592,338,179,392,178,387,591,333,628,330"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="630,336,453,382,451,377,625,337"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="1469,459,1538,487"/>
-<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="682,334,688,373,696,393,709,409,725,417,750,425,826,437,1040,455,1275,465,1456,471,1451,471,1275,470,1040,461,825,443,749,430,723,422,706,413,691,396,683,375,679,338"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="721,334,850,378,845,378,720,339"/>
-<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="657,335,572,379,570,374,651,337"/>
-<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="672,335,638,374,636,370,667,337"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="1373,384,1466,411"/>
-<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="736,331,748,333,917,350,1051,356,1186,362,1360,383,1355,384,1186,368,1051,361,917,355,747,338,736,337"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="78,459,172,487"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="127,410,127,445,122,443,123,414"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="474,408,486,409,773,431,1053,448,1456,470,1451,470,1053,454,773,436,486,414,474,413"/>
-<area shape="rect" id="Node000013" href="$gpgidsigner_8h.html" title="GpgIdSigner, which signs a store&#39;s .gpg&#45;id and verifies an existing .gpg&#45;id.sig against the configure..." alt="" coords="1279,308,1387,336"/>
-<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="1307,182,1325,232,1333,294,1329,291,1320,233,1304,187"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="1788,384,1862,411"/>
-<area shape="poly" id="edge66_Node000012_Node000015" title=" " alt="" coords="1355,177,1465,196,1598,225,1663,242,1721,262,1768,283,1801,306,1812,320,1819,336,1826,370,1822,367,1814,338,1807,323,1798,310,1766,288,1719,267,1661,247,1597,230,1464,202,1355,183"/>
-<area shape="rect" id="Node000016" href="$nativegrep_8h.html" title="NativeGrep, the content search that decrypts every entry on a worker thread instead of running pass g..." alt="" coords="1100,308,1203,336"/>
-<area shape="poly" id="edge19_Node000012_Node000016" title=" " alt="" coords="1256,184,1215,206,1196,219,1180,234,1164,263,1156,295,1152,291,1159,261,1176,231,1193,214,1212,201,1251,186"/>
-<area shape="rect" id="Node000021" title=" " alt="" coords="1282,384,1349,411"/>
-<area shape="poly" id="edge64_Node000012_Node000021" title=" " alt="" coords="1256,184,1189,211,1123,245,1098,265,1082,287,1079,310,1090,334,1107,353,1126,365,1144,371,1164,374,1211,375,1270,383,1264,383,1210,380,1164,379,1143,376,1123,370,1104,357,1085,337,1073,310,1077,285,1094,262,1120,241,1187,206,1251,186"/>
-<area shape="rect" id="Node000022" title=" " alt="" coords="973,384,1050,411"/>
-<area shape="poly" id="edge65_Node000012_Node000022" title=" " alt="" coords="1241,177,1208,185,1170,196,1131,212,1097,234,1069,265,1047,302,1031,338,1020,371,1017,367,1026,336,1042,299,1065,262,1094,230,1129,207,1168,191,1207,180,1246,176"/>
-<area shape="poly" id="edge28_Node000012_Node000023" title=" " alt="" coords="1355,175,1844,230,1903,239,1898,239,1843,235,1355,181"/>
-<area shape="rect" id="Node000027" title=" " alt="" coords="2624,384,2698,411"/>
-<area shape="poly" id="edge61_Node000012_Node000027" title=" " alt="" coords="1355,170,1943,189,2293,207,2439,218,2549,230,2600,234,2646,234,2726,233,2763,237,2798,249,2832,271,2866,307,2872,322,2865,338,2809,358,2713,385,2712,380,2807,353,2862,334,2867,322,2861,309,2829,275,2796,254,2762,242,2726,238,2646,240,2600,239,2549,235,2438,223,2292,212,1943,195,1355,176"/>
-<area shape="rect" id="Node000032" title=" " alt="" coords="1411,308,1463,336"/>
-<area shape="poly" id="edge62_Node000012_Node000032" title=" " alt="" coords="1312,182,1417,297,1412,296,1310,187"/>
-<area shape="rect" id="Node000035" href="$simpletransaction_8h.html" title="SimpleTransaction, the bookkeeping that lets ImitatePass report several queued processes as one finis..." alt="" coords="814,232,964,260"/>
-<area shape="poly" id="edge58_Node000012_Node000035" title=" " alt="" coords="1241,182,978,232,977,227,1246,181"/>
-<area shape="rect" id="Node000037" title=" " alt="" coords="1191,232,1310,260"/>
-<area shape="poly" id="edge63_Node000012_Node000037" title=" " alt="" coords="1293,183,1269,222,1266,217,1289,186"/>
-<area shape="poly" id="edge15_Node000013_Node000007" title=" " alt="" coords="1388,331,1437,350,1460,364,1480,382,1497,412,1504,445,1500,442,1492,414,1476,385,1457,368,1434,354,1387,336"/>
-<area shape="poly" id="edge16_Node000013_Node000011" title=" " alt="" coords="1349,334,1395,374,1390,373,1348,339"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="2408,384,2495,411"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="1388,332,1399,333,1548,348,1676,354,1895,354,2114,356,2242,364,2396,384,2390,383,2242,369,2114,361,1895,360,1676,359,1548,353,1398,338,1388,337"/>
-<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="1387,331,1399,333,1606,364,1775,390,1769,389,1605,370,1398,338,1387,336"/>
-<area shape="poly" id="edge24_Node000016_Node000007" title=" " alt="" coords="1141,335,1126,354,1114,373,1109,392,1115,410,1137,426,1172,439,1215,450,1264,457,1367,466,1456,472,1451,472,1366,472,1264,463,1214,455,1170,445,1135,431,1111,413,1103,393,1109,371,1122,351,1136,337"/>
-<area shape="poly" id="edge25_Node000016_Node000011" title=" " alt="" coords="1200,334,1361,380,1356,379,1199,339"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="1124,384,1179,411"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="1153,334,1154,370,1150,366,1150,338"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="1935,384,2008,411"/>
-<area shape="poly" id="edge21_Node000016_Node000018" title=" " alt="" coords="1203,326,1266,333,1571,356,1704,365,1875,381,1923,389,1917,389,1874,386,1703,371,1570,361,1266,338,1203,332"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="1203,384,1258,411"/>
-<area shape="poly" id="edge22_Node000016_Node000019" title=" " alt="" coords="1167,334,1208,374,1203,372,1165,339"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="2220,384,2384,411"/>
-<area shape="poly" id="edge23_Node000016_Node000020" title=" " alt="" coords="1203,327,1266,333,1528,349,1734,355,1940,362,2207,383,2202,384,1940,368,1734,361,1528,354,1266,338,1203,332"/>
-<area shape="poly" id="edge26_Node000016_Node000021" title=" " alt="" coords="1181,334,1275,377,1270,377,1180,339"/>
-<area shape="poly" id="edge27_Node000016_Node000022" title=" " alt="" coords="1129,335,1051,379,1049,374,1124,337"/>
-<area shape="poly" id="edge29_Node000023_Node000003" title=" " alt="" coords="1913,248,1741,252,1458,260,1112,278,931,292,751,310,751,305,930,287,1112,273,1458,255,1741,247,1918,247"/>
-<area shape="poly" id="edge30_Node000023_Node000004" title=" " alt="" coords="1913,248,1297,267,904,285,739,297,615,311,561,323,508,338,328,371,179,392,178,387,327,365,507,333,560,318,614,305,738,292,903,280,1297,262,1918,248"/>
-<area shape="poly" id="edge52_Node000023_Node000007" title=" " alt="" coords="1980,251,2029,270,2053,285,2071,307,2077,323,2076,341,2060,374,2038,400,2022,414,1984,430,1932,443,1802,461,1664,471,1554,474,1554,469,1664,465,1801,456,1931,438,1983,425,2019,409,2034,396,2056,371,2071,340,2072,324,2067,309,2049,289,2027,274,1979,256"/>
-<area shape="poly" id="edge53_Node000023_Node000011" title=" " alt="" coords="1913,248,1766,254,1559,263,1457,271,1369,281,1302,294,1281,302,1268,310,1263,321,1268,334,1281,346,1303,357,1361,380,1356,379,1301,362,1278,350,1264,337,1258,321,1264,306,1278,297,1301,289,1368,276,1457,266,1559,258,1766,249,1918,248"/>
-<area shape="poly" id="edge57_Node000023_Node000015" title=" " alt="" coords="1940,259,1847,374,1844,369,1935,261"/>
-<area shape="poly" id="edge49_Node000023_Node000020" title=" " alt="" coords="1979,244,2074,245,2196,252,2257,259,2312,270,2356,286,2386,306,2391,316,2393,327,2384,346,2366,363,2343,378,2342,373,2363,359,2380,343,2387,326,2386,318,2382,310,2354,290,2310,275,2256,264,2196,257,2074,250,1980,249"/>
-<area shape="rect" id="Node000024" href="$executor_8h.html" title="Executor, the FIFO queue every gpg, git and pass child process of QtPass goes through,..." alt="" coords="2283,308,2372,336"/>
-<area shape="poly" id="edge31_Node000023_Node000024" title=" " alt="" coords="1980,251,2271,309,2265,309,1979,256"/>
-<area shape="poly" id="edge54_Node000023_Node000025" title=" " alt="" coords="1980,250,2046,268,2082,284,2115,306,2140,336,2156,371,2152,368,2135,339,2111,310,2079,289,2044,273,1979,255"/>
-<area shape="rect" id="Node000026" title=" " alt="" coords="2519,384,2600,411"/>
-<area shape="poly" id="edge48_Node000023_Node000026" title=" " alt="" coords="1979,245,2057,247,2164,256,2285,274,2346,288,2406,306,2475,337,2532,375,2527,374,2472,342,2404,310,2345,293,2284,280,2163,261,2056,253,1980,250"/>
-<area shape="poly" id="edge50_Node000023_Node000027" title=" " alt="" coords="1979,246,2063,249,2181,259,2317,277,2454,305,2547,338,2626,377,2621,376,2545,343,2452,311,2316,282,2181,264,2063,255,1980,251"/>
-<area shape="rect" id="Node000029" href="$gpgidgeneration_8h.html" title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s..." alt="" coords="1649,308,1788,336"/>
-<area shape="poly" id="edge40_Node000023_Node000029" title=" " alt="" coords="1918,257,1775,305,1773,300,1913,258"/>
-<area shape="rect" id="Node000030" href="$userinfo_8h.html" title="UserInfo, one GPG key as listed by gpg, with the selection flag the recipient dialogs use." alt="" coords="1538,308,1624,336"/>
-<area shape="poly" id="edge44_Node000023_Node000030" title=" " alt="" coords="1918,255,1896,263,1770,287,1639,310,1639,305,1769,281,1895,257,1913,256"/>
-<area shape="poly" id="edge51_Node000023_Node000032" title=" " alt="" coords="1918,255,1896,263,1780,279,1689,286,1598,293,1483,311,1479,311,1478,306,1482,305,1597,287,1688,280,1779,274,1895,257,1913,256"/>
-<area shape="rect" id="Node000033" title=" " alt="" coords="1913,308,1982,336"/>
-<area shape="poly" id="edge55_Node000023_Node000033" title=" " alt="" coords="1949,259,1950,294,1946,291,1946,263"/>
-<area shape="rect" id="Node000034" title=" " alt="" coords="2006,308,2057,336"/>
-<area shape="poly" id="edge56_Node000023_Node000034" title=" " alt="" coords="1963,258,2008,298,2003,297,1962,263"/>
-<area shape="poly" id="edge38_Node000024_Node000015" title=" " alt="" coords="2286,329,1878,391,1877,386,2280,330"/>
-<area shape="poly" id="edge33_Node000024_Node000018" title=" " alt="" coords="2285,332,2024,388,2023,383,2280,333"/>
-<area shape="poly" id="edge35_Node000024_Node000020" title=" " alt="" coords="2325,335,2313,371,2310,367,2321,338"/>
-<area shape="poly" id="edge37_Node000024_Node000021" title=" " alt="" coords="2280,326,1812,354,1543,371,1364,387,1364,381,1542,366,1812,348,2285,325"/>
-<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="2301,336,2207,380,2206,374,2296,337"/>
-<area shape="poly" id="edge34_Node000024_Node000026" title=" " alt="" coords="2369,334,2507,379,2501,378,2369,339"/>
-<area shape="poly" id="edge36_Node000024_Node000027" title=" " alt="" coords="2372,329,2612,383,2606,383,2372,335"/>
-<area shape="poly" id="edge39_Node000024_Node000028" title=" " alt="" coords="2372,326,2518,345,2709,383,2704,383,2517,351,2372,331"/>
-<area shape="poly" id="edge42_Node000029_Node000007" title=" " alt="" coords="1721,334,1720,373,1713,394,1702,413,1669,439,1630,457,1590,467,1554,473,1553,467,1589,462,1628,452,1666,435,1698,410,1708,392,1714,372,1717,338"/>
-<area shape="poly" id="edge41_Node000029_Node000008" title=" " alt="" coords="1651,334,1636,338,1449,354,1301,359,1153,366,964,386,964,381,1153,361,1301,354,1448,349,1635,333,1645,334"/>
-<area shape="poly" id="edge43_Node000029_Node000015" title=" " alt="" coords="1738,334,1796,375,1791,374,1737,339"/>
-<area shape="poly" id="edge46_Node000030_Node000007" title=" " alt="" coords="1577,335,1519,447,1516,443,1572,337"/>
-<area shape="poly" id="edge47_Node000030_Node000011" title=" " alt="" coords="1555,336,1462,380,1461,375,1549,337"/>
-<area shape="rect" id="Node000031" title=" " alt="" coords="1592,384,1687,411"/>
-<area shape="poly" id="edge45_Node000030_Node000031" title=" " alt="" coords="1592,334,1622,372,1617,370,1590,339"/>
-<area shape="poly" id="edge59_Node000035_Node000004" title=" " alt="" coords="811,261,555,311,179,387,178,382,554,305,816,260"/>
-<area shape="rect" id="Node000036" title=" " alt="" coords="858,308,920,336"/>
-<area shape="poly" id="edge60_Node000035_Node000036" title=" " alt="" coords="891,259,891,294,887,291,887,263"/>
-<area shape="poly" id="edge70_Node000038_Node000007" title=" " alt="" coords="801,334,814,373,826,393,842,409,876,421,938,432,1111,449,1303,461,1456,470,1451,470,1303,466,1111,454,937,437,875,426,839,414,822,397,810,376,798,338"/>
-<area shape="poly" id="edge71_Node000038_Node000015" title=" " alt="" coords="834,331,847,333,975,350,1085,361,1272,368,1459,369,1570,373,1700,381,1775,390,1770,390,1699,386,1569,378,1459,374,1272,373,1085,366,975,356,846,338,834,336"/>
-<area shape="rect" id="Node000039" title=" " alt="" coords="719,384,779,411"/>
-<area shape="poly" id="edge69_Node000038_Node000039" title=" " alt="" coords="791,335,767,373,764,368,786,338"/>
-<area shape="poly" id="edge73_Node000040_Node000016" title=" " alt="" coords="1870,180,1219,310,1218,305,1864,181"/>
-<area shape="poly" id="edge74_Node000040_Node000023" title=" " alt="" coords="1919,183,1937,219,1932,217,1917,187"/>
-<area shape="poly" id="edge75_Node000040_Node000027" title=" " alt="" coords="1956,171,2498,197,2779,214,2870,222,2909,230,2927,256,2933,283,2926,310,2910,337,2889,358,2869,372,2847,378,2824,381,2774,381,2713,386,2713,381,2774,375,2824,376,2846,373,2866,367,2886,354,2905,334,2922,308,2927,283,2922,259,2906,235,2869,228,2779,220,2497,202,1956,176"/>
-<area shape="poly" id="edge76_Node000040_Node000032" title=" " alt="" coords="1872,184,1478,310,1477,305,1867,185"/>
-<area shape="poly" id="edge86_Node000044_Node000012" title=" " alt="" coords="2039,104,1371,166,1370,160,2044,103"/>
-<area shape="poly" id="edge87_Node000044_Node000040" title=" " alt="" coords="2087,109,1964,154,1963,149,2082,110"/>
-<area shape="rect" id="Node000045" title=" " alt="" coords="2284,157,2408,184"/>
-<area shape="poly" id="edge88_Node000044_Node000045" title=" " alt="" coords="2163,107,2295,152,2289,151,2162,112"/>
-<area shape="poly" id="edge90_Node000046_Node000003" title=" " alt="" coords="713,259,696,296,692,292,708,262"/>
-<area shape="poly" id="edge92_Node000047_Node000003" title=" " alt="" coords="2480,249,1629,275,1093,293,751,311,751,305,1093,288,1629,269,2485,248"/>
-<area shape="poly" id="edge95_Node000047_Node000007" title=" " alt="" coords="2537,258,2689,333,2720,344,2748,349,2773,359,2795,382,2801,398,2795,413,2775,422,2737,430,2614,442,2443,452,2244,460,1840,470,1554,474,1554,469,1840,465,2244,455,2443,447,2613,437,2736,424,2774,417,2791,409,2796,398,2791,385,2770,363,2746,354,2719,349,2687,338,2535,263"/>
-<area shape="poly" id="edge96_Node000047_Node000011" title=" " alt="" coords="2480,248,1983,269,1693,287,1588,298,1527,311,1502,323,1480,339,1442,374,1439,369,1476,335,1500,318,1525,305,1587,293,1693,281,1982,263,2485,248"/>
-<area shape="poly" id="edge97_Node000047_Node000014" title=" " alt="" coords="2519,258,2534,294,2536,316,2531,337,2515,360,2493,378,2491,373,2511,356,2526,335,2531,316,2529,296,2516,262"/>
-<area shape="poly" id="edge98_Node000047_Node000015" title=" " alt="" coords="2485,253,1878,387,1877,382,2480,254"/>
-<area shape="poly" id="edge93_Node000047_Node000020" title=" " alt="" coords="2503,259,2472,298,2429,338,2391,361,2352,380,2351,375,2389,357,2426,334,2468,295,2498,261"/>
-<area shape="rect" id="Node000048" title=" " alt="" coords="2699,308,2852,336"/>
-<area shape="poly" id="edge94_Node000047_Node000048" title=" " alt="" coords="2538,252,2716,304,2710,303,2537,258"/>
+<area shape="rect" id="Node000001" title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,..." alt="" coords="2692,5,2858,33"/>
+<area shape="rect" id="Node000002" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="669,81,798,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2691,26,814,93,813,88,2691,21"/>
+<area shape="rect" id="Node000023" href="$pass_8h.html" title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,..." alt="" coords="1670,232,1733,260"/>
+<area shape="poly" id="edge86_Node000001_Node000023" title=" " alt="" coords="2688,24,2483,39,2218,63,2085,81,1963,102,1861,128,1820,143,1787,159,1750,189,1720,222,1718,218,1746,185,1784,154,1818,138,1859,123,1962,97,2084,76,2217,58,2482,34,2694,24"/>
+<area shape="rect" id="Node000028" title=" " alt="" coords="2764,384,2823,411"/>
+<area shape="poly" id="edge109_Node000001_Node000028" title=" " alt="" coords="2714,33,2677,48,2647,64,2637,73,2631,84,2630,95,2635,107,2651,132,2669,151,2709,178,2752,194,2798,205,2843,215,2886,232,2926,260,2944,281,2960,307,2965,322,2960,337,2943,348,2913,360,2838,385,2837,380,2911,355,2941,343,2955,334,2960,322,2955,309,2940,284,2922,264,2884,237,2841,220,2796,210,2751,199,2706,183,2666,155,2647,135,2630,110,2625,95,2626,82,2633,70,2644,60,2675,43,2709,34"/>
+<area shape="rect" id="Node000044" href="$passbackendfactory_8h.html" title="PassBackendFactory, which constructs the two Pass backends on demand and hands out the one the settin..." alt="" coords="2110,81,2272,109"/>
+<area shape="poly" id="edge87_Node000001_Node000044" title=" " alt="" coords="2689,31,2287,84,2287,79,2694,31"/>
+<area shape="rect" id="Node000046" href="$settingsserializer_8h.html" title="SettingsSerializer: the flat AppSettings fields to and from their QSettings keys, without side effect..." alt="" coords="5,232,150,260"/>
+<area shape="poly" id="edge91_Node000001_Node000046" title=" " alt="" coords="2689,22,1699,42,1098,59,847,71,658,84,516,90,405,92,352,97,298,109,238,129,169,159,148,172,129,188,98,222,93,219,125,185,145,168,167,154,236,124,296,104,351,92,404,87,516,85,657,78,847,65,1098,54,1699,36,2694,21"/>
+<area shape="rect" id="Node000047" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="2529,232,2583,260"/>
+<area shape="poly" id="edge93_Node000001_Node000047" title=" " alt="" coords="2694,28,2637,49,2612,64,2590,83,2571,114,2560,150,2556,186,2556,219,2552,215,2551,186,2555,149,2566,112,2586,79,2609,59,2635,44,2689,29"/>
+<area shape="rect" id="Node000049" title=" " alt="" coords="2644,81,2778,109"/>
+<area shape="poly" id="edge101_Node000001_Node000049" title=" " alt="" coords="2766,32,2734,71,2731,67,2761,35"/>
+<area shape="rect" id="Node000050" title=" " alt="" coords="2802,81,2876,109"/>
+<area shape="poly" id="edge102_Node000001_Node000050" title=" " alt="" coords="2787,31,2820,70,2815,68,2785,36"/>
+<area shape="rect" id="Node000051" title=" " alt="" coords="2900,81,2973,109"/>
+<area shape="poly" id="edge103_Node000001_Node000051" title=" " alt="" coords="2804,31,2897,75,2891,74,2803,36"/>
+<area shape="rect" id="Node000052" title=" " alt="" coords="2996,81,3047,109"/>
+<area shape="poly" id="edge104_Node000001_Node000052" title=" " alt="" coords="2823,31,2984,80,2979,80,2823,36"/>
+<area shape="rect" id="Node000053" title=" " alt="" coords="3070,81,3125,109"/>
+<area shape="poly" id="edge105_Node000001_Node000053" title=" " alt="" coords="2847,31,2943,51,3058,80,3053,80,2942,56,2846,36"/>
+<area shape="rect" id="Node000054" title=" " alt="" coords="3148,81,3228,109"/>
+<area shape="poly" id="edge106_Node000001_Node000054" title=" " alt="" coords="2858,30,2984,50,3136,81,3130,80,2983,56,2858,35"/>
+<area shape="rect" id="Node000055" title=" " alt="" coords="3252,81,3378,109"/>
+<area shape="poly" id="edge107_Node000001_Node000055" title=" " alt="" coords="2859,28,3239,80,3234,81,2859,33"/>
+<area shape="rect" id="Node000056" title=" " alt="" coords="3402,81,3478,109"/>
+<area shape="poly" id="edge108_Node000001_Node000056" title=" " alt="" coords="2858,22,3093,40,3238,57,3390,81,3385,81,3237,62,3092,46,2858,28"/>
+<area shape="rect" id="Node000003" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="652,308,762,336"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="738,107,749,156,749,195,743,232,721,296,717,292,738,231,744,194,744,157,736,111"/>
+<area shape="rect" id="Node000004" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="475,384,552,411"/>
+<area shape="poly" id="edge12_Node000002_Node000004" title=" " alt="" coords="666,102,458,125,363,141,332,150,315,159,305,173,300,188,299,203,301,218,316,249,341,279,373,307,409,333,477,376,471,376,406,338,370,312,337,283,311,252,296,220,293,203,295,187,301,171,312,155,330,145,362,135,457,120,671,100"/>
+<area shape="rect" id="Node000006" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="577,384,757,411"/>
+<area shape="poly" id="edge67_Node000002_Node000006" title=" " alt="" coords="703,108,672,131,658,143,648,158,629,204,625,243,631,284,643,335,655,371,650,368,638,336,626,285,620,243,624,202,643,155,654,140,669,126,699,111"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="832,384,928,411"/>
+<area shape="poly" id="edge80_Node000002_Node000008" title=" " alt="" coords="742,107,768,156,785,206,794,247,804,287,826,334,857,374,852,372,822,337,799,289,789,249,780,208,763,158,740,112"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="192,384,256,411"/>
+<area shape="poly" id="edge82_Node000002_Node000009" title=" " alt="" coords="667,102,437,124,330,140,293,149,274,159,255,181,241,207,231,236,225,265,221,322,223,370,218,368,215,322,220,264,226,234,236,205,251,178,271,155,292,144,329,135,436,119,671,99"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="355,384,413,411"/>
+<area shape="poly" id="edge84_Node000002_Node000010" title=" " alt="" coords="667,102,447,124,347,140,313,149,295,159,281,184,277,211,281,240,292,270,326,326,363,372,358,372,322,329,287,272,276,242,271,211,276,182,292,155,311,144,345,135,446,119,671,99"/>
+<area shape="rect" id="Node000012" href="$imitatepass_8h.html" title="ImitatePass, the backend that does what pass does by running gpg and git itself." alt="" coords="2065,157,2175,184"/>
+<area shape="poly" id="edge13_Node000002_Node000012" title=" " alt="" coords="798,97,1898,154,2052,165,2047,165,1897,159,798,102"/>
+<area shape="rect" id="Node000025" title=" " alt="" coords="1099,384,1163,411"/>
+<area shape="poly" id="edge81_Node000002_Node000025" title=" " alt="" coords="775,107,823,126,868,155,894,178,913,201,939,244,964,288,982,311,1007,334,1046,359,1087,380,1081,379,1043,363,1004,338,978,314,960,291,934,247,909,204,890,182,865,159,820,131,775,112"/>
+<area shape="rect" id="Node000038" href="$profile_8h.html" title="One named password store (Profile) and the name&#45;to&#45;profile map (Profiles) the settings trade in." alt="" coords="836,308,911,336"/>
+<area shape="poly" id="edge68_Node000002_Node000038" title=" " alt="" coords="774,107,812,126,829,139,844,155,862,189,872,226,877,294,873,291,867,227,857,191,839,158,826,143,809,130,774,112"/>
+<area shape="rect" id="Node000040" href="$realpass_8h.html" title="RealPass, the backend that hands every store operation to the pass command&#45;line tool." alt="" coords="1797,157,1886,184"/>
+<area shape="poly" id="edge72_Node000002_Node000040" title=" " alt="" coords="798,98,1783,163,1780,167,798,103"/>
+<area shape="rect" id="Node000041" title=" " alt="" coords="326,157,474,184"/>
+<area shape="poly" id="edge79_Node000002_Node000041" title=" " alt="" coords="671,111,476,155,474,150,676,108"/>
+<area shape="rect" id="Node000042" title=" " alt="" coords="498,157,582,184"/>
+<area shape="poly" id="edge83_Node000002_Node000042" title=" " alt="" coords="697,110,590,153,587,149,701,108"/>
+<area shape="rect" id="Node000043" title=" " alt="" coords="658,157,735,184"/>
+<area shape="poly" id="edge85_Node000002_Node000043" title=" " alt="" coords="729,107,712,145,708,141,725,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="675,336,563,380,561,375,670,337"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="702,335,683,372,680,368,697,338"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1314,459,1383,487"/>
+<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="719,334,762,373,790,393,821,409,861,421,915,432,1049,449,1301,470,1295,470,1048,454,915,437,860,426,819,414,788,397,759,377,718,339"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="738,334,838,378,833,377,737,339"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="652,334,272,392,271,386,652,329"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="649,336,429,389,428,383,654,335"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="1853,384,1945,411"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="762,327,824,333,977,343,1108,347,1330,348,1553,354,1684,364,1840,384,1835,384,1683,369,1553,360,1330,354,1108,352,977,348,824,338,762,332"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="466,459,561,487"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="515,410,516,445,511,442,512,414"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="758,407,776,409,1301,466,1296,467,776,414,757,412"/>
+<area shape="rect" id="Node000013" href="$gpgidsigner_8h.html" title="GpgIdSigner, which signs a store&#39;s .gpg&#45;id and verifies an existing .gpg&#45;id.sig against the configure..." alt="" coords="2247,308,2356,336"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="2130,182,2159,219,2198,258,2229,280,2262,301,2257,300,2226,285,2194,262,2155,222,2128,187"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1754,384,1828,411"/>
+<area shape="poly" id="edge66_Node000012_Node000015" title=" " alt="" coords="2115,183,2066,258,2028,301,1983,338,1928,358,1843,384,1842,379,1926,353,1980,333,2024,297,2062,254,2111,186"/>
+<area shape="rect" id="Node000016" href="$nativegrep_8h.html" title="NativeGrep, the content search that decrypts every entry on a worker thread instead of running pass g..." alt="" coords="2820,308,2924,336"/>
+<area shape="poly" id="edge19_Node000012_Node000016" title=" " alt="" coords="2176,180,2187,182,2302,195,2392,202,2482,210,2595,230,2721,264,2827,302,2821,302,2719,269,2594,235,2481,215,2391,207,2301,201,2186,187,2176,185"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="2623,384,2689,411"/>
+<area shape="poly" id="edge64_Node000012_Node000021" title=" " alt="" coords="2176,180,2187,182,2263,188,2360,192,2586,202,2699,214,2800,233,2844,246,2883,263,2914,283,2938,307,2945,322,2938,338,2905,352,2844,367,2705,392,2704,386,2843,362,2904,347,2934,334,2939,322,2934,309,2911,287,2880,267,2842,251,2799,238,2698,219,2586,207,2360,198,2263,194,2187,187,2176,185"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="3005,384,3081,411"/>
+<area shape="poly" id="edge65_Node000012_Node000022" title=" " alt="" coords="2176,180,2187,182,2288,191,2374,191,2522,183,2593,182,2668,187,2751,201,2848,230,2904,258,2954,296,2996,336,3026,373,3021,371,2992,339,2951,300,2901,262,2846,235,2750,207,2667,192,2593,187,2522,189,2374,197,2287,196,2187,187,2176,185"/>
+<area shape="poly" id="edge28_Node000012_Node000023" title=" " alt="" coords="2067,181,1749,239,1748,234,2062,182"/>
+<area shape="rect" id="Node000027" title=" " alt="" coords="2074,384,2148,411"/>
+<area shape="poly" id="edge61_Node000012_Node000027" title=" " alt="" coords="2122,183,2114,370,2110,366,2118,186"/>
+<area shape="rect" id="Node000032" title=" " alt="" coords="1917,308,1969,336"/>
+<area shape="poly" id="edge62_Node000012_Node000032" title=" " alt="" coords="2085,184,2042,207,2002,234,1976,264,1957,296,1954,292,1972,261,1998,230,2039,202,2080,186"/>
+<area shape="rect" id="Node000035" href="$simpletransaction_8h.html" title="SimpleTransaction, the bookkeeping that lets ImitatePass report several queued processes as one finis..." alt="" coords="1036,232,1186,260"/>
+<area shape="poly" id="edge58_Node000012_Node000035" title=" " alt="" coords="2062,177,1202,241,1201,236,2067,175"/>
+<area shape="rect" id="Node000037" title=" " alt="" coords="2208,232,2328,260"/>
+<area shape="poly" id="edge63_Node000012_Node000037" title=" " alt="" coords="2147,182,2231,226,2226,225,2146,188"/>
+<area shape="poly" id="edge15_Node000013_Node000007" title=" " alt="" coords="2286,335,2221,381,2161,414,2093,430,2003,443,1784,461,1562,470,1398,474,1398,469,1562,465,1783,455,2002,437,2092,425,2159,409,2218,377,2281,337"/>
+<area shape="poly" id="edge16_Node000013_Node000011" title=" " alt="" coords="2249,332,1961,386,1960,381,2244,333"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="2228,384,2314,411"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="2298,335,2284,371,2281,367,2294,338"/>
+<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="2250,329,2044,357,1843,386,1843,381,2044,352,2244,330"/>
+<area shape="poly" id="edge24_Node000016_Node000007" title=" " alt="" coords="2848,335,2753,386,2729,402,2702,414,2619,427,2477,438,2089,455,1399,474,1398,468,2088,450,2476,432,2618,421,2701,409,2726,397,2751,381,2843,337"/>
+<area shape="poly" id="edge25_Node000016_Node000011" title=" " alt="" coords="2823,329,2758,338,2535,352,2360,356,2185,363,1961,386,1960,381,2184,358,2360,350,2535,346,2757,333,2818,330"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="2926,384,2981,411"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="2888,334,2931,374,2925,372,2886,339"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="2526,384,2600,411"/>
+<area shape="poly" id="edge21_Node000016_Node000018" title=" " alt="" coords="2823,334,2615,385,2614,380,2817,335"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="2847,384,2902,411"/>
+<area shape="poly" id="edge22_Node000016_Node000019" title=" " alt="" coords="2874,334,2876,370,2872,366,2871,338"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="2338,384,2502,411"/>
+<area shape="poly" id="edge23_Node000016_Node000020" title=" " alt="" coords="2823,332,2802,338,2518,384,2517,379,2801,333,2817,333"/>
+<area shape="poly" id="edge26_Node000016_Node000021" title=" " alt="" coords="2836,336,2704,383,2703,377,2831,337"/>
+<area shape="poly" id="edge27_Node000016_Node000022" title=" " alt="" coords="2903,334,3001,378,2996,377,2902,339"/>
+<area shape="poly" id="edge29_Node000023_Node000003" title=" " alt="" coords="1667,250,1327,273,824,311,777,315,776,310,824,305,1327,268,1672,249"/>
+<area shape="poly" id="edge30_Node000023_Node000004" title=" " alt="" coords="1667,249,1129,270,820,287,706,298,641,310,602,335,544,377,542,372,599,331,639,306,706,293,819,282,1129,264,1672,248"/>
+<area shape="poly" id="edge52_Node000023_Node000007" title=" " alt="" coords="1667,249,1598,256,1509,267,1427,284,1396,296,1375,310,1356,340,1346,376,1344,412,1346,446,1342,442,1339,412,1341,375,1351,338,1372,306,1394,291,1426,279,1508,261,1597,251,1672,249"/>
+<area shape="poly" id="edge53_Node000023_Node000011" title=" " alt="" coords="1708,258,1729,296,1743,316,1761,334,1798,358,1841,379,1835,378,1796,363,1757,338,1739,319,1724,299,1706,263"/>
+<area shape="poly" id="edge57_Node000023_Node000015" title=" " alt="" coords="1701,258,1701,296,1703,316,1710,334,1728,356,1751,376,1746,375,1724,360,1706,337,1698,317,1695,296,1697,262"/>
+<area shape="poly" id="edge49_Node000023_Node000020" title=" " alt="" coords="1734,246,2151,268,2373,285,2447,295,2482,306,2490,324,2484,343,2471,361,2453,377,2451,372,2467,357,2479,341,2484,324,2478,310,2446,300,2373,290,2151,273,1734,251"/>
+<area shape="rect" id="Node000024" href="$executor_8h.html" title="Executor, the FIFO queue every gpg, git and pass child process of QtPass goes through,..." alt="" coords="2380,308,2468,336"/>
+<area shape="poly" id="edge31_Node000023_Node000024" title=" " alt="" coords="1734,246,1991,263,2174,280,2367,308,2362,308,2174,286,1991,268,1734,252"/>
+<area shape="poly" id="edge54_Node000023_Node000025" title=" " alt="" coords="1667,247,1557,249,1405,255,1329,263,1259,274,1201,289,1162,310,1151,322,1143,337,1134,371,1131,367,1138,335,1146,319,1159,306,1199,285,1258,269,1328,257,1405,250,1557,244,1672,246"/>
+<area shape="rect" id="Node000026" title=" " alt="" coords="1969,384,2050,411"/>
+<area shape="poly" id="edge48_Node000023_Node000026" title=" " alt="" coords="1724,258,1785,294,1861,333,1963,378,1957,377,1859,338,1783,298,1723,263"/>
+<area shape="poly" id="edge50_Node000023_Node000027" title=" " alt="" coords="1734,257,1853,306,1879,320,1905,333,1974,355,2062,383,2056,382,1972,361,1903,338,1877,325,1851,310,1733,262"/>
+<area shape="rect" id="Node000029" href="$gpgidgeneration_8h.html" title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s..." alt="" coords="1172,308,1311,336"/>
+<area shape="poly" id="edge40_Node000023_Node000029" title=" " alt="" coords="1672,252,1327,310,1326,304,1667,253"/>
+<area shape="rect" id="Node000030" href="$userinfo_8h.html" title="UserInfo, one GPG key as listed by gpg, with the selection flag the recipient dialogs use." alt="" coords="1385,308,1471,336"/>
+<area shape="poly" id="edge44_Node000023_Node000030" title=" " alt="" coords="1672,256,1487,308,1486,302,1667,256"/>
+<area shape="poly" id="edge51_Node000023_Node000032" title=" " alt="" coords="1734,255,1905,308,1899,308,1733,260"/>
+<area shape="rect" id="Node000033" title=" " alt="" coords="1495,308,1564,336"/>
+<area shape="poly" id="edge55_Node000023_Node000033" title=" " alt="" coords="1673,260,1575,304,1573,299,1668,261"/>
+<area shape="rect" id="Node000034" title=" " alt="" coords="1588,308,1639,336"/>
+<area shape="poly" id="edge56_Node000023_Node000034" title=" " alt="" coords="1688,260,1642,300,1640,296,1683,262"/>
+<area shape="poly" id="edge38_Node000024_Node000015" title=" " alt="" coords="2382,333,2369,338,2223,355,2107,361,1991,367,1844,386,1843,381,1991,362,2107,356,2222,350,2368,333,2377,334"/>
+<area shape="poly" id="edge33_Node000024_Node000018" title=" " alt="" coords="2450,334,2527,377,2522,376,2448,339"/>
+<area shape="poly" id="edge35_Node000024_Node000020" title=" " alt="" coords="2425,334,2424,370,2420,366,2422,338"/>
+<area shape="poly" id="edge37_Node000024_Node000021" title=" " alt="" coords="2466,334,2611,381,2605,381,2465,339"/>
+<area shape="poly" id="edge32_Node000024_Node000025" title=" " alt="" coords="2382,334,2368,338,1834,367,1179,397,1178,391,1833,362,2368,333,2377,334"/>
+<area shape="poly" id="edge34_Node000024_Node000026" title=" " alt="" coords="2382,333,2369,338,2219,362,2066,386,2065,381,2218,356,2368,333,2377,334"/>
+<area shape="poly" id="edge36_Node000024_Node000027" title=" " alt="" coords="2383,333,2163,387,2162,381,2377,334"/>
+<area shape="poly" id="edge39_Node000024_Node000028" title=" " alt="" coords="2469,329,2751,387,2746,387,2468,335"/>
+<area shape="poly" id="edge42_Node000029_Node000007" title=" " alt="" coords="1252,334,1332,447,1328,446,1249,338"/>
+<area shape="poly" id="edge41_Node000029_Node000008" title=" " alt="" coords="1178,336,944,386,943,380,1173,337"/>
+<area shape="poly" id="edge43_Node000029_Node000015" title=" " alt="" coords="1312,330,1741,389,1736,389,1311,335"/>
+<area shape="poly" id="edge46_Node000030_Node000007" title=" " alt="" coords="1424,335,1364,448,1361,443,1419,337"/>
+<area shape="poly" id="edge47_Node000030_Node000011" title=" " alt="" coords="1472,331,1483,333,1581,348,1659,357,1737,366,1840,383,1834,383,1736,371,1658,363,1580,354,1482,338,1472,336"/>
+<area shape="rect" id="Node000031" title=" " alt="" coords="1436,384,1532,411"/>
+<area shape="poly" id="edge45_Node000030_Node000031" title=" " alt="" coords="1439,334,1468,372,1463,370,1437,339"/>
+<area shape="poly" id="edge59_Node000035_Node000004" title=" " alt="" coords="1033,250,925,259,798,269,680,286,632,297,597,310,578,323,560,339,531,373,528,369,556,335,574,319,595,306,631,292,679,281,797,264,925,253,1038,250"/>
+<area shape="rect" id="Node000036" title=" " alt="" coords="1036,308,1098,336"/>
+<area shape="poly" id="edge60_Node000035_Node000036" title=" " alt="" coords="1105,259,1084,297,1081,292,1101,262"/>
+<area shape="poly" id="edge70_Node000038_Node000007" title=" " alt="" coords="907,334,1024,381,1056,396,1088,409,1200,440,1301,463,1295,463,1199,445,1086,414,1053,401,1022,386,906,339"/>
+<area shape="poly" id="edge71_Node000038_Node000015" title=" " alt="" coords="911,324,1024,333,1741,391,1736,393,1024,338,911,329"/>
+<area shape="rect" id="Node000039" title=" " alt="" coords="952,384,1011,411"/>
+<area shape="poly" id="edge69_Node000038_Node000039" title=" " alt="" coords="893,334,952,375,947,374,892,339"/>
+<area shape="poly" id="edge76_Node000040_Node000015" title=" " alt="" coords="1841,183,1799,370,1795,367,1837,186"/>
+<area shape="poly" id="edge73_Node000040_Node000016" title=" " alt="" coords="1885,182,2023,220,2109,240,2197,257,2353,279,2476,288,2600,293,2758,305,2808,313,2802,313,2757,311,2599,299,2476,293,2353,284,2196,263,2108,246,2022,225,1884,188"/>
+<area shape="poly" id="edge74_Node000040_Node000023" title=" " alt="" coords="1819,184,1741,227,1739,222,1814,186"/>
+<area shape="poly" id="edge75_Node000040_Node000025" title=" " alt="" coords="1794,172,1615,176,1369,183,1249,191,1145,201,1067,216,1041,225,1026,234,1010,258,1006,282,1013,307,1026,334,1038,349,1052,362,1087,383,1082,382,1049,366,1034,353,1022,337,1008,308,1001,282,1005,256,1022,230,1039,220,1065,211,1144,196,1249,185,1369,178,1615,170,1800,171"/>
+<area shape="poly" id="edge77_Node000040_Node000027" title=" " alt="" coords="1858,182,2086,374,2081,373,1856,187"/>
+<area shape="poly" id="edge78_Node000040_Node000032" title=" " alt="" coords="1851,182,1901,258,1927,297,1922,295,1897,262,1848,187"/>
+<area shape="poly" id="edge88_Node000044_Node000012" title=" " alt="" coords="2181,108,2144,148,2142,143,2176,110"/>
+<area shape="poly" id="edge89_Node000044_Node000040" title=" " alt="" coords="2131,109,1901,159,1900,154,2125,110"/>
+<area shape="rect" id="Node000045" title=" " alt="" coords="2199,157,2324,184"/>
+<area shape="poly" id="edge90_Node000044_Node000045" title=" " alt="" coords="2204,107,2241,146,2236,145,2203,112"/>
+<area shape="poly" id="edge92_Node000046_Node000003" title=" " alt="" coords="150,253,638,310,636,315,150,259"/>
+<area shape="poly" id="edge94_Node000047_Node000003" title=" " alt="" coords="2526,250,2340,263,1914,276,1582,281,1250,288,824,311,777,315,776,310,824,305,1250,282,1582,275,1914,271,2340,257,2531,249"/>
+<area shape="poly" id="edge97_Node000047_Node000007" title=" " alt="" coords="2584,245,2740,248,2842,254,2945,267,3034,287,3070,301,3098,317,3117,336,3123,359,3117,385,3095,413,3068,425,3015,435,2843,450,2604,461,2328,468,1773,474,1398,475,1398,469,1773,469,2328,463,2604,456,2842,445,3014,429,3067,420,3092,409,3112,382,3118,359,3112,339,3095,321,3068,305,3033,292,2944,272,2842,260,2739,253,2584,250"/>
+<area shape="poly" id="edge98_Node000047_Node000011" title=" " alt="" coords="2531,250,2400,271,2318,288,2236,310,2207,324,2178,338,1961,386,1960,380,2177,333,2205,319,2234,306,2317,283,2400,266,2526,251"/>
+<area shape="poly" id="edge99_Node000047_Node000014" title=" " alt="" coords="2584,247,2647,255,2716,271,2744,282,2764,297,2770,316,2760,337,2745,350,2727,359,2681,373,2626,380,2563,383,2436,383,2329,386,2329,381,2436,378,2563,378,2625,375,2680,368,2725,354,2742,345,2755,334,2765,315,2759,300,2742,287,2714,276,2646,260,2584,252"/>
+<area shape="poly" id="edge100_Node000047_Node000015" title=" " alt="" coords="2531,251,2379,276,2178,311,2012,345,1844,386,1843,380,2011,340,2177,305,2378,271,2526,252"/>
+<area shape="poly" id="edge95_Node000047_Node000020" title=" " alt="" coords="2556,259,2548,297,2539,318,2526,337,2500,361,2470,379,2468,374,2497,357,2522,334,2534,316,2543,296,2552,262"/>
+<area shape="rect" id="Node000048" title=" " alt="" coords="2593,308,2746,336"/>
+<area shape="poly" id="edge96_Node000047_Node000048" title=" " alt="" coords="2577,258,2639,300,2634,299,2576,263"/>
 </map>

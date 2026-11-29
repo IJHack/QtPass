@@ -1,5 +1,13 @@
 var NAVTREEINDEX7 =
 {
+"secrettextbrowser_8cpp_source.html":[4,0,1,83],
+"secrettextbrowser_8h.html":[4,0,1,84],
+"secrettextbrowser_8h_source.html":[4,0,1,84],
+"settingsserializer_8cpp.html":[4,0,1,85],
+"settingsserializer_8cpp_source.html":[4,0,1,85],
+"settingsserializer_8h.html":[4,0,1,86],
+"settingsserializer_8h_source.html":[4,0,1,86],
+"simpletransaction_8cpp.html":[4,0,1,87],
 "simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,87,0],
 "simpletransaction_8cpp_source.html":[4,0,1,87],
 "simpletransaction_8h.html":[4,0,1,88],
@@ -241,13 +249,5 @@ var NAVTREEINDEX7 =
 "struct_totp_1_1_settings.html":[1,3,10,0],
 "struct_totp_1_1_settings.html#a3278972d462fe94dfbc0c52cd51285cf":[1,3,10,0,8],
 "struct_totp_1_1_settings.html#a386ac12f560e143771320223c395dd9f":[1,3,10,0,6],
-"struct_totp_1_1_settings.html#a3a6aaba070bd9ae68bef14a711bd217d":[1,3,10,0,2],
-"struct_totp_1_1_settings.html#a42aef6325578fb7392f98685cdb8324d":[1,3,10,0,7],
-"struct_totp_1_1_settings.html#a5a2bda8d658947dc4e10dec3d21d8ca5":[1,3,10,0,1],
-"struct_totp_1_1_settings.html#a8c8529f1946b9c46f48567ef78ffa386":[1,3,10,0,0],
-"struct_totp_1_1_settings.html#a917cdf30d6342b5e82175c5abcf10d28":[1,3,10,0,9],
-"struct_totp_1_1_settings.html#aa5883b90af9312b768b7c3afbeb5c69a":[1,3,10,0,4],
-"struct_totp_1_1_settings.html#af01d2100389e8356c2fd71d974fa4275":[1,3,10,0,5],
-"struct_totp_1_1_settings.html#af134b340ca954282b2a8713ebed58684":[1,3,10,0,3],
-"struct_user_info.html":[1,2,9]
+"struct_totp_1_1_settings.html#a3a6aaba070bd9ae68bef14a711bd217d":[1,3,10,0,2]
 };

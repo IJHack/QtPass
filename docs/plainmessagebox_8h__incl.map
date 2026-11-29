@@ -1,5 +1,7 @@
 <map id="src/plainmessagebox.h" name="src/plainmessagebox.h">
-<area shape="rect" id="Node000001" title="QMessageBox helpers that force Qt::PlainText so store&#45;controlled names can never be read as rich&#45;text..." alt="" coords="5,5,177,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="34,81,148,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,32,94,66,88,64,89,36"/>
+<area shape="rect" id="Node000001" title="QMessageBox helpers that force Qt::PlainText so store&#45;controlled names can never be read as rich&#45;text..." alt="" coords="38,5,210,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,120,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,32,85,71,81,67,110,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="143,81,230,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,31,168,69,163,69,134,36"/>
 </map>

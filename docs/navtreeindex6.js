@@ -1,5 +1,11 @@
 var NAVTREEINDEX6 =
 {
+"functions_j.html":[3,3,0,10],
+"functions_k.html":[3,3,0,11],
+"functions_l.html":[3,3,0,12],
+"functions_m.html":[3,3,0,13],
+"functions_n.html":[3,3,0,14],
+"functions_o.html":[3,3,0,15],
 "functions_p.html":[3,3,0,16],
 "functions_q.html":[3,3,0,17],
 "functions_r.html":[3,3,0,18],
@@ -136,10 +142,12 @@ var NAVTREEINDEX6 =
 "namespace_enums.html#ac8b64f00258db4fec59578fddbe8ea69ae9f6db885f59f7594cb420d7b4ed5c40":[2,0,0,2,5],
 "namespace_enums.html#ad33195b2ca21f0ffd9b33b76bf09a03e":[2,0,0,3],
 "namespace_plain_message_box.html":[1,5,0],
-"namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071":[2,0,1,2],
-"namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d":[2,0,1,0],
-"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,3],
-"namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335":[2,0,1,1],
+"namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc":[2,0,1,2],
+"namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071":[2,0,1,4],
+"namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d":[2,0,1,1],
+"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,5],
+"namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa":[2,0,1,0],
+"namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335":[2,0,1,3],
 "namespace_window_state_store.html":[1,4,0],
 "namespace_window_state_store.html#a12847c28255482a7c0105efb4f788987":[2,0,2,3],
 "namespace_window_state_store.html#a33978c57279f86bfb1a416ad199858e8":[2,0,2,2],
@@ -241,13 +249,5 @@ var NAVTREEINDEX6 =
 "secretplaintextedit_8cpp_source.html":[4,0,1,81],
 "secretplaintextedit_8h.html":[4,0,1,82],
 "secretplaintextedit_8h_source.html":[4,0,1,82],
-"secrettextbrowser_8cpp.html":[4,0,1,83],
-"secrettextbrowser_8cpp_source.html":[4,0,1,83],
-"secrettextbrowser_8h.html":[4,0,1,84],
-"secrettextbrowser_8h_source.html":[4,0,1,84],
-"settingsserializer_8cpp.html":[4,0,1,85],
-"settingsserializer_8cpp_source.html":[4,0,1,85],
-"settingsserializer_8h.html":[4,0,1,86],
-"settingsserializer_8h_source.html":[4,0,1,86],
-"simpletransaction_8cpp.html":[4,0,1,87]
+"secrettextbrowser_8cpp.html":[4,0,1,83]
 };
