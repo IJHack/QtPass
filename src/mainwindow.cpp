@@ -2039,6 +2039,36 @@ void MainWindow::startReencryptPath() {
   ui->treeView->setDisabled(true);
 }
 
+void MainWindow::askReencryptUnexpected(const QString &dir,
+                                        const QStringList &files) {
+  const QString store = QtPassSettings::getPassStore();
+  QStringList names;
+  for (const QString &file : files) {
+    names << QDir(store).relativeFilePath(file);
+  }
+  names.sort();
+  constexpr int kMaxListed = 15;
+  QStringList listed = names.mid(0, kMaxListed);
+  if (names.size() > kMaxListed) {
+    listed << tr("... and %n more", nullptr,
+                 static_cast<int>(names.size() - kMaxListed));
+  }
+  QMessageBox box(QMessageBox::Question, tr("Give these entries new readers?"),
+                  tr("Re-encrypting would make these entries readable by "
+                     "someone on the folder's recipient list who cannot read "
+                     "them now:\n\n%1\n\nAn entry copied in from another "
+                     "folder can end up here this way. Re-encrypt them "
+                     "anyway?")
+                      .arg(listed.join(QStringLiteral("\n"))),
+                  QMessageBox::Yes | QMessageBox::No, this);
+  box.setTextFormat(Qt::PlainText);
+  box.setDefaultButton(QMessageBox::No);
+  if (box.exec() != QMessageBox::Yes) {
+    return;
+  }
+  QtPassSettings::getImitatePass()->reencryptAlso(dir, files);
+}
+
 /**
  * @brief MainWindow::endReencryptPath re-enable ui elements
  */

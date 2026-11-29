@@ -317,6 +317,7 @@ private Q_SLOTS:
   void imitatePass_copyOntoFolderAndShow();
   void imitatePass_copyOntoExistingEntryClash();
   void imitatePass_copyIntoFolderReencryptsToFolderKey();
+  void imitatePass_reencryptAsksBeforeGivingAnEntryNewReaders();
   void imitatePass_insertAndRemove();
   void imitatePass_generateGpgKeysEmptyExecutable();
   void imitatePass_nestedDirectoryInsertAndShow();
@@ -769,6 +770,100 @@ void tst_integration::imitatePass_copyOntoExistingEntryClash() {
   QVERIFY2(QFile::exists(dst),
            "source must survive a copy onto its own folder");
   QCOMPARE(readFileBytes(dst), copied);
+}
+
+/**
+ * @brief Re-encrypting a folder leaves an entry that would become readable
+ *        by someone on its list who cannot read it now (a copy planted from
+ *        a folder they are not on), names it, and re-encrypts it only once
+ *        the user agrees. Whom the change adds still gains every entry (scan
+ *        finding ANT-2026-SEN4VBBB).
+ */
+void tst_integration::imitatePass_reencryptAsksBeforeGivingAnEntryNewReaders() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  auto writeGpgId = [](const QString &dir, const QStringList &fprs) -> bool {
+    QDir().mkpath(dir);
+    QFile f(QDir::cleanPath(dir + "/.gpg-id"));
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Text))
+      return false;
+    const QByteArray payload = (fprs.join('\n') + "\n").toUtf8();
+    return f.write(payload) == payload.size();
+  };
+  const QString own = QDir::cleanPath(storeDir.path() + "/own");
+  const QString team = QDir::cleanPath(storeDir.path() + "/team");
+  QVERIFY(writeGpgId(storeDir.path(), {m_keyFingerprint}));
+  QVERIFY(writeGpgId(own, {m_keyFingerprint}));
+  QVERIFY(writeGpgId(team, {m_keyFingerprint, m_keyFingerprint2}));
+
+  ImitatePass pass;
+  {
+    AppSettings s = QtPassSettings::load();
+    pass.init(s);
+    pass.updateEnv();
+  }
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("own/secret"), QStringLiteral("s\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  const QString sub1 = encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint);
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  QVERIFY(!sub1.isEmpty() && !sub2.isEmpty());
+
+  // A copy pushed into team/: readable by the first key only.
+  const QString planted = QDir::cleanPath(team + "/planted.gpg");
+  QVERIFY(QFile::copy(QDir::cleanPath(own + "/secret.gpg"), planted));
+  UserInfo first;
+  first.key_id = m_keyFingerprint;
+  first.enabled = true;
+  UserInfo second;
+  second.key_id = m_keyFingerprint2;
+  second.enabled = true;
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(team + QLatin1Char('/'), {first, second});
+    QVERIFY(waitForSignal(endSpy, 60000));
+  }
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{planted});
+  QStringList ids = recipientKeyIds(m_gnupgHome.path(), planted);
+  QVERIFY2(!ids.contains(sub2),
+           qPrintable(QStringLiteral("the planted copy must not be handed to "
+                                     "the second key unasked, got: %1")
+                          .arg(ids.join(','))));
+
+  // The user agrees.
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.reencryptAlso(team, {planted});
+    QVERIFY(waitForSignal(endSpy, 60000));
+  }
+  ids = recipientKeyIds(m_gnupgHome.path(), planted);
+  QVERIFY2(ids.contains(sub2), qPrintable(ids.join(',')));
+
+  // Adding someone in Users gives them every entry, unasked.
+  const QString solo = QDir::cleanPath(storeDir.path() + "/solo");
+  QVERIFY(writeGpgId(solo, {m_keyFingerprint}));
+  {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("solo/entry"), QStringLiteral("e\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  unexpected.clear();
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(solo + QLatin1Char('/'), {first, second});
+    QVERIFY(waitForSignal(endSpy, 60000));
+  }
+  QCOMPARE(unexpected.count(), 0);
+  ids =
+      recipientKeyIds(m_gnupgHome.path(), QDir::cleanPath(solo + "/entry.gpg"));
+  QVERIFY2(ids.contains(sub1) && ids.contains(sub2), qPrintable(ids.join(',')));
 }
 
 void tst_integration::imitatePass_copyIntoFolderReencryptsToFolderKey() {
