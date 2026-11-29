@@ -144,6 +144,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a7028a40e120bf6fc152ad1eb8e476667"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load all flat settings into an <a class="el" href="struct_app_settings.html" title="Plain value-object holding all flat QtPass configuration.">AppSettings</a> value object.  <br /></td></tr>
 <tr class="memitem:afcd37ef7fbe678c9d812619e1dfa68ea" id="r_afcd37ef7fbe678c9d812619e1dfa68ea"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#afcd37ef7fbe678c9d812619e1dfa68ea">loadEffective</a> () -&gt; <a class="el" href="struct_app_settings.html">AppSettings</a></td></tr>
 <tr class="memdesc:afcd37ef7fbe678c9d812619e1dfa68ea"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object.">load()</a> with the active profile's own Git flags applied: what the backends and the Git actions run with.  <br /></td></tr>
+<tr class="memitem:ad1c947f8dae712c882de341ba56ec0b0" id="r_ad1c947f8dae712c882de341ba56ec0b0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad1c947f8dae712c882de341ba56ec0b0">takeProfileOfStore</a> (<a class="el" href="struct_app_settings.html">AppSettings</a> &amp;settings, const <a class="el" href="profile_8h.html#acc376c3fd7f5d385732533f298b9007b">Profiles</a> &amp;profiles)</td></tr>
+<tr class="memdesc:ad1c947f8dae712c882de341ba56ec0b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make <code class="param">settings</code> use the profile whose store it opens.  <br /></td></tr>
 <tr class="memitem:ad96b519b92030b127420b2785b2e6bf1" id="r_ad96b519b92030b127420b2785b2e6bf1"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad96b519b92030b127420b2785b2e6bf1">save</a> (const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;settings)</td></tr>
 <tr class="memdesc:ad96b519b92030b127420b2785b2e6bf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist an <a class="el" href="struct_app_settings.html" title="Plain value-object holding all flat QtPass configuration.">AppSettings</a> value object to the singleton store.  <br /></td></tr>
 <tr class="memitem:a5623f8d47534a6c21eb9fd95540b253e" id="r_a5623f8d47534a6c21eb9fd95540b253e"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a5623f8d47534a6c21eb9fd95540b253e">getVersion</a> (const QString &amp;defaultValue=QVariant().toString()) -&gt; QString</td></tr>
@@ -428,7 +430,7 @@ Static Private Attributes</h2></td></tr>
 <p>Whether no backend, the active one or one kept from before a switch, runs or waits for anything (<a class="el" href="class_pass_backend_factory.html#aa8ab517b87e5b6923eed8a963cca3706" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep...">PassBackendFactory::isIdle()</a>). </p>
 <dl class="section return"><dt>Returns</dt><dd>true when all are idle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00319">319</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00398">398</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -476,7 +478,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Seconds before clipboard is cleared. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00199">199</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00278">278</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -529,7 +531,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Dialog geometry as QByteArray. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00180">180</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00259">259</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
@@ -577,7 +579,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Window geometry as QByteArray. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00161">161</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00240">240</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -619,7 +621,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get imitate pass backend instance. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to imitate pass backend. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00315">315</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00394">394</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -703,7 +705,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get currently active pass backend instance. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to pass backend. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00148">148</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00227">227</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-17-summary" class="dynsummary">
 </div>
@@ -751,7 +753,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Path to pass executable. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00244">244</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00323">323</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
@@ -793,7 +795,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Path to password store. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00205">205</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00284">284</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -835,7 +837,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get complete password generation configuration. </p>
 <dl class="section return"><dt>Returns</dt><dd>Password generation configuration. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00086">86</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00165">165</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -883,7 +885,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Active profile name. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00250">250</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00329">329</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
@@ -925,7 +927,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get all configured profiles. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="struct_profile.html" title="One named password store: where it is, how its .gpg-id is signed and, optionally, its own Git switche...">Profile</a> map keyed by profile name. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00090">90</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00169">169</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-26-summary" class="dynsummary">
 </div>
@@ -967,7 +969,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get real pass backend instance. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to real pass backend. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00312">312</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00391">391</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-28-summary" class="dynsummary">
 </div>
@@ -1015,7 +1017,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Window state as QByteArray. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00170">170</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00249">249</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-30-summary" class="dynsummary">
 </div>
@@ -1063,7 +1065,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Application version string. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00152">152</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00231">231</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
@@ -1104,7 +1106,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Initialize executable paths by auto-detecting them. </p>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00229">229</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00308">308</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
@@ -1152,7 +1154,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if always-on-top is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00292">292</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00371">371</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
@@ -1200,7 +1202,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if automatic push is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00298">298</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00377">377</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
@@ -1248,7 +1250,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if close action hides the application. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00287">287</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00366">366</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
@@ -1296,7 +1298,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether process output should be displayed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00307">307</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00386">386</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -1344,7 +1346,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if Git integration is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00256">256</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00335">335</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
@@ -1392,7 +1394,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if grep search is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00272">272</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00351">351</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-46-summary" class="dynsummary">
 </div>
@@ -1440,7 +1442,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if OTP support is enabled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00278">278</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00357">357</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-48-summary" class="dynsummary">
 </div>
@@ -1524,7 +1526,7 @@ Static Private Attributes</h2></td></tr>
 <p><a class="el" href="#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object.">load()</a> with the active profile's own Git flags applied: what the backends and the Git actions run with. </p>
 <p><a class="el" href="#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object.">load()</a> keeps the Git page's values, which every profile without flags of its own falls back to. Never <a class="el" href="#ad96b519b92030b127420b2785b2e6bf1" title="Persist an AppSettings value object to the singleton store.">save()</a> this: the profile's flags would replace the Git page's for every other profile. </p><dl class="section return"><dt>Returns</dt><dd>Current settings, Git flags resolved for the active profile. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00068">68</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00147">147</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-52-summary" class="dynsummary">
 </div>
@@ -1571,7 +1573,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00080">80</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00159">159</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-54-summary" class="dynsummary">
 </div>
@@ -1623,7 +1625,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00187">187</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00266">266</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-56" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-56-summary" class="dynsummary">
 </div>
@@ -1670,7 +1672,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00166">166</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00245">245</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-58-summary" class="dynsummary">
 </div>
@@ -1717,7 +1719,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00226">226</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00305">305</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-60" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-60-summary" class="dynsummary">
 </div>
@@ -1764,7 +1766,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00122">122</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00201">201</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-62" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-62-summary" class="dynsummary">
 </div>
@@ -1811,7 +1813,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00282">282</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00361">361</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-64" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-64-summary" class="dynsummary">
 </div>
@@ -1858,7 +1860,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00176">176</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00255">255</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-66" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-66-summary" class="dynsummary">
 </div>
@@ -1905,7 +1907,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00193">193</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00272">272</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-68" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-68-summary" class="dynsummary">
 </div>
@@ -1946,7 +1948,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00157">157</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00236">236</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
 <div id="dynsection-69" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-69-summary" class="dynsummary">
 </div>
@@ -1958,6 +1960,52 @@ Static Private Attributes</h2></td></tr>
 </div>
 <div id="dynsection-70-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_qt_pass_settings_a8cd81cd735281c71eab54091bde73081_icgraph.svg" width="100%" height="404"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad1c947f8dae712c882de341ba56ec0b0" name="ad1c947f8dae712c882de341ba56ec0b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1c947f8dae712c882de341ba56ec0b0">&#9670;&#160;</a></span>takeProfileOfStore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void QtPassSettings::takeProfileOfStore </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_app_settings.html">AppSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="profile_8h.html#acc376c3fd7f5d385732533f298b9007b">Profiles</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>profiles</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make <code class="param">settings</code> use the profile whose store it opens. </p>
+<p>A store folder typed in the first-run wizard or in Settings kept the profile, and so the signing key, that was active before: a signed profile's store typed under an unsigned profile was opened with every <span class="tt">.gpg-id</span> check off. When <code class="param">settings.passStore</code> is a profile's store, that profile becomes active with its signing key (of several on one folder: the active one, else one with a signing key, else the first by name). A folder inside or above a signed profile's store is not looked at: a signed list names the folder it was written for, so a store opened inside another with that store's key would refuse its lists. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">settings</td><td>The settings to adjust; passStore is read. </td></tr>
+    <tr><td class="paramname">profiles</td><td>The profiles to look in. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="qtpasssettings_8cpp_source.html#l00116">116</a> of file <a class="el" href="qtpasssettings_8cpp_source.html">qtpasssettings.cpp</a>.</p>
+<div id="dynsection-71" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-71-summary" class="dynsummary">
+</div>
+<div id="dynsection-71-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_qt_pass_settings_ad1c947f8dae712c882de341ba56ec0b0_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

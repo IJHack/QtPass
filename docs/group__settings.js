@@ -118,6 +118,7 @@ var group__settings =
       [ "setSavestate", "class_qt_pass_settings.html#abd5068c7125fcc7d9eb238aea028fd95", null ],
       [ "setUsePass", "class_qt_pass_settings.html#aa7f0ddeedf7401d3fc718ab976938ca2", null ],
       [ "setVersion", "class_qt_pass_settings.html#a8cd81cd735281c71eab54091bde73081", null ],
+      [ "takeProfileOfStore", "class_qt_pass_settings.html#ad1c947f8dae712c882de341ba56ec0b0", null ],
       [ "initialized", "class_qt_pass_settings.html#a182a8c7e9d3fc5738da9c9c67ea7a743", null ],
       [ "m_instance", "class_qt_pass_settings.html#adee7d69291b6dea108ddc7b5e0399103", null ]
     ] ],

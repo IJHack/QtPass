@@ -1,6 +1,6 @@
 var NAVTREEINDEX4 =
 {
-"class_qt_pass_settings.html#a182a8c7e9d3fc5738da9c9c67ea7a743":[1,4,4,38],
+"class_qt_pass_settings.html#a182a8c7e9d3fc5738da9c9c67ea7a743":[1,4,4,39],
 "class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d":[1,4,4,9],
 "class_qt_pass_settings.html#a2b30ee2cd3b185148f63fca568c33f6e":[1,4,4,32],
 "class_qt_pass_settings.html#a34ba20416835e4de168d4c66f9076b2b":[1,4,4,10],
@@ -27,12 +27,13 @@ var NAVTREEINDEX4 =
 "class_qt_pass_settings.html#ac1f692aef9f02af744bcce281ba627fe":[1,4,4,30],
 "class_qt_pass_settings.html#ac2673c76b268f6a622c8b3c7829ff8db":[1,4,4,11],
 "class_qt_pass_settings.html#ad15e182609e00a394ec9acdd4d1a19f5":[1,4,4,6],
+"class_qt_pass_settings.html#ad1c947f8dae712c882de341ba56ec0b0":[1,4,4,38],
 "class_qt_pass_settings.html#ad23c0edfc2df7bc06df700b8468a8528":[1,4,4,8],
 "class_qt_pass_settings.html#ad4152bd817991b07af145a0368b7cb1d":[1,4,4,22],
 "class_qt_pass_settings.html#ad7bcd850d6cb2b8046e2d8deb4822639":[1,4,4,1],
 "class_qt_pass_settings.html#ad96b519b92030b127420b2785b2e6bf1":[1,4,4,29],
 "class_qt_pass_settings.html#adceeba713360a20aa915923caedb9806":[1,4,4,2],
-"class_qt_pass_settings.html#adee7d69291b6dea108ddc7b5e0399103":[1,4,4,39],
+"class_qt_pass_settings.html#adee7d69291b6dea108ddc7b5e0399103":[1,4,4,40],
 "class_qt_pass_settings.html#aead53a3d50a85e281db276edf586ffc8":[1,4,4,5],
 "class_qt_pass_settings.html#aed89066431636ed49ae1d65938dcd7cc":[1,4,4,21],
 "class_qt_pass_settings.html#aef634f4b530941fbb41f0f1073f5f1f4":[1,4,4,31],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "class_store_wizard_page.html#a8089e9bf2ad6987d309fcccfde5b2eff":[1,5,6,3],
 "class_store_wizard_page.html#aa588d7e82031fbeda97582e6f0840319":[1,5,6,2],
 "class_store_wizard_page.html#aae5d59844d129b96be47ff6749ff7e7c":[1,5,6,6],
-"class_store_wizard_page.html#abaaf1e540ea6366d352a691eea7a3db5":[1,5,6,8],
-"class_store_wizard_page.html#ae5388dcec4290d7df80987b389a0e57b":[1,5,6,9]
+"class_store_wizard_page.html#abaaf1e540ea6366d352a691eea7a3db5":[1,5,6,8]
 };

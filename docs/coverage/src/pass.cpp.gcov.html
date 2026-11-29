@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 13:45:42</td>
+            <td class="headerValue">2026-11-29 15:02:42</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -1228,10 +1228,10 @@
 <span id="L1155"><span class="lineNum">    1155</span>              : #endif</span>
 <span id="L1156"><span class="lineNum">    1156</span>              : </span>
 <span id="L1157"><span class="lineNum">    1157</span>              : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">        4522 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">        4540 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1159"><span class="lineNum">    1159</span>              :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1160"><span class="lineNum">    1160</span> <span class="tlaGNC">        8097 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaGNC">        3575 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1160"><span class="lineNum">    1160</span> <span class="tlaGNC">        8133 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1161"><span class="lineNum">    1161</span> <span class="tlaGNC">        3593 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1162"><span class="lineNum">    1162</span>              : }</span>
 <span id="L1163"><span class="lineNum">    1163</span>              : </span>
 <span id="L1164"><span class="lineNum">    1164</span>              : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1325,8 +1325,8 @@
 <span id="L1252"><span class="lineNum">    1252</span> <span class="tlaGNC">          68 :   const QString store = scopePath(QString());</span></span>
 <span id="L1253"><span class="lineNum">    1253</span> <span class="tlaGNC">          68 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1254"><span class="lineNum">    1254</span> <span class="tlaGNC">          68 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaGNC">         187 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1256"><span class="lineNum">    1256</span> <span class="tlaGNC">         374 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaGNC">         205 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1256"><span class="lineNum">    1256</span> <span class="tlaGNC">         410 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1257"><span class="lineNum">    1257</span> <span class="tlaGNC">          68 :                      });</span></span>
 <span id="L1258"><span class="lineNum">    1258</span>              : }</span>
 <span id="L1259"><span class="lineNum">    1259</span>              : </span>

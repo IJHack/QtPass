@@ -1,0 +1,12 @@
+<map id="QtPassSettings::takeProfileOfStore" name="QtPassSettings::takeProfileOfStore">
+<area shape="rect" id="Node000001" title="Make settings use the profile whose store it opens." alt="" coords="732,28,928,72"/>
+<area shape="rect" id="Node000002" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="502,5,673,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="714,36,673,33,673,27,719,36"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#ab3751f42ebb07cd299f6ad494ea21c55" title="Point the active profile at its new name after a rename (or at none after a deletion),..." alt="" coords="491,57,684,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="720,63,685,70,685,65,714,64"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,..." alt="" coords="249,65,443,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="473,79,444,82,443,77,478,79"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,65,201,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="230,79,201,82,201,77,236,79"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="143,50,130,46,103,44,78,46,64,51,60,56,67,65,61,65,55,56,60,47,77,41,103,39,131,41,148,50"/>
+</map>
