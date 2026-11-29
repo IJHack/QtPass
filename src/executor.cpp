@@ -447,7 +447,10 @@ auto Executor::stopRunning() -> bool {
 #ifdef Q_OS_UNIX
     // Also once the leader is gone: a child that ignored SIGTERM goes on in
     // the old session while the queue has moved on. Not when the pid came
-    // back as the next run's own (and so its session's) id.
+    // back as the next run's own (and so its session's) id. That a pid is
+    // taken within the second by some other process that leads a group of
+    // its own is not ruled out: unlikely, and the price of reaching the
+    // child.
     const bool pidReused =
         !stillThisRun && running && m_process.processId() == pid;
     if (!pidReused) {
