@@ -1351,6 +1351,17 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
   const QByteArray was = qgetenv("GNUPGHOME");
   const bool had = qEnvironmentVariableIsSet("GNUPGHOME");
   qputenv("GNUPGHOME", home.path().toLocal8Bit());
+  // gpg's own words, untranslated, to tell its refusal from a timeout.
+  const QByteArray wasLang = qgetenv("LC_ALL");
+  const bool hadLang = qEnvironmentVariableIsSet("LC_ALL");
+  qputenv("LC_ALL", "C");
+  const auto restoreLang = qScopeGuard([&wasLang, hadLang] {
+    if (hadLang) {
+      qputenv("LC_ALL", wasLang);
+    } else {
+      qunsetenv("LC_ALL");
+    }
+  });
   const auto restore = qScopeGuard([&was, had, &home] {
     QProcess kill;
     kill.start(QStringLiteral("gpgconf"),
@@ -1374,6 +1385,10 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
                                       Qt::DirectConnection));
   });
   QCOMPARE(run.messageBoxes, 1);
+  // gpg refused the packet itself, not a timeout or another error.
+  QVERIFY2(
+      run.messageText.contains(QStringLiteral("subpacket of type 7 too short")),
+      qPrintable(run.messageText));
   QVERIFY(dialog.importedKeyId().isEmpty());
 
   // The keyring still reads: nothing of the block reached it.
