@@ -44,6 +44,7 @@ private Q_SLOTS:
   void initialiseFailsWhenTheDirectoryCannotBeCreated();
   void initialiseRefusesWhenNoGenerationCanBeReserved();
   void initialiseWritesNothingWithoutTheSecretKey();
+  void initialiseSignsWithAnExportedKey();
   void initialiseSignsAndCommitsTheSignature();
   void initialiseRefusesASignatureByAnotherKey();
   void initialiseReportsAFailingGit();
@@ -1154,6 +1155,36 @@ void tst_profileinit::gitIdentityConfiguredFalseWhenGitCannotRun() {
   s.gitExecutable = QStringLiteral("/nonexistent/git");
   QVERIFY2(!ProfileInit::gitIdentityConfigured(dir.path(), s),
            "no git, no identity");
+}
+
+/**
+ * @brief With no signing key set, a new store's list is signed with the key
+ *        exported for pass: here its secret key is missing, so nothing is
+ *        written and the note names it (scan finding ANT-2026-3RLKFIL7).
+ */
+void tst_profileinit::initialiseSignsWithAnExportedKey() {
+  // PASSWORD_STORE_SIGNING_KEY as exported for pass, put back after.
+  const QByteArray was = qgetenv("PASSWORD_STORE_SIGNING_KEY");
+  const bool had = qEnvironmentVariableIsSet("PASSWORD_STORE_SIGNING_KEY");
+  const auto restore = qScopeGuard([was, had] {
+    if (had) {
+      qputenv("PASSWORD_STORE_SIGNING_KEY", was);
+    } else {
+      qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+    }
+  });
+  qputenv("PASSWORD_STORE_SIGNING_KEY", kSigningKey.toUtf8());
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  AppSettings s;
+  s.passSigningKey.clear();
+  s.gpgExecutable = QStringLiteral("/nonexistent/gpg");
+  QString note;
+  QVERIFY(!ProfileInit::initialise(dir.path(), twoUsers(), s, false, &note));
+  QVERIFY2(note.contains(kSigningKey) &&
+               note.contains(QStringLiteral("is not available")),
+           qPrintable(note));
+  QVERIFY(!QFile::exists(QDir(dir.path()).filePath(QStringLiteral(".gpg-id"))));
 }
 
 QTEST_MAIN(tst_profileinit)

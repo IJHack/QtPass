@@ -317,6 +317,7 @@ private Q_SLOTS:
   void gpgHomeMissingFallsBackAndWarns();
   void gpgHomeClearedRestoresInheritedValue();
   void updateEnvSetsExpectedVars();
+  void updateEnvKeepsAnExportedSigningKey();
   void updateEnvEmptyCustomCharsetFallsBackToAllChars();
   void updateEnvWslenvContainsRequiredVars();
   void gpgOptsCarryTheOutputLimitAfterTheUsersOwn();
@@ -7744,6 +7745,44 @@ void tst_util::readsAColonNamedFileInTheStore() {
   }
   QCOMPARE(Util::readRegularFileInStore(store.path(), list, 1024),
            std::optional<QByteArray>(QByteArrayLiteral("ALICE\n")));
+}
+
+/**
+ * @brief With no signing key set, the one exported for pass stays in the
+ *        environment pass runs in: removing it turned pass's own list check
+ *        off (scan finding ANT-2026-3RLKFIL7).
+ */
+void tst_util::updateEnvKeepsAnExportedSigningKey() {
+  // PASSWORD_STORE_SIGNING_KEY as exported for pass, put back after.
+  const QByteArray was = qgetenv("PASSWORD_STORE_SIGNING_KEY");
+  const bool had = qEnvironmentVariableIsSet("PASSWORD_STORE_SIGNING_KEY");
+  const auto restore = qScopeGuard([was, had] {
+    if (had) {
+      qputenv("PASSWORD_STORE_SIGNING_KEY", was);
+    } else {
+      qunsetenv("PASSWORD_STORE_SIGNING_KEY");
+    }
+  });
+  qputenv("PASSWORD_STORE_SIGNING_KEY", "EXPORTEDKEY");
+  TestPass pass;
+  QTemporaryDir tmpDir;
+  QVERIFY(tmpDir.isValid());
+  PassStoreGuard storeGuard(QtPassSettings::getPassStore());
+  QtPassSettings::setPassStore(tmpDir.path());
+  AppSettings s = QtPassSettings::load();
+  s.passSigningKey.clear();
+  pass.init(s);
+  pass.updateEnv();
+  QCOMPARE(
+      pass.environment().value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY")),
+      QStringLiteral("EXPORTEDKEY"));
+  // A key set in QtPass wins.
+  s.passSigningKey = QStringLiteral("OWNKEY");
+  pass.init(s);
+  pass.updateEnv();
+  QCOMPARE(
+      pass.environment().value(QStringLiteral("PASSWORD_STORE_SIGNING_KEY")),
+      QStringLiteral("OWNKEY"));
 }
 
 QTEST_MAIN(tst_util)
