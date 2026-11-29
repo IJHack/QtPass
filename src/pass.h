@@ -141,6 +141,21 @@ public:
    */
   virtual void Insert(QString file, QString value, bool force) = 0;
   /**
+   * @brief Who saving over an existing entry would let read it who cannot
+   *        read it now, each as "name (key ID)".
+   *
+   * Asked by the edit dialog before Insert(), so a list that changed under
+   * the entry (removed, or its folder renamed or moved past it) does not
+   * hand the entry to someone new unasked. None by default; the native
+   * backend tells.
+   * @param file The entry, relative to the store, without ".gpg".
+   * @return The names; empty when nothing needs asking or it cannot be told.
+   */
+  virtual auto readersAnEditWouldAdd(const QString &file) -> QStringList {
+    Q_UNUSED(file)
+    return {};
+  }
+  /**
    * @brief Remove password file or directory.
    * @param file Path to remove.
    * @param isDir true if removing a directory.

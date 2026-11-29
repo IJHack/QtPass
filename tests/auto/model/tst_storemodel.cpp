@@ -52,11 +52,47 @@ private Q_SLOTS:
   void filterRegularExpression();
   void setStoreUpdatesPath();
   void dataEditRoleKeepsGpgExtension();
+  void dataKeepsGpgOnAFolderName();
   void filterAcceptsNonGpgFileMatchingRegex();
   void rootIndexForNullFs();
   void rootIndexForMatchesManualMapping();
   void filterAcceptsAColonName();
 };
+
+/**
+ * @brief ".gpg" is dropped from an entry's name, not from a folder's: a
+ *        folder renamed to "admins.gpg" must not pass in the tree for the
+ *        "admins" it may stand in for (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_storemodel::dataKeepsGpgOnAFolderName() {
+  QTemporaryDir tempDir;
+  QVERIFY(QDir(tempDir.path()).mkdir(QStringLiteral("admins.gpg")));
+  QFile f(tempDir.path() + "/admins.gpg/root-pw.gpg");
+  QVERIFY(f.open(QFile::WriteOnly));
+  f.close();
+  QVERIFY(QDir(tempDir.path()).mkdir(QStringLiteral("empty.gpg")));
+
+  QFileSystemModel fsm;
+  fsm.setRootPath(tempDir.path());
+  StoreModel sm;
+  sm.setModelAndStore(&fsm, tempDir.path());
+
+  QTRY_VERIFY(fsm.index(tempDir.path() + "/admins.gpg/root-pw.gpg").isValid());
+  const QModelIndex folder =
+      sm.mapFromSource(fsm.index(tempDir.path() + "/admins.gpg"));
+  QCOMPARE(sm.data(folder, Qt::DisplayRole).toString(),
+           QStringLiteral("admins.gpg"));
+  const QModelIndex entry =
+      sm.mapFromSource(fsm.index(tempDir.path() + "/admins.gpg/root-pw.gpg"));
+  QCOMPARE(sm.data(entry, Qt::DisplayRole).toString(),
+           QStringLiteral("root-pw"));
+
+  // An empty folder is searched by the name shown.
+  const QModelIndex empty = fsm.index(tempDir.path() + "/empty.gpg");
+  sm.setFilterRegularExpression(
+      QRegularExpression(QStringLiteral("empty\\.gpg$")));
+  QVERIFY(sm.filterAcceptsRow(empty.row(), empty.parent()));
+}
 
 void tst_storemodel::dataRemovesGpgExtension() {
   QTemporaryDir tempDir;
