@@ -1300,7 +1300,7 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
   {
     AppSettings s = QtPassSettings::load();
     s.activeProfile = QStringLiteral("private");
-    s.useGit = true;
+    s.useGit = false;
     s.autoPush = false;
     s.autoPull = false;
     QtPassSettings::save(s);
@@ -1324,14 +1324,14 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
   QVERIFY(inTeam.useGit && inTeam.autoPush && inTeam.autoPull);
   QVERIFY(QtPassSettings::isAutoPush());
   const AppSettings page = QtPassSettings::load();
-  QVERIFY2(page.useGit && !page.autoPush && !page.autoPull,
+  QVERIFY2(!page.useGit && !page.autoPush && !page.autoPull,
            "the Git page keeps its own values while team is active");
 
   QVERIFY(QMetaObject::invokeMethod(m_window.data(),
                                     "on_profileBox_currentTextChanged",
                                     Q_ARG(QString, QStringLiteral("private"))));
   const AppSettings back = QtPassSettings::loadEffective();
-  QVERIFY2(back.useGit && !back.autoPush && !back.autoPull,
+  QVERIFY2(!back.useGit && !back.autoPush && !back.autoPull,
            "private falls back to the Git page, untouched by team");
   QVERIFY(!QtPassSettings::isAutoPush());
 }
