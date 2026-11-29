@@ -5,6 +5,10 @@
 
 #include "pass.h"
 
+#include <QSet>
+
+#include <QHash>
+
 /**
  * @class RealPass
  * @brief Implementation of Pass that wraps the 'pass' command-line tool.
@@ -65,6 +69,53 @@ class RealPass : public Pass {
    */
   auto refuseMisreadList(const QString &entry, const QString &tree,
                          const QString &except = QString()) -> bool;
+
+  /// Where `pass mv` or `pass cp` puts @p src for @p dest, by pass's rules.
+  struct PassMoveTarget {
+    /// The destination as pass resolves it (`.gpg` added for an entry
+    /// unless it names a folder).
+    QString newPath;
+    /// What is written: inside newPath when that is a folder.
+    QString written;
+  };
+  /**
+   * @brief Resolve a move or copy as pass does (passMoveOrCopy()).
+   * @param src The source file or folder.
+   * @param dest The destination.
+   * @return Where pass reads the destination and what it writes.
+   */
+  [[nodiscard]] auto passMoveTarget(const QString &src,
+                                    const QString &dest) const
+      -> PassMoveTarget;
+  /// Probe results kept over one check: list lines to the primary keys a
+  /// throwaway encryption reaches, and the keyring's ID to primary map.
+  struct WidenProbes {
+    /// Joined list lines to primary fingerprints; empty for no answer.
+    QHash<QString, QSet<QString>> reach;
+    /// Key or subkey ID to primary fingerprint (Pass::primaryKeysOf()).
+    QHash<QString, QString> primaries;
+  };
+  /**
+   * @brief Whether re-encrypting @p entry to @p target would let someone
+   *        read it who cannot now, and whom changing @p before into
+   *        @p target does not add. A list the probe cannot read, and an
+   *        entry whose recipients gpg cannot list, count as yes.
+   * @param entry The entry.
+   * @param target The list pass would encrypt it to.
+   * @param before The list it had; equal to @p target when unchanged.
+   * @param probes Kept across the entries of one check.
+   * @return Whether it would gain a reader.
+   */
+  auto entryWouldGain(const QString &entry, const QStringList &target,
+                      const QStringList &before, WidenProbes &probes) -> bool;
+  /**
+   * @brief Every entry pass's re-encryption walk takes below @p folder:
+   *        `*.gpg` files, links and `.git` left out, as pass's find does.
+   * @param folder An absolute folder.
+   * @return Absolute paths.
+   */
+  [[nodiscard]] static auto passEntriesUnder(const QString &folder)
+      -> QStringList;
 
   /// The entry the last Insert() writes, and whether it existed beforehand.
   QString m_insertTarget;
@@ -128,6 +179,26 @@ public:
    * @param users GPG recipients.
    */
   void Init(QString path, const QList<UserInfo> &users) override;
+  /**
+   * @brief The entries `pass init` of @p dir would hand someone new: each
+   *        entry below the folder goes to its own list below it, or else
+   *        to the one written now, less whom that adds.
+   * @param dir The folder, relative to the store or absolute.
+   * @param users The keys to write; the enabled ones count.
+   * @return Absolute paths; empty when none.
+   */
+  auto entriesInitWouldWiden(const QString &dir, const QList<UserInfo> &users)
+      -> QStringList override;
+  /**
+   * @brief The entries `pass mv` or `pass cp` would hand someone new: those
+   *        already in a destination folder (re-encrypted whole), and those
+   *        inside a folder that moves, each against the list it will get.
+   * @param src The source file or folder.
+   * @param dest The destination.
+   * @return Absolute paths; empty when none.
+   */
+  auto entriesMoveWouldWiden(const QString &src, const QString &dest)
+      -> QStringList override;
 
   // Pass interface
 public:

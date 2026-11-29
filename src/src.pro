@@ -84,6 +84,7 @@ SOURCES   += mainwindow.cpp \
              util.cpp \
              sshauthsock.cpp \
              pathvalidator.cpp \
+             passrunquestion.cpp \
              templateio.cpp \
              usersdialog.cpp \
              keygendialog.cpp \
@@ -122,6 +123,7 @@ HEADERS   += mainwindow.h \
              util.h \
              sshauthsock.h \
              pathvalidator.h \
+             passrunquestion.h \
              templateio.h \
              usersdialog.h \
              keygendialog.h \

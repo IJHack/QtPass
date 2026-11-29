@@ -50,6 +50,16 @@
   entry's bytes, and whom you removed is not tracked per entry across runs
   (scan finding ANT-2026-SEN4VBBB,
   [#2375](https://github.com/IJHack/QtPass/pull/2375) on main).
+- With the pass backend too, saving a folder's recipients, and moving,
+  renaming or copying an entry or folder, now ask before an entry there
+  would become readable by someone on its recipient list who cannot read it
+  now, and whom the change does not add: a copy someone pushed in from a
+  folder you are not on, say. pass re-encrypts every entry itself, so QtPass
+  checks before it runs and names those entries; No runs nothing, Yes lets
+  pass go on as before. Who reads an entry is judged by the recipient IDs it
+  carries, as with the native backend, so an entry crafted to name a reader
+  it does not have still passes (scan finding ANT-2026-SEN4VBBB,
+  [#2391](https://github.com/IJHack/QtPass/pull/2391) on main).
 - Saving an edit of an existing entry now asks when the folder's recipient
   list would let someone read it who cannot read it now, and names them with
   their key IDs; the tree shows a folder whose name ends in `.gpg` with that

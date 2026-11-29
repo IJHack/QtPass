@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "storemodel.h"
 #include "pass.h"
+#include "passrunquestion.h"
 #include "pathvalidator.h"
 #include "util.h"
 #include <QApplication>
@@ -502,6 +503,16 @@ auto StoreModel::performDrop(const QString &cleanedSrc,
                              const QString &cleanedDest, Qt::DropAction action,
                              bool force) -> bool {
   if (!m_pass) {
+    return false;
+  }
+  // The pass backend re-encrypts the whole destination folder, and a folder
+  // that moves: asked first when an entry would gain a reader it does not
+  // have.
+  if (!PassRunQuestion::confirm(qobject_cast<QWidget *>(QObject::parent()),
+                                store, [this, &cleanedSrc, &cleanedDest] {
+                                  return m_pass->entriesMoveWouldWiden(
+                                      cleanedSrc, cleanedDest);
+                                })) {
     return false;
   }
   if (action == Qt::MoveAction) {
