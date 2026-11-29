@@ -211,16 +211,21 @@ void PasswordDialog::save() {
          !gain.isEmpty() && gain != shown;
          gain = m_pass->readersAnEditWouldAdd(m_file)) {
       shown = gain;
-      if (QMessageBox::question(
-              this, tr("Give this entry new readers?"),
-              tr("Saving re-encrypts %1 to its folder's recipients, and that "
-                 "now includes someone who cannot read it: %2.\n\nIf you "
-                 "did not change who may read this folder, its recipient "
-                 "list may have been changed or removed, or the folder "
-                 "renamed or moved. Save anyway?")
-                  .arg(m_file, gain.join(QStringLiteral(", "))),
-              QMessageBox::Save | QMessageBox::Cancel,
-              QMessageBox::Cancel) != QMessageBox::Save) {
+      // Plain text: the names are user IDs, chosen by whoever holds the
+      // key the question is about, and markup in one could restyle the
+      // text or hide the name.
+      QMessageBox box(QMessageBox::Question, tr("Give this entry new readers?"),
+                      tr("Saving re-encrypts %1 to its folder's recipients, "
+                         "and that now includes someone who cannot read it: "
+                         "%2.\n\nIf you did not change who may read this "
+                         "folder, its recipient list may have been changed or "
+                         "removed, or the folder renamed or moved. Save "
+                         "anyway?")
+                          .arg(m_file, gain.join(QStringLiteral(", "))),
+                      QMessageBox::Save | QMessageBox::Cancel, this);
+      box.setTextFormat(Qt::PlainText);
+      box.setDefaultButton(QMessageBox::Cancel);
+      if (box.exec() != QMessageBox::Save) {
         return;
       }
     }

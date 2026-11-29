@@ -1108,16 +1108,15 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   }
   const QSet<QString> now = probeKeys(recipients);
   const QStringList ids = recipientIdsOf(path);
-  if (now.isEmpty() || ids.isEmpty()) {
-    return {};
-  }
-  // An entry encrypted with hidden recipients names none of them.
+  // A list the probe cannot read, an entry whose recipients gpg cannot list
+  // (no IDs) and one encrypted with hidden recipients (only zero IDs) give
+  // no answer: asked about, as the re-encryption does.
   const bool hidden =
       std::all_of(ids.cbegin(), ids.cend(), [](const QString &id) {
         return id == QLatin1String("0000000000000000");
       });
-  if (hidden) {
-    return {tr("anyone on the list: the entry's recipients cannot be told")};
+  if (now.isEmpty() || hidden) {
+    return {tr("anyone on the list: who may read this entry cannot be told")};
   }
   QHash<QString, QString> primaries;
   QHash<QString, QString> names;

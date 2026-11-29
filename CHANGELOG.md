@@ -58,9 +58,13 @@
   `admins.gpg` (which the tree showed as `admins`), and your next edit of an
   entry there was encrypted to the top list, them included, without a word.
   Lost convenience: saving over an entry whose readers the list would widen
-  asks once. A new entry is not asked about, and an entry crafted to name a
-  reader it does not have still passes (scan finding ANT-2026-VO6BE4T0,
-  [#2382](https://github.com/IJHack/QtPass/pull/2382) on main).
+  asks once. A new entry is not asked about. Who reads an entry now is
+  judged by the recipient IDs it carries, which whoever can push can write:
+  one push that changes the list (or renames the folder) and also
+  re-encrypts the entries there to name the new key gets no question on 1.8;
+  main keeps the paths it saved for that case (scan finding
+  ANT-2026-VO6BE4T0, [#2382](https://github.com/IJHack/QtPass/pull/2382) on
+  main).
 - The Users dialog ticks only the keys a folder's list names exactly. It
   ticked every key gpg's key search found for the list's lines, and that
   search also finds keys that only resemble a recipient: someone whose key

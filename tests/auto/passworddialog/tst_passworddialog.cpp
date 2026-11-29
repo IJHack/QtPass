@@ -566,16 +566,19 @@ void tst_passworddialog::editThatAddsReadersAsksFirst() {
   d.show();
   QVERIFY(QTest::qWaitForWindowExposed(&d));
   QStringList asked;
+  bool allPlain = true;
   QMessageBox::StandardButton answer = QMessageBox::Cancel;
   QTimer poker;
   poker.setInterval(20);
-  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer]() {
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer, &allPlain]() {
     auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
     if (box == nullptr || box->property("tst_driven").toBool()) {
       return;
     }
     box->setProperty("tst_driven", true);
     asked << box->text();
+    // The names are user IDs the key holder chose: never read as markup.
+    allPlain = allPlain && box->textFormat() == Qt::PlainText;
     box->button(answer)->click();
   });
   poker.start();
@@ -597,6 +600,7 @@ void tst_passworddialog::editThatAddsReadersAsksFirst() {
   QCOMPARE(asked.size(), 2);
   QVERIFY(asked.last().contains(QStringLiteral("Trudy")));
   QCOMPARE(pass.inserted, QStringLiteral("admins.gpg/root-pw"));
+  QVERIFY2(allPlain, "the question is plain text");
 }
 
 QTEST_MAIN(tst_passworddialog)

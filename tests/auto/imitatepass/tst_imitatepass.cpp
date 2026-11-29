@@ -960,6 +960,8 @@ void tst_imitatepass::editNamesWhomTheListWouldAdd() {
   QVERIFY(write("admins.gpg/root-pw.gpg", "AAAAAAAAAAAAAAAA\n"));
   QVERIFY(
       write("admins.gpg/shared.gpg", "AAAAAAAAAAAAAAAA BBBBBBBBBBBBBBBB\n"));
+  // Recipients gpg cannot list: asked about.
+  QVERIFY(write("admins.gpg/blank.gpg", QByteArray()));
   ImitatePass pass;
   pass.init(settingsFor(storeDir.path(), gpg));
   QCOMPARE(
@@ -969,6 +971,8 @@ void tst_imitatepass::editNamesWhomTheListWouldAdd() {
            QStringList());
   QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/new")),
            QStringList());
+  QCOMPARE(
+      pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/blank")).size(), 1);
 #endif
 }
 
