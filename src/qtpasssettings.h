@@ -59,6 +59,15 @@ private:
   static bool initialized;
   static QtPassSettings *m_instance;
 
+  /**
+   * @brief The active profile's own value of a Git flag.
+   * @param key "useGit", "autoPush" or "autoPull".
+   * @param value Receives the flag when the profile sets it.
+   * @return Whether the active profile sets it; false without an active
+   *         profile or when it follows the Git page.
+   */
+  static auto activeProfileFlag(const QString &key, bool *value) -> bool;
+
 public:
   /**
    * @brief Get the singleton instance.
@@ -75,6 +84,16 @@ public:
    * @return Current settings.
    */
   static auto load() -> AppSettings;
+  /**
+   * @brief load() with the active profile's own Git flags applied: what the
+   *        backends and the Git actions run with.
+   *
+   * load() keeps the Git page's values, which every profile without flags
+   * of its own falls back to. Never save() this: the profile's flags would
+   * replace the Git page's for every other profile.
+   * @return Current settings, Git flags resolved for the active profile.
+   */
+  static auto loadEffective() -> AppSettings;
   /**
    * @brief Persist an AppSettings value object to the singleton store.
    *

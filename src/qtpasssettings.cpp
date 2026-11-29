@@ -64,6 +64,28 @@ auto QtPassSettings::load() -> AppSettings {
   return s;
 }
 
+auto QtPassSettings::activeProfileFlag(const QString &key, bool *value)
+    -> bool {
+  const QString name = getProfile();
+  if (name.isEmpty()) {
+    return false;
+  }
+  const QString flag = getProfiles().value(name).value(key);
+  if (flag.isEmpty()) {
+    return false;
+  }
+  *value = flag == QLatin1String("true");
+  return true;
+}
+
+auto QtPassSettings::loadEffective() -> AppSettings {
+  AppSettings s = load();
+  activeProfileFlag(QStringLiteral("useGit"), &s.useGit);
+  activeProfileFlag(QStringLiteral("autoPush"), &s.autoPush);
+  activeProfileFlag(QStringLiteral("autoPull"), &s.autoPull);
+  return s;
+}
+
 void QtPassSettings::save(const AppSettings &settings) {
   SettingsSerializer::save(*getInstance(), settings);
   // A settings save may have changed the "use pass" mode; drop the cached
@@ -473,6 +495,11 @@ void QtPassSettings::setProfileAutoPull(const QString &profileName,
  * @return bool - True if Git usage is enabled, otherwise false.
  */
 auto QtPassSettings::isUseGit(const bool &defaultValue) -> bool {
+  // The active profile's own flag, else the Git page's.
+  bool own = false;
+  if (activeProfileFlag(QStringLiteral("useGit"), &own)) {
+    return own;
+  }
   bool storedValue =
       getInstance()->value(SettingsConstants::useGit, defaultValue).toBool();
   if (storedValue == defaultValue && defaultValue) {
@@ -511,6 +538,10 @@ auto QtPassSettings::isAlwaysOnTop(const bool &defaultValue) -> bool {
 }
 
 auto QtPassSettings::isAutoPush(const bool &defaultValue) -> bool {
+  bool own = false;
+  if (activeProfileFlag(QStringLiteral("autoPush"), &own)) {
+    return own;
+  }
   return getInstance()
       ->value(SettingsConstants::autoPush, defaultValue)
       .toBool();
