@@ -267,6 +267,13 @@ void MainWindow::initTimers() {
   m_uiWatchdog.setInterval(UiWatchdogMs);
   connect(&m_uiWatchdog, &QTimer::timeout, this, [this]() {
     showStatusMessage(tr("Operation timed out; re-enabling interface."));
+    // What still runs can be stopped: a store entry built to keep gpg busy
+    // holds up everything queued behind it. No timer stops it by itself, as
+    // a decrypt may be waiting for a passphrase.
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && !pass->isIdle()) {
+      m_stopButton->show();
+    }
     // Drop any in-flight OTP request so a late finishedShow cannot be mistaken
     // for the answer to it.
     cancelOtpRequest();
@@ -332,6 +339,12 @@ void MainWindow::connectPassSignals(Pass *pass) {
   // The profile box comes back when the queue is done, also after the
   // watchdog released the rest of the interface early.
   connect(pass, &Pass::idle, this, &MainWindow::updateProfileBoxEnabled);
+  // Nothing left to stop.
+  connect(pass, &Pass::idle, this, [this]() {
+    if (m_stopButton != nullptr) {
+      m_stopButton->hide();
+    }
+  });
   connect(pass, &Pass::statusMsg, this, &MainWindow::showStatusMessage);
   connect(pass, &Pass::finishedShow, this, &MainWindow::passShowHandler);
   // Both check the file against their own pending request and ignore the
@@ -490,6 +503,19 @@ void MainWindow::initStatusBar() {
                      .scaledToHeight(statusBar()->height());
   auto *logoApp = new QLabel(statusBar());
   logoApp->setPixmap(logo);
+  m_stopButton = new QPushButton(tr("Stop"), statusBar());
+  m_stopButton->setObjectName(QStringLiteral("stopButton"));
+  m_stopButton->setToolTip(
+      tr("Stop the gpg, git or pass run that is still going"));
+  m_stopButton->hide();
+  connect(m_stopButton, &QPushButton::clicked, this, [this]() {
+    m_stopButton->hide();
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && pass->stopRunning()) {
+      showStatusMessage(tr("Stopping the run that was still going."));
+    }
+  });
+  statusBar()->addPermanentWidget(m_stopButton);
   statusBar()->addPermanentWidget(logoApp);
 }
 

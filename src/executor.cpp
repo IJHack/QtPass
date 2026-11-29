@@ -8,6 +8,7 @@
 #include <QScopeGuard>
 #include <QStringDecoder>
 #include <QThread>
+#include <QTimer>
 #include <algorithm>
 #include <climits>
 #include <utility>
@@ -716,6 +717,34 @@ auto Executor::environment() const -> QProcessEnvironment {
 }
 
 // Also -1 while the head is already running: that one is not cancelled.
+auto Executor::stopRunning() -> bool {
+  if (!running || m_process.state() == QProcess::NotRunning) {
+    return false;
+  }
+  const qint64 pid = m_process.processId();
+  // Not blocking: finished() comes through the event loop as for any run,
+  // and the queue moves on from there.
+#ifdef Q_OS_UNIX
+  if (pid > 0) {
+    ::kill(-static_cast<pid_t>(pid), SIGTERM);
+  }
+#endif
+  m_process.terminate();
+  QTimer::singleShot(kBlockingKillGraceMs, this, [this, pid]() {
+    if (m_process.processId() != pid ||
+        m_process.state() == QProcess::NotRunning) {
+      return;
+    }
+#ifdef Q_OS_UNIX
+    if (pid > 0) {
+      ::kill(-static_cast<pid_t>(pid), SIGKILL);
+    }
+#endif
+    m_process.kill();
+  });
+  return true;
+}
+
 auto Executor::cancelNext() -> int {
   if (running || m_execQueue.isEmpty()) {
     return -1;

@@ -505,6 +505,7 @@ private Q_SLOTS:
   void profilesFillTheBoxAndSwitchTheStore();
   void profileGitFlagsDoNotReplaceTheGitPage();
   void profileBoxIsDisabledWhileAnOperationRuns();
+  void theWatchdogOffersToStopARunThatStillGoes();
   void trayIconFollowsTheSetting();
   void keyPressesReachTheWindow();
   void downArrowInTheSearchBoxMovesToTheTree();
@@ -5072,6 +5073,68 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
   QVERIFY2(!back.useGit && !back.autoPush && !back.autoPull,
            "private falls back to the Git page, untouched by team");
   QVERIFY(!QtPassSettings::isAutoPush());
+}
+
+/**
+ * @brief When the watchdog fires while a run still goes, the status bar
+ *        offers to stop it; Stop ends the run, the queue empties and the
+ *        button goes. No timer stops a run by itself, as a decrypt may wait
+ *        for a passphrase (scan finding ANT-2026-5ZCF42YU).
+ */
+void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a slow git");
+#else
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  const QString slowGit =
+      QDir(scratch.path()).filePath(QStringLiteral("stuck-git"));
+  {
+    QFile f(slowGit);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\nsleep 60\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  auto *stop = m_window->findChild<QPushButton *>(QStringLiteral("stopButton"));
+  QVERIFY(stop != nullptr);
+  QVERIFY(!stop->isVisibleTo(m_window.data()));
+  Pass *backend = QtPassSettings::getPass();
+  AppSettings busy = QtPassSettings::load();
+  busy.useGit = true;
+  busy.gitExecutable = slowGit;
+  backend->init(busy);
+  const auto reinit =
+      qScopeGuard([backend] { backend->init(QtPassSettings::load()); });
+  backend->GitPull();
+  QVERIFY(!backend->isIdle());
+  m_window->m_uiWatchdog.setInterval(10);
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  QElapsedTimer timer;
+  timer.start();
+  stop->click();
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
+  QVERIFY2(timer.elapsed() < 10000, "the stuck git was stopped");
+  QVERIFY(!stop->isVisibleTo(m_window.data()));
+
+  // A run that ends by itself after the watchdog fired takes the button
+  // with it.
+  {
+    QFile f(slowGit);
+    QVERIFY(
+        f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text));
+    f.write("#!/bin/sh\nsleep 1\nexit 0\n");
+  }
+  backend->GitPull();
+  QVERIFY(!backend->isIdle());
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
+  QTRY_VERIFY_WITH_TIMEOUT(!stop->isVisibleTo(m_window.data()), 5000);
+  m_window->m_uiWatchdog.setInterval(MainWindow::UiWatchdogMs);
+#endif
 }
 
 /**

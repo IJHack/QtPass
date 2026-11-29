@@ -38,6 +38,7 @@ class Pass;
 
 class Pass;
 class ProcessOutputPanel;
+class QPushButton;
 class QProgressDialog;
 class QTreeWidgetItem;
 class QtPass;
@@ -627,6 +628,9 @@ private:
   /// completion (see setUiElementsEnabled); armed whenever the UI is
   /// disabled, stopped when it is enabled again.
   QTimer m_uiWatchdog;
+  /// Shown in the status bar once the watchdog fired while a run still
+  /// goes: stops it (Pass::stopRunning()).
+  QPushButton *m_stopButton = nullptr;
   /// Interval of m_uiWatchdog in milliseconds.
   static constexpr int UiWatchdogMs = 30000;
   /// Progress/cancel dialog shown between startReencryptPath() and

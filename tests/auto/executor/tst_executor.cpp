@@ -25,6 +25,7 @@ class tst_executor : public QObject {
   Q_OBJECT
 
 private Q_SLOTS:
+  void stopRunningEndsTheRunAndTheQueueMovesOn();
   void cappedOutputKeepsHeadAndTail();
   void cappedOutputCountsStatusRecordsWhole();
 #ifndef Q_OS_WIN
@@ -1848,6 +1849,59 @@ void tst_executor::blockingRunDrainsWhileItRuns() {
            qPrintable(QString::number(outLeft)));
 }
 #endif
+
+/**
+ * @brief stopRunning() ends the command that is running, as a failed run,
+ *        and the queue moves on to the next one: a store entry crafted to
+ *        keep gpg busy no longer holds up everything queued behind it
+ *        (scan finding ANT-2026-5ZCF42YU). Its child goes too.
+ */
+void tst_executor::stopRunningEndsTheRunAndTheQueueMovesOn() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and sleep");
+#else
+  if (QStandardPaths::findExecutable("sh").isEmpty())
+    QSKIP("sh not found in PATH");
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString marker = QDir(dir.path()).filePath(QStringLiteral("late"));
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  QSignalSpy errors(&exec, &Executor::error);
+  QVERIFY(!exec.stopRunning());
+  // A child that would write the marker if it outlived the stop.
+  exec.execute(
+      1, QStringLiteral("sh"),
+      {"-c", QStringLiteral("(sleep 3; touch '%1') & sleep 30").arg(marker)},
+      true, true);
+  exec.execute(2, QStringLiteral("sh"), {"-c", "echo next"}, true, false);
+  QTRY_VERIFY_WITH_TIMEOUT(!exec.isIdle(), 2000);
+  QTest::qWait(200);
+  QElapsedTimer timer;
+  timer.start();
+  QVERIFY(exec.stopRunning());
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count() + errors.count(), 2, 10000);
+  QVERIFY2(timer.elapsed() < 5000, "the stop does not wait for the run");
+  // The stopped run failed; the next one ran.
+  bool firstFailed = false;
+  for (const QList<QVariant> &e : std::as_const(errors)) {
+    firstFailed = firstFailed || e.at(0).toInt() == 1;
+  }
+  for (const QList<QVariant> &f : std::as_const(finished)) {
+    firstFailed = firstFailed || (f.at(0).toInt() == 1 && f.at(1).toInt() != 0);
+  }
+  QVERIFY2(firstFailed, "the stopped run ends as a failure");
+  bool nextRan = false;
+  for (const QList<QVariant> &f : std::as_const(finished)) {
+    nextRan = nextRan || (f.at(0).toInt() == 2 &&
+                          f.at(2).toString().contains(QStringLiteral("next")));
+  }
+  QVERIFY2(nextRan, "the queue moves on");
+  QVERIFY(!exec.stopRunning());
+  QTest::qWait(3500);
+  QVERIFY2(!QFile::exists(marker), "the run's child was stopped with it");
+#endif
+}
 
 QTEST_MAIN(tst_executor)
 #include "tst_executor.moc"

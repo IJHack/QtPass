@@ -577,6 +577,19 @@ public:
    * @return The id of the cancelled command, or -1 if the queue was empty.
    */
   auto cancelNext() -> int;
+
+  /**
+   * @brief Stop the command that is running, if any: terminate it (its
+   *        whole process group on Unix), and kill it if it is still running
+   *        a grace period later. It then ends as a failed run, through
+   *        error() as any other, and the queue moves on.
+   *
+   * Nothing else limits a queued command: a store entry crafted to keep gpg
+   * busy for minutes held up every later show, save and Git step, while a
+   * decrypt that waits for a passphrase must not be cut off by a timer.
+   * @return Whether a command was running.
+   */
+  auto stopRunning() -> bool;
   /**
    * @brief Whether no command is running and nothing is queued.
    * @return true when the executor has nothing in flight.
