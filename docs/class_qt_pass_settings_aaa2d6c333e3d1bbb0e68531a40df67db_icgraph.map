@@ -1,0 +1,37 @@
+<map id="QtPassSettings::activeProfileFlag" name="QtPassSettings::activeProfileFlag">
+<area shape="rect" id="Node000001" title="The active profile&#39;s own value of a Git flag." alt="" coords="1728,83,1963,110"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#aed89066431636ed49ae1d65938dcd7cc" title="Check whether automatic push is enabled." alt="" coords="1481,57,1680,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1709,84,1680,83,1680,78,1715,84"/>
+<area shape="rect" id="Node000011" href="$class_qt_pass_settings.html#a4519d1aa1f11653585e546dbfde7c8b3" title="Check whether Git integration is enabled." alt="" coords="1058,109,1240,137"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="1709,102,1240,122,1240,117,1715,101"/>
+<area shape="rect" id="Node000003" href="$class_qt_pass.html#ab7c71f983556835691ab2da4a51f5f9b" title="Emit pushRequested() when the settings ask for automatic push." alt="" coords="1294,57,1433,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1463,71,1434,74,1434,69,1468,71"/>
+<area shape="rect" id="Node000004" href="$class_qt_pass.html#a8f03731a98c5de1cc086c10479d63dbb" title="Slot for Pass::finishedInsert: like passStoreChanged(), then emit entryInserted() so the window refre..." alt="" coords="1068,5,1230,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1286,53,1209,36,1210,31,1291,53"/>
+<area shape="rect" id="Node000010" href="$class_qt_pass.html#aa1153ea591126774caa31920020d188e" title="Slot for the backend signals that change the store on disk (git init, remove, init,..." alt="" coords="1052,57,1246,85"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="1276,71,1247,74,1246,69,1281,71"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass.html#a81e0207207f490616dd442837a2469d4" title="Connect the completion signals of one backend to the slots that turn them into output,..." alt="" coords="810,18,1004,63"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1050,28,1005,35,1004,29,1055,27"/>
+<area shape="rect" id="Node000006" href="$class_qt_pass.html#aa74fc7422261b27a790a0ea0d875fc7b" title="Construct the glue and connect it to both pass backends." alt="" coords="588,31,705,58"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="792,43,706,46,706,41,797,42"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,87,483,114"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="571,61,454,89,453,83,576,59"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="428,71,414,68,385,65,357,67,342,72,338,77,345,87,340,85,333,78,339,68,356,62,385,60,415,62,434,71"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,87,239,114"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="269,110,239,112,239,107,274,109"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,163,232,190"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="322,120,173,165,172,160,317,119"/>
+<area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="254,89,289,91,284,92,255,94"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="166,147,151,144,122,141,94,143,79,148,75,153,82,162,77,162,70,154,76,144,93,138,122,136,153,138,171,147"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="1033,57,1004,55,1004,50,1039,57"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a8018af4fb8358cb60db3421842bdaeed" title="Trigger the automatic git push after a change (QtPass::pushRequested()); see Pass::GitPushAutomatic()..." alt="" coords="812,87,1002,114"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="1040,113,1002,112,1002,107,1045,113"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a6961588ebf3c0640200e0cfa920af3be" title="Trigger a git push operation." alt="" coords="827,139,987,166"/>
+<area shape="poly" id="edge18_Node000011_Node000014" title=" " alt="" coords="1046,136,987,145,987,140,1040,136"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="534,87,759,114"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="794,101,760,103,759,98,799,100"/>
+<area shape="poly" id="edge17_Node000013_Node000007" title=" " alt="" coords="516,101,484,103,483,98,521,100"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,139,762,166"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="809,153,763,155,763,150,815,152"/>
+<area shape="poly" id="edge20_Node000015_Node000007" title=" " alt="" coords="556,135,458,118,459,112,561,135"/>
+</map>

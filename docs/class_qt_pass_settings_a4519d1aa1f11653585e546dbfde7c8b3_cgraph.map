@@ -1,15 +1,25 @@
 <map id="QtPassSettings::isUseGit" name="QtPassSettings::isUseGit">
-<area shape="rect" id="Node000001" title="Check whether Git integration is enabled." alt="" coords="5,31,187,58"/>
-<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="493,5,695,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,37,478,22,477,28,187,43"/>
-<area shape="rect" id="Node000004" href="$class_qt_pass_settings.html#a538e612e04fe934535e1f7525d55743c" title="Get password store directory path." alt="" coords="235,56,445,84"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="187,51,222,57,217,58,187,57"/>
-<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="743,5,967,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="696,17,730,19,725,19,696,22"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="412,53,503,37,509,36,413,58"/>
-<area shape="rect" id="Node000005" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="516,81,672,109"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="445,78,503,86,498,86,445,83"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="551,80,544,72,549,63,566,57,594,55,624,57,642,66,636,66,623,62,594,60,568,62,553,67,549,72,556,82"/>
-<area shape="rect" id="Node000006" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="774,81,936,109"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="673,93,761,95,756,95,673,98"/>
+<area shape="rect" id="Node000001" title="Check whether Git integration is enabled." alt="" coords="5,108,187,136"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#aaa2d6c333e3d1bbb0e68531a40df67db" title="The active profile&#39;s own value of a Git flag." alt="" coords="235,57,470,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,105,266,87,262,90,171,110"/>
+<area shape="rect" id="Node000004" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="761,83,964,110"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="187,116,746,98,745,103,187,122"/>
+<area shape="rect" id="Node000008" href="$class_qt_pass_settings.html#a538e612e04fe934535e1f7525d55743c" title="Get password store directory path." alt="" coords="247,159,458,186"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="170,134,266,154,261,156,170,139"/>
+<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#aa1bcf7afe1cccd1a599fe15f86a1b66f" title="Get active profile name." alt="" coords="522,57,710,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="470,69,509,71,503,72,471,74"/>
+<area shape="rect" id="Node000006" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="518,5,713,33"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="426,54,529,36,524,38,427,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="710,78,749,84,743,85,711,84"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1012,83,1235,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="964,94,999,96,993,97,964,99"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="671,31,714,43,810,77,804,77,713,48,671,36"/>
+<area shape="rect" id="Node000007" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="780,5,945,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="713,17,767,19,762,20,714,22"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="458,166,580,157,713,138,804,116,809,115,714,143,581,162,458,171"/>
+<area shape="rect" id="Node000009" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="538,233,694,261"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="404,184,552,228,546,229,404,190"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="573,232,567,224,572,215,589,209,616,207,645,209,662,218,656,218,643,214,616,212,590,214,576,219,572,224,578,234"/>
+<area shape="rect" id="Node000010" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="781,233,944,261"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="694,245,768,247,763,247,694,250"/>
 </map>

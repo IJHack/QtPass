@@ -1,7 +1,17 @@
 <map id="QtPassSettings::isAutoPush" name="QtPassSettings::isAutoPush">
-<area shape="rect" id="Node000001" title="Check whether automatic push is enabled." alt="" coords="5,5,204,33"/>
-<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="252,5,454,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,17,239,19,233,19,204,22"/>
-<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="502,5,725,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="454,17,489,19,484,19,454,22"/>
+<area shape="rect" id="Node000001" title="Check whether automatic push is enabled." alt="" coords="5,83,204,110"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#aaa2d6c333e3d1bbb0e68531a40df67db" title="The active profile&#39;s own value of a Git flag." alt="" coords="252,57,487,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,84,239,84,234,84,204,90"/>
+<area shape="rect" id="Node000004" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="778,57,981,85"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="204,99,444,104,587,102,730,94,791,88,796,88,731,99,587,107,444,110,204,104"/>
+<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#aa1bcf7afe1cccd1a599fe15f86a1b66f" title="Get active profile name." alt="" coords="538,57,727,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="488,69,526,71,520,71,488,74"/>
+<area shape="rect" id="Node000006" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="535,5,730,33"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="443,54,541,37,547,36,444,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="727,69,766,71,760,71,727,74"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1029,57,1252,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="981,69,1016,71,1010,71,981,74"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="702,31,798,54,793,53,702,36"/>
+<area shape="rect" id="Node000007" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="797,5,962,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="731,17,784,19,779,19,731,22"/>
 </map>

@@ -23,13 +23,14 @@ var searchData=
   ['listlinesunder_20',['listLinesUnder',['../class_real_pass.html#ac529c24c10f386ba45af0896eaebf6f1',1,'RealPass']]],
   ['listsigner_21',['listSigner',['../class_real_pass.html#af4b087c502643f89c605c2c80e172cda',1,'RealPass']]],
   ['load_22',['load',['../class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667',1,'QtPassSettings::load()'],['../class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb',1,'SettingsSerializer::load()']]],
-  ['loadgpgkeys_23',['loadGpgKeys',['../class_users_dialog.html#aeeb98a4267c9aaa8c8087d4fb3774565',1,'UsersDialog']]],
-  ['loadkeyring_24',['loadKeyring',['../class_rnp_crypto.html#ac556c26fad6682ee3090fc1fc5fe6e67',1,'RnpCrypto']]],
-  ['loadpasswordconfiguration_25',['loadPasswordConfiguration',['../class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96',1,'SettingsSerializer']]],
-  ['loadprofileform_26',['loadProfileForm',['../class_config_dialog.html#a3afedbe68e00232d5f68382eccfe93cd',1,'ConfigDialog']]],
-  ['loadrecipients_27',['loadRecipients',['../class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b',1,'UsersDialog']]],
-  ['loadverifiedrecipients_28',['loadVerifiedRecipients',['../class_imitate_pass.html#a70e0a1c01484ea4d62aa659bd444e89e',1,'ImitatePass']]],
-  ['localserver_29',['localServer',['../class_single_application.html#a4893f9017498cae49ff2bb6db7f777f7',1,'SingleApplication']]],
-  ['lockpathfor_30',['lockPathFor',['../class_single_application.html#abc53db6f54951bb6f93ad842625f9b50',1,'SingleApplication']]],
-  ['loggableargs_31',['loggableArgs',['../class_pass.html#abaa0009c06b9b53f6c5963763532c7d9',1,'Pass']]]
+  ['loadeffective_23',['loadEffective',['../class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea',1,'QtPassSettings']]],
+  ['loadgpgkeys_24',['loadGpgKeys',['../class_users_dialog.html#aeeb98a4267c9aaa8c8087d4fb3774565',1,'UsersDialog']]],
+  ['loadkeyring_25',['loadKeyring',['../class_rnp_crypto.html#ac556c26fad6682ee3090fc1fc5fe6e67',1,'RnpCrypto']]],
+  ['loadpasswordconfiguration_26',['loadPasswordConfiguration',['../class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96',1,'SettingsSerializer']]],
+  ['loadprofileform_27',['loadProfileForm',['../class_config_dialog.html#a3afedbe68e00232d5f68382eccfe93cd',1,'ConfigDialog']]],
+  ['loadrecipients_28',['loadRecipients',['../class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b',1,'UsersDialog']]],
+  ['loadverifiedrecipients_29',['loadVerifiedRecipients',['../class_imitate_pass.html#a70e0a1c01484ea4d62aa659bd444e89e',1,'ImitatePass']]],
+  ['localserver_30',['localServer',['../class_single_application.html#a4893f9017498cae49ff2bb6db7f777f7',1,'SingleApplication']]],
+  ['lockpathfor_31',['lockPathFor',['../class_single_application.html#abc53db6f54951bb6f93ad842625f9b50',1,'SingleApplication']]],
+  ['loggableargs_32',['loggableArgs',['../class_pass.html#abaa0009c06b9b53f6c5963763532c7d9',1,'Pass']]]
 ];

@@ -70,10 +70,10 @@ var NAVTREEINDEX =
 "class_main_window.html#a097538a4ac04120ab0995cdfdf657e58",
 "class_pass.html#a6ed6c10b07137f62e127b290ebd428a2",
 "class_qt_pass_settings.html#a182a8c7e9d3fc5738da9c9c67ea7a743",
-"class_template_i_o.html#a4e75ba7938c8c5200829b651c1cb651a",
-"functions_j.html",
-"secrettextbrowser_8cpp_source.html",
-"struct_totp_1_1_settings.html#a42aef6325578fb7392f98685cdb8324d"
+"class_store_wizard_page.html#af948497007b04b2b861b0c9882e8ab2b",
+"functions_h.html",
+"secretplaintextedit_8h_source.html",
+"struct_totp_1_1_settings.html#a386ac12f560e143771320223c395dd9f"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
