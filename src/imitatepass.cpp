@@ -732,14 +732,25 @@ auto ImitatePass::signingKeyHeldOnce(const QString &fingerprint) -> bool {
   // A list-filter in gpg.conf hides key blocks from the listing, also with
   // --with-colons, and could hide the second one: one given here replaces
   // it and selects every key. The rest of gpg.conf stays, so the keyrings
-  // listed are those the verification read.
+  // listed are those the verification read. A gpg older than 2.4 knows no
+  // --list-filter, and so none in gpg.conf either: listed without it.
+  const QStringList listArgs{
+      QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+      QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint};
   QString listing;
-  if (Executor::executeBlocking(
-          m_settings.gpgExecutable,
-          {QStringLiteral("--batch"), QStringLiteral("--list-filter"),
-           QStringLiteral("select=key_size>0"), QStringLiteral("--with-colons"),
-           QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint},
-          &listing) != 0) {
+  QString listErr;
+  int rc = Executor::executeBlocking(
+      m_settings.gpgExecutable,
+      QStringList{QStringLiteral("--list-filter"),
+                  QStringLiteral("select=key_size>0")} +
+          listArgs,
+      &listing, &listErr);
+  if (rc != 0 && listErr.contains(QLatin1String("list-filter"))) {
+    listing.clear();
+    rc =
+        Executor::executeBlocking(m_settings.gpgExecutable, listArgs, &listing);
+  }
+  if (rc != 0) {
     return false;
   }
   // Each block by its first user ID, or its key ID when it has none.

@@ -1115,11 +1115,16 @@ void tst_imitatepass::aRevokedOrTwiceHeldSigningKeyVouchesForNothing() {
   const QString script = root.filePath(QStringLiteral("gpg.sh"));
   const QString extra = root.filePath(QStringLiteral("extra-status"));
   const QString blocks = root.filePath(QStringLiteral("blocks"));
+  const QString oldGpg = root.filePath(QStringLiteral("old"));
   {
     QFile f(script);
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
     QTextStream out(&f);
     out << "#!/bin/sh\n"
+        // A gpg before 2.4 when `old` exists: --list-filter unknown.
+        << "case \"$*\" in *--list-filter*) [ -e '" << oldGpg
+        << "' ] && { echo 'gpg: invalid option \"--list-filter\"' >&2; "
+           "exit 2; };; esac\n"
         << "case \"$*\" in *--list-keys*) cat '" << blocks
         << "'; exit 0;; "
            "esac\n"
@@ -1165,6 +1170,14 @@ void tst_imitatepass::aRevokedOrTwiceHeldSigningKeyVouchesForNothing() {
                why.contains(QStringLiteral("Thief")) &&
                why.contains(QStringLiteral("delete it")),
            qPrintable(why));
+  // gpg before 2.4 does not know --list-filter: listed without it, one
+  // block verifies and two are refused (CodeRabbit on #2405).
+  QVERIFY(write(oldGpg, QByteArray()));
+  QVERIFY(write(blocks, one));
+  QVERIFY2(pass.verifyGpgIdFile(gpgId), "old gpg, one block: good");
+  QVERIFY(write(blocks, one + "pub:u:4096:1:Y:1:::u:::scSC:\n"));
+  QVERIFY2(!pass.verifyGpgIdFile(gpgId), "old gpg, two blocks: refused");
+  QFile::remove(oldGpg);
 #endif
 }
 
