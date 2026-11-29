@@ -164,12 +164,19 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
   const QString a = QStringLiteral("AAAAAAAAAAAAAAAA");
   const QString b = QStringLiteral("BBBBBBBBBBBBBBBB");
   // A fake gpg whose "ciphertext" lists its recipients: an encryption writes
-  // the -r arguments, a --list-only reads them back as ENC_TO lines.
+  // the -r arguments, a --list-only reads them back as ENC_TO lines. Each
+  // call logs the GNUPGHOME it ran with.
   const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  const QString homeLog = QDir(tmp.path()).filePath(QStringLiteral("homes"));
+  const QString home = QDir(tmp.path()).filePath(QStringLiteral("gnupg"));
+  QVERIFY(QDir().mkpath(home));
   {
     QFile f(gpg);
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
-    f.write("#!/bin/sh\n"
+    f.write(QByteArray("#!/bin/sh\n"
+                       "echo \"$GNUPGHOME\" >> '") +
+            homeLog.toUtf8() +
+            "'\n"
             "out=''; recips=''; prev=''; last=''\n"
             "for x in \"$@\"; do\n"
             "  [ \"$prev\" = '--output' ] && out=\"$x\"\n"
@@ -235,10 +242,36 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
   QVERIFY(write(QStringLiteral("odd/blank.gpg"), QString()));
   QCOMPARE(pass.entriesInitWouldWiden(QStringLiteral("odd"), {ua}),
            QStringList{QDir(store).filePath(QStringLiteral("odd/blank.gpg"))});
+  // A folder without a list of its own, inside one with a list, renamed:
+  // pass re-encrypts it to that parent's list (A and B), not the store's
+  // (A), so the copy only A reads would gain B.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/group/sub")));
+  QVERIFY(write(QStringLiteral("group/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("group/sub/copy.gpg"), a));
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("group/sub"),
+                                 QDir(store).filePath("group/sub2")),
+      QStringList{QDir(store).filePath(QStringLiteral("group/sub/copy.gpg"))});
   // Renaming an entry in place re-encrypts no folder.
   QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
                                      QDir(store).filePath("renamed"))
               .isEmpty());
+
+  // pass runs gpg with the configured GnuPG home: the probe asks that
+  // keyring too.
+  QFile::remove(homeLog);
+  settings.gpgHome = home;
+  pass.init(settings);
+  pass.updateEnv();
+  pass.entriesInitWouldWiden(QStringLiteral("team"), {ua, ub});
+  QFile seen(homeLog);
+  QVERIFY(seen.open(QIODevice::ReadOnly));
+  const QStringList homes = QString::fromUtf8(seen.readAll())
+                                .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+  QVERIFY(!homes.isEmpty());
+  for (const QString &h : homes) {
+    QCOMPARE(h, home);
+  }
 #endif
 }
 

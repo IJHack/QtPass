@@ -420,6 +420,26 @@ protected:
    */
   auto probeKeys(const QStringList &recipients) -> QSet<QString>;
   /**
+   * @brief Whether the probe and its listings (probeKeys(),
+   *        recipientIdsOf(), primaryKeysOf()) run gpg in the store's
+   *        environment (`env`, which carries a configured GnuPG home) or in
+   *        the inherited one: each backend asks the keyring the encryption
+   *        it checks will use. The native backend encrypts in the inherited
+   *        environment.
+   * @return false here.
+   */
+  [[nodiscard]] virtual auto probesInStoreEnvironment() const -> bool {
+    return false;
+  }
+  /**
+   * @brief Run gpg blocking for the probe, in the environment
+   *        probesInStoreEnvironment() names.
+   * @param args The arguments.
+   * @param out Receives stdout when not null.
+   * @return gpg's exit code; -1 when it did not run.
+   */
+  auto gpgBlocking(const QStringList &args, QString *out) -> int;
+  /**
    * @brief The long key IDs @p file is encrypted to, from gpg's status lines
    *        (ENC_TO), which read the same in every language, unlike its
    *        messages.

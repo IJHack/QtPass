@@ -377,7 +377,7 @@ auto RealPass::entriesInitWouldWiden(const QString &dir,
     -> QStringList {
   const QString store = QDir::cleanPath(m_settings.passStore);
   const QString folder = QDir::cleanPath(
-      QDir::isAbsolutePath(dir) ? dir : Util::joinPath(store, dir));
+      Util::isAbsoluteFsPath(dir) ? dir : Util::joinPath(store, dir));
   const QString ownList =
       QDir::cleanPath(QDir(folder).filePath(QStringLiteral(".gpg-id")));
   QStringList newLines;
@@ -429,8 +429,15 @@ auto RealPass::entriesMoveWouldWiden(const QString &src, const QString &dest)
   // with it (one inside the folder), and otherwise gets the list where the
   // folder lands. Whom that adds gains every entry, as a move means.
   const QString from = QDir::cleanPath(srcInfo.absoluteFilePath());
+  // pass reads the list from where the folder lands, which for a new name
+  // does not exist yet: the nearest folder that does, as after the move.
+  QString landingDir = QDir::cleanPath(target.written);
+  while (!QFileInfo(landingDir).isDir() && landingDir.size() > store.size() &&
+         landingDir.startsWith(store + QLatin1Char('/'))) {
+    landingDir = QFileInfo(landingDir).path();
+  }
   const QStringList landing = getRecipientList(
-      Util::joinPath(target.written, QStringLiteral("x.gpg")), store);
+      Util::joinPath(landingDir, QStringLiteral("x.gpg")), store);
   for (const QString &path : passEntriesUnder(from)) {
     const QString list = QDir::cleanPath(getGpgIdPath(path, store));
     const QStringList current = getRecipientList(path, store);
