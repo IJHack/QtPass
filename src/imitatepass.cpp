@@ -231,8 +231,7 @@ void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
   file = file + ".gpg";
   QString gpgIdPath = Pass::getGpgIdPath(file, m_settings.passStore);
   if (!verifyGpgIdFile(gpgIdPath)) {
-    emit critical(tr("Check .gpg-id file signature!"),
-                  tr("Signature for %1 is invalid.").arg(gpgIdPath));
+    emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdPath));
     return;
   }
   transactionHelper trans(this, PASS_INSERT);
@@ -463,8 +462,7 @@ auto ImitatePass::signGpgIdFile(const QString &gpgIdFile,
     return false;
   }
   if (!verifyGpgIdFile(gpgIdFile)) {
-    emit critical(tr("Check .gpg-id file signature!"),
-                  tr("Signature for %1 is invalid.").arg(gpgIdFile));
+    emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdFile));
     return false;
   }
   return true;
@@ -638,6 +636,7 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
  * @return was verification successful?
  */
 auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
+  m_verifyRefusal.clear();
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
   QStringList signingKeys =
       m_settings.passSigningKey.split(" ", Qt::SkipEmptyParts);
@@ -688,8 +687,14 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
     }
   }
   QString out;
-  QStringList args = QStringList{"--batch", "--verify",    "--status-fd=1",
-                                 "--",      pgpg(sigCopy), pgpg(listCopy)};
+  // --trust-model pgp, whatever gpg.conf says: under `trust-model always`
+  // gpg skips the trust check that reports KEYREVOKED, so a revoked key that
+  // has also expired came back as merely expired. --no-auto-check-trustdb:
+  // the revoked flag comes from the key block, not from a rebuilt trustdb.
+  QStringList args =
+      QStringList{"--batch",     "--trust-model=pgp", "--no-auto-check-trustdb",
+                  "--verify",    "--status-fd=1",     "--",
+                  pgpg(sigCopy), pgpg(listCopy)};
   int result = Executor::executeBlocking(m_settings.gpgExecutable, args, &out);
   if (result != 0) {
 #ifdef QT_DEBUG
@@ -704,14 +709,81 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
   if (!m.hasMatch()) {
     return false;
   }
+  // gpg reports a signature by a revoked key as REVKEYSIG plus KEYREVOKED,
+  // and still prints VALIDSIG and exits 0. A signing key revoked because it
+  // was compromised must not vouch for a recipient list.
+  static const QRegularExpression revoked(
+      QStringLiteral(R"(^\[GNUPG:\] (?:REVKEYSIG|KEYREVOKED)\b)"),
+      QRegularExpression::MultilineOption);
+  if (revoked.match(out).hasMatch()) {
+    return false;
+  }
   QStringList fingerprints = m.capturedTexts();
   fingerprints.removeFirst();
   for (auto &key : signingKeys) {
     if (fingerprints.contains(key)) {
-      return true;
+      return signingKeyHeldOnce(fingerprints.value(0));
     }
   }
   return false;
+}
+
+auto ImitatePass::signingKeyHeldOnce(const QString &fingerprint) -> bool {
+  // A list-filter in gpg.conf hides key blocks from the listing, also with
+  // --with-colons, and could hide the second one: one given here replaces
+  // it and selects every key. The rest of gpg.conf stays, so the keyrings
+  // listed are those the verification read. A gpg older than 2.4 knows no
+  // --list-filter, and so none in gpg.conf either: listed without it.
+  const QStringList listArgs{
+      QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+      QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint};
+  QString listing;
+  QString listErr;
+  int rc = Executor::executeBlocking(
+      m_settings.gpgExecutable,
+      QStringList{QStringLiteral("--list-filter"),
+                  QStringLiteral("select=key_size>0")} +
+          listArgs,
+      &listing, &listErr);
+  if (rc != 0 && listErr.contains(QLatin1String("list-filter"))) {
+    listing.clear();
+    rc =
+        Executor::executeBlocking(m_settings.gpgExecutable, listArgs, &listing);
+  }
+  if (rc != 0) {
+    return false;
+  }
+  // Each block by its first user ID, or its key ID when it has none.
+  QStringList holders;
+  bool named = true;
+  for (const QString &line : listing.split(QLatin1Char('\n'))) {
+    const QStringList field = line.split(QLatin1Char(':'));
+    if (field.value(0) == QLatin1String("pub")) {
+      holders << field.value(4);
+      named = false;
+    } else if (field.value(0) == QLatin1String("uid") && !named &&
+               !holders.isEmpty()) {
+      holders.last() = QStringLiteral("%1 (%2)").arg(
+          Pass::plainUserId(field.value(9)), holders.last());
+      named = true;
+    }
+  }
+  if (holders.size() > 1) {
+    m_verifyRefusal =
+        tr("The signing key %1 is held by more than one key: %2. gpg may "
+           "judge a signature by any of them, so no signed recipient list is "
+           "accepted. A key that holds someone else's signing key as a "
+           "subkey was made to do so: look at it, and delete it if you did "
+           "not expect it.")
+            .arg(fingerprint, holders.join(QStringLiteral(", ")));
+  }
+  return holders.size() == 1;
+}
+
+auto ImitatePass::refusalFor(const QString &gpgIdFile) const -> QString {
+  return m_verifyRefusal.isEmpty()
+             ? tr("Signature for %1 is invalid.").arg(gpgIdFile)
+             : m_verifyRefusal;
 }
 
 /**
@@ -731,8 +803,7 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
   // carry a different directory's list, which would re-encrypt to wrong keys.
   if (!gpgIdFilesVerified.contains(gpgIdPath)) {
     if (!verifyGpgIdFile(gpgIdPath)) {
-      emit critical(tr("Check .gpg-id file signature!"),
-                    tr("Signature for %1 is invalid.").arg(gpgIdPath));
+      emit critical(tr("Check .gpg-id file signature!"), refusalFor(gpgIdPath));
       return false;
     }
     // Once per list: a line two key blocks hold may encrypt to either. In

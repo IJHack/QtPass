@@ -562,26 +562,6 @@ auto keyOfLine(const QString &line) -> QString {
 }
 
 /**
- * @brief A user ID as a message may show it: no control characters, and no
- *        angle brackets that a message box could take for markup.
- * @param uid The user ID field of a colon listing.
- * @return The cleaned name.
- */
-auto plainName(const QString &uid) -> QString {
-  QString name;
-  for (const QChar c : uid) {
-    if (c.category() == QChar::Other_Control ||
-        c.category() == QChar::Other_Format) {
-      continue;
-    }
-    name += c == QLatin1Char('<')   ? QChar(0x2039)
-            : c == QLatin1Char('>') ? QChar(0x203A)
-                                    : c;
-  }
-  return name;
-}
-
-/**
  * @brief One key block of a colon listing: its primary fingerprint and
  *        name, and the key IDs and fingerprints of the key and its subkeys.
  */
@@ -622,7 +602,7 @@ auto keyBlocks(const QString &listing) -> QList<KeyBlock> {
         expectPrimary = false;
       }
     } else if (type == QLatin1String("uid") && blocks.last().name.isEmpty()) {
-      blocks.last().name = plainName(f.value(9));
+      blocks.last().name = Pass::plainUserId(f.value(9));
     }
   }
   return blocks;
@@ -1595,4 +1575,18 @@ auto Pass::exactRecipientArg(const QString &line) -> QString {
   return bareAddress.match(line).hasMatch()
              ? QLatin1Char('<') + line + QLatin1Char('>')
              : line;
+}
+
+auto Pass::plainUserId(const QString &uid) -> QString {
+  QString name;
+  for (const QChar c : uid) {
+    if (c.category() == QChar::Other_Control ||
+        c.category() == QChar::Other_Format) {
+      continue;
+    }
+    name += c == QLatin1Char('<')   ? QChar(0x2039)
+            : c == QLatin1Char('>') ? QChar(0x203A)
+                                    : c;
+  }
+  return name;
 }

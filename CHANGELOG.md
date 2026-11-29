@@ -34,6 +34,16 @@
 
 ### Security
 
+- A recipient list signed with a revoked signing key, or with a signing key
+  held by more than one key, is no longer accepted as signed. QtPass took
+  any good signature by the configured key, also one gpg reported as made by
+  a revoked key; and gpg reports a revocation only for the key it picks, so
+  someone holding a revoked signing key's secret could bind it as a subkey
+  of their own key and have gpg call a list they signed good. The message
+  names both keys. Lost convenience: binding a key as a subkey needs only
+  its public part, so anyone whose key update you import can make every
+  signed list be refused this way; delete the key that claims your signing
+  key to undo it (scan finding ANT-2026-51HP7K09).
 - Importing a key that gpg cannot read cleanly no longer leaves the keyring
   broken. gpg merges a certification it cannot parse into the key, reports a
   failure and exits with an error, and from then on every gpg run that reads
