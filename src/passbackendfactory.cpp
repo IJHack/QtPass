@@ -21,7 +21,8 @@ QScopedPointer<ImitatePass> PassBackendFactory::imitatePass;
 
 auto PassBackendFactory::getPass() -> Pass * {
   if (!pass) {
-    AppSettings s = QtPassSettings::load();
+    // With the active profile's Git flags: what the backend runs with.
+    AppSettings s = QtPassSettings::loadEffective();
     // Ensure store directory exists (first-run side effect — load() normalises
     // the path but does not create the directory).
     if (!QDir(s.passStore).exists())
@@ -48,7 +49,7 @@ auto PassBackendFactory::getRealPass() -> RealPass * {
 auto PassBackendFactory::getImitatePass() -> ImitatePass * {
   if (imitatePass.isNull()) {
     imitatePass.reset(new ImitatePass());
-    AppSettings s = QtPassSettings::load();
+    AppSettings s = QtPassSettings::loadEffective();
     imitatePass->init(s);
   }
   return imitatePass.data();

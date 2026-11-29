@@ -23,6 +23,8 @@
 #include <QSize>
 #include <QVariant>
 
+#include <optional>
+
 /**
  * @class QtPassSettings
  * @ingroup settings
@@ -78,6 +80,15 @@ private:
   /// life of the process.
   static QtPassSettings *m_instance;
 
+  /**
+   * @brief The active profile's own value of a Git flag.
+   * @param flag Profile::useGit, autoPush or autoPull.
+   * @return The flag; nullopt without an active profile or when it follows
+   *         the Git page.
+   */
+  static auto activeProfileFlag(std::optional<bool> Profile::*flag)
+      -> std::optional<bool>;
+
 public:
   /**
    * @brief Get the singleton instance.
@@ -94,6 +105,16 @@ public:
    * @return Current settings.
    */
   static auto load() -> AppSettings;
+  /**
+   * @brief load() with the active profile's own Git flags applied: what the
+   *        backends and the Git actions run with.
+   *
+   * load() keeps the Git page's values, which every profile without flags
+   * of its own falls back to. Never save() this: the profile's flags would
+   * replace the Git page's for every other profile.
+   * @return Current settings, Git flags resolved for the active profile.
+   */
+  static auto loadEffective() -> AppSettings;
   /**
    * @brief Persist an AppSettings value object to the singleton store.
    *

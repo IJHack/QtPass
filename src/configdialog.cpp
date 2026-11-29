@@ -604,9 +604,8 @@ void ConfigDialog::followActiveProfile(const Profiles &profiles) {
   s.activeProfile = nowActive;
   const auto active = profiles.constFind(nowActive);
   if (active != profiles.constEnd()) {
-    s.useGit = active->useGit.value_or(s.useGit);
-    s.autoPush = active->autoPush.value_or(s.autoPush);
-    s.autoPull = active->autoPull.value_or(s.autoPull);
+    // Not the profile's Git flags: those stay the profile's, and the Git
+    // page's values stay what the page says (QtPassSettings::loadEffective()).
     // The signing key the active profile carries must become the live setting
     // the backends check .gpg-id signatures against, as
     // MainWindow::on_profileBox_currentTextChanged does when switching. Without

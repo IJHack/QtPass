@@ -503,6 +503,7 @@ private Q_SLOTS:
   void configDialogCancelledChangesNothing();
   void aboutBoxNamesTheProgramAndLicence();
   void profilesFillTheBoxAndSwitchTheStore();
+  void profileGitFlagsDoNotReplaceTheGitPage();
   void profileBoxIsDisabledWhileAnOperationRuns();
   void trayIconFollowsTheSetting();
   void keyPressesReachTheWindow();
@@ -4998,7 +4999,8 @@ void tst_mainwindow::profilesFillTheBoxAndSwitchTheStore() {
   const AppSettings after = QtPassSettings::load();
   QCOMPARE(QDir::cleanPath(after.passStore), otherStore);
   QCOMPARE(after.activeProfile, QStringLiteral("other"));
-  QVERIFY2(!after.useGit, "the profile's own Git flag is taken over");
+  QVERIFY2(!QtPassSettings::loadEffective().useGit,
+           "the profile's own Git flag applies while it is active");
   QVERIFY2(passwordName()->text().isEmpty(), "the switch deselects");
   auto *proxy = qobject_cast<QSortFilterProxyModel *>(treeView()->model());
   auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
@@ -5013,6 +5015,63 @@ void tst_mainwindow::profilesFillTheBoxAndSwitchTheStore() {
       Q_ARG(QString, QStringLiteral("other"))));
   QVERIFY(m_window->statusBar()->currentMessage().isEmpty());
   QCOMPARE(passwordName()->text(), QStringLiteral("kept"));
+}
+
+/**
+ * @brief A profile's own Git flags apply while it is active and are not
+ *        written over the Git page's values, which every profile without
+ *        flags of its own falls back to (scan finding ANT-2026-VB865RAT).
+ */
+void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
+  QTemporaryDir other;
+  QVERIFY(other.isValid());
+  const QString otherStore = QDir::cleanPath(other.path());
+  const QString mainStore = QDir::cleanPath(m_storeDir.path());
+  Profiles profiles;
+  Profile privateProfile;
+  privateProfile.path = mainStore;
+  Profile team;
+  team.path = otherStore;
+  team.useGit = true;
+  team.autoPush = true;
+  team.autoPull = true;
+  profiles.insert(QStringLiteral("private"), privateProfile);
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  rebuildWindow([](AppSettings &s) {
+    s.activeProfile = QStringLiteral("private");
+    s.useGit = true;
+    s.autoPush = false;
+    s.autoPull = false;
+  });
+  const auto restore = qScopeGuard([this] {
+    m_window.reset();
+    QtPassSettings::setProfiles({});
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile.clear();
+    s.useGit = false;
+    s.autoPush = false;
+    s.autoPull = false;
+    s.passStore = QDir::cleanPath(m_storeDir.path());
+    QtPassSettings::save(s);
+  });
+  auto *box = m_window->findChild<QComboBox *>(QStringLiteral("profileBox"));
+  QVERIFY(box != nullptr);
+
+  box->setCurrentText(QStringLiteral("team"));
+  QCOMPARE(QtPassSettings::load().activeProfile, QStringLiteral("team"));
+  const AppSettings inTeam = QtPassSettings::loadEffective();
+  QVERIFY(inTeam.useGit && inTeam.autoPush && inTeam.autoPull);
+  QVERIFY(QtPassSettings::isAutoPush());
+  const AppSettings page = QtPassSettings::load();
+  QVERIFY2(page.useGit && !page.autoPush && !page.autoPull,
+           "the Git page keeps its own values while team is active");
+
+  box->setCurrentText(QStringLiteral("private"));
+  const AppSettings back = QtPassSettings::loadEffective();
+  QVERIFY2(back.useGit && !back.autoPush && !back.autoPull,
+           "private falls back to the Git page, untouched by team");
+  QVERIFY(!QtPassSettings::isAutoPush());
 }
 
 /**
