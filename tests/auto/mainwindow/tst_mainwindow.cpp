@@ -1367,20 +1367,27 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
                              QFile::ExeOwner));
   }
   // Answers each message box that comes up with the button set in
-  // `answer`, and keeps its text.
+  // `answer`, `answerDelayMs` later, and keeps its text.
   QMessageBox::StandardButton answer = QMessageBox::No;
+  int answerDelayMs = 0;
   QStringList boxTexts;
   QTimer boxPoker;
   boxPoker.setInterval(20);
-  connect(&boxPoker, &QTimer::timeout, &boxPoker, [&answer, &boxTexts]() {
-    if (auto *box =
-            qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
-      if (QAbstractButton *b = box->button(answer)) {
-        boxTexts << box->text();
-        b->click();
-      }
-    }
-  });
+  connect(&boxPoker, &QTimer::timeout, &boxPoker,
+          [&answer, &answerDelayMs, &boxTexts]() {
+            auto *box =
+                qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+            if (box == nullptr || box->property("tst_answered").toBool()) {
+              return;
+            }
+            box->setProperty("tst_answered", true);
+            boxTexts << box->text();
+            QTimer::singleShot(answerDelayMs, box, [box, button = answer]() {
+              if (QAbstractButton *b = box->button(button)) {
+                b->click();
+              }
+            });
+          });
   boxPoker.start();
   auto *stop = m_window->findChild<QPushButton *>(QStringLiteral("stopButton"));
   QVERIFY(stop != nullptr);
@@ -1465,6 +1472,64 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
   QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
   QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
   QTRY_VERIFY_WITH_TIMEOUT(!stop->isVisibleTo(m_window.data()), 5000);
+  // The tooltip follows the queue: a git pull, then a stuck decrypt.
+  AppSettings both = busy;
+  both.usePass = false;
+  both.gpgExecutable = stuckGpg;
+  backend->init(both);
+  {
+    QFile entry(QDir(busy.passStore).filePath(QStringLiteral("stuck.gpg")));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+  }
+  backend->GitPull();
+  backend->Show(QStringLiteral("stuck"));
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  QVERIFY2(stop->toolTip().contains(QStringLiteral("git pull")),
+           qPrintable(stop->toolTip()));
+  // No second watchdog round to set the tooltip: the button itself follows.
+  m_window->m_uiWatchdog.setInterval(MainWindow::UiWatchdogMs);
+  QTRY_COMPARE_WITH_TIMEOUT(backend->runningProcess(), Enums::PASS_SHOW, 10000);
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      stop->toolTip().contains(QStringLiteral("a decrypt")),
+      qPrintable(stop->toolTip()), 5000);
+  stop->click();
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
+
+  // Yes stops only the run it was asked about: when that one ends while the
+  // question is open and another git pull starts, the new one goes on.
+  const QString once = QDir(scratch.path()).filePath(QStringLiteral("once"));
+  {
+    QFile f(slowGit);
+    QVERIFY(
+        f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text));
+    f.write(QStringLiteral("#!/bin/sh\nif [ -e '%1' ]; then sleep 60; else : "
+                           "> '%1'; sleep 1; fi\nexit 0\n")
+                .arg(once)
+                .toLocal8Bit());
+  }
+  backend->init(busy);
+  backend->GitPull();
+  backend->GitPull();
+  m_window->m_uiWatchdog.setInterval(10);
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  const quint64 first = backend->runningSerial();
+  const qsizetype asked = boxTexts.size();
+  answer = QMessageBox::Yes;
+  answerDelayMs = 2000;
+  QTimer::singleShot(0, stop, &QPushButton::click);
+  QTRY_COMPARE_WITH_TIMEOUT(boxTexts.size(), asked + 1, 5000);
+  QTRY_VERIFY_WITH_TIMEOUT(QApplication::activeModalWidget() == nullptr, 5000);
+  answerDelayMs = 0;
+  QVERIFY(backend->runningSerial() != first);
+  QTest::qWait(300);
+  QVERIFY2(!backend->isIdle(), "the second pull was not asked about");
+  QCOMPARE(backend->runningProcess(), Enums::GIT_PULL);
+  QVERIFY(stop->isVisibleTo(m_window.data()));
+  QTimer::singleShot(0, stop, &QPushButton::click);
+  QTRY_COMPARE_WITH_TIMEOUT(boxTexts.size(), asked + 2, 5000);
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
   m_window->m_uiWatchdog.setInterval(MainWindow::UiWatchdogMs);
 #endif
 }

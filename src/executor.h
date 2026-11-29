@@ -65,6 +65,12 @@ class Executor : public QObject {
   /// error()s of failed starts posted but not delivered yet; nothing new
   /// starts while there is one (executeNext()).
   int m_pendingErrors = 0;
+  /// Counts the commands started, so a run can be told from the next one of
+  /// the same kind (runningSerial()).
+  quint64 m_runSerial = 0;
+  /// The run stopRunning() was called for, 0 for none: it ends as a failure
+  /// whatever it exits with.
+  quint64 m_stoppedRun = 0;
   void executeNext();
   void startProcess(const QString &app, const QStringList &args);
   static void startProcessBlocking(QProcess &internal, const QString &app,
@@ -240,6 +246,14 @@ public:
    * @return Whether a command was running.
    */
   auto stopRunning() -> bool;
+
+  /**
+   * @brief Which run is going: a number no other run of this executor had.
+   * @return It, or 0 when nothing runs.
+   */
+  [[nodiscard]] auto runningSerial() const -> quint64 {
+    return running ? m_runSerial : 0;
+  }
 
   /**
    * @brief The id of the command that is running.

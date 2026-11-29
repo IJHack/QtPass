@@ -384,6 +384,7 @@ void MainWindow::initStatusBar() {
       return;
     }
     const Enums::PROCESS pid = pass->runningProcess();
+    const quint64 run = pass->runningSerial();
     const QString label = runLabel(pid);
     // A decrypt or a search changes nothing. Anything else may be half done
     // when stopped: some entries re-encrypted and others not, a Git step cut
@@ -400,7 +401,7 @@ void MainWindow::initStatusBar() {
           QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
       // The queue may have moved on while the question was open: stop
       // nothing but what was asked about.
-      if (answer != QMessageBox::Yes || pass->runningProcess() != pid) {
+      if (answer != QMessageBox::Yes || pass->runningSerial() != run) {
         return;
       }
     }
@@ -421,7 +422,11 @@ void MainWindow::initStatusBar() {
     if (pass == nullptr || pass->isIdle()) {
       m_stopButton->hide();
       m_stopPoll.stop();
+      return;
     }
+    // The button names what it stops, also once the queue moved on.
+    m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                 .arg(runLabel(pass->runningProcess())));
   });
   statusBar()->addPermanentWidget(m_stopButton);
   statusBar()->addPermanentWidget(logoApp);

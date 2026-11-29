@@ -155,6 +155,7 @@ void Executor::executeNext() {
   }
 
   running = true;
+  ++m_runSerial;
   if (!i.workingDir.isEmpty()) {
     m_process.setWorkingDirectory(i.workingDir);
   }
@@ -419,6 +420,10 @@ auto Executor::stopRunning() -> bool {
     return false;
   }
   const qint64 pid = m_process.processId();
+  const quint64 run = m_runSerial;
+  // Reported as stopped whatever it exits with (finished()): a command that
+  // exits 0 on SIGTERM did not do its work.
+  m_stoppedRun = run;
   // With Qt 6.7 or newer each command runs in a session of its own
   // (detachFromTerminal()), so its children go with it.
   const auto signalSession = [pid](int signal) {
@@ -436,15 +441,22 @@ auto Executor::stopRunning() -> bool {
   signalSession(SIGTERM);
 #endif
   m_process.terminate();
-  QTimer::singleShot(1000, this, [this, pid, signalSession]() {
-    if (m_process.processId() != pid ||
-        m_process.state() == QProcess::NotRunning) {
-      return;
-    }
+  QTimer::singleShot(1000, this, [this, pid, run, signalSession]() {
+    const bool stillThisRun =
+        running && m_runSerial == run && m_process.processId() == pid;
 #ifdef Q_OS_UNIX
-    signalSession(SIGKILL);
+    // Also once the leader is gone: a child that ignored SIGTERM goes on in
+    // the old session while the queue has moved on. Not when the pid came
+    // back as the next run's own (and so its session's) id.
+    const bool pidReused =
+        !stillThisRun && running && m_process.processId() == pid;
+    if (!pidReused) {
+      signalSession(SIGKILL);
+    }
 #endif
-    m_process.kill();
+    if (stillThisRun) {
+      m_process.kill();
+    }
   });
   return true;
 }
@@ -465,7 +477,20 @@ auto Executor::cancelNext() -> int {
 void Executor::finished(int exitCode, QProcess::ExitStatus exitStatus) {
   execQueueItem i = m_execQueue.dequeue();
   running = false;
-  if (exitStatus == QProcess::NormalExit) {
+  const bool stopped = m_stoppedRun != 0 && m_stoppedRun == m_runSerial;
+  m_stoppedRun = 0;
+  if (stopped) {
+    // A stopped run failed, also when it exited 0 on SIGTERM.
+    QString output;
+    if (i.readStdout) {
+      output = decodeAssumingUtf8(m_process.readAllStandardOutput());
+    }
+    QString err = decodeAssumingUtf8(m_process.readAllStandardError());
+    if (err.trimmed().isEmpty()) {
+      err = tr("%1 was stopped").arg(i.app);
+    }
+    emit error(i.id, -1, output, err);
+  } else if (exitStatus == QProcess::NormalExit) {
     QString output;
     QString err;
     if (i.readStdout) {
