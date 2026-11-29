@@ -34,6 +34,15 @@
 
 ### Security
 
+- A signing key exported for pass in `PASSWORD_STORE_SIGNING_KEY` now counts
+  when no signing key is set in QtPass. QtPass removed the variable from the
+  environment of every pass it ran whenever its own field was empty, which
+  turned pass's check of the recipient list's signature off, and checked
+  nothing itself, so someone who could push to a shared store could add
+  their key to a list unnoticed. The exported key is now used by pass and by
+  QtPass's own checks. Lost convenience: while the variable is exported,
+  signature checks cannot be turned off in QtPass (scan finding
+  ANT-2026-3RLKFIL7).
 - A store folder typed in Settings now opens as the profile it belongs to,
   with that profile's signing key. It kept the profile that was active
   before, so a signed profile's store typed under a profile without a
