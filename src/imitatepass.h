@@ -368,35 +368,6 @@ public:
   void CancelGrep();
 
 private:
-  /**
-   * @brief The key IDs a gpg encryption to @p recipients reaches: a
-   *        throwaway encryption outside the store, read back.
-   * @param recipients The lines of a recipient list.
-   * @return The (sub)key IDs; empty when gpg could not encrypt or did not
-   *         say.
-   */
-  auto probeKeys(const QStringList &recipients) -> QSet<QString>;
-  /**
-   * @brief The long key IDs @p file is encrypted to, from gpg's status lines
-   *        (ENC_TO), which read the same in every language, unlike its
-   *        messages.
-   * @param file An entry or probe.
-   * @return The IDs in upper case; empty when gpg could not tell.
-   */
-  auto recipientIdsOf(const QString &file) -> QStringList;
-  /**
-   * @brief Each ID's primary key fingerprint, from one listing of the
-   *        keyring per run (@p primaries, filled on first use), so a key
-   *        that rotated its encryption subkey is still the same reader.
-   * @param ids Key or subkey IDs.
-   * @param primaries The listing, ID to primary fingerprint.
-   * @param names When given, filled from that same listing with each
-   *        primary fingerprint's first user ID.
-   * @return The primaries; an ID the keyring does not know stays itself.
-   */
-  auto primaryKeysOf(const QSet<QString> &ids,
-                     QHash<QString, QString> &primaries,
-                     QHash<QString, QString> *names = nullptr) -> QSet<QString>;
   /// The list Init() replaced and its file, for the run it starts: whom the
   /// change added gains every entry, as adding someone means.
   QStringList m_previousRecipients;
@@ -408,15 +379,6 @@ private:
   QList<QThread *> m_grepThreads;
   QString m_transactionOutput;
 
-  /**
-   * @brief Translate @p path for the given @p exe when WSL-routed: wraps in
-   * wslpath substitution, otherwise returns @p path unchanged.
-   * @param path Native filesystem path.
-   * @param exe Executable path (checked for "wsl " prefix).
-   * @return Path suitable for the given executable.
-   */
-  auto translatePathForWsl(const QString &path, const QString &exe) const
-      -> QString;
   /**
    * @brief Translate @p path for git when WSL-routed: wraps in wslpath
    * substitution, otherwise returns @p path unchanged.

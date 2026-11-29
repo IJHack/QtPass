@@ -143,29 +143,6 @@ ImitatePass::~ImitatePass() {
   }
 }
 
-auto ImitatePass::translatePathForWsl(const QString &path,
-                                      const QString &exe) const -> QString {
-  QString normalizedPath = QDir::cleanPath(path);
-  if (!exe.startsWith(QStringLiteral("wsl ")))
-    return normalizedPath;
-  QString wslPath;
-  const int rc = Executor::executeBlocking(
-      QStringLiteral("wsl"),
-      Executor::wslExecArgs(QStringLiteral("wslpath"), {normalizedPath}),
-      &wslPath);
-  // Only the line end wslpath prints: white space at the end of the path is
-  // the name's own ("team " beside "team", a folder named " "), and trimmed
-  // it made git remove or move the neighbour, or the whole store.
-  QString translated = wslPath;
-  if (translated.endsWith(QLatin1Char('\n'))) {
-    translated.chop(1);
-  }
-  if (translated.endsWith(QLatin1Char('\r'))) {
-    translated.chop(1);
-  }
-  return (rc == 0 && !translated.isEmpty()) ? translated : normalizedPath;
-}
-
 auto ImitatePass::commitName(const QString &path) const -> QString {
   QString name = QDir(m_settings.passStore).relativeFilePath(path);
   // Not under the store as spelled (a copy from elsewhere, the store's
@@ -1011,84 +988,6 @@ auto ImitatePass::createBackupCommit() -> bool {
  * @param dir - Root directory to scan recursively for `.gpg` files.
  * @return void
  */
-auto ImitatePass::recipientIdsOf(const QString &file) -> QStringList {
-  QString status;
-  if (Executor::executeBlocking(
-          m_settings.gpgExecutable,
-          {QStringLiteral("--batch"), QStringLiteral("--no-tty"),
-           QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
-           QStringLiteral("--max-output"), QStringLiteral("1"),
-           QStringLiteral("--status-fd=1"),
-           QStringLiteral("--keyid-format=long"), QStringLiteral("--"),
-           pgpg(file)},
-          QString(), &status) != 0) {
-    return {};
-  }
-  static const QRegularExpression encTo(
-      QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
-  QStringList ids;
-  for (const QString &line :
-       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
-    const QRegularExpressionMatch match = encTo.match(line);
-    if (match.hasMatch()) {
-      ids << match.captured(1).toUpper();
-    }
-  }
-  return ids;
-}
-
-auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
-                                QHash<QString, QString> &primaries,
-                                QHash<QString, QString> *names)
-    -> QSet<QString> {
-  if (primaries.isEmpty()) {
-    QString out;
-    if (Executor::executeBlocking(m_settings.gpgExecutable,
-                                  {QStringLiteral("--batch"),
-                                   QStringLiteral("--no-tty"),
-                                   QStringLiteral("--with-colons"),
-                                   QStringLiteral("--fixed-list-mode"),
-                                   QStringLiteral("--with-fingerprint"),
-                                   QStringLiteral("--list-keys")},
-                                  &out) == 0) {
-      QString primary;
-      QStringList pending;
-      bool inPrimary = false;
-      for (const QString &line : out.split(Util::newLinesRegex())) {
-        const QStringList f = line.split(QLatin1Char(':'));
-        const QString type = f.value(0);
-        if (type == QLatin1String("pub")) {
-          inPrimary = true;
-          primary.clear();
-          pending = QStringList{f.value(4).toUpper()};
-        } else if (type == QLatin1String("sub")) {
-          inPrimary = false;
-          pending << f.value(4).toUpper();
-        } else if (type == QLatin1String("fpr") && inPrimary &&
-                   primary.isEmpty()) {
-          primary = f.value(9).toUpper();
-        } else if (type == QLatin1String("uid") && names != nullptr &&
-                   !primary.isEmpty() && !names->contains(primary)) {
-          QString uid = f.value(9);
-          uid.replace(QLatin1String("\\x3a"), QLatin1String(":"));
-          names->insert(primary, uid);
-        }
-        if (!primary.isEmpty()) {
-          for (const QString &id : std::as_const(pending)) {
-            primaries.insert(id, primary);
-          }
-          pending.clear();
-        }
-      }
-    }
-  }
-  QSet<QString> keys;
-  for (const QString &id : ids) {
-    keys.insert(primaries.value(id, id));
-  }
-  return keys;
-}
-
 auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   // The path Insert() writes; anything that cannot be told is left to
   // Insert() to refuse or carry out.
@@ -1134,41 +1033,6 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   }
   who.sort();
   return who;
-}
-
-auto ImitatePass::probeKeys(const QStringList &recipients) -> QSet<QString> {
-  QSet<QString> keys;
-  if (recipients.isEmpty()) {
-    return keys;
-  }
-  QTemporaryDir scratch;
-  if (!scratch.isValid()) {
-    return keys;
-  }
-  const QString probe = scratch.filePath(QStringLiteral("probe.gpg"));
-  // As reencryptSingleFile() encrypts, outside the store; --no-throw-keyids
-  // so the probe names its recipients, and no key is fetched for it.
-  QStringList args{QStringLiteral("--yes"),
-                   QStringLiteral("--batch"),
-                   QStringLiteral("-eq"),
-                   QStringLiteral("--compress-algo=none"),
-                   QStringLiteral("--no-encrypt-to"),
-                   QStringLiteral("--no-throw-keyids"),
-                   QStringLiteral("--no-auto-key-locate"),
-                   QStringLiteral("--output"),
-                   pgpg(probe)};
-  for (const QString &r : recipients) {
-    args << QStringLiteral("-r") << r;
-  }
-  args << QStringLiteral("-");
-  if (Executor::executeBlocking(m_settings.gpgExecutable, args,
-                                QStringLiteral("probe")) != 0) {
-    return keys;
-  }
-  for (const QString &id : recipientIdsOf(probe)) {
-    keys.insert(id);
-  }
-  return keys;
 }
 
 void ImitatePass::reencryptAlso(const QString &dir, const QStringList &files) {

@@ -28,6 +28,7 @@ private Q_SLOTS:
   void initTestCase();
   void gitPullBlockingRunsInTheConfiguredStore();
   void gitPullBlockingSaysWhenItFails();
+  void passRunsAreCheckedForEntriesThatWouldGainReaders();
 
 private:
   QTemporaryDir m_dir;
@@ -145,6 +146,132 @@ void tst_realpass::gitPullBlockingSaysWhenItFails() {
   QVERIFY2(message.contains(QStringLiteral("Git pull failed")) &&
                message.contains(QStringLiteral("unable to access")),
            qPrintable(message));
+#endif
+}
+
+/**
+ * @brief pass init, mv and cp re-encrypt entries themselves: the entries
+ *        that would become readable by someone on their list who cannot
+ *        read them now are named before pass runs (scan finding
+ *        ANT-2026-SEN4VBBB).
+ */
+void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString a = QStringLiteral("AAAAAAAAAAAAAAAA");
+  const QString b = QStringLiteral("BBBBBBBBBBBBBBBB");
+  // A fake gpg whose "ciphertext" lists its recipients: an encryption writes
+  // the -r arguments, a --list-only reads them back as ENC_TO lines. Each
+  // call logs the GNUPGHOME it ran with.
+  const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  const QString homeLog = QDir(tmp.path()).filePath(QStringLiteral("homes"));
+  const QString home = QDir(tmp.path()).filePath(QStringLiteral("gnupg"));
+  QVERIFY(QDir().mkpath(home));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\n"
+                       "echo \"$GNUPGHOME\" >> '") +
+            homeLog.toUtf8() +
+            "'\n"
+            "out=''; recips=''; prev=''; last=''\n"
+            "for x in \"$@\"; do\n"
+            "  [ \"$prev\" = '--output' ] && out=\"$x\"\n"
+            "  [ \"$prev\" = '-r' ] && recips=\"$recips $x\"\n"
+            "  prev=\"$x\"; last=\"$x\"\n"
+            "done\n"
+            "case \"$*\" in\n"
+            "  *--list-only*) for id in $(cat \"$last\"); do "
+            "echo \"[GNUPG:] ENC_TO $id 1 0\"; done;;\n"
+            "  *-eq*) cat >/dev/null; echo \"$recips\" > \"$out\";;\n"
+            "esac\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const QString store = QDir(tmp.path()).filePath(QStringLiteral("store"));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/team")));
+  const auto write = [&store](const QString &name, const QString &text) {
+    QFile f(QDir(store).filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(text.toUtf8() + '\n') > 0;
+  };
+  QVERIFY(write(QStringLiteral(".gpg-id"), a));
+  QVERIFY(write(QStringLiteral("own.gpg"), a));
+  QVERIFY(write(QStringLiteral("team/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("team/shared.gpg"), a + QLatin1Char(' ') + b));
+  QVERIFY(write(QStringLiteral("team/planted.gpg"), a));
+
+  AppSettings settings;
+  settings.gpgExecutable = gpg;
+  settings.passStore = store + QLatin1Char('/');
+  settings.usePass = true;
+  RealPass pass;
+  pass.init(settings);
+  UserInfo ua;
+  ua.key_id = a;
+  ua.enabled = true;
+  UserInfo ub;
+  ub.key_id = b;
+  ub.enabled = true;
+  const QString planted =
+      QDir(store).filePath(QStringLiteral("team/planted.gpg"));
+
+  // Saving team/'s recipients unchanged: the planted copy would gain B.
+  QCOMPARE(pass.entriesInitWouldWiden(QStringLiteral("team"), {ua, ub}),
+           QStringList{planted});
+  // Adding B at the top gives own.gpg to B, as adding someone means; team/
+  // keeps its own list, under which the planted copy still gains B.
+  QCOMPARE(pass.entriesInitWouldWiden(QString(), {ua, ub}),
+           QStringList{planted});
+  // Moving an entry into team/: pass re-encrypts the folder, the planted
+  // copy with it.
+  QCOMPARE(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                      QDir(store).filePath("team")),
+           QStringList{planted});
+  // Renaming team/ re-encrypts the folder itself: the planted copy in it
+  // would gain B under team/'s own list, which moves along.
+  QCOMPARE(pass.entriesMoveWouldWiden(QDir(store).filePath("team"),
+                                      QDir(store).filePath("team2")),
+           QStringList{planted});
+  // An entry whose recipients gpg cannot list is asked about.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/odd")));
+  QVERIFY(write(QStringLiteral("odd/.gpg-id"), a));
+  QVERIFY(write(QStringLiteral("odd/blank.gpg"), QString()));
+  QCOMPARE(pass.entriesInitWouldWiden(QStringLiteral("odd"), {ua}),
+           QStringList{QDir(store).filePath(QStringLiteral("odd/blank.gpg"))});
+  // A folder without a list of its own, inside one with a list, renamed:
+  // pass re-encrypts it to that parent's list (A and B), not the store's
+  // (A), so the copy only A reads would gain B.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/group/sub")));
+  QVERIFY(write(QStringLiteral("group/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("group/sub/copy.gpg"), a));
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("group/sub"),
+                                 QDir(store).filePath("group/sub2")),
+      QStringList{QDir(store).filePath(QStringLiteral("group/sub/copy.gpg"))});
+  // Renaming an entry in place re-encrypts no folder.
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                     QDir(store).filePath("renamed"))
+              .isEmpty());
+
+  // pass runs gpg with the configured GnuPG home: the probe asks that
+  // keyring too.
+  QFile::remove(homeLog);
+  settings.gpgHome = home;
+  pass.init(settings);
+  pass.updateEnv();
+  pass.entriesInitWouldWiden(QStringLiteral("team"), {ua, ub});
+  QFile seen(homeLog);
+  QVERIFY(seen.open(QIODevice::ReadOnly));
+  const QStringList homes = QString::fromUtf8(seen.readAll())
+                                .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+  QVERIFY(!homes.isEmpty());
+  for (const QString &h : homes) {
+    QCOMPARE(h, home);
+  }
 #endif
 }
 

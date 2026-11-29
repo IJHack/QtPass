@@ -12,6 +12,7 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QQueue>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <cassert>
@@ -153,6 +154,36 @@ public:
    */
   virtual auto readersAnEditWouldAdd(const QString &file) -> QStringList {
     Q_UNUSED(file)
+    return {};
+  }
+  /**
+   * @brief The entries a `pass init` of @p dir would re-encrypt so that
+   *        someone on their new list could read them who cannot now, and
+   *        whom the change does not add. None by default: only the pass
+   *        backend leaves the re-encryption to pass.
+   * @param dir The folder, relative to the store or absolute.
+   * @param users The keys Init() would write; the enabled ones count.
+   * @return Absolute paths; empty when none.
+   */
+  virtual auto entriesInitWouldWiden(const QString &dir,
+                                     const QList<UserInfo> &users)
+      -> QStringList {
+    Q_UNUSED(dir)
+    Q_UNUSED(users)
+    return {};
+  }
+  /**
+   * @brief The entries a `pass mv` or `pass cp` of @p src to @p dest would
+   *        re-encrypt so that someone on their list could read them who
+   *        cannot now. None by default.
+   * @param src The source file or folder.
+   * @param dest The destination.
+   * @return Absolute paths; empty when none.
+   */
+  virtual auto entriesMoveWouldWiden(const QString &src, const QString &dest)
+      -> QStringList {
+    Q_UNUSED(src)
+    Q_UNUSED(dest)
     return {};
   }
   /**
@@ -371,6 +402,64 @@ public:
   }
 
 protected:
+  /**
+   * @brief Translate @p path for the given @p exe when WSL-routed: wraps in
+   * wslpath substitution, otherwise returns @p path unchanged.
+   * @param path Native filesystem path.
+   * @param exe Executable path (checked for "wsl " prefix).
+   * @return Path suitable for the given executable.
+   */
+  auto translatePathForWsl(const QString &path, const QString &exe) const
+      -> QString;
+  /**
+   * @brief The key IDs a gpg encryption to @p recipients reaches: a
+   *        throwaway encryption outside the store, read back.
+   * @param recipients The lines of a recipient list.
+   * @return The (sub)key IDs; empty when gpg could not encrypt or did not
+   *         say.
+   */
+  auto probeKeys(const QStringList &recipients) -> QSet<QString>;
+  /**
+   * @brief Whether the probe and its listings (probeKeys(),
+   *        recipientIdsOf(), primaryKeysOf()) run gpg in the store's
+   *        environment (`env`, which carries a configured GnuPG home) or in
+   *        the inherited one: each backend asks the keyring the encryption
+   *        it checks will use. The native backend encrypts in the inherited
+   *        environment.
+   * @return false here.
+   */
+  [[nodiscard]] virtual auto probesInStoreEnvironment() const -> bool {
+    return false;
+  }
+  /**
+   * @brief Run gpg blocking for the probe, in the environment
+   *        probesInStoreEnvironment() names.
+   * @param args The arguments.
+   * @param out Receives stdout when not null.
+   * @return gpg's exit code; -1 when it did not run.
+   */
+  auto gpgBlocking(const QStringList &args, QString *out) -> int;
+  /**
+   * @brief The long key IDs @p file is encrypted to, from gpg's status lines
+   *        (ENC_TO), which read the same in every language, unlike its
+   *        messages.
+   * @param file An entry or probe.
+   * @return The IDs in upper case; empty when gpg could not tell.
+   */
+  auto recipientIdsOf(const QString &file) -> QStringList;
+  /**
+   * @brief Each ID's primary key fingerprint, from one listing of the
+   *        keyring per run (@p primaries, filled on first use), so a key
+   *        that rotated its encryption subkey is still the same reader.
+   * @param ids Key or subkey IDs.
+   * @param primaries The listing, ID to primary fingerprint.
+   * @param names When given, filled from that same listing with each
+   *        primary fingerprint's first user ID.
+   * @return The primaries; an ID the keyring does not know stays itself.
+   */
+  auto primaryKeysOf(const QSet<QString> &ids,
+                     QHash<QString, QString> &primaries,
+                     QHash<QString, QString> *names = nullptr) -> QSet<QString>;
   /**
    * @brief The whole public keyring as keyLinesHeldTwice() reads it.
    * @param listing Receives the colon listing.

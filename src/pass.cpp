@@ -12,6 +12,8 @@
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QSet>
+#include <QTemporaryDir>
 #include <QTextStream>
 #include <algorithm>
 #include <utility>
@@ -1420,4 +1422,151 @@ auto Pass::generateRandomPassword(const QString &charset, unsigned int length)
         boundedRandom(static_cast<quint32>(charset.length())))));
   }
   return out;
+}
+
+auto Pass::translatePathForWsl(const QString &path, const QString &exe) const
+    -> QString {
+  QString normalizedPath = QDir::cleanPath(path);
+  if (!exe.startsWith(QStringLiteral("wsl ")))
+    return normalizedPath;
+  QString wslPath;
+  const int rc = Executor::executeBlocking(
+      QStringLiteral("wsl"),
+      Executor::wslExecArgs(QStringLiteral("wslpath"), {normalizedPath}),
+      &wslPath);
+  // Only the line end wslpath prints: white space at the end of the path is
+  // the name's own ("team " beside "team", a folder named " "), and trimmed
+  // it made git remove or move the neighbour, or the whole store.
+  QString translated = wslPath;
+  if (translated.endsWith(QLatin1Char('\n'))) {
+    translated.chop(1);
+  }
+  if (translated.endsWith(QLatin1Char('\r'))) {
+    translated.chop(1);
+  }
+  return (rc == 0 && !translated.isEmpty()) ? translated : normalizedPath;
+}
+
+auto Pass::recipientIdsOf(const QString &file) -> QStringList {
+  QString status;
+  if (gpgBlocking({QStringLiteral("--batch"), QStringLiteral("--no-tty"),
+                   QStringLiteral("--decrypt"), QStringLiteral("--list-only"),
+                   QStringLiteral("--max-output"), QStringLiteral("1"),
+                   QStringLiteral("--status-fd=1"),
+                   QStringLiteral("--keyid-format=long"), QStringLiteral("--"),
+                   translatePathForWsl(file, m_settings.gpgExecutable)},
+                  &status) != 0) {
+    return {};
+  }
+  static const QRegularExpression encTo(
+      QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
+  QStringList ids;
+  for (const QString &line :
+       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+    const QRegularExpressionMatch match = encTo.match(line);
+    if (match.hasMatch()) {
+      ids << match.captured(1).toUpper();
+    }
+  }
+  return ids;
+}
+
+auto Pass::primaryKeysOf(const QSet<QString> &ids,
+                         QHash<QString, QString> &primaries,
+                         QHash<QString, QString> *names) -> QSet<QString> {
+  if (primaries.isEmpty()) {
+    QString out;
+    if (gpgBlocking({QStringLiteral("--batch"), QStringLiteral("--no-tty"),
+                     QStringLiteral("--with-colons"),
+                     QStringLiteral("--fixed-list-mode"),
+                     QStringLiteral("--with-fingerprint"),
+                     QStringLiteral("--list-keys")},
+                    &out) == 0) {
+      QString primary;
+      QStringList pending;
+      bool inPrimary = false;
+      for (const QString &line : out.split(Util::newLinesRegex())) {
+        const QStringList f = line.split(QLatin1Char(':'));
+        const QString type = f.value(0);
+        if (type == QLatin1String("pub")) {
+          inPrimary = true;
+          primary.clear();
+          pending = QStringList{f.value(4).toUpper()};
+        } else if (type == QLatin1String("sub")) {
+          inPrimary = false;
+          pending << f.value(4).toUpper();
+        } else if (type == QLatin1String("fpr") && inPrimary &&
+                   primary.isEmpty()) {
+          primary = f.value(9).toUpper();
+        } else if (type == QLatin1String("uid") && names != nullptr &&
+                   !primary.isEmpty() && !names->contains(primary)) {
+          QString uid = f.value(9);
+          uid.replace(QLatin1String("\\x3a"), QLatin1String(":"));
+          names->insert(primary, uid);
+        }
+        if (!primary.isEmpty()) {
+          for (const QString &id : std::as_const(pending)) {
+            primaries.insert(id, primary);
+          }
+          pending.clear();
+        }
+      }
+    }
+  }
+  QSet<QString> keys;
+  for (const QString &id : ids) {
+    keys.insert(primaries.value(id, id));
+  }
+  return keys;
+}
+
+auto Pass::probeKeys(const QStringList &recipients) -> QSet<QString> {
+  QSet<QString> keys;
+  if (recipients.isEmpty()) {
+    return keys;
+  }
+  QTemporaryDir scratch;
+  if (!scratch.isValid()) {
+    return keys;
+  }
+  const QString probe = scratch.filePath(QStringLiteral("probe.gpg"));
+  // The plaintext comes from a file: a run in the store's environment
+  // takes no input.
+  const QString plain = scratch.filePath(QStringLiteral("probe"));
+  {
+    QFile file(plain);
+    if (!file.open(QIODevice::WriteOnly) || file.write("probe\n") != 6) {
+      return keys;
+    }
+  }
+  // As reencryptSingleFile() encrypts, outside the store; --no-throw-keyids
+  // so the probe names its recipients, and no key is fetched for it.
+  QStringList args{QStringLiteral("--yes"),
+                   QStringLiteral("--batch"),
+                   QStringLiteral("-eq"),
+                   QStringLiteral("--compress-algo=none"),
+                   QStringLiteral("--no-encrypt-to"),
+                   QStringLiteral("--no-throw-keyids"),
+                   QStringLiteral("--no-auto-key-locate"),
+                   QStringLiteral("--output"),
+                   translatePathForWsl(probe, m_settings.gpgExecutable)};
+  for (const QString &r : recipients) {
+    args << QStringLiteral("-r") << r;
+  }
+  args << QStringLiteral("--")
+       << translatePathForWsl(plain, m_settings.gpgExecutable);
+  if (gpgBlocking(args, nullptr) != 0) {
+    return keys;
+  }
+  for (const QString &id : recipientIdsOf(probe)) {
+    keys.insert(id);
+  }
+  return keys;
+}
+
+auto Pass::gpgBlocking(const QStringList &args, QString *out) -> int {
+  return probesInStoreEnvironment()
+             ? Executor::executeBlocking(env, m_settings.gpgExecutable, args,
+                                         out)
+             : Executor::executeBlocking(m_settings.gpgExecutable, args, out);
 }

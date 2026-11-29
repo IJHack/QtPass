@@ -3,6 +3,7 @@
 #include "usersdialog.h"
 #include "importkeydialog.h"
 #include "pass.h"
+#include "passrunquestion.h"
 #include "qtpasssettings.h"
 #include "ui_usersdialog.h"
 #include <QApplication>
@@ -236,6 +237,13 @@ UsersDialog::~UsersDialog() { delete ui; }
  * @brief UsersDialog::accept
  */
 void UsersDialog::accept() {
+  // The pass backend re-encrypts every entry itself: asked first when one
+  // would gain a reader it does not have.
+  if (!PassRunQuestion::confirm(this, m_passStore, [this] {
+        return m_pass->entriesInitWouldWiden(m_dir, m_userList);
+      })) {
+    return;
+  }
   m_pass->Init(m_dir, m_userList);
 
   QDialog::accept();

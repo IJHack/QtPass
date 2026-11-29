@@ -2,15 +2,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <memory>
 
+#include <QAbstractButton>
+#include <QApplication>
 #include <QDataStream>
 #include <QDir>
 #include <QFileSystemModel>
+#include <QMessageBox>
 #include <QMimeData>
+#include <QTimer>
 #include <QTreeView>
 #include <QtTest>
 
 #include <functional>
 
+#include "../../../src/pass.h"
 #include "../../../src/storemodel.h"
 
 class tst_storemodel : public QObject {
@@ -57,6 +62,7 @@ private Q_SLOTS:
   void rootIndexForNullFs();
   void rootIndexForMatchesManualMapping();
   void filterAcceptsAColonName();
+  void dropAsksBeforeAPassRunGivesEntriesNewReaders();
 };
 
 /**
@@ -849,6 +855,78 @@ void tst_storemodel::filterAcceptsAColonName() {
   QModelIndex index = fsm.index(tempDir.path() + "/:colon.gpg");
   QVERIFY(index.isValid());
   QVERIFY(sm.filterAcceptsRow(index.row(), index.parent()));
+}
+
+namespace {
+/// A pass that records moves and says every drop would give @c planted a
+/// new reader.
+class WideningPass : public Pass {
+public:
+  void GitInit() override {}
+  void GitPull() override {}
+  void GitPull_b() override {}
+  void GitPush() override {}
+  void Show(QString) override {}
+  void OtpGenerate(QString) override {}
+  void Insert(QString, QString, bool) override {}
+  void Remove(QString, bool) override {}
+  void Move(const QString src, const QString, const bool) override {
+    moved << src;
+  }
+  void Copy(const QString, const QString, const bool) override {}
+  void Init(QString, const QList<UserInfo> &) override {}
+  void Grep(QString, bool) override {}
+  auto entriesMoveWouldWiden(const QString &, const QString &)
+      -> QStringList override {
+    return {planted};
+  }
+  QString planted;
+  QStringList moved;
+};
+} // namespace
+
+/**
+ * @brief A drop the pass backend says would give an entry already in the
+ *        destination a new reader asks first, in plain text: No moves
+ *        nothing, Yes moves (scan finding ANT-2026-SEN4VBBB).
+ */
+void tst_storemodel::dropAsksBeforeAPassRunGivesEntriesNewReaders() {
+  DropFixture fx;
+  WideningPass pass;
+  pass.planted = fx.folderPath + QStringLiteral("/<b>planted</b>.gpg");
+  fx.sm.setPass(&pass);
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  QStringList asked;
+  bool allPlain = true;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer, &allPlain]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    asked << box->text();
+    allPlain = allPlain && box->textFormat() == Qt::PlainText;
+    box->button(answer)->click();
+  });
+  poker.start();
+  auto mime =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  QVERIFY(
+      !fx.sm.dropMimeData(mime.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(asked.size(), 1);
+  QVERIFY2(asked.first().contains(QStringLiteral("planted")),
+           qPrintable(asked.first()));
+  QVERIFY2(pass.moved.isEmpty(), "No moves nothing");
+  answer = QMessageBox::Yes;
+  auto again =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  QVERIFY(
+      fx.sm.dropMimeData(again.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(asked.size(), 2);
+  QCOMPARE(pass.moved.size(), 1);
+  QVERIFY2(allPlain, "entry names are never read as markup");
 }
 
 QTEST_MAIN(tst_storemodel)
