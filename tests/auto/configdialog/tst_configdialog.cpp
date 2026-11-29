@@ -1536,7 +1536,7 @@ void tst_configdialog::okKeepsTheGitPageWhileAFlaggedProfileIsActive() {
   {
     AppSettings s = QtPassSettings::load();
     s.activeProfile = QStringLiteral("team");
-    s.useGit = true;
+    s.useGit = false;
     s.autoPush = false;
     s.autoPull = false;
     QtPassSettings::save(s);
@@ -1546,7 +1546,7 @@ void tst_configdialog::okKeepsTheGitPageWhileAFlaggedProfileIsActive() {
   dialog.accept();
 
   const AppSettings page = QtPassSettings::load();
-  QVERIFY2(page.useGit && !page.autoPush && !page.autoPull,
+  QVERIFY2(!page.useGit && !page.autoPush && !page.autoPull,
            "the Git page keeps its own values");
   const AppSettings live = QtPassSettings::loadEffective();
   QVERIFY2(live.useGit && live.autoPush && live.autoPull,
