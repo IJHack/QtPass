@@ -239,6 +239,12 @@
 
 ### Bugfixes <!-- markdownlint-disable-line MD024 -->
 
+- Switching to a profile with its own Git settings no longer changes the Git
+  page. The profile's "Use Git", "Automatically push" and "Automatically
+  pull" replaced the Git page's values for good, so every profile without
+  Git settings of its own then ran with them: a store you push by hand had
+  each save pushed, or saves stopped being committed. The profile's values
+  now apply only while it is active (scan finding ANT-2026-VB865RAT).
 - Checking a `.gpg-id.sig` can no longer freeze QtPass. gpg checked every
   signature in the file, each against the key it names, and someone who can
   write to the store could fill it with signatures by a key built to be

@@ -1530,15 +1530,9 @@ void MainWindow::on_profileBox_currentTextChanged(const QString &name) {
   s.activeProfile = name;
   s.passStore = prof.value("path");
   s.passSigningKey = prof.value("signingKey");
-  // Per-profile git flags (#1140) were stored but never applied; a profile
-  // without them keeps the global values.
-  const auto flag = [&prof](const char *key, bool current) {
-    const QString value = prof.value(QLatin1String(key));
-    return value.isEmpty() ? current : value == QLatin1String("true");
-  };
-  s.useGit = flag("useGit", s.useGit);
-  s.autoPush = flag("autoPush", s.autoPush);
-  s.autoPull = flag("autoPull", s.autoPull);
+  // The profile's own Git flags (#1140) are not written over the Git page's:
+  // every profile without flags of its own falls back to those.
+  // QtPassSettings::loadEffective() applies them while the profile is active.
   QtPassSettings::save(s);
   ui->statusBar->showMessage(tr("Profile changed to %1").arg(name), 2000);
 
@@ -1882,7 +1876,7 @@ void MainWindow::renameFolder() {
  */
 void MainWindow::editPassword(const QString &file) {
   if (!file.isEmpty()) {
-    const AppSettings s = QtPassSettings::load();
+    const AppSettings s = QtPassSettings::loadEffective();
     if (s.useGit && s.autoPull) {
       onUpdate(true);
     }
@@ -2166,7 +2160,7 @@ void MainWindow::showShareHelp() {
 }
 
 void MainWindow::updateGitButtonVisibility() {
-  const AppSettings s = QtPassSettings::load();
+  const AppSettings s = QtPassSettings::loadEffective();
   if (!s.useGit || (s.gitExecutable.isEmpty() && s.passExecutable.isEmpty())) {
     enableGitButtons(false);
   } else {
