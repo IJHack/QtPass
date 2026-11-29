@@ -167,6 +167,16 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- A mail address in a recipient list now encrypts only to a key with exactly
+  that address. gpg reads a bare address as part of a user ID, so
+  `bob@example.com` also matched a key for `notbob@example.com`, and once
+  Bob's key had expired or was missing, the entry was encrypted to that
+  other key without a word; a signed list did not help, as it signs the
+  address. The native backend now hands an address to gpg in angle brackets,
+  gpg's exact form. Lost convenience: a line that relied on matching part of
+  an address matches nothing; write the whole address or the key's
+  fingerprint. The pass backend passes the lines to gpg itself and is
+  unchanged (scan finding ANT-2026-989BJN2S).
 - A signing key exported for pass in `PASSWORD_STORE_SIGNING_KEY` now counts
   when no signing key is set in QtPass. QtPass removed the variable from the
   environment of every pass it ran whenever its own field was empty, which

@@ -244,12 +244,32 @@ constexpr int kReencryptMaxListedFailures = 15;
 /// saying whom, or whoever left a list gpg can no longer encrypt to.
 const QString kUnknownReader = QStringLiteral("?");
 
+/**
+ * @brief The `-r` argument for one recipient line: a bare mail address in
+ *        gpg's exact form, `<address>`; anything else as written.
+ *
+ * gpg reads a bare address as a case-insensitive substring of the user ID:
+ * `bob@example.com` also matches `notbob@example.com`, and once Bob's key
+ * is unusable gpg takes that one without a word. In angle brackets only
+ * that address matches. Lines with their own gpg prefix (`=`, `<`, `@`,
+ * `*`, `+`, `#`, `&`), spaces, or no `@` are left alone.
+ * @param line One recipient line.
+ * @return The argument.
+ */
+auto recipientArg(const QString &line) -> QString {
+  static const QRegularExpression bareAddress(
+      QStringLiteral("^[^=<>@*+#&\\s][^<>@\\s]*@[^<>@\\s]+$"));
+  return bareAddress.match(line).hasMatch()
+             ? QLatin1Char('<') + line + QLatin1Char('>')
+             : line;
+}
+
 auto encryptArgs(QStringList leading, const QString &output,
                  const QStringList &recipients) -> QStringList {
   leading << "-eq" << "--compress-algo=none" << "--no-encrypt-to"
           << "--no-textmode" << "--output" << output;
   for (const QString &recipient : recipients) {
-    leading << "-r" << recipient;
+    leading << "-r" << recipientArg(recipient);
   }
   leading << "-";
   return leading;
