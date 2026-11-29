@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 20:17:09</td>
+            <td class="headerValue">2026-11-29 21:19:36</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -121,18 +121,18 @@
 <span id="L48"><span class="lineNum">      48</span>              :     R&quot;(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)&quot;));</span>
 <span id="L49"><span class="lineNum">      49</span>              : /// @endcond</span>
 <span id="L50"><span class="lineNum">      50</span>              : </span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          28 : ImportKeyDialog::ImportKeyDialog(const QString &amp;gpgExe, QWidget *parent,</span></span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          28 :                                  int timeoutMs)</span></span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          28 :     : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(gpgExe),</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          56 :       m_timeoutMs(timeoutMs) {</span></span>
-<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          28 :   ui-&gt;setupUi(this);</span></span>
-<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          28 :   ui-&gt;importButton-&gt;setEnabled(false);</span></span>
-<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          28 : }</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          29 : ImportKeyDialog::ImportKeyDialog(const QString &amp;gpgExe, QWidget *parent,</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          29 :                                  int timeoutMs)</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          29 :     : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(gpgExe),</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          58 :       m_timeoutMs(timeoutMs) {</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          29 :   ui-&gt;setupUi(this);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          29 :   ui-&gt;importButton-&gt;setEnabled(false);</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          29 : }</span></span>
 <span id="L58"><span class="lineNum">      58</span>              : </span>
-<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          56 : ImportKeyDialog::~ImportKeyDialog() = default;</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          58 : ImportKeyDialog::~ImportKeyDialog() = default;</span></span>
 <span id="L60"><span class="lineNum">      60</span>              : </span>
-<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          12 : auto ImportKeyDialog::importedKeyId() const -&gt; QString {</span></span>
-<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          12 :   return m_importedKeyId;</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          13 : auto ImportKeyDialog::importedKeyId() const -&gt; QString {</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          13 :   return m_importedKeyId;</span></span>
 <span id="L63"><span class="lineNum">      63</span>              : }</span>
 <span id="L64"><span class="lineNum">      64</span>              : </span>
 <span id="L65"><span class="lineNum">      65</span>              : // Every character the editor starts a new block (or line) at counts, as</span>
@@ -259,25 +259,25 @@
 <span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">           1 :   ui-&gt;inputTextEdit-&gt;setPlainText(text);</span></span>
 <span id="L187"><span class="lineNum">     187</span>              : }</span>
 <span id="L188"><span class="lineNum">     188</span>              : </span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          13 : void ImportKeyDialog::on_importButton_clicked() {</span></span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          26 :   const QString input = ui-&gt;inputTextEdit-&gt;toPlainText().trimmed();</span></span>
-<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">          13 :   if (input.isEmpty()) {</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          14 : void ImportKeyDialog::on_importButton_clicked() {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          28 :   const QString input = ui-&gt;inputTextEdit-&gt;toPlainText().trimmed();</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">          14 :   if (input.isEmpty()) {</span></span>
 <span id="L192"><span class="lineNum">     192</span>              :     return;</span>
 <span id="L193"><span class="lineNum">     193</span>              :   }</span>
 <span id="L194"><span class="lineNum">     194</span>              : </span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          12 :   if (importFromString(input)) {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          13 :   if (importFromString(input)) {</span></span>
 <span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           4 :     accept();</span></span>
 <span id="L197"><span class="lineNum">     197</span>              :   }</span>
 <span id="L198"><span class="lineNum">     198</span>              : }</span>
 <span id="L199"><span class="lineNum">     199</span>              : </span>
-<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          21 : void ImportKeyDialog::on_inputTextEdit_textChanged() {</span></span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          63 :   const bool hasInput = !ui-&gt;inputTextEdit-&gt;toPlainText().trimmed().isEmpty();</span></span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          21 :   ui-&gt;importButton-&gt;setEnabled(hasInput);</span></span>
-<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          21 : }</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          22 : void ImportKeyDialog::on_inputTextEdit_textChanged() {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          66 :   const bool hasInput = !ui-&gt;inputTextEdit-&gt;toPlainText().trimmed().isEmpty();</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          22 :   ui-&gt;importButton-&gt;setEnabled(hasInput);</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          22 : }</span></span>
 <span id="L204"><span class="lineNum">     204</span>              : </span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          12 : bool ImportKeyDialog::importFromString(const QString &amp;input) {</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">          12 :   QElapsedTimer timer;</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          12 :   timer.start();</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          13 : bool ImportKeyDialog::importFromString(const QString &amp;input) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">          13 :   QElapsedTimer timer;</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          13 :   timer.start();</span></span>
 <span id="L208"><span class="lineNum">     208</span>              : </span>
 <span id="L209"><span class="lineNum">     209</span>              :   // gpg imports every key in the block, and all the user learns is the one</span>
 <span id="L210"><span class="lineNum">     210</span>              :   // fingerprint named below. List the block first, writing nothing, so a</span>
@@ -285,12 +285,12 @@
 <span id="L212"><span class="lineNum">     212</span>              :   // skip gpg.conf, so they judge the block alike: a list-filter there hides</span>
 <span id="L213"><span class="lineNum">     213</span>              :   // keys from this listing only, and allow-non-selfsigned-uid lets the</span>
 <span id="L214"><span class="lineNum">     214</span>              :   // import take a key the listing would have skipped.</span>
-<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          12 :   QString listing;</span></span>
-<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">          12 :   QString listErr;</span></span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         108 :   if (!runGpg({QStringLiteral(&quot;--no-options&quot;), QStringLiteral(&quot;--batch&quot;),</span></span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">          12 :                QStringLiteral(&quot;--with-colons&quot;),</span></span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          12 :                QStringLiteral(&quot;--import-options&quot;), QStringLiteral(&quot;show-only&quot;),</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">          12 :                QStringLiteral(&quot;--import&quot;)},</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          13 :   QString listing;</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">          13 :   QString listErr;</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         117 :   if (!runGpg({QStringLiteral(&quot;--no-options&quot;), QStringLiteral(&quot;--batch&quot;),</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">          13 :                QStringLiteral(&quot;--with-colons&quot;),</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          13 :                QStringLiteral(&quot;--import-options&quot;), QStringLiteral(&quot;show-only&quot;),</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">          13 :                QStringLiteral(&quot;--import&quot;)},</span></span>
 <span id="L221"><span class="lineNum">     221</span>              :               input, &amp;listing, &amp;listErr, timer)) {</span>
 <span id="L222"><span class="lineNum">     222</span>              :     return false;</span>
 <span id="L223"><span class="lineNum">     223</span>              :   }</span>
@@ -337,18 +337,18 @@
 <span id="L264"><span class="lineNum">     264</span>              :   return true;</span>
 <span id="L265"><span class="lineNum">     265</span>              : }</span>
 <span id="L266"><span class="lineNum">     266</span>              : </span>
-<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">          17 : auto ImportKeyDialog::runGpg(const QStringList &amp;args, const QString &amp;input,</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">          18 : auto ImportKeyDialog::runGpg(const QStringList &amp;args, const QString &amp;input,</span></span>
 <span id="L268"><span class="lineNum">     268</span>              :                              QString *stdOut, QString *stdErr,</span>
 <span id="L269"><span class="lineNum">     269</span>              :                              const QElapsedTimer &amp;timer) -&gt; bool {</span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          17 :   const QString gpgExe = m_gpgExe.isEmpty() ? QStringLiteral(&quot;gpg&quot;) : m_gpgExe;</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          17 :   const qint64 left = m_timeoutMs - timer.elapsed();</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          18 :   const QString gpgExe = m_gpgExe.isEmpty() ? QStringLiteral(&quot;gpg&quot;) : m_gpgExe;</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          18 :   const qint64 left = m_timeoutMs - timer.elapsed();</span></span>
 <span id="L272"><span class="lineNum">     272</span>              :   int result = -1;</span>
-<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          17 :   if (left &gt; 0) {</span></span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          17 :     QProcess gpg;</span></span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">          17 :     result = Executor::executeBlocking(gpg, gpgExe, args, input, stdOut, stdErr,</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          18 :   if (left &gt; 0) {</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          18 :     QProcess gpg;</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">          18 :     result = Executor::executeBlocking(gpg, gpgExe, args, input, stdOut, stdErr,</span></span>
 <span id="L276"><span class="lineNum">     276</span>              :                                        nullptr, static_cast&lt;int&gt;(left));</span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">          17 :   }</span></span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">          17 :   if (result != 0 &amp;&amp; timer.elapsed() &gt;= m_timeoutMs) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">          18 :   }</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">          18 :   if (result != 0 &amp;&amp; timer.elapsed() &gt;= m_timeoutMs) {</span></span>
 <span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1 :     const int seconds = (m_timeoutMs + 999) / 1000;</span></span>
 <span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           1 :     showError(tr(&quot;gpg did not finish the import within %n second(s) and was &quot;</span></span>
 <span id="L281"><span class="lineNum">     281</span>              :                  &quot;stopped. Part of the key may be in your keyring already: &quot;</span>
@@ -356,9 +356,9 @@
 <span id="L283"><span class="lineNum">     283</span>              :                  nullptr, seconds));</span>
 <span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :     return false;</span></span>
 <span id="L285"><span class="lineNum">     285</span>              :   }</span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          16 :   if (result != 0) {</span></span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           2 :     showError(tr(&quot;GPG import failed:\n%1&quot;).arg(*stdErr));</span></span>
-<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1 :     return false;</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          17 :   if (result != 0) {</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           4 :     showError(tr(&quot;GPG import failed:\n%1&quot;).arg(*stdErr));</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           2 :     return false;</span></span>
 <span id="L289"><span class="lineNum">     289</span>              :   }</span>
 <span id="L290"><span class="lineNum">     290</span>              :   return true;</span>
 <span id="L291"><span class="lineNum">     291</span>              : }</span>
@@ -410,11 +410,11 @@
 <span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          14 :   return {};</span></span>
 <span id="L338"><span class="lineNum">     338</span>              : }</span>
 <span id="L339"><span class="lineNum">     339</span>              : </span>
-<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           8 : void ImportKeyDialog::showError(const QString &amp;message) {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           9 : void ImportKeyDialog::showError(const QString &amp;message) {</span></span>
 <span id="L341"><span class="lineNum">     341</span>              :   // gpg's stderr quotes user IDs (&quot;Name &lt;a@b&gt;&quot;): plain, so they show as</span>
 <span id="L342"><span class="lineNum">     342</span>              :   // written and cannot be markup.</span>
-<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           8 :   PlainMessageBox::warning(this, tr(&quot;Import key&quot;), message);</span></span>
-<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           8 : }</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           9 :   PlainMessageBox::warning(this, tr(&quot;Import key&quot;), message);</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           9 : }</span></span>
 <span id="L345"><span class="lineNum">     345</span>              : </span>
 <span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           4 : void ImportKeyDialog::showSuccess(const QString &amp;keyId) {</span></span>
 <span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">          12 :   QMessageBox::information(this, tr(&quot;Import key&quot;),</span></span>
