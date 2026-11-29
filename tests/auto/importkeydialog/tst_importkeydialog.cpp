@@ -2,9 +2,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QApplication>
 #include <QClipboard>
+#include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QProcess>
 #include <QPushButton>
 #include <QScopeGuard>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include <QTimer>
 #include <QtTest>
 
 #include "../../../src/importkeydialog.h"
@@ -18,6 +23,7 @@ private Q_SLOTS:
   void parseGpgImportOutputPrefersStatusOverHumanLine();
   void parseGpgImportOutputPrefersImportOkOverImported();
   void initialKeyIdEmpty();
+  void aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone();
   void importButtonStartsDisabled();
   void parseGpgImportOutputMixedCaseFingerprint();
   void parseGpgImportOutputMultiDigitReasonCode();
@@ -343,6 +349,93 @@ void tst_importkeydialog::pasteButtonSetsTextFromClipboard() {
   pasteButton->click();
 
   QCOMPARE(edit->toPlainText(), payload);
+}
+
+/**
+ * @brief A key block with a certification gpg cannot parse (a "revocable"
+ *        subpacket without its content byte) is refused before anything
+ *        reaches the keyring: gpg --import merges such a signature, exits 2,
+ *        and every later gpg run that reads the key then exits 2 as well.
+ *        With real gpg, in an empty GnuPG home (scan finding
+ *        ANT-2026-T7LG2V4L).
+ */
+void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
+#ifdef Q_OS_WIN
+  QSKIP("drives a real gpg with a scratch GnuPG home");
+#endif
+  const QString gpg = QStandardPaths::findExecutable(QStringLiteral("gpg"));
+  if (gpg.isEmpty()) {
+    QSKIP("gpg is not installed");
+  }
+  const QString block =
+      QStringLiteral("-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
+                     "\n"
+                     "xjMEawyFRhYJKwYBBAHaRw8BAQdAJUf3+"
+                     "lugWMSlcXUp8U3alZQ3oT41cAU9hBn3\n" // gitleaks:allow
+                     "/WPU/"
+                     "LjNH1ZpY3RpbSA8dmljdGltQGV4YW1wbGUuaW52YWxpZD7CYAQQFggACA"
+                     "EH\n" // gitleaks:allow
+                     "BQJlU/"
+                     "EAAAoJEBEiM0RVZneIEjQBAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE"
+                     "B\n" // gitleaks:allow
+                     "AQEBAQEBAQABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAcKvB"
+                     "BMWCgBX\n" // gitleaks:allow
+                     "FiEEo6cVmacR1BqWDeL2Q8/"
+                     "YVJ0Bi34FAmsMhUYbFIAAAAAABAAObWFudTIsMi41\n" // gitleaks:allow
+                     "KzEuMTIsMiwyAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJE"
+                     "EPP2FSd\n" // gitleaks:allow
+                     "AYt+dSwBAPtelKFQ4kKB3S3Rv8Gc7cuAg5Pglwtm6Dd2FU/"
+                     "cLEgfAQClcj19fS/C\n"                    // gitleaks:allow
+                     "+OxX4cKVQ143liPE4I4jWtTNpFLIQsz9Bg==\n" // gitleaks:allow
+                     "=vp0Y\n"
+                     "-----END PGP PUBLIC KEY BLOCK-----\n");
+  QTemporaryDir home;
+  QVERIFY(home.isValid());
+  const QByteArray was = qgetenv("GNUPGHOME");
+  const bool had = qEnvironmentVariableIsSet("GNUPGHOME");
+  qputenv("GNUPGHOME", home.path().toLocal8Bit());
+  const auto restore = qScopeGuard([&was, had, &home] {
+    QProcess kill;
+    kill.start(QStringLiteral("gpgconf"),
+               {QStringLiteral("--homedir"), home.path(),
+                QStringLiteral("--kill"), QStringLiteral("all")});
+    kill.waitForFinished(5000);
+    if (had) {
+      qputenv("GNUPGHOME", was);
+    } else {
+      qunsetenv("GNUPGHOME");
+    }
+  });
+
+  ImportKeyDialog dialog(gpg);
+  int warnings = 0;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&warnings]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box != nullptr) {
+      ++warnings;
+      box->close();
+    }
+  });
+  poker.start();
+  auto *edit =
+      dialog.findChild<QPlainTextEdit *>(QStringLiteral("inputTextEdit"));
+  QVERIFY(edit != nullptr);
+  edit->setPlainText(block);
+  QVERIFY(QMetaObject::invokeMethod(&dialog, "on_importButton_clicked",
+                                    Qt::DirectConnection));
+  QCOMPARE(warnings, 1);
+  QVERIFY(dialog.importedKeyId().isEmpty());
+
+  QProcess list;
+  list.start(gpg, {QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+                   QStringLiteral("--list-keys")});
+  QVERIFY(list.waitForFinished(30000));
+  QCOMPARE(list.exitCode(), 0);
+  QVERIFY2(!QString::fromUtf8(list.readAllStandardOutput())
+                .contains(QStringLiteral("pub:")),
+           "no key was imported");
 }
 
 QTEST_MAIN(tst_importkeydialog)

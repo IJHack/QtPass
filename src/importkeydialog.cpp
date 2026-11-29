@@ -108,6 +108,24 @@ void ImportKeyDialog::on_inputTextEdit_textChanged() {
 
 bool ImportKeyDialog::importFromString(const QString &input) {
   QString gpgExe = m_gpgExe.isEmpty() ? QStringLiteral("gpg") : m_gpgExe;
+
+  // gpg --import is not all or nothing: it merges a signature it cannot
+  // parse, exits 2, and every later gpg run that reads the key exits 2 too,
+  // so no entry could be shown or saved. A dry run first, writing nothing;
+  // a block gpg cannot read cleanly is refused before the keyring sees it.
+  QString dryOut;
+  QString dryErr;
+  if (Executor::executeBlocking(
+          gpgExe,
+          {QStringLiteral("--batch"), QStringLiteral("--import-options"),
+           QStringLiteral("show-only"), QStringLiteral("--import")},
+          input, &dryOut, &dryErr) != 0) {
+    showError(tr("gpg could not read this key cleanly, so nothing was "
+                 "imported:\n%1")
+                  .arg(dryErr.toHtmlEscaped()));
+    return false;
+  }
+
   QStringList args = {"--status-fd", "1", "--import", "--batch", "--yes"};
 
   QString stdOut;

@@ -34,6 +34,13 @@
 
 ### Security
 
+- Importing a key that gpg cannot read cleanly no longer leaves the keyring
+  broken. gpg merges a certification it cannot parse into the key, reports a
+  failure and exits with an error, and from then on every gpg run that reads
+  that key fails too, so no entry encrypted to it could be shown or saved
+  until the key was cleaned with gpg by hand. The Import key dialog now has
+  gpg read the block first without importing anything, and refuses one gpg
+  cannot read cleanly (scan finding ANT-2026-T7LG2V4L).
 - A mail address in a recipient list now encrypts only to a key with exactly
   that address. gpg reads a bare address as part of a user ID, so
   `bob@example.com` also matched a key for `notbob@example.com`, and once
