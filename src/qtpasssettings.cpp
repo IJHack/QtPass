@@ -54,6 +54,29 @@ auto QtPassSettings::load() -> AppSettings {
   return s;
 }
 
+auto QtPassSettings::activeProfileFlag(std::optional<bool> Profile::*flag)
+    -> std::optional<bool> {
+  const QString name = getProfile();
+  if (name.isEmpty()) {
+    return std::nullopt;
+  }
+  const Profiles profiles = getProfiles();
+  const auto active = profiles.constFind(name);
+  return active == profiles.constEnd() ? std::nullopt : (*active).*flag;
+}
+
+auto QtPassSettings::loadEffective() -> AppSettings {
+  AppSettings s = load();
+  const Profiles profiles = getProfiles();
+  const auto active = profiles.constFind(s.activeProfile);
+  if (!s.activeProfile.isEmpty() && active != profiles.constEnd()) {
+    s.useGit = active->useGit.value_or(s.useGit);
+    s.autoPush = active->autoPush.value_or(s.autoPush);
+    s.autoPull = active->autoPull.value_or(s.autoPull);
+  }
+  return s;
+}
+
 void QtPassSettings::save(const AppSettings &settings) {
   SettingsSerializer::save(*getInstance(), settings);
   // The "use pass" mode may have changed; rebuild the backend on next use.
@@ -231,6 +254,10 @@ auto QtPassSettings::getProfile(const QString &defaultValue) -> QString {
 }
 // With a true default and nothing stored, a store with a .git dir means Git.
 auto QtPassSettings::isUseGit(const bool &defaultValue) -> bool {
+  // The active profile's own flag, else the Git page's.
+  if (const std::optional<bool> own = activeProfileFlag(&Profile::useGit)) {
+    return *own;
+  }
   bool storedValue =
       getInstance()->value(SettingsConstants::useGit, defaultValue).toBool();
   if (storedValue == defaultValue && defaultValue) {
@@ -269,6 +296,9 @@ auto QtPassSettings::isAlwaysOnTop(const bool &defaultValue) -> bool {
 }
 
 auto QtPassSettings::isAutoPush(const bool &defaultValue) -> bool {
+  if (const std::optional<bool> own = activeProfileFlag(&Profile::autoPush)) {
+    return *own;
+  }
   return getInstance()
       ->value(SettingsConstants::autoPush, defaultValue)
       .toBool();

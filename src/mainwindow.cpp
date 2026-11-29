@@ -1723,10 +1723,9 @@ void MainWindow::on_profileBox_currentTextChanged(const QString &name) {
   s.activeProfile = name;
   s.passStore = prof.path;
   s.passSigningKey = prof.signingKey;
-  // A profile without its own Git flags keeps the global values.
-  s.useGit = prof.useGit.value_or(s.useGit);
-  s.autoPush = prof.autoPush.value_or(s.autoPush);
-  s.autoPull = prof.autoPull.value_or(s.autoPull);
+  // The profile's own Git flags are not written over the Git page's: every
+  // profile without flags of its own falls back to those.
+  // QtPassSettings::loadEffective() applies them while the profile is active.
   QtPassSettings::save(s);
   ui->statusBar->showMessage(tr("Profile changed to %1").arg(name), 2000);
 
@@ -2060,7 +2059,7 @@ void MainWindow::renameFolder() {
 
 void MainWindow::editPassword(const QString &file) {
   if (!file.isEmpty()) {
-    const AppSettings s = QtPassSettings::load();
+    const AppSettings s = QtPassSettings::loadEffective();
     if (s.useGit && s.autoPull) {
       onUpdate(true);
     }
@@ -2409,7 +2408,7 @@ void MainWindow::showShareHelp() {
 }
 
 void MainWindow::updateGitButtonVisibility(bool uiEnabled) {
-  const AppSettings s = QtPassSettings::load();
+  const AppSettings s = QtPassSettings::loadEffective();
   // Without Git there is nothing to push or pull, ever: the buttons go, not
   // grey out. While an operation runs they stay and are disabled.
   const bool usable =

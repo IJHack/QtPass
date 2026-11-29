@@ -1002,6 +1002,13 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- Switching to a profile with its own Git settings no longer changes the Git
+  page. The profile's "Use Git", "Automatically push" and "Automatically
+  pull" replaced the Git page's values for good, so every profile without
+  Git settings of its own then ran with them: a store you push by hand had
+  each save pushed, or saves stopped being committed. OK in Settings did the
+  same while such a profile was active. The profile's values now apply only
+  while it is active (scan finding ANT-2026-VB865RAT).
 - On Windows, another user on the same computer can no longer catch what
   a launch of QtPass hands to the copy already open. The name QtPass uses
   to reach that copy is visible machine-wide there, so another session

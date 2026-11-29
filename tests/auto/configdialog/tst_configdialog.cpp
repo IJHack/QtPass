@@ -182,6 +182,7 @@ private Q_SLOTS:
   void passBackendWarnsOfARepositoryAboveTheStore();
   void signingKeyMustBeAFullFingerprint();
   void activeProfileSigningKeyAppliedOnOk();
+  void okKeepsTheGitPageWhileAFlaggedProfileIsActive();
   void activeProfileFollowsRenameAndDeletion();
   void deleteLeavesTheFormOnTheHighlightedProfile();
   void fieldLabelsHaveBuddies();
@@ -1515,6 +1516,41 @@ void tst_configdialog::activeProfileSigningKeyAppliedOnOk() {
   dialog.accept(); // runs followActiveProfile via on_accepted
 
   QCOMPARE(QtPassSettings::load().passSigningKey, key);
+}
+
+/**
+ * @brief OK while a profile with its own Git flags is active keeps the Git
+ *        page's values: the profile's flags apply while it is active and are
+ *        not written over the page's (scan finding ANT-2026-VB865RAT).
+ */
+void tst_configdialog::okKeepsTheGitPageWhileAFlaggedProfileIsActive() {
+  const SettingsRestorer restorer;
+  Profiles profiles;
+  Profile team;
+  team.path = QStringLiteral("/store/team");
+  team.useGit = true;
+  team.autoPush = true;
+  team.autoPull = true;
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("team");
+    s.useGit = false;
+    s.autoPush = false;
+    s.autoPull = false;
+    QtPassSettings::save(s);
+  }
+
+  ConfigDialog dialog(nullptr);
+  dialog.accept();
+
+  const AppSettings page = QtPassSettings::load();
+  QVERIFY2(!page.useGit && !page.autoPush && !page.autoPull,
+           "the Git page keeps its own values");
+  const AppSettings live = QtPassSettings::loadEffective();
+  QVERIFY2(live.useGit && live.autoPush && live.autoPull,
+           "the active profile's flags apply");
 }
 
 /**
