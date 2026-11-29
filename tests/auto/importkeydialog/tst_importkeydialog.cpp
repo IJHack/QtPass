@@ -8,8 +8,10 @@
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QProcess>
 #include <QPushButton>
 #include <QScopeGuard>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QtTest>
@@ -75,6 +77,7 @@ private Q_SLOTS:
   void fileButtonWarnsWhenFileCannotBeOpened();
   void fileButtonDoesNotWaitOnAFifo();
   void onlyArmorShapedTextReachesTheEditor();
+  void aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone();
 
 private:
   /**
@@ -1180,6 +1183,78 @@ void tst_importkeydialog::onlyArmorShapedTextReachesTheEditor() {
   QVERIFY2(pasted.messageText.startsWith(QStringLiteral("The clipboard")),
            qPrintable(pasted.messageText));
   QCOMPARE(edit->toPlainText(), QString::fromUtf8(armor));
+}
+
+/**
+ * @brief A key block with a certification gpg cannot parse (a "revocable"
+ *        subpacket without its content byte) is refused before anything
+ *        reaches the keyring: gpg --import merges such a signature, exits 2,
+ *        and every later gpg run that reads the key then exits 2 as well,
+ *        so no entry could be shown or saved. With real gpg, in an empty
+ *        GnuPG home (scan finding ANT-2026-T7LG2V4L).
+ */
+void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
+#ifdef Q_OS_WIN
+  QSKIP("drives a real gpg with a scratch GnuPG home");
+#endif
+  const QString gpg = QStandardPaths::findExecutable(QStringLiteral("gpg"));
+  if (gpg.isEmpty()) {
+    QSKIP("gpg is not installed");
+  }
+  // The victim's own public key, with one certification by an unknown key
+  // whose hashed revocable subpacket is one byte short.
+  const QString block = QStringLiteral(
+      "-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
+      "\n"
+      "xjMEawyFRhYJKwYBBAHaRw8BAQdAJUf3+lugWMSlcXUp8U3alZQ3oT41cAU9hBn3\n"
+      "/WPU/LjNH1ZpY3RpbSA8dmljdGltQGV4YW1wbGUuaW52YWxpZD7CYAQQFggACAEH\n"
+      "BQJlU/EAAAoJEBEiM0RVZneIEjQBAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEB\n"
+      "AQEBAQEBAQABAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAcKvBBMWCgBX\n"
+      "FiEEo6cVmacR1BqWDeL2Q8/YVJ0Bi34FAmsMhUYbFIAAAAAABAAObWFudTIsMi41\n"
+      "KzEuMTIsMiwyAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEEPP2FSd\n"
+      "AYt+dSwBAPtelKFQ4kKB3S3Rv8Gc7cuAg5Pglwtm6Dd2FU/cLEgfAQClcj19fS/C\n"
+      "+OxX4cKVQ143liPE4I4jWtTNpFLIQsz9Bg==\n"
+      "=vp0Y\n"
+      "-----END PGP PUBLIC KEY BLOCK-----\n");
+  QTemporaryDir home;
+  QVERIFY(home.isValid());
+  const QByteArray was = qgetenv("GNUPGHOME");
+  const bool had = qEnvironmentVariableIsSet("GNUPGHOME");
+  qputenv("GNUPGHOME", home.path().toLocal8Bit());
+  const auto restore = qScopeGuard([&was, had, &home] {
+    QProcess kill;
+    kill.start(QStringLiteral("gpgconf"),
+               {QStringLiteral("--homedir"), home.path(),
+                QStringLiteral("--kill"), QStringLiteral("all")});
+    kill.waitForFinished(5000);
+    if (had) {
+      qputenv("GNUPGHOME", was);
+    } else {
+      qunsetenv("GNUPGHOME");
+    }
+  });
+
+  ImportKeyDialog dialog(gpg);
+  auto *edit =
+      dialog.findChild<QPlainTextEdit *>(QStringLiteral("inputTextEdit"));
+  QVERIFY(edit != nullptr);
+  edit->setPlainText(block);
+  const ModalRun run = driveModals([&]() {
+    QVERIFY(QMetaObject::invokeMethod(&dialog, "on_importButton_clicked",
+                                      Qt::DirectConnection));
+  });
+  QCOMPARE(run.messageBoxes, 1);
+  QVERIFY(dialog.importedKeyId().isEmpty());
+
+  // The keyring still reads: nothing of the block reached it.
+  QProcess list;
+  list.start(gpg, {QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+                   QStringLiteral("--list-keys")});
+  QVERIFY(list.waitForFinished(30000));
+  QCOMPARE(list.exitCode(), 0);
+  QVERIFY2(!QString::fromUtf8(list.readAllStandardOutput())
+                .contains(QStringLiteral("pub:")),
+           "no key was imported");
 }
 
 QTEST_MAIN(tst_importkeydialog)
