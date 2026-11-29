@@ -176,8 +176,10 @@ void QtPassSettings::takeProfileOfStore(
     }
     // Inside a signed profile's store: its lists are signed with that key.
     // The deepest such store wins.
-    if (!key.isEmpty() &&
-        store.startsWith(root + QLatin1Char('/'), kStoreCase) &&
+    // One separator: a root ("/", "E:/") already ends in one.
+    const QString prefix =
+        root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');
+    if (!key.isEmpty() && store.startsWith(prefix, kStoreCase) &&
         root.size() > insideLength) {
       inside = key;
       insideLength = static_cast<int>(root.size());

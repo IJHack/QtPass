@@ -62,6 +62,7 @@ private Q_SLOTS:
   void facadePasswordCharsSelectionOutOfRange();
   void storeTakesItsProfile();
   void storeTypedInAnotherCaseTakesItsProfile();
+  void storeInsideASignedRootTakesItsKey();
 
 private:
 };
@@ -940,6 +941,27 @@ void tst_settings::storeTypedInAnotherCaseTakesItsProfile() {
   s.passStore = dir.filePath(QStringLiteral("TEAM/sub"));
   QtPassSettings::takeProfileOfStore(s, profiles);
   QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+}
+
+/**
+ * @brief A folder inside a signed profile whose store is a file system
+ *        root takes its key: the prefix keeps one separator (CodeRabbit on
+ *        #2397, scan finding ANT-2026-499FI4VU).
+ */
+void tst_settings::storeInsideASignedRootTakesItsKey() {
+  QTemporaryDir inside;
+  QVERIFY(inside.isValid());
+  const QString root = QDir::rootPath();
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("all")][QStringLiteral("path")] = root;
+  profiles[QStringLiteral("all")][QStringLiteral("signingKey")] =
+      QStringLiteral("ROOTKEY");
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = inside.path();
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("ROOTKEY"));
 }
 
 QTEST_MAIN(tst_settings)
