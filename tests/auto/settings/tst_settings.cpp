@@ -4,6 +4,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -59,6 +60,9 @@ private Q_SLOTS:
   void serializerPasswordCharsSelection_data();
   void serializerPasswordCharsSelection();
   void facadePasswordCharsSelectionOutOfRange();
+  void storeTakesItsProfile();
+  void storeTypedInAnotherCaseTakesItsProfile();
+  void storeInsideASignedRootTakesItsKey();
 
 private:
 };
@@ -832,6 +836,132 @@ void tst_settings::facadePasswordCharsSelectionOutOfRange() {
 
   QtPassSettings::getInstance()->setValue(
       SettingsConstants::passwordCharsSelection, savedRaw);
+}
+
+/**
+ * @brief A store folder that is a profile's makes that profile active, with
+ *        its signing key; one inside a signed profile's store takes the
+ *        deepest such key; any other keeps what it had (scan finding
+ *        ANT-2026-499FI4VU).
+ */
+void tst_settings::storeTakesItsProfile() {
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const QDir dir(root.path());
+  QVERIFY(dir.mkpath(QStringLiteral("lab")));
+  QVERIFY(dir.mkpath(QStringLiteral("team/inner/deep")));
+  QVERIFY(dir.mkpath(QStringLiteral("other")));
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("lab")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("lab"));
+  profiles[QStringLiteral("team")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team"));
+  profiles[QStringLiteral("team")][QStringLiteral("signingKey")] =
+      QStringLiteral("TEAMKEY");
+  profiles[QStringLiteral("inner")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team/inner"));
+  profiles[QStringLiteral("inner")][QStringLiteral("signingKey")] =
+      QStringLiteral("INNERKEY");
+
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = dir.filePath(QStringLiteral("team")) + QLatin1Char('/');
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+
+  s.passStore = dir.filePath(QStringLiteral("lab"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QVERIFY(s.passSigningKey.isEmpty());
+
+  s.passStore = dir.filePath(QStringLiteral("team/inner/deep"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("INNERKEY"));
+
+  // Two profiles on one folder: the active one is kept; else the signed
+  // one wins, whatever the names.
+  profiles[QStringLiteral("archive")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team"));
+  s.activeProfile = QStringLiteral("team");
+  s.passStore = dir.filePath(QStringLiteral("team"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  s.activeProfile = QStringLiteral("lab");
+  s.passSigningKey.clear();
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  s.activeProfile = QStringLiteral("archive");
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("archive"));
+  QVERIFY(s.passSigningKey.isEmpty());
+  profiles.remove(QStringLiteral("archive"));
+  s.activeProfile = QStringLiteral("lab");
+
+  s.passSigningKey.clear();
+  s.passStore = dir.filePath(QStringLiteral("other"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QVERIFY(s.passSigningKey.isEmpty());
+}
+
+/**
+ * @brief A profile's store typed in another case is still that profile's
+ *        where the file system ignores case (Windows, and most macOS
+ *        volumes): the file system decides, not the spelling. Skipped where
+ *        the file system tells case apart (scan finding ANT-2026-499FI4VU,
+ *        Henk on #2397).
+ */
+void tst_settings::storeTypedInAnotherCaseTakesItsProfile() {
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const QDir dir(root.path());
+  QVERIFY(dir.mkpath(QStringLiteral("team")));
+  if (!QFileInfo(dir.filePath(QStringLiteral("TEAM"))).isDir()) {
+    QSKIP("this file system tells case apart");
+  }
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("team")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team"));
+  profiles[QStringLiteral("team")][QStringLiteral("signingKey")] =
+      QStringLiteral("TEAMKEY");
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = dir.filePath(QStringLiteral("TEAM"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+  // Inside it, typed in another case: its key.
+  QVERIFY(dir.mkpath(QStringLiteral("team/sub")));
+  s.activeProfile = QStringLiteral("lab");
+  s.passSigningKey.clear();
+  s.passStore = dir.filePath(QStringLiteral("TEAM/sub"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+}
+
+/**
+ * @brief A folder inside a signed profile whose store is a file system
+ *        root takes its key: the prefix keeps one separator (CodeRabbit on
+ *        #2397, scan finding ANT-2026-499FI4VU).
+ */
+void tst_settings::storeInsideASignedRootTakesItsKey() {
+  QTemporaryDir inside;
+  QVERIFY(inside.isValid());
+  const QString root = QDir::rootPath();
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("all")][QStringLiteral("path")] = root;
+  profiles[QStringLiteral("all")][QStringLiteral("signingKey")] =
+      QStringLiteral("ROOTKEY");
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = inside.path();
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("ROOTKEY"));
 }
 
 QTEST_MAIN(tst_settings)

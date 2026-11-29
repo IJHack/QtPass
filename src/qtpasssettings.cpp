@@ -15,6 +15,8 @@
 #include "pass.h"
 #include "passbackendfactory.h"
 #include "settingsserializer.h"
+#include <QDir>
+#include <QFileInfo>
 
 #include "util.h"
 
@@ -84,6 +86,113 @@ auto QtPassSettings::loadEffective() -> AppSettings {
   activeProfileFlag(QStringLiteral("autoPush"), &s.autoPush);
   activeProfileFlag(QStringLiteral("autoPull"), &s.autoPull);
   return s;
+}
+
+#ifndef Q_OS_WIN
+#include <sys/stat.h>
+#endif
+
+namespace {
+/// Spellings compare without case where file systems usually ignore it
+/// (Windows, macOS). On a macOS volume that tells case apart, two folders
+/// differing only in case then count as one profile's store: the safe way
+/// round here, a signing key applied rather than dropped.
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+constexpr auto kStoreCase = Qt::CaseInsensitive;
+#else
+constexpr auto kStoreCase = Qt::CaseSensitive;
+#endif
+
+/**
+ * @brief A folder as compared with a profile's store: resolved when it
+ *        exists, cleaned otherwise.
+ * @param path A folder.
+ * @return The path to compare.
+ */
+auto comparableFolder(const QString &path) -> QString {
+  const QString real = QFileInfo(path).canonicalFilePath();
+  return real.isEmpty() ? QDir::cleanPath(QDir(path).absolutePath()) : real;
+}
+
+/**
+ * @brief Whether @p a and @p b are one folder: decided by the file system
+ *        when both exist (whatever case each is spelled in), else by
+ *        comparing the spellings.
+ * @param a One folder.
+ * @param b The other.
+ * @return true when they are the same folder.
+ */
+auto sameFolder(const QString &a, const QString &b) -> bool {
+#ifndef Q_OS_WIN
+  struct stat first{};
+  struct stat second{};
+  if (::stat(QFile::encodeName(a).constData(), &first) == 0 &&
+      ::stat(QFile::encodeName(b).constData(), &second) == 0) {
+    return first.st_dev == second.st_dev && first.st_ino == second.st_ino;
+  }
+#endif
+  return comparableFolder(a).compare(comparableFolder(b), kStoreCase) == 0;
+}
+
+} // namespace
+
+void QtPassSettings::takeProfileOfStore(
+    AppSettings &settings,
+    const QHash<QString, QHash<QString, QString>> &profiles) {
+  if (settings.passStore.isEmpty()) {
+    return;
+  }
+  const QString store = comparableFolder(settings.passStore);
+  QString inside;
+  int insideLength = -1;
+  // Several profiles can share a folder. The active one wins when it is
+  // among them (an OK that changed nothing changes nothing); else one with
+  // a signing key wins over one without, so a typed folder never opens
+  // unsigned while a signed profile claims it; else the first by name. The
+  // names are sorted: a hash has no stable order.
+  QString exact;
+  QString exactKey;
+  QStringList names = profiles.keys();
+  names.sort();
+  for (const QString &name : std::as_const(names)) {
+    const QHash<QString, QString> profile = profiles.value(name);
+    const QString path = profile.value(QStringLiteral("path"));
+    if (name.isEmpty() || path.isEmpty()) {
+      continue;
+    }
+    const QString root = comparableFolder(path);
+    const QString key = profile.value(QStringLiteral("signingKey"));
+    if (sameFolder(settings.passStore, path)) {
+      if (name == settings.activeProfile) {
+        exact = name;
+        exactKey = key;
+        break;
+      }
+      if (exact.isEmpty() || (exactKey.isEmpty() && !key.isEmpty())) {
+        exact = name;
+        exactKey = key;
+      }
+      continue;
+    }
+    // Inside a signed profile's store: its lists are signed with that key.
+    // The deepest such store wins.
+    // One separator: a root ("/", "E:/") already ends in one.
+    const QString prefix =
+        root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');
+    if (!key.isEmpty() && store.startsWith(prefix, kStoreCase) &&
+        root.size() > insideLength) {
+      inside = key;
+      insideLength = static_cast<int>(root.size());
+    }
+  }
+  if (!exact.isEmpty()) {
+    settings.activeProfile = exact;
+    settings.passSigningKey = exactKey;
+    return;
+  }
+  if (!inside.isEmpty()) {
+    settings.passSigningKey = inside;
+  }
 }
 
 void QtPassSettings::save(const AppSettings &settings) {

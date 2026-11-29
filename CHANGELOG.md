@@ -34,6 +34,18 @@
 
 ### Security
 
+- A store folder typed in Settings now opens as the profile it belongs to,
+  with that profile's signing key. It kept the profile that was active
+  before, so a signed profile's store typed under a profile without a
+  signing key was opened with every recipient-list signature check off, and
+  someone who could push to it could add their key to its list unnoticed. Of
+  several profiles on one folder, the active one is kept, else one with a
+  signing key is taken; a folder inside a signed profile's store takes that
+  profile's signing key. Whether two existing folders are the same is left
+  to the file system, so a store typed in another case still counts where
+  case is ignored; other paths compare without case on Windows and macOS.
+  Not covered: a folder above a signed profile's store (scan finding
+  ANT-2026-499FI4VU).
 - Re-encrypting a folder now asks before it hands an entry copied in from
   elsewhere to the folder's recipients, with the native backend.
   Re-encryption decrypted every entry in the folder and encrypted it to the
