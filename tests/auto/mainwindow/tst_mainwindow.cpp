@@ -5112,12 +5112,65 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
   m_window->m_uiWatchdog.setInterval(10);
   m_window->m_uiWatchdog.start();
   QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  QVERIFY2(stop->toolTip().contains(QStringLiteral("git pull")),
+           qPrintable(stop->toolTip()));
+  // A pull writes: Stop asks first, naming it, and No leaves it running.
+  {
+    ModalDriver driver(answerBox(QMessageBox::No));
+    QTimer::singleShot(0, stop, &QPushButton::click);
+    QTRY_COMPARE_WITH_TIMEOUT(driver.seen, 1, 5000);
+    QVERIFY2(driver.boxTexts.value(0).contains(QStringLiteral("git pull")),
+             qPrintable(driver.boxTexts.value(0)));
+  }
+  QTest::qWait(300);
+  QVERIFY2(!backend->isIdle(), "No stops nothing");
+  QVERIFY(stop->isVisibleTo(m_window.data()));
   QElapsedTimer timer;
   timer.start();
-  stop->click();
+  {
+    ModalDriver driver(answerBox(QMessageBox::Yes));
+    QTimer::singleShot(0, stop, &QPushButton::click);
+    QTRY_COMPARE_WITH_TIMEOUT(driver.seen, 1, 5000);
+  }
   QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
   QVERIFY2(timer.elapsed() < 10000, "the stuck git was stopped");
   QVERIFY(!stop->isVisibleTo(m_window.data()));
+
+  // A decrypt changes nothing: it is stopped without a question.
+  const QString stuckGpg =
+      QDir(scratch.path()).filePath(QStringLiteral("stuck-gpg"));
+  {
+    QFile f(stuckGpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\nsleep 60\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  {
+    QFile entry(QDir(busy.passStore).filePath(QStringLiteral("stuck.gpg")));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+  }
+  const auto dropEntry = qScopeGuard([&busy] {
+    QFile::remove(QDir(busy.passStore).filePath(QStringLiteral("stuck.gpg")));
+  });
+  AppSettings reading = busy;
+  reading.usePass = false;
+  reading.gpgExecutable = stuckGpg;
+  backend->init(reading);
+  backend->Show(QStringLiteral("stuck"));
+  QVERIFY(!backend->isIdle());
+  QCOMPARE(backend->runningProcess(), Enums::PASS_SHOW);
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  {
+    ModalDriver driver(answerBox(QMessageBox::No));
+    stop->click();
+    QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
+    QCOMPARE(driver.seen, 0);
+  }
+  QVERIFY(!stop->isVisibleTo(m_window.data()));
+  backend->init(busy);
 
   // A run that ends by itself after the watchdog fired takes the button
   // with it.

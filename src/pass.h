@@ -715,6 +715,16 @@ public:
    * @return Whether one was running.
    */
   auto stopRunning() -> bool { return exec.stopRunning(); }
+  /**
+   * @brief What kind of command is running now.
+   * @return Its Enums::PROCESS, or Enums::INVALID when nothing runs.
+   */
+  [[nodiscard]] auto runningProcess() const -> Enums::PROCESS {
+    const int id = exec.runningId();
+    return id >= 0 && id < Enums::PROCESS_COUNT
+               ? static_cast<Enums::PROCESS>(id)
+               : Enums::INVALID;
+  }
 
   /**
    * @brief Whether a Git push of this backend is queued or running.

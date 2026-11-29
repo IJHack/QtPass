@@ -590,6 +590,14 @@ public:
    * @return Whether a command was running.
    */
   auto stopRunning() -> bool;
+
+  /**
+   * @brief The id of the command that is running.
+   * @return The id given to execute(), or -1 when nothing runs.
+   */
+  [[nodiscard]] auto runningId() const -> int {
+    return running && !m_execQueue.isEmpty() ? m_execQueue.head().id : -1;
+  }
   /**
    * @brief Whether no command is running and nothing is queued.
    * @return true when the executor has nothing in flight.
