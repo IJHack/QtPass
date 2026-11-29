@@ -278,6 +278,15 @@ public:
    */
   void Insert(QString file, QString newValue, bool overwrite) override;
   /**
+   * @brief Who the folder's list would add as readers of an existing entry:
+   *        a throwaway encryption to the list against the entry's own
+   *        recipient IDs, both by primary key.
+   * @param file The entry, relative to the store, without ".gpg".
+   * @return "name (key ID)" for each; empty when none, or when it cannot be
+   *         told and Insert() is left to refuse or carry out the save.
+   */
+  auto readersAnEditWouldAdd(const QString &file) -> QStringList override;
+  /**
    * @brief Remove password.
    * @param file Path to the file or directory to remove.
    * @param isDir true if removing a directory.
@@ -381,10 +390,13 @@ private:
    *        that rotated its encryption subkey is still the same reader.
    * @param ids Key or subkey IDs.
    * @param primaries The listing, ID to primary fingerprint.
+   * @param names When given, filled from that same listing with each
+   *        primary fingerprint's first user ID.
    * @return The primaries; an ID the keyring does not know stays itself.
    */
   auto primaryKeysOf(const QSet<QString> &ids,
-                     QHash<QString, QString> &primaries) -> QSet<QString>;
+                     QHash<QString, QString> &primaries,
+                     QHash<QString, QString> *names = nullptr) -> QSet<QString>;
   /// The list Init() replaced and its file, for the run it starts: whom the
   /// change added gains every entry, as adding someone means.
   QStringList m_previousRecipients;

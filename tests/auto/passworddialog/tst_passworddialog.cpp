@@ -85,6 +85,18 @@ public:
   void Init(QString, const QList<UserInfo> &) override {}
   void Grep(QString, bool) override {}
 
+  /// What readersAnEditWouldAdd() answers, one per call; the last repeats.
+  QList<QStringList> gains;
+  /// How often it was asked.
+  int gainCalls = 0;
+  auto readersAnEditWouldAdd(const QString &) -> QStringList override {
+    ++gainCalls;
+    if (gains.isEmpty()) {
+      return {};
+    }
+    return gains.size() > 1 ? gains.takeFirst() : gains.first();
+  }
+
   void deliverShow(const QString &out) { emit finishedShow(out); }
   void deliverError(int exitCode, const QString &err) {
     emit processErrorExit(exitCode, err);
@@ -120,6 +132,7 @@ private Q_SLOTS:
   void okWritesUntouchedFieldLinesVerbatim();
   void okWritesAnUntouchedOtpUriVerbatim();
   void pastedLineBreaksStayOutOfTheEntry();
+  void editThatAddsReadersAsksFirst();
 };
 
 void tst_passworddialog::existingEntryLocksEditorUntilContentLoads() {
@@ -537,6 +550,57 @@ void tst_passworddialog::pastedLineBreaksStayOutOfTheEntry() {
            qPrintable(written));
   QVERIFY2(written.contains(QStringLiteral("\nlogin: bobadmin\n")),
            qPrintable(written));
+}
+
+/**
+ * @brief Saving over an entry whose folder's list would now include someone
+ *        who cannot read it asks first: Cancel saves nothing, a list that
+ *        changed while the question was open is asked about again, and Save
+ *        saves (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_passworddialog::editThatAddsReadersAsksFirst() {
+  FakePass pass;
+  PasswordDialog d(&pass, QtPassSettings::load(),
+                   QStringLiteral("admins.gpg/root-pw"), false);
+  pass.deliverShow(QStringLiteral("secret\n"));
+  d.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&d));
+  QStringList asked;
+  bool allPlain = true;
+  QMessageBox::StandardButton answer = QMessageBox::Cancel;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer, &allPlain]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    asked << box->text();
+    // The names are user IDs the key holder chose: never read as markup.
+    allPlain = allPlain && box->textFormat() == Qt::PlainText;
+    box->button(answer)->click();
+  });
+  poker.start();
+
+  pass.gains = {{QStringLiteral("Mallory (1111111111111111)")}};
+  okButton(d)->click();
+  QCOMPARE(asked.size(), 1);
+  QVERIFY2(asked.first().contains(QStringLiteral("Mallory")),
+           qPrintable(asked.first()));
+  QVERIFY2(pass.inserted.isEmpty(), "Cancel saves nothing");
+  QVERIFY(d.isVisible());
+
+  // The list changes while the question is open: asked again.
+  answer = QMessageBox::Save;
+  pass.gains = {{QStringLiteral("Mallory (1111111111111111)")},
+                {QStringLiteral("Trudy (2222222222222222)")}};
+  asked.clear();
+  okButton(d)->click();
+  QCOMPARE(asked.size(), 2);
+  QVERIFY(asked.last().contains(QStringLiteral("Trudy")));
+  QCOMPARE(pass.inserted, QStringLiteral("admins.gpg/root-pw"));
+  QVERIFY2(allPlain, "the question is plain text");
 }
 
 QTEST_MAIN(tst_passworddialog)

@@ -143,6 +143,7 @@ private Q_SLOTS:
   void theSaveChecksTheKeyringItEncryptsWith();
   void reencryptChecksReadersInAnyLanguage();
   void reencryptTakesARotatedSubkeyForTheSameReader();
+  void editNamesWhomTheListWouldAdd();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -923,6 +924,55 @@ void tst_imitatepass::reencryptTakesARotatedSubkeyForTheSameReader() {
   pass.reencryptPath(storeDir.path());
   QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
   QCOMPARE(unexpected.count(), 0);
+#endif
+}
+
+/**
+ * @brief readersAnEditWouldAdd() names, with their key ID, whom the folder's
+ *        list would add as readers of an existing entry: a folder renamed
+ *        past its own list (`admins` to `admins.gpg`) takes the top list,
+ *        and an entry only A reads would go to B too (scan finding
+ *        ANT-2026-VO6BE4T0).
+ */
+void tst_imitatepass::editNamesWhomTheListWouldAdd() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString listing =
+      QStringLiteral("pub:u:255:22:AAAAAAAAAAAAAAAA:1:::u::::\\n"
+                     "fpr:::::::::AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:\\n"
+                     "uid:u::::1::H::Alice <a@example.org>:\\n"
+                     "pub:u:255:22:BBBBBBBBBBBBBBBB:1:::u::::\\n"
+                     "fpr:::::::::BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB:\\n"
+                     "uid:u::::1::H::Bob <b@example.org>:\\n");
+  const QString gpg = writeListingGpg(storeDir.path(), logPath, listing);
+  QVERIFY(!gpg.isEmpty());
+  const QDir store(storeDir.path());
+  const auto write = [&store](const QString &name, const QByteArray &bytes) {
+    QFile f(store.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(write(".gpg-id", "AAAAAAAAAAAAAAAA\nBBBBBBBBBBBBBBBB\n"));
+  QVERIFY(store.mkdir(QStringLiteral("admins.gpg")));
+  QVERIFY(write("admins.gpg/root-pw.gpg", "AAAAAAAAAAAAAAAA\n"));
+  QVERIFY(
+      write("admins.gpg/shared.gpg", "AAAAAAAAAAAAAAAA BBBBBBBBBBBBBBBB\n"));
+  // Recipients gpg cannot list: asked about.
+  QVERIFY(write("admins.gpg/blank.gpg", QByteArray()));
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), gpg));
+  QCOMPARE(
+      pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/root-pw")),
+      QStringList{QStringLiteral("Bob <b@example.org> (BBBBBBBBBBBBBBBB)")});
+  QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/shared")),
+           QStringList());
+  QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/new")),
+           QStringList());
+  QCOMPARE(
+      pass.readersAnEditWouldAdd(QStringLiteral("admins.gpg/blank")).size(), 1);
 #endif
 }
 

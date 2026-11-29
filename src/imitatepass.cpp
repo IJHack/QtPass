@@ -1038,7 +1038,8 @@ auto ImitatePass::recipientIdsOf(const QString &file) -> QStringList {
 }
 
 auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
-                                QHash<QString, QString> &primaries)
+                                QHash<QString, QString> &primaries,
+                                QHash<QString, QString> *names)
     -> QSet<QString> {
   if (primaries.isEmpty()) {
     QString out;
@@ -1066,6 +1067,11 @@ auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
         } else if (type == QLatin1String("fpr") && inPrimary &&
                    primary.isEmpty()) {
           primary = f.value(9).toUpper();
+        } else if (type == QLatin1String("uid") && names != nullptr &&
+                   !primary.isEmpty() && !names->contains(primary)) {
+          QString uid = f.value(9);
+          uid.replace(QLatin1String("\\x3a"), QLatin1String(":"));
+          names->insert(primary, uid);
         }
         if (!primary.isEmpty()) {
           for (const QString &id : std::as_const(pending)) {
@@ -1081,6 +1087,53 @@ auto ImitatePass::primaryKeysOf(const QSet<QString> &ids,
     keys.insert(primaries.value(id, id));
   }
   return keys;
+}
+
+auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
+  // The path Insert() writes; anything that cannot be told is left to
+  // Insert() to refuse or carry out.
+  const QString path = QDir::cleanPath(
+      QDir(m_settings.passStore).filePath(file + QStringLiteral(".gpg")));
+  const QFileInfo entry(path);
+  if (!entry.isFile() || entry.isSymLink()) {
+    return {};
+  }
+  if (!verifyGpgIdFile(Pass::getGpgIdPath(path, m_settings.passStore))) {
+    return {};
+  }
+  const QStringList recipients =
+      Pass::getRecipientList(path, m_settings.passStore);
+  if (recipients.isEmpty()) {
+    return {};
+  }
+  const QSet<QString> now = probeKeys(recipients);
+  const QStringList ids = recipientIdsOf(path);
+  // A list the probe cannot read, an entry whose recipients gpg cannot list
+  // (no IDs) and one encrypted with hidden recipients (only zero IDs) give
+  // no answer: asked about, as the re-encryption does.
+  const bool hidden =
+      std::all_of(ids.cbegin(), ids.cend(), [](const QString &id) {
+        return id == QLatin1String("0000000000000000");
+      });
+  if (now.isEmpty() || hidden) {
+    return {tr("anyone on the list: who may read this entry cannot be told")};
+  }
+  QHash<QString, QString> primaries;
+  QHash<QString, QString> names;
+  QSet<QString> gaining = primaryKeysOf(now, primaries, &names);
+  gaining.subtract(primaryKeysOf(QSet<QString>(ids.cbegin(), ids.cend()),
+                                 primaries, &names));
+  // With each key's ID: two keys can carry the same name, and a list that
+  // swapped one for the other while the question was open must not read as
+  // unchanged.
+  QStringList who;
+  for (const QString &fpr : std::as_const(gaining)) {
+    who << (names.contains(fpr)
+                ? QStringLiteral("%1 (%2)").arg(names.value(fpr), fpr.right(16))
+                : fpr.right(16));
+  }
+  who.sort();
+  return who;
 }
 
 auto ImitatePass::probeKeys(const QStringList &recipients) -> QSet<QString> {
