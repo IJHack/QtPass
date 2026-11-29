@@ -744,6 +744,7 @@ private Q_SLOTS:
   void queuedInsertGpgFailureReportsNotWritten();
   void insertsPendingCountsTheInsertsYetToReport();
   void aLostInsertReportIsHealedWhenTheQueueDrains();
+  void aBareAddressIsMatchedExactly();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -7822,6 +7823,43 @@ void tst_imitatepass::insertFailsWhenTheEntryFolderVanishes() {
   QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("sub"))),
            "the vanished folder must not be recreated");
   QCOMPARE(encryptCalls(loggedCalls(logPath)).size(), 1);
+#endif
+}
+
+/**
+ * @brief A bare mail address in the list goes to gpg as `<address>`, its
+ *        exact form: as a pattern, `bob@example.com` also matched
+ *        `notbob@example.com`. Key IDs and lines with their own gpg prefix
+ *        are passed as written (scan finding ANT-2026-989BJN2S).
+ */
+void tst_imitatepass::aBareAddressIsMatchedExactly() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a recording fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  {
+    QFile list(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    list.write("bob@example.com\n0123456789ABCDEF\n@partial.example\n"
+               "<carol@example.com>\n");
+  }
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("secret\n"), false);
+  QVERIFY(insertSpy.count() > 0 || insertSpy.wait(15000));
+  const QList<QStringList> enc = encryptCalls(loggedCalls(logPath));
+  QCOMPARE(enc.size(), 1);
+  QCOMPARE(recipientsOf(enc.first()),
+           (QStringList{QStringLiteral("<bob@example.com>"),
+                        QStringLiteral("0123456789ABCDEF"),
+                        QStringLiteral("@partial.example"),
+                        QStringLiteral("<carol@example.com>")}));
 #endif
 }
 

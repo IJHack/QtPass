@@ -540,6 +540,16 @@ public:
   auto entriesMoveWouldWiden(const QString &src, const QString &dest)
       -> QStringList override;
   /**
+   * @brief As written: pass hands each line to gpg itself, so the probe
+   *        must reach what pass will.
+   * @param line One recipient line.
+   * @return @p line.
+   */
+  [[nodiscard]] auto recipientArgument(const QString &line) const
+      -> QString override {
+    return line;
+  }
+  /**
    * @brief Initialize password store.
    * @param path Store root path.
    * @param users GPG recipients.

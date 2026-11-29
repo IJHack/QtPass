@@ -249,7 +249,8 @@ auto encryptArgs(QStringList leading, const QString &output,
   leading << "-eq" << "--compress-algo=none" << "--no-encrypt-to"
           << "--no-textmode" << "--output" << output;
   for (const QString &recipient : recipients) {
-    leading << "-r" << recipient;
+    // A bare address as gpg's exact form, not a pattern.
+    leading << "-r" << Pass::exactRecipientArg(recipient);
   }
   leading << "-";
   return leading;

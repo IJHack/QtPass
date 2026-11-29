@@ -92,6 +92,7 @@ private slots:
   void insertRefusesAFingerprintHeldByTwoKeys();
   void initRefusesAChildListHeldByTwoKeys();
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
+  void theProbeHandsAddressesAsTheBackendEncrypts();
 
 private:
   struct Call {
@@ -2996,6 +2997,53 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
   QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
                                      QDir(store).filePath("renamed"))
               .isEmpty());
+#endif
+}
+
+/**
+ * @brief The recipient probe hands an address to gpg as the backend's
+ *        encryption will: exactly (`<address>`) for the native backend, as
+ *        written for pass, which passes the lines itself (Henk on #2401,
+ *        scan finding ANT-2026-989BJN2S).
+ */
+void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString log = QDir(tmp.path()).filePath(QStringLiteral("argv"));
+  const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(
+        QByteArray("#!/bin/sh\nfor a in \"$@\"; do echo \"$a\"; done >> '") +
+        log.toUtf8() + "'\nexit 1\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings settings = m_settings;
+  settings.gpgExecutable = gpg;
+  const auto probedAs = [&log](Pass &pass) {
+    QFile::remove(log);
+    pass.encryptionReaches({QStringLiteral("bob@example.com")});
+    QFile f(log);
+    if (!f.open(QIODevice::ReadOnly)) {
+      return QString();
+    }
+    const QStringList argv =
+        QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'));
+    const int r = argv.indexOf(QStringLiteral("-r"));
+    return r < 0 ? QString() : argv.value(r + 1);
+  };
+  ImitatePass native;
+  native.init(settings);
+  QCOMPARE(probedAs(native), QStringLiteral("<bob@example.com>"));
+  RealPass pass;
+  pass.init(settings);
+  QCOMPARE(probedAs(pass), QStringLiteral("bob@example.com"));
 #endif
 }
 
