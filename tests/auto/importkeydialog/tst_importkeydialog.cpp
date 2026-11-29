@@ -517,6 +517,17 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
   const QByteArray was = qgetenv("GNUPGHOME");
   const bool had = qEnvironmentVariableIsSet("GNUPGHOME");
   qputenv("GNUPGHOME", home.path().toLocal8Bit());
+  // gpg's own words, untranslated, to tell its refusal from another error.
+  const QByteArray wasLang = qgetenv("LC_ALL");
+  const bool hadLang = qEnvironmentVariableIsSet("LC_ALL");
+  qputenv("LC_ALL", "C");
+  const auto restoreLang = qScopeGuard([&wasLang, hadLang] {
+    if (hadLang) {
+      qputenv("LC_ALL", wasLang);
+    } else {
+      qunsetenv("LC_ALL");
+    }
+  });
   const auto restore = qScopeGuard([&was, had, &home] {
     QProcess kill;
     kill.start(QStringLiteral("gpgconf"),
@@ -532,12 +543,14 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
 
   ImportKeyDialog dialog(gpg);
   int warnings = 0;
+  QString warned;
   QTimer poker;
   poker.setInterval(20);
-  QObject::connect(&poker, &QTimer::timeout, [&warnings]() {
+  QObject::connect(&poker, &QTimer::timeout, [&warnings, &warned]() {
     auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
     if (box != nullptr) {
       ++warnings;
+      warned = box->text();
       box->close();
     }
   });
@@ -549,6 +562,10 @@ void tst_importkeydialog::aKeyGpgCannotImportCleanlyLeavesTheKeyringAlone() {
   QVERIFY(QMetaObject::invokeMethod(&dialog, "on_importButton_clicked",
                                     Qt::DirectConnection));
   QCOMPARE(warnings, 1);
+  // The dry run refused the packet, not another error.
+  QVERIFY2(warned.contains(QStringLiteral("could not read this key cleanly")) &&
+               warned.contains(QStringLiteral("subpacket of type 7 too short")),
+           qPrintable(warned));
   QVERIFY(dialog.importedKeyId().isEmpty());
 
   QProcess list;
