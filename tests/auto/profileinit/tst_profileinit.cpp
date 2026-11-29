@@ -92,7 +92,10 @@ auto tst_profileinit::twoUsers() -> QList<UserInfo> {
 auto tst_profileinit::signingGpg(const QString &signedLog,
                                  const QString &signer) -> QByteArray {
   return QStringLiteral(
-             "case \" $* \" in *' --list-secret-keys '*)\n"
+             "case \" $* \" in *' --list-keys '*)\n"
+             "  printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'\n"
+             "  exit 0;;\n"
+             "*' --list-secret-keys '*)\n"
              "  for a in \"$@\"; do last=\"$a\"; done\n"
              "  printf 'sec:u:4096:1:X:1::::::scSC:::+:\\nfpr:::::::::%s:\\n' "
              "\"$last\"\n"

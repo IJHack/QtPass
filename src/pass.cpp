@@ -1530,6 +1530,11 @@ auto Pass::refuseSkippedGpgId(const QString &file, bool signing,
 auto Pass::verifySignedList(const GpgIdSigner &signer, const QString &gpgIdFile,
                             QByteArray *contents, QString *why) const -> bool {
   if (!signer.verifyFile(gpgIdFile, contents)) {
+    // A good signature refused for its key (held by two key blocks) says
+    // why, and what to do.
+    if (why != nullptr && !signer.refusal().isEmpty()) {
+      *why = signer.refusal();
+    }
     return false;
   }
   // Authentic and unmodified is not the same as current: an older signed

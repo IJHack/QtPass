@@ -247,6 +247,7 @@ auto GpgIdSigner::readOwnFile(const QString &path, qint64 maxBytes) const
 
 auto GpgIdSigner::verify(const QByteArray &contents,
                          const QString &signatureFile) const -> bool {
+  m_refusal.clear();
   if (!enabled()) {
     return true;
   }
@@ -333,10 +334,71 @@ auto GpgIdSigner::verify(const QByteArray &contents,
   const QStringList fingerprints = validSigFingerprints(out);
   for (const QString &key : m_keys) {
     if (fingerprints.contains(key)) {
-      return true;
+      return heldByOneKey(fingerprints.value(0));
     }
   }
   return false;
+}
+
+auto GpgIdSigner::heldByOneKey(const QString &signingFingerprint) const
+    -> bool {
+  // A list-filter in gpg.conf hides key blocks from the listing, also with
+  // --with-colons, and could hide the second one: one given here replaces
+  // it and selects every key. The rest of gpg.conf stays, so the keyrings
+  // listed are those the verification read. A gpg older than 2.4 knows no
+  // --list-filter, and so none in gpg.conf either: listed without it.
+  const QStringList listArgs{
+      QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+      QStringLiteral("--list-keys"), QStringLiteral("--"), signingFingerprint};
+  QString listing;
+  QString listErr;
+  int rc = run(QStringList{QStringLiteral("--list-filter"),
+                           QStringLiteral("select=key_size>0")} +
+                   listArgs,
+               &listing, &listErr, QString());
+  if (rc != 0 && listErr.contains(QLatin1String("list-filter"))) {
+    listing.clear();
+    rc = run(listArgs, &listing, nullptr, QString());
+  }
+  if (rc != 0) {
+    qCDebug(lcQtPass) << "Refusing the signature: gpg cannot list the key"
+                      << signingFingerprint;
+    return false;
+  }
+  // Each block by its first user ID, or its key ID when it has none.
+  QStringList holders;
+  bool named = true;
+  for (const QString &line : listing.split(QLatin1Char('\n'))) {
+    const QStringList field = line.split(QLatin1Char(':'));
+    if (field.value(0) == QLatin1String("pub")) {
+      holders << field.value(4);
+      named = false;
+    } else if (field.value(0) == QLatin1String("uid") && !named &&
+               !holders.isEmpty()) {
+      holders.last() = QStringLiteral("%1 (%2)").arg(
+          Util::displayable(field.value(9)), holders.last());
+      named = true;
+    }
+  }
+  if (holders.size() != 1) {
+    qCDebug(lcQtPass) << "Refusing the signature:" << holders.size()
+                      << "key blocks hold the signing key"
+                      << signingFingerprint;
+    if (holders.size() > 1) {
+      m_refusal =
+          QCoreApplication::translate(
+              "GpgIdSigner",
+              "The signing key %1 is held by more than one key: %2. "
+              "gpg may judge a signature by any of them, so no "
+              "signed recipient list is accepted. A key that holds "
+              "someone else's signing key as a subkey was made to "
+              "do so: look at it, and delete it if you did not "
+              "expect it.")
+              .arg(signingFingerprint, holders.join(QStringLiteral(", ")));
+    }
+    return false;
+  }
+  return true;
 }
 
 auto GpgIdSigner::verifyFile(const QString &gpgIdFile,

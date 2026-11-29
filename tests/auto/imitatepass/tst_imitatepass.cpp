@@ -203,7 +203,8 @@ class tst_imitatepass : public QObject {
         << "for a in \"$@\"; do\n"
         << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;; "
            "--verify) mode=verify;; --detach-sign) mode=sign;; "
-           "--list-secret-keys) mode=seckeys;; esac\n"
+           "--list-secret-keys) mode=seckeys;; --list-keys) mode=listkeys;; "
+           "esac\n"
         << "  [ \"$prev\" = '--output' ] && outfile=\"$a\"\n"
         << "  prev=\"$a\"\n"
         << "done\n"
@@ -213,7 +214,10 @@ class tst_imitatepass : public QObject {
            "\"$outfile\";;\n"
         << "  sign) cat >/dev/null; printf 'sig' > \"$outfile\";;\n"
         << "  seckeys) printf 'sec:u:4096:1:X:1::::::scSC:::+:\\nfpr:::::::::"
-        << kSigner << ":\\n';;\n"
+        << kSigner
+        << ":\\n';;\n"
+        // The one key block that holds the signing key (GpgIdSigner checks).
+        << "  listkeys) printf 'pub:u:4096:1:X:1:::u:::scSC:\\n';;\n"
         << "  verify) cat >/dev/null\n";
     if (!swapGpgIdTo.isEmpty()) {
       out << "    printf '" << swapGpgIdTo << "\\n' > '"
@@ -280,6 +284,9 @@ class tst_imitatepass : public QObject {
          QStringLiteral(
              "printf 'sec:u:4096:1:X:1::::::scSC:::+:\\nfpr:::::::::%1:\\n'")
              .arg(kSigner)},
+        // The one key block that holds the signing key (GpgIdSigner checks).
+        {QStringLiteral("listkeys"),
+         QStringLiteral("printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'")},
         {QStringLiteral("verify"),
          QStringLiteral("cat >/dev/null; printf '[GNUPG:] VALIDSIG %1 "
                         "2026-09-19 1758200000 0 4 0 1 10 00 %1\\n'")
@@ -293,7 +300,8 @@ class tst_imitatepass : public QObject {
         << "for a in \"$@\"; do\n"
         << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;; "
            "--verify) mode=verify;; --detach-sign) mode=sign;; "
-           "--list-secret-keys) mode=seckeys;; esac\n"
+           "--list-secret-keys) mode=seckeys;; --list-keys) mode=listkeys;; "
+           "esac\n"
         << "  [ \"$prev\" = '--output' ] && outfile=\"$a\"\n"
         << "  prev=\"$a\"; last=\"$a\"\n"
         << "done\n"
@@ -745,6 +753,7 @@ private Q_SLOTS:
   void insertsPendingCountsTheInsertsYetToReport();
   void aLostInsertReportIsHealedWhenTheQueueDrains();
   void aBareAddressIsMatchedExactly();
+  void aSigningKeyTwoKeysHoldIsNamedWhenRefused();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -7860,6 +7869,49 @@ void tst_imitatepass::aBareAddressIsMatchedExactly() {
                         QStringLiteral("0123456789ABCDEF"),
                         QStringLiteral("@partial.example"),
                         QStringLiteral("<carol@example.com>")}));
+#endif
+}
+
+/**
+ * @brief When the signing key of a list is held by two key blocks, the
+ *        refusal the user sees names both and what to do, not only that
+ *        the signature is invalid (Henk on #2405, scan finding
+ *        ANT-2026-51HP7K09).
+ */
+void tst_imitatepass::aSigningKeyTwoKeysHoldIsNamedWhenRefused() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  {
+    QFile sig(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id.sig")));
+    QVERIFY(sig.open(QIODevice::WriteOnly));
+    sig.write("sig");
+  }
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString fakeGpg = writeCustomGpg(
+      storeDir.path(), logPath,
+      {{QStringLiteral("listkeys"),
+        QStringLiteral(
+            "printf 'pub:u:4096:1:AAAAAAAAAAAAAAAA:1:::u:::scSC:\\nuid:u::::1::"
+            "H::Owner <o@example.invalid>:\\npub:u:4096:1:BBBBBBBBBBBBBBBB:1:::"
+            "u:::scSC:\\nuid:u::::1::H::Thief <t@example.invalid>:\\n'")}});
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.passSigningKey = kSigner;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  pass.Insert(QDir(storeDir.path()).filePath("entry"),
+              QStringLiteral("secret\n"), false);
+  QTRY_VERIFY_WITH_TIMEOUT(criticalSpy.count() > 0, 15000);
+  const QString message = criticalSpy.first().value(1).toString();
+  QVERIFY2(message.contains(QStringLiteral("held by more than one key")) &&
+               message.contains(QStringLiteral("Thief")),
+           qPrintable(message));
+  QVERIFY(encryptCalls(loggedCalls(logPath)).isEmpty());
 #endif
 }
 
