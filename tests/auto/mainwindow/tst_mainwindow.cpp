@@ -15,6 +15,7 @@
  * - generateKeyPair — spawns gpg key generation
  */
 
+#include <QAbstractButton>
 #include <QApplication>
 #include <QClipboard>
 #include <QCloseEvent>
@@ -1365,6 +1366,22 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
     QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
                              QFile::ExeOwner));
   }
+  // Answers each message box that comes up with the button set in
+  // `answer`, and keeps its text.
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  QStringList boxTexts;
+  QTimer boxPoker;
+  boxPoker.setInterval(20);
+  connect(&boxPoker, &QTimer::timeout, &boxPoker, [&answer, &boxTexts]() {
+    if (auto *box =
+            qobject_cast<QMessageBox *>(QApplication::activeModalWidget())) {
+      if (QAbstractButton *b = box->button(answer)) {
+        boxTexts << box->text();
+        b->click();
+      }
+    }
+  });
+  boxPoker.start();
   auto *stop = m_window->findChild<QPushButton *>(QStringLiteral("stopButton"));
   QVERIFY(stop != nullptr);
   QVERIFY(!stop->isVisibleTo(m_window.data()));
@@ -1380,12 +1397,59 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
   m_window->m_uiWatchdog.setInterval(10);
   m_window->m_uiWatchdog.start();
   QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  QVERIFY2(stop->toolTip().contains(QStringLiteral("git pull")),
+           qPrintable(stop->toolTip()));
+  // A pull writes: Stop asks first, naming it, and No leaves it running.
+  answer = QMessageBox::No;
+  QTimer::singleShot(0, stop, &QPushButton::click);
+  QTRY_COMPARE_WITH_TIMEOUT(boxTexts.size(), 1, 5000);
+  QVERIFY2(boxTexts.value(0).contains(QStringLiteral("git pull")),
+           qPrintable(boxTexts.value(0)));
+  QTest::qWait(300);
+  QVERIFY2(!backend->isIdle(), "No stops nothing");
+  QVERIFY(stop->isVisibleTo(m_window.data()));
   QElapsedTimer timer;
   timer.start();
-  stop->click();
+  answer = QMessageBox::Yes;
+  QTimer::singleShot(0, stop, &QPushButton::click);
+  QTRY_COMPARE_WITH_TIMEOUT(boxTexts.size(), 2, 5000);
   QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
   QVERIFY2(timer.elapsed() < 10000, "the stuck git was stopped");
   QVERIFY(!stop->isVisibleTo(m_window.data()));
+
+  // A decrypt changes nothing: it is stopped without a question.
+  const QString stuckGpg =
+      QDir(scratch.path()).filePath(QStringLiteral("stuck-gpg"));
+  {
+    QFile f(stuckGpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\nsleep 60\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  {
+    QFile entry(QDir(busy.passStore).filePath(QStringLiteral("stuck.gpg")));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+  }
+  const auto dropEntry = qScopeGuard([&busy] {
+    QFile::remove(QDir(busy.passStore).filePath(QStringLiteral("stuck.gpg")));
+  });
+  AppSettings reading = busy;
+  reading.usePass = false;
+  reading.gpgExecutable = stuckGpg;
+  backend->init(reading);
+  backend->Show(QStringLiteral("stuck"));
+  QVERIFY(!backend->isIdle());
+  QCOMPARE(backend->runningProcess(), Enums::PASS_SHOW);
+  m_window->m_uiWatchdog.start();
+  QTRY_VERIFY_WITH_TIMEOUT(stop->isVisibleTo(m_window.data()), 5000);
+  answer = QMessageBox::No;
+  stop->click();
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
+  QCOMPARE(boxTexts.size(), 2);
+  QVERIFY(!stop->isVisibleTo(m_window.data()));
+  backend->init(busy);
 
   // A run that ends by itself after the watchdog fired takes the button
   // with it.

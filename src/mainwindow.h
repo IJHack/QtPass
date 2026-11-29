@@ -460,6 +460,14 @@ private:
 
   static auto getProcessName(Enums::PROCESS pid) -> QString;
   static auto isSensitiveProcess(Enums::PROCESS pid) -> bool;
+  /**
+   * @brief What the Stop button calls a run.
+   * @param pid The kind of command that runs.
+   * @return Its command line label ("git pull", "pass init"); "a decrypt" for
+   *         a decrypt and "pass otp" for a code; "a command" when the kind
+   *         is unknown.
+   */
+  static auto runLabel(Enums::PROCESS pid) -> QString;
 };
 
 #endif // SRC_MAINWINDOW_H_
