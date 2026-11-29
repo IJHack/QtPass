@@ -10,6 +10,9 @@
 #include <QTemporaryDir>
 #include <QThread>
 #include <QtTest>
+#ifdef Q_OS_UNIX
+#include <csignal>
+#endif
 #include <atomic>
 #include <optional>
 #include <utility>
@@ -25,6 +28,8 @@ class tst_executor : public QObject {
   Q_OBJECT
 
 private Q_SLOTS:
+  void stopRunningEndsTheRunAndTheQueueMovesOn();
+  void aStoppedRunFailsEvenWhenItExitsZero();
   void cappedOutputKeepsHeadAndTail();
   void cappedOutputCountsStatusRecordsWhole();
 #ifndef Q_OS_WIN
@@ -1848,6 +1853,96 @@ void tst_executor::blockingRunDrainsWhileItRuns() {
            qPrintable(QString::number(outLeft)));
 }
 #endif
+
+/**
+ * @brief stopRunning() ends the command that is running, as a failed run,
+ *        and the queue moves on to the next one: a store entry crafted to
+ *        keep gpg busy no longer holds up everything queued behind it
+ *        (scan finding ANT-2026-5ZCF42YU). A child that ignores SIGTERM
+ *        goes too, also after its leader has exited.
+ */
+void tst_executor::stopRunningEndsTheRunAndTheQueueMovesOn() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and process groups");
+#else
+  if (QStandardPaths::findExecutable("sh").isEmpty())
+    QSKIP("sh not found in PATH");
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString pidFile = QDir(dir.path()).filePath(QStringLiteral("child"));
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  QSignalSpy errors(&exec, &Executor::error);
+  QVERIFY(!exec.stopRunning());
+  QCOMPARE(exec.runningSerial(), quint64(0));
+  // The leader dies of SIGTERM; its child ignores it (and so does each
+  // sleep it starts) and tells its pid once it runs.
+  exec.execute(
+      1, QStringLiteral("sh"),
+      {"-c", QStringLiteral("sh -c 'trap \"\" TERM; echo $$ > \"%1.tmp\"; "
+                            "mv \"%1.tmp\" \"%1\"; while :; do sleep 1; "
+                            "done' & wait")
+                 .arg(pidFile)},
+      true, true);
+  exec.execute(2, QStringLiteral("sh"), {"-c", "echo next"}, true, false);
+  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(pidFile), 5000);
+  QFile f(pidFile);
+  QVERIFY(f.open(QIODevice::ReadOnly));
+  const pid_t child = static_cast<pid_t>(f.readAll().trimmed().toLongLong());
+  QVERIFY(child > 0);
+  QCOMPARE(::kill(child, 0), 0);
+  const quint64 run = exec.runningSerial();
+  QVERIFY(run != 0);
+  QElapsedTimer timer;
+  timer.start();
+  QVERIFY(exec.stopRunning());
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count() + errors.count(), 2, 10000);
+  QVERIFY2(timer.elapsed() < 5000, "the stop does not wait for the run");
+  QCOMPARE(errors.count(), 1);
+  QCOMPARE(errors.first().at(0).toInt(), 1);
+  QCOMPARE(finished.count(), 1);
+  QCOMPARE(finished.first().at(0).toInt(), 2);
+  QVERIFY(finished.first().at(2).toString().contains(QStringLiteral("next")));
+  QVERIFY(!exec.stopRunning());
+  // The child outlived its leader and SIGTERM; the kill a grace period
+  // later reaches it all the same.
+  QTRY_VERIFY2_WITH_TIMEOUT(::kill(child, 0) != 0,
+                            "the child that ignored SIGTERM was killed", 5000);
+#endif
+}
+
+/**
+ * @brief A stopped run is reported as failed also when it exits 0 on
+ *        SIGTERM: it did not do its work.
+ */
+void tst_executor::aStoppedRunFailsEvenWhenItExitsZero() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and signals");
+#else
+  if (QStandardPaths::findExecutable("sh").isEmpty())
+    QSKIP("sh not found in PATH");
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString ready = QDir(dir.path()).filePath(QStringLiteral("ready"));
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  QSignalSpy errors(&exec, &Executor::error);
+  exec.execute(1, QStringLiteral("sh"),
+               {"-c", QStringLiteral("trap 'exit 0' TERM; : > \"%1\"; "
+                                     "while :; do sleep 0.1; done")
+                          .arg(ready)},
+               true, true);
+  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(ready), 5000);
+  QVERIFY(exec.stopRunning());
+  QTRY_COMPARE_WITH_TIMEOUT(errors.count(), 1, 5000);
+  QCOMPARE(finished.count(), 0);
+  QCOMPARE(errors.first().at(1).toInt(), -1);
+  // The next run is not taken for the stopped one.
+  exec.execute(2, QStringLiteral("sh"), {"-c", "exit 0"}, true, false);
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 5000);
+  QCOMPARE(finished.first().at(1).toInt(), 0);
+#endif
+}
 
 QTEST_MAIN(tst_executor)
 #include "tst_executor.moc"

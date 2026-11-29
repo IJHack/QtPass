@@ -22,6 +22,7 @@
 #include "passworddisplaypanel.h"
 #include "pathvalidator.h"
 #include "plainmessagebox.h"
+#include "processinfo.h"
 #include "processoutputpanel.h"
 #include "qpushbuttonasqrcode.h"
 #include "qpushbuttonshowpassword.h"
@@ -66,6 +67,23 @@
 #include <algorithm>
 #include <array>
 #include <utility>
+
+/**
+ * @brief What the Stop button calls a run.
+ * @param pid The kind of command that runs.
+ * @return Its command line label ("git pull", "pass init"); "a decrypt" for
+ *         a decrypt, whose label the output panel leaves empty; "a command"
+ *         when the kind is unknown.
+ */
+static auto runLabel(Enums::PROCESS pid) -> QString {
+  if (pid == Enums::PASS_SHOW) {
+    return QCoreApplication::translate("MainWindow", "a decrypt");
+  }
+  const QString label = Enums::processLabel(pid);
+  return label.isEmpty()
+             ? QCoreApplication::translate("MainWindow", "a command")
+             : label;
+}
 
 MainWindow::MainWindow(const QString &searchText, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow) {
@@ -267,6 +285,15 @@ void MainWindow::initTimers() {
   m_uiWatchdog.setInterval(UiWatchdogMs);
   connect(&m_uiWatchdog, &QTimer::timeout, this, [this]() {
     showStatusMessage(tr("Operation timed out; re-enabling interface."));
+    // What still runs can be stopped: a store entry built to keep gpg busy
+    // holds up everything queued behind it. No timer stops it by itself, as
+    // a decrypt may be waiting for a passphrase.
+    if (Pass *pass = QtPassSettings::getPass();
+        pass != nullptr && !pass->isIdle()) {
+      m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                   .arg(runLabel(pass->runningProcess())));
+      m_stopButton->show();
+    }
     // Drop any in-flight OTP request so a late finishedShow cannot be mistaken
     // for the answer to it.
     cancelOtpRequest();
@@ -332,6 +359,19 @@ void MainWindow::connectPassSignals(Pass *pass) {
   // The profile box comes back when the queue is done, also after the
   // watchdog released the rest of the interface early.
   connect(pass, &Pass::idle, this, &MainWindow::updateProfileBoxEnabled);
+  // The button names what it stops, also once the queue moved on.
+  connect(pass, &Pass::startingExecuteWrapper, this, [this, pass]() {
+    if (m_stopButton != nullptr && !m_stopButton->isHidden()) {
+      m_stopButton->setToolTip(tr("Stop %1, which is still running")
+                                   .arg(runLabel(pass->runningProcess())));
+    }
+  });
+  // Nothing left to stop.
+  connect(pass, &Pass::idle, this, [this]() {
+    if (m_stopButton != nullptr) {
+      m_stopButton->hide();
+    }
+  });
   connect(pass, &Pass::statusMsg, this, &MainWindow::showStatusMessage);
   connect(pass, &Pass::finishedShow, this, &MainWindow::passShowHandler);
   // Both check the file against their own pending request and ignore the
@@ -490,6 +530,49 @@ void MainWindow::initStatusBar() {
                      .scaledToHeight(statusBar()->height());
   auto *logoApp = new QLabel(statusBar());
   logoApp->setPixmap(logo);
+  m_stopButton = new QPushButton(tr("Stop"), statusBar());
+  m_stopButton->setObjectName(QStringLiteral("stopButton"));
+  m_stopButton->setToolTip(
+      tr("Stop the gpg, git or pass run that is still going"));
+  m_stopButton->hide();
+  connect(m_stopButton, &QPushButton::clicked, this, [this]() {
+    Pass *pass = QtPassSettings::getPass();
+    if (pass == nullptr || pass->isIdle()) {
+      m_stopButton->hide();
+      return;
+    }
+    const Enums::PROCESS pid = pass->runningProcess();
+    const quint64 run = pass->runningSerial();
+    const QString label = runLabel(pid);
+    // A decrypt or a search changes nothing. Anything else may be half done
+    // when stopped: some entries re-encrypted and others not, a Git step cut
+    // off with its lock left behind.
+    const bool writes = pid != Enums::PASS_SHOW && pid != Enums::PASS_GREP;
+    if (writes) {
+      const auto answer = QMessageBox::question(
+          this, tr("Stop %1?").arg(label),
+          tr("%1 has not finished. Stopping it can leave its change half "
+             "done: some entries re-encrypted and others not, or a Git step "
+             "cut off, after which Git may refuse to run until "
+             ".git/index.lock is removed.\n\nStop it anyway?")
+              .arg(label),
+          QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+      // The queue may have moved on while the question was open: stop
+      // nothing but what was asked about.
+      if (answer != QMessageBox::Yes || pass->runningSerial() != run) {
+        return;
+      }
+    }
+    m_stopButton->hide();
+    if (pass->stopRunning()) {
+      showStatusMessage(
+          writes ? tr("Stopped %1 before it finished; the store may be "
+                      "partly changed.")
+                       .arg(label)
+                 : tr("Stopped %1.").arg(label));
+    }
+  });
+  statusBar()->addPermanentWidget(m_stopButton);
   statusBar()->addPermanentWidget(logoApp);
 }
 

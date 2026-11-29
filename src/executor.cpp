@@ -8,6 +8,7 @@
 #include <QScopeGuard>
 #include <QStringDecoder>
 #include <QThread>
+#include <QTimer>
 #include <algorithm>
 #include <climits>
 #include <utility>
@@ -350,6 +351,7 @@ void Executor::executeNext() {
   // time, and one that calls cancelNext() cannot drop it.
   const ExecQueueItem i = m_execQueue.head();
   running = true;
+  ++m_runSerial;
   emit dequeuing(i.id, true);
 
   // An empty executable never emits finished(); dropping it wedged the queue
@@ -715,6 +717,43 @@ auto Executor::environment() const -> QProcessEnvironment {
   return m_process.processEnvironment();
 }
 
+auto Executor::stopRunning() -> bool {
+  if (!running || m_process.state() == QProcess::NotRunning) {
+    return false;
+  }
+  const qint64 pid = m_process.processId();
+  const quint64 run = m_runSerial;
+  // Reported as stopped whatever it exits with (onProcessFinished()): a
+  // command that exits 0 on SIGTERM did not do its work.
+  m_stoppedRun = run;
+  // Not blocking: finished() comes through the event loop as for any run,
+  // and the queue moves on from there.
+#ifdef Q_OS_UNIX
+  if (pid > 0) {
+    ::kill(-static_cast<pid_t>(pid), SIGTERM);
+  }
+#endif
+  m_process.terminate();
+  QTimer::singleShot(kBlockingKillGraceMs, this, [this, pid, run]() {
+    const bool stillThisRun =
+        running && m_runSerial == run && m_process.processId() == pid;
+#ifdef Q_OS_UNIX
+    // Also once the leader is gone: a child that ignored SIGTERM goes on in
+    // the old process group while the queue has moved on. Not when the pid
+    // came back as the next run's own (and so its group's) id.
+    const bool pidReused =
+        !stillThisRun && running && m_process.processId() == pid;
+    if (pid > 0 && !pidReused) {
+      ::kill(-static_cast<pid_t>(pid), SIGKILL);
+    }
+#endif
+    if (stillThisRun) {
+      m_process.kill();
+    }
+  });
+  return true;
+}
+
 // Also -1 while the head is already running: that one is not cancelled.
 auto Executor::cancelNext() -> int {
   if (running || m_execQueue.isEmpty()) {
@@ -736,8 +775,18 @@ void Executor::onProcessFinished(int exitCode,
                                  QProcess::ExitStatus exitStatus) {
   ExecQueueItem i = m_execQueue.dequeue();
   running = false;
+  const bool stopped = m_stoppedRun != 0 && m_stoppedRun == m_runSerial;
+  m_stoppedRun = 0;
   auto [output, err] = collectOutput(i, exitCode);
-  if (exitStatus == QProcess::NormalExit) {
+  if (stopped) {
+    // A stopped run failed, also when it exited 0 on SIGTERM.
+    if (err.trimmed().isEmpty()) {
+      err = tr("%1 was stopped").arg(i.app);
+    }
+    emit error(i.id, -1, output, err);
+    m_outputLossless = true;
+    m_lastStatus.clear();
+  } else if (exitStatus == QProcess::NormalExit) {
     if (exitCode != 0) {
       qCDebug(lcQtPass) << i.app << "exited with" << exitCode << err;
     }

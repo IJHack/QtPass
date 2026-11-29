@@ -167,6 +167,17 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- A gpg, Git or pass run that will not end can now be stopped. QtPass runs
+  them one at a time and waited for each without limit, so a store entry
+  crafted to keep gpg busy for minutes held up every later show, save and
+  Git step, while the window looked usable again after its 30-second
+  watchdog. When that watchdog fires while a run still goes, a Stop button
+  in the status bar names it and ends it, and what is queued behind it goes
+  on. For a run that changes the store, such as `pass init` or a Git step,
+  it asks first, as stopping one can leave it half done. Nothing stops a run
+  by itself, as a decrypt may be waiting for a passphrase. On Windows only
+  the command QtPass started is ended, not what it started in turn, such as
+  the gpg inside WSL (scan finding ANT-2026-5ZCF42YU).
 - A recipient list is no longer accepted as signed when its signing key is
   held by more than one key. gpg judges a signature by the key it picks for
   the signing key and reports a revocation only for that one, so someone
