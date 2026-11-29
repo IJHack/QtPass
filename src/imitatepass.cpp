@@ -1241,6 +1241,12 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // same reader.
     const QStringList readerIds =
         trusted ? QStringList() : recipientIdsOf(fileName);
+    // Recipients gpg could not list give no answer either: left for the
+    // user, as a list the probe cannot read is.
+    if (!trusted && readerIds.isEmpty()) {
+      unexpected << fileName;
+      continue;
+    }
     if (!readerIds.isEmpty()) {
       const QSet<QString> readers = primaryKeysOf(
           QSet<QString>(readerIds.cbegin(), readerIds.cend()), primaries);

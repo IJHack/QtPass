@@ -49,17 +49,17 @@
   name a reader it does not have still passes; a yes is not bound to the
   entry's bytes, and whom you removed is not tracked per entry across runs
   (scan finding ANT-2026-SEN4VBBB,
-  [#2375](https://github.com/IJHack/QtPass/pull/2375) on main). - The Users
-  dialog ticks only the keys a folder's list names exactly. It ticked every
-  key gpg's key search found for the list's lines, and that search also
-  finds keys that only resemble a recipient: someone whose key you imported
-  could add a recipient's address as a user ID of their own key, or bind a
-  recipient's key to theirs, and after you imported the update, pressing OK
-  without looking added their key to the folder. Now a fingerprint or key ID
-  ticks the key whose primary key it names, and an address or name the key
-  whose user ID or address it equals; a line that matches no key, or more
-  than one, is kept as written, so OK neither adds nor drops anyone (scan
-  finding ANT-2026-8Z9SUHAD,
+  [#2375](https://github.com/IJHack/QtPass/pull/2375) on main).
+- The Users dialog ticks only the keys a folder's list names exactly. It
+  ticked every key gpg's key search found for the list's lines, and that
+  search also finds keys that only resemble a recipient: someone whose key
+  you imported could add a recipient's address as a user ID of their own
+  key, or bind a recipient's key to theirs, and after you imported the
+  update, pressing OK without looking added their key to the folder. Now a
+  fingerprint or key ID ticks the key whose primary key it names, and an
+  address or name the key whose user ID or address it equals; a line that
+  matches no key, or more than one, is kept as written, so OK neither adds
+  nor drops anyone (scan finding ANT-2026-8Z9SUHAD,
   [#2380](https://github.com/IJHack/QtPass/pull/2380) on main).
 - A name that starts with `:` is a name in the store. Qt takes such a name
   for a resource path, which counts as absolute, so QtPass did not join it

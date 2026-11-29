@@ -64,7 +64,9 @@ class tst_imitatepass : public QObject {
   /// arguments space-separated) to @p logPath and then behaves just enough
   /// like gpg for Insert() and reencryptSingleFile() to succeed: decrypts
   /// (-d) print a fixed plaintext, encrypts (-eq) write a dummy ciphertext to
-  /// the --output path. Returns the script path, or an empty string.
+  /// the --output path, and a --list-only names one fixed key, so every
+  /// ciphertext reads as encrypted to the same reader. Returns the script
+  /// path, or an empty string.
   static QString writeRecordingGpg(const QString &dir, const QString &logPath) {
     const QString script = QDir(dir).filePath(QStringLiteral("record-gpg.sh"));
     QFile f(script);
@@ -75,11 +77,13 @@ class tst_imitatepass : public QObject {
         << "printf '%s\\n' \"$*\" >> '" << logPath << "'\n"
         << "mode=''; outfile=''; prev=''\n"
         << "for a in \"$@\"; do\n"
-        << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;; esac\n"
+        << "  case \"$a\" in -d) mode=decrypt;; -eq) mode=encrypt;;\n"
+        << "    --list-only) mode=list;; esac\n"
         << "  [ \"$prev\" = '--output' ] && outfile=\"$a\"\n"
         << "  prev=\"$a\"\n"
         << "done\n"
         << "case \"$mode\" in\n"
+        << "  list) echo '[GNUPG:] ENC_TO AAAAAAAAAAAAAAAA 1 0';;\n"
         << "  decrypt) printf 'plaintext\\n';;\n"
         << "  encrypt) cat >/dev/null; printf 'ciphertext\\n' > "
            "\"$outfile\";;\n"
@@ -865,6 +869,9 @@ void tst_imitatepass::reencryptChecksReadersInAnyLanguage() {
     QFile entry(QDir(storeDir.path()).filePath("planted.gpg"));
     QVERIFY(entry.open(QIODevice::WriteOnly));
     QVERIFY(entry.write("AAAAAAAAAAAAAAAA\n") > 0);
+    // An entry whose recipients gpg cannot list: asked about as well.
+    QFile blank(QDir(storeDir.path()).filePath("blank.gpg"));
+    QVERIFY(blank.open(QIODevice::WriteOnly));
   }
   ImitatePass pass;
   pass.init(settingsFor(storeDir.path(), gpg));
@@ -873,8 +880,10 @@ void tst_imitatepass::reencryptChecksReadersInAnyLanguage() {
   pass.reencryptPath(storeDir.path());
   QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
   QCOMPARE(unexpected.count(), 1);
-  QCOMPARE(unexpected.first().at(1).toStringList(),
-           QStringList{QDir(storeDir.path()).filePath("planted.gpg")});
+  QStringList left = unexpected.first().at(1).toStringList();
+  left.sort();
+  QCOMPARE(left, (QStringList{QDir(storeDir.path()).filePath("blank.gpg"),
+                              QDir(storeDir.path()).filePath("planted.gpg")}));
 #endif
 }
 
