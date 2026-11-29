@@ -199,6 +199,15 @@ public:
    */
   auto entriesMoveWouldWiden(const QString &src, const QString &dest)
       -> QStringList override;
+  /**
+   * @brief As written: pass hands each line to gpg itself, so the probe
+   *        must reach what pass will.
+   * @param line One recipient line.
+   * @return @p line.
+   */
+  auto recipientArgument(const QString &line) const -> QString override {
+    return line;
+  }
 
   // Pass interface
 public:

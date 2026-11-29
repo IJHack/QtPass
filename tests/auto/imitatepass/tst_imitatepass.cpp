@@ -145,6 +145,7 @@ private Q_SLOTS:
   void reencryptTakesARotatedSubkeyForTheSameReader();
   void editNamesWhomTheListWouldAdd();
   void editQuestionAsksTheKeyringTheSaveUses();
+  void aBareAddressIsMatchedExactly();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -1038,6 +1039,52 @@ void tst_imitatepass::editQuestionAsksTheKeyringTheSaveUses() {
   for (const QString &h : homes) {
     QCOMPARE(h, home);
   }
+#endif
+}
+
+/**
+ * @brief A bare mail address in the list goes to gpg as `<address>`, its
+ *        exact form: as a pattern, `bob@example.com` also matched
+ *        `notbob@example.com`. Key IDs and lines with their own gpg prefix
+ *        are passed as written (scan finding ANT-2026-989BJN2S).
+ */
+void tst_imitatepass::aBareAddressIsMatchedExactly() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a recording fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  {
+    QFile list(QDir(storeDir.path()).filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    list.write("bob@example.com\n0123456789ABCDEF\n@partial.example\n"
+               "<carol@example.com>\n");
+  }
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QDir(storeDir.path()).filePath(QStringLiteral("entry")),
+              QStringLiteral("secret\n"), false);
+  QVERIFY(insertSpy.count() > 0 || insertSpy.wait(15000));
+  const QList<QStringList> enc = encryptCalls(loggedCalls(logPath));
+  QCOMPARE(enc.size(), 1);
+  QStringList recipients;
+  const QStringList &argv = enc.first();
+  for (int i = 0; i + 1 < argv.size(); ++i) {
+    if (argv.at(i) == QStringLiteral("-r")) {
+      recipients << argv.at(i + 1);
+    }
+  }
+  QCOMPARE(recipients, (QStringList{QStringLiteral("<bob@example.com>"),
+                                    QStringLiteral("0123456789ABCDEF"),
+                                    QStringLiteral("@partial.example"),
+                                    QStringLiteral("<carol@example.com>")}));
+  QCOMPARE(Pass::exactRecipientArg(QStringLiteral("dave@example.com")),
+           QStringLiteral("<dave@example.com>"));
 #endif
 }
 

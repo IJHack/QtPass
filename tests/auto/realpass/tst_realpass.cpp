@@ -18,6 +18,7 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include "../../../src/imitatepass.h"
 #include "../../../src/realpass.h"
 #include "../testsettings.h"
 
@@ -29,6 +30,7 @@ private Q_SLOTS:
   void gitPullBlockingRunsInTheConfiguredStore();
   void gitPullBlockingSaysWhenItFails();
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
+  void theProbeHandsAddressesAsTheBackendEncrypts();
 
 private:
   QTemporaryDir m_dir;
@@ -272,6 +274,69 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
   for (const QString &h : homes) {
     QCOMPARE(h, home);
   }
+#endif
+}
+
+/**
+ * @brief The recipient probe hands an address to gpg as the backend's
+ *        encryption will: exactly (`<address>`) for the native backend, as
+ *        written for pass, which passes the lines itself (Henk on #2401,
+ *        scan finding ANT-2026-989BJN2S).
+ */
+void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString log = QDir(tmp.path()).filePath(QStringLiteral("argv"));
+  const QString gpg = QDir(tmp.path()).filePath(QStringLiteral("gpg"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(
+        QByteArray("#!/bin/sh\nfor a in \"$@\"; do echo \"$a\"; done >> '") +
+        log.toUtf8() + "'\nexit 1\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings settings;
+  settings.gpgExecutable = gpg;
+  settings.passStore = tmp.path();
+  ImitatePass native;
+  native.init(settings);
+  RealPass pass;
+  pass.init(settings);
+  QCOMPARE(native.recipientArgument(QStringLiteral("bob@example.com")),
+           QStringLiteral("<bob@example.com>"));
+  QCOMPARE(pass.recipientArgument(QStringLiteral("bob@example.com")),
+           QStringLiteral("bob@example.com"));
+  // The pass backend's check probes as pass encrypts.
+  const QString store = QDir(tmp.path()).filePath(QStringLiteral("store"));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/team")));
+  {
+    QFile list(store + QStringLiteral("/team/.gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    list.write("bob@example.com\n");
+    QFile entry(store + QStringLiteral("/team/e.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+  }
+  settings.passStore = store + QLatin1Char('/');
+  settings.usePass = true;
+  pass.init(settings);
+  UserInfo bob;
+  bob.key_id = QStringLiteral("bob@example.com");
+  bob.enabled = true;
+  QFile::remove(log);
+  pass.entriesInitWouldWiden(QStringLiteral("team"), {bob});
+  QFile f(log);
+  QVERIFY(f.open(QIODevice::ReadOnly));
+  const QStringList argv =
+      QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'));
+  const int r = argv.indexOf(QStringLiteral("-r"));
+  QVERIFY(r >= 0);
+  QCOMPARE(argv.value(r + 1), QStringLiteral("bob@example.com"));
 #endif
 }
 
