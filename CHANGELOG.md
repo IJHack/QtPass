@@ -34,6 +34,13 @@
 
 ### Security
 
+- A store folder typed in Settings now opens as the profile it belongs to,
+  with that profile's signing key. It kept the profile that was active
+  before, so a signed profile's store typed under a profile without a
+  signing key was opened with every recipient-list signature check off, and
+  someone who could push to it could add their key to its list unnoticed. A
+  folder inside a signed profile's store takes that profile's signing key
+  (scan finding ANT-2026-499FI4VU).
 - Re-encrypting a folder now asks before it hands an entry copied in from
   elsewhere to the folder's recipients, with the native backend.
   Re-encryption decrypted every entry in the folder and encrypted it to the

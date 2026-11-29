@@ -8,6 +8,7 @@
 #include <QSpinBox>
 #include <QSystemTrayIcon>
 #include <QTableWidget>
+#include <QTemporaryDir>
 #include <QtTest>
 
 #include "../../../src/configdialog.h"
@@ -56,6 +57,7 @@ private Q_SLOTS:
   void customCharsetPreservedWhenBuiltinSelected();
   void addProfileSelectsNewRowAfterSort();
   void acceptSavesTheGlobalAutoPushAndAutoPull();
+  void okOpensATypedProfileStoreAsThatProfile();
   void profileNameWithASlashIsRefused_data();
   void profileNameWithASlashIsRefused();
 };
@@ -449,6 +451,49 @@ void tst_configdialog::profileNameWithASlashIsRefused() {
   QVERIFY(name->toolTip().isEmpty());
   QCOMPARE(dialog.getProfiles().keys(),
            QStringList{QStringLiteral("Work-Client")});
+}
+
+/**
+ * @brief A signed profile's store typed in the store field while an
+ *        unsigned profile is active opens as that profile, with its signing
+ *        key, when Settings is accepted (scan finding ANT-2026-499FI4VU).
+ */
+void tst_configdialog::okOpensATypedProfileStoreAsThatProfile() {
+  struct Restorer {
+    QHash<QString, QHash<QString, QString>> profiles;
+    AppSettings settings;
+    ~Restorer() {
+      QtPassSettings::setProfiles(profiles);
+      QtPassSettings::save(settings);
+    }
+  } restorer{QtPassSettings::getProfiles(), QtPassSettings::load()};
+  QTemporaryDir lab;
+  QTemporaryDir team;
+  QVERIFY(lab.isValid() && team.isValid());
+  const QString key =
+      QStringLiteral("ABCDEF0123456789ABCDEF0123456789ABCDEF01");
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("lab")][QStringLiteral("path")] = lab.path();
+  profiles[QStringLiteral("team")][QStringLiteral("path")] = team.path();
+  profiles[QStringLiteral("team")][QStringLiteral("signingKey")] = key;
+  QtPassSettings::setProfiles(profiles);
+  {
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile = QStringLiteral("lab");
+    s.passStore = lab.path();
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  }
+
+  ConfigDialog dialog(nullptr);
+  auto *store = dialog.findChild<QLineEdit *>(QStringLiteral("storePath"));
+  QVERIFY(store != nullptr);
+  store->setText(team.path());
+  dialog.accept();
+
+  const AppSettings after = QtPassSettings::load();
+  QCOMPARE(after.activeProfile, QStringLiteral("team"));
+  QCOMPARE(after.passSigningKey, key);
 }
 
 QTEST_MAIN(tst_configdialog)

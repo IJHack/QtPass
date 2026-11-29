@@ -358,12 +358,16 @@ void ConfigDialog::on_accepted() {
   const QHash<QString, QHash<QString, QString>> existingProfiles =
       QtPassSettings::getProfiles();
 
-  // Persist via the facade, which also invalidates the cached Pass backend so
-  // a changed "use pass" mode takes effect.
-  QtPassSettings::save(readSettings());
-
   // Profiles are not part of AppSettings yet, so persist them separately.
-  QtPassSettings::setProfiles(getProfiles());
+  const QHash<QString, QHash<QString, QString>> profiles = getProfiles();
+  // Persist via the facade, which also invalidates the cached Pass backend so
+  // a changed "use pass" mode takes effect. A store typed in the store field
+  // that is a profile's opens as that profile, with its signing key; one
+  // inside a signed profile's store takes that key.
+  AppSettings settings = readSettings();
+  QtPassSettings::takeProfileOfStore(settings, profiles);
+  QtPassSettings::save(settings);
+  QtPassSettings::setProfiles(profiles);
 
   // Initialize new profiles that need pass/git initialization
   initializeNewProfiles(existingProfiles);

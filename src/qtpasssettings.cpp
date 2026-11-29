@@ -15,6 +15,8 @@
 #include "pass.h"
 #include "passbackendfactory.h"
 #include "settingsserializer.h"
+#include <QDir>
+#include <QFileInfo>
 
 #include "util.h"
 
@@ -84,6 +86,61 @@ auto QtPassSettings::loadEffective() -> AppSettings {
   activeProfileFlag(QStringLiteral("autoPush"), &s.autoPush);
   activeProfileFlag(QStringLiteral("autoPull"), &s.autoPull);
   return s;
+}
+
+namespace {
+/// File names compare the way the platform's file system compares them.
+#ifdef Q_OS_WIN
+constexpr auto kStoreCase = Qt::CaseInsensitive;
+#else
+constexpr auto kStoreCase = Qt::CaseSensitive;
+#endif
+
+/**
+ * @brief A folder as compared with a profile's store: resolved when it
+ *        exists, cleaned otherwise.
+ * @param path A folder.
+ * @return The path to compare.
+ */
+auto comparableFolder(const QString &path) -> QString {
+  const QString real = QFileInfo(path).canonicalFilePath();
+  return real.isEmpty() ? QDir::cleanPath(QDir(path).absolutePath()) : real;
+}
+} // namespace
+
+void QtPassSettings::takeProfileOfStore(
+    AppSettings &settings,
+    const QHash<QString, QHash<QString, QString>> &profiles) {
+  if (settings.passStore.isEmpty()) {
+    return;
+  }
+  const QString store = comparableFolder(settings.passStore);
+  QString inside;
+  int insideLength = -1;
+  for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {
+    const QString path = i.value().value(QStringLiteral("path"));
+    if (i.key().isEmpty() || path.isEmpty()) {
+      continue;
+    }
+    const QString root = comparableFolder(path);
+    const QString key = i.value().value(QStringLiteral("signingKey"));
+    if (store.compare(root, kStoreCase) == 0) {
+      settings.activeProfile = i.key();
+      settings.passSigningKey = key;
+      return;
+    }
+    // Inside a signed profile's store: its lists are signed with that key.
+    // The deepest such store wins.
+    if (!key.isEmpty() &&
+        store.startsWith(root + QLatin1Char('/'), kStoreCase) &&
+        root.size() > insideLength) {
+      inside = key;
+      insideLength = static_cast<int>(root.size());
+    }
+  }
+  if (!inside.isEmpty()) {
+    settings.passSigningKey = inside;
+  }
 }
 
 void QtPassSettings::save(const AppSettings &settings) {

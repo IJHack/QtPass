@@ -59,6 +59,7 @@ private Q_SLOTS:
   void serializerPasswordCharsSelection_data();
   void serializerPasswordCharsSelection();
   void facadePasswordCharsSelectionOutOfRange();
+  void storeTakesItsProfile();
 
 private:
 };
@@ -832,6 +833,55 @@ void tst_settings::facadePasswordCharsSelectionOutOfRange() {
 
   QtPassSettings::getInstance()->setValue(
       SettingsConstants::passwordCharsSelection, savedRaw);
+}
+
+/**
+ * @brief A store folder that is a profile's makes that profile active, with
+ *        its signing key; one inside a signed profile's store takes the
+ *        deepest such key; any other keeps what it had (scan finding
+ *        ANT-2026-499FI4VU).
+ */
+void tst_settings::storeTakesItsProfile() {
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const QDir dir(root.path());
+  QVERIFY(dir.mkpath(QStringLiteral("lab")));
+  QVERIFY(dir.mkpath(QStringLiteral("team/inner/deep")));
+  QVERIFY(dir.mkpath(QStringLiteral("other")));
+  QHash<QString, QHash<QString, QString>> profiles;
+  profiles[QStringLiteral("lab")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("lab"));
+  profiles[QStringLiteral("team")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team"));
+  profiles[QStringLiteral("team")][QStringLiteral("signingKey")] =
+      QStringLiteral("TEAMKEY");
+  profiles[QStringLiteral("inner")][QStringLiteral("path")] =
+      dir.filePath(QStringLiteral("team/inner"));
+  profiles[QStringLiteral("inner")][QStringLiteral("signingKey")] =
+      QStringLiteral("INNERKEY");
+
+  AppSettings s;
+  s.activeProfile = QStringLiteral("lab");
+  s.passStore = dir.filePath(QStringLiteral("team")) + QLatin1Char('/');
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("team"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("TEAMKEY"));
+
+  s.passStore = dir.filePath(QStringLiteral("lab"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QVERIFY(s.passSigningKey.isEmpty());
+
+  s.passStore = dir.filePath(QStringLiteral("team/inner/deep"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QCOMPARE(s.passSigningKey, QStringLiteral("INNERKEY"));
+
+  s.passSigningKey.clear();
+  s.passStore = dir.filePath(QStringLiteral("other"));
+  QtPassSettings::takeProfileOfStore(s, profiles);
+  QCOMPARE(s.activeProfile, QStringLiteral("lab"));
+  QVERIFY(s.passSigningKey.isEmpty());
 }
 
 QTEST_MAIN(tst_settings)
