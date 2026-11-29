@@ -32,6 +32,21 @@ class ImitatePass : public Pass, private simpleTransaction {
 
 protected:
   /**
+   * @brief Whether exactly one key block holds the key that made a list's
+   *        signature.
+   *
+   * gpg judges a signature by the block it picks for the signing key, and
+   * reports a revocation only for that block. Someone holding a revoked
+   * signing key's secret could bind it as a subkey of their own key: gpg
+   * could then pick their block, where it is not revoked, and call the
+   * signature good. A signing key two blocks hold is refused, as a
+   * recipient line two blocks hold is.
+   * @param fingerprint The fingerprint VALIDSIG names first.
+   * @return true when gpg lists one block for it; false for none, more, or
+   *         when gpg cannot list.
+   */
+  auto signingKeyHeldOnce(const QString &fingerprint) -> bool;
+  /**
    * @brief Verify .gpg-id file exists and is valid.
    * @param file Path to check.
    * @return true if valid.

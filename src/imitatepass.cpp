@@ -688,8 +688,14 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
     }
   }
   QString out;
-  QStringList args = QStringList{"--batch", "--verify",    "--status-fd=1",
-                                 "--",      pgpg(sigCopy), pgpg(listCopy)};
+  // --trust-model pgp, whatever gpg.conf says: under `trust-model always`
+  // gpg skips the trust check that reports KEYREVOKED, so a revoked key that
+  // has also expired came back as merely expired. --no-auto-check-trustdb:
+  // the revoked flag comes from the key block, not from a rebuilt trustdb.
+  QStringList args =
+      QStringList{"--batch",     "--trust-model=pgp", "--no-auto-check-trustdb",
+                  "--verify",    "--status-fd=1",     "--",
+                  pgpg(sigCopy), pgpg(listCopy)};
   int result = Executor::executeBlocking(m_settings.gpgExecutable, args, &out);
   if (result != 0) {
 #ifdef QT_DEBUG
@@ -704,14 +710,41 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
   if (!m.hasMatch()) {
     return false;
   }
+  // gpg reports a signature by a revoked key as REVKEYSIG plus KEYREVOKED,
+  // and still prints VALIDSIG and exits 0. A signing key revoked because it
+  // was compromised must not vouch for a recipient list.
+  static const QRegularExpression revoked(
+      QStringLiteral(R"(^\[GNUPG:\] (?:REVKEYSIG|KEYREVOKED)\b)"),
+      QRegularExpression::MultilineOption);
+  if (revoked.match(out).hasMatch()) {
+    return false;
+  }
   QStringList fingerprints = m.capturedTexts();
   fingerprints.removeFirst();
   for (auto &key : signingKeys) {
     if (fingerprints.contains(key)) {
-      return true;
+      return signingKeyHeldOnce(fingerprints.value(0));
     }
   }
   return false;
+}
+
+auto ImitatePass::signingKeyHeldOnce(const QString &fingerprint) -> bool {
+  QString listing;
+  if (Executor::executeBlocking(
+          m_settings.gpgExecutable,
+          {QStringLiteral("--batch"), QStringLiteral("--with-colons"),
+           QStringLiteral("--list-keys"), QStringLiteral("--"), fingerprint},
+          &listing) != 0) {
+    return false;
+  }
+  int blocks = 0;
+  for (const QString &line : listing.split(QLatin1Char('\n'))) {
+    if (line.startsWith(QLatin1String("pub:"))) {
+      ++blocks;
+    }
+  }
+  return blocks == 1;
 }
 
 /**

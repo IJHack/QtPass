@@ -146,6 +146,7 @@ private Q_SLOTS:
   void editNamesWhomTheListWouldAdd();
   void editQuestionAsksTheKeyringTheSaveUses();
   void aBareAddressIsMatchedExactly();
+  void aRevokedOrTwiceHeldSigningKeyVouchesForNothing();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -506,7 +507,11 @@ void tst_imitatepass::verifyChecksBoundedCopiesWithBatch() {
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
     QTextStream out(&f);
     out << "#!/bin/sh\n"
-        << "printf '%s\\n' \"$*\" >> '" << log << "'\n"
+        << "printf '%s\\n' \"$*\" >> '" << log
+        << "'\n"
+        // The one key block that holds the signing key.
+        << "case \"$*\" in *--list-keys*) echo 'pub:u:4096:1:X:1:::u:::scSC:'; "
+           "exit 0;; esac\n"
         << "while [ \"$1\" != \"--\" ]; do shift; done\n"
         << "cat \"$2\" > '" << seen << "'\n"
         << "echo '[GNUPG:] VALIDSIG " << fpr << " 2026-11-25 1 0 4 0 1 10 00 "
@@ -538,9 +543,10 @@ void tst_imitatepass::verifyChecksBoundedCopiesWithBatch() {
   QVERIFY(logFile.open(QIODevice::ReadOnly));
   const QString args = QString::fromUtf8(logFile.readAll());
   logFile.close();
-  QVERIFY2(
-      args.startsWith(QStringLiteral("--batch --verify --status-fd=1 -- ")),
-      qPrintable(args));
+  QVERIFY2(args.startsWith(QStringLiteral("--batch --trust-model=pgp "
+                                          "--no-auto-check-trustdb --verify "
+                                          "--status-fd=1 -- ")),
+           qPrintable(args));
   QVERIFY2(!args.contains(gpgId), "gpg must get copies, not the store's files");
   QFile seenFile(seen);
   QVERIFY(seenFile.open(QIODevice::ReadOnly));
@@ -594,6 +600,8 @@ void tst_imitatepass::verifyRefusesACommitOrTagObject() {
     QTextStream out(&f);
     out << "#!/bin/sh\n"
         << "printf '%s\\n' \"$*\" >> '" << log << "'\n"
+        << "case \"$*\" in *--list-keys*) echo 'pub:u:4096:1:X:1:::u:::scSC:'; "
+           "exit 0;; esac\n"
         << "echo '[GNUPG:] VALIDSIG " << fpr << " 2026-11-25 1 0 4 0 1 10 00 "
         << fpr << "'\n"
         << "exit 0\n";
@@ -1085,6 +1093,69 @@ void tst_imitatepass::aBareAddressIsMatchedExactly() {
                                     QStringLiteral("<carol@example.com>")}));
   QCOMPARE(Pass::exactRecipientArg(QStringLiteral("dave@example.com")),
            QStringLiteral("<dave@example.com>"));
+#endif
+}
+
+/**
+ * @brief A list signature counts only when gpg reports no revocation for
+ *        its key (REVKEYSIG, KEYREVOKED) and exactly one key block holds
+ *        that key: someone holding a revoked signing key's secret could bind
+ *        it as a subkey of their own key, and gpg could pick their block,
+ *        where it is not revoked (scan finding ANT-2026-51HP7K09).
+ */
+void tst_imitatepass::aRevokedOrTwiceHeldSigningKeyVouchesForNothing() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QDir root(dir.path());
+  const QString fpr =
+      QStringLiteral("0123456789ABCDEF0123456789ABCDEF01234567");
+  const QString script = root.filePath(QStringLiteral("gpg.sh"));
+  const QString extra = root.filePath(QStringLiteral("extra-status"));
+  const QString blocks = root.filePath(QStringLiteral("blocks"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    QTextStream out(&f);
+    out << "#!/bin/sh\n"
+        << "case \"$*\" in *--list-keys*) cat '" << blocks
+        << "'; exit 0;; "
+           "esac\n"
+        << "echo '[GNUPG:] NEWSIG'\n"
+        << "cat '" << extra << "'\n"
+        << "echo '[GNUPG:] VALIDSIG " << fpr << " 2026-11-25 1 0 4 0 1 10 00 "
+        << fpr << "'\n"
+        << "exit 0\n";
+  }
+  QVERIFY(QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                            QFile::ExeOwner));
+  const auto write = [](const QString &path, const QByteArray &bytes) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+           f.write(bytes) == bytes.size();
+  };
+  const QString gpgId = root.filePath(QStringLiteral(".gpg-id"));
+  QVERIFY(write(gpgId, "ALICE\n"));
+  QVERIFY(write(gpgId + QStringLiteral(".sig"), "SIG"));
+  AppSettings s = settingsFor(dir.path(), script);
+  s.passSigningKey = fpr;
+  ImitatePass pass;
+  pass.init(s);
+  const QByteArray one = "pub:u:4096:1:X:1:::u:::scSC:\n";
+
+  QVERIFY(write(extra, QByteArray()));
+  QVERIFY(write(blocks, one));
+  QVERIFY2(pass.verifyGpgIdFile(gpgId), "good, one block");
+
+  QVERIFY(write(extra, "[GNUPG:] REVKEYSIG 0123456789ABCDEF Someone\n"
+                       "[GNUPG:] KEYREVOKED\n"));
+  QVERIFY2(!pass.verifyGpgIdFile(gpgId), "revoked: refused");
+
+  QVERIFY(write(extra, QByteArray()));
+  QVERIFY(write(blocks, one + "pub:u:4096:1:Y:1:::u:::scSC:\n"));
+  QVERIFY2(!pass.verifyGpgIdFile(gpgId), "two blocks: refused");
 #endif
 }
 
