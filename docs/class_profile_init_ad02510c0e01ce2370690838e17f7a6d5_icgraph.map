@@ -1,6 +1,6 @@
 <map id="ProfileInit::writeGpgId" name="ProfileInit::writeGpgId">
 <area shape="rect" id="Node000001" title="Write the enabled recipients to gpgIdFile, whole or not at all; with signed_ the list carries the gen..." alt="" coords="1136,64,1298,92"/>
-<area shape="rect" id="Node000002" href="$class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="941,64,1088,92"/>
+<area shape="rect" id="Node000002" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="941,64,1088,92"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1118,78,1088,80,1088,75,1123,78"/>
 <area shape="rect" id="Node000003" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="717,21,885,66"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="923,63,886,60,886,54,928,63"/>

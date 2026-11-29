@@ -6,7 +6,7 @@
 <!-- Title: GpgIdSigner::enabled Pages: 1 -->
 <svg width="2510pt" height="703pt"
  viewBox="0.00 0.00 2510.00 703.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 698.75)">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 698.75)">
 <title>GpgIdSigner::enabled</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -935,7 +935,7 @@
 <!-- Node42 -->
 <g id="Node000042" class="node">
 <title>Node42</title>
-<g id="a_Node000042"><a xlink:href="class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
+<g id="a_Node000042"><a xlink:href="class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
 <polygon fill="white" stroke="#666666" points="1741.88,-78.12 1631.38,-78.12 1631.38,-57.38 1741.88,-57.38 1741.88,-78.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1686.62" y="-64.62" font-family="Helvetica,sans-Serif" font-size="10.00">ProfileInit::initialise</text>
 </a>

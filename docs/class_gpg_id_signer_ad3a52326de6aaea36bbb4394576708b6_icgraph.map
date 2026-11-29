@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Split the settings value into keys, upper&#45;cased the way gpg prints fingerprints." alt="" coords="3365,854,3582,882"/>
 <area shape="rect" id="Node000002" href="$class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588" title="The signer for this store&#39;s .gpg&#45;id, bound to the configured gpg and signing keys and to execBlocking..." alt="" coords="3132,554,3314,582"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3448,841,3235,585,3237,580,3453,843"/>
-<area shape="rect" id="Node000029" href="$class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="3149,1058,3297,1086"/>
+<area shape="rect" id="Node000029" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="3149,1058,3297,1086"/>
 <area shape="poly" id="edge43_Node000001_Node000029" title=" " alt="" coords="3446,891,3242,1060,3240,1055,3441,893"/>
 <area shape="rect" id="Node000036" href="$class_real_pass.html#af4b087c502643f89c605c2c80e172cda" title="The verifier for signed lists, gpg in the store&#39;s environment." alt="" coords="3149,826,3297,854"/>
 <area shape="poly" id="edge51_Node000001_Node000036" title=" " alt="" coords="3347,854,3298,851,3298,846,3352,854"/>

@@ -996,7 +996,7 @@
 <!-- Node46 -->
 <g id="Node000046" class="node">
 <title>Node46</title>
-<g id="a_Node000046"><a xlink:href="class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
+<g id="a_Node000046"><a xlink:href="class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
 <polygon fill="white" stroke="#666666" points="2286,-79.12 2175.5,-79.12 2175.5,-58.38 2286,-58.38 2286,-79.12"/>
 <text xml:space="preserve" text-anchor="middle" x="2230.75" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">ProfileInit::initialise</text>
 </a>

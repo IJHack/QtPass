@@ -6,7 +6,7 @@
 <!-- Title: Executor::runBlocking Pages: 1 -->
 <svg width="3404pt" height="2560pt"
  viewBox="0.00 0.00 3404.00 2560.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 2556.38)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 2556.38)">
 <title>Executor::runBlocking</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -2877,7 +2877,7 @@
 <!-- Node114 -->
 <g id="Node000114" class="node">
 <title>Node114</title>
-<g id="a_Node000114"><a xlink:href="class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
+<g id="a_Node000114"><a xlink:href="class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" target="_top" xlink:title="Write the recipients and, if wanted, put the folder under git.">
 <polygon fill="white" stroke="#666666" points="2211.12,-534.11 2100.62,-534.11 2100.62,-513.36 2211.12,-513.36 2211.12,-534.11"/>
 <text xml:space="preserve" text-anchor="middle" x="2155.88" y="-520.61" font-family="Helvetica,sans-Serif" font-size="10.00">ProfileInit::initialise</text>
 </a>

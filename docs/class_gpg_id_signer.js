@@ -9,6 +9,7 @@ var class_gpg_id_signer =
     [ "readOwnFile", "class_gpg_id_signer.html#ad3a4aac2f2738560981e3eb288344620", null ],
     [ "run", "class_gpg_id_signer.html#a291af0865f896e7b0f7c2595de6dc3ea", null ],
     [ "setStoreRoot", "class_gpg_id_signer.html#a1d248e69d1932396ff09b5499bd3bd59", null ],
+    [ "settingOrExported", "class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06", null ],
     [ "sign", "class_gpg_id_signer.html#a2b57de99acd94df386ea1a0e52efbbe7", null ],
     [ "validSigFingerprints", "class_gpg_id_signer.html#a07ad9a63bb51e600fbec248d3028c2f0", null ],
     [ "verify", "class_gpg_id_signer.html#adf8bf20ff4e46bdb5b8b8b7ff8c2d858", null ],

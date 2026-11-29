@@ -130,8 +130,8 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:aa5826d5206206e64edd2fce29d06b2af"><td class="mdescLeft">&#160;</td><td class="mdescRight">The environment <a class="el" href="class_qt_pass.html" title="Application-level glue between the pass backends and whatever shows their results: turns the backends...">QtPass</a> runs gpg in outside the active store's backend: the system's, with GNUPGHOME set to the configured GPG home when there is one, so lookups and signatures use the keyring that signs.  <br /></td></tr>
 <tr class="memitem:a1d8b28d9c505d6419193cade236a8865" id="r_a1d8b28d9c505d6419193cade236a8865"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a1d8b28d9c505d6419193cade236a8865">needsInit</a> (const QString &amp;path) -&gt; bool</td></tr>
 <tr class="memdesc:a1d8b28d9c505d6419193cade236a8865"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a profile path needs initialization.  <br /></td></tr>
-<tr class="memitem:ac65b0b3a9265d2bf8f793ad3071f8b24" id="r_ac65b0b3a9265d2bf8f793ad3071f8b24"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ac65b0b3a9265d2bf8f793ad3071f8b24">initialise</a> (const QString &amp;dir, const QList&lt; <a class="el" href="struct_user_info.html">UserInfo</a> &gt; &amp;users, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s, bool useGit, QString *note) -&gt; bool</td></tr>
-<tr class="memdesc:ac65b0b3a9265d2bf8f793ad3071f8b24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the recipients and, if wanted, put the folder under git.  <br /></td></tr>
+<tr class="memitem:a2db1e191f7ff50e0c42d07d55e60dd94" id="r_a2db1e191f7ff50e0c42d07d55e60dd94"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a2db1e191f7ff50e0c42d07d55e60dd94">initialise</a> (const QString &amp;dir, const QList&lt; <a class="el" href="struct_user_info.html">UserInfo</a> &gt; &amp;users, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;settings, bool useGit, QString *note) -&gt; bool</td></tr>
+<tr class="memdesc:a2db1e191f7ff50e0c42d07d55e60dd94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the recipients and, if wanted, put the folder under git.  <br /></td></tr>
 <tr class="memitem:a52111b898d794f14ec9d7dbe668dc5a2" id="r_a52111b898d794f14ec9d7dbe668dc5a2"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a52111b898d794f14ec9d7dbe668dc5a2">initGit</a> (const QString &amp;dir, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s, QString *note) -&gt; bool</td></tr>
 <tr class="memdesc:a52111b898d794f14ec9d7dbe668dc5a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Put an existing store under Git: <span class="tt">git init</span>, stage the <span class="tt">.gpg</span> entries and the <span class="tt">.gpg-id</span> files (nothing else that may lie around in the folder) and make a first commit, with blocking processes of their own in <code class="param">dir</code>.  <br /></td></tr>
 <tr class="memitem:aad9f0e985b23f16b59893e4c9e7a6c13" id="r_aad9f0e985b23f16b59893e4c9e7a6c13"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aad9f0e985b23f16b59893e4c9e7a6c13">gitIdentityConfigured</a> (const QString &amp;dir, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s) -&gt; bool</td></tr>
@@ -211,7 +211,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the commit was made. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00422">422</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00425">425</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -264,7 +264,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when a commit would not fail for lack of an identity. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00492">492</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00495">495</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -365,7 +365,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the repository exists and the commit is made. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00454">454</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00457">457</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -381,8 +381,8 @@ Static Private Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ac65b0b3a9265d2bf8f793ad3071f8b24" name="ac65b0b3a9265d2bf8f793ad3071f8b24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac65b0b3a9265d2bf8f793ad3071f8b24">&#9670;&#160;</a></span>initialise()</h2>
+<a id="a2db1e191f7ff50e0c42d07d55e60dd94" name="a2db1e191f7ff50e0c42d07d55e60dd94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db1e191f7ff50e0c42d07d55e60dd94">&#9670;&#160;</a></span>initialise()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -403,7 +403,7 @@ Static Private Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -428,7 +428,7 @@ Static Private Member Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">dir</td><td>Directory to initialise; created if missing. </td></tr>
     <tr><td class="paramname">users</td><td>Key list; only entries with enabled == true are written. </td></tr>
-    <tr><td class="paramname">s</td><td>Settings for the gpg/git executables and the signing key. </td></tr>
+    <tr><td class="paramname">settings</td><td>Settings for the gpg/git executables and the signing key; with no signing key set, one exported for pass counts (<a class="el" href="class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06" title="The signing key to use: the setting, or with none set, the PASSWORD_STORE_SIGNING_KEY exported for pa...">GpgIdSigner::settingOrExported()</a>). </td></tr>
     <tr><td class="paramname">useGit</td><td>Whether to create a repository and commit the file. </td></tr>
     <tr><td class="paramname">note</td><td>Receives a translated message for the user (empty on a quiet success): the error, or the warning about existing entries. </td></tr>
   </table>
@@ -441,13 +441,13 @@ Static Private Member Functions</h2></td></tr>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
 <div id="dynsection-7-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_ac65b0b3a9265d2bf8f793ad3071f8b24_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2db1e191f7ff50e0c42d07d55e60dd94_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
 <div id="dynsection-8-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_ac65b0b3a9265d2bf8f793ad3071f8b24_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2db1e191f7ff50e0c42d07d55e60dd94_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -537,7 +537,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when git must not be run. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00405">405</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00408">408</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -602,7 +602,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the command succeeded. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00378">378</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00381">381</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -667,7 +667,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the signature is in place. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00351">351</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00354">354</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -738,7 +738,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the file was written. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00294">294</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00297">297</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary">
 </div>

@@ -12,7 +12,7 @@
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1469,91,1405,94,1404,89,1474,91"/>
 <area shape="rect" id="Node000013" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="1229,129,1422,157"/>
 <area shape="poly" id="edge13_Node000004_Node000013" title=" " alt="" coords="1478,108,1391,131,1390,126,1473,110"/>
-<area shape="rect" id="Node000006" href="$class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="1005,77,1152,105"/>
+<area shape="rect" id="Node000006" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="1005,77,1152,105"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1229,92,1153,94,1152,89,1235,91"/>
 <area shape="rect" id="Node000007" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="753,21,921,66"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="989,74,922,63,922,57,994,74"/>

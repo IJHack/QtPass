@@ -359,7 +359,7 @@
 <area shape="poly" id="edge213_Node000129_Node000079" title=" " alt="" coords="3364,1978,3327,1961,3312,1948,3303,1935,3294,1922,3279,1911,3252,1899,3252,1894,3282,1906,3297,1919,3307,1932,3316,1944,3330,1957,3369,1978"/>
 <area shape="rect" id="Node000130" href="$class_profile_init.html#afe19dd50dc653f56630443479959eb9e" title="Sign the list just written as gpgIdFile, over the bytes contents that were written." alt="" coords="3084,2124,3240,2152"/>
 <area shape="poly" id="edge205_Node000129_Node000130" title=" " alt="" coords="3413,2021,3355,2070,3319,2094,3281,2114,3241,2127,3239,2123,3279,2109,3316,2089,3352,2066,3408,2024"/>
-<area shape="rect" id="Node000131" href="$class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="2806,2720,2954,2748"/>
+<area shape="rect" id="Node000131" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="2806,2720,2954,2748"/>
 <area shape="poly" id="edge206_Node000130_Node000131" title=" " alt="" coords="3115,2158,3077,2184,3045,2216,3002,2283,2967,2356,2940,2432,2919,2506,2894,2637,2884,2721,2880,2718,2889,2636,2914,2505,2935,2430,2962,2354,2997,2280,3041,2212,3074,2180,3110,2160"/>
 <area shape="rect" id="Node000132" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="2513,2721,2682,2766"/>
 <area shape="poly" id="edge207_Node000131_Node000132" title=" " alt="" coords="2788,2737,2683,2743,2682,2738,2793,2736"/>

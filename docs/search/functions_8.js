@@ -14,7 +14,7 @@ var searchData=
   ['initdisplaypanel_11',['initDisplayPanel',['../class_main_window.html#ab393d6375319b66d4c72f72e320940ae',1,'MainWindow']]],
   ['initexecutables_12',['initExecutables',['../class_qt_pass_settings.html#a64ffdab0605be803054150d438254c56',1,'QtPassSettings']]],
   ['initgit_13',['initGit',['../class_profile_init.html#a52111b898d794f14ec9d7dbe668dc5a2',1,'ProfileInit']]],
-  ['initialise_14',['initialise',['../class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24',1,'ProfileInit::initialise()'],['../class_ssh_auth_sock.html#aa5db3a45da13ec228c035d199d4dd1ff',1,'SshAuthSock::initialise()']]],
+  ['initialise_14',['initialise',['../class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94',1,'ProfileInit::initialise()'],['../class_ssh_auth_sock.html#aa5db3a45da13ec228c035d199d4dd1ff',1,'SshAuthSock::initialise()']]],
   ['initialiseenvironment_15',['initialiseEnvironment',['../class_util.html#ae448351f44d5e8f0d03eeff8ef3e54b2',1,'Util']]],
   ['initialisegit_16',['initialiseGit',['../class_first_run_wizard.html#a4c80ddbd79ef91cd4a0d729f0c535802',1,'FirstRunWizard']]],
   ['initialiseprofilestore_17',['initialiseProfileStore',['../class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2',1,'ConfigDialog']]],

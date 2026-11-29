@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Whether staging files in dir is refused because git could wait on something there for good: a ...." alt="" coords="1418,108,1598,136"/>
 <area shape="rect" id="Node000002" href="$class_profile_init.html#a5588f9cb4ba9610c1f1899c10628dffb" title="git init in dir, stage the .gpg&#45;id and its signature, and commit them (signed when pass...." alt="" coords="1191,57,1370,85"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1426,104,1346,88,1346,83,1431,104"/>
-<area shape="rect" id="Node000003" href="$class_profile_init.html#ac65b0b3a9265d2bf8f793ad3071f8b24" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="968,79,1116,106"/>
+<area shape="rect" id="Node000003" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="968,79,1116,106"/>
 <area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="1400,115,1116,100,1116,94,1405,115"/>
 <area shape="rect" id="Node000010" href="$class_profile_init.html#a52111b898d794f14ec9d7dbe668dc5a2" title="Put an existing store under Git: git init, stage the .gpg entries and the .gpg&#45;id files (nothing else..." alt="" coords="1215,159,1346,186"/>
 <area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1431,139,1346,161,1346,155,1426,140"/>

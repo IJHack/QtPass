@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"functions_func_~.html":[3,3,1,23],
 "functions_g.html":[3,3,0,7],
 "functions_h.html":[3,3,0,8],
 "functions_i.html":[3,3,0,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "secretlineedit_8cpp_source.html":[4,0,1,79],
 "secretlineedit_8h.html":[4,0,1,80],
 "secretlineedit_8h_source.html":[4,0,1,80],
-"secretplaintextedit_8cpp.html":[4,0,1,81],
-"secretplaintextedit_8cpp_source.html":[4,0,1,81]
+"secretplaintextedit_8cpp.html":[4,0,1,81]
 };
