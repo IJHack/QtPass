@@ -1,0 +1,13 @@
+<map id="StoreTree::shownListed" name="StoreTree::shownListed">
+<area shape="rect" id="Node000001" title="The shown model listed path: watch it, list it in a model being built too, and filter again once the ..." alt="" coords="5,84,177,112"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#a81c25204e753e2bfd4baf4122282246d" title="The file system model the view shows finished listing a folder; also once for the store root after re..." alt="" coords="225,5,420,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,81,224,43,253,37,248,39,226,48,127,86"/>
+<area shape="rect" id="Node000003" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows; an entry made current meanwhile,..." alt="" coords="230,57,414,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,85,217,83,212,85,178,91"/>
+<area shape="rect" id="Node000005" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="230,109,415,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,105,217,111,211,112,177,110"/>
+<area shape="rect" id="Node000006" href="$class_store_tree.html#ac2e89d4ed3c49669aa33458a2d525644" title="Watch dir from now on, as the shown model has listed it." alt="" coords="248,161,396,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="128,110,226,146,253,157,248,156,224,151,127,115"/>
+<area shape="rect" id="Node000004" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it." alt="" coords="468,57,614,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="414,69,455,71,450,72,415,74"/>
+</map>

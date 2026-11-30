@@ -136,12 +136,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_store_tr
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree__coll__graph.svg" width="551" height="442"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+Signals</h2></td></tr>
+<tr class="memitem:a81c25204e753e2bfd4baf4122282246d" id="r_a81c25204e753e2bfd4baf4122282246d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a81c25204e753e2bfd4baf4122282246d">directoryLoaded</a> (const QString &amp;path)</td></tr>
+<tr class="memdesc:a81c25204e753e2bfd4baf4122282246d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The file system model the view shows finished listing a folder; also once for the store root after <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> swapped models.  <br /></td></tr>
+<tr class="memitem:ad9e7bd3f2ed64547882cbec40acd4420" id="r_ad9e7bd3f2ed64547882cbec40acd4420"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad9e7bd3f2ed64547882cbec40acd4420">currentEntryLost</a> (const QString &amp;path)</td></tr>
+<tr class="memdesc:ad9e7bd3f2ed64547882cbec40acd4420"><td class="mdescLeft">&#160;</td><td class="mdescRight">After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again once it shows.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9be3c4a12104973c27e721e08564f6eb" id="r_a9be3c4a12104973c27e721e08564f6eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9be3c4a12104973c27e721e08564f6eb">StoreTree</a> (QTreeView *view, QObject *parent=nullptr)</td></tr>
 <tr class="memdesc:a9be3c4a12104973c27e721e08564f6eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attach the proxy model to the view and set its look: hidden header, indentation, scroll bars, context-menu policy. Column hiding and sorting need a source model and happen in <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>.  <br /></td></tr>
 <tr class="memitem:aae9afb31b40b43ba2dcbc006f9e8e8bb" id="r_aae9afb31b40b43ba2dcbc006f9e8e8bb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb">setStore</a> (const QString &amp;path)</td></tr>
 <tr class="memdesc:aae9afb31b40b43ba2dcbc006f9e8e8bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Point everything at <code class="param">path:</code> file system root, proxy store and view root index. Also drops a search filter.  <br /></td></tr>
+<tr class="memitem:acfad6eb534eb0d38decff720e83fdef6" id="r_acfad6eb534eb0d38decff720e83fdef6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acfad6eb534eb0d38decff720e83fdef6">reload</a> ()</td></tr>
+<tr class="memdesc:acfad6eb534eb0d38decff720e83fdef6"><td class="mdescLeft">&#160;</td><td class="mdescRight">List the store again in a fresh file system model and swap it in once the store root and every folder listed before (expanded or not, so a search still sees inside it) are listed again, keeping the expanded folders, the current entry and the scroll position. Runs by itself a moment after a listed folder changed.  <br /></td></tr>
 <tr class="memitem:aecea7d8a011161850841f9e3e3a36bee" id="r_aecea7d8a011161850841f9e3e3a36bee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aecea7d8a011161850841f9e3e3a36bee">setPass</a> (<a class="el" href="class_pass.html">Pass</a> *pass)</td></tr>
 <tr class="memdesc:aecea7d8a011161850841f9e3e3a36bee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand the proxy the backend it drops onto.  <br /></td></tr>
 <tr class="memitem:a7c5e7b2806ebe8314f0ec7a72bd8a256" id="r_a7c5e7b2806ebe8314f0ec7a72bd8a256"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c5e7b2806ebe8314f0ec7a72bd8a256">setFilter</a> (const QRegularExpression &amp;pattern)</td></tr>
@@ -167,22 +176,60 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab7f72371892ef32cf421282ad7b885f6" id="r_ab7f72371892ef32cf421282ad7b885f6"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab7f72371892ef32cf421282ad7b885f6">fileSystem</a> () -&gt; QFileSystemModel &amp;</td></tr>
 <tr class="memitem:aa93e44448a60d9e87d003529b5364ce1" id="r_aa93e44448a60d9e87d003529b5364ce1"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#aa93e44448a60d9e87d003529b5364ce1">view</a> () const -&gt; QTreeView *</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:acde0f437ed625c18a43c284b562c1d02" id="r_acde0f437ed625c18a43c284b562c1d02"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#acde0f437ed625c18a43c284b562c1d02">makeModel</a> () -&gt; std::unique_ptr&lt; QFileSystemModel &gt;</td></tr>
+<tr class="memdesc:acde0f437ed625c18a43c284b562c1d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">A file system model as the tree uses it: <span class="tt">*.gpg</span> only, and not watching (see the class description).  <br /></td></tr>
+<tr class="memitem:ad5614f60f33ac1a89e1f94bf52c09b13" id="r_ad5614f60f33ac1a89e1f94bf52c09b13"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad5614f60f33ac1a89e1f94bf52c09b13">setUpColumns</a> ()</td></tr>
+<tr class="memdesc:ad5614f60f33ac1a89e1f94bf52c09b13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hide the size, type and date columns and sort by name, once a source model is attached.  <br /></td></tr>
+<tr class="memitem:ac2e89d4ed3c49669aa33458a2d525644" id="r_ac2e89d4ed3c49669aa33458a2d525644"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac2e89d4ed3c49669aa33458a2d525644">watchDir</a> (const QString &amp;dir)</td></tr>
+<tr class="memdesc:ac2e89d4ed3c49669aa33458a2d525644"><td class="mdescLeft">&#160;</td><td class="mdescRight">Watch <code class="param">dir</code> from now on, as the shown model has listed it.  <br /></td></tr>
+<tr class="memitem:a257949e8588be4692744e1a98630cc04" id="r_a257949e8588be4692744e1a98630cc04"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a257949e8588be4692744e1a98630cc04">swapInFresh</a> ()</td></tr>
+<tr class="memdesc:a257949e8588be4692744e1a98630cc04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Swap in the model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> built, restoring the view.  <br /></td></tr>
+<tr class="memitem:a108f2dc2ddfff8c0010640c253707680" id="r_a108f2dc2ddfff8c0010640c253707680"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a108f2dc2ddfff8c0010640c253707680">shownListed</a> (const QString &amp;path)</td></tr>
+<tr class="memdesc:a108f2dc2ddfff8c0010640c253707680"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shown model listed <code class="param">path:</code> watch it, list it in a model being built too, and filter again once the listings a swap did not wait for are done.  <br /></td></tr>
+<tr class="memitem:a8e6aa32dc18334b18fcf796e2615c1d8" id="r_a8e6aa32dc18334b18fcf796e2615c1d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8e6aa32dc18334b18fcf796e2615c1d8">restoreCurrent</a> ()</td></tr>
+<tr class="memdesc:a8e6aa32dc18334b18fcf796e2615c1d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the entry a swap could not show current again, once it shows; an entry made current meanwhile, even one deselected since, ends the wait.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a6d27350c46f45bdf6d42bbd58a1a7495" id="r_a6d27350c46f45bdf6d42bbd58a1a7495"><td class="memItemLeft">QTreeView *&#160;</td><td class="memItemRight"><a class="el" href="#a6d27350c46f45bdf6d42bbd58a1a7495">m_view</a></td></tr>
 <tr class="memdesc:a6d27350c46f45bdf6d42bbd58a1a7495"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tree view this object drives; owned by the main window.  <br /></td></tr>
-<tr class="memitem:aae5d926bbe44b638e97316cc9e34182a" id="r_aae5d926bbe44b638e97316cc9e34182a"><td class="memItemLeft">QFileSystemModel&#160;</td><td class="memItemRight"><a class="el" href="#aae5d926bbe44b638e97316cc9e34182a">m_fs</a></td></tr>
-<tr class="memdesc:aae5d926bbe44b638e97316cc9e34182a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source model over the store directory, filtered to <span class="tt">*.gpg</span>; re-rooted by <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>.  <br /></td></tr>
+<tr class="memitem:a0b9b1f213c919a3377ed805240ee5cc7" id="r_a0b9b1f213c919a3377ed805240ee5cc7"><td class="memItemLeft">std::unique_ptr&lt; QFileSystemModel &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0b9b1f213c919a3377ed805240ee5cc7">m_fs</a></td></tr>
+<tr class="memdesc:a0b9b1f213c919a3377ed805240ee5cc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source model over the store directory, filtered to <span class="tt">*.gpg</span>; replaced by <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a> and <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>.  <br /></td></tr>
+<tr class="memitem:a7e27b94c34468ce3a812e4744ddf1ca8" id="r_a7e27b94c34468ce3a812e4744ddf1ca8"><td class="memItemLeft">std::unique_ptr&lt; QFileSystemModel &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7e27b94c34468ce3a812e4744ddf1ca8">m_retired</a></td></tr>
+<tr class="memdesc:a7e27b94c34468ce3a812e4744ddf1ca8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> replaced, kept until the next one: a caller still holding it reads stale rows instead of freed memory.  <br /></td></tr>
+<tr class="memitem:ade8a9974a2c9243adc663a7a9c554cac" id="r_ade8a9974a2c9243adc663a7a9c554cac"><td class="memItemLeft">std::unique_ptr&lt; QFileSystemModel &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ade8a9974a2c9243adc663a7a9c554cac">m_fresh</a></td></tr>
+<tr class="memdesc:ade8a9974a2c9243adc663a7a9c554cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> is building, until it is swapped in.  <br /></td></tr>
+<tr class="memitem:ab29c07061af971deb6d80a4feba6f4bd" id="r_ab29c07061af971deb6d80a4feba6f4bd"><td class="memItemLeft">QSet&lt; QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab29c07061af971deb6d80a4feba6f4bd">m_freshPending</a></td></tr>
+<tr class="memdesc:ab29c07061af971deb6d80a4feba6f4bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Folders m_fresh still has to list before the swap.  <br /></td></tr>
+<tr class="memitem:ae62fb47aa88c7542a9dbf7f8ca7f638b" id="r_ae62fb47aa88c7542a9dbf7f8ca7f638b"><td class="memItemLeft">QSet&lt; QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae62fb47aa88c7542a9dbf7f8ca7f638b">m_stillListing</a></td></tr>
+<tr class="memdesc:ae62fb47aa88c7542a9dbf7f8ca7f638b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Folders still being listed when m_fresh was swapped in.  <br /></td></tr>
+<tr class="memitem:a27d05c58ee7f53aeb2355df8a82fc805" id="r_a27d05c58ee7f53aeb2355df8a82fc805"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a27d05c58ee7f53aeb2355df8a82fc805">m_restoreCurrent</a></td></tr>
+<tr class="memdesc:a27d05c58ee7f53aeb2355df8a82fc805"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current entry a swap could not show yet.  <br /></td></tr>
+<tr class="memitem:ad2bc7c619184cf5fe38b16509995ea81" id="r_ad2bc7c619184cf5fe38b16509995ea81"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad2bc7c619184cf5fe38b16509995ea81">m_reloadAgain</a> = false</td></tr>
+<tr class="memdesc:ad2bc7c619184cf5fe38b16509995ea81"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> came while m_fresh was built: run one after it.  <br /></td></tr>
+<tr class="memitem:a3708360eb4caa9aca79b7763a1d24b82" id="r_a3708360eb4caa9aca79b7763a1d24b82"><td class="memItemLeft">QTimer&#160;</td><td class="memItemRight"><a class="el" href="#a3708360eb4caa9aca79b7763a1d24b82">m_freshDeadline</a></td></tr>
+<tr class="memdesc:a3708360eb4caa9aca79b7763a1d24b82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends the wait for m_fresh: it is swapped in as it is.  <br /></td></tr>
+<tr class="memitem:afeffc6901c67ba321c294268286f789e" id="r_afeffc6901c67ba321c294268286f789e"><td class="memItemLeft">QFileSystemWatcher&#160;</td><td class="memItemRight"><a class="el" href="#afeffc6901c67ba321c294268286f789e">m_watcher</a></td></tr>
+<tr class="memdesc:afeffc6901c67ba321c294268286f789e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The folders the shown model has listed; <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> lists all of them again.  <br /></td></tr>
+<tr class="memitem:acdf66026a90390303201bc98ed4b1447" id="r_acdf66026a90390303201bc98ed4b1447"><td class="memItemLeft">QTimer&#160;</td><td class="memItemRight"><a class="el" href="#acdf66026a90390303201bc98ed4b1447">m_reloadTimer</a></td></tr>
+<tr class="memdesc:acdf66026a90390303201bc98ed4b1447"><td class="mdescLeft">&#160;</td><td class="mdescRight">Waits for the watched folders to be quiet, then <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>.  <br /></td></tr>
 <tr class="memitem:ab5f28d041e80d41330917468c30fdc56" id="r_ab5f28d041e80d41330917468c30fdc56"><td class="memItemLeft"><a class="el" href="class_store_model.html">StoreModel</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab5f28d041e80d41330917468c30fdc56">m_proxy</a></td></tr>
 <tr class="memdesc:ab5f28d041e80d41330917468c30fdc56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Proxy the view shows: hides <span class="tt">.git</span>, strips <span class="tt">.gpg</span>, applies the search filter and handles drag and drop.  <br /></td></tr>
 <tr class="memitem:a015b7288cf004733d1a55f6de6ffe054" id="r_a015b7288cf004733d1a55f6de6ffe054"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a015b7288cf004733d1a55f6de6ffe054">m_store</a></td></tr>
 <tr class="memdesc:a015b7288cf004733d1a55f6de6ffe054"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absolute store directory last passed to <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:a19eec877738b53245e38c29cee10e63b" id="r_a19eec877738b53245e38c29cee10e63b"><td class="memItemLeft">class&#160;</td><td class="memItemRight"><a class="el" href="#a19eec877738b53245e38c29cee10e63b">tst_storetree</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The password store as shown in the tree: the QFileSystemModel, the <a class="el" href="class_store_model.html" title="QSortFilterProxyModel for filtering and displaying password store.">StoreModel</a> proxy on top of it and the QTreeView they drive, with the path questions the main window keeps asking. </p>
-<p>Owns the two models. <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a> is the one place that re-roots the file system model, the proxy and the view together (this sequence used to be spelled out five times); <a class="el" href="#a0af4ab5f8c00e1188af669b8aea1ab47" title="The folder an index stands for.">dirFor()</a>/fileFor() are the two path mappings that were duplicated across <a class="el" href="class_main_window.html" title="Main application window orchestrating UI, user interactions, and external process handlers.">MainWindow</a> and <a class="el" href="class_util.html" title="Static helpers that have no better home: setting up the process and the Git environment the way pass ...">Util</a>. </p>
+<p>Owns the two models. <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a> is the one place that re-roots the file system model, the proxy and the view together (this sequence used to be spelled out five times); <a class="el" href="#a0af4ab5f8c00e1188af669b8aea1ab47" title="The folder an index stands for.">dirFor()</a>/fileFor() are the two path mappings that were duplicated across <a class="el" href="class_main_window.html" title="Main application window orchestrating UI, user interactions, and external process handlers.">MainWindow</a> and <a class="el" href="class_util.html" title="Static helpers that have no better home: setting up the process and the Git environment the way pass ...">Util</a>.</p>
+<p>The file system model does not watch the store itself: when files in a folder it lists change, Qt finds each changed row by a linear search, so a pulled commit that rewrote N entries of one folder froze the window for on the order of N² comparisons (half a minute for 20000). <a class="el" href="class_store_tree.html" title="The password store as shown in the tree: the QFileSystemModel, the StoreModel proxy on top of it and ...">StoreTree</a> watches the folders the model has listed instead and, once they have been quiet for a moment, builds a fresh model (<a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>), which costs time linear in what it lists. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00033">33</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00046">46</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9be3c4a12104973c27e721e08564f6eb" name="a9be3c4a12104973c27e721e08564f6eb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9be3c4a12104973c27e721e08564f6eb">&#9670;&#160;</a></span>StoreTree()</h2>
@@ -220,12 +267,12 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00014">14</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00016">16</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
 <div id="dynsection-2-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a9be3c4a12104973c27e721e08564f6eb_cgraph.svg" width="332" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a9be3c4a12104973c27e721e08564f6eb_cgraph.svg" width="100%" height="566"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
@@ -269,7 +316,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Folder path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00071">71</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00294">294</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -281,6 +328,51 @@ Private Attributes</h2></td></tr>
 </div>
 <div id="dynsection-5-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_af4af91d99f47811cd66ad9a61df2f95b_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad9e7bd3f2ed64547882cbec40acd4420" name="ad9e7bd3f2ed64547882cbec40acd4420"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9e7bd3f2ed64547882cbec40acd4420">&#9670;&#160;</a></span>currentEntryLost</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::currentEntryLost </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again once it shows. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Absolute path the current entry had. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
+</div>
+<div id="dynsection-6-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ad9e7bd3f2ed64547882cbec40acd4420_cgraph.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
+</div>
+<div id="dynsection-7-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ad9e7bd3f2ed64547882cbec40acd4420_icgraph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -317,11 +409,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Entry name or path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00088">88</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00312">312</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a62c3481cf1a8554c312594e67be27d95_cgraph.svg" width="536" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -353,7 +445,46 @@ Private Attributes</h2></td></tr>
 <p>The view's current index. </p>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index, possibly invalid. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00105">105</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00329">329</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a81c25204e753e2bfd4baf4122282246d" name="a81c25204e753e2bfd4baf4122282246d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81c25204e753e2bfd4baf4122282246d">&#9670;&#160;</a></span>directoryLoaded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::directoryLoaded </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The file system model the view shows finished listing a folder; also once for the store root after <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> swapped models. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Absolute folder path. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
+</div>
+<div id="dynsection-9-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a81c25204e753e2bfd4baf4122282246d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -394,11 +525,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Folder path ending in the native separator (see forPass). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00055">55</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00278">278</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a0af4ab5f8c00e1188af669b8aea1ab47_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -441,17 +572,17 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Entry name or path, empty when <code class="param">index</code> is not a file. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00075">75</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00298">298</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary">
 </div>
-<div id="dynsection-8-content" class="dyncontent hidden">
+<div id="dynsection-11-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a70b4b23a457f2b396a91433aaf9b9437_cgraph.svg" width="328" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary">
+<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary">
 </div>
-<div id="dynsection-9-content" class="dyncontent hidden">
+<div id="dynsection-12-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a70b4b23a457f2b396a91433aaf9b9437_icgraph.svg" width="348" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -489,11 +620,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>QFileInfo of the underlying path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00092">92</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-10-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00316">316</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-13-summary" class="dynsummary">
 </div>
-<div id="dynsection-10-content" class="dyncontent hidden">
+<div id="dynsection-13-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a11258ee615d83fdeee5a23685c407227_icgraph.svg" width="100%" height="473"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -521,14 +652,14 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="section return"><dt>Returns</dt><dd>The file system model under the proxy. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The file system model under the proxy; <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> replaces it. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00134">134</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
-<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00156">156</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary">
 </div>
-<div id="dynsection-11-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ab7f72371892ef32cf421282ad7b885f6_icgraph.svg" width="100%" height="485"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-14-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ab7f72371892ef32cf421282ad7b885f6_icgraph.svg" width="100%" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -565,12 +696,54 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00096">96</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00320">320</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-15-summary" class="dynsummary">
 </div>
-<div id="dynsection-12-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ad5caeb51eea88edf2233336ca8b59ea0_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-15-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ad5caeb51eea88edf2233336ca8b59ea0_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="acde0f437ed625c18a43c284b562c1d02" name="acde0f437ed625c18a43c284b562c1d02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acde0f437ed625c18a43c284b562c1d02">&#9670;&#160;</a></span>makeModel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto StoreTree::makeModel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> -&gt; std::unique_ptr&lt; QFileSystemModel &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A file system model as the tree uses it: <span class="tt">*.gpg</span> only, and not watching (see the class description). </p>
+<dl class="section return"><dt>Returns</dt><dd>The new model, not rooted yet. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00051">51</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary">
+</div>
+<div id="dynsection-16-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_acde0f437ed625c18a43c284b562c1d02_cgraph.svg" width="100%" height="566"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
+</div>
+<div id="dynsection-17-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_acde0f437ed625c18a43c284b562c1d02_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -599,12 +772,80 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>The proxy the view shows. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00132">132</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
-<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-13-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00154">154</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary">
 </div>
-<div id="dynsection-13-content" class="dyncontent hidden">
+<div id="dynsection-18-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ae66c7d3a2c5f172035cdeb1808ce7593_icgraph.svg" width="100%" height="495"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="acfad6eb534eb0d38decff720e83fdef6" name="acfad6eb534eb0d38decff720e83fdef6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfad6eb534eb0d38decff720e83fdef6">&#9670;&#160;</a></span>reload()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::reload </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>List the store again in a fresh file system model and swap it in once the store root and every folder listed before (expanded or not, so a search still sees inside it) are listed again, keeping the expanded folders, the current entry and the scroll position. Runs by itself a moment after a listed folder changed. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00132">132</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
+</div>
+<div id="dynsection-19-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_acfad6eb534eb0d38decff720e83fdef6_cgraph.svg" width="100%" height="566"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8e6aa32dc18334b18fcf796e2615c1d8" name="a8e6aa32dc18334b18fcf796e2615c1d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e6aa32dc18334b18fcf796e2615c1d8">&#9670;&#160;</a></span>restoreCurrent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::restoreCurrent </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make the entry a swap could not show current again, once it shows; an entry made current meanwhile, even one deselected since, ends the wait. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00113">113</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary">
+</div>
+<div id="dynsection-20-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a8e6aa32dc18334b18fcf796e2615c1d8_cgraph.svg" width="390" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary">
+</div>
+<div id="dynsection-21-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a8e6aa32dc18334b18fcf796e2615c1d8_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -635,11 +876,11 @@ Private Attributes</h2></td></tr>
 <p>The proxy's root index for the current store. </p>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index of the store root. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00101">101</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00325">325</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-22-summary" class="dynsummary">
 </div>
-<div id="dynsection-14-content" class="dyncontent hidden">
+<div id="dynsection-22-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a1e44af30d459550e26502c6733705e9d_icgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -668,17 +909,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00049">49</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00271">271</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-23-summary" class="dynsummary">
 </div>
-<div id="dynsection-15-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a7c5e7b2806ebe8314f0ec7a72bd8a256_cgraph.svg" width="388" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-23-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a7c5e7b2806ebe8314f0ec7a72bd8a256_cgraph.svg" width="582" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary">
+<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-24-summary" class="dynsummary">
 </div>
-<div id="dynsection-16-content" class="dyncontent hidden">
+<div id="dynsection-24-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a7c5e7b2806ebe8314f0ec7a72bd8a256_icgraph.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -707,17 +948,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00047">47</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00269">269</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-25-summary" class="dynsummary">
 </div>
-<div id="dynsection-17-content" class="dyncontent hidden">
+<div id="dynsection-25-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aecea7d8a011161850841f9e3e3a36bee_cgraph.svg" width="351" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-18-summary" class="dynsummary">
+<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-26-summary" class="dynsummary">
 </div>
-<div id="dynsection-18-content" class="dyncontent hidden">
+<div id="dynsection-26-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aecea7d8a011161850841f9e3e3a36bee_icgraph.svg" width="100%" height="404"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -746,18 +987,100 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00026">26</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
-<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00237">237</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-27-summary" class="dynsummary">
 </div>
-<div id="dynsection-19-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aae9afb31b40b43ba2dcbc006f9e8e8bb_cgraph.svg" width="426" height="143"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-27-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aae9afb31b40b43ba2dcbc006f9e8e8bb_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-20-summary" class="dynsummary">
+<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary">
 </div>
-<div id="dynsection-20-content" class="dyncontent hidden">
+<div id="dynsection-28-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aae9afb31b40b43ba2dcbc006f9e8e8bb_icgraph.svg" width="100%" height="469"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad5614f60f33ac1a89e1f94bf52c09b13" name="ad5614f60f33ac1a89e1f94bf52c09b13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5614f60f33ac1a89e1f94bf52c09b13">&#9670;&#160;</a></span>setUpColumns()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::setUpColumns </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hide the size, type and date columns and sort by name, once a source model is attached. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00072">72</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-29-summary" class="dynsummary">
+</div>
+<div id="dynsection-29-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ad5614f60f33ac1a89e1f94bf52c09b13_icgraph.svg" width="100%" height="546"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a108f2dc2ddfff8c0010640c253707680" name="a108f2dc2ddfff8c0010640c253707680"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a108f2dc2ddfff8c0010640c253707680">&#9670;&#160;</a></span>shownListed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::shownListed </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The shown model listed <code class="param">path:</code> watch it, list it in a model being built too, and filter again once the listings a swap did not wait for are done. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Absolute folder path. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00090">90</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary">
+</div>
+<div id="dynsection-30-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a108f2dc2ddfff8c0010640c253707680_cgraph.svg" width="620" height="195"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-31-summary" class="dynsummary">
+</div>
+<div id="dynsection-31-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a108f2dc2ddfff8c0010640c253707680_icgraph.svg" width="100%" height="546"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -786,7 +1109,48 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>The store directory set with <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00130">130</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00152">152</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="a257949e8588be4692744e1a98630cc04" name="a257949e8588be4692744e1a98630cc04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a257949e8588be4692744e1a98630cc04">&#9670;&#160;</a></span>swapInFresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void StoreTree::swapInFresh </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Swap in the model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> built, restoring the view. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00163">163</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary">
+</div>
+<div id="dynsection-32-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a257949e8588be4692744e1a98630cc04_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-33-summary" class="dynsummary">
+</div>
+<div id="dynsection-33-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_a257949e8588be4692744e1a98630cc04_icgraph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -814,19 +1178,18 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>The tree view. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00136">136</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
-<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-21-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00158">158</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-34-summary" class="dynsummary">
 </div>
-<div id="dynsection-21-content" class="dyncontent hidden">
+<div id="dynsection-34-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_aa93e44448a60d9e87d003529b5364ce1_icgraph.svg" width="100%" height="404"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="aae5d926bbe44b638e97316cc9e34182a" name="aae5d926bbe44b638e97316cc9e34182a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae5d926bbe44b638e97316cc9e34182a">&#9670;&#160;</a></span>m_fs</h2>
+<a id="ac2e89d4ed3c49669aa33458a2d525644" name="ac2e89d4ed3c49669aa33458a2d525644"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2e89d4ed3c49669aa33458a2d525644">&#9670;&#160;</a></span>watchDir()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -835,7 +1198,10 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QFileSystemModel StoreTree::m_fs</td>
+          <td class="memname">void StoreTree::watchDir </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -845,9 +1211,151 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Source model over the store directory, filtered to <span class="tt">*.gpg</span>; re-rooted by <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>. </p>
+<p>Watch <code class="param">dir</code> from now on, as the shown model has listed it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dir</td><td>Absolute folder path. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00145">145</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00083">83</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-35-summary" class="dynsummary">
+</div>
+<div id="dynsection-35-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_tree_ac2e89d4ed3c49669aa33458a2d525644_icgraph.svg" width="100%" height="532"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a19eec877738b53245e38c29cee10e63b" name="a19eec877738b53245e38c29cee10e63b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19eec877738b53245e38c29cee10e63b">&#9670;&#160;</a></span>tst_storetree</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class tst_storetree</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00179">179</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ade8a9974a2c9243adc663a7a9c554cac" name="ade8a9974a2c9243adc663a7a9c554cac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade8a9974a2c9243adc663a7a9c554cac">&#9670;&#160;</a></span>m_fresh</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;QFileSystemModel&gt; StoreTree::m_fresh</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> is building, until it is swapped in. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00228">228</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="a3708360eb4caa9aca79b7763a1d24b82" name="a3708360eb4caa9aca79b7763a1d24b82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3708360eb4caa9aca79b7763a1d24b82">&#9670;&#160;</a></span>m_freshDeadline</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QTimer StoreTree::m_freshDeadline</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ends the wait for m_fresh: it is swapped in as it is. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00238">238</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="ab29c07061af971deb6d80a4feba6f4bd" name="ab29c07061af971deb6d80a4feba6f4bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab29c07061af971deb6d80a4feba6f4bd">&#9670;&#160;</a></span>m_freshPending</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QSet&lt;QString&gt; StoreTree::m_freshPending</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Folders m_fresh still has to list before the swap. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00230">230</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="a0b9b1f213c919a3377ed805240ee5cc7" name="a0b9b1f213c919a3377ed805240ee5cc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b9b1f213c919a3377ed805240ee5cc7">&#9670;&#160;</a></span>m_fs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;QFileSystemModel&gt; StoreTree::m_fs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Source model over the store directory, filtered to <span class="tt">*.gpg</span>; replaced by <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a> and <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00221">221</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -873,7 +1381,137 @@ Private Attributes</h2></td></tr>
 
 <p>Proxy the view shows: hides <span class="tt">.git</span>, strips <span class="tt">.gpg</span>, applies the search filter and handles drag and drop. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00150">150</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00250">250</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="ad2bc7c619184cf5fe38b16509995ea81" name="ad2bc7c619184cf5fe38b16509995ea81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2bc7c619184cf5fe38b16509995ea81">&#9670;&#160;</a></span>m_reloadAgain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool StoreTree::m_reloadAgain = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> came while m_fresh was built: run one after it. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00236">236</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="acdf66026a90390303201bc98ed4b1447" name="acdf66026a90390303201bc98ed4b1447"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdf66026a90390303201bc98ed4b1447">&#9670;&#160;</a></span>m_reloadTimer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QTimer StoreTree::m_reloadTimer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Waits for the watched folders to be quiet, then <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00245">245</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="a27d05c58ee7f53aeb2355df8a82fc805" name="a27d05c58ee7f53aeb2355df8a82fc805"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27d05c58ee7f53aeb2355df8a82fc805">&#9670;&#160;</a></span>m_restoreCurrent</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString StoreTree::m_restoreCurrent</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The current entry a swap could not show yet. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00234">234</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="a7e27b94c34468ce3a812e4744ddf1ca8" name="a7e27b94c34468ce3a812e4744ddf1ca8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e27b94c34468ce3a812e4744ddf1ca8">&#9670;&#160;</a></span>m_retired</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt;QFileSystemModel&gt; StoreTree::m_retired</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> replaced, kept until the next one: a caller still holding it reads stale rows instead of freed memory. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00226">226</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="ae62fb47aa88c7542a9dbf7f8ca7f638b" name="ae62fb47aa88c7542a9dbf7f8ca7f638b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae62fb47aa88c7542a9dbf7f8ca7f638b">&#9670;&#160;</a></span>m_stillListing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QSet&lt;QString&gt; StoreTree::m_stillListing</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Folders still being listed when m_fresh was swapped in. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00232">232</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -899,7 +1537,7 @@ Private Attributes</h2></td></tr>
 
 <p>Absolute store directory last passed to <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00152">152</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00252">252</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -925,7 +1563,33 @@ Private Attributes</h2></td></tr>
 
 <p>The tree view this object drives; owned by the main window. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00140">140</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00216">216</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+
+</div>
+</div>
+<a id="afeffc6901c67ba321c294268286f789e" name="afeffc6901c67ba321c294268286f789e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeffc6901c67ba321c294268286f789e">&#9670;&#160;</a></span>m_watcher</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QFileSystemWatcher StoreTree::m_watcher</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The folders the shown model has listed; <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> lists all of them again. </p>
+
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00243">243</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>

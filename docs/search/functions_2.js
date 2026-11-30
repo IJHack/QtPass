@@ -68,10 +68,11 @@ var searchData=
   ['criticalmessage_65',['criticalMessage',['../class_config_dialog.html#aa8acc8fb6a7213f68c4dbe9dac733a6f',1,'ConfigDialog']]],
   ['currentdir_66',['currentDir',['../class_store_tree.html#af4af91d99f47811cd66ad9a61df2f95b',1,'StoreTree']]],
   ['currententry_67',['currentEntry',['../class_config_dialog.html#a9838b375aed57fa4a92e7670fac90f27',1,'ConfigDialog']]],
-  ['currentfile_68',['currentFile',['../class_store_tree.html#a62c3481cf1a8554c312594e67be27d95',1,'StoreTree']]],
-  ['currentindex_69',['currentIndex',['../class_store_tree.html#a2fd943329edb11eece8793a8dccff73b',1,'StoreTree']]],
-  ['currentotpcode_70',['currentOtpCode',['../class_password_display_panel.html#ae6264ba408c200444310515749c279b1',1,'PasswordDisplayPanel']]],
-  ['currentunixtime_71',['currentUnixTime',['../class_totp.html#a84866e76305152267035b917e7d84bdb',1,'Totp']]],
-  ['cutselection_72',['cutSelection',['../class_secret_line_edit.html#a3707e8c2e63b6d31f2400e7a04ecef1a',1,'SecretLineEdit']]],
-  ['cycletemplate_73',['cycleTemplate',['../class_password_dialog.html#a3be525fe15b6af1939dad714e3244733',1,'PasswordDialog']]]
+  ['currententrylost_68',['currentEntryLost',['../class_store_tree.html#ad9e7bd3f2ed64547882cbec40acd4420',1,'StoreTree']]],
+  ['currentfile_69',['currentFile',['../class_store_tree.html#a62c3481cf1a8554c312594e67be27d95',1,'StoreTree']]],
+  ['currentindex_70',['currentIndex',['../class_store_tree.html#a2fd943329edb11eece8793a8dccff73b',1,'StoreTree']]],
+  ['currentotpcode_71',['currentOtpCode',['../class_password_display_panel.html#ae6264ba408c200444310515749c279b1',1,'PasswordDisplayPanel']]],
+  ['currentunixtime_72',['currentUnixTime',['../class_totp.html#a84866e76305152267035b917e7d84bdb',1,'Totp']]],
+  ['cutselection_73',['cutSelection',['../class_secret_line_edit.html#a3707e8c2e63b6d31f2400e7a04ecef1a',1,'SecretLineEdit']]],
+  ['cycletemplate_74',['cycleTemplate',['../class_password_dialog.html#a3be525fe15b6af1939dad714e3244733',1,'PasswordDialog']]]
 ];

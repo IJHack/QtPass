@@ -1,5 +1,9 @@
 <map id="StoreTree::setFilter" name="StoreTree::setFilter">
-<area shape="rect" id="Node000001" title="Filter the visible entries." alt="" coords="5,5,149,33"/>
-<area shape="rect" id="Node000002" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="197,5,382,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,17,184,19,178,19,149,22"/>
+<area shape="rect" id="Node000001" title="Filter the visible entries." alt="" coords="5,32,149,60"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows; an entry made current meanwhile,..." alt="" coords="197,5,382,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,34,184,32,179,33,150,39"/>
+<area shape="rect" id="Node000004" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="197,57,382,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,52,184,58,178,58,149,57"/>
+<area shape="rect" id="Node000003" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it." alt="" coords="430,5,576,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,17,417,19,411,19,382,22"/>
 </map>

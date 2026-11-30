@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 23:26:05</td>
+            <td class="headerValue">2026-11-30 08:02:48</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">97.4&nbsp;%</td>
@@ -101,8 +101,8 @@
 <span id="L28"><span class="lineNum">      28</span>              : QtPassSettings *QtPassSettings::m_instance = nullptr;</span>
 <span id="L29"><span class="lineNum">      29</span>              : // Portable mode: a qtpass.ini next to the executable wins over the platform</span>
 <span id="L30"><span class="lineNum">      30</span>              : // settings store.</span>
-<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">       16300 : auto QtPassSettings::getInstance() -&gt; QtPassSettings * {</span></span>
-<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">       16300 :   if (!QtPassSettings::initialized) {</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">       16304 : auto QtPassSettings::getInstance() -&gt; QtPassSettings * {</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">       16304 :   if (!QtPassSettings::initialized) {</span></span>
 <span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">          15 :     QString portable_ini = QCoreApplication::applicationDirPath() +</span></span>
 <span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">          15 :                            QDir::separator() + &quot;qtpass.ini&quot;;</span></span>
 <span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          15 :     if (QFile(portable_ini).exists()) {</span></span>
@@ -114,17 +114,17 @@
 <span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">          15 :     initialized = true;</span></span>
 <span id="L42"><span class="lineNum">      42</span>              :   }</span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">       16300 :   return m_instance;</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">       16304 :   return m_instance;</span></span>
 <span id="L45"><span class="lineNum">      45</span>              : }</span>
 <span id="L46"><span class="lineNum">      46</span>              : </span>
-<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">        3831 : auto QtPassSettings::load() -&gt; AppSettings {</span></span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">        3831 :   AppSettings s = SettingsSerializer::load(*getInstance());</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">        3831 :   if (!s.passStore.isEmpty()) {</span></span>
-<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">        6442 :     s.passStore = QDir::cleanPath(QDir(s.passStore).absolutePath());</span></span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">        3221 :     if (!s.passStore.endsWith('/'))</span></span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">        3183 :       s.passStore += '/';</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">        3836 : auto QtPassSettings::load() -&gt; AppSettings {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">        3836 :   AppSettings s = SettingsSerializer::load(*getInstance());</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">        3836 :   if (!s.passStore.isEmpty()) {</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">        6452 :     s.passStore = QDir::cleanPath(QDir(s.passStore).absolutePath());</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">        3226 :     if (!s.passStore.endsWith('/'))</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">        3188 :       s.passStore += '/';</span></span>
 <span id="L53"><span class="lineNum">      53</span>              :   }</span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">        3831 :   return s;</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">        3836 :   return s;</span></span>
 <span id="L55"><span class="lineNum">      55</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L56"><span class="lineNum">      56</span>              : </span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          46 : auto QtPassSettings::activeProfileFlag(std::optional&lt;bool&gt; Profile::*flag)</span></span>
@@ -186,17 +186,17 @@
 <span id="L113"><span class="lineNum">     113</span>              : </span>
 <span id="L114"><span class="lineNum">     114</span>              : } // namespace</span>
 <span id="L115"><span class="lineNum">     115</span>              : </span>
-<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          49 : void QtPassSettings::takeProfileOfStore(AppSettings &amp;settings,</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          48 : void QtPassSettings::takeProfileOfStore(AppSettings &amp;settings,</span></span>
 <span id="L117"><span class="lineNum">     117</span>              :                                         const Profiles &amp;profiles) {</span>
-<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          49 :   if (settings.passStore.isEmpty()) {</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          48 :   if (settings.passStore.isEmpty()) {</span></span>
 <span id="L119"><span class="lineNum">     119</span> <span class="tlaUNC">           0 :     return;</span></span>
 <span id="L120"><span class="lineNum">     120</span>              :   }</span>
 <span id="L121"><span class="lineNum">     121</span>              :   // Several profiles can share a folder. The active one wins when it is</span>
 <span id="L122"><span class="lineNum">     122</span>              :   // among them (an OK that changed nothing changes nothing); else one with</span>
 <span id="L123"><span class="lineNum">     123</span>              :   // a signing key wins over one without, so a typed folder never opens</span>
 <span id="L124"><span class="lineNum">     124</span>              :   // unsigned while a signed profile claims it; else the first by name.</span>
-<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          49 :   QString exact;</span></span>
-<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          81 :   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">          48 :   QString exact;</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">          80 :   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {</span></span>
 <span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          34 :     if (i.key().isEmpty() || i.value().path.isEmpty()) {</span></span>
 <span id="L128"><span class="lineNum">     128</span> <span class="tlaUNC">           0 :       continue;</span></span>
 <span id="L129"><span class="lineNum">     129</span>              :     }</span>
@@ -211,29 +211,29 @@
 <span id="L138"><span class="lineNum">     138</span>              :       }</span>
 <span id="L139"><span class="lineNum">     139</span>              :     }</span>
 <span id="L140"><span class="lineNum">     140</span>              :   }</span>
-<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          49 :   if (!exact.isEmpty()) {</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          48 :   if (!exact.isEmpty()) {</span></span>
 <span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">           9 :     settings.activeProfile = exact;</span></span>
 <span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">          18 :     settings.passSigningKey = profiles.value(exact).signingKey;</span></span>
 <span id="L144"><span class="lineNum">     144</span>              :   }</span>
 <span id="L145"><span class="lineNum">     145</span>              : }</span>
 <span id="L146"><span class="lineNum">     146</span>              : </span>
-<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">         785 : auto QtPassSettings::loadEffective() -&gt; AppSettings {</span></span>
-<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         785 :   AppSettings s = load();</span></span>
-<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">         785 :   const Profiles profiles = getProfiles();</span></span>
-<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         785 :   const auto active = profiles.constFind(s.activeProfile);</span></span>
-<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         814 :   if (!s.activeProfile.isEmpty() &amp;&amp; active != profiles.constEnd()) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">         787 : auto QtPassSettings::loadEffective() -&gt; AppSettings {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">         787 :   AppSettings s = load();</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">         787 :   const Profiles profiles = getProfiles();</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         787 :   const auto active = profiles.constFind(s.activeProfile);</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         816 :   if (!s.activeProfile.isEmpty() &amp;&amp; active != profiles.constEnd()) {</span></span>
 <span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          29 :     s.useGit = active-&gt;useGit.value_or(s.useGit);</span></span>
 <span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          29 :     s.autoPush = active-&gt;autoPush.value_or(s.autoPush);</span></span>
 <span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          29 :     s.autoPull = active-&gt;autoPull.value_or(s.autoPull);</span></span>
 <span id="L155"><span class="lineNum">     155</span>              :   }</span>
-<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         785 :   return s;</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">         787 :   return s;</span></span>
 <span id="L157"><span class="lineNum">     157</span> <span class="tlaUNC">           0 : }</span></span>
 <span id="L158"><span class="lineNum">     158</span>              : </span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        1050 : void QtPassSettings::save(const AppSettings &amp;settings) {</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        1050 :   SettingsSerializer::save(*getInstance(), settings);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        1051 : void QtPassSettings::save(const AppSettings &amp;settings) {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        1051 :   SettingsSerializer::save(*getInstance(), settings);</span></span>
 <span id="L161"><span class="lineNum">     161</span>              :   // The &quot;use pass&quot; mode may have changed; rebuild the backend on next use.</span>
-<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        1050 :   PassBackendFactory::invalidate();</span></span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1050 : }</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        1051 :   PassBackendFactory::invalidate();</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1051 : }</span></span>
 <span id="L164"><span class="lineNum">     164</span>              : </span>
 <span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          13 : auto QtPassSettings::getPasswordConfiguration() -&gt; PasswordConfiguration {</span></span>
 <span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          13 :   return SettingsSerializer::loadPasswordConfiguration(*getInstance());</span></span>
@@ -271,19 +271,19 @@
 <span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        1187 :   return profiles;</span></span>
 <span id="L199"><span class="lineNum">     199</span>              : }</span>
 <span id="L200"><span class="lineNum">     200</span>              : </span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">         118 : void QtPassSettings::setProfiles(const Profiles &amp;profiles) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">         117 : void QtPassSettings::setProfiles(const Profiles &amp;profiles) {</span></span>
 <span id="L202"><span class="lineNum">     202</span>              :   // &quot;profile&quot; is both the active-profile scalar (getProfile()) and the</span>
 <span id="L203"><span class="lineNum">     203</span>              :   // profile/&lt;name&gt;/ group; remove() wipes both, which would switch the active</span>
 <span id="L204"><span class="lineNum">     204</span>              :   // store on every save, so preserve the active name across the rewrite.</span>
 <span id="L205"><span class="lineNum">     205</span>              :   const QString activeProfile =</span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         118 :       getInstance()-&gt;value(SettingsConstants::profile).toString();</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         118 :   getInstance()-&gt;remove(SettingsConstants::profile);</span></span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">         118 :   if (!activeProfile.isEmpty()) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         117 :       getInstance()-&gt;value(SettingsConstants::profile).toString();</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">         117 :   getInstance()-&gt;remove(SettingsConstants::profile);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">         117 :   if (!activeProfile.isEmpty()) {</span></span>
 <span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">          51 :     getInstance()-&gt;setValue(SettingsConstants::profile, activeProfile);</span></span>
 <span id="L210"><span class="lineNum">     210</span>              :   }</span>
-<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         118 :   getInstance()-&gt;beginGroup(SettingsConstants::profile);</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         117 :   getInstance()-&gt;beginGroup(SettingsConstants::profile);</span></span>
 <span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         187 :   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         186 :   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {</span></span>
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">         138 :     getInstance()-&gt;setValue(i.key() + &quot;/path&quot;, i.value().path);</span></span>
 <span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         138 :     getInstance()-&gt;setValue(i.key() + &quot;/signingKey&quot;, i.value().signingKey);</span></span>
 <span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         138 :     getInstance()-&gt;setValue(i.key() + &quot;/useGit&quot;,</span></span>
@@ -294,59 +294,59 @@
 <span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         207 :                             Profile::flagToString(i.value().autoPull));</span></span>
 <span id="L222"><span class="lineNum">     222</span>              :   }</span>
 <span id="L223"><span class="lineNum">     223</span>              : </span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">         118 :   getInstance()-&gt;endGroup();</span></span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         118 : }</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">         117 :   getInstance()-&gt;endGroup();</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         117 : }</span></span>
 <span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         841 : auto QtPassSettings::getPass() -&gt; Pass * {</span></span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         841 :   return PassBackendFactory::getPass();</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         844 : auto QtPassSettings::getPass() -&gt; Pass * {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         844 :   return PassBackendFactory::getPass();</span></span>
 <span id="L229"><span class="lineNum">     229</span>              : }</span>
 <span id="L230"><span class="lineNum">     230</span>              : </span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         210 : auto QtPassSettings::getVersion(const QString &amp;defaultValue) -&gt; QString {</span></span>
-<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">         210 :   return getInstance()</span></span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">         420 :       -&gt;value(SettingsConstants::version, defaultValue)</span></span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">         420 :       .toString();</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         211 : auto QtPassSettings::getVersion(const QString &amp;defaultValue) -&gt; QString {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">         211 :   return getInstance()</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">         422 :       -&gt;value(SettingsConstants::version, defaultValue)</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">         422 :       .toString();</span></span>
 <span id="L235"><span class="lineNum">     235</span>              : }</span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         208 : void QtPassSettings::setVersion(const QString &amp;version) {</span></span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         208 :   getInstance()-&gt;setValue(SettingsConstants::version, version);</span></span>
-<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         208 : }</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         209 : void QtPassSettings::setVersion(const QString &amp;version) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         209 :   getInstance()-&gt;setValue(SettingsConstants::version, version);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">         209 : }</span></span>
 <span id="L239"><span class="lineNum">     239</span>              : </span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         217 : auto QtPassSettings::getGeometry(const QByteArray &amp;defaultValue) -&gt; QByteArray {</span></span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">         217 :   return getInstance()</span></span>
-<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         434 :       -&gt;value(SettingsConstants::geometry, defaultValue)</span></span>
-<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">         434 :       .toByteArray();</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         218 : auto QtPassSettings::getGeometry(const QByteArray &amp;defaultValue) -&gt; QByteArray {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">         218 :   return getInstance()</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         436 :       -&gt;value(SettingsConstants::geometry, defaultValue)</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">         436 :       .toByteArray();</span></span>
 <span id="L244"><span class="lineNum">     244</span>              : }</span>
-<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">         212 : void QtPassSettings::setGeometry(const QByteArray &amp;geometry) {</span></span>
-<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">         212 :   getInstance()-&gt;setValue(SettingsConstants::geometry, geometry);</span></span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">         212 : }</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">         213 : void QtPassSettings::setGeometry(const QByteArray &amp;geometry) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">         213 :   getInstance()-&gt;setValue(SettingsConstants::geometry, geometry);</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">         213 : }</span></span>
 <span id="L248"><span class="lineNum">     248</span>              : </span>
-<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">         215 : auto QtPassSettings::getSavestate(const QByteArray &amp;defaultValue)</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">         216 : auto QtPassSettings::getSavestate(const QByteArray &amp;defaultValue)</span></span>
 <span id="L250"><span class="lineNum">     250</span>              :     -&gt; QByteArray {</span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">         215 :   return getInstance()</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">         430 :       -&gt;value(SettingsConstants::savestate, defaultValue)</span></span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">         430 :       .toByteArray();</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">         216 :   return getInstance()</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">         432 :       -&gt;value(SettingsConstants::savestate, defaultValue)</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">         432 :       .toByteArray();</span></span>
 <span id="L254"><span class="lineNum">     254</span>              : }</span>
-<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         208 : void QtPassSettings::setSavestate(const QByteArray &amp;saveState) {</span></span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">         208 :   getInstance()-&gt;setValue(SettingsConstants::savestate, saveState);</span></span>
-<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">         208 : }</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         209 : void QtPassSettings::setSavestate(const QByteArray &amp;saveState) {</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">         209 :   getInstance()-&gt;setValue(SettingsConstants::savestate, saveState);</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">         209 : }</span></span>
 <span id="L258"><span class="lineNum">     258</span>              : </span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         192 : auto QtPassSettings::getDialogGeometry(const QString &amp;key,</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         191 : auto QtPassSettings::getDialogGeometry(const QString &amp;key,</span></span>
 <span id="L260"><span class="lineNum">     260</span>              :                                        const QByteArray &amp;defaultValue)</span>
 <span id="L261"><span class="lineNum">     261</span>              :     -&gt; QByteArray {</span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">         192 :   return getInstance()</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         576 :       -&gt;value(SettingsConstants::dialogGeometry + &quot;/&quot; + key, defaultValue)</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         384 :       .toByteArray();</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">         191 :   return getInstance()</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         573 :       -&gt;value(SettingsConstants::dialogGeometry + &quot;/&quot; + key, defaultValue)</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         382 :       .toByteArray();</span></span>
 <span id="L265"><span class="lineNum">     265</span>              : }</span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">          45 : void QtPassSettings::setDialogGeometry(const QString &amp;key,</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">          44 : void QtPassSettings::setDialogGeometry(const QString &amp;key,</span></span>
 <span id="L267"><span class="lineNum">     267</span>              :                                        const QByteArray &amp;geometry) {</span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">          90 :   getInstance()-&gt;setValue(SettingsConstants::dialogGeometry + &quot;/&quot; + key,</span></span>
-<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">          90 :                           geometry);</span></span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          45 : }</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">          88 :   getInstance()-&gt;setValue(SettingsConstants::dialogGeometry + &quot;/&quot; + key,</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">          88 :                           geometry);</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          44 : }</span></span>
 <span id="L271"><span class="lineNum">     271</span>              : </span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         164 : void QtPassSettings::setUsePass(const bool &amp;usePass) {</span></span>
-<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">         164 :   getInstance()-&gt;setValue(SettingsConstants::usePass, usePass);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         165 : void QtPassSettings::setUsePass(const bool &amp;usePass) {</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">         165 :   getInstance()-&gt;setValue(SettingsConstants::usePass, usePass);</span></span>
 <span id="L274"><span class="lineNum">     274</span>              :   // Backend selection changed: force re-selection on next getPass().</span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         164 :   PassBackendFactory::invalidate();</span></span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">         164 : }</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         165 :   PassBackendFactory::invalidate();</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">         165 : }</span></span>
 <span id="L277"><span class="lineNum">     277</span>              : </span>
 <span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">         246 : auto QtPassSettings::getAutoclearSeconds(const int &amp;defaultValue) -&gt; int {</span></span>
 <span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">         246 :   return getInstance()</span></span>
@@ -354,55 +354,55 @@
 <span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">         492 :       .toInt();</span></span>
 <span id="L282"><span class="lineNum">     282</span>              : }</span>
 <span id="L283"><span class="lineNum">     283</span>              : // Creates the directory if missing; the result always ends in a separator.</span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">         491 : auto QtPassSettings::getPassStore(const QString &amp;defaultValue) -&gt; QString {</span></span>
-<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">         491 :   QString returnValue = getInstance()</span></span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">         982 :                             -&gt;value(SettingsConstants::passStore, defaultValue)</span></span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">         491 :                             .toString();</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">         483 : auto QtPassSettings::getPassStore(const QString &amp;defaultValue) -&gt; QString {</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">         483 :   QString returnValue = getInstance()</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">         966 :                             -&gt;value(SettingsConstants::passStore, defaultValue)</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">         483 :                             .toString();</span></span>
 <span id="L288"><span class="lineNum">     288</span>              : </span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">         982 :   returnValue = QDir(returnValue).absolutePath();</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">         966 :   returnValue = QDir(returnValue).absolutePath();</span></span>
 <span id="L290"><span class="lineNum">     290</span>              : </span>
 <span id="L291"><span class="lineNum">     291</span>              :   // ensure directory exists if never used pass or misconfigured.</span>
 <span id="L292"><span class="lineNum">     292</span>              :   // otherwise process-&gt;setWorkingDirectory(passStore); will fail on execution.</span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         491 :   if (!QDir(returnValue).exists()) {</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         483 :   if (!QDir(returnValue).exists()) {</span></span>
 <span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           3 :     if (!Util::mkpathForStore(returnValue)) {</span></span>
 <span id="L295"><span class="lineNum">     295</span> <span class="tlaUNC">           0 :       qWarning() &lt;&lt; &quot;Failed to create password store directory:&quot; &lt;&lt; returnValue;</span></span>
 <span id="L296"><span class="lineNum">     296</span>              :     }</span>
 <span id="L297"><span class="lineNum">     297</span>              :   }</span>
 <span id="L298"><span class="lineNum">     298</span>              : </span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">         982 :   if (!returnValue.endsWith(&quot;/&quot;) &amp;&amp; !returnValue.endsWith(QDir::separator())) {</span></span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">         491 :     returnValue += QDir::separator();</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">         966 :   if (!returnValue.endsWith(&quot;/&quot;) &amp;&amp; !returnValue.endsWith(QDir::separator())) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">         483 :     returnValue += QDir::separator();</span></span>
 <span id="L301"><span class="lineNum">     301</span>              :   }</span>
 <span id="L302"><span class="lineNum">     302</span>              : </span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">         491 :   return returnValue;</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">         483 :   return returnValue;</span></span>
 <span id="L304"><span class="lineNum">     304</span>              : }</span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">         424 : void QtPassSettings::setPassStore(const QString &amp;passStore) {</span></span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         424 :   getInstance()-&gt;setValue(SettingsConstants::passStore, passStore);</span></span>
-<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">         424 : }</span></span>
-<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">         206 : void QtPassSettings::initExecutables() {</span></span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         206 :   AppSettings s = QtPassSettings::load();</span></span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">         206 :   if (s.passExecutable.isEmpty())</span></span>
-<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">         398 :     s.passExecutable = Util::findBinaryInPath(&quot;pass&quot;);</span></span>
-<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">         206 :   if (s.gitExecutable.isEmpty())</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">         426 : void QtPassSettings::setPassStore(const QString &amp;passStore) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         426 :   getInstance()-&gt;setValue(SettingsConstants::passStore, passStore);</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">         426 : }</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">         207 : void QtPassSettings::initExecutables() {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         207 :   AppSettings s = QtPassSettings::load();</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">         207 :   if (s.passExecutable.isEmpty())</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">         400 :     s.passExecutable = Util::findBinaryInPath(&quot;pass&quot;);</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">         207 :   if (s.gitExecutable.isEmpty())</span></span>
 <span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">          12 :     s.gitExecutable = Util::findBinaryInPath(&quot;git&quot;);</span></span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">         206 :   if (s.gpgExecutable.isEmpty()) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">         207 :   if (s.gpgExecutable.isEmpty()) {</span></span>
 <span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           4 :     s.gpgExecutable = Util::findBinaryInPath(&quot;gpg2&quot;);</span></span>
 <span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           2 :     if (s.gpgExecutable.isEmpty())</span></span>
 <span id="L317"><span class="lineNum">     317</span> <span class="tlaUNC">           0 :       s.gpgExecutable = Util::findBinaryInPath(&quot;gpg&quot;);</span></span>
 <span id="L318"><span class="lineNum">     318</span>              :   }</span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">         206 :   if (s.pwgenExecutable.isEmpty())</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         410 :     s.pwgenExecutable = Util::findBinaryInPath(&quot;pwgen&quot;);</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         206 :   QtPassSettings::save(s);</span></span>
-<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         206 : }</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">         207 :   if (s.pwgenExecutable.isEmpty())</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         412 :     s.pwgenExecutable = Util::findBinaryInPath(&quot;pwgen&quot;);</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         207 :   QtPassSettings::save(s);</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         207 : }</span></span>
 <span id="L323"><span class="lineNum">     323</span> <span class="tlaUNC">           0 : auto QtPassSettings::getPassExecutable(const QString &amp;defaultValue) -&gt; QString {</span></span>
 <span id="L324"><span class="lineNum">     324</span> <span class="tlaUNC">           0 :   return getInstance()</span></span>
 <span id="L325"><span class="lineNum">     325</span> <span class="tlaUNC">           0 :       -&gt;value(SettingsConstants::passExecutable, defaultValue)</span></span>
 <span id="L326"><span class="lineNum">     326</span> <span class="tlaUNC">           0 :       .toString();</span></span>
 <span id="L327"><span class="lineNum">     327</span>              : }</span>
 <span id="L328"><span class="lineNum">     328</span>              : </span>
-<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         153 : auto QtPassSettings::getProfile(const QString &amp;defaultValue) -&gt; QString {</span></span>
-<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">         153 :   return getInstance()</span></span>
-<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">         306 :       -&gt;value(SettingsConstants::profile, defaultValue)</span></span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         306 :       .toString();</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         152 : auto QtPassSettings::getProfile(const QString &amp;defaultValue) -&gt; QString {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">         152 :   return getInstance()</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">         304 :       -&gt;value(SettingsConstants::profile, defaultValue)</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         304 :       .toString();</span></span>
 <span id="L333"><span class="lineNum">     333</span>              : }</span>
 <span id="L334"><span class="lineNum">     334</span>              : // With a true default and nothing stored, a store with a .git dir means Git.</span>
 <span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          23 : auto QtPassSettings::isUseGit(const bool &amp;defaultValue) -&gt; bool {</span></span>
@@ -427,8 +427,8 @@
 <span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         416 :       .toBool();</span></span>
 <span id="L355"><span class="lineNum">     355</span>              : }</span>
 <span id="L356"><span class="lineNum">     356</span>              : </span>
-<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">         498 : auto QtPassSettings::isUseOtp(const bool &amp;defaultValue) -&gt; bool {</span></span>
-<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">         498 :   return getInstance()-&gt;value(SettingsConstants::useOtp, defaultValue).toBool();</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">         499 : auto QtPassSettings::isUseOtp(const bool &amp;defaultValue) -&gt; bool {</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">         499 :   return getInstance()-&gt;value(SettingsConstants::useOtp, defaultValue).toBool();</span></span>
 <span id="L359"><span class="lineNum">     359</span>              : }</span>
 <span id="L360"><span class="lineNum">     360</span>              : </span>
 <span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           1 : void QtPassSettings::setQrencodeExecutable(const QString &amp;qrencodeExecutable) {</span></span>
@@ -456,20 +456,20 @@
 <span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">          22 :       .toBool();</span></span>
 <span id="L384"><span class="lineNum">     384</span>              : }</span>
 <span id="L385"><span class="lineNum">     385</span>              : </span>
-<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">         501 : auto QtPassSettings::isShowProcessOutput(const bool &amp;defaultValue) -&gt; bool {</span></span>
-<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">         501 :   return getInstance()</span></span>
-<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">        1002 :       -&gt;value(SettingsConstants::showProcessOutput, defaultValue)</span></span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">        1002 :       .toBool();</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">         502 : auto QtPassSettings::isShowProcessOutput(const bool &amp;defaultValue) -&gt; bool {</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">         502 :   return getInstance()</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">        1004 :       -&gt;value(SettingsConstants::showProcessOutput, defaultValue)</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">        1004 :       .toBool();</span></span>
 <span id="L390"><span class="lineNum">     390</span>              : }</span>
-<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         462 : auto QtPassSettings::getRealPass() -&gt; RealPass * {</span></span>
-<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         462 :   return PassBackendFactory::getRealPass();</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         463 : auto QtPassSettings::getRealPass() -&gt; RealPass * {</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">         463 :   return PassBackendFactory::getRealPass();</span></span>
 <span id="L393"><span class="lineNum">     393</span>              : }</span>
-<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         656 : auto QtPassSettings::getImitatePass() -&gt; ImitatePass * {</span></span>
-<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         656 :   return PassBackendFactory::getImitatePass();</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         658 : auto QtPassSettings::getImitatePass() -&gt; ImitatePass * {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         658 :   return PassBackendFactory::getImitatePass();</span></span>
 <span id="L396"><span class="lineNum">     396</span>              : }</span>
 <span id="L397"><span class="lineNum">     397</span>              : </span>
-<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         213 : auto QtPassSettings::backendsIdle() -&gt; bool {</span></span>
-<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         213 :   return PassBackendFactory::isIdle();</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         217 : auto QtPassSettings::backendsIdle() -&gt; bool {</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         217 :   return PassBackendFactory::isIdle();</span></span>
 <span id="L400"><span class="lineNum">     400</span>              : }</span>
         </pre>
               </td>

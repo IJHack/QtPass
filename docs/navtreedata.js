@@ -70,10 +70,10 @@ var NAVTREEINDEX =
 "class_keygen_dialog.html#af674d915b30db393f7dd6c0824ef363d",
 "class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9",
 "class_qt_pass.html#a8f03731a98c5de1cc086c10479d63dbb",
-"class_store_tree.html#aae9afb31b40b43ba2dcbc006f9e8e8bb",
-"functions_func_i.html",
-"qtpasssettings_8cpp_source.html",
-"struct_rnp_crypto_1_1_key_info.html#a4385215e8fe04c72597970bd64b4c864"
+"class_store_tree.html#a7900b8e82db6a34d4720c58ffafbf240",
+"functions.html",
+"qpushbuttonasqrcode_8h.html",
+"struct_real_pass_1_1_insert_record.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

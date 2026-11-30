@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-29 23:26:05</td>
+            <td class="headerValue">2026-11-30 08:02:48</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -109,12 +109,12 @@
 <span id="L36"><span class="lineNum">      36</span>              :   // Read as it arrives, so what QProcess buffers stays small: stderr into</span>
 <span id="L37"><span class="lineNum">      37</span>              :   // the cap, stdout nobody asked for into nothing.</span>
 <span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">         526 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardError, this,</span></span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">        3046 :           [this]() { m_stderr.append(m_process.readAllStandardError()); });</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">        3548 :           [this]() { m_stderr.append(m_process.readAllStandardError()); });</span></span>
 <span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">         526 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardOutput, this, [this]() {</span></span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         162 :     if (m_discardStdout) {</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">         173 :     if (m_discardStdout) {</span></span>
 <span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">           4 :       m_process.readAllStandardOutput();</span></span>
 <span id="L43"><span class="lineNum">      43</span>              :     }</span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         162 :   });</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">         173 :   });</span></span>
 <span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         526 : }</span></span>
 <span id="L46"><span class="lineNum">      46</span>              : </span>
 <span id="L47"><span class="lineNum">      47</span>              : namespace {</span>
@@ -142,10 +142,10 @@
 <span id="L69"><span class="lineNum">      69</span>              : </span>
 <span id="L70"><span class="lineNum">      70</span>              : } // namespace</span>
 <span id="L71"><span class="lineNum">      71</span>              : </span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">      268733 : void Executor::CappedOutput::countStatus(const QByteArray &amp;line) {</span></span>
-<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">      268735 :   static const QByteArray prefix = QByteArrayLiteral(&quot;[GNUPG:] &quot;);</span></span>
-<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">      268733 :   if (!line.startsWith(prefix)) {</span></span>
-<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">      249380 :     return;</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">      268731 : void Executor::CappedOutput::countStatus(const QByteArray &amp;line) {</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">      268733 :   static const QByteArray prefix = QByteArrayLiteral(&quot;[GNUPG:] &quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">      268731 :   if (!line.startsWith(prefix)) {</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">      249378 :     return;</span></span>
 <span id="L76"><span class="lineNum">      76</span>              :   }</span>
 <span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">       19353 :   QByteArray keyword = line.mid(prefix.size());</span></span>
 <span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">       23536 :   keyword.truncate(keyword.indexOf(' ') &lt; 0 ? keyword.size()</span></span>
@@ -159,52 +159,52 @@
 <span id="L86"><span class="lineNum">      86</span>              :   }</span>
 <span id="L87"><span class="lineNum">      87</span>              : }</span>
 <span id="L88"><span class="lineNum">      88</span>              : </span>
-<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        5078 : void Executor::CappedOutput::append(const QByteArray &amp;chunk) {</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        5301 : void Executor::CappedOutput::append(const QByteArray &amp;chunk) {</span></span>
 <span id="L90"><span class="lineNum">      90</span>              :   // Status records, whole lines at a time, before the text is cut.</span>
 <span id="L91"><span class="lineNum">      91</span>              :   qsizetype start = 0;</span>
-<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      273811 :   for (qsizetype end = chunk.indexOf('\n'); end &gt;= 0;</span></span>
-<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">      268733 :        start = end + 1, end = chunk.indexOf('\n', start)) {</span></span>
-<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">      268733 :     if (!m_lineTooLong &amp;&amp;</span></span>
-<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">      268732 :         m_line.size() + (end - start) &lt;= kMaxStatusLineBytes) {</span></span>
-<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">      537462 :       m_line.append(chunk.constData() + start, end - start);</span></span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">      268731 :       countStatus(m_line);</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">      274032 :   for (qsizetype end = chunk.indexOf('\n'); end &gt;= 0;</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">      268731 :        start = end + 1, end = chunk.indexOf('\n', start)) {</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">      268731 :     if (!m_lineTooLong &amp;&amp;</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">      268730 :         m_line.size() + (end - start) &lt;= kMaxStatusLineBytes) {</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">      537458 :       m_line.append(chunk.constData() + start, end - start);</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">      268729 :       countStatus(m_line);</span></span>
 <span id="L98"><span class="lineNum">      98</span>              :     }</span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">      268733 :     m_line.clear();</span></span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">      268733 :     m_lineTooLong = false;</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">      268731 :     m_line.clear();</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">      268731 :     m_lineTooLong = false;</span></span>
 <span id="L101"><span class="lineNum">     101</span>              :   }</span>
-<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">        5078 :   if (!m_lineTooLong) {</span></span>
-<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        4999 :     if (m_line.size() + (chunk.size() - start) &gt; kMaxStatusLineBytes) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">        5301 :   if (!m_lineTooLong) {</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        5222 :     if (m_line.size() + (chunk.size() - start) &gt; kMaxStatusLineBytes) {</span></span>
 <span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">           2 :       m_line.clear();</span></span>
 <span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">           2 :       m_lineTooLong = true;</span></span>
 <span id="L106"><span class="lineNum">     106</span>              :     } else {</span>
-<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">        8782 :       m_line.append(chunk.constData() + start, chunk.size() - start);</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">        9227 :       m_line.append(chunk.constData() + start, chunk.size() - start);</span></span>
 <span id="L108"><span class="lineNum">     108</span>              :     }</span>
 <span id="L109"><span class="lineNum">     109</span>              :   }</span>
 <span id="L110"><span class="lineNum">     110</span>              : </span>
 <span id="L111"><span class="lineNum">     111</span>              :   constexpr qsizetype half = kMaxStderrBytes / 2;</span>
 <span id="L112"><span class="lineNum">     112</span>              :   qsizetype from = 0;</span>
-<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">        5078 :   if (m_head.size() &lt; half) {</span></span>
-<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">        2245 :     from = qMin(half - m_head.size(), chunk.size());</span></span>
-<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">        3284 :     m_head.append(chunk.constData(), from);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">        5301 :   if (m_head.size() &lt; half) {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">        2252 :     from = qMin(half - m_head.size(), chunk.size());</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">        3297 :     m_head.append(chunk.constData(), from);</span></span>
 <span id="L116"><span class="lineNum">     116</span>              :   }</span>
-<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">        5078 :   if (from == chunk.size()) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">        5301 :   if (from == chunk.size()) {</span></span>
 <span id="L118"><span class="lineNum">     118</span>              :     return;</span>
 <span id="L119"><span class="lineNum">     119</span>              :   }</span>
-<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">        8502 :   m_tail.append(chunk.constData() + from, chunk.size() - from);</span></span>
-<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">        2834 :   if (m_tail.size() &gt; half) {</span></span>
-<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">        2385 :     const qsizetype excess = m_tail.size() - half;</span></span>
-<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">        2385 :     m_dropped += excess;</span></span>
-<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">        2385 :     m_tail.remove(0, excess);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">        9150 :   m_tail.append(chunk.constData() + from, chunk.size() - from);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">        3050 :   if (m_tail.size() &gt; half) {</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">        2618 :     const qsizetype excess = m_tail.size() - half;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">        2618 :     m_dropped += excess;</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">        2618 :     m_tail.remove(0, excess);</span></span>
 <span id="L125"><span class="lineNum">     125</span>              :   }</span>
 <span id="L126"><span class="lineNum">     126</span>              : }</span>
 <span id="L127"><span class="lineNum">     127</span>              : </span>
 <span id="L128"><span class="lineNum">     128</span>              : // When bytes were left out, the head may end and the tail begin in the</span>
 <span id="L129"><span class="lineNum">     129</span>              : // middle of a character: both are cut back to whole ones, so the text</span>
 <span id="L130"><span class="lineNum">     130</span>              : // still decodes as UTF-8 rather than falling back to another encoding.</span>
-<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">        1705 : auto Executor::CappedOutput::take() -&gt; QByteArray {</span></span>
-<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">        1705 :   QByteArray all;</span></span>
-<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        1705 :   if (m_dropped == 0) {</span></span>
-<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">        3394 :     all = m_head + m_tail;</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">        1707 : auto Executor::CappedOutput::take() -&gt; QByteArray {</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">        1707 :   QByteArray all;</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        1707 :   if (m_dropped == 0) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">        3398 :     all = m_head + m_tail;</span></span>
 <span id="L135"><span class="lineNum">     135</span>              :   } else {</span>
 <span id="L136"><span class="lineNum">     136</span>              :     QByteArray head = m_head;</span>
 <span id="L137"><span class="lineNum">     137</span>              :     qsizetype chopped = 0;</span>
@@ -229,21 +229,21 @@
 <span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          24 :           QByteArray::number(m_dropped + chopped + start) +</span></span>
 <span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          24 :           QByteArrayLiteral(&quot; bytes left out ...]\n&quot;) + m_tail.mid(start);</span></span>
 <span id="L158"><span class="lineNum">     158</span>              :   }</span>
-<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        1705 :   m_head.clear();</span></span>
-<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        1705 :   m_tail.clear();</span></span>
-<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        1705 :   m_dropped = 0;</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        1707 :   m_head.clear();</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">        1707 :   m_tail.clear();</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        1707 :   m_dropped = 0;</span></span>
 <span id="L162"><span class="lineNum">     162</span>              :   // A last line without a line end is a record too.</span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1705 :   if (!m_lineTooLong &amp;&amp; !m_line.isEmpty()) {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1707 :   if (!m_lineTooLong &amp;&amp; !m_line.isEmpty()) {</span></span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           2 :     countStatus(m_line);</span></span>
 <span id="L165"><span class="lineNum">     165</span>              :   }</span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">        1705 :   m_line.clear();</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">        1705 :   m_lineTooLong = false;</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">        1705 :   return all;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">        1707 :   m_line.clear();</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">        1707 :   m_lineTooLong = false;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">        1707 :   return all;</span></span>
 <span id="L169"><span class="lineNum">     169</span>              : }</span>
 <span id="L170"><span class="lineNum">     170</span>              : </span>
 <span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">        1053 : Executor::~Executor() { m_process.blockSignals(true); }</span></span>
 <span id="L172"><span class="lineNum">     172</span>              : </span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        3154 : void Executor::detachFromTerminal(QProcess &amp;process) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">        3155 : void Executor::detachFromTerminal(QProcess &amp;process) {</span></span>
 <span id="L174"><span class="lineNum">     174</span>              : #if defined(Q_OS_UNIX) &amp;&amp; QT_VERSION &gt;= QT_VERSION_CHECK(6, 7, 0)</span>
 <span id="L175"><span class="lineNum">     175</span>              :   // A child inherits QtPass's controlling terminal when QtPass was started</span>
 <span id="L176"><span class="lineNum">     176</span>              :   // from one. git (HTTPS credentials) and ssh (key passphrase, host key) then</span>
@@ -266,37 +266,37 @@
 <span id="L193"><span class="lineNum">     193</span>              :   // Terminal signals (Ctrl+C, the SIGHUP of a closed terminal) now reach</span>
 <span id="L194"><span class="lineNum">     194</span>              :   // QtPass but not the child; the children are short-lived and, with no</span>
 <span id="L195"><span class="lineNum">     195</span>              :   // terminal, cannot sit waiting for input.</span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        3154 :   QProcess::UnixProcessParameters params = process.unixProcessParameters();</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">        3155 :   QProcess::UnixProcessParameters params = process.unixProcessParameters();</span></span>
 <span id="L197"><span class="lineNum">     197</span>              :   params.flags |= QProcess::UnixProcessFlag::CreateNewSession;</span>
-<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        3154 :   process.setUnixProcessParameters(params);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">        3155 :   process.setUnixProcessParameters(params);</span></span>
 <span id="L199"><span class="lineNum">     199</span>              : #else</span>
 <span id="L200"><span class="lineNum">     200</span>              :   Q_UNUSED(process);</span>
 <span id="L201"><span class="lineNum">     201</span>              : #endif</span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">        3154 : }</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">        3155 : }</span></span>
 <span id="L203"><span class="lineNum">     203</span>              : </span>
 <span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           5 : void Executor::setChildUmask(int mask) { g_childUmask.store(mask); }</span></span>
 <span id="L205"><span class="lineNum">     205</span>              : </span>
 <span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">          31 : auto Executor::childUmask() -&gt; int { return g_childUmask.load(); }</span></span>
 <span id="L207"><span class="lineNum">     207</span>              : </span>
-<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">        3148 : void Executor::startProcess(QProcess &amp;process, const QString &amp;app,</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">        3149 : void Executor::startProcess(QProcess &amp;process, const QString &amp;app,</span></span>
 <span id="L209"><span class="lineNum">     209</span>              :                             const QStringList &amp;args) {</span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        3148 :   detachFromTerminal(process);</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        3149 :   detachFromTerminal(process);</span></span>
 <span id="L211"><span class="lineNum">     211</span>              : #ifdef Q_OS_UNIX</span>
 <span id="L212"><span class="lineNum">     212</span>              :   // In the child, between fork and exec: umask() is async-signal-safe.</span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">        3148 :   if (const int mask = g_childUmask.load(); mask &gt;= 0) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">        3149 :   if (const int mask = g_childUmask.load(); mask &gt;= 0) {</span></span>
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           1 :     process.setChildProcessModifier(</span></span>
 <span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1 :         [mask] { ::umask(static_cast&lt;mode_t&gt;(mask)); });</span></span>
 <span id="L216"><span class="lineNum">     216</span>              :   }</span>
 <span id="L217"><span class="lineNum">     217</span>              : #endif</span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">        3148 :   if (const auto wsl = parseWslCommand(app)) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">        3149 :   if (const auto wsl = parseWslCommand(app)) {</span></span>
 <span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          18 :     process.start(wsl-&gt;launcher, wsl-&gt;argv(args));</span></span>
 <span id="L220"><span class="lineNum">     220</span>              :   } else {</span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">        6278 :     process.start(resolveExecutable(app), args);</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">        6280 :     process.start(resolveExecutable(app), args);</span></span>
 <span id="L222"><span class="lineNum">     222</span>              :   }</span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">        3148 : }</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">        3149 : }</span></span>
 <span id="L224"><span class="lineNum">     224</span>              : </span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">        3145 : auto Executor::resolveExecutable(const QString &amp;app) -&gt; QString {</span></span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">        6289 :   if (app.isEmpty() || QDir::isAbsolutePath(app)) {</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">        3146 : auto Executor::resolveExecutable(const QString &amp;app) -&gt; QString {</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">        6291 :   if (app.isEmpty() || QDir::isAbsolutePath(app)) {</span></span>
 <span id="L227"><span class="lineNum">     227</span>              :     return app;</span>
 <span id="L228"><span class="lineNum">     228</span>              :   }</span>
 <span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">          76 :   const QDir appDir(QCoreApplication::applicationDirPath());</span></span>
@@ -323,11 +323,11 @@
 <span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">          12 :   return {launcher, options, program};</span></span>
 <span id="L251"><span class="lineNum">     251</span>              : }</span>
 <span id="L252"><span class="lineNum">     252</span>              : </span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">        5125 : auto Executor::parseWslCommand(const QString &amp;app)</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">        5127 : auto Executor::parseWslCommand(const QString &amp;app)</span></span>
 <span id="L254"><span class="lineNum">     254</span>              :     -&gt; std::optional&lt;WslCommand&gt; {</span>
-<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">        5125 :   const QStringList parts = QProcess::splitCommand(app);</span></span>
-<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">        5125 :   if (parts.size() &lt; 2) {</span></span>
-<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        5080 :     return std::nullopt;</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">        5127 :   const QStringList parts = QProcess::splitCommand(app);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">        5127 :   if (parts.size() &lt; 2) {</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">        5082 :     return std::nullopt;</span></span>
 <span id="L258"><span class="lineNum">     258</span>              :   }</span>
 <span id="L259"><span class="lineNum">     259</span>              :   // The file name after the last separator of either kind: a Windows path</span>
 <span id="L260"><span class="lineNum">     260</span>              :   // has to be recognised as such wherever the parser runs.</span>
@@ -386,12 +386,12 @@
 <span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           2 :   return WslCommand{QStringLiteral(&quot;wsl&quot;), {}, command}.argv(args);</span></span>
 <span id="L314"><span class="lineNum">     314</span>              : }</span>
 <span id="L315"><span class="lineNum">     315</span>              : </span>
-<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">        1436 : auto Executor::translatePathForWsl(const QString &amp;path, const QString &amp;exe)</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">        1437 : auto Executor::translatePathForWsl(const QString &amp;path, const QString &amp;exe)</span></span>
 <span id="L317"><span class="lineNum">     317</span>              :     -&gt; QString {</span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">        1436 :   QString normalizedPath = QDir::cleanPath(path);</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">        1436 :   const auto wsl = parseWslCommand(exe);</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">        1436 :   if (!wsl) {</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">        1432 :     return normalizedPath;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">        1437 :   QString normalizedPath = QDir::cleanPath(path);</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">        1437 :   const auto wsl = parseWslCommand(exe);</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">        1437 :   if (!wsl) {</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">        1433 :     return normalizedPath;</span></span>
 <span id="L322"><span class="lineNum">     322</span>              :   }</span>
 <span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           4 :   QString wslPath;</span></span>
 <span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           8 :   const auto wslpath = wsl-&gt;with(QStringLiteral(&quot;wslpath&quot;));</span></span>
@@ -410,26 +410,26 @@
 <span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           4 :   return (rc == 0 &amp;&amp; !translated.isEmpty()) ? translated : normalizedPath;</span></span>
 <span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           4 : }</span></span>
 <span id="L339"><span class="lineNum">     339</span>              : </span>
-<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         946 : void Executor::executeNext() {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         948 : void Executor::executeNext() {</span></span>
 <span id="L341"><span class="lineNum">     341</span>              :   // Nothing starts while a failed start's error() is still on its way: every</span>
 <span id="L342"><span class="lineNum">     342</span>              :   // other failure is emitted before the next item starts (onProcessFinished),</span>
 <span id="L343"><span class="lineNum">     343</span>              :   // and a caller that drops the rest of its work on a failure (ImitatePass's</span>
 <span id="L344"><span class="lineNum">     344</span>              :   // insert-then-commit) relies on that order. The posted error continues the</span>
 <span id="L345"><span class="lineNum">     345</span>              :   // queue once it is out.</span>
-<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">         946 :   if (running || m_pendingErrors &gt; 0 || m_execQueue.isEmpty()) {</span></span>
-<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         489 :     return;</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">         948 :   if (running || m_pendingErrors &gt; 0 || m_execQueue.isEmpty()) {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">         490 :     return;</span></span>
 <span id="L348"><span class="lineNum">     348</span>              :   }</span>
 <span id="L349"><span class="lineNum">     349</span>              :   // A copy, and marked running, before anyone hears of it: a slot on</span>
 <span id="L350"><span class="lineNum">     350</span>              :   // dequeuing() that queues more cannot invalidate it or start it a second</span>
 <span id="L351"><span class="lineNum">     351</span>              :   // time, and one that calls cancelNext() cannot drop it.</span>
-<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">         469 :   const ExecQueueItem i = m_execQueue.head();</span></span>
-<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">         469 :   running = true;</span></span>
-<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         469 :   ++m_runSerial;</span></span>
-<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         469 :   emit dequeuing(i.id, true);</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">         470 :   const ExecQueueItem i = m_execQueue.head();</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">         470 :   running = true;</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         470 :   ++m_runSerial;</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         470 :   emit dequeuing(i.id, true);</span></span>
 <span id="L356"><span class="lineNum">     356</span>              : </span>
 <span id="L357"><span class="lineNum">     357</span>              :   // An empty executable never emits finished(); dropping it wedged the queue</span>
 <span id="L358"><span class="lineNum">     358</span>              :   // (#1682). Fail it like a failed-to-start process so the queue drains.</span>
-<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         469 :   if (i.app.isEmpty()) {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         470 :   if (i.app.isEmpty()) {</span></span>
 <span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">           6 :     qCDebug(lcQtPass) &lt;&lt; &quot;No executable set for:&quot; &lt;&lt; i.id;</span></span>
 <span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           6 :     const int failedId = i.id;</span></span>
 <span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">           6 :     running = false;</span></span>
@@ -450,16 +450,16 @@
 <span id="L377"><span class="lineNum">     377</span>              : </span>
 <span id="L378"><span class="lineNum">     378</span>              :   // Always set it: an item without a directory runs in the application's</span>
 <span id="L379"><span class="lineNum">     379</span>              :   // cwd, not wherever the previous item happened to run.</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         463 :   m_process.setWorkingDirectory(i.workingDir);</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         463 :   m_stderr.clear();</span></span>
-<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">         463 :   m_discardStdout = !i.readStdout;</span></span>
-<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">         463 :   startProcess(m_process, i.app, i.args);</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         464 :   m_process.setWorkingDirectory(i.workingDir);</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         464 :   m_stderr.clear();</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">         464 :   m_discardStdout = !i.readStdout;</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">         464 :   startProcess(m_process, i.app, i.args);</span></span>
 <span id="L384"><span class="lineNum">     384</span>              : </span>
 <span id="L385"><span class="lineNum">     385</span>              :   // A failed start never emits finished(), so `running` would stall the queue</span>
 <span id="L386"><span class="lineNum">     386</span>              :   // and waiters (the keygen dialog) would hang. The emit is queued so it does</span>
 <span id="L387"><span class="lineNum">     387</span>              :   // not re-enter KeygenDialog::done(), still on the stack; -1 goes through</span>
 <span id="L388"><span class="lineNum">     388</span>              :   // Pass::finished's non-zero error gate.</span>
-<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         463 :   if (!m_process.waitForStarted(-1)) {</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         464 :   if (!m_process.waitForStarted(-1)) {</span></span>
 <span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           6 :     qCDebug(lcQtPass) &lt;&lt; &quot;Process failed to start:&quot; &lt;&lt; i.id &lt;&lt; &quot; &quot; &lt;&lt; i.app;</span></span>
 <span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           6 :     const int failedId = i.id;</span></span>
 <span id="L392"><span class="lineNum">     392</span>              :     const QString failedApp = i.app;</span>
@@ -480,15 +480,15 @@
 <span id="L407"><span class="lineNum">     407</span>              :     return;</span>
 <span id="L408"><span class="lineNum">     408</span>              :   }</span>
 <span id="L409"><span class="lineNum">     409</span>              : </span>
-<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">         457 :   if (!i.input.isEmpty()) {</span></span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">         458 :   if (!i.input.isEmpty()) {</span></span>
 <span id="L411"><span class="lineNum">     411</span>              :     QByteArray data = i.input.toUtf8();</span>
 <span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">         125 :     if (m_process.write(data) != data.length()) {</span></span>
 <span id="L413"><span class="lineNum">     413</span> <span class="tlaUNC">           0 :       qCDebug(lcQtPass) &lt;&lt; &quot;Not all data written to process:&quot; &lt;&lt; i.id &lt;&lt; &quot; &quot;</span></span>
 <span id="L414"><span class="lineNum">     414</span> <span class="tlaUNC">           0 :                         &lt;&lt; i.app;</span></span>
 <span id="L415"><span class="lineNum">     415</span>              :     }</span>
 <span id="L416"><span class="lineNum">     416</span>              :   }</span>
-<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">         457 :   m_process.closeWriteChannel();</span></span>
-<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">         469 : }</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">         458 :   m_process.closeWriteChannel();</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">         470 : }</span></span>
 <span id="L419"><span class="lineNum">     419</span>              : </span>
 <span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">          95 : void Executor::execute(int id, const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L421"><span class="lineNum">     421</span>              :                        bool readStdout, bool readStderr) {</span>
@@ -506,15 +506,15 @@
 <span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">           6 :   execute(id, QString(), app, args, std::move(input), readStdout, readStderr);</span></span>
 <span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">           3 : }</span></span>
 <span id="L435"><span class="lineNum">     435</span>              : </span>
-<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">         484 : void Executor::execute(int id, const QString &amp;workDir, const QString &amp;app,</span></span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">         485 : void Executor::execute(int id, const QString &amp;workDir, const QString &amp;app,</span></span>
 <span id="L437"><span class="lineNum">     437</span>              :                        const QStringList &amp;args, QString input, bool readStdout,</span>
 <span id="L438"><span class="lineNum">     438</span>              :                        bool readStderr) {</span>
 <span id="L439"><span class="lineNum">     439</span>              :   // Queue even an empty executable: executeNext() reports it (#1682).</span>
 <span id="L440"><span class="lineNum">     440</span>              :   // startProcess resolves the executable, as on the blocking path.</span>
-<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         484 :   m_execQueue.push_back(</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         485 :   m_execQueue.push_back(</span></span>
 <span id="L442"><span class="lineNum">     442</span>              :       {id, app, args, std::move(input), readStdout, readStderr, workDir});</span>
-<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">         484 :   executeNext();</span></span>
-<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">        1452 : }</span></span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">         485 :   executeNext();</span></span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">        1455 : }</span></span>
 <span id="L445"><span class="lineNum">     445</span>              : </span>
 <span id="L446"><span class="lineNum">     446</span>              : // UTF-8 first; on a decoding error fall back to the system encoding.</span>
 <span id="L447"><span class="lineNum">     447</span>              : // lossless, when given, says whether the text encodes back to exactly these</span>
@@ -523,22 +523,22 @@
 <span id="L450"><span class="lineNum">     450</span>              : // or on Windows a code-page character), nor for a leading byte order mark,</span>
 <span id="L451"><span class="lineNum">     451</span>              : // which the decoder drops without an error. A literal U+FFFD, as older</span>
 <span id="L452"><span class="lineNum">     452</span>              : // QtPass versions left in such entries, does encode back.</span>
-<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">        3651 : static auto decodeAssumingUtf8(const QByteArray &amp;in, bool *lossless = nullptr)</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">        3653 : static auto decodeAssumingUtf8(const QByteArray &amp;in, bool *lossless = nullptr)</span></span>
 <span id="L454"><span class="lineNum">     454</span>              :     -&gt; QString {</span>
 <span id="L455"><span class="lineNum">     455</span>              :   // Stateless: a truncated trailing byte becomes a replacement character</span>
 <span id="L456"><span class="lineNum">     456</span>              :   // instead of being held back for a continuation that never comes.</span>
-<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">        3651 :   auto converter =</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">        3653 :   auto converter =</span></span>
 <span id="L458"><span class="lineNum">     458</span>              :       QStringDecoder(QStringDecoder::Utf8, QStringDecoder::Flag::Stateless);</span>
-<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">        3651 :   QString out = converter(in);</span></span>
-<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">        3651 :   if (converter.hasError()) {</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">        3653 :   QString out = converter(in);</span></span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">        3653 :   if (converter.hasError()) {</span></span>
 <span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">           4 :     auto fallback =</span></span>
 <span id="L462"><span class="lineNum">     462</span>              :         QStringDecoder(QStringDecoder::System, QStringDecoder::Flag::Stateless);</span>
 <span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           8 :     out = fallback(in);</span></span>
 <span id="L464"><span class="lineNum">     464</span>              :   }</span>
-<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">        3651 :   if (lossless != nullptr) {</span></span>
-<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         398 :     *lossless = out.toUtf8() == in;</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">        3653 :   if (lossless != nullptr) {</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">         399 :     *lossless = out.toUtf8() == in;</span></span>
 <span id="L467"><span class="lineNum">     467</span>              :   }</span>
-<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">        3651 :   return out;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">        3653 :   return out;</span></span>
 <span id="L469"><span class="lineNum">     469</span>              : }</span>
 <span id="L470"><span class="lineNum">     470</span>              : </span>
 <span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">         432 : auto Executor::decodeText(const QByteArray &amp;bytes) -&gt; QString {</span></span>
@@ -701,7 +701,7 @@
 <span id="L628"><span class="lineNum">     628</span> <span class="tlaGNC">        2685 :   CappedOutput err;</span></span>
 <span id="L629"><span class="lineNum">     629</span>              :   const QMetaObject::Connection errReader = QObject::connect(</span>
 <span id="L630"><span class="lineNum">     630</span>              :       &amp;process, &amp;QProcess::readyReadStandardError,</span>
-<span id="L631"><span class="lineNum">     631</span> <span class="tlaGNC">        6827 :       [&amp;process, &amp;err]() { err.append(process.readAllStandardError()); });</span></span>
+<span id="L631"><span class="lineNum">     631</span> <span class="tlaGNC">        6769 :       [&amp;process, &amp;err]() { err.append(process.readAllStandardError()); });</span></span>
 <span id="L632"><span class="lineNum">     632</span>              :   const QMetaObject::Connection outDropper =</span>
 <span id="L633"><span class="lineNum">     633</span>              :       process_out != nullptr</span>
 <span id="L634"><span class="lineNum">     634</span> <span class="tlaGNC">        2685 :           ? QMetaObject::Connection()</span></span>
@@ -782,9 +782,9 @@
 <span id="L709"><span class="lineNum">     709</span> <span class="tlaGNC">          72 :   return runBlocking(process, app, args, QString(), process_out, process_err);</span></span>
 <span id="L710"><span class="lineNum">     710</span> <span class="tlaGNC">          36 : }</span></span>
 <span id="L711"><span class="lineNum">     711</span>              : </span>
-<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC">         922 : void Executor::setEnvironment(const QProcessEnvironment &amp;env) {</span></span>
-<span id="L713"><span class="lineNum">     713</span> <span class="tlaGNC">         922 :   m_process.setProcessEnvironment(env);</span></span>
-<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">         922 : }</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC">         923 : void Executor::setEnvironment(const QProcessEnvironment &amp;env) {</span></span>
+<span id="L713"><span class="lineNum">     713</span> <span class="tlaGNC">         923 :   m_process.setProcessEnvironment(env);</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">         923 : }</span></span>
 <span id="L715"><span class="lineNum">     715</span>              : </span>
 <span id="L716"><span class="lineNum">     716</span> <span class="tlaGNC">         154 : auto Executor::environment() const -&gt; QProcessEnvironment {</span></span>
 <span id="L717"><span class="lineNum">     717</span> <span class="tlaGNC">         154 :   return m_process.processEnvironment();</span></span>
@@ -813,112 +813,115 @@
 <span id="L740"><span class="lineNum">     740</span>              : #ifdef Q_OS_UNIX</span>
 <span id="L741"><span class="lineNum">     741</span>              :     // Also once the leader is gone: a child that ignored SIGTERM goes on in</span>
 <span id="L742"><span class="lineNum">     742</span>              :     // the old process group while the queue has moved on. Not when the pid</span>
-<span id="L743"><span class="lineNum">     743</span>              :     // came back as the next run's own (and so its group's) id.</span>
-<span id="L744"><span class="lineNum">     744</span>              :     const bool pidReused =</span>
-<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">           5 :         !stillThisRun &amp;&amp; running &amp;&amp; m_process.processId() == pid;</span></span>
-<span id="L746"><span class="lineNum">     746</span> <span class="tlaGNC">           5 :     if (pid &gt; 0 &amp;&amp; !pidReused) {</span></span>
-<span id="L747"><span class="lineNum">     747</span> <span class="tlaGNC">           5 :       ::kill(-static_cast&lt;pid_t&gt;(pid), SIGKILL);</span></span>
-<span id="L748"><span class="lineNum">     748</span>              :     }</span>
-<span id="L749"><span class="lineNum">     749</span>              : #endif</span>
-<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">           5 :     if (stillThisRun) {</span></span>
-<span id="L751"><span class="lineNum">     751</span> <span class="tlaUNC">           0 :       m_process.kill();</span></span>
-<span id="L752"><span class="lineNum">     752</span>              :     }</span>
-<span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">           5 :   });</span></span>
-<span id="L754"><span class="lineNum">     754</span> <span class="tlaGNC">           6 :   return true;</span></span>
-<span id="L755"><span class="lineNum">     755</span>              : }</span>
-<span id="L756"><span class="lineNum">     756</span>              : </span>
-<span id="L757"><span class="lineNum">     757</span>              : // Also -1 while the head is already running: that one is not cancelled.</span>
-<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">          17 : auto Executor::cancelNext() -&gt; int {</span></span>
-<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">          17 :   if (running || m_execQueue.isEmpty()) {</span></span>
-<span id="L760"><span class="lineNum">     760</span>              :     return -1;</span>
-<span id="L761"><span class="lineNum">     761</span>              :   }</span>
-<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">          13 :   const int id = m_execQueue.dequeue().id;</span></span>
-<span id="L763"><span class="lineNum">     763</span>              :   // As in executeNext(): while the signal is out, a slot's cancelNext()</span>
-<span id="L764"><span class="lineNum">     764</span>              :   // drops nothing and its execute() only queues. Nothing is started here</span>
-<span id="L765"><span class="lineNum">     765</span>              :   // afterwards: the caller (ImitatePass dropping the rest of a failed</span>
-<span id="L766"><span class="lineNum">     766</span>              :   // transaction from its completion handler) may cancel again, and the</span>
-<span id="L767"><span class="lineNum">     767</span>              :   // queue moves on when that handler returns (onProcessFinished()).</span>
-<span id="L768"><span class="lineNum">     768</span> <span class="tlaGNC">          13 :   running = true;</span></span>
-<span id="L769"><span class="lineNum">     769</span> <span class="tlaGNC">          13 :   emit dequeuing(id, false);</span></span>
-<span id="L770"><span class="lineNum">     770</span> <span class="tlaGNC">          13 :   running = false;</span></span>
-<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">          13 :   return id;</span></span>
-<span id="L772"><span class="lineNum">     772</span>              : }</span>
-<span id="L773"><span class="lineNum">     773</span>              : </span>
-<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">         450 : void Executor::onProcessFinished(int exitCode,</span></span>
-<span id="L775"><span class="lineNum">     775</span>              :                                  QProcess::ExitStatus exitStatus) {</span>
-<span id="L776"><span class="lineNum">     776</span>              :   ExecQueueItem i = m_execQueue.dequeue();</span>
-<span id="L777"><span class="lineNum">     777</span> <span class="tlaGNC">         450 :   running = false;</span></span>
-<span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC">         450 :   const bool stopped = m_stoppedRun != 0 &amp;&amp; m_stoppedRun == m_runSerial;</span></span>
-<span id="L779"><span class="lineNum">     779</span> <span class="tlaGNC">         450 :   m_stoppedRun = 0;</span></span>
-<span id="L780"><span class="lineNum">     780</span> <span class="tlaGNC">         450 :   auto [output, err] = collectOutput(i, exitCode);</span></span>
-<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">         450 :   if (stopped) {</span></span>
-<span id="L782"><span class="lineNum">     782</span>              :     // A stopped run failed, also when it exited 0 on SIGTERM.</span>
-<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">           6 :     if (err.trimmed().isEmpty()) {</span></span>
-<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">          10 :       err = tr(&quot;%1 was stopped&quot;).arg(i.app);</span></span>
-<span id="L785"><span class="lineNum">     785</span>              :     }</span>
-<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">           6 :     emit error(i.id, -1, output, err);</span></span>
-<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">           6 :     m_outputLossless = true;</span></span>
-<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">           6 :     m_lastStatus.clear();</span></span>
-<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">         444 :   } else if (exitStatus == QProcess::NormalExit) {</span></span>
-<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">         443 :     if (exitCode != 0) {</span></span>
-<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">          50 :       qCDebug(lcQtPass) &lt;&lt; i.app &lt;&lt; &quot;exited with&quot; &lt;&lt; exitCode &lt;&lt; err;</span></span>
-<span id="L792"><span class="lineNum">     792</span>              :     }</span>
-<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">         443 :     emit finished(i.id, exitCode, output, err);</span></span>
-<span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">         443 :     m_outputLossless = true;</span></span>
-<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">         443 :     m_lastStatus.clear();</span></span>
-<span id="L796"><span class="lineNum">     796</span>              :   } else {</span>
-<span id="L797"><span class="lineNum">     797</span>              :     // A signal-killed process usually leaves stderr empty; without this the</span>
-<span id="L798"><span class="lineNum">     798</span>              :     // password pane would show nothing at all for the failure.</span>
-<span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">           1 :     if (err.trimmed().isEmpty()) {</span></span>
-<span id="L800"><span class="lineNum">     800</span> <span class="tlaGNC">           2 :       err = tr(&quot;%1 crashed or was killed&quot;).arg(i.app);</span></span>
-<span id="L801"><span class="lineNum">     801</span>              :     }</span>
-<span id="L802"><span class="lineNum">     802</span>              :     // Qt leaves exitCode undefined after a CrashExit (the signal number on</span>
-<span id="L803"><span class="lineNum">     803</span>              :     // Unix), and Pass::finished gates on it: 0 would pass as success and 1</span>
-<span id="L804"><span class="lineNum">     804</span>              :     // as grep's &quot;no matches&quot;. Report -1, like the failed-to-start path.</span>
-<span id="L805"><span class="lineNum">     805</span> <span class="tlaGNC">           1 :     emit error(i.id, -1, output, err);</span></span>
-<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">           1 :     m_outputLossless = true;</span></span>
-<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">           1 :     m_lastStatus.clear();</span></span>
-<span id="L808"><span class="lineNum">     808</span>              :   }</span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">         450 :   executeNext();</span></span>
-<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">         450 :   postDrainedIfIdle();</span></span>
-<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">         450 : }</span></span>
-<span id="L812"><span class="lineNum">     812</span>              : </span>
-<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">         462 : void Executor::postDrainedIfIdle() {</span></span>
-<span id="L814"><span class="lineNum">     814</span>              :   // One check at a time, run after what is emitted now; it fires only once</span>
-<span id="L815"><span class="lineNum">     815</span>              :   // nothing runs or waits and every posted error() of a failed start is</span>
-<span id="L816"><span class="lineNum">     816</span>              :   // out (the last of those posts the check again).</span>
-<span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">         462 :   if (m_drainCheckPosted) {</span></span>
-<span id="L818"><span class="lineNum">     818</span>              :     return;</span>
-<span id="L819"><span class="lineNum">     819</span>              :   }</span>
-<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC">         459 :   m_drainCheckPosted = true;</span></span>
-<span id="L821"><span class="lineNum">     821</span> <span class="tlaGNC">         459 :   QMetaObject::invokeMethod(</span></span>
-<span id="L822"><span class="lineNum">     822</span>              :       this,</span>
-<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">         459 :       [this]() {</span></span>
-<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">         396 :         m_drainCheckPosted = false;</span></span>
-<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC">         174 :         if (isIdle() &amp;&amp; m_pendingErrors == 0) {</span></span>
-<span id="L826"><span class="lineNum">     826</span> <span class="tlaGNC">         174 :           emit drained();</span></span>
-<span id="L827"><span class="lineNum">     827</span>              :         }</span>
-<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">         396 :       },</span></span>
-<span id="L829"><span class="lineNum">     829</span>              :       Qt::QueuedConnection);</span>
-<span id="L830"><span class="lineNum">     830</span>              : }</span>
-<span id="L831"><span class="lineNum">     831</span>              : </span>
-<span id="L832"><span class="lineNum">     832</span> <span class="tlaGNC">         450 : auto Executor::collectOutput(const ExecQueueItem &amp;item, int exitCode)</span></span>
-<span id="L833"><span class="lineNum">     833</span>              :     -&gt; std::pair&lt;QString, QString&gt; {</span>
-<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">         450 :   QString output;</span></span>
-<span id="L835"><span class="lineNum">     835</span> <span class="tlaGNC">         450 :   QString err;</span></span>
-<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">         450 :   m_outputLossless = true;</span></span>
-<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">         450 :   if (item.readStdout) {</span></span>
-<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">         796 :     output = decodeAssumingUtf8(m_process.readAllStandardOutput(),</span></span>
-<span id="L839"><span class="lineNum">     839</span>              :                                 &amp;m_outputLossless);</span>
-<span id="L840"><span class="lineNum">     840</span>              :   }</span>
-<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">         450 :   m_stderr.append(m_process.readAllStandardError());</span></span>
-<span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">         450 :   const QByteArray errBytes = m_stderr.take();</span></span>
-<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">         450 :   m_lastStatus = m_stderr.statusCounts();</span></span>
-<span id="L844"><span class="lineNum">     844</span> <span class="tlaGNC">         450 :   if (item.readStderr || exitCode != 0) {</span></span>
-<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">         754 :     err = decodeAssumingUtf8(errBytes);</span></span>
-<span id="L846"><span class="lineNum">     846</span>              :   }</span>
-<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">         450 :   return {output, err};</span></span>
-<span id="L848"><span class="lineNum">     848</span>              : }</span>
+<span id="L743"><span class="lineNum">     743</span>              :     // came back as the next run's own (and so its group's) id. That a pid</span>
+<span id="L744"><span class="lineNum">     744</span>              :     // is taken within the grace by some other process that leads a group of</span>
+<span id="L745"><span class="lineNum">     745</span>              :     // its own is not ruled out: unlikely, and the price of reaching the</span>
+<span id="L746"><span class="lineNum">     746</span>              :     // child.</span>
+<span id="L747"><span class="lineNum">     747</span>              :     const bool pidReused =</span>
+<span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">           5 :         !stillThisRun &amp;&amp; running &amp;&amp; m_process.processId() == pid;</span></span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">           5 :     if (pid &gt; 0 &amp;&amp; !pidReused) {</span></span>
+<span id="L750"><span class="lineNum">     750</span> <span class="tlaGNC">           5 :       ::kill(-static_cast&lt;pid_t&gt;(pid), SIGKILL);</span></span>
+<span id="L751"><span class="lineNum">     751</span>              :     }</span>
+<span id="L752"><span class="lineNum">     752</span>              : #endif</span>
+<span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">           5 :     if (stillThisRun) {</span></span>
+<span id="L754"><span class="lineNum">     754</span> <span class="tlaUNC">           0 :       m_process.kill();</span></span>
+<span id="L755"><span class="lineNum">     755</span>              :     }</span>
+<span id="L756"><span class="lineNum">     756</span> <span class="tlaGNC">           5 :   });</span></span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">           6 :   return true;</span></span>
+<span id="L758"><span class="lineNum">     758</span>              : }</span>
+<span id="L759"><span class="lineNum">     759</span>              : </span>
+<span id="L760"><span class="lineNum">     760</span>              : // Also -1 while the head is already running: that one is not cancelled.</span>
+<span id="L761"><span class="lineNum">     761</span> <span class="tlaGNC">          17 : auto Executor::cancelNext() -&gt; int {</span></span>
+<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">          17 :   if (running || m_execQueue.isEmpty()) {</span></span>
+<span id="L763"><span class="lineNum">     763</span>              :     return -1;</span>
+<span id="L764"><span class="lineNum">     764</span>              :   }</span>
+<span id="L765"><span class="lineNum">     765</span> <span class="tlaGNC">          13 :   const int id = m_execQueue.dequeue().id;</span></span>
+<span id="L766"><span class="lineNum">     766</span>              :   // As in executeNext(): while the signal is out, a slot's cancelNext()</span>
+<span id="L767"><span class="lineNum">     767</span>              :   // drops nothing and its execute() only queues. Nothing is started here</span>
+<span id="L768"><span class="lineNum">     768</span>              :   // afterwards: the caller (ImitatePass dropping the rest of a failed</span>
+<span id="L769"><span class="lineNum">     769</span>              :   // transaction from its completion handler) may cancel again, and the</span>
+<span id="L770"><span class="lineNum">     770</span>              :   // queue moves on when that handler returns (onProcessFinished()).</span>
+<span id="L771"><span class="lineNum">     771</span> <span class="tlaGNC">          13 :   running = true;</span></span>
+<span id="L772"><span class="lineNum">     772</span> <span class="tlaGNC">          13 :   emit dequeuing(id, false);</span></span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">          13 :   running = false;</span></span>
+<span id="L774"><span class="lineNum">     774</span> <span class="tlaGNC">          13 :   return id;</span></span>
+<span id="L775"><span class="lineNum">     775</span>              : }</span>
+<span id="L776"><span class="lineNum">     776</span>              : </span>
+<span id="L777"><span class="lineNum">     777</span> <span class="tlaGNC">         451 : void Executor::onProcessFinished(int exitCode,</span></span>
+<span id="L778"><span class="lineNum">     778</span>              :                                  QProcess::ExitStatus exitStatus) {</span>
+<span id="L779"><span class="lineNum">     779</span>              :   ExecQueueItem i = m_execQueue.dequeue();</span>
+<span id="L780"><span class="lineNum">     780</span> <span class="tlaGNC">         451 :   running = false;</span></span>
+<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">         451 :   const bool stopped = m_stoppedRun != 0 &amp;&amp; m_stoppedRun == m_runSerial;</span></span>
+<span id="L782"><span class="lineNum">     782</span> <span class="tlaGNC">         451 :   m_stoppedRun = 0;</span></span>
+<span id="L783"><span class="lineNum">     783</span> <span class="tlaGNC">         451 :   auto [output, err] = collectOutput(i, exitCode);</span></span>
+<span id="L784"><span class="lineNum">     784</span> <span class="tlaGNC">         451 :   if (stopped) {</span></span>
+<span id="L785"><span class="lineNum">     785</span>              :     // A stopped run failed, also when it exited 0 on SIGTERM.</span>
+<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">           6 :     if (err.trimmed().isEmpty()) {</span></span>
+<span id="L787"><span class="lineNum">     787</span> <span class="tlaGNC">          10 :       err = tr(&quot;%1 was stopped&quot;).arg(i.app);</span></span>
+<span id="L788"><span class="lineNum">     788</span>              :     }</span>
+<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">           6 :     emit error(i.id, -1, output, err);</span></span>
+<span id="L790"><span class="lineNum">     790</span> <span class="tlaGNC">           6 :     m_outputLossless = true;</span></span>
+<span id="L791"><span class="lineNum">     791</span> <span class="tlaGNC">           6 :     m_lastStatus.clear();</span></span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">         445 :   } else if (exitStatus == QProcess::NormalExit) {</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">         444 :     if (exitCode != 0) {</span></span>
+<span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">          49 :       qCDebug(lcQtPass) &lt;&lt; i.app &lt;&lt; &quot;exited with&quot; &lt;&lt; exitCode &lt;&lt; err;</span></span>
+<span id="L795"><span class="lineNum">     795</span>              :     }</span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">         444 :     emit finished(i.id, exitCode, output, err);</span></span>
+<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">         444 :     m_outputLossless = true;</span></span>
+<span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">         444 :     m_lastStatus.clear();</span></span>
+<span id="L799"><span class="lineNum">     799</span>              :   } else {</span>
+<span id="L800"><span class="lineNum">     800</span>              :     // A signal-killed process usually leaves stderr empty; without this the</span>
+<span id="L801"><span class="lineNum">     801</span>              :     // password pane would show nothing at all for the failure.</span>
+<span id="L802"><span class="lineNum">     802</span> <span class="tlaGNC">           1 :     if (err.trimmed().isEmpty()) {</span></span>
+<span id="L803"><span class="lineNum">     803</span> <span class="tlaGNC">           2 :       err = tr(&quot;%1 crashed or was killed&quot;).arg(i.app);</span></span>
+<span id="L804"><span class="lineNum">     804</span>              :     }</span>
+<span id="L805"><span class="lineNum">     805</span>              :     // Qt leaves exitCode undefined after a CrashExit (the signal number on</span>
+<span id="L806"><span class="lineNum">     806</span>              :     // Unix), and Pass::finished gates on it: 0 would pass as success and 1</span>
+<span id="L807"><span class="lineNum">     807</span>              :     // as grep's &quot;no matches&quot;. Report -1, like the failed-to-start path.</span>
+<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">           1 :     emit error(i.id, -1, output, err);</span></span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">           1 :     m_outputLossless = true;</span></span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">           1 :     m_lastStatus.clear();</span></span>
+<span id="L811"><span class="lineNum">     811</span>              :   }</span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">         451 :   executeNext();</span></span>
+<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">         451 :   postDrainedIfIdle();</span></span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">         451 : }</span></span>
+<span id="L815"><span class="lineNum">     815</span>              : </span>
+<span id="L816"><span class="lineNum">     816</span> <span class="tlaGNC">         463 : void Executor::postDrainedIfIdle() {</span></span>
+<span id="L817"><span class="lineNum">     817</span>              :   // One check at a time, run after what is emitted now; it fires only once</span>
+<span id="L818"><span class="lineNum">     818</span>              :   // nothing runs or waits and every posted error() of a failed start is</span>
+<span id="L819"><span class="lineNum">     819</span>              :   // out (the last of those posts the check again).</span>
+<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC">         463 :   if (m_drainCheckPosted) {</span></span>
+<span id="L821"><span class="lineNum">     821</span>              :     return;</span>
+<span id="L822"><span class="lineNum">     822</span>              :   }</span>
+<span id="L823"><span class="lineNum">     823</span> <span class="tlaGNC">         460 :   m_drainCheckPosted = true;</span></span>
+<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">         460 :   QMetaObject::invokeMethod(</span></span>
+<span id="L825"><span class="lineNum">     825</span>              :       this,</span>
+<span id="L826"><span class="lineNum">     826</span> <span class="tlaGNC">         460 :       [this]() {</span></span>
+<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">         397 :         m_drainCheckPosted = false;</span></span>
+<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">         175 :         if (isIdle() &amp;&amp; m_pendingErrors == 0) {</span></span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">         175 :           emit drained();</span></span>
+<span id="L830"><span class="lineNum">     830</span>              :         }</span>
+<span id="L831"><span class="lineNum">     831</span> <span class="tlaGNC">         397 :       },</span></span>
+<span id="L832"><span class="lineNum">     832</span>              :       Qt::QueuedConnection);</span>
+<span id="L833"><span class="lineNum">     833</span>              : }</span>
+<span id="L834"><span class="lineNum">     834</span>              : </span>
+<span id="L835"><span class="lineNum">     835</span> <span class="tlaGNC">         451 : auto Executor::collectOutput(const ExecQueueItem &amp;item, int exitCode)</span></span>
+<span id="L836"><span class="lineNum">     836</span>              :     -&gt; std::pair&lt;QString, QString&gt; {</span>
+<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">         451 :   QString output;</span></span>
+<span id="L838"><span class="lineNum">     838</span> <span class="tlaGNC">         451 :   QString err;</span></span>
+<span id="L839"><span class="lineNum">     839</span> <span class="tlaGNC">         451 :   m_outputLossless = true;</span></span>
+<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">         451 :   if (item.readStdout) {</span></span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">         798 :     output = decodeAssumingUtf8(m_process.readAllStandardOutput(),</span></span>
+<span id="L842"><span class="lineNum">     842</span>              :                                 &amp;m_outputLossless);</span>
+<span id="L843"><span class="lineNum">     843</span>              :   }</span>
+<span id="L844"><span class="lineNum">     844</span> <span class="tlaGNC">         451 :   m_stderr.append(m_process.readAllStandardError());</span></span>
+<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">         451 :   const QByteArray errBytes = m_stderr.take();</span></span>
+<span id="L846"><span class="lineNum">     846</span> <span class="tlaGNC">         451 :   m_lastStatus = m_stderr.statusCounts();</span></span>
+<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">         451 :   if (item.readStderr || exitCode != 0) {</span></span>
+<span id="L848"><span class="lineNum">     848</span> <span class="tlaGNC">         756 :     err = decodeAssumingUtf8(errBytes);</span></span>
+<span id="L849"><span class="lineNum">     849</span>              :   }</span>
+<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">         451 :   return {output, err};</span></span>
+<span id="L851"><span class="lineNum">     851</span>              : }</span>
         </pre>
               </td>
             </tr>

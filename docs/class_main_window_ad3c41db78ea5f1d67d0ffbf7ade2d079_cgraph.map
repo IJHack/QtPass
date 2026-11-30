@@ -1,163 +1,167 @@
 <map id="MainWindow::initTimers" name="MainWindow::initTimers">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,457,184,485"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a083c74efb3eabf7f2ccd7fa691bf8841" title="Forget the pending OTP and copy requests." alt="" coords="748,380,979,408"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,460,734,404,732,409,185,465"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="1040,349,1235,394"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,455,179,438,231,425,438,385,602,368,767,364,979,366,1027,368,1021,370,979,371,767,369,603,373,439,391,232,430,181,444,135,459"/>
-<area shape="rect" id="Node000031" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="1597,376,1805,420"/>
-<area shape="poly" id="edge89_Node000001_Node000031" title=" " alt="" coords="113,455,165,420,230,383,333,336,415,303,456,291,500,282,551,277,611,275,1139,275,1253,272,1343,268,1432,274,1483,284,1542,301,1606,329,1662,366,1656,366,1604,334,1540,306,1482,289,1431,279,1343,273,1253,277,1139,280,611,280,551,282,501,287,457,296,417,308,335,341,233,388,167,424,117,459"/>
-<area shape="rect" id="Node000039" href="$class_main_window.html#a374d85ee7b8b02bae037269fcb8bca52" title="Empty the display panel and the text browser and close the QR code: the shown entry only...." alt="" coords="1027,519,1248,546"/>
-<area shape="poly" id="edge44_Node000001_Node000039" title=" " alt="" coords="183,477,437,499,748,521,1014,531,1009,532,748,526,437,505,184,482"/>
-<area shape="rect" id="Node000042" href="$class_qt_pass_settings.html#a34ba20416835e4de168d4c66f9076b2b" title="Get currently active pass backend instance." alt="" coords="266,208,442,236"/>
-<area shape="poly" id="edge47_Node000001_Node000042" title=" " alt="" coords="98,456,115,416,142,363,181,306,204,280,230,257,265,240,261,244,233,261,208,284,185,309,147,366,120,419,103,458"/>
-<area shape="rect" id="Node000046" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="241,585,468,613"/>
-<area shape="poly" id="edge55_Node000001_Node000046" title=" " alt="" coords="111,483,165,524,198,546,233,565,269,580,264,581,231,570,195,550,161,528,112,488"/>
-<area shape="rect" id="Node000068" href="$mainwindow_8cpp.html#a08472dd6b8876c7a7e0bb2e1daf0b2fa" title="What the Stop button calls a run." alt="" coords="316,661,393,689"/>
-<area shape="poly" id="edge83_Node000001_Node000068" title=" " alt="" coords="105,483,156,549,192,588,233,622,267,642,304,659,298,660,265,647,230,627,189,592,152,552,105,488"/>
-<area shape="rect" id="Node000071" href="$class_main_window.html#a69f4a122336a6fc3875fc94741e4d1cf" title="Show a message in the status bar for the given duration." alt="" coords="232,713,477,741"/>
-<area shape="poly" id="edge90_Node000001_Node000071" title=" " alt="" coords="100,483,117,527,143,585,182,647,206,675,233,698,243,706,238,706,230,703,202,678,177,650,138,588,112,529,100,488"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#acea360ee08a3087d30db0c94ae8306ad" title=" " alt="" coords="1316,130,1521,175"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1167,346,1374,186,1379,183,1169,350"/>
-<area shape="rect" id="Node000028" href="$class_grep_search_controller.html#accee285866ae612f56f572a7687d8ca7" title="Whether content&#45;search mode is currently active." alt="" coords="1338,436,1499,480"/>
-<area shape="poly" id="edge30_Node000003_Node000028" title=" " alt="" coords="1206,391,1297,421,1326,431,1321,432,1295,426,1206,397"/>
-<area shape="rect" id="Node000029" href="$class_grep_search_controller.html#a6432377a14814db264769dd7b4b7a237" title="Leave content&#45;search mode (search button toggled off)." alt="" coords="1338,316,1499,360"/>
-<area shape="poly" id="edge31_Node000003_Node000029" title=" " alt="" coords="1235,357,1326,348,1320,350,1236,362"/>
-<area shape="rect" id="Node000030" href="$class_main_window.html#a097538a4ac04120ab0995cdfdf657e58" title="Show the content search results in place of the tree, or the tree again." alt="" coords="1296,384,1541,412"/>
-<area shape="poly" id="edge32_Node000003_Node000030" title=" " alt="" coords="1235,378,1283,384,1278,385,1236,383"/>
-<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#ad23c0edfc2df7bc06df700b8468a8528" title="Get imitate pass backend instance." alt="" coords="1589,139,1813,166"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1521,150,1576,152,1571,153,1522,155"/>
-<area shape="rect" id="Node000019" href="$class_qt_pass_settings.html#a8f8fb086b283ad2089e64b37d4950d5e" title="Get real pass backend instance." alt="" coords="1598,79,1804,106"/>
-<area shape="poly" id="edge19_Node000004_Node000019" title=" " alt="" coords="1521,128,1620,109,1615,111,1523,133"/>
-<area shape="rect" id="Node000006" href="$class_pass_backend_factory.html#ab2ef5455daf9d9d09008ca95254da91a" title="Get the lazily&#45;constructed ImitatePass backend." alt="" coords="1900,130,2052,175"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1813,150,1887,152,1882,153,1813,155"/>
-<area shape="rect" id="Node000007" href="$class_imitate_pass.html#a64932bbae7860c2ee6bef6e3d6ed7bc6" title="Construct the backend and connect its content search." alt="" coords="2161,139,2342,166"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="2052,150,2148,152,2143,153,2053,155"/>
-<area shape="rect" id="Node000010" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="2146,216,2357,244"/>
-<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="2053,171,2187,211,2182,211,2053,177"/>
-<area shape="rect" id="Node000008" href="$class_native_grep.html#a195784ff0ea005b58f4f26beed4be27a" title="The newest search is over." alt="" coords="2433,109,2587,137"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="2342,140,2420,133,2414,134,2343,145"/>
-<area shape="rect" id="Node000009" href="$class_pass.html#a74344f203b81f87b4d42a6281a176db4" title="The newest Grep() is over; an empty list means no entry matched." alt="" coords="2440,161,2580,189"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="2343,158,2427,167,2422,168,2343,163"/>
-<area shape="rect" id="Node000011" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="2412,228,2608,256"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="2357,232,2399,236,2394,237,2358,237"/>
-<area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="2433,316,2587,344"/>
-<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="2325,242,2365,254,2423,279,2475,308,2469,308,2421,284,2363,259,2324,247"/>
-<area shape="rect" id="Node000012" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="2674,228,2840,256"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="2608,239,2661,242,2656,242,2608,244"/>
-<area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="2656,408,2858,436"/>
-<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="2539,254,2574,275,2609,303,2624,319,2634,333,2643,347,2657,362,2684,382,2713,401,2708,400,2681,386,2654,367,2639,351,2629,336,2620,322,2606,306,2571,280,2538,259"/>
-<area shape="rect" id="Node000014" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="2906,408,3129,436"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="2858,419,2893,422,2888,422,2859,424"/>
-<area shape="poly" id="edge15_Node000015_Node000013" title=" " alt="" coords="2550,342,2706,402,2700,402,2549,347"/>
-<area shape="rect" id="Node000016" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="2689,308,2824,352"/>
-<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="2587,327,2676,330,2671,330,2588,332"/>
-<area shape="rect" id="Node000017" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="2920,324,3115,368"/>
-<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="2825,331,2908,339,2902,339,2825,337"/>
-<area shape="rect" id="Node000018" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="2915,254,3120,299"/>
-<area shape="poly" id="edge18_Node000016_Node000018" title=" " alt="" coords="2824,313,2897,301,2902,300,2826,319"/>
-<area shape="rect" id="Node000020" href="$class_pass_backend_factory.html#a736cc5bb20a13171ce8537f9b4570bb8" title="Get the lazily&#45;constructed RealPass backend." alt="" coords="1900,61,2052,106"/>
-<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="1804,86,1887,86,1881,87,1805,92"/>
-<area shape="rect" id="Node000021" href="$class_real_pass.html#a6bfb05f4c53a784e8c3ab12a787c74f6" title="Construct a RealPass instance." alt="" coords="2179,69,2324,97"/>
-<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="2052,81,2166,83,2161,84,2053,86"/>
-<area shape="poly" id="edge23_Node000021_Node000008" title=" " alt="" coords="2325,92,2420,109,2415,109,2325,97"/>
-<area shape="poly" id="edge24_Node000021_Node000009" title=" " alt="" coords="2291,95,2365,125,2413,146,2439,156,2434,156,2411,151,2363,130,2291,100"/>
-<area shape="rect" id="Node000022" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="2433,5,2587,33"/>
-<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="2310,66,2439,37,2434,38,2311,71"/>
-<area shape="rect" id="Node000023" href="$class_real_pass.html#a6d7163b691663d92f31ca20886f9979f" title="The executor is about to run (or drop) its next item: for an insert, take its entry from m_insertQueu..." alt="" coords="2423,57,2597,85"/>
-<area shape="poly" id="edge25_Node000021_Node000023" title=" " alt="" coords="2324,77,2410,75,2405,76,2325,82"/>
-<area shape="rect" id="Node000024" href="$class_real_pass.html#aab2302e8117d96d1a1bfefb6e0bc099b" title="A SHA&#45;256 of the size and first 64 KiB of the regular file path (opened without following a link or b..." alt="" coords="2661,57,2852,85"/>
-<area shape="poly" id="edge26_Node000023_Node000024" title=" " alt="" coords="2597,69,2649,71,2643,72,2597,74"/>
-<area shape="rect" id="Node000026" href="$class_executor.html#a554cab50d6449b456ad4e8309ee11a90" title="Return the environment passed to child processes." alt="" coords="2673,109,2841,137"/>
-<area shape="poly" id="edge28_Node000023_Node000026" title=" " alt="" coords="2579,83,2675,105,2670,106,2579,88"/>
-<area shape="rect" id="Node000027" href="$class_executor.html#ae542d7fba49e96e26fb93c52a9860b22" title="Set the environment passed to all child processes." alt="" coords="2663,5,2851,33"/>
-<area shape="poly" id="edge29_Node000023_Node000027" title=" " alt="" coords="2579,54,2675,36,2670,37,2580,59"/>
-<area shape="rect" id="Node000025" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="2939,57,3096,85"/>
-<area shape="poly" id="edge27_Node000024_Node000025" title=" " alt="" coords="2852,69,2926,71,2921,72,2853,74"/>
-<area shape="poly" id="edge33_Node000030_Node000031" title=" " alt="" coords="1541,395,1584,397,1579,398,1542,400"/>
-<area shape="rect" id="Node000034" href="$class_main_window.html#a9211cb7acf62af3c66fec54ba813da4e" title="Refresh the OTP toolbar action from settings." alt="" coords="1864,464,2088,508"/>
-<area shape="poly" id="edge43_Node000030_Node000034" title=" " alt="" coords="1490,410,1590,430,1852,470,1846,471,1589,435,1490,415"/>
-<area shape="rect" id="Node000032" href="$class_main_window.html#a37c3f03eee7961428579d2f3a9c77df5" title="Show Push and Pull only when Git is in use; enable them only while the interface is." alt="" coords="1866,250,2086,295"/>
-<area shape="poly" id="edge34_Node000031_Node000032" title=" " alt="" coords="1736,373,1793,338,1860,305,1875,301,1880,300,1862,310,1795,343,1738,377"/>
-<area shape="poly" id="edge37_Node000031_Node000034" title=" " alt="" coords="1769,418,1861,449,1887,459,1882,458,1860,454,1769,423"/>
-<area shape="rect" id="Node000036" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="1877,394,2075,439"/>
-<area shape="poly" id="edge40_Node000031_Node000036" title=" " alt="" coords="1805,402,1864,409,1859,409,1805,408"/>
-<area shape="poly" id="edge36_Node000032_Node000010" title=" " alt="" coords="2085,253,2146,246,2140,247,2086,258"/>
-<area shape="rect" id="Node000033" href="$class_main_window.html#a1a3647880d3bf6d3e5d3584add2e8d49" title="Enable or disable the Push and Pull actions together." alt="" coords="2139,268,2364,296"/>
-<area shape="poly" id="edge35_Node000032_Node000033" title=" " alt="" coords="2086,274,2126,277,2121,278,2086,279"/>
-<area shape="rect" id="Node000035" href="$class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e" title="Check whether OTP support is enabled." alt="" coords="2159,469,2344,497"/>
-<area shape="poly" id="edge38_Node000034_Node000035" title=" " alt="" coords="2088,482,2146,484,2141,484,2088,487"/>
-<area shape="poly" id="edge39_Node000035_Node000013" title=" " alt="" coords="2344,475,2470,465,2607,449,2673,440,2678,439,2608,454,2470,470,2345,480"/>
-<area shape="rect" id="Node000037" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="2146,403,2357,430"/>
-<area shape="poly" id="edge41_Node000036_Node000037" title=" " alt="" coords="2075,414,2133,416,2128,417,2076,419"/>
-<area shape="rect" id="Node000038" href="$class_pass_backend_factory.html#aa8ab517b87e5b6923eed8a963cca3706" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="2434,394,2586,439"/>
-<area shape="poly" id="edge42_Node000037_Node000038" title=" " alt="" coords="2357,414,2421,416,2416,417,2358,419"/>
-<area shape="rect" id="Node000040" href="$class_password_display_panel.html#a7810ceca9601d66a4a17706beb5c7ef2" title="Remove all field rows and collapse the container spacing." alt="" coords="1336,556,1502,600"/>
-<area shape="poly" id="edge45_Node000039_Node000040" title=" " alt="" coords="1228,544,1323,562,1317,562,1228,550"/>
-<area shape="rect" id="Node000041" href="$class_qt_pass.html#aaea72043a726c32e580650d090faba1f" title="Close the QR code popup showTextAsQRCode() has open, if any: the autoclear of the panel takes the cod..." alt="" coords="1339,504,1498,532"/>
-<area shape="poly" id="edge46_Node000039_Node000041" title=" " alt="" coords="1248,524,1326,522,1321,523,1249,529"/>
-<area shape="rect" id="Node000043" href="$class_pass_backend_factory.html#a51cc8fe2ab743a6fa1e81182d83a7843" title="Get the active backend, constructing and initialising it on first use after construction or invalidat..." alt="" coords="1625,190,1777,235"/>
-<area shape="poly" id="edge48_Node000042_Node000043" title=" " alt="" coords="442,217,862,213,1139,213,1612,212,1607,214,1139,218,862,218,444,223"/>
-<area shape="poly" id="edge49_Node000043_Node000006" title=" " alt="" coords="1777,193,1887,172,1882,173,1779,198"/>
-<area shape="poly" id="edge51_Node000043_Node000010" title=" " alt="" coords="1777,212,2134,226,2128,227,1778,218"/>
-<area shape="poly" id="edge50_Node000043_Node000020" title=" " alt="" coords="1776,193,1811,176,1826,161,1834,146,1843,131,1859,116,1883,106,1888,103,1862,120,1847,134,1839,149,1830,165,1814,180,1779,198"/>
-<area shape="rect" id="Node000044" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="1898,343,2054,370"/>
-<area shape="poly" id="edge52_Node000043_Node000044" title=" " alt="" coords="1738,233,1862,305,1927,336,1921,336,1859,310,1737,238"/>
-<area shape="poly" id="edge54_Node000044_Node000044" title=" " alt="" coords="1929,341,1922,334,1928,324,1946,318,1976,316,2008,318,2027,327,2022,327,2007,324,1976,321,1947,323,1931,328,1927,333,1934,343"/>
-<area shape="rect" id="Node000045" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="2170,343,2333,370"/>
-<area shape="poly" id="edge53_Node000044_Node000045" title=" " alt="" coords="2054,354,2157,356,2152,357,2055,359"/>
-<area shape="rect" id="Node000047" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="529,457,696,485"/>
-<area shape="poly" id="edge56_Node000046_Node000047" title=" " alt="" coords="383,582,571,491,567,494,386,587"/>
-<area shape="rect" id="Node000050" href="$class_store_tree.html#ae66c7d3a2c5f172035cdeb1808ce7593" title=" " alt="" coords="549,740,676,768"/>
-<area shape="poly" id="edge62_Node000046_Node000050" title=" " alt="" coords="457,611,479,624,491,636,498,649,504,675,510,701,516,713,527,725,538,735,532,734,523,729,512,716,505,703,499,676,493,651,487,639,475,628,456,616"/>
-<area shape="rect" id="Node000051" href="$class_main_window.html#a7491c2974ab54018ac9a7d1738a4f654" title=" " alt="" coords="762,585,965,613"/>
-<area shape="poly" id="edge63_Node000046_Node000051" title=" " alt="" coords="468,597,749,598,744,600,468,602"/>
-<area shape="rect" id="Node000065" href="$class_store_tree.html#a7c5e7b2806ebe8314f0ec7a72bd8a256" title="Filter the visible entries." alt="" coords="541,636,684,664"/>
-<area shape="poly" id="edge80_Node000046_Node000065" title=" " alt="" coords="428,611,528,632,523,633,429,616"/>
-<area shape="rect" id="Node000067" href="$class_store_model.html#a4a762ee2bc32b9ddab12901d0bff75d1" title="The tree filter for what is typed in the search box." alt="" coords="525,688,700,716"/>
-<area shape="poly" id="edge82_Node000046_Node000067" title=" " alt="" coords="449,611,478,624,494,636,503,649,512,661,526,673,539,682,534,681,524,677,508,665,499,652,490,639,476,628,448,616"/>
-<area shape="poly" id="edge57_Node000047_Node000002" title=" " alt="" coords="647,454,748,418,782,411,777,413,749,423,649,459"/>
-<area shape="rect" id="Node000048" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="774,432,953,460"/>
-<area shape="poly" id="edge58_Node000047_Node000048" title=" " alt="" coords="696,460,761,456,756,457,698,465"/>
-<area shape="rect" id="Node000049" href="$class_qt_pass.html#aa1918767cdefea447f1c90272fd95966" title="The clipboard handling for this application instance." alt="" coords="797,484,930,512"/>
-<area shape="poly" id="edge61_Node000047_Node000049" title=" " alt="" coords="697,477,784,489,779,490,697,483"/>
-<area shape="poly" id="edge59_Node000048_Node000003" title=" " alt="" coords="929,429,978,417,1053,398,1048,399,979,422,931,434"/>
-<area shape="poly" id="edge60_Node000048_Node000039" title=" " alt="" coords="933,458,979,470,1091,512,1086,512,978,475,933,463"/>
-<area shape="rect" id="Node000052" href="$class_main_window.html#a61bfe9c52ccd7316751509e7453f20b3" title="The entry whose name is exactly the search text, if the filtered tree shows it: team/bank for &quot;team/b..." alt="" coords="1043,585,1232,613"/>
-<area shape="poly" id="edge64_Node000051_Node000052" title=" " alt="" coords="965,597,1030,599,1025,600,965,602"/>
-<area shape="rect" id="Node000058" href="$class_main_window.html#ae9a674e42e112906d72b37ede211ca4d" title="Depth&#45;first search for the first entry under a folder." alt="" coords="1057,661,1218,689"/>
-<area shape="poly" id="edge72_Node000051_Node000058" title=" " alt="" coords="930,611,979,623,1081,656,1076,656,978,628,930,616"/>
-<area shape="rect" id="Node000064" href="$class_store_tree.html#a1e44af30d459550e26502c6733705e9d" title="The proxy&#39;s root index for the current store." alt="" coords="1061,713,1214,741"/>
-<area shape="poly" id="edge79_Node000051_Node000064" title=" " alt="" coords="956,611,980,624,998,642,1005,662,1012,681,1028,698,1050,712,1044,711,1025,703,1008,684,1000,664,993,645,977,628,955,616"/>
-<area shape="rect" id="Node000053" href="$class_main_window.html#a96848c455f3a2925ffb7250282318162" title="The entry file named exactly as the search text, spaces around the text included; failing that,..." alt="" coords="1310,624,1527,652"/>
-<area shape="poly" id="edge65_Node000052_Node000053" title=" " alt="" coords="1232,609,1301,621,1295,621,1232,615"/>
-<area shape="rect" id="Node000054" href="$class_qt_pass_settings.html#a538e612e04fe934535e1f7525d55743c" title="Get password store directory path." alt="" coords="1596,531,1806,558"/>
-<area shape="poly" id="edge66_Node000053_Node000054" title=" " alt="" coords="1512,621,1540,610,1554,601,1563,590,1573,579,1588,569,1603,565,1608,563,1591,573,1577,583,1567,594,1558,605,1543,615,1514,626"/>
-<area shape="rect" id="Node000055" href="$class_path_validator.html#ab45fab776e795db0071e4561291ca12d" title="Check that a candidate path resolves inside the password store root, after following symlinks and res..." alt="" coords="1601,583,1801,610"/>
-<area shape="poly" id="edge69_Node000053_Node000055" title=" " alt="" coords="1517,621,1584,614,1590,613,1518,626"/>
-<area shape="rect" id="Node000057" href="$class_util.html#ab27949f87883dff41623d3407f5e8379" title="name in dir, as the file system means it." alt="" coords="1649,635,1753,662"/>
-<area shape="poly" id="edge71_Node000053_Node000057" title=" " alt="" coords="1527,639,1636,646,1631,646,1527,645"/>
-<area shape="poly" id="edge67_Node000054_Node000013" title=" " alt="" coords="1806,546,1964,546,2165,538,2274,529,2387,516,2498,499,2607,475,2660,459,2708,443,2713,442,2662,464,2608,480,2499,504,2387,522,2275,535,2165,543,1964,551,1807,551"/>
-<area shape="poly" id="edge68_Node000054_Node000044" title=" " alt="" coords="1715,528,1811,431,1833,403,1843,391,1859,380,1881,373,1886,371,1862,384,1847,395,1837,406,1815,434,1718,532"/>
-<area shape="rect" id="Node000056" href="$class_path_validator.html#a3e074708091e613100680afe2e7d4eb7" title="Where candidate lies in the store, judged as isPathInStore() judges it." alt="" coords="1861,583,2091,610"/>
-<area shape="poly" id="edge70_Node000055_Node000056" title=" " alt="" coords="1802,594,1848,596,1842,597,1802,599"/>
-<area shape="poly" id="edge73_Node000058_Node000058" title=" " alt="" coords="1091,660,1083,652,1089,643,1108,637,1137,635,1169,637,1188,646,1183,646,1168,642,1137,640,1109,642,1093,647,1089,652,1096,662"/>
-<area shape="rect" id="Node000059" href="$class_store_model.html#aa3dee919cc1ea95f64adfdf55d68b988" title="No children for a link inside the store: it is listed by name but never entered, so the view shows no..." alt="" coords="1328,683,1509,710"/>
-<area shape="poly" id="edge74_Node000058_Node000059" title=" " alt="" coords="1218,679,1315,688,1310,689,1218,684"/>
-<area shape="rect" id="Node000060" href="$class_store_model.html#ab68d55f45eea235695da5bb987c6bde2" title="Whether a proxy index is a link (or junction) inside the store, the store root excluded." alt="" coords="1607,687,1795,714"/>
-<area shape="poly" id="edge75_Node000059_Node000060" title=" " alt="" coords="1509,695,1595,699,1589,699,1509,700"/>
-<area shape="rect" id="Node000061" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="1894,687,2058,714"/>
-<area shape="poly" id="edge76_Node000060_Node000061" title=" " alt="" coords="1795,698,1881,700,1876,701,1795,703"/>
-<area shape="rect" id="Node000062" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="1903,739,2048,766"/>
-<area shape="poly" id="edge77_Node000060_Node000062" title=" " alt="" coords="1778,712,1891,736,1885,736,1778,718"/>
-<area shape="rect" id="Node000063" href="$class_store_model.html#a571b6ec5b8d818ad6b86d4f98091b513" title="The path of a file system model index, as the node keeps it." alt="" coords="1902,635,2050,662"/>
-<area shape="poly" id="edge78_Node000060_Node000063" title=" " alt="" coords="1778,683,1885,666,1890,665,1779,689"/>
-<area shape="rect" id="Node000066" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="771,637,956,665"/>
-<area shape="poly" id="edge81_Node000065_Node000066" title=" " alt="" coords="684,648,758,650,752,651,685,653"/>
-<area shape="poly" id="edge88_Node000068_Node000068" title=" " alt="" coords="313,662,304,654,308,643,325,637,354,635,390,639,405,650,400,650,388,644,354,640,326,642,312,647,309,653,318,663"/>
-<area shape="rect" id="Node000069" href="$namespace_enums.html#a10371ee44aefcd45e202978699eb03ca" title="The command label for pid, as the output panel shows it." alt="" coords="534,816,692,844"/>
-<area shape="poly" id="edge84_Node000068_Node000069" title=" " alt="" coords="393,673,436,681,458,688,479,700,497,718,505,738,512,757,527,777,568,809,563,808,523,781,508,760,500,740,492,721,475,704,456,693,435,686,393,679"/>
-<area shape="poly" id="edge87_Node000069_Node000069" title=" " alt="" coords="570,814,563,807,569,797,585,791,613,789,642,792,659,801,654,800,641,797,613,795,586,797,572,801,568,807,575,817"/>
-<area shape="rect" id="Node000070" href="$namespace_enums.html#ad33195b2ca21f0ffd9b33b76bf09a03e" title="What is known about pid." alt="" coords="789,816,938,844"/>
-<area shape="poly" id="edge85_Node000069_Node000070" title=" " alt="" coords="692,827,776,830,771,830,692,832"/>
-<area shape="poly" id="edge86_Node000070_Node000070" title=" " alt="" coords="821,814,814,807,819,797,836,791,864,789,893,792,910,801,905,800,892,797,863,795,837,797,823,801,819,807,826,817"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,339,184,367"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a083c74efb3eabf7f2ccd7fa691bf8841" title="Forget the pending OTP and copy requests." alt="" coords="748,255,979,283"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="183,341,734,281,732,286,185,346"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="1040,239,1235,283"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="129,337,178,319,231,304,438,260,523,246,602,238,682,233,767,233,979,241,1027,247,1021,248,979,246,767,238,682,238,602,243,523,252,439,265,232,309,179,324,133,341"/>
+<area shape="rect" id="Node000031" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="1597,75,1805,119"/>
+<area shape="poly" id="edge91_Node000001_Node000031" title=" " alt="" coords="98,338,114,298,141,243,179,186,203,161,230,139,280,108,326,86,368,72,410,64,499,61,611,62,1139,62,1375,70,1584,86,1579,87,1375,75,1139,68,611,68,499,66,411,69,370,77,328,91,283,112,233,143,207,165,183,190,145,246,118,300,103,340"/>
+<area shape="rect" id="Node000039" href="$class_main_window.html#a374d85ee7b8b02bae037269fcb8bca52" title="Empty the display panel and the text browser and close the QR code: the shown entry only...." alt="" coords="1027,410,1248,438"/>
+<area shape="poly" id="edge44_Node000001_Node000039" title=" " alt="" coords="184,357,749,396,1014,415,1009,416,748,401,184,362"/>
+<area shape="rect" id="Node000042" href="$class_qt_pass_settings.html#a34ba20416835e4de168d4c66f9076b2b" title="Get currently active pass backend instance." alt="" coords="266,152,442,180"/>
+<area shape="poly" id="edge47_Node000001_Node000042" title=" " alt="" coords="102,337,151,270,187,231,230,197,262,184,258,188,233,202,191,235,155,273,107,340"/>
+<area shape="rect" id="Node000046" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="241,460,468,488"/>
+<area shape="poly" id="edge55_Node000001_Node000046" title=" " alt="" coords="113,365,166,402,233,440,271,455,266,457,231,445,163,407,114,370"/>
+<area shape="rect" id="Node000070" href="$mainwindow_8cpp.html#a08472dd6b8876c7a7e0bb2e1daf0b2fa" title="What the Stop button calls a run." alt="" coords="316,536,393,564"/>
+<area shape="poly" id="edge85_Node000001_Node000070" title=" " alt="" coords="106,365,158,428,193,465,233,497,267,517,304,534,299,535,265,522,230,502,190,469,154,432,106,370"/>
+<area shape="rect" id="Node000073" href="$class_main_window.html#a69f4a122336a6fc3875fc94741e4d1cf" title="Show a message in the status bar for the given duration." alt="" coords="232,588,477,616"/>
+<area shape="poly" id="edge92_Node000001_Node000073" title=" " alt="" coords="100,365,118,408,144,464,183,524,206,551,233,574,243,581,238,581,230,578,203,554,178,527,139,467,113,410,100,370"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#acea360ee08a3087d30db0c94ae8306ad" title=" " alt="" coords="1316,343,1521,387"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1186,281,1297,328,1319,337,1314,337,1295,333,1186,287"/>
+<area shape="rect" id="Node000028" href="$class_grep_search_controller.html#accee285866ae612f56f572a7687d8ca7" title="Whether content&#45;search mode is currently active." alt="" coords="1338,204,1499,249"/>
+<area shape="poly" id="edge30_Node000003_Node000028" title=" " alt="" coords="1235,246,1326,237,1320,239,1236,252"/>
+<area shape="rect" id="Node000029" href="$class_grep_search_controller.html#a6432377a14814db264769dd7b4b7a237" title="Leave content&#45;search mode (search button toggled off)." alt="" coords="1338,273,1499,318"/>
+<area shape="poly" id="edge31_Node000003_Node000029" title=" " alt="" coords="1235,270,1326,284,1320,284,1236,276"/>
+<area shape="rect" id="Node000030" href="$class_main_window.html#a097538a4ac04120ab0995cdfdf657e58" title="Show the content search results in place of the tree, or the tree again." alt="" coords="1296,102,1541,130"/>
+<area shape="poly" id="edge32_Node000003_Node000030" title=" " alt="" coords="1181,236,1374,138,1379,136,1183,241"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#ad23c0edfc2df7bc06df700b8468a8528" title="Get imitate pass backend instance." alt="" coords="1589,222,1813,250"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1520,340,1540,328,1555,312,1563,294,1571,276,1588,259,1594,258,1599,255,1591,263,1575,279,1568,296,1560,315,1543,332,1522,345"/>
+<area shape="rect" id="Node000019" href="$class_qt_pass_settings.html#a8f8fb086b283ad2089e64b37d4950d5e" title="Get real pass backend instance." alt="" coords="1598,346,1804,374"/>
+<area shape="poly" id="edge19_Node000004_Node000019" title=" " alt="" coords="1521,360,1585,362,1580,362,1522,366"/>
+<area shape="rect" id="Node000006" href="$class_pass_backend_factory.html#ab2ef5455daf9d9d09008ca95254da91a" title="Get the lazily&#45;constructed ImitatePass backend." alt="" coords="1900,213,2052,258"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1813,233,1887,235,1882,236,1813,238"/>
+<area shape="rect" id="Node000007" href="$class_imitate_pass.html#a64932bbae7860c2ee6bef6e3d6ed7bc6" title="Construct the backend and connect its content search." alt="" coords="2161,282,2342,310"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="2053,250,2172,278,2167,278,2052,255"/>
+<area shape="rect" id="Node000010" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="2146,222,2357,250"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="2052,233,2133,235,2128,236,2053,238"/>
+<area shape="rect" id="Node000008" href="$class_native_grep.html#a195784ff0ea005b58f4f26beed4be27a" title="The newest search is over." alt="" coords="2433,334,2587,362"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="2324,307,2425,330,2420,330,2324,313"/>
+<area shape="rect" id="Node000009" href="$class_pass.html#a74344f203b81f87b4d42a6281a176db4" title="The newest Grep() is over; an empty list means no entry matched." alt="" coords="2440,282,2580,310"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="2343,293,2427,295,2422,296,2343,298"/>
+<area shape="rect" id="Node000011" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="2412,124,2608,152"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="2300,219,2363,197,2460,160,2466,158,2365,202,2302,224"/>
+<area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="2433,226,2587,254"/>
+<area shape="poly" id="edge14_Node000010_Node000015" title=" " alt="" coords="2357,235,2420,238,2414,238,2358,240"/>
+<area shape="rect" id="Node000012" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="2674,124,2840,152"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="2608,136,2661,138,2656,139,2608,141"/>
+<area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="2656,176,2858,204"/>
+<area shape="poly" id="edge12_Node000011_Node000013" title=" " alt="" coords="2579,150,2675,173,2670,173,2579,155"/>
+<area shape="rect" id="Node000014" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="2906,176,3129,204"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="2858,188,2893,190,2888,191,2859,193"/>
+<area shape="poly" id="edge15_Node000015_Node000013" title=" " alt="" coords="2582,223,2667,208,2672,207,2583,228"/>
+<area shape="rect" id="Node000016" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="2689,228,2824,273"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="2587,240,2676,247,2671,247,2588,246"/>
+<area shape="rect" id="Node000017" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="2920,297,3115,342"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="2825,266,2919,293,2913,293,2825,271"/>
+<area shape="rect" id="Node000018" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="2915,228,3120,273"/>
+<area shape="poly" id="edge18_Node000016_Node000018" title=" " alt="" coords="2825,248,2902,250,2897,251,2825,253"/>
+<area shape="rect" id="Node000020" href="$class_pass_backend_factory.html#a736cc5bb20a13171ce8537f9b4570bb8" title="Get the lazily&#45;constructed RealPass backend." alt="" coords="1900,333,2052,378"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="1804,356,1887,357,1881,357,1804,361"/>
+<area shape="rect" id="Node000021" href="$class_real_pass.html#a6bfb05f4c53a784e8c3ab12a787c74f6" title="Construct a RealPass instance." alt="" coords="2179,342,2324,370"/>
+<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="2052,353,2166,355,2161,356,2053,358"/>
+<area shape="poly" id="edge23_Node000021_Node000008" title=" " alt="" coords="2325,351,2420,350,2415,351,2325,356"/>
+<area shape="poly" id="edge24_Node000021_Node000009" title=" " alt="" coords="2314,339,2430,314,2435,313,2315,344"/>
+<area shape="rect" id="Node000022" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="2433,386,2587,414"/>
+<area shape="poly" id="edge22_Node000021_Node000022" title=" " alt="" coords="2325,365,2421,384,2415,384,2325,371"/>
+<area shape="rect" id="Node000023" href="$class_real_pass.html#a6d7163b691663d92f31ca20886f9979f" title="The executor is about to run (or drop) its next item: for an insert, take its entry from m_insertQueu..." alt="" coords="2423,527,2597,555"/>
+<area shape="poly" id="edge25_Node000021_Node000023" title=" " alt="" coords="2285,367,2325,387,2366,412,2433,465,2487,517,2482,516,2429,469,2363,417,2322,392,2284,373"/>
+<area shape="rect" id="Node000024" href="$class_real_pass.html#aab2302e8117d96d1a1bfefb6e0bc099b" title="A SHA&#45;256 of the size and first 64 KiB of the regular file path (opened without following a link or b..." alt="" coords="2661,475,2852,503"/>
+<area shape="poly" id="edge26_Node000023_Node000024" title=" " alt="" coords="2579,524,2670,507,2675,506,2580,529"/>
+<area shape="rect" id="Node000026" href="$class_executor.html#a554cab50d6449b456ad4e8309ee11a90" title="Return the environment passed to child processes." alt="" coords="2673,527,2841,555"/>
+<area shape="poly" id="edge28_Node000023_Node000026" title=" " alt="" coords="2597,538,2660,541,2654,541,2597,544"/>
+<area shape="rect" id="Node000027" href="$class_executor.html#ae542d7fba49e96e26fb93c52a9860b22" title="Set the environment passed to all child processes." alt="" coords="2663,579,2851,607"/>
+<area shape="poly" id="edge29_Node000023_Node000027" title=" " alt="" coords="2580,553,2675,576,2670,575,2579,558"/>
+<area shape="rect" id="Node000025" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="2939,475,3096,503"/>
+<area shape="poly" id="edge27_Node000024_Node000025" title=" " alt="" coords="2853,486,2926,489,2921,489,2853,492"/>
+<area shape="poly" id="edge33_Node000030_Node000031" title=" " alt="" coords="1541,105,1585,104,1580,105,1542,110"/>
+<area shape="rect" id="Node000034" href="$class_main_window.html#a9211cb7acf62af3c66fec54ba813da4e" title="Refresh the OTP toolbar action from settings." alt="" coords="1864,144,2088,189"/>
+<area shape="poly" id="edge43_Node000030_Node000034" title=" " alt="" coords="1541,125,1590,129,1851,155,1846,156,1589,134,1542,130"/>
+<area shape="rect" id="Node000032" href="$class_main_window.html#a37c3f03eee7961428579d2f3a9c77df5" title="Show Push and Pull only when Git is in use; enable them only while the interface is." alt="" coords="1866,75,2086,119"/>
+<area shape="poly" id="edge34_Node000031_Node000032" title=" " alt="" coords="1805,94,1853,97,1848,97,1806,100"/>
+<area shape="poly" id="edge37_Node000031_Node000034" title=" " alt="" coords="1793,117,1872,140,1867,140,1793,123"/>
+<area shape="rect" id="Node000036" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="1877,5,2075,50"/>
+<area shape="poly" id="edge40_Node000031_Node000036" title=" " alt="" coords="1792,71,1872,54,1867,55,1793,77"/>
+<area shape="poly" id="edge36_Node000032_Node000010" title=" " alt="" coords="2071,117,2093,130,2109,147,2117,164,2125,181,2141,198,2171,216,2165,216,2137,202,2121,184,2113,167,2105,150,2089,134,2071,123"/>
+<area shape="rect" id="Node000033" href="$class_main_window.html#a1a3647880d3bf6d3e5d3584add2e8d49" title="Enable or disable the Push and Pull actions together." alt="" coords="2139,83,2364,111"/>
+<area shape="poly" id="edge35_Node000032_Node000033" title=" " alt="" coords="2086,94,2126,97,2121,97,2086,100"/>
+<area shape="rect" id="Node000035" href="$class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e" title="Check whether OTP support is enabled." alt="" coords="2159,160,2344,188"/>
+<area shape="poly" id="edge38_Node000034_Node000035" title=" " alt="" coords="2088,167,2146,171,2141,172,2088,172"/>
+<area shape="poly" id="edge39_Node000035_Node000013" title=" " alt="" coords="2344,175,2642,186,2637,187,2345,180"/>
+<area shape="rect" id="Node000037" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="2146,14,2357,42"/>
+<area shape="poly" id="edge41_Node000036_Node000037" title=" " alt="" coords="2075,25,2133,27,2128,28,2076,30"/>
+<area shape="rect" id="Node000038" href="$class_pass_backend_factory.html#aa8ab517b87e5b6923eed8a963cca3706" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="2434,5,2586,50"/>
+<area shape="poly" id="edge42_Node000037_Node000038" title=" " alt="" coords="2357,25,2421,27,2416,28,2358,30"/>
+<area shape="rect" id="Node000040" href="$class_password_display_panel.html#a7810ceca9601d66a4a17706beb5c7ef2" title="Remove all field rows and collapse the container spacing." alt="" coords="1336,463,1502,507"/>
+<area shape="poly" id="edge45_Node000039_Node000040" title=" " alt="" coords="1204,435,1323,464,1317,464,1204,441"/>
+<area shape="rect" id="Node000041" href="$class_qt_pass.html#aaea72043a726c32e580650d090faba1f" title="Close the QR code popup showTextAsQRCode() has open, if any: the autoclear of the panel takes the cod..." alt="" coords="1339,411,1498,439"/>
+<area shape="poly" id="edge46_Node000039_Node000041" title=" " alt="" coords="1248,422,1326,424,1321,425,1249,427"/>
+<area shape="rect" id="Node000043" href="$class_pass_backend_factory.html#a51cc8fe2ab743a6fa1e81182d83a7843" title="Get the active backend, constructing and initialising it on first use after construction or invalidat..." alt="" coords="1625,273,1777,318"/>
+<area shape="poly" id="edge48_Node000042_Node000043" title=" " alt="" coords="443,164,862,164,1139,164,1201,161,1255,155,1348,143,1393,142,1438,148,1488,163,1543,189,1561,206,1569,224,1576,242,1591,259,1613,274,1608,273,1588,263,1571,245,1564,226,1556,209,1540,194,1486,168,1437,153,1392,148,1349,149,1256,161,1201,166,1139,169,862,169,444,169"/>
+<area shape="poly" id="edge49_Node000043_Node000006" title=" " alt="" coords="1777,276,1887,255,1882,256,1778,282"/>
+<area shape="poly" id="edge51_Node000043_Node000010" title=" " alt="" coords="1777,291,1923,284,2091,268,2182,253,2177,254,2091,273,1923,290,1778,297"/>
+<area shape="poly" id="edge50_Node000043_Node000020" title=" " alt="" coords="1778,310,1887,336,1882,336,1778,315"/>
+<area shape="rect" id="Node000044" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="1898,426,2054,454"/>
+<area shape="poly" id="edge52_Node000043_Node000044" title=" " alt="" coords="1778,313,1814,332,1830,346,1839,361,1848,374,1862,388,1888,404,1917,420,1912,419,1886,409,1859,392,1844,378,1835,363,1826,350,1811,337,1777,319"/>
+<area shape="poly" id="edge54_Node000044_Node000044" title=" " alt="" coords="1929,424,1922,417,1928,407,1946,401,1976,399,2008,402,2027,411,2022,410,2007,407,1976,404,1947,406,1931,411,1927,417,1934,426"/>
+<area shape="rect" id="Node000045" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="2170,426,2333,454"/>
+<area shape="poly" id="edge53_Node000044_Node000045" title=" " alt="" coords="2054,437,2157,439,2152,440,2055,442"/>
+<area shape="rect" id="Node000047" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="529,332,696,360"/>
+<area shape="poly" id="edge56_Node000046_Node000047" title=" " alt="" coords="383,458,571,366,567,369,386,462"/>
+<area shape="rect" id="Node000050" href="$class_store_tree.html#ae66c7d3a2c5f172035cdeb1808ce7593" title=" " alt="" coords="549,564,676,592"/>
+<area shape="poly" id="edge62_Node000046_Node000050" title=" " alt="" coords="449,486,478,499,494,511,503,524,512,537,527,549,539,558,534,558,523,554,508,541,499,527,490,515,476,503,449,491"/>
+<area shape="rect" id="Node000051" href="$class_main_window.html#a7491c2974ab54018ac9a7d1738a4f654" title=" " alt="" coords="762,614,965,642"/>
+<area shape="poly" id="edge63_Node000046_Node000051" title=" " alt="" coords="457,486,479,499,491,512,498,525,503,553,508,579,515,591,527,602,555,618,586,630,651,644,716,646,778,644,773,644,716,651,650,649,584,635,553,623,523,606,511,594,503,581,498,554,493,527,486,515,475,503,457,491"/>
+<area shape="rect" id="Node000065" href="$class_store_tree.html#a7c5e7b2806ebe8314f0ec7a72bd8a256" title="Filter the visible entries." alt="" coords="541,460,684,488"/>
+<area shape="poly" id="edge80_Node000046_Node000065" title=" " alt="" coords="467,472,528,474,523,475,468,477"/>
+<area shape="rect" id="Node000069" href="$class_store_model.html#a4a762ee2bc32b9ddab12901d0bff75d1" title="The tree filter for what is typed in the search box." alt="" coords="525,512,700,540"/>
+<area shape="poly" id="edge84_Node000046_Node000069" title=" " alt="" coords="427,486,528,508,523,509,427,491"/>
+<area shape="poly" id="edge57_Node000047_Node000002" title=" " alt="" coords="647,330,748,293,782,286,777,288,749,298,649,334"/>
+<area shape="rect" id="Node000048" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="774,307,953,335"/>
+<area shape="poly" id="edge58_Node000047_Node000048" title=" " alt="" coords="696,335,761,331,756,332,698,340"/>
+<area shape="rect" id="Node000049" href="$class_qt_pass.html#aa1918767cdefea447f1c90272fd95966" title="The clipboard handling for this application instance." alt="" coords="797,359,930,387"/>
+<area shape="poly" id="edge61_Node000047_Node000049" title=" " alt="" coords="697,353,784,364,779,365,697,358"/>
+<area shape="poly" id="edge59_Node000048_Node000003" title=" " alt="" coords="929,304,1027,285,1022,286,931,309"/>
+<area shape="poly" id="edge60_Node000048_Node000039" title=" " alt="" coords="937,333,980,345,1043,372,1100,402,1095,402,1041,377,978,350,937,338"/>
+<area shape="rect" id="Node000052" href="$class_main_window.html#a61bfe9c52ccd7316751509e7453f20b3" title="The entry whose name is exactly the search text, if the filtered tree shows it: team/bank for &quot;team/b..." alt="" coords="1043,535,1232,563"/>
+<area shape="poly" id="edge64_Node000051_Node000052" title=" " alt="" coords="910,611,1026,576,1064,568,1069,567,1027,581,911,616"/>
+<area shape="rect" id="Node000058" href="$class_main_window.html#ae9a674e42e112906d72b37ede211ca4d" title="Depth&#45;first search for the first entry under a folder." alt="" coords="1057,614,1218,642"/>
+<area shape="poly" id="edge72_Node000051_Node000058" title=" " alt="" coords="965,625,1044,628,1039,628,965,630"/>
+<area shape="rect" id="Node000064" href="$class_store_tree.html#a1e44af30d459550e26502c6733705e9d" title="The proxy&#39;s root index for the current store." alt="" coords="1061,666,1214,694"/>
+<area shape="poly" id="edge79_Node000051_Node000064" title=" " alt="" coords="941,639,1049,663,1043,662,940,645"/>
+<area shape="rect" id="Node000053" href="$class_main_window.html#a96848c455f3a2925ffb7250282318162" title="The entry file named exactly as the search text, spaces around the text included; failing that,..." alt="" coords="1310,534,1527,562"/>
+<area shape="poly" id="edge65_Node000052_Node000053" title=" " alt="" coords="1232,546,1298,548,1292,548,1232,551"/>
+<area shape="rect" id="Node000054" href="$class_qt_pass_settings.html#a538e612e04fe934535e1f7525d55743c" title="Get password store directory path." alt="" coords="1596,432,1806,460"/>
+<area shape="poly" id="edge66_Node000053_Node000054" title=" " alt="" coords="1508,531,1540,517,1554,507,1563,495,1573,482,1588,471,1602,467,1607,465,1591,475,1576,486,1567,498,1558,510,1543,522,1509,536"/>
+<area shape="rect" id="Node000055" href="$class_path_validator.html#ab45fab776e795db0071e4561291ca12d" title="Check that a candidate path resolves inside the password store root, after following symlinks and res..." alt="" coords="1601,536,1801,564"/>
+<area shape="poly" id="edge69_Node000053_Node000055" title=" " alt="" coords="1527,546,1588,549,1583,549,1527,551"/>
+<area shape="rect" id="Node000057" href="$class_util.html#ab27949f87883dff41623d3407f5e8379" title="name in dir, as the file system means it." alt="" coords="1649,484,1753,512"/>
+<area shape="poly" id="edge71_Node000053_Node000057" title=" " alt="" coords="1502,531,1631,510,1636,510,1502,536"/>
+<area shape="poly" id="edge67_Node000054_Node000013" title=" " alt="" coords="1806,458,2006,478,2124,486,2245,490,2361,487,2464,476,2509,467,2549,456,2581,441,2606,423,2625,399,2633,374,2633,348,2630,322,2627,295,2627,268,2635,240,2654,214,2655,215,2660,212,2658,217,2640,243,2632,268,2632,295,2635,321,2639,348,2638,375,2629,401,2610,427,2584,445,2551,461,2511,472,2465,482,2361,492,2245,495,2124,491,2005,483,1806,463"/>
+<area shape="poly" id="edge68_Node000054_Node000044" title=" " alt="" coords="1807,441,1885,442,1880,442,1807,446"/>
+<area shape="rect" id="Node000056" href="$class_path_validator.html#a3e074708091e613100680afe2e7d4eb7" title="Where candidate lies in the store, judged as isPathInStore() judges it." alt="" coords="1861,531,2091,559"/>
+<area shape="poly" id="edge70_Node000055_Node000056" title=" " alt="" coords="1802,546,1848,547,1842,548,1802,551"/>
+<area shape="poly" id="edge73_Node000058_Node000058" title=" " alt="" coords="1091,612,1083,605,1089,595,1108,589,1137,587,1169,590,1188,599,1183,598,1168,595,1137,592,1109,594,1093,599,1089,605,1096,614"/>
+<area shape="rect" id="Node000059" href="$class_store_model.html#aa3dee919cc1ea95f64adfdf55d68b988" title="No children for a link inside the store: it is listed by name but never entered, so the view shows no..." alt="" coords="1328,618,1509,646"/>
+<area shape="poly" id="edge74_Node000058_Node000059" title=" " alt="" coords="1218,626,1315,630,1310,630,1218,631"/>
+<area shape="rect" id="Node000060" href="$class_store_model.html#ab68d55f45eea235695da5bb987c6bde2" title="Whether a proxy index is a link (or junction) inside the store, the store root excluded." alt="" coords="1607,623,1795,651"/>
+<area shape="poly" id="edge75_Node000059_Node000060" title=" " alt="" coords="1509,631,1595,635,1589,635,1509,636"/>
+<area shape="rect" id="Node000061" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="1894,583,2058,611"/>
+<area shape="poly" id="edge76_Node000060_Node000061" title=" " alt="" coords="1795,621,1876,611,1882,611,1796,626"/>
+<area shape="rect" id="Node000062" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="1903,635,2048,663"/>
+<area shape="poly" id="edge77_Node000060_Node000062" title=" " alt="" coords="1795,638,1890,645,1885,645,1795,644"/>
+<area shape="rect" id="Node000063" href="$class_store_model.html#a571b6ec5b8d818ad6b86d4f98091b513" title="The path of a file system model index, as the node keeps it." alt="" coords="1902,687,2050,715"/>
+<area shape="poly" id="edge78_Node000060_Node000063" title=" " alt="" coords="1764,649,1861,672,1901,683,1896,683,1860,677,1763,654"/>
+<area shape="rect" id="Node000066" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows; an entry made current meanwhile,..." alt="" coords="771,460,956,488"/>
+<area shape="poly" id="edge81_Node000065_Node000066" title=" " alt="" coords="684,472,758,474,753,475,685,477"/>
+<area shape="rect" id="Node000068" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="771,512,956,540"/>
+<area shape="poly" id="edge83_Node000065_Node000068" title=" " alt="" coords="683,486,781,508,775,509,683,491"/>
+<area shape="rect" id="Node000067" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it." alt="" coords="1064,462,1210,490"/>
+<area shape="poly" id="edge82_Node000066_Node000067" title=" " alt="" coords="956,472,1051,475,1046,476,957,477"/>
+<area shape="poly" id="edge90_Node000070_Node000070" title=" " alt="" coords="313,537,304,529,308,519,325,512,354,510,390,514,405,525,400,525,388,519,354,515,326,517,312,522,309,528,318,538"/>
+<area shape="rect" id="Node000071" href="$namespace_enums.html#a10371ee44aefcd45e202978699eb03ca" title="The command label for pid, as the output panel shows it." alt="" coords="534,690,692,718"/>
+<area shape="poly" id="edge86_Node000070_Node000071" title=" " alt="" coords="393,549,436,556,458,564,479,575,496,592,505,609,513,627,527,646,573,682,568,681,523,650,508,630,500,611,492,595,475,579,456,569,435,561,394,554"/>
+<area shape="poly" id="edge89_Node000071_Node000071" title=" " alt="" coords="570,688,563,681,569,671,585,665,613,663,642,666,659,675,654,674,641,671,613,668,586,670,572,675,568,681,575,690"/>
+<area shape="rect" id="Node000072" href="$namespace_enums.html#ad33195b2ca21f0ffd9b33b76bf09a03e" title="What is known about pid." alt="" coords="789,690,938,718"/>
+<area shape="poly" id="edge87_Node000071_Node000072" title=" " alt="" coords="692,701,776,704,771,704,692,706"/>
+<area shape="poly" id="edge88_Node000072_Node000072" title=" " alt="" coords="821,688,814,681,819,671,836,665,864,663,893,666,910,675,905,674,892,671,863,668,837,670,823,675,819,681,826,690"/>
 </map>
