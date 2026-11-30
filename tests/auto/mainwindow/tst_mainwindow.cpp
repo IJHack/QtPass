@@ -5983,8 +5983,9 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   auto *tree = treeView();
   const QPoint pos = tree->visualRect(tree->currentIndex()).center();
   QVERIFY(tree->indexAt(pos) == tree->currentIndex());
-  // Let the listings settle, so only the removal below asks for a reload.
-  QTest::qWait(1000);
+  // Let the listings settle, so only the removal below asks for a reload:
+  // one still building when the folder goes swaps in a list that has it.
+  QVERIFY(waitForQuietTree());
 
   // Not ModalDriver: it closes a menu left open after 3 s, and a slow
   // runner may take that long to list the store again. Only a menu still
@@ -6006,11 +6007,29 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
       menu->close();
     }
   });
+  // What the tree was doing when the menu had to be closed: a macOS
+  // runner failed this once, and the state tells which step stalled.
+  QString stalled;
+  connect(&poll, &QTimer::timeout, this, [&]() {
+    if (forced && stalled.isEmpty()) {
+      const StoreTree *store = m_window->m_tree;
+      stalled =
+          QStringLiteral("reload queued %1, fresh model %2, still listing "
+                         "[%3], current %4, folder exists %5, watched [%6]")
+              .arg(store->m_reloadTimer.isActive())
+              .arg(store->m_fresh != nullptr)
+              .arg(QStringList(store->m_stillListing.values()).join(u','))
+              .arg(store->currentFile(false))
+              .arg(QFileInfo::exists(folder))
+              .arg(store->m_watcher.directories().join(u','));
+    }
+  });
   poll.start();
   emit tree->customContextMenuRequested(pos);
   poll.stop();
   QVERIFY2(open.isValid(), "the menu opened");
-  QVERIFY2(!forced, "the menu closed by itself");
+  QVERIFY2(!forced,
+           qPrintable(QStringLiteral("the menu closed by itself; ") + stalled));
 }
 
 namespace {
