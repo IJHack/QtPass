@@ -18,8 +18,8 @@ import subprocess
 import sys
 
 REPO_BLOB = "https://github.com/IJHack/QtPass/blob/main/"
-VERSION = "1.8.4"
-ASSET_VERSION = "?v=1.8.4-4"
+VERSION = "1.8.5"
+ASSET_VERSION = "?v=1.8.5-1"
 
 # Repository files that are pages on the site.
 SITE_PAGES = {
