@@ -255,12 +255,14 @@ void ClipboardManager::clear() {
   // from a shown field (trackCopied()) is cleared on purpose, not restored
   // over: it can come long after copyText(), when "before" is stale, and the
   // user chose that copy themselves. Something else copied meanwhile is left
-  // alone. The setting is read now: switched off during the window, the
-  // saved text was still held until here, and is dropped unused.
+  // alone, even if it has the same text: the secret MIME hint distinguishes
+  // our marked copies from a plain-text replacement. The setting is read now:
+  // switched off during the window, the saved text was still held until here,
+  // and is dropped unused.
   const auto putBack = [&](QClipboard::Mode mode,
                            const std::optional<QString> &previous) {
     const QString now = clipboard->text(mode);
-    if (!ours(now)) {
+    if (!ours(now) || !markedSecret(clipboard->mimeData(mode))) {
       return;
     }
     if (restore && previous && !previous->isEmpty() && now == m_clippedText) {
