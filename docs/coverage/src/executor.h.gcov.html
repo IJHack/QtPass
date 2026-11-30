@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 23:10:19</td>
+            <td class="headerValue">2026-11-30 23:49:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -291,10 +291,10 @@
 <span id="L218"><span class="lineNum">     218</span>              :       return m_status;</span>
 <span id="L219"><span class="lineNum">     219</span>              :     }</span>
 <span id="L220"><span class="lineNum">     220</span>              :     /** @brief Drop everything, counts included, for the next command. */</span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         464 :     void clear() {</span></span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">         464 :       take();</span></span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">         464 :       m_status.clear();</span></span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">         464 :     }</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         463 :     void clear() {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">         463 :       take();</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">         463 :       m_status.clear();</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">         463 :     }</span></span>
 <span id="L225"><span class="lineNum">     225</span>              :     /** @brief Longest line still looked at for a status keyword. */</span>
 <span id="L226"><span class="lineNum">     226</span>              :     static constexpr qsizetype kMaxStatusLineBytes = 1024;</span>
 <span id="L227"><span class="lineNum">     227</span>              :     /** @brief Most distinct status keywords counted. */</span>
@@ -689,7 +689,7 @@
 <span id="L616"><span class="lineNum">     616</span>              :    * @brief Whether no command is running and nothing is queued.</span>
 <span id="L617"><span class="lineNum">     617</span>              :    * @return true when the executor has nothing in flight.</span>
 <span id="L618"><span class="lineNum">     618</span>              :    */</span>
-<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">        1093 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
+<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">        1088 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
 <span id="L620"><span class="lineNum">     620</span>              :   /**</span>
 <span id="L621"><span class="lineNum">     621</span>              :    * @brief Whether the stdout of the item whose finished() or error() is</span>
 <span id="L622"><span class="lineNum">     622</span>              :    * being emitted encodes back (toUtf8(), as every writer here does) to</span>

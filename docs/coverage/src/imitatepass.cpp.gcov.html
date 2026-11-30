@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">93.7&nbsp;%</td>
+            <td class="headerCovTableEntryHi">93.6&nbsp;%</td>
             <td class="headerCovTableEntry">1300</td>
-            <td class="headerCovTableEntry">1218</td>
+            <td class="headerCovTableEntry">1217</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 23:10:19</td>
+            <td class="headerValue">2026-11-30 23:49:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -142,26 +142,26 @@
 <span id="L69"><span class="lineNum">      69</span>              : // The helpers are shared by the owning thread and the worker; thread affinity</span>
 <span id="L70"><span class="lineNum">      70</span>              : // tells them apart. Only the worker touches its QProcess, so a cancel can</span>
 <span id="L71"><span class="lineNum">      71</span>              : // never hit an exited process or a reused pid.</span>
-<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1513 : auto ImitatePass::prepareBlocking(QProcess &amp;process)</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1514 : auto ImitatePass::prepareBlocking(QProcess &amp;process)</span></span>
 <span id="L73"><span class="lineNum">      73</span>              :     -&gt; const std::atomic_bool * {</span>
 <span id="L74"><span class="lineNum">      74</span>              :   // In the store's environment: the git ceiling QtPass's own does not</span>
 <span id="L75"><span class="lineNum">      75</span>              :   // carry.</span>
-<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1513 :   if (QThread::currentThread() == thread()) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">        1514 :   if (QThread::currentThread() == thread()) {</span></span>
 <span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">         680 :     process.setProcessEnvironment(storeEnvironment());</span></span>
 <span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         680 :     return nullptr;</span></span>
 <span id="L79"><span class="lineNum">      79</span>              :   }</span>
-<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">         833 :   process.setProcessEnvironment(withCurrentGitPin(m_reencryptEnv));</span></span>
-<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         833 :   return &amp;m_reencryptCancel;</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">         834 :   process.setProcessEnvironment(withCurrentGitPin(m_reencryptEnv));</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">         834 :   return &amp;m_reencryptCancel;</span></span>
 <span id="L82"><span class="lineNum">      82</span>              : }</span>
 <span id="L83"><span class="lineNum">      83</span>              : </span>
-<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        1176 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        1177 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L85"><span class="lineNum">      85</span>              :                                const QString &amp;input, QString *process_out,</span>
 <span id="L86"><span class="lineNum">      86</span>              :                                QString *process_err) -&gt; int {</span>
-<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1176 :   QProcess process;</span></span>
-<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">        1176 :   const std::atomic_bool *cancel = prepareBlocking(process);</span></span>
-<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        1176 :   return Executor::executeBlocking(process, app, args, input, process_out,</span></span>
-<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        1176 :                                    process_err, cancel);</span></span>
-<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        1176 : }</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1177 :   QProcess process;</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">        1177 :   const std::atomic_bool *cancel = prepareBlocking(process);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">        1177 :   return Executor::executeBlocking(process, app, args, input, process_out,</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        1177 :                                    process_err, cancel);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        1177 : }</span></span>
 <span id="L92"><span class="lineNum">      92</span>              : </span>
 <span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">         333 : auto ImitatePass::execBlockingRaw(const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L94"><span class="lineNum">      94</span>              :                                   const QByteArray &amp;input,</span>
@@ -172,15 +172,15 @@
 <span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         333 :                                       nullptr, cancel);</span></span>
 <span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         333 : }</span></span>
 <span id="L101"><span class="lineNum">     101</span>              : </span>
-<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">         842 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">         843 : auto ImitatePass::execBlocking(const QString &amp;app, const QStringList &amp;args,</span></span>
 <span id="L103"><span class="lineNum">     103</span>              :                                QString *process_out, QString *process_err)</span>
 <span id="L104"><span class="lineNum">     104</span>              :     -&gt; int {</span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">        1684 :   return execBlocking(app, args, QString(), process_out, process_err);</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">        1686 :   return execBlocking(app, args, QString(), process_out, process_err);</span></span>
 <span id="L106"><span class="lineNum">     106</span>              : }</span>
 <span id="L107"><span class="lineNum">     107</span>              : </span>
-<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1138 : auto ImitatePass::translatePathForWsl(const QString &amp;path,</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1137 : auto ImitatePass::translatePathForWsl(const QString &amp;path,</span></span>
 <span id="L109"><span class="lineNum">     109</span>              :                                       const QString &amp;exe) const -&gt; QString {</span>
-<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        1138 :   return Executor::translatePathForWsl(path, exe);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">        1137 :   return Executor::translatePathForWsl(path, exe);</span></span>
 <span id="L111"><span class="lineNum">     111</span>              : }</span>
 <span id="L112"><span class="lineNum">     112</span>              : </span>
 <span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">         206 : auto ImitatePass::storeGit(const QStringList &amp;args, QString *out) -&gt; bool {</span></span>
@@ -199,8 +199,8 @@
 <span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">         552 :   return translatePathForWsl(path, m_settings.gitExecutable);</span></span>
 <span id="L127"><span class="lineNum">     127</span>              : }</span>
 <span id="L128"><span class="lineNum">     128</span>              : </span>
-<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         586 : auto ImitatePass::pgpg(const QString &amp;path) const -&gt; QString {</span></span>
-<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         586 :   return translatePathForWsl(path, m_settings.gpgExecutable);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">         585 : auto ImitatePass::pgpg(const QString &amp;path) const -&gt; QString {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         585 :   return translatePathForWsl(path, m_settings.gpgExecutable);</span></span>
 <span id="L131"><span class="lineNum">     131</span>              : }</span>
 <span id="L132"><span class="lineNum">     132</span>              : </span>
 <span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">           2 : void ImitatePass::GitInit() {</span></span>
@@ -287,16 +287,16 @@
 <span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">         163 :   sendDeferredPush();</span></span>
 <span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         175 : }</span></span>
 <span id="L216"><span class="lineNum">     216</span>              : </span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">          83 : void ImitatePass::Show(QString file) {</span></span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         166 :   if (refuseLinkedPath(file + &quot;.gpg&quot;)) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">          82 : void ImitatePass::Show(QString file) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         164 :   if (refuseLinkedPath(file + &quot;.gpg&quot;)) {</span></span>
 <span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           4 :     return;</span></span>
 <span id="L220"><span class="lineNum">     220</span>              :   }</span>
 <span id="L221"><span class="lineNum">     221</span>              :   queueShow(file);</span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          79 :   file = m_settings.passStore + file + &quot;.gpg&quot;;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          78 :   file = m_settings.passStore + file + &quot;.gpg&quot;;</span></span>
 <span id="L223"><span class="lineNum">     223</span>              :   QStringList args = {&quot;-d&quot;,      &quot;--quiet&quot;,    &quot;--yes&quot;, &quot;--no-encrypt-to&quot;,</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">        1027 :                       &quot;--batch&quot;, &quot;--use-agent&quot;};</span></span>
-<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         237 :   args &lt;&lt; maxOutputArgs() &lt;&lt; QStringLiteral(&quot;--&quot;) &lt;&lt; pgpg(file);</span></span>
-<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         158 :   executeGpg(PASS_SHOW, args);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">        1014 :                       &quot;--batch&quot;, &quot;--use-agent&quot;};</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">         234 :   args &lt;&lt; maxOutputArgs() &lt;&lt; QStringLiteral(&quot;--&quot;) &lt;&lt; pgpg(file);</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         156 :   executeGpg(PASS_SHOW, args);</span></span>
 <span id="L227"><span class="lineNum">     227</span>              : }</span>
 <span id="L228"><span class="lineNum">     228</span>              : </span>
 <span id="L229"><span class="lineNum">     229</span>              : namespace {</span>
@@ -1200,23 +1200,23 @@
 <span id="L1127"><span class="lineNum">    1127</span>              :   const int result =</span>
 <span id="L1128"><span class="lineNum">    1128</span> <span class="tlaGNC">         186 :       execBlocking(m_settings.gpgExecutable, args, &amp;status, &amp;err);</span></span>
 <span id="L1129"><span class="lineNum">    1129</span> <span class="tlaGNC">         186 :   if (result != 0) {</span></span>
-<span id="L1130"><span class="lineNum">    1130</span> <span class="tlaGNC">          31 :     return {};</span></span>
+<span id="L1130"><span class="lineNum">    1130</span> <span class="tlaGNC">          30 :     return {};</span></span>
 <span id="L1131"><span class="lineNum">    1131</span>              :   }</span>
 <span id="L1132"><span class="lineNum">    1132</span>              :   static const QRegularExpression encTo(</span>
-<span id="L1133"><span class="lineNum">    1133</span> <span class="tlaGNC">         157 :       QStringLiteral(&quot;^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)&quot;));</span></span>
-<span id="L1134"><span class="lineNum">    1134</span> <span class="tlaGNC">         155 :   QStringList actualKeys;</span></span>
+<span id="L1133"><span class="lineNum">    1133</span> <span class="tlaGNC">         158 :       QStringLiteral(&quot;^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)&quot;));</span></span>
+<span id="L1134"><span class="lineNum">    1134</span> <span class="tlaGNC">         156 :   QStringList actualKeys;</span></span>
 <span id="L1135"><span class="lineNum">    1135</span>              :   for (const QString &amp;line :</span>
-<span id="L1136"><span class="lineNum">    1136</span> <span class="tlaGNC">        3618 :        status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {</span></span>
-<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaGNC">        3308 :     const QRegularExpressionMatch match = encTo.match(line);</span></span>
-<span id="L1138"><span class="lineNum">    1138</span> <span class="tlaGNC">        3308 :     if (match.hasMatch()) {</span></span>
-<span id="L1139"><span class="lineNum">    1139</span> <span class="tlaGNC">        6254 :       actualKeys &lt;&lt; match.captured(1).toUpper();</span></span>
+<span id="L1136"><span class="lineNum">    1136</span> <span class="tlaGNC">        3623 :        status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {</span></span>
+<span id="L1137"><span class="lineNum">    1137</span> <span class="tlaGNC">        3311 :     const QRegularExpressionMatch match = encTo.match(line);</span></span>
+<span id="L1138"><span class="lineNum">    1138</span> <span class="tlaGNC">        3311 :     if (match.hasMatch()) {</span></span>
+<span id="L1139"><span class="lineNum">    1139</span> <span class="tlaGNC">        6256 :       actualKeys &lt;&lt; match.captured(1).toUpper();</span></span>
 <span id="L1140"><span class="lineNum">    1140</span>              :     }</span>
-<span id="L1141"><span class="lineNum">    1141</span> <span class="tlaGNC">        3308 :   }</span></span>
+<span id="L1141"><span class="lineNum">    1141</span> <span class="tlaGNC">        3311 :   }</span></span>
 <span id="L1142"><span class="lineNum">    1142</span>              :   actualKeys.sort();</span>
 <span id="L1143"><span class="lineNum">    1143</span>              :   return actualKeys;</span>
 <span id="L1144"><span class="lineNum">    1144</span> <span class="tlaGNC">         186 : }</span></span>
 <span id="L1145"><span class="lineNum">    1145</span>              : </span>
-<span id="L1146"><span class="lineNum">    1146</span> <span class="tlaGNC">          99 : auto ImitatePass::primaryKeysOf(const QStringList &amp;ids,</span></span>
+<span id="L1146"><span class="lineNum">    1146</span> <span class="tlaGNC">         100 : auto ImitatePass::primaryKeysOf(const QStringList &amp;ids,</span></span>
 <span id="L1147"><span class="lineNum">    1147</span>              :                                 QHash&lt;QString, QString&gt; &amp;primaries,</span>
 <span id="L1148"><span class="lineNum">    1148</span>              :                                 QHash&lt;QString, QString&gt; &amp;names)</span>
 <span id="L1149"><span class="lineNum">    1149</span>              :     -&gt; QSet&lt;QString&gt; {</span>
@@ -1224,13 +1224,13 @@
 <span id="L1151"><span class="lineNum">    1151</span>              :   // and subkey to the fingerprint of its primary key, and that key's first</span>
 <span id="L1152"><span class="lineNum">    1152</span>              :   // user ID for the question.</span>
 <span id="L1153"><span class="lineNum">    1153</span>              :   if (primaries.isEmpty()) {</span>
-<span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">          45 :     QString out;</span></span>
-<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaGNC">          45 :     QString err;</span></span>
-<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">         270 :     if (execBlocking(m_settings.gpgExecutable,</span></span>
-<span id="L1157"><span class="lineNum">    1157</span> <span class="tlaGNC">          45 :                      {QStringLiteral(&quot;--batch&quot;),</span></span>
-<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">          45 :                       QStringLiteral(&quot;--with-colons&quot;),</span></span>
-<span id="L1159"><span class="lineNum">    1159</span> <span class="tlaGNC">          45 :                       QStringLiteral(&quot;--fixed-list-mode&quot;),</span></span>
-<span id="L1160"><span class="lineNum">    1160</span> <span class="tlaGNC">          45 :                       QStringLiteral(&quot;--list-keys&quot;)},</span></span>
+<span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">          46 :     QString out;</span></span>
+<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaGNC">          46 :     QString err;</span></span>
+<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">         276 :     if (execBlocking(m_settings.gpgExecutable,</span></span>
+<span id="L1157"><span class="lineNum">    1157</span> <span class="tlaGNC">          46 :                      {QStringLiteral(&quot;--batch&quot;),</span></span>
+<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">          46 :                       QStringLiteral(&quot;--with-colons&quot;),</span></span>
+<span id="L1159"><span class="lineNum">    1159</span> <span class="tlaGNC">          46 :                       QStringLiteral(&quot;--fixed-list-mode&quot;),</span></span>
+<span id="L1160"><span class="lineNum">    1160</span> <span class="tlaGNC">          46 :                       QStringLiteral(&quot;--list-keys&quot;)},</span></span>
 <span id="L1161"><span class="lineNum">    1161</span>              :                      &amp;out, &amp;err) == 0) {</span>
 <span id="L1162"><span class="lineNum">    1162</span> <span class="tlaGNC">          42 :       QString primaryFpr;</span></span>
 <span id="L1163"><span class="lineNum">    1163</span> <span class="tlaGNC">          42 :       QStringList pendingIds;</span></span>
@@ -1266,13 +1266,13 @@
 <span id="L1193"><span class="lineNum">    1193</span>              :   // A key gpg does not know (a hidden recipient, one not imported) is no</span>
 <span id="L1194"><span class="lineNum">    1194</span>              :   // one this folder's list can name: left out.</span>
 <span id="L1195"><span class="lineNum">    1195</span>              :   QSet&lt;QString&gt; result;</span>
-<span id="L1196"><span class="lineNum">    1196</span> <span class="tlaGNC">         225 :   for (const QString &amp;id : ids) {</span></span>
-<span id="L1197"><span class="lineNum">    1197</span> <span class="tlaGNC">         252 :     const QString fpr = primaries.value(id.toUpper());</span></span>
-<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">         126 :     if (!fpr.isEmpty()) {</span></span>
+<span id="L1196"><span class="lineNum">    1196</span> <span class="tlaGNC">         227 :   for (const QString &amp;id : ids) {</span></span>
+<span id="L1197"><span class="lineNum">    1197</span> <span class="tlaGNC">         254 :     const QString fpr = primaries.value(id.toUpper());</span></span>
+<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">         127 :     if (!fpr.isEmpty()) {</span></span>
 <span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">         122 :       result.insert(fpr);</span></span>
 <span id="L1200"><span class="lineNum">    1200</span>              :     }</span>
 <span id="L1201"><span class="lineNum">    1201</span>              :   }</span>
-<span id="L1202"><span class="lineNum">    1202</span> <span class="tlaGNC">          99 :   return result;</span></span>
+<span id="L1202"><span class="lineNum">    1202</span> <span class="tlaGNC">         100 :   return result;</span></span>
 <span id="L1203"><span class="lineNum">    1203</span>              : }</span>
 <span id="L1204"><span class="lineNum">    1204</span>              : </span>
 <span id="L1205"><span class="lineNum">    1205</span> <span class="tlaGNC">          19 : auto ImitatePass::entryHash(const QString &amp;file) const -&gt; QByteArray {</span></span>
@@ -1311,14 +1311,14 @@
 <span id="L1238"><span class="lineNum">    1238</span> <span class="tlaGNC">          48 :   if (ids.isEmpty()) {</span></span>
 <span id="L1239"><span class="lineNum">    1239</span>              :     // gpg encrypted but its recipients could not be read back: someone the</span>
 <span id="L1240"><span class="lineNum">    1240</span>              :     // entry does not reach, as far as anyone can tell.</span>
-<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaGNC">           2 :     return QSet&lt;QString&gt;{kUnknownReader};</span></span>
+<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaUNC">           0 :     return QSet&lt;QString&gt;{kUnknownReader};</span></span>
 <span id="L1242"><span class="lineNum">    1242</span>              :   }</span>
-<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaGNC">          47 :   QSet&lt;QString&gt; keys = primaryKeysOf(ids, primaries, names);</span></span>
+<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaGNC">          48 :   QSet&lt;QString&gt; keys = primaryKeysOf(ids, primaries, names);</span></span>
 <span id="L1244"><span class="lineNum">    1244</span>              :   // A key gpg encrypted to but did not list (fetched for the probe, say)</span>
 <span id="L1245"><span class="lineNum">    1245</span>              :   // still counts, under its ID: no entry is taken to be readable by it.</span>
-<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaGNC">         111 :   for (const QString &amp;id : ids) {</span></span>
-<span id="L1247"><span class="lineNum">    1247</span> <span class="tlaGNC">          64 :     if (!primaries.contains(id.toUpper())) {</span></span>
-<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaGNC">           4 :       keys.insert(id.toUpper());</span></span>
+<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaGNC">         113 :   for (const QString &amp;id : ids) {</span></span>
+<span id="L1247"><span class="lineNum">    1247</span> <span class="tlaGNC">          65 :     if (!primaries.contains(id.toUpper())) {</span></span>
+<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaGNC">           6 :       keys.insert(id.toUpper());</span></span>
 <span id="L1249"><span class="lineNum">    1249</span>              :     }</span>
 <span id="L1250"><span class="lineNum">    1250</span>              :   }</span>
 <span id="L1251"><span class="lineNum">    1251</span>              :   return keys;</span>
@@ -2032,7 +2032,7 @@
 <span id="L1959"><span class="lineNum">    1959</span> <span class="tlaGNC">          92 :           removed.unite(m_removedReaders.value(fileName));</span></span>
 <span id="L1960"><span class="lineNum">    1960</span> <span class="tlaGNC">          46 :           removed.subtract(*lk.now);</span></span>
 <span id="L1961"><span class="lineNum">    1961</span> <span class="tlaGNC">          46 :           if (lk.beforeUnknown) {</span></span>
-<span id="L1962"><span class="lineNum">    1962</span> <span class="tlaGNC">           3 :             removed.insert(kUnknownReader);</span></span>
+<span id="L1962"><span class="lineNum">    1962</span> <span class="tlaGNC">           2 :             removed.insert(kUnknownReader);</span></span>
 <span id="L1963"><span class="lineNum">    1963</span>              :           }</span>
 <span id="L1964"><span class="lineNum">    1964</span>              :           // A recipient ID that names no known key (hidden by throw-keyids,</span>
 <span id="L1965"><span class="lineNum">    1965</span>              :           // or not in the keyring) may be anyone removed. When every ID is</span>
@@ -2642,11 +2642,11 @@
 <span id="L2569"><span class="lineNum">    2569</span>              :   }</span>
 <span id="L2570"><span class="lineNum">    2570</span> <span class="tlaGNC">          17 : }</span></span>
 <span id="L2571"><span class="lineNum">    2571</span>              : </span>
-<span id="L2572"><span class="lineNum">    2572</span> <span class="tlaGNC">         180 : void ImitatePass::executeGpg(PROCESS id, const QStringList &amp;args, QString input,</span></span>
+<span id="L2572"><span class="lineNum">    2572</span> <span class="tlaGNC">         179 : void ImitatePass::executeGpg(PROCESS id, const QStringList &amp;args, QString input,</span></span>
 <span id="L2573"><span class="lineNum">    2573</span>              :                              bool readStdout, bool readStderr) {</span>
-<span id="L2574"><span class="lineNum">    2574</span> <span class="tlaGNC">         180 :   executeWrapper(id, m_settings.gpgExecutable, args, std::move(input),</span></span>
+<span id="L2574"><span class="lineNum">    2574</span> <span class="tlaGNC">         179 :   executeWrapper(id, m_settings.gpgExecutable, args, std::move(input),</span></span>
 <span id="L2575"><span class="lineNum">    2575</span>              :                  readStdout, readStderr);</span>
-<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaGNC">         180 : }</span></span>
+<span id="L2576"><span class="lineNum">    2576</span> <span class="tlaGNC">         179 : }</span></span>
 <span id="L2577"><span class="lineNum">    2577</span>              : </span>
 <span id="L2578"><span class="lineNum">    2578</span>              : // useGit can be on with no gitExecutable (fresh setup, git removed later);</span>
 <span id="L2579"><span class="lineNum">    2579</span>              : // handing that to the Executor used to wedge the queue (#1682).</span>
@@ -2674,13 +2674,13 @@
 <span id="L2601"><span class="lineNum">    2601</span>              : </span>
 <span id="L2602"><span class="lineNum">    2602</span>              : // Only PASS_* processes reach Pass::finished, so to the interface this looks</span>
 <span id="L2603"><span class="lineNum">    2603</span>              : // the same as RealPass.</span>
-<span id="L2604"><span class="lineNum">    2604</span> <span class="tlaGNC">         287 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
+<span id="L2604"><span class="lineNum">    2604</span> <span class="tlaGNC">         286 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
 <span id="L2605"><span class="lineNum">    2605</span>              :                            const QString &amp;err) {</span>
-<span id="L2606"><span class="lineNum">    2606</span> <span class="tlaGNC">         287 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
+<span id="L2606"><span class="lineNum">    2606</span> <span class="tlaGNC">         286 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
 <span id="L2607"><span class="lineNum">    2607</span>              :   QString error = err;</span>
 <span id="L2608"><span class="lineNum">    2608</span>              :   // A move's git mv runs first in its transaction, so in order: the first</span>
 <span id="L2609"><span class="lineNum">    2609</span>              :   // pending move without an answer is this one's.</span>
-<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaGNC">         287 :   if (id == GIT_MOVE) {</span></span>
+<span id="L2610"><span class="lineNum">    2610</span> <span class="tlaGNC">         286 :   if (id == GIT_MOVE) {</span></span>
 <span id="L2611"><span class="lineNum">    2611</span> <span class="tlaGNC">          17 :     for (PendingMove &amp;move : m_pendingMoves) {</span></span>
 <span id="L2612"><span class="lineNum">    2612</span> <span class="tlaGNC">          17 :       if (!move.landed) {</span></span>
 <span id="L2613"><span class="lineNum">    2613</span> <span class="tlaGNC">          17 :         move.landed = exitCode == 0;</span></span>
@@ -2688,7 +2688,7 @@
 <span id="L2615"><span class="lineNum">    2615</span>              :       }</span>
 <span id="L2616"><span class="lineNum">    2616</span>              :     }</span>
 <span id="L2617"><span class="lineNum">    2617</span>              :   }</span>
-<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaGNC">         287 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
+<span id="L2618"><span class="lineNum">    2618</span> <span class="tlaGNC">         286 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
 <span id="L2619"><span class="lineNum">    2619</span>              :     // Insert()'s gpg step: place the ciphertext before the queued git steps</span>
 <span id="L2620"><span class="lineNum">    2620</span>              :     // run (the executor starts the next item only after this returns). On</span>
 <span id="L2621"><span class="lineNum">    2621</span>              :     // failure it fails like a gpg error: git steps cancelled below.</span>
@@ -2721,15 +2721,15 @@
 <span id="L2648"><span class="lineNum">    2648</span>              :       }</span>
 <span id="L2649"><span class="lineNum">    2649</span>              :     }</span>
 <span id="L2650"><span class="lineNum">    2650</span> <span class="tlaGNC">         101 :   }</span></span>
-<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaGNC">         287 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
-<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaGNC">         287 :   m_transactionOutput.append(out);</span></span>
+<span id="L2651"><span class="lineNum">    2651</span> <span class="tlaGNC">         286 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
+<span id="L2652"><span class="lineNum">    2652</span> <span class="tlaGNC">         286 :   m_transactionOutput.append(out);</span></span>
 <span id="L2653"><span class="lineNum">    2653</span>              : </span>
-<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">         287 :   if (exitCode == 0) {</span></span>
+<span id="L2654"><span class="lineNum">    2654</span> <span class="tlaGNC">         286 :   if (exitCode == 0) {</span></span>
 <span id="L2655"><span class="lineNum">    2655</span> <span class="tlaGNC">         241 :     if (pid == INVALID) {</span></span>
 <span id="L2656"><span class="lineNum">    2656</span>              :       return;</span>
 <span id="L2657"><span class="lineNum">    2657</span>              :     }</span>
 <span id="L2658"><span class="lineNum">    2658</span>              :   } else {</span>
-<span id="L2659"><span class="lineNum">    2659</span> <span class="tlaGNC">          53 :     while (pid == INVALID) {</span></span>
+<span id="L2659"><span class="lineNum">    2659</span> <span class="tlaGNC">          52 :     while (pid == INVALID) {</span></span>
 <span id="L2660"><span class="lineNum">    2660</span> <span class="tlaGNC">           7 :       id = exec.cancelNext();</span></span>
 <span id="L2661"><span class="lineNum">    2661</span> <span class="tlaGNC">           7 :       if (id == -1) {</span></span>
 <span id="L2662"><span class="lineNum">    2662</span>              :         //  this is probably irrecoverable and shall not happen</span>
@@ -2739,9 +2739,9 @@
 <span id="L2666"><span class="lineNum">    2666</span> <span class="tlaGNC">           7 :       pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
 <span id="L2667"><span class="lineNum">    2667</span>              :     }</span>
 <span id="L2668"><span class="lineNum">    2668</span>              :   }</span>
-<span id="L2669"><span class="lineNum">    2669</span> <span class="tlaGNC">         235 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
-<span id="L2670"><span class="lineNum">    2670</span> <span class="tlaGNC">         235 :   m_transactionOutput.clear();</span></span>
-<span id="L2671"><span class="lineNum">    2671</span> <span class="tlaGNC">         235 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
+<span id="L2669"><span class="lineNum">    2669</span> <span class="tlaGNC">         234 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
+<span id="L2670"><span class="lineNum">    2670</span> <span class="tlaGNC">         234 :   m_transactionOutput.clear();</span></span>
+<span id="L2671"><span class="lineNum">    2671</span> <span class="tlaGNC">         234 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
 <span id="L2672"><span class="lineNum">    2672</span> <span class="tlaGNC">          17 :     reencryptMoved(m_pendingMoves.dequeue());</span></span>
 <span id="L2673"><span class="lineNum">    2673</span> <span class="tlaGNC">          17 :     startMovedReencrypts();</span></span>
 <span id="L2674"><span class="lineNum">    2674</span>              :   }</span>
@@ -2759,9 +2759,9 @@
 <span id="L2686"><span class="lineNum">    2686</span> <span class="tlaGNC">         173 :   return Util::copyFileReplacing(output, file, overwrite, error);</span></span>
 <span id="L2687"><span class="lineNum">    2687</span>              : }</span>
 <span id="L2688"><span class="lineNum">    2688</span>              : </span>
-<span id="L2689"><span class="lineNum">    2689</span> <span class="tlaGNC">         298 : void ImitatePass::beforeExecute(PROCESS id) {</span></span>
-<span id="L2690"><span class="lineNum">    2690</span> <span class="tlaGNC">         298 :   m_transaction.transactionAdd(id);</span></span>
-<span id="L2691"><span class="lineNum">    2691</span> <span class="tlaGNC">         298 : }</span></span>
+<span id="L2689"><span class="lineNum">    2689</span> <span class="tlaGNC">         297 : void ImitatePass::beforeExecute(PROCESS id) {</span></span>
+<span id="L2690"><span class="lineNum">    2690</span> <span class="tlaGNC">         297 :   m_transaction.transactionAdd(id);</span></span>
+<span id="L2691"><span class="lineNum">    2691</span> <span class="tlaGNC">         297 : }</span></span>
 <span id="L2692"><span class="lineNum">    2692</span>              : </span>
 <span id="L2693"><span class="lineNum">    2693</span>              : // PCRE, as for RealPass (see Pass::Grep). Runs on a NativeGrep thread; the</span>
 <span id="L2694"><span class="lineNum">    2694</span>              : // result arrives on this thread as finishedGrep.</span>

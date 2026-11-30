@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 23:10:19</td>
+            <td class="headerValue">2026-11-30 23:49:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -224,7 +224,7 @@
 <span id="L151"><span class="lineNum">     151</span>              :   /// @return The store directory set with setStore().</span>
 <span id="L152"><span class="lineNum">     152</span>              :   [[nodiscard]] auto store() const -&gt; QString { return m_store; }</span>
 <span id="L153"><span class="lineNum">     153</span>              :   /// @return The proxy the view shows.</span>
-<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          26 :   [[nodiscard]] auto proxy() -&gt; StoreModel &amp; { return m_proxy; }</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          23 :   [[nodiscard]] auto proxy() -&gt; StoreModel &amp; { return m_proxy; }</span></span>
 <span id="L155"><span class="lineNum">     155</span>              :   /// @return The file system model under the proxy; reload() replaces it.</span>
 <span id="L156"><span class="lineNum">     156</span>              :   [[nodiscard]] auto fileSystem() -&gt; QFileSystemModel &amp; { return *m_fs; }</span>
 <span id="L157"><span class="lineNum">     157</span>              :   /// @return The tree view.</span>
@@ -250,83 +250,84 @@
 <span id="L177"><span class="lineNum">     177</span>              : </span>
 <span id="L178"><span class="lineNum">     178</span>              : private:</span>
 <span id="L179"><span class="lineNum">     179</span>              :   friend class tst_storetree;</span>
-<span id="L180"><span class="lineNum">     180</span>              : </span>
-<span id="L181"><span class="lineNum">     181</span>              :   /**</span>
-<span id="L182"><span class="lineNum">     182</span>              :    * @brief A file system model as the tree uses it: `*.gpg` only, and not</span>
-<span id="L183"><span class="lineNum">     183</span>              :    *        watching (see the class description).</span>
-<span id="L184"><span class="lineNum">     184</span>              :    * @return The new model, not rooted yet.</span>
-<span id="L185"><span class="lineNum">     185</span>              :    */</span>
-<span id="L186"><span class="lineNum">     186</span>              :   auto makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt;;</span>
-<span id="L187"><span class="lineNum">     187</span>              :   /**</span>
-<span id="L188"><span class="lineNum">     188</span>              :    * @brief Hide the size, type and date columns and sort by name, once a</span>
-<span id="L189"><span class="lineNum">     189</span>              :    *        source model is attached.</span>
-<span id="L190"><span class="lineNum">     190</span>              :    */</span>
-<span id="L191"><span class="lineNum">     191</span>              :   void setUpColumns();</span>
-<span id="L192"><span class="lineNum">     192</span>              :   /**</span>
-<span id="L193"><span class="lineNum">     193</span>              :    * @brief Watch @p dir from now on, as the shown model has listed it.</span>
-<span id="L194"><span class="lineNum">     194</span>              :    * @param dir Absolute folder path.</span>
-<span id="L195"><span class="lineNum">     195</span>              :    */</span>
-<span id="L196"><span class="lineNum">     196</span>              :   void watchDir(const QString &amp;dir);</span>
-<span id="L197"><span class="lineNum">     197</span>              :   /**</span>
-<span id="L198"><span class="lineNum">     198</span>              :    * @brief Swap in the model reload() built, restoring the view.</span>
-<span id="L199"><span class="lineNum">     199</span>              :    */</span>
-<span id="L200"><span class="lineNum">     200</span>              :   void swapInFresh();</span>
-<span id="L201"><span class="lineNum">     201</span>              :   /**</span>
-<span id="L202"><span class="lineNum">     202</span>              :    * @brief The shown model listed @p path: watch it, list it in a model</span>
-<span id="L203"><span class="lineNum">     203</span>              :    *        being built too, and filter again once the listings a swap did</span>
-<span id="L204"><span class="lineNum">     204</span>              :    *        not wait for are done.</span>
-<span id="L205"><span class="lineNum">     205</span>              :    * @param path Absolute folder path.</span>
-<span id="L206"><span class="lineNum">     206</span>              :    */</span>
-<span id="L207"><span class="lineNum">     207</span>              :   void shownListed(const QString &amp;path);</span>
-<span id="L208"><span class="lineNum">     208</span>              :   /**</span>
-<span id="L209"><span class="lineNum">     209</span>              :    * @brief Make the entry a swap could not show current again, once it</span>
-<span id="L210"><span class="lineNum">     210</span>              :    *        shows. The wait ends when the listings the swap did not wait for</span>
-<span id="L211"><span class="lineNum">     211</span>              :    *        are in, or when another entry is made current, even one</span>
-<span id="L212"><span class="lineNum">     212</span>              :    *        deselected since.</span>
-<span id="L213"><span class="lineNum">     213</span>              :    */</span>
-<span id="L214"><span class="lineNum">     214</span>              :   void restoreCurrent();</span>
-<span id="L215"><span class="lineNum">     215</span>              : </span>
-<span id="L216"><span class="lineNum">     216</span>              :   /** @brief The tree view this object drives; owned by the main window. */</span>
-<span id="L217"><span class="lineNum">     217</span>              :   QTreeView *m_view;</span>
-<span id="L218"><span class="lineNum">     218</span>              :   /**</span>
-<span id="L219"><span class="lineNum">     219</span>              :    * @brief Source model over the store directory, filtered to `*.gpg`;</span>
-<span id="L220"><span class="lineNum">     220</span>              :    *        replaced by setStore() and reload().</span>
-<span id="L221"><span class="lineNum">     221</span>              :    */</span>
-<span id="L222"><span class="lineNum">     222</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fs;</span>
-<span id="L223"><span class="lineNum">     223</span>              :   /**</span>
-<span id="L224"><span class="lineNum">     224</span>              :    * @brief The model reload() replaced, kept until the next one: a caller</span>
-<span id="L225"><span class="lineNum">     225</span>              :    *        still holding it reads stale rows instead of freed memory.</span>
-<span id="L226"><span class="lineNum">     226</span>              :    */</span>
-<span id="L227"><span class="lineNum">     227</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_retired;</span>
-<span id="L228"><span class="lineNum">     228</span>              :   /** @brief The model reload() is building, until it is swapped in. */</span>
-<span id="L229"><span class="lineNum">     229</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fresh;</span>
-<span id="L230"><span class="lineNum">     230</span>              :   /** @brief Folders m_fresh still has to list before the swap. */</span>
-<span id="L231"><span class="lineNum">     231</span>              :   QSet&lt;QString&gt; m_freshPending;</span>
-<span id="L232"><span class="lineNum">     232</span>              :   /** @brief Folders still being listed when m_fresh was swapped in. */</span>
-<span id="L233"><span class="lineNum">     233</span>              :   QSet&lt;QString&gt; m_stillListing;</span>
-<span id="L234"><span class="lineNum">     234</span>              :   /** @brief The current entry a swap could not show yet. */</span>
-<span id="L235"><span class="lineNum">     235</span>              :   QString m_restoreCurrent;</span>
-<span id="L236"><span class="lineNum">     236</span>              :   /** @brief A reload() came while m_fresh was built: run one after it. */</span>
-<span id="L237"><span class="lineNum">     237</span>              :   bool m_reloadAgain = false;</span>
-<span id="L238"><span class="lineNum">     238</span>              :   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */</span>
-<span id="L239"><span class="lineNum">     239</span>              :   QTimer m_freshDeadline;</span>
-<span id="L240"><span class="lineNum">     240</span>              :   /**</span>
-<span id="L241"><span class="lineNum">     241</span>              :    * @brief The folders the shown model has listed; reload() lists all of</span>
-<span id="L242"><span class="lineNum">     242</span>              :    *        them again.</span>
-<span id="L243"><span class="lineNum">     243</span>              :    */</span>
-<span id="L244"><span class="lineNum">     244</span>              :   QFileSystemWatcher m_watcher;</span>
-<span id="L245"><span class="lineNum">     245</span>              :   /** @brief Waits for the watched folders to be quiet, then reload(). */</span>
-<span id="L246"><span class="lineNum">     246</span>              :   QTimer m_reloadTimer;</span>
-<span id="L247"><span class="lineNum">     247</span>              :   /**</span>
-<span id="L248"><span class="lineNum">     248</span>              :    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the</span>
-<span id="L249"><span class="lineNum">     249</span>              :    *        search filter and handles drag and drop.</span>
-<span id="L250"><span class="lineNum">     250</span>              :    */</span>
-<span id="L251"><span class="lineNum">     251</span>              :   StoreModel m_proxy;</span>
-<span id="L252"><span class="lineNum">     252</span>              :   /** @brief Absolute store directory last passed to setStore(). */</span>
-<span id="L253"><span class="lineNum">     253</span>              :   QString m_store;</span>
-<span id="L254"><span class="lineNum">     254</span>              : };</span>
-<span id="L255"><span class="lineNum">     255</span>              : </span>
-<span id="L256"><span class="lineNum">     256</span>              : #endif // SRC_STORETREE_H_</span>
+<span id="L180"><span class="lineNum">     180</span>              :   friend class tst_mainwindow;</span>
+<span id="L181"><span class="lineNum">     181</span>              : </span>
+<span id="L182"><span class="lineNum">     182</span>              :   /**</span>
+<span id="L183"><span class="lineNum">     183</span>              :    * @brief A file system model as the tree uses it: `*.gpg` only, and not</span>
+<span id="L184"><span class="lineNum">     184</span>              :    *        watching (see the class description).</span>
+<span id="L185"><span class="lineNum">     185</span>              :    * @return The new model, not rooted yet.</span>
+<span id="L186"><span class="lineNum">     186</span>              :    */</span>
+<span id="L187"><span class="lineNum">     187</span>              :   auto makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt;;</span>
+<span id="L188"><span class="lineNum">     188</span>              :   /**</span>
+<span id="L189"><span class="lineNum">     189</span>              :    * @brief Hide the size, type and date columns and sort by name, once a</span>
+<span id="L190"><span class="lineNum">     190</span>              :    *        source model is attached.</span>
+<span id="L191"><span class="lineNum">     191</span>              :    */</span>
+<span id="L192"><span class="lineNum">     192</span>              :   void setUpColumns();</span>
+<span id="L193"><span class="lineNum">     193</span>              :   /**</span>
+<span id="L194"><span class="lineNum">     194</span>              :    * @brief Watch @p dir from now on, as the shown model has listed it.</span>
+<span id="L195"><span class="lineNum">     195</span>              :    * @param dir Absolute folder path.</span>
+<span id="L196"><span class="lineNum">     196</span>              :    */</span>
+<span id="L197"><span class="lineNum">     197</span>              :   void watchDir(const QString &amp;dir);</span>
+<span id="L198"><span class="lineNum">     198</span>              :   /**</span>
+<span id="L199"><span class="lineNum">     199</span>              :    * @brief Swap in the model reload() built, restoring the view.</span>
+<span id="L200"><span class="lineNum">     200</span>              :    */</span>
+<span id="L201"><span class="lineNum">     201</span>              :   void swapInFresh();</span>
+<span id="L202"><span class="lineNum">     202</span>              :   /**</span>
+<span id="L203"><span class="lineNum">     203</span>              :    * @brief The shown model listed @p path: watch it, list it in a model</span>
+<span id="L204"><span class="lineNum">     204</span>              :    *        being built too, and filter again once the listings a swap did</span>
+<span id="L205"><span class="lineNum">     205</span>              :    *        not wait for are done.</span>
+<span id="L206"><span class="lineNum">     206</span>              :    * @param path Absolute folder path.</span>
+<span id="L207"><span class="lineNum">     207</span>              :    */</span>
+<span id="L208"><span class="lineNum">     208</span>              :   void shownListed(const QString &amp;path);</span>
+<span id="L209"><span class="lineNum">     209</span>              :   /**</span>
+<span id="L210"><span class="lineNum">     210</span>              :    * @brief Make the entry a swap could not show current again, once it</span>
+<span id="L211"><span class="lineNum">     211</span>              :    *        shows. The wait ends when the listings the swap did not wait for</span>
+<span id="L212"><span class="lineNum">     212</span>              :    *        are in, or when another entry is made current, even one</span>
+<span id="L213"><span class="lineNum">     213</span>              :    *        deselected since.</span>
+<span id="L214"><span class="lineNum">     214</span>              :    */</span>
+<span id="L215"><span class="lineNum">     215</span>              :   void restoreCurrent();</span>
+<span id="L216"><span class="lineNum">     216</span>              : </span>
+<span id="L217"><span class="lineNum">     217</span>              :   /** @brief The tree view this object drives; owned by the main window. */</span>
+<span id="L218"><span class="lineNum">     218</span>              :   QTreeView *m_view;</span>
+<span id="L219"><span class="lineNum">     219</span>              :   /**</span>
+<span id="L220"><span class="lineNum">     220</span>              :    * @brief Source model over the store directory, filtered to `*.gpg`;</span>
+<span id="L221"><span class="lineNum">     221</span>              :    *        replaced by setStore() and reload().</span>
+<span id="L222"><span class="lineNum">     222</span>              :    */</span>
+<span id="L223"><span class="lineNum">     223</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fs;</span>
+<span id="L224"><span class="lineNum">     224</span>              :   /**</span>
+<span id="L225"><span class="lineNum">     225</span>              :    * @brief The model reload() replaced, kept until the next one: a caller</span>
+<span id="L226"><span class="lineNum">     226</span>              :    *        still holding it reads stale rows instead of freed memory.</span>
+<span id="L227"><span class="lineNum">     227</span>              :    */</span>
+<span id="L228"><span class="lineNum">     228</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_retired;</span>
+<span id="L229"><span class="lineNum">     229</span>              :   /** @brief The model reload() is building, until it is swapped in. */</span>
+<span id="L230"><span class="lineNum">     230</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fresh;</span>
+<span id="L231"><span class="lineNum">     231</span>              :   /** @brief Folders m_fresh still has to list before the swap. */</span>
+<span id="L232"><span class="lineNum">     232</span>              :   QSet&lt;QString&gt; m_freshPending;</span>
+<span id="L233"><span class="lineNum">     233</span>              :   /** @brief Folders still being listed when m_fresh was swapped in. */</span>
+<span id="L234"><span class="lineNum">     234</span>              :   QSet&lt;QString&gt; m_stillListing;</span>
+<span id="L235"><span class="lineNum">     235</span>              :   /** @brief The current entry a swap could not show yet. */</span>
+<span id="L236"><span class="lineNum">     236</span>              :   QString m_restoreCurrent;</span>
+<span id="L237"><span class="lineNum">     237</span>              :   /** @brief A reload() came while m_fresh was built: run one after it. */</span>
+<span id="L238"><span class="lineNum">     238</span>              :   bool m_reloadAgain = false;</span>
+<span id="L239"><span class="lineNum">     239</span>              :   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */</span>
+<span id="L240"><span class="lineNum">     240</span>              :   QTimer m_freshDeadline;</span>
+<span id="L241"><span class="lineNum">     241</span>              :   /**</span>
+<span id="L242"><span class="lineNum">     242</span>              :    * @brief The folders the shown model has listed; reload() lists all of</span>
+<span id="L243"><span class="lineNum">     243</span>              :    *        them again.</span>
+<span id="L244"><span class="lineNum">     244</span>              :    */</span>
+<span id="L245"><span class="lineNum">     245</span>              :   QFileSystemWatcher m_watcher;</span>
+<span id="L246"><span class="lineNum">     246</span>              :   /** @brief Waits for the watched folders to be quiet, then reload(). */</span>
+<span id="L247"><span class="lineNum">     247</span>              :   QTimer m_reloadTimer;</span>
+<span id="L248"><span class="lineNum">     248</span>              :   /**</span>
+<span id="L249"><span class="lineNum">     249</span>              :    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the</span>
+<span id="L250"><span class="lineNum">     250</span>              :    *        search filter and handles drag and drop.</span>
+<span id="L251"><span class="lineNum">     251</span>              :    */</span>
+<span id="L252"><span class="lineNum">     252</span>              :   StoreModel m_proxy;</span>
+<span id="L253"><span class="lineNum">     253</span>              :   /** @brief Absolute store directory last passed to setStore(). */</span>
+<span id="L254"><span class="lineNum">     254</span>              :   QString m_store;</span>
+<span id="L255"><span class="lineNum">     255</span>              : };</span>
+<span id="L256"><span class="lineNum">     256</span>              : </span>
+<span id="L257"><span class="lineNum">     257</span>              : #endif // SRC_STORETREE_H_</span>
         </pre>
               </td>
             </tr>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 23:10:19</td>
+            <td class="headerValue">2026-11-30 23:49:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -95,10 +95,10 @@
 <span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">         240 :           &amp;ClipboardManager::clear);</span></span>
 <span id="L23"><span class="lineNum">      23</span> <span class="tlaGNC">         240 : }</span></span>
 <span id="L24"><span class="lineNum">      24</span>              : </span>
-<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         246 : void ClipboardManager::setAutoclearTimer() {</span></span>
-<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">         492 :   m_clearTimer.setInterval(MS_PER_SECOND *</span></span>
-<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">         492 :                            QtPassSettings::getAutoclearSeconds());</span></span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         246 : }</span></span>
+<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         247 : void ClipboardManager::setAutoclearTimer() {</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">         494 :   m_clearTimer.setInterval(MS_PER_SECOND *</span></span>
+<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">         494 :                            QtPassSettings::getAutoclearSeconds());</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         247 : }</span></span>
 <span id="L29"><span class="lineNum">      29</span>              : </span>
 <span id="L30"><span class="lineNum">      30</span>              : namespace {</span>
 <span id="L31"><span class="lineNum">      31</span>              : /**</span>
@@ -300,17 +300,17 @@
 <span id="L227"><span class="lineNum">     227</span>              :   }</span>
 <span id="L228"><span class="lineNum">     228</span>              : }</span>
 <span id="L229"><span class="lineNum">     229</span>              : </span>
-<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">          60 : void ClipboardManager::clear() {</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">          61 : void ClipboardManager::clear() {</span></span>
 <span id="L231"><span class="lineNum">     231</span>              :   // A clear before the deadline (a deselect) ends this window: a copy</span>
 <span id="L232"><span class="lineNum">     232</span>              :   // tracked after it starts a full one, not the rest of the old one.</span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          60 :   m_clearTimer.stop();</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          61 :   m_clearTimer.stop();</span></span>
 <span id="L234"><span class="lineNum">     234</span>              :   // Whatever happens below, the saved text is forgotten: it is the user's,</span>
 <span id="L235"><span class="lineNum">     235</span>              :   // and no later autoclear may put it back.</span>
 <span id="L236"><span class="lineNum">     236</span>              :   const std::optional&lt;QString&gt; previousClipboard =</span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">          60 :       std::exchange(m_previousClipboard, std::nullopt);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">          61 :       std::exchange(m_previousClipboard, std::nullopt);</span></span>
 <span id="L238"><span class="lineNum">     238</span>              :   const std::optional&lt;QString&gt; previousSelection =</span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          60 :       std::exchange(m_previousSelection, std::nullopt);</span></span>
-<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">          60 :   if (m_clippedText.isEmpty() &amp;&amp; m_otherCopies.isEmpty()) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          61 :       std::exchange(m_previousSelection, std::nullopt);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">          61 :   if (m_clippedText.isEmpty() &amp;&amp; m_otherCopies.isEmpty()) {</span></span>
 <span id="L241"><span class="lineNum">     241</span>              :     // Nothing of ours is out there. The old code compared the empty tracker</span>
 <span id="L242"><span class="lineNum">     242</span>              :     // with an empty selection, &quot;cleared&quot; that and said so on every deselect.</span>
 <span id="L243"><span class="lineNum">     243</span>              :     return;</span>
