@@ -7,7 +7,7 @@
 # This should probably be part of a release process.
 
 Name: qtpass
-Version: 1.8.4
+Version: 1.8.5
 Release: 1%{?dist}
 Summary: QtPass is a multi-platform GUI for pass, the standard unix password manager.
 License: GPLv3
@@ -61,6 +61,9 @@ fi
 /usr/bin/gtk-update-icon-cache %{_datadir}/icons/hicolor &>/dev/null || :
 
 %changelog
+* Mon Nov 30 2026 Anne Jan Brouwer <qtpass@annejan.com> 1.8.5
+- Updated QtPass
+
 * Mon Oct 26 2026 Anne Jan Brouwer <qtpass@annejan.com> 1.8.4
 - Updated QtPass
 
