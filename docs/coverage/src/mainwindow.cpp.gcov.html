@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 11:56:44</td>
+            <td class="headerValue">2026-11-30 12:54:55</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">97.6&nbsp;%</td>
@@ -498,14 +498,14 @@
 <span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">          78 :   m_firstShowCompleted = true;</span></span>
 <span id="L426"><span class="lineNum">     426</span>              : }</span>
 <span id="L427"><span class="lineNum">     427</span>              : </span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">        9391 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">        9391 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">        9385 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">        9385 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L431"><span class="lineNum">     431</span>              :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L432"><span class="lineNum">     432</span>              :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L434"><span class="lineNum">     434</span>              :   }</span>
-<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">        9391 :   return QMainWindow::event(event);</span></span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">        9385 :   return QMainWindow::event(event);</span></span>
 <span id="L436"><span class="lineNum">     436</span>              : }</span>
 <span id="L437"><span class="lineNum">     437</span>              : </span>
 <span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">         270 : void MainWindow::changeEvent(QEvent *event) {</span></span>
@@ -1927,8 +1927,8 @@
 <span id="L1854"><span class="lineNum">    1854</span>              :   }</span>
 <span id="L1855"><span class="lineNum">    1855</span> <span class="tlaGNC">           4 : }</span></span>
 <span id="L1856"><span class="lineNum">    1856</span>              : </span>
-<span id="L1857"><span class="lineNum">    1857</span> <span class="tlaGNC">        8596 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
-<span id="L1858"><span class="lineNum">    1858</span> <span class="tlaGNC">        8596 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
+<span id="L1857"><span class="lineNum">    1857</span> <span class="tlaGNC">        8593 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
+<span id="L1858"><span class="lineNum">    1858</span> <span class="tlaGNC">        8593 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
 <span id="L1859"><span class="lineNum">    1859</span>              :       event-&gt;type() == QEvent::PaletteChange) {</span>
 <span id="L1860"><span class="lineNum">    1860</span>              :     // Breeze gives these bars a &quot;header&quot; palette and, after a runtime</span>
 <span id="L1861"><span class="lineNum">    1861</span>              :     // light/dark switch, stamps the previous theme's colours back from a</span>
@@ -1936,7 +1936,7 @@
 <span id="L1863"><span class="lineNum">    1863</span>              :     // re-enter the style while it is still applying its palette.</span>
 <span id="L1864"><span class="lineNum">    1864</span> <span class="tlaGNC">          36 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L1865"><span class="lineNum">    1865</span>              :   }</span>
-<span id="L1866"><span class="lineNum">    1866</span> <span class="tlaGNC">        8596 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
+<span id="L1866"><span class="lineNum">    1866</span> <span class="tlaGNC">        8593 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
 <span id="L1867"><span class="lineNum">    1867</span> <span class="tlaGNC">           5 :     auto *key = dynamic_cast&lt;QKeyEvent *&gt;(event);</span></span>
 <span id="L1868"><span class="lineNum">    1868</span> <span class="tlaGNC">           5 :     if (key != nullptr &amp;&amp; key-&gt;key() == Qt::Key_Down) {</span></span>
 <span id="L1869"><span class="lineNum">    1869</span>              :       // Into whichever list is in sight: the tree, or content search results.</span>
@@ -1958,7 +1958,7 @@
 <span id="L1885"><span class="lineNum">    1885</span> <span class="tlaGNC">           3 :       return true;</span></span>
 <span id="L1886"><span class="lineNum">    1886</span>              :     }</span>
 <span id="L1887"><span class="lineNum">    1887</span>              :   }</span>
-<span id="L1888"><span class="lineNum">    1888</span> <span class="tlaGNC">        8593 :   return QObject::eventFilter(obj, event);</span></span>
+<span id="L1888"><span class="lineNum">    1888</span> <span class="tlaGNC">        8590 :   return QObject::eventFilter(obj, event);</span></span>
 <span id="L1889"><span class="lineNum">    1889</span>              : }</span>
 <span id="L1890"><span class="lineNum">    1890</span>              : </span>
 <span id="L1891"><span class="lineNum">    1891</span>              : // Only once the application palette changed (see m_themeSwitched): a bar</span>
