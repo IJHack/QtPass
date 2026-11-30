@@ -132,10 +132,14 @@ fetch_tool() {
 		printf '%s' "${dest}"
 		return
 	fi
+	# --retry alone retries only the classic transient answers (408, 429,
+	# 5xx); the release CDN also answers with odd codes now and then (an
+	# HTTP 618 on #2418), so any failed attempt is retried. The SHA-256 check
+	# below still decides what is used.
 	# stdout is captured by the caller, so progress goes to stderr.
 	echo "==> Fetching ${name}" >&2
 	curl --fail --location --silent --show-error \
-		--connect-timeout 30 --max-time 600 --retry 3 --retry-delay 5 \
+		--connect-timeout 30 --max-time 600 --retry 3 --retry-delay 5 --retry-all-errors \
 		--output "${dest}.part" "${url}"
 	if ! echo "${sha}  ${dest}.part" | sha256sum --check --quiet --status; then
 		echo "Error: ${name} does not match its pinned SHA-256." >&2
