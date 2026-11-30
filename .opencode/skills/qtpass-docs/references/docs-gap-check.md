@@ -12,12 +12,12 @@ anything is changed.
 
 Pick one before you answer or edit:
 
-| Class               | When                                                                 | What to do                                   |
-| ------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
-| Docs are enough     | Process, policy, links, how to contribute                            | Answer from the doc, cite file and heading   |
-| Check the code      | Behaviour, defaults, limits, versions, options, file names, messages | Read the code (table below), then answer     |
-| Docs gap            | The code and the doc disagree, or the doc is silent or too vague     | Write a gap report (step 2), do not edit yet |
-| Not enough evidence | Neither the doc nor the code settles it                              | Say so, and name what would settle it        |
+| Class               | When                                                                | What to do                                   |
+| ------------------- | ------------------------------------------------------------------- | -------------------------------------------- |
+| Docs are enough     | Process, policy, links, how to contribute                           | Answer from the doc, cite file and heading   |
+| Check the code      | Behaviour, defaults, limits, versions, options, filenames, messages | Read the code (table below), then answer     |
+| Docs gap            | The code and the doc disagree, or the doc is silent or too vague    | Write a gap report (step 2), do not edit yet |
+| Not enough evidence | Neither the doc nor the code settles it                             | Say so, and name what would settle it        |
 
 Where the code holds the truth for claims the docs often make:
 
