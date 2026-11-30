@@ -135,7 +135,8 @@ fetch_tool() {
 	# stdout is captured by the caller, so progress goes to stderr.
 	echo "==> Fetching ${name}" >&2
 	curl --fail --location --silent --show-error \
-		--connect-timeout 30 --max-time 600 --retry 3 --retry-delay 5 \
+		--connect-timeout 30 --max-time 600 --retry 5 --retry-delay 10 \
+		--retry-all-errors \
 		--output "${dest}.part" "${url}"
 	if ! echo "${sha}  ${dest}.part" | sha256sum --check --quiet --status; then
 		echo "Error: ${name} does not match its pinned SHA-256." >&2
