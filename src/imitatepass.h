@@ -941,6 +941,53 @@ private:
   /// Set by Init() for the run it starts and cleared by finishReencrypt().
   /// Written only on the owning thread while no worker runs.
   std::optional<PreviousList> m_previousList;
+  /**
+   * @brief The checks Init() runs before it writes anything: no
+   * re-encryption running, the signing key's secret key available, the
+   * list and its signature free or regular files, and the list unchanged
+   * since the users dialog read it. Each refusal is shown.
+   * @param gpgIdFile The `.gpg-id` Init() is to write.
+   * @param signer The store's signer.
+   * @return true when Init() must stop.
+   */
+  auto refuseInitBeforeWrite(const QString &gpgIdFile,
+                             const GpgIdSigner &signer) -> bool;
+  /**
+   * @brief The verified list the entries of @p path were encrypted to
+   * before Init() replaces it, as the PreviousList of the run it starts.
+   * @param path The folder, in the store's own spelling, with a trailing
+   *        separator.
+   * @param gpgIdFile The `.gpg-id` Init() writes there.
+   * @return That list, or nothing when there was none or it was empty or
+   *         unverified.
+   */
+  auto previousListOf(const QString &path, const QString &gpgIdFile)
+      -> std::optional<PreviousList>;
+  /**
+   * @brief Take @p previous as the PreviousList of the run Init() starts
+   * for @p gpgIdFile, unless a run is active or an earlier, unfinished run
+   * of the same list left one: that one still tells whom the changes
+   * removed.
+   * @param gpgIdFile The `.gpg-id` Init() wrote.
+   * @param previous The list it replaced, if verified.
+   */
+  void keepPreviousList(const QString &gpgIdFile,
+                        const std::optional<PreviousList> &previous);
+  /**
+   * @brief After Init() wrote the new list but could not commit it: report
+   * Git's failure and re-encrypt without Git all the same, so nobody just
+   * removed can still read the entries.
+   * @param path The folder, in the store's own spelling.
+   * @param gitExit Git's exit code.
+   * @param gitOut Git's standard output.
+   * @param gitErr Git's error output, shown as the reason when not empty.
+   * @param gpgIdFile The `.gpg-id` Init() wrote.
+   * @param previous The list it replaced, if verified.
+   */
+  void reencryptAfterFailedCommit(const QString &path, int gitExit,
+                                  const QString &gitOut, const QString &gitErr,
+                                  const QString &gpgIdFile,
+                                  const std::optional<PreviousList> &previous);
   /// Entries or folders the current run re-encrypts whatever they are
   /// encrypted to: what the user moved or copied there. Cleared by
   /// finishReencrypt(); written only on the owning thread while no worker

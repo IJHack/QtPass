@@ -1507,8 +1507,6 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   if (refuseLinkedPath(src)) {
     return;
   }
-  QFileInfo srcFileInfo = QFileInfo(src);
-  QFileInfo destFileInfo = QFileInfo(dest);
   // Everything below judges where pass puts the source, not dest as spelled
   // here: pass appends .gpg, or moves into a folder (or a link to one) of
   // the destination's name. Its folders count too: mv into a linked folder
@@ -1520,6 +1518,7 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
 
   // pass re-encrypts a moved or copied entry at its new place, and gpg
   // never returns from a FIFO named like one.
+  const QFileInfo srcFileInfo(src);
   if (refuseSpecialEntry(srcFileInfo.exists() && !srcFileInfo.isFile() &&
                                  !srcFileInfo.isDir()
                              ? src
@@ -1527,74 +1526,8 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
     return;
   }
 
-  // pass always forces when called from QtPass, so refuse file-onto-file:
-  // the user declined to overwrite it.
-  if (!force && srcFileInfo.isFile() && destFileInfo.isFile()) {
-    return;
-  }
-  // Nor anything else already where pass writes: the entry of that name in
-  // a folder an entry is dropped on or renamed into, or a folder of the
-  // moved folder's name inside the one it goes into, which cp -r merges
-  // into, writing through a link inside it. Force is consent for the entry
-  // named as dest only.
-  const QString cleanSrc = QDir::cleanPath(QDir(src).absolutePath());
-  const QString &occupied = target.written;
-  if (QFileInfo::exists(occupied)) {
-    if (sameObject(occupied, src)) {
-      // The source itself. Renamed to its own name or dropped on its own
-      // folder: nothing to do. Respelled in case only on a case-insensitive
-      // file system: pass renames it.
-      if (occupied == cleanSrc) {
-        return;
-      }
-    } else if (!(force && srcFileInfo.isFile() &&
-                 occupied == QDir::cleanPath(QDir(dest).absolutePath()))) {
-      const QString why =
-          tr("%1 already exists, and pass would replace it. Nothing was "
-             "changed; rename one of them first.")
-              .arg(QDir::toNativeSeparators(occupied));
-      emit startingExecuteWrapper();
-      emit critical(id == PASS_MOVE ? tr("Not moved") : tr("Not copied"), why);
-      emit processErrorExit(1, why);
-      return;
-    }
-  }
-
-  // pass re-encrypts what it moves or copies to the destination's list, a
-  // folder's entries also to the lists that go along with it, and, when it
-  // writes into an existing folder, everything already in that folder too
-  // (reencrypt_path on the whole destination).
-  const bool intoFolder = QFileInfo(target.newPath).isDir();
-  if (refuseUnverifiedList(target.written) ||
-      (srcFileInfo.isDir() && refuseUnverifiedTree(src, true)) ||
-      (intoFolder && refuseUnverifiedTree(target.newPath, false))) {
-    return;
-  }
-  // cp -r follows a link inside the folder on BSD and macOS.
-  if (id == PASS_COPY && srcFileInfo.isDir() && refuseLinkInCopiedFolder(src)) {
-    return;
-  }
-  // pass stages what it moved or copied with `git add` on the new path,
-  // and a folder brings whatever lies in it along. It commits there, and a
-  // move commits the removal where the original was as well.
-  const QStringList committing = id == PASS_MOVE
-                                     ? QStringList{src, target.newPath}
-                                     : QStringList{target.newPath};
-  if (refuseUnfinishedGitOperation() || refusePendingPull() ||
-      refuseUnrecordedChanges({src, target.newPath}, committing) ||
-      refuseIgnoredThatMoves(src, target.newPath)) {
-    return;
-  }
-  // A line two key blocks hold may encrypt to either: every list pass
-  // re-encrypts to here, last, so the refusals above run no gpg.
-  QStringList lines = getRecipientList(target.written, m_settings.passStore);
-  if (srcFileInfo.isDir()) {
-    lines << listLinesUnder(src, QString());
-  }
-  if (intoFolder) {
-    lines << listLinesUnder(target.newPath, QString());
-  }
-  if (refuseKeyLinesHeldTwice(lines)) {
+  if (stopsAtOccupiedTarget(id, src, dest, target.written, force) ||
+      refuseMoveOrCopyRisks(id, src, target)) {
     return;
   }
 
@@ -1609,6 +1542,90 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   args << target.passDest;
   m_reencryptScopes.enqueue(target.newPath);
   executePass(id, args);
+}
+
+auto RealPass::stopsAtOccupiedTarget(PROCESS id, const QString &src,
+                                     const QString &dest,
+                                     const QString &occupied, bool force)
+    -> bool {
+  const QFileInfo srcFileInfo(src);
+  // pass always forces when called from QtPass, so refuse file-onto-file:
+  // the user declined to overwrite it.
+  if (!force && srcFileInfo.isFile() && QFileInfo(dest).isFile()) {
+    return true;
+  }
+  // Nor anything else already where pass writes: the entry of that name in
+  // a folder an entry is dropped on or renamed into, or a folder of the
+  // moved folder's name inside the one it goes into, which cp -r merges
+  // into, writing through a link inside it. Force is consent for the entry
+  // named as dest only.
+  if (!QFileInfo::exists(occupied)) {
+    return false;
+  }
+  if (sameObject(occupied, src)) {
+    // The source itself. Renamed to its own name or dropped on its own
+    // folder: nothing to do. Respelled in case only on a case-insensitive
+    // file system: pass renames it.
+    return occupied == QDir::cleanPath(QDir(src).absolutePath());
+  }
+  if (force && srcFileInfo.isFile() &&
+      occupied == QDir::cleanPath(QDir(dest).absolutePath())) {
+    return false;
+  }
+  const QString why =
+      tr("%1 already exists, and pass would replace it. Nothing was "
+         "changed; rename one of them first.")
+          .arg(QDir::toNativeSeparators(occupied));
+  emit startingExecuteWrapper();
+  emit critical(id == PASS_MOVE ? tr("Not moved") : tr("Not copied"), why);
+  emit processErrorExit(1, why);
+  return true;
+}
+
+auto RealPass::refuseMoveOrCopyRisks(PROCESS id, const QString &src,
+                                     const PassMoveTarget &target) -> bool {
+  const QFileInfo srcFileInfo(src);
+  // pass re-encrypts what it moves or copies to the destination's list, a
+  // folder's entries also to the lists that go along with it, and, when it
+  // writes into an existing folder, everything already in that folder too
+  // (reencrypt_path on the whole destination).
+  const bool intoFolder = QFileInfo(target.newPath).isDir();
+  if (refuseUnverifiedList(target.written) ||
+      (srcFileInfo.isDir() && refuseUnverifiedTree(src, true)) ||
+      (intoFolder && refuseUnverifiedTree(target.newPath, false))) {
+    return true;
+  }
+  // cp -r follows a link inside the folder on BSD and macOS.
+  if (id == PASS_COPY && srcFileInfo.isDir() && refuseLinkInCopiedFolder(src)) {
+    return true;
+  }
+  // pass stages what it moved or copied with `git add` on the new path,
+  // and a folder brings whatever lies in it along. It commits there, and a
+  // move commits the removal where the original was as well.
+  const QStringList committing = id == PASS_MOVE
+                                     ? QStringList{src, target.newPath}
+                                     : QStringList{target.newPath};
+  if (refuseUnfinishedGitOperation() || refusePendingPull() ||
+      refuseUnrecordedChanges({src, target.newPath}, committing) ||
+      refuseIgnoredThatMoves(src, target.newPath)) {
+    return true;
+  }
+  // A line two key blocks hold may encrypt to either: every list pass
+  // re-encrypts to here, last, so the refusals above run no gpg.
+  return refuseKeyLinesHeldTwice(linesPassEncryptsTo(src, target));
+}
+
+auto RealPass::linesPassEncryptsTo(const QString &src,
+                                   const PassMoveTarget &target)
+    -> QStringList {
+  QStringList lines = getRecipientList(target.written, m_settings.passStore);
+  if (QFileInfo(src).isDir()) {
+    lines << listLinesUnder(src, QString());
+  }
+  if (QFileInfo(target.newPath).isDir()) {
+    lines << listLinesUnder(target.newPath, QString());
+  }
+  return lines;
 }
 
 // Not `pass grep` (find -L follows links out of the store): the native
