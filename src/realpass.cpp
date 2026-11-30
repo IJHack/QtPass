@@ -162,8 +162,8 @@ auto RealPass::refuseMisreadList(const QString &entry, const QString &tree,
     if (why.isEmpty()) {
       continue;
     }
-    //: %1 is the list's path, %2 says what is wrong with it.
     emit critical(tr("Recipient list reads differently"),
+                  //: %1 is the list's path, %2 says what is wrong with it.
                   tr("pass reads %1 differently from QtPass (%2), so it could "
                      "encrypt to recipients the Users dialog does not show, "
                      "or run gpg with an option from the list. Nothing was "
