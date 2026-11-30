@@ -1526,8 +1526,9 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
     return;
   }
 
-  if (stopsAtOccupiedTarget(id, src, dest, target.written, force) ||
-      refuseMoveOrCopyRisks(id, src, target)) {
+  if (stopsAtOccupiedTarget(id, src, srcFileInfo, dest, target.written,
+                            force) ||
+      refuseMoveOrCopyRisks(id, src, srcFileInfo, target)) {
     return;
   }
 
@@ -1545,10 +1546,10 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
 }
 
 auto RealPass::stopsAtOccupiedTarget(PROCESS id, const QString &src,
+                                     const QFileInfo &srcFileInfo,
                                      const QString &dest,
                                      const QString &occupied, bool force)
     -> bool {
-  const QFileInfo srcFileInfo(src);
   // pass always forces when called from QtPass, so refuse file-onto-file:
   // the user declined to overwrite it.
   if (!force && srcFileInfo.isFile() && QFileInfo(dest).isFile()) {
@@ -1583,8 +1584,8 @@ auto RealPass::stopsAtOccupiedTarget(PROCESS id, const QString &src,
 }
 
 auto RealPass::refuseMoveOrCopyRisks(PROCESS id, const QString &src,
+                                     const QFileInfo &srcFileInfo,
                                      const PassMoveTarget &target) -> bool {
-  const QFileInfo srcFileInfo(src);
   // pass re-encrypts what it moves or copies to the destination's list, a
   // folder's entries also to the lists that go along with it, and, when it
   // writes into an existing folder, everything already in that folder too
@@ -1612,17 +1613,18 @@ auto RealPass::refuseMoveOrCopyRisks(PROCESS id, const QString &src,
   }
   // A line two key blocks hold may encrypt to either: every list pass
   // re-encrypts to here, last, so the refusals above run no gpg.
-  return refuseKeyLinesHeldTwice(linesPassEncryptsTo(src, target));
+  return refuseKeyLinesHeldTwice(
+      linesPassEncryptsTo(src, target, srcFileInfo.isDir(), intoFolder));
 }
 
 auto RealPass::linesPassEncryptsTo(const QString &src,
-                                   const PassMoveTarget &target)
-    -> QStringList {
+                                   const PassMoveTarget &target, bool srcIsDir,
+                                   bool intoFolder) -> QStringList {
   QStringList lines = getRecipientList(target.written, m_settings.passStore);
-  if (QFileInfo(src).isDir()) {
+  if (srcIsDir) {
     lines << listLinesUnder(src, QString());
   }
-  if (QFileInfo(target.newPath).isDir()) {
+  if (intoFolder) {
     lines << listLinesUnder(target.newPath, QString());
   }
   return lines;

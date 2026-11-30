@@ -14,6 +14,7 @@
 #include <optional>
 
 class GpgIdSigner;
+class QFileInfo;
 #include <QQueue>
 #include <QSet>
 
@@ -133,14 +134,15 @@ class RealPass : public Pass {
    * which is refused with a message.
    * @param id PASS_MOVE or PASS_COPY, for the message title.
    * @param src The entry file or folder, absolute.
+   * @param srcFileInfo @p src, as the caller already asked about it.
    * @param dest The destination as the caller spelled it, absolute.
    * @param occupied Where pass writes (PassMoveTarget::written).
    * @param force Consent to overwrite the entry named as @p dest only.
    * @return true when pass must not run.
    */
   auto stopsAtOccupiedTarget(PROCESS id, const QString &src,
-                             const QString &dest, const QString &occupied,
-                             bool force) -> bool;
+                             const QFileInfo &srcFileInfo, const QString &dest,
+                             const QString &occupied, bool force) -> bool;
   /**
    * @brief Whether a move or copy is refused for what pass would do along
    * the way: re-encrypt to an unverified list, follow a link inside a copied
@@ -148,10 +150,12 @@ class RealPass : public Pass {
    * files, or encrypt to a key line two key blocks hold.
    * @param id PASS_MOVE or PASS_COPY.
    * @param src The entry file or folder, absolute.
+   * @param srcFileInfo @p src, as the caller already asked about it.
    * @param target Where pass puts it.
    * @return true when refused; the refusal has been shown.
    */
   auto refuseMoveOrCopyRisks(PROCESS id, const QString &src,
+                             const QFileInfo &srcFileInfo,
                              const PassMoveTarget &target) -> bool;
   /**
    * @brief The recipient lines pass re-encrypts to when it moves or copies
@@ -159,10 +163,14 @@ class RealPass : public Pass {
    * folder, and those in a folder it writes into.
    * @param src The entry file or folder, absolute.
    * @param target Where pass puts it.
+   * @param srcIsDir Whether @p src is a folder, as already established.
+   * @param intoFolder Whether pass writes into an existing folder, as
+   *        already established.
    * @return The lines, unsorted, possibly repeated.
    */
   [[nodiscard]] auto linesPassEncryptsTo(const QString &src,
-                                         const PassMoveTarget &target)
+                                         const PassMoveTarget &target,
+                                         bool srcIsDir, bool intoFolder)
       -> QStringList;
   /**
    * @brief @p path as `pass` names it: relative to the store, without the
