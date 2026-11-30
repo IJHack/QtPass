@@ -1,148 +1,150 @@
 <map id="PassBackendFactory::isIdle" name="PassBackendFactory::isIdle">
-<area shape="rect" id="Node000001" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="3787,1348,3939,1393"/>
-<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="3528,1230,3739,1258"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3805,1340,3660,1261,3661,1256,3810,1341"/>
-<area shape="rect" id="Node000041" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="3533,1423,3734,1468"/>
-<area shape="poly" id="edge77_Node000001_Node000041" title=" " alt="" coords="3781,1398,3705,1425,3704,1420,3775,1399"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1591,1060,1792,1105"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3521,1228,3330,1208,3219,1199,3108,1196,2809,1196,2665,1193,2518,1186,2232,1161,1980,1130,1793,1102,1792,1097,1981,1124,2233,1155,2519,1180,2665,1188,2809,1191,3109,1191,3220,1194,3331,1202,3527,1227"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="810,1196,980,1223"/>
-<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="3521,1261,3331,1286,3220,1294,3109,1297,1952,1297,1814,1295,1672,1289,1397,1269,1156,1245,980,1223,980,1218,1156,1240,1397,1264,1673,1284,1814,1290,1953,1292,3108,1292,3219,1289,3330,1281,3527,1260"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="3281,742,3480,786"/>
-<area shape="poly" id="edge17_Node000002_Node000011" title=" " alt="" coords="3615,1216,3392,789,3395,784,3620,1218"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="1307,1089,1530,1117"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1573,1092,1531,1097,1530,1092,1578,1091"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1068,1100,1219,1127"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1289,1108,1220,1113,1219,1108,1294,1107"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,916,483,943"/>
-<area shape="poly" id="edge15_Node000004_Node000006" title=" " alt="" coords="1289,1092,885,1050,679,1022,530,993,466,971,414,946,413,941,468,966,532,988,680,1017,886,1045,1294,1090"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1050,1110,922,1103,771,1089,630,1069,573,1057,530,1044,489,1022,451,995,400,946,399,941,455,991,492,1018,532,1039,575,1052,631,1064,772,1083,922,1097,1055,1108"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,1110,232,1138"/>
-<area shape="poly" id="edge14_Node000005_Node000008" title=" " alt="" coords="1051,1117,232,1126,232,1120,1053,1112"/>
-<area shape="poly" id="edge11_Node000005_Node000009" title=" " alt="" coords="1089,1134,934,1197,932,1193,1094,1132"/>
-<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="428,901,414,897,385,894,357,896,342,901,338,906,345,915,340,915,333,907,339,897,356,891,385,889,415,891,433,899"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,916,239,943"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="269,940,240,941,237,936,273,937"/>
-<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="351,955,144,1112,141,1108,353,950"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="253,918,288,919,284,922,256,923"/>
-<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="166,1096,151,1091,122,1089,94,1091,79,1096,75,1101,82,1109,77,1111,70,1101,76,1092,93,1086,122,1084,153,1086,171,1094"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,1196,762,1223"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="792,1210,764,1212,762,1207,797,1209"/>
-<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="618,1185,529,1094,398,946,399,941,533,1090,623,1184"/>
-<area shape="poly" id="edge76_Node000011_Node000004" title=" " alt="" coords="3356,797,3275,893,3217,950,3149,1007,3074,1061,2991,1104,2948,1121,2903,1134,2858,1143,2812,1145,1952,1145,1840,1143,1727,1136,1531,1119,1531,1113,1728,1131,1840,1138,1953,1140,2812,1140,2857,1137,2902,1129,2946,1116,2989,1100,3071,1056,3146,1003,3213,946,3271,889,3351,800"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="2103,109,2342,137"/>
-<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="3369,725,3353,666,3329,584,3294,488,3248,386,3190,284,3156,235,3118,189,3077,146,3033,108,2984,76,2932,49,2886,32,2838,21,2789,13,2740,9,2640,12,2543,25,2453,45,2373,68,2258,111,2256,106,2371,63,2452,40,2542,20,2640,7,2740,4,2790,8,2839,15,2887,27,2934,44,2987,71,3036,104,3081,143,3122,185,3160,232,3194,281,3253,383,3299,486,3334,582,3358,664,3374,727"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="3004,372,3211,417"/>
-<area shape="poly" id="edge21_Node000011_Node000014" title=" " alt="" coords="3351,729,3124,420,3126,415,3356,730"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="1579,364,1804,391"/>
-<area shape="poly" id="edge19_Node000012_Node000013" title=" " alt="" coords="2085,109,2030,112,1969,118,1910,133,1854,157,1823,178,1796,204,1751,264,1719,322,1700,365,1696,362,1714,319,1746,261,1792,201,1820,174,1851,152,1908,128,1968,113,2030,106,2090,107"/>
-<area shape="poly" id="edge20_Node000013_Node000006" title=" " alt="" coords="1561,385,1366,394,1145,397,894,397,836,394,785,387,697,373,657,372,617,379,576,397,533,429,511,452,498,476,493,499,492,524,494,579,492,610,486,645,435,805,394,916,389,914,430,803,480,643,487,610,489,579,486,524,488,499,493,474,507,449,529,425,574,392,615,374,656,367,697,368,786,382,837,389,894,392,1145,392,1366,388,1566,383"/>
-<area shape="poly" id="edge29_Node000014_Node000006" title=" " alt="" coords="2986,412,2769,436,2643,445,2516,448,894,448,843,452,794,465,748,484,704,510,662,540,624,575,554,652,495,732,449,809,395,916,390,914,444,806,491,730,550,648,620,571,659,536,701,505,746,479,793,460,842,447,894,443,2516,443,2642,439,2769,431,2991,410"/>
-<area shape="poly" id="edge75_Node000014_Node000008" title=" " alt="" coords="3100,430,3080,509,3047,609,2999,717,2969,770,2935,819,2778,1033,2709,1123,2637,1200,2599,1233,2559,1262,2515,1288,2468,1309,2415,1326,2358,1338,2294,1346,2224,1348,645,1348,565,1341,485,1322,408,1295,337,1263,272,1228,216,1193,142,1141,141,1136,219,1189,275,1223,339,1258,410,1290,487,1317,566,1336,645,1343,2224,1343,2294,1340,2357,1333,2414,1321,2466,1304,2513,1283,2556,1258,2596,1229,2634,1196,2704,1119,2774,1029,2931,816,2965,767,2994,715,3042,607,3075,507,3096,434"/>
-<area shape="poly" id="edge22_Node000014_Node000013" title=" " alt="" coords="3011,368,2932,351,2781,323,2662,308,2543,294,2390,271,2342,261,2199,240,2055,228,1997,221,1951,214,1907,213,1854,228,1828,241,1804,257,1760,295,1727,334,1704,365,1700,362,1722,331,1757,291,1800,252,1825,236,1852,223,1907,208,1952,208,1998,216,2055,223,2199,235,2343,256,2391,265,2543,288,2663,302,2782,318,2934,345,3017,367"/>
-<area shape="rect" id="Node000015" href="$class_main_window.html#a201fc73a7db0d404e8fd49f818696eba" title="Finish a re&#45;encryption pass on the current path." alt="" coords="2400,330,2630,358"/>
-<area shape="poly" id="edge23_Node000014_Node000015" title=" " alt="" coords="2986,382,2933,379,2631,355,2630,349,2933,373,2991,381"/>
-<area shape="rect" id="Node000016" href="$class_main_window.html#a3550b28be1344cf5c012af794dce8c64" title="Slot called when an external process wrapper has started." alt="" coords="2406,160,2624,205"/>
-<area shape="poly" id="edge25_Node000014_Node000016" title=" " alt="" coords="3077,360,3016,297,2976,264,2932,239,2855,211,2774,193,2695,185,2625,182,2624,176,2696,179,2775,188,2857,206,2934,234,2979,260,3020,293,3082,361"/>
-<area shape="rect" id="Node000017" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="1330,634,1508,662"/>
-<area shape="poly" id="edge27_Node000014_Node000017" title=" " alt="" coords="3043,425,2992,448,2934,467,2852,485,2783,496,2664,507,2544,511,2391,524,1891,587,1509,638,1507,633,1891,582,2390,519,2543,506,2664,501,2782,491,2851,480,2932,462,2990,443,3048,423"/>
-<area shape="rect" id="Node000018" href="$class_main_window.html#a270b5f2701f275c3de734f4150a3d897" title="Handle results from a completed grep search." alt="" coords="2408,229,2622,257"/>
-<area shape="poly" id="edge30_Node000014_Node000018" title=" " alt="" coords="3068,362,3008,317,2971,295,2932,277,2853,256,2772,244,2693,239,2623,238,2622,233,2693,233,2772,238,2854,251,2934,272,2973,290,3011,312,3073,362"/>
-<area shape="rect" id="Node000019" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1068,1281,1219,1309"/>
-<area shape="poly" id="edge32_Node000014_Node000019" title=" " alt="" coords="3084,428,3020,517,2979,566,2935,613,2859,686,2797,740,2730,789,2641,845,2485,937,2359,1001,2228,1054,2056,1112,1940,1147,1820,1178,1583,1229,1374,1266,1220,1288,1219,1283,1373,1260,1582,1224,1818,1173,1938,1142,2054,1107,2226,1049,2357,996,2482,933,2638,840,2727,784,2794,736,2856,682,2931,609,2975,562,3015,513,3080,431"/>
-<area shape="rect" id="Node000020" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="2709,59,2912,104"/>
-<area shape="poly" id="edge34_Node000014_Node000020" title=" " alt="" coords="3091,357,3068,305,3034,240,2988,174,2961,144,2931,118,2912,106,2913,101,2935,114,2965,140,2993,171,3038,237,3073,303,3096,359"/>
-<area shape="rect" id="Node000021" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="2696,128,2924,155"/>
-<area shape="poly" id="edge36_Node000014_Node000021" title=" " alt="" coords="3085,358,3060,317,3025,267,2982,217,2932,176,2896,159,2896,153,2934,171,2986,214,3029,264,3064,314,3090,359"/>
-<area shape="rect" id="Node000022" href="$class_main_window.html#a097538a4ac04120ab0995cdfdf657e58" title="Show the content search results in place of the tree, or the tree again." alt="" coords="2688,572,2933,599"/>
-<area shape="poly" id="edge38_Node000014_Node000022" title=" " alt="" coords="3065,425,2934,517,2839,574,2836,569,2932,513,3060,428"/>
-<area shape="rect" id="Node000037" href="$class_main_window.html#a02ec9927bda826675653c0af916c8f33" title="Begin a re&#45;encryption pass on the current path." alt="" coords="2104,350,2341,378"/>
-<area shape="poly" id="edge68_Node000014_Node000037" title=" " alt="" coords="2986,392,2342,371,2341,366,2991,390"/>
-<area shape="poly" id="edge24_Node000015_Node000013" title=" " alt="" coords="2441,326,2304,296,2133,262,2048,250,1970,243,1903,243,1854,252,1807,275,1765,306,1731,338,1706,365,1703,361,1727,335,1761,302,1804,271,1852,247,1903,238,1970,237,2049,244,2134,257,2305,290,2447,325"/>
-<area shape="poly" id="edge26_Node000016_Node000012" title=" " alt="" coords="2388,158,2294,140,2293,135,2393,157"/>
-<area shape="poly" id="edge28_Node000017_Node000006" title=" " alt="" coords="1311,660,1082,694,945,721,811,755,693,794,580,840,416,917,412,913,578,835,692,789,810,750,944,716,1081,689,1316,657"/>
-<area shape="poly" id="edge31_Node000018_Node000012" title=" " alt="" coords="2396,222,2389,220,2372,204,2364,188,2356,172,2341,157,2306,140,2305,135,2344,153,2360,169,2368,185,2377,201,2392,215,2401,222"/>
-<area shape="poly" id="edge33_Node000019_Node000010" title=" " alt="" coords="1050,1280,732,1227,732,1221,1055,1278"/>
-<area shape="poly" id="edge35_Node000020_Node000012" title=" " alt="" coords="2691,91,2344,117,2342,112,2696,89"/>
-<area shape="poly" id="edge37_Node000021_Node000012" title=" " alt="" coords="2678,138,2343,129,2342,124,2683,136"/>
-<area shape="poly" id="edge67_Node000022_Node000018" title=" " alt="" coords="2794,557,2770,510,2735,448,2690,382,2638,321,2592,285,2548,260,2548,255,2595,281,2642,317,2695,378,2739,445,2775,508,2799,559"/>
-<area shape="rect" id="Node000023" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="2417,654,2613,698"/>
-<area shape="poly" id="edge39_Node000022_Node000023" title=" " alt="" coords="2746,605,2591,656,2590,651,2751,603"/>
-<area shape="rect" id="Node000030" href="$class_main_window.html#a6ed67aa63c63c4867166cb21115d64f7" title="Enter in the search box: in content&#45;search mode start (or, for an empty query, cancel) the grep; othe..." alt="" coords="1326,686,1511,730"/>
-<area shape="poly" id="edge66_Node000022_Node000030" title=" " alt="" coords="2670,595,2189,631,1885,657,1579,688,1512,697,1510,692,1578,683,1884,652,2188,626,2675,593"/>
-<area shape="rect" id="Node000034" href="$class_main_window.html#a7cb8cceb6798c42b16f050462c37650f" title="A content&#45;search result was clicked: select the entry in the tree, show it, and go back to the tree (..." alt="" coords="1585,890,1798,934"/>
-<area shape="poly" id="edge65_Node000022_Node000034" title=" " alt="" coords="2783,608,2719,661,2641,713,2561,761,2498,798,2432,827,2343,855,2271,872,2197,886,2049,905,1912,914,1798,916,1797,911,1911,908,2048,899,2196,881,2270,867,2342,850,2430,822,2496,793,2559,757,2638,709,2716,656,2778,611"/>
-<area shape="rect" id="Node000036" href="$class_main_window.html#a7390a38fa0f78bcd05f797c70a959ac5" title="The content&#45;search toggle changed: switch the search box between name filtering and regex content sea..." alt="" coords="2411,534,2619,578"/>
-<area shape="poly" id="edge64_Node000022_Node000036" title=" " alt="" coords="2669,572,2620,569,2619,564,2675,571"/>
-<area shape="poly" id="edge63_Node000023_Node000017" title=" " alt="" coords="2400,675,1509,653,1508,648,2404,672"/>
-<area shape="rect" id="Node000024" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="2133,813,2312,841"/>
-<area shape="poly" id="edge40_Node000023_Node000024" title=" " alt="" coords="2459,705,2253,815,2251,810,2454,707"/>
-<area shape="poly" id="edge41_Node000024_Node000005" title=" " alt="" coords="2203,852,2141,925,2101,964,2057,1000,1992,1045,1938,1076,1881,1099,1805,1120,1726,1136,1644,1145,1561,1150,1481,1150,1334,1142,1220,1128,1219,1123,1334,1136,1481,1145,1561,1145,1643,1140,1725,1131,1804,1115,1879,1094,1936,1071,1989,1040,2053,995,2097,960,2137,921,2198,855"/>
-<area shape="rect" id="Node000025" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="1870,958,2038,986"/>
-<area shape="poly" id="edge42_Node000024_Node000025" title=" " alt="" coords="2184,847,1983,960,1980,955,2179,850"/>
-<area shape="rect" id="Node000031" href="$class_main_window.html#af679b5f4773b48738fc67c5d5179751d" title="The search box changed (name filtering only): drop the pending decrypt and the panel,..." alt="" coords="1862,735,2046,780"/>
-<area shape="poly" id="edge54_Node000024_Node000031" title=" " alt="" coords="2149,809,2043,783,2043,778,2154,808"/>
-<area shape="rect" id="Node000032" href="$class_main_window.html#adc7d4b2b210efab401f0b14641f80464" title="Handle a click on an item in the tree view." alt="" coords="1857,804,2050,849"/>
-<area shape="poly" id="edge55_Node000024_Node000032" title=" " alt="" coords="2115,827,2051,829,2050,824,2120,826"/>
-<area shape="poly" id="edge45_Node000025_Node000003" title=" " alt="" coords="1913,992,1806,1044,1759,1062,1757,1057,1804,1039,1908,994"/>
-<area shape="poly" id="edge43_Node000025_Node000005" title=" " alt="" coords="1852,987,1606,1028,1308,1080,1207,1101,1205,1096,1306,1075,1605,1022,1857,985"/>
-<area shape="poly" id="edge44_Node000025_Node000006" title=" " alt="" coords="1852,973,1420,975,894,975,783,972,673,965,484,945,482,940,673,959,784,967,894,969,1420,969,1857,971"/>
-<area shape="rect" id="Node000026" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="1578,736,1805,763"/>
-<area shape="poly" id="edge46_Node000025_Node000026" title=" " alt="" coords="1924,946,1888,910,1850,863,1837,838,1830,816,1821,797,1803,778,1783,767,1783,761,1806,774,1825,794,1835,814,1842,836,1855,860,1892,906,1929,947"/>
-<area shape="poly" id="edge52_Node000026_Node000017" title=" " alt="" coords="1648,728,1594,702,1529,676,1493,665,1493,660,1531,671,1596,697,1653,728"/>
-<area shape="rect" id="Node000027" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="1309,788,1528,815"/>
-<area shape="poly" id="edge47_Node000026_Node000027" title=" " alt="" coords="1598,768,1496,789,1494,784,1603,766"/>
-<area shape="poly" id="edge53_Node000026_Node000030" title=" " alt="" coords="1578,733,1512,725,1511,719,1583,732"/>
-<area shape="poly" id="edge48_Node000027_Node000006" title=" " alt="" coords="1314,819,1259,829,826,884,484,922,482,917,826,879,1259,824,1319,817"/>
-<area shape="rect" id="Node000028" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="1028,788,1259,815"/>
-<area shape="poly" id="edge49_Node000027_Node000028" title=" " alt="" coords="1291,802,1260,804,1258,799,1296,801"/>
-<area shape="rect" id="Node000029" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="868,788,922,815"/>
-<area shape="poly" id="edge50_Node000028_Node000029" title=" " alt="" coords="1010,803,924,804,922,799,1014,800"/>
-<area shape="poly" id="edge51_Node000029_Node000029" title=" " alt="" coords="934,785,939,778,935,773,921,768,895,766,865,769,852,775,853,782,870,793,865,794,849,785,848,772,864,764,895,761,922,763,938,769,944,778,938,788"/>
-<area shape="poly" id="edge56_Node000032_Node000013" title=" " alt="" coords="1853,795,1850,794,1780,617,1697,394,1699,389,1785,615,1855,791,1858,795"/>
-<area shape="poly" id="edge60_Node000032_Node000030" title=" " alt="" coords="1856,796,1851,794,1835,776,1827,757,1820,741,1803,726,1769,711,1732,699,1655,687,1579,687,1512,693,1511,688,1579,681,1655,682,1733,694,1770,706,1806,722,1824,737,1832,755,1840,773,1854,790,1862,797"/>
-<area shape="rect" id="Node000033" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="1315,869,1522,897"/>
-<area shape="poly" id="edge57_Node000032_Node000033" title=" " alt="" coords="1839,839,1523,875,1522,869,1844,837"/>
-<area shape="poly" id="edge58_Node000032_Node000034" title=" " alt="" coords="1866,855,1763,892,1761,887,1871,853"/>
-<area shape="rect" id="Node000035" href="$class_main_window.html#aa9c1d2737d74bd8b610e33ab6156771e" title="Makes index current and opens it, as a click on it would." alt="" coords="1581,788,1802,815"/>
-<area shape="poly" id="edge61_Node000032_Node000035" title=" " alt="" coords="1839,816,1802,815,1801,809,1844,815"/>
-<area shape="poly" id="edge59_Node000034_Node000033" title=" " alt="" coords="1567,900,1523,897,1522,891,1573,898"/>
-<area shape="poly" id="edge62_Node000035_Node000027" title=" " alt="" coords="1563,802,1529,804,1528,799,1568,801"/>
-<area shape="poly" id="edge71_Node000037_Node000013" title=" " alt="" coords="2086,369,2055,372,1805,378,1804,373,2055,367,2092,368"/>
-<area shape="rect" id="Node000038" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="1853,312,2054,357"/>
-<area shape="poly" id="edge69_Node000037_Node000038" title=" " alt="" coords="2087,350,2055,348,2054,343,2092,349"/>
-<area shape="rect" id="Node000039" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="1853,261,2055,289"/>
-<area shape="poly" id="edge72_Node000037_Node000039" title=" " alt="" coords="2171,344,2054,303,2017,292,2016,287,2056,298,2176,344"/>
-<area shape="poly" id="edge70_Node000038_Node000013" title=" " alt="" coords="1836,355,1782,365,1780,361,1841,352"/>
-<area shape="rect" id="Node000040" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="542,313,751,341"/>
-<area shape="poly" id="edge73_Node000039_Node000040" title=" " alt="" coords="1835,282,1642,291,1420,295,1142,295,934,303,753,318,751,313,934,297,1142,289,1420,289,1642,286,1840,280"/>
-<area shape="poly" id="edge74_Node000040_Node000007" title=" " alt="" coords="581,349,557,362,533,378,456,447,386,523,322,604,266,684,180,827,133,916,128,914,175,824,262,681,318,601,382,520,453,443,529,374,555,357,585,345"/>
-<area shape="poly" id="edge94_Node000041_Node000041" title=" " alt="" coords="3669,1407,3657,1404,3633,1402,3612,1404,3599,1408,3593,1414,3594,1424,3590,1421,3588,1413,3596,1404,3611,1398,3633,1396,3658,1399,3675,1408"/>
-<area shape="rect" id="Node000042" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="3283,1586,3478,1614"/>
-<area shape="poly" id="edge78_Node000041_Node000042" title=" " alt="" coords="3585,1476,3406,1588,3404,1583,3580,1477"/>
-<area shape="rect" id="Node000043" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="3038,1482,3176,1510"/>
-<area shape="poly" id="edge79_Node000042_Node000043" title=" " alt="" coords="3341,1577,3291,1552,3232,1525,3177,1510,3177,1504,3234,1520,3294,1547,3346,1578"/>
-<area shape="rect" id="Node000046" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="2747,1664,2874,1691"/>
-<area shape="poly" id="edge84_Node000042_Node000046" title=" " alt="" coords="3362,1625,3309,1684,3274,1711,3234,1732,3181,1747,3125,1752,3069,1751,3014,1744,2916,1720,2844,1694,2845,1689,2918,1715,3015,1739,3069,1746,3125,1747,3180,1741,3232,1727,3271,1707,3306,1680,3357,1627"/>
-<area shape="rect" id="Node000047" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="3010,1638,3205,1666"/>
-<area shape="poly" id="edge85_Node000042_Node000047" title=" " alt="" coords="3292,1617,3184,1640,3184,1635,3286,1618"/>
-<area shape="rect" id="Node000048" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="3010,1690,3205,1718"/>
-<area shape="poly" id="edge86_Node000042_Node000048" title=" " alt="" coords="3346,1622,3294,1653,3234,1680,3192,1692,3192,1687,3232,1675,3291,1649,3341,1623"/>
-<area shape="rect" id="Node000049" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="2988,1586,3226,1614"/>
-<area shape="poly" id="edge87_Node000042_Node000049" title=" " alt="" coords="3264,1600,3226,1603,3226,1597,3270,1600"/>
-<area shape="rect" id="Node000050" href="$class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu..." alt="" coords="2981,1534,3233,1562"/>
-<area shape="poly" id="edge89_Node000042_Node000050" title=" " alt="" coords="3286,1583,3184,1565,3184,1560,3292,1583"/>
-<area shape="rect" id="Node000044" href="$class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re&#45;encrypting one would let someone on its folder&#39;s list read it who cannot n..." alt="" coords="2390,1382,2640,1410"/>
-<area shape="poly" id="edge80_Node000043_Node000044" title=" " alt="" coords="3080,1471,3017,1419,2976,1393,2932,1373,2883,1361,2833,1355,2782,1353,2732,1356,2639,1368,2566,1384,2565,1379,2639,1363,2731,1350,2782,1348,2833,1349,2884,1356,2934,1368,2979,1388,3021,1415,3085,1472"/>
-<area shape="poly" id="edge81_Node000044_Node000013" title=" " alt="" coords="2510,1365,2500,1266,2489,1196,2474,1119,2452,1038,2423,955,2386,876,2340,803,2271,722,2191,650,2104,586,2016,530,1930,483,1851,445,1733,395,1733,389,1853,440,1933,478,2019,525,2107,581,2194,646,2275,719,2344,800,2391,873,2428,953,2457,1036,2479,1118,2494,1195,2505,1265,2514,1368"/>
-<area shape="rect" id="Node000045" href="$class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath()." alt="" coords="2120,1433,2326,1461"/>
-<area shape="poly" id="edge82_Node000044_Node000045" title=" " alt="" coords="2419,1413,2307,1435,2306,1430,2413,1414"/>
-<area shape="poly" id="edge83_Node000045_Node000041" title=" " alt="" coords="2341,1444,3535,1445,3530,1446,2342,1449"/>
-<area shape="poly" id="edge88_Node000049_Node000046" title=" " alt="" coords="3021,1617,2982,1629,2857,1666,2856,1660,2980,1624,3016,1618"/>
-<area shape="poly" id="edge91_Node000050_Node000045" title=" " alt="" coords="2994,1531,2933,1525,2662,1495,2390,1468,2326,1461,2326,1456,2391,1463,2662,1490,2933,1520,2999,1531"/>
-<area shape="rect" id="Node000051" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="2732,1534,2888,1562"/>
-<area shape="poly" id="edge90_Node000050_Node000051" title=" " alt="" coords="2963,1548,2889,1551,2889,1545,2968,1548"/>
-<area shape="rect" id="Node000052" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="2740,1382,2881,1410"/>
-<area shape="poly" id="edge92_Node000050_Node000052" title=" " alt="" coords="2995,1528,2980,1524,2964,1514,2954,1504,2931,1481,2834,1413,2835,1408,2935,1477,2958,1500,2968,1510,2982,1519,3000,1529"/>
-<area shape="poly" id="edge93_Node000052_Node000044" title=" " alt="" coords="2722,1396,2640,1399,2640,1393,2727,1396"/>
+<area shape="rect" id="Node000001" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="3787,1198,3939,1243"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="3528,1105,3739,1133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3794,1191,3667,1136,3668,1131,3799,1191"/>
+<area shape="rect" id="Node000041" href="$class_imitate_pass.html#a44b84cc53695ae8e242ca182546234d4" title="Start the worker thread once the Executor queue is idle." alt="" coords="3533,1249,3734,1293"/>
+<area shape="poly" id="edge77_Node000001_Node000041" title=" " alt="" coords="3775,1240,3735,1251,3734,1246,3769,1241"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1591,885,1792,929"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3521,1102,3330,1082,3219,1074,3108,1071,2809,1071,2663,1067,2515,1056,2368,1039,2226,1018,1973,973,1787,933,1787,927,1974,968,2227,1013,2368,1034,2515,1050,2663,1061,2809,1066,3109,1066,3220,1069,3331,1077,3527,1102"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="810,958,980,986"/>
+<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="3521,1136,3331,1161,3220,1169,3109,1172,2221,1172,2106,1166,1955,1150,1595,1098,1235,1037,973,989,973,984,1236,1032,1596,1093,1956,1145,2107,1161,2221,1167,3108,1167,3219,1164,3330,1155,3527,1135"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="3281,721,3480,765"/>
+<area shape="poly" id="edge17_Node000002_Node000011" title=" " alt="" coords="3612,1091,3396,768,3398,763,3617,1093"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="1307,893,1530,921"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1573,907,1531,910,1530,904,1578,906"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1068,893,1219,921"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1289,908,1220,910,1219,904,1294,906"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,573,483,601"/>
+<area shape="poly" id="edge15_Node000004_Node000006" title=" " alt="" coords="1354,890,433,604,433,599,1358,886"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1050,895,920,876,768,848,627,813,571,793,530,773,480,733,440,684,410,638,393,604,393,598,414,635,444,681,484,729,532,769,573,788,629,808,769,842,921,871,1055,894"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,893,232,921"/>
+<area shape="poly" id="edge14_Node000005_Node000008" title=" " alt="" coords="1051,909,232,910,232,904,1053,904"/>
+<area shape="poly" id="edge11_Node000005_Node000009" title=" " alt="" coords="1071,926,952,960,950,955,1076,924"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="428,559,414,554,385,552,357,554,342,559,338,564,345,572,340,573,333,564,339,554,356,549,385,546,415,549,433,557"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,573,239,601"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="269,598,240,598,237,594,273,594"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="362,615,137,894,133,891,363,610"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="253,576,288,577,284,580,256,580"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="166,879,151,874,122,872,94,874,79,879,75,884,82,892,77,893,70,884,76,874,93,869,122,866,153,869,171,876"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,958,762,986"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="792,973,764,975,762,970,797,971"/>
+<area shape="poly" id="edge13_Node000010_Node000006" title=" " alt="" coords="616,948,574,905,529,850,483,780,443,708,392,604,393,599,447,706,487,777,533,847,578,901,622,947"/>
+<area shape="poly" id="edge76_Node000011_Node000004" title=" " alt="" coords="3337,773,3245,832,3185,864,3118,896,3045,925,2969,948,2890,964,2812,970,2514,970,2250,973,2045,976,1840,969,1578,944,1474,924,1474,919,1579,939,1840,964,2045,970,2250,967,2514,964,2812,964,2890,959,2967,943,3043,920,3115,891,3182,860,3242,828,3332,775"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="2103,324,2342,351"/>
+<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="3311,714,3142,645,2932,568,2780,525,2660,499,2540,472,2470,451,2389,423,2311,388,2249,354,2249,349,2313,383,2391,418,2472,446,2541,467,2661,494,2782,520,2934,563,3144,640,3316,714"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="3004,322,3211,367"/>
+<area shape="poly" id="edge21_Node000011_Node000014" title=" " alt="" coords="3360,705,3307,602,3271,539,3231,479,3180,418,3133,370,3134,365,3184,414,3235,476,3276,537,3312,599,3365,707"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="1579,285,1804,313"/>
+<area shape="poly" id="edge19_Node000012_Node000013" title=" " alt="" coords="2085,330,1852,315,1805,311,1804,306,1853,310,2090,328"/>
+<area shape="poly" id="edge20_Node000013_Node000006" title=" " alt="" coords="1563,316,1368,337,1256,344,1145,347,894,347,836,349,787,354,744,362,705,375,627,412,532,465,492,492,455,522,401,574,397,571,452,518,489,487,530,461,625,407,703,370,743,357,786,348,835,343,894,342,1145,342,1256,339,1368,332,1568,314"/>
+<area shape="poly" id="edge29_Node000014_Node000006" title=" " alt="" coords="3091,306,3069,254,3036,190,2990,127,2962,99,2932,76,2876,44,2827,24,2781,13,2736,9,2638,13,2516,18,1953,18,1829,22,1725,33,1634,50,1549,68,1464,87,1373,103,1269,115,1145,119,894,119,843,123,795,135,749,154,706,179,664,208,625,242,555,317,496,395,450,470,395,574,390,572,445,467,492,392,551,313,622,238,661,204,703,174,747,149,794,130,843,118,894,114,1145,114,1268,109,1372,98,1463,82,1548,63,1633,44,1724,28,1829,17,1952,12,2516,12,2638,7,2736,4,2782,8,2829,19,2879,40,2934,71,2966,95,2994,124,3040,187,3074,252,3096,308"/>
+<area shape="poly" id="edge75_Node000014_Node000008" title=" " alt="" coords="3104,380,3090,474,3061,596,3039,663,3011,729,2976,793,2935,851,2901,890,2868,920,2837,942,2805,960,2733,989,2640,1020,2528,1053,2387,1083,2226,1109,2054,1131,1879,1148,1709,1161,1553,1170,1420,1172,645,1172,603,1170,562,1164,480,1141,402,1108,329,1068,265,1026,210,986,139,924,138,919,213,981,268,1022,332,1064,404,1103,481,1136,563,1159,604,1165,645,1167,1420,1167,1553,1164,1709,1156,1878,1143,2053,1126,2225,1104,2386,1078,2526,1048,2639,1015,2731,984,2802,955,2834,938,2865,915,2897,886,2931,848,2972,790,3006,727,3034,661,3056,595,3085,473,3100,384"/>
+<area shape="poly" id="edge22_Node000014_Node000013" title=" " alt="" coords="3086,307,3061,265,3027,216,2983,167,2958,146,2932,128,2875,99,2825,79,2779,68,2734,63,2638,65,2516,68,2221,68,2164,66,2115,61,2030,52,1990,51,1949,57,1904,70,1854,93,1824,113,1798,136,1753,191,1721,245,1701,286,1697,283,1716,243,1749,188,1794,133,1821,108,1851,89,1902,65,1948,52,1989,46,2030,47,2115,56,2164,61,2221,63,2516,63,2638,59,2734,58,2780,63,2827,74,2877,94,2934,123,2962,142,2987,163,3031,212,3066,263,3091,308"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#a201fc73a7db0d404e8fd49f818696eba" title="Finish a re&#45;encryption pass on the current path." alt="" coords="2108,121,2338,149"/>
+<area shape="poly" id="edge23_Node000014_Node000015" title=" " alt="" coords="3080,309,3054,277,3019,240,2978,205,2932,177,2852,148,2768,128,2683,115,2598,109,2516,108,2440,111,2314,123,2312,118,2440,106,2516,103,2598,104,2683,110,2769,122,2854,143,2934,173,2981,200,3023,236,3058,274,3085,310"/>
+<area shape="rect" id="Node000016" href="$class_main_window.html#a3550b28be1344cf5c012af794dce8c64" title="Slot called when an external process wrapper has started." alt="" coords="2406,211,2624,256"/>
+<area shape="poly" id="edge25_Node000014_Node000016" title=" " alt="" coords="3059,313,3001,280,2967,264,2932,252,2853,236,2772,228,2694,225,2625,227,2624,222,2694,220,2773,222,2854,231,2934,247,2969,259,3004,275,3065,313"/>
+<area shape="rect" id="Node000017" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="1330,434,1508,462"/>
+<area shape="poly" id="edge27_Node000014_Node000017" title=" " alt="" coords="3017,372,2934,395,2852,408,2787,415,2640,423,2478,429,2341,429,2109,421,1876,416,1740,419,1579,428,1507,436,1505,431,1578,423,1740,414,1876,411,2109,416,2341,424,2478,423,2640,418,2787,410,2851,403,2932,390,3022,371"/>
+<area shape="rect" id="Node000018" href="$class_main_window.html#a270b5f2701f275c3de734f4150a3d897" title="Handle results from a completed grep search." alt="" coords="2408,381,2622,409"/>
+<area shape="poly" id="edge30_Node000014_Node000018" title=" " alt="" coords="2986,364,2933,372,2770,386,2623,394,2622,388,2770,380,2933,367,2991,362"/>
+<area shape="rect" id="Node000019" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1068,1054,1219,1082"/>
+<area shape="poly" id="edge32_Node000014_Node000019" title=" " alt="" coords="3091,379,3029,493,2985,558,2935,618,2817,737,2709,835,2606,913,2554,946,2501,974,2446,998,2388,1019,2328,1036,2264,1049,2121,1066,1955,1071,1690,1071,1220,1071,1219,1066,1690,1066,1955,1066,2121,1060,2263,1044,2327,1030,2387,1014,2444,994,2498,969,2551,941,2603,909,2706,831,2814,733,2931,614,2981,555,3025,490,3087,382"/>
+<area shape="rect" id="Node000020" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="2709,262,2912,307"/>
+<area shape="poly" id="edge34_Node000014_Node000020" title=" " alt="" coords="2985,321,2913,307,2912,302,2991,320"/>
+<area shape="rect" id="Node000021" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="2696,330,2924,358"/>
+<area shape="poly" id="edge36_Node000014_Node000021" title=" " alt="" coords="2985,345,2926,347,2925,342,2991,344"/>
+<area shape="rect" id="Node000022" href="$class_main_window.html#a097538a4ac04120ab0995cdfdf657e58" title="Show the content search results in place of the tree, or the tree again." alt="" coords="2688,577,2933,605"/>
+<area shape="poly" id="edge38_Node000014_Node000022" title=" " alt="" coords="3069,376,2830,579,2827,574,3065,378"/>
+<area shape="rect" id="Node000037" href="$class_main_window.html#a02ec9927bda826675653c0af916c8f33" title="Begin a re&#45;encryption pass on the current path." alt="" coords="2104,197,2341,225"/>
+<area shape="poly" id="edge68_Node000014_Node000037" title=" " alt="" coords="3070,311,3010,262,2972,239,2932,220,2847,195,2758,180,2668,172,2580,171,2496,174,2419,181,2296,199,2294,194,2419,176,2496,169,2580,166,2669,167,2759,175,2848,190,2934,215,2975,234,3013,258,3075,311"/>
+<area shape="poly" id="edge24_Node000015_Node000013" title=" " alt="" coords="2090,153,1975,178,1913,194,1854,213,1776,250,1716,287,1713,282,1774,245,1852,208,1912,189,1974,173,2095,151"/>
+<area shape="poly" id="edge26_Node000016_Node000012" title=" " alt="" coords="2427,262,2391,277,2262,326,2260,321,2389,272,2432,260"/>
+<area shape="poly" id="edge28_Node000017_Node000006" title=" " alt="" coords="1311,441,1159,438,962,442,855,449,745,462,637,482,532,508,495,522,461,540,407,574,403,571,458,535,493,517,530,503,636,477,745,457,854,444,962,436,1159,432,1316,439"/>
+<area shape="poly" id="edge31_Node000018_Node000012" title=" " alt="" coords="2423,378,2297,355,2297,349,2428,377"/>
+<area shape="poly" id="edge33_Node000019_Node000010" title=" " alt="" coords="1050,1052,722,989,722,984,1055,1050"/>
+<area shape="poly" id="edge35_Node000020_Node000012" title=" " alt="" coords="2691,295,2391,324,2343,329,2342,324,2390,319,2696,294"/>
+<area shape="poly" id="edge37_Node000021_Node000012" title=" " alt="" coords="2678,344,2343,342,2342,336,2683,342"/>
+<area shape="poly" id="edge67_Node000022_Node000018" title=" " alt="" coords="2772,568,2537,412,2538,407,2777,568"/>
+<area shape="rect" id="Node000023" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="2417,603,2613,648"/>
+<area shape="poly" id="edge39_Node000022_Node000023" title=" " alt="" coords="2669,608,2614,617,2613,612,2674,607"/>
+<area shape="rect" id="Node000030" href="$class_main_window.html#a6ed67aa63c63c4867166cb21115d64f7" title="Enter in the search box: in content&#45;search mode start (or, for an empty query, cancel) the grep; othe..." alt="" coords="1326,613,1511,657"/>
+<area shape="poly" id="edge66_Node000022_Node000030" title=" " alt="" coords="2771,611,2710,641,2640,663,2523,689,2422,708,2333,720,2249,726,2165,726,2075,723,1852,707,1670,685,1512,657,1511,651,1671,679,1853,702,2075,718,2165,721,2249,720,2333,714,2422,702,2522,684,2639,658,2708,636,2766,613"/>
+<area shape="rect" id="Node000034" href="$class_main_window.html#a7cb8cceb6798c42b16f050462c37650f" title="A content&#45;search result was clicked: select the entry in the tree, show it, and go back to the tree (..." alt="" coords="1585,765,1798,809"/>
+<area shape="poly" id="edge65_Node000022_Node000034" title=" " alt="" coords="2792,616,2766,652,2731,688,2689,724,2641,751,2530,788,2414,814,2296,828,2180,834,2068,833,1965,827,1798,808,1798,803,1966,822,2068,828,2179,829,2295,823,2413,808,2528,783,2639,746,2686,719,2728,685,2762,648,2788,619"/>
+<area shape="rect" id="Node000036" href="$class_main_window.html#a7390a38fa0f78bcd05f797c70a959ac5" title="The content&#45;search toggle changed: switch the search box between name filtering and regex content sea..." alt="" coords="2411,534,2619,579"/>
+<area shape="poly" id="edge64_Node000022_Node000036" title=" " alt="" coords="2669,575,2619,571,2619,566,2675,574"/>
+<area shape="poly" id="edge63_Node000023_Node000017" title=" " alt="" coords="2409,599,2062,511,1899,471,1804,451,1727,444,1648,442,1509,445,1507,440,1648,436,1727,439,1805,446,1900,466,2064,506,2415,598"/>
+<area shape="rect" id="Node000024" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="2133,612,2312,639"/>
+<area shape="poly" id="edge40_Node000023_Node000024" title=" " alt="" coords="2399,626,2313,628,2312,623,2404,625"/>
+<area shape="poly" id="edge41_Node000024_Node000005" title=" " alt="" coords="2201,650,2140,717,2048,800,1993,843,1934,883,1871,917,1806,944,1721,966,1633,976,1545,978,1459,973,1378,963,1304,950,1193,924,1193,919,1306,945,1378,958,1459,968,1545,973,1632,971,1720,960,1804,939,1869,912,1931,878,1990,838,2045,796,2136,714,2197,653"/>
+<area shape="rect" id="Node000025" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="1870,665,2038,693"/>
+<area shape="poly" id="edge42_Node000024_Node000025" title=" " alt="" coords="2132,644,2028,667,2026,662,2137,642"/>
+<area shape="rect" id="Node000031" href="$class_main_window.html#af679b5f4773b48738fc67c5d5179751d" title="The search box changed (name filtering only): drop the pending decrypt and the panel,..." alt="" coords="1862,527,2046,572"/>
+<area shape="poly" id="edge54_Node000024_Node000031" title=" " alt="" coords="2154,607,2036,575,2035,570,2159,607"/>
+<area shape="rect" id="Node000032" href="$class_main_window.html#adc7d4b2b210efab401f0b14641f80464" title="Handle a click on an item in the tree view." alt="" coords="1857,597,2050,641"/>
+<area shape="poly" id="edge55_Node000024_Node000032" title=" " alt="" coords="2115,624,2051,624,2050,619,2120,622"/>
+<area shape="poly" id="edge45_Node000025_Node000003" title=" " alt="" coords="1939,705,1887,786,1850,830,1806,868,1773,887,1770,882,1803,863,1846,826,1883,783,1935,708"/>
+<area shape="poly" id="edge43_Node000025_Node000005" title=" " alt="" coords="1936,704,1883,768,1847,799,1806,824,1760,840,1700,852,1560,866,1417,875,1307,884,1220,897,1219,892,1307,879,1417,870,1559,861,1700,846,1758,835,1804,819,1843,795,1879,764,1932,707"/>
+<area shape="poly" id="edge44_Node000025_Node000006" title=" " alt="" coords="1855,657,1851,656,1839,642,1832,628,1827,601,1822,574,1815,563,1803,552,1771,537,1726,528,1674,523,1618,521,1420,527,894,527,773,532,654,544,459,575,456,570,653,539,773,527,894,522,1420,522,1618,516,1675,518,1727,523,1772,532,1806,547,1819,559,1827,572,1832,600,1837,627,1843,639,1854,652,1860,657"/>
+<area shape="rect" id="Node000026" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="1578,561,1805,589"/>
+<area shape="poly" id="edge46_Node000025_Node000026" title=" " alt="" coords="1870,661,1852,656,1777,623,1718,592,1718,586,1779,619,1854,651,1876,660"/>
+<area shape="poly" id="edge52_Node000026_Node000017" title=" " alt="" coords="1643,555,1451,465,1451,460,1649,554"/>
+<area shape="rect" id="Node000027" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="1309,561,1528,589"/>
+<area shape="poly" id="edge47_Node000026_Node000027" title=" " alt="" coords="1560,576,1530,577,1528,572,1565,574"/>
+<area shape="poly" id="edge53_Node000026_Node000030" title=" " alt="" coords="1608,594,1512,617,1510,612,1613,592"/>
+<area shape="poly" id="edge48_Node000027_Node000006" title=" " alt="" coords="1336,594,1308,603,1259,615,1152,627,1043,633,934,634,827,632,634,619,485,603,483,598,634,614,828,627,934,629,1043,628,1152,622,1259,610,1306,598,1341,592"/>
+<area shape="rect" id="Node000028" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="1028,573,1259,601"/>
+<area shape="poly" id="edge49_Node000027_Node000028" title=" " alt="" coords="1291,581,1260,584,1258,579,1296,579"/>
+<area shape="rect" id="Node000029" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="868,585,922,613"/>
+<area shape="poly" id="edge50_Node000028_Node000029" title=" " alt="" coords="1010,594,924,600,922,595,1014,592"/>
+<area shape="poly" id="edge51_Node000029_Node000029" title=" " alt="" coords="934,582,939,576,935,570,921,566,895,564,865,567,852,573,853,580,870,591,865,592,849,582,848,570,864,561,895,558,922,560,938,566,944,576,938,586"/>
+<area shape="poly" id="edge56_Node000032_Node000013" title=" " alt="" coords="1853,587,1851,586,1837,569,1828,553,1820,521,1816,488,1802,449,1778,409,1751,372,1705,316,1706,311,1755,368,1782,406,1807,447,1821,486,1826,520,1833,551,1841,566,1855,582,1858,587"/>
+<area shape="poly" id="edge60_Node000032_Node000030" title=" " alt="" coords="1839,623,1512,635,1511,630,1844,621"/>
+<area shape="rect" id="Node000033" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="1315,728,1522,755"/>
+<area shape="poly" id="edge57_Node000032_Node000033" title=" " alt="" coords="1840,645,1483,730,1482,725,1844,643"/>
+<area shape="poly" id="edge58_Node000032_Node000034" title=" " alt="" coords="1865,647,1854,656,1829,675,1806,697,1722,766,1720,762,1803,693,1826,671,1851,651,1860,649"/>
+<area shape="rect" id="Node000035" href="$class_main_window.html#aa9c1d2737d74bd8b610e33ab6156771e" title="Makes index current and opens it, as a click on it would." alt="" coords="1581,460,1802,487"/>
+<area shape="poly" id="edge61_Node000032_Node000035" title=" " alt="" coords="1855,588,1851,586,1834,566,1826,546,1819,526,1803,508,1772,491,1772,485,1806,504,1824,523,1831,544,1839,563,1855,582,1861,589"/>
+<area shape="poly" id="edge59_Node000034_Node000033" title=" " alt="" coords="1568,767,1507,759,1506,753,1573,766"/>
+<area shape="poly" id="edge62_Node000035_Node000027" title=" " alt="" coords="1636,494,1460,563,1457,558,1640,492"/>
+<area shape="poly" id="edge71_Node000037_Node000013" title=" " alt="" coords="2086,215,1973,227,1853,246,1785,265,1727,287,1725,282,1783,260,1852,240,1973,221,2091,213"/>
+<area shape="rect" id="Node000038" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="1853,255,2054,300"/>
+<area shape="poly" id="edge69_Node000037_Node000038" title=" " alt="" coords="2147,230,2048,257,2046,252,2152,228"/>
+<area shape="rect" id="Node000039" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="1853,102,2055,130"/>
+<area shape="poly" id="edge72_Node000037_Node000039" title=" " alt="" coords="2164,192,1996,133,1995,128,2169,191"/>
+<area shape="poly" id="edge70_Node000038_Node000013" title=" " alt="" coords="1835,288,1806,292,1804,287,1840,286"/>
+<area shape="rect" id="Node000040" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="542,52,751,79"/>
+<area shape="poly" id="edge73_Node000039_Node000040" title=" " alt="" coords="1841,101,1646,80,1533,72,1420,68,1142,68,753,68,751,63,1142,63,1420,63,1533,66,1647,74,1846,99"/>
+<area shape="poly" id="edge74_Node000040_Node000007" title=" " alt="" coords="553,87,532,100,457,156,387,221,324,292,268,363,181,491,133,574,128,572,177,488,264,360,320,288,384,218,454,152,530,95,556,83"/>
+<area shape="poly" id="edge95_Node000041_Node000041" title=" " alt="" coords="3669,1233,3657,1230,3633,1227,3612,1229,3599,1234,3593,1240,3594,1250,3590,1246,3588,1238,3596,1230,3611,1224,3633,1222,3658,1224,3675,1234"/>
+<area shape="rect" id="Node000042" href="$class_imitate_pass.html#af331446d163c31f1fca714646c0f6244" title="Re&#45;encrypt entire directory." alt="" coords="3283,1396,3478,1423"/>
+<area shape="poly" id="edge78_Node000041_Node000042" title=" " alt="" coords="3580,1300,3409,1398,3407,1393,3575,1302"/>
+<area shape="rect" id="Node000043" href="$class_imitate_pass.html#a7748aba981f125a9d663cb9b40358d4a" title="Copy password file." alt="" coords="3038,1105,3176,1133"/>
+<area shape="poly" id="edge79_Node000042_Node000043" title=" " alt="" coords="3353,1383,3121,1136,3123,1131,3358,1385"/>
+<area shape="rect" id="Node000046" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="2452,1438,2578,1466"/>
+<area shape="poly" id="edge84_Node000042_Node000046" title=" " alt="" coords="3265,1415,2579,1452,2579,1447,3270,1415"/>
+<area shape="rect" id="Node000047" href="$class_imitate_pass.html#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re&#45;encrypt files in dir after the user agreed to it." alt="" coords="3010,1446,3205,1474"/>
+<area shape="poly" id="edge85_Node000042_Node000047" title=" " alt="" coords="3290,1427,3186,1448,3185,1443,3284,1427"/>
+<area shape="rect" id="Node000048" href="$class_imitate_pass.html#abf14214692366809c82ad29e8d18c77b" title="Re&#45;encrypt dir under settings, the current profile&#39;s." alt="" coords="3010,1498,3205,1526"/>
+<area shape="poly" id="edge86_Node000042_Node000048" title=" " alt="" coords="3346,1431,3293,1462,3234,1488,3192,1501,3191,1495,3232,1483,3291,1457,3341,1432"/>
+<area shape="rect" id="Node000049" href="$class_imitate_pass.html#aa30ada0a871c60297f6bde37cec9df2e" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="2988,1550,3226,1578"/>
+<area shape="poly" id="edge87_Node000042_Node000049" title=" " alt="" coords="3360,1434,3306,1490,3272,1517,3235,1540,3202,1553,3201,1547,3232,1535,3269,1513,3303,1486,3355,1436"/>
+<area shape="rect" id="Node000051" href="$class_imitate_pass.html#aa7dcabfb22a244f77dd4e4d2e9906576" title="Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred pu..." alt="" coords="2981,1320,3233,1347"/>
+<area shape="poly" id="edge90_Node000042_Node000051" title=" " alt="" coords="3310,1391,3160,1351,3160,1345,3316,1391"/>
+<area shape="rect" id="Node000044" href="$class_imitate_pass.html#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re&#45;encrypting one would let someone on its folder&#39;s list read it who cannot n..." alt="" coords="2390,1206,2640,1234"/>
+<area shape="poly" id="edge80_Node000043_Node000044" title=" " alt="" coords="3025,1133,2601,1208,2600,1203,3020,1134"/>
+<area shape="poly" id="edge81_Node000044_Node000013" title=" " alt="" coords="2512,1190,2506,1084,2497,1011,2483,929,2462,843,2432,757,2392,676,2368,638,2340,602,2278,540,2207,486,2130,441,2051,403,1972,372,1897,348,1773,316,1772,311,1899,343,1974,367,2053,398,2133,436,2210,482,2282,536,2344,599,2372,634,2396,673,2437,755,2467,841,2488,928,2503,1010,2511,1084,2516,1193"/>
+<area shape="rect" id="Node000045" href="$class_imitate_pass.html#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath()." alt="" coords="2120,1257,2326,1285"/>
+<area shape="poly" id="edge82_Node000044_Node000045" title=" " alt="" coords="2419,1237,2307,1259,2306,1254,2413,1238"/>
+<area shape="poly" id="edge83_Node000045_Node000041" title=" " alt="" coords="2341,1268,2809,1268,3108,1268,3535,1271,3529,1271,3108,1274,2809,1274,2341,1274"/>
+<area shape="rect" id="Node000050" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="2711,1501,2910,1545"/>
+<area shape="poly" id="edge88_Node000049_Node000050" title=" " alt="" coords="2985,1548,2910,1539,2910,1534,2991,1548"/>
+<area shape="poly" id="edge89_Node000050_Node000046" title=" " alt="" coords="2697,1496,2576,1469,2576,1464,2702,1497"/>
+<area shape="poly" id="edge92_Node000051_Node000045" title=" " alt="" coords="2963,1346,2933,1350,2810,1354,2687,1350,2578,1338,2469,1321,2291,1288,2291,1283,2470,1316,2578,1332,2688,1344,2810,1349,2933,1344,2968,1345"/>
+<area shape="rect" id="Node000052" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="2732,1308,2888,1335"/>
+<area shape="poly" id="edge91_Node000051_Node000052" title=" " alt="" coords="2963,1328,2889,1327,2889,1322,2968,1328"/>
+<area shape="rect" id="Node000053" href="$class_imitate_pass.html#ae647ee1e408862bb6d66ee4d6324f0b1" title="Move password file." alt="" coords="2740,1206,2881,1234"/>
+<area shape="poly" id="edge93_Node000051_Node000053" title=" " alt="" coords="3052,1314,2849,1237,2849,1232,3057,1314"/>
+<area shape="poly" id="edge94_Node000053_Node000044" title=" " alt="" coords="2722,1220,2640,1223,2640,1218,2727,1220"/>
 </map>

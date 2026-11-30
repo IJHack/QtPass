@@ -1,27 +1,29 @@
 <map id="GpgIdSigner::verifyFile" name="GpgIdSigner::verifyFile">
-<area shape="rect" id="Node000001" title="Read gpgIdFile and verify it against &lt;file&gt;.sig." alt="" coords="1188,126,1356,154"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#a849c5089c91fa9599653d9dad6e4c28c" title="The recipients a dialog may preselect for editing the list of dir." alt="" coords="950,99,1137,127"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1170,128,1137,127,1138,121,1175,128"/>
-<area shape="rect" id="Node000011" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="947,151,1140,179"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="1176,150,1141,157,1140,152,1170,151"/>
-<area shape="rect" id="Node000003" href="$class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29" title="Whether the folder&#39;s recipient list reads differently now from when loadRecipients() read it: a pull,..." alt="" coords="704,5,889,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="984,93,863,53,864,48,989,94"/>
-<area shape="rect" id="Node000007" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="242,70,446,98"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="933,111,446,91,446,85,936,106"/>
-<area shape="rect" id="Node000008" href="$class_pass.html#aa326b1fc7fa60136eac3181a0b983816" title="Refuse an Init() under initIfUnchanged() when the folder&#39;s list no longer reads as the caller read it..." alt="" coords="707,124,886,152"/>
-<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="937,124,887,132,887,126,932,124"/>
-<area shape="rect" id="Node000004" href="$class_users_dialog.html#aa1630582c14afcef9ad80398752762a4" title="Handle dialog acceptance." alt="" coords="495,15,646,43"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="686,29,647,31,647,26,691,28"/>
+<area shape="rect" id="Node000001" title="Read gpgIdFile and verify it against &lt;file&gt;.sig." alt="" coords="1247,126,1415,154"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a849c5089c91fa9599653d9dad6e4c28c" title="The recipients a dialog may preselect for editing the list of dir." alt="" coords="1009,99,1196,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1229,128,1196,127,1197,121,1234,128"/>
+<area shape="rect" id="Node000012" href="$class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f" title="Sign a .gpg&#45;id with the configured key and verify the result; failures are reported through critical(..." alt="" coords="1006,151,1199,179"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="1235,150,1200,157,1199,152,1229,151"/>
+<area shape="rect" id="Node000003" href="$class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29" title="Whether the folder&#39;s recipient list reads differently now from when loadRecipients() read it: a pull,..." alt="" coords="763,5,948,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1043,93,922,53,923,48,1048,94"/>
+<area shape="rect" id="Node000007" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="242,72,446,100"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="992,112,446,93,446,87,995,107"/>
+<area shape="rect" id="Node000008" href="$class_pass.html#aa326b1fc7fa60136eac3181a0b983816" title="Refuse an Init() under initIfUnchanged() when the folder&#39;s list no longer reads as the caller read it..." alt="" coords="766,124,945,152"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="991,124,946,132,946,126,996,124"/>
+<area shape="rect" id="Node000004" href="$class_users_dialog.html#aa1630582c14afcef9ad80398752762a4" title="Handle dialog acceptance." alt="" coords="524,15,676,43"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="745,29,677,31,676,26,750,28"/>
 <area shape="rect" id="Node000005" href="$class_users_dialog.html#a56e762c68f4ae6faf7e50c227598e0f1" title="Connect dialog signals." alt="" coords="241,16,447,44"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="477,30,448,32,447,27,482,29"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="507,30,448,32,447,27,512,29"/>
 <area shape="rect" id="Node000006" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,44,193,72"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="223,45,194,50,192,45,227,43"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="224,72,194,71,193,65,229,71"/>
-<area shape="rect" id="Node000009" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="508,176,634,204"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="721,156,635,178,634,173,715,157"/>
-<area shape="rect" id="Node000010" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="516,124,625,152"/>
-<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="689,138,625,141,625,136,694,138"/>
-<area shape="rect" id="Node000012" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="694,176,899,204"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="934,176,899,182,899,177,928,177"/>
-<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="676,190,634,193,634,188,681,190"/>
+<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="224,74,194,72,193,66,229,72"/>
+<area shape="rect" id="Node000009" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="546,124,654,152"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="748,139,655,141,655,136,753,138"/>
+<area shape="rect" id="Node000010" href="$class_imitate_pass.html#ac2b10e33bee018dd0803ac0f2fcf1d62" title="The checks Init() runs before it writes anything: no re&#45;encryption running, the signing key&#39;s secret ..." alt="" coords="495,176,705,221"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="781,156,699,178,698,173,776,157"/>
+<area shape="rect" id="Node000011" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="281,214,407,242"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="482,212,408,223,407,218,477,212"/>
+<area shape="rect" id="Node000013" href="$class_imitate_pass.html#a86a50ad28d84a9c08a43b1de2621bb55" title="Bring the signature in line with the list just written: a new one when signing is on,..." alt="" coords="753,210,958,238"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="1029,183,917,212,916,207,1024,183"/>
+<area shape="poly" id="edge14_Node000013_Node000011" title=" " alt="" coords="741,232,705,236,600,237,495,236,407,233,408,228,495,230,600,232,705,230,735,232"/>
 </map>

@@ -1,24 +1,27 @@
 <map id="Pass::insertFailed" name="Pass::insertFailed">
-<area shape="rect" id="Node000001" title="Emitted when an Insert() fails through a queued command, before the generic processErrorExit(): the p..." alt="" coords="933,160,1066,188"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#a23d86a80c0e1772771f097062dc0ab7c" title="Report a process that exited non&#45;zero; called by finished()." alt="" coords="696,109,880,137"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="921,156,849,140,849,135,927,156"/>
-<area shape="rect" id="Node000009" href="$class_password_dialog.html#a1795ae0584aa5d5237e8819aca573d4c" title="Construct a PasswordDialog for editing an existing password file." alt="" coords="450,198,643,243"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="914,179,692,202,644,208,644,203,691,197,920,179"/>
-<area shape="rect" id="Node000010" href="$class_password_dialog.html#a61ddeb0b0a60558c150a6fbe35306c2e" title="Construct a PasswordDialog for entering a new password." alt="" coords="691,236,885,280"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="951,193,847,237,846,232,946,194"/>
-<area shape="rect" id="Node000003" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="492,109,601,137"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="678,124,602,126,601,121,683,123"/>
-<area shape="rect" id="Node000004" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="246,5,402,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="506,102,401,48,371,36,371,31,403,43,511,101"/>
-<area shape="rect" id="Node000005" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="255,57,393,85"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="474,108,386,88,386,83,479,106"/>
-<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="261,109,387,137"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="474,124,388,126,387,121,479,123"/>
-<area shape="rect" id="Node000007" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="280,161,368,189"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="474,140,369,168,367,162,479,139"/>
-<area shape="rect" id="Node000008" href="$class_pass.html#a57b61261a84b79bb73b209b3511a87ff" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="5,178,198,223"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="262,183,198,192,197,187,267,181"/>
-<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="213,211,306,211,354,207,401,198,437,186,471,169,524,138,529,137,474,174,439,191,403,203,355,212,306,217,213,216"/>
-<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="673,240,644,238,644,233,679,241"/>
-<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="821,220,810,216,788,214,768,216,756,221,751,227,752,237,748,233,746,225,753,216,767,211,788,209,811,211,826,221"/>
+<area shape="rect" id="Node000001" title="Emitted when an Insert() fails through a queued command, before the generic processErrorExit(): the p..." alt="" coords="975,189,1108,217"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a23d86a80c0e1772771f097062dc0ab7c" title="Report a process that exited non&#45;zero; called by finished()." alt="" coords="738,139,922,166"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="963,185,891,170,891,164,969,185"/>
+<area shape="rect" id="Node000010" href="$class_password_dialog.html#a1795ae0584aa5d5237e8819aca573d4c" title="Construct a PasswordDialog for editing an existing password file." alt="" coords="492,228,685,272"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="956,209,734,231,686,237,686,232,733,226,962,208"/>
+<area shape="rect" id="Node000011" href="$class_password_dialog.html#a61ddeb0b0a60558c150a6fbe35306c2e" title="Construct a PasswordDialog for entering a new password." alt="" coords="733,265,927,310"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="993,223,889,267,888,262,988,224"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="534,139,643,166"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="720,153,644,155,643,150,725,152"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="267,5,423,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="558,128,508,88,443,48,412,36,412,31,445,43,511,84,564,128"/>
+<area shape="rect" id="Node000005" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="276,57,414,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="529,133,443,106,391,88,390,83,445,101,534,133"/>
+<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="38,139,165,166"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="516,150,444,150,246,150,166,152,164,147,246,145,444,145,521,149"/>
+<area shape="rect" id="Node000007" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="301,228,388,256"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="548,173,445,219,390,235,388,230,443,214,542,174"/>
+<area shape="rect" id="Node000009" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="246,160,444,204"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="517,161,445,172,444,167,522,160"/>
+<area shape="rect" id="Node000008" href="$class_pass.html#a57b61261a84b79bb73b209b3511a87ff" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="5,245,198,290"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="283,249,199,260,198,254,288,247"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="213,286,268,291,327,290,387,283,443,265,458,255,468,243,476,228,490,213,526,186,559,168,564,166,529,191,494,217,481,232,472,246,462,259,445,270,388,288,328,296,268,296,213,292"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="228,169,166,163,165,157,233,167"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="715,270,686,267,686,262,721,270"/>
+<area shape="poly" id="edge14_Node000011_Node000011" title=" " alt="" coords="863,249,852,246,830,243,810,245,798,250,793,256,794,266,790,263,788,255,795,246,809,240,830,238,853,241,868,250"/>
 </map>

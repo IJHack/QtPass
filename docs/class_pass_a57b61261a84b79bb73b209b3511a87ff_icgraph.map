@@ -1,14 +1,17 @@
 <map id="Pass::emitProcessFinishedSignal" name="Pass::emitProcessFinishedSignal">
-<area shape="rect" id="Node000001" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="367,126,559,171"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="210,109,319,137"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,134,319,133,319,127,354,134"/>
-<area shape="rect" id="Node000003" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="5,5,162,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="234,99,201,74,160,48,134,36,134,31,163,43,204,70,239,99"/>
-<area shape="rect" id="Node000004" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="14,57,153,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="197,106,134,88,134,83,201,103"/>
-<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="20,109,147,137"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="191,124,147,126,146,121,196,122"/>
-<area shape="rect" id="Node000006" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="40,161,127,189"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="201,141,128,165,127,160,196,142"/>
-<area shape="poly" id="edge6_Node000006_Node000001" title=" " alt="" coords="143,168,367,153,367,158,143,174"/>
+<area shape="rect" id="Node000001" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="583,160,776,204"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="426,139,535,166"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="565,165,536,163,536,158,570,165"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="201,5,357,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="458,125,423,86,401,66,377,48,351,36,351,31,379,44,404,61,427,83,463,126"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="210,57,348,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="436,131,377,106,329,88,329,83,379,101,442,131"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="5,139,132,166"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="408,149,378,150,180,150,133,152,131,146,180,145,378,145,413,148"/>
+<area shape="rect" id="Node000006" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="235,228,322,256"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="448,175,379,219,324,236,322,231,377,214,443,176"/>
+<area shape="rect" id="Node000007" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="180,160,378,204"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="408,163,379,170,378,165,413,162"/>
+<area shape="poly" id="edge6_Node000006_Node000001" title=" " alt="" coords="338,230,580,196,586,196,338,236"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="162,167,133,164,132,159,167,165"/>
 </map>

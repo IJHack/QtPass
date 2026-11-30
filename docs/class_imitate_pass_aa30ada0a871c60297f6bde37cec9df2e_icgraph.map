@@ -1,5 +1,7 @@
 <map id="ImitatePass::reencryptWithoutGit" name="ImitatePass::reencryptWithoutGit">
-<area shape="rect" id="Node000001" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="180,5,417,33"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="5,5,132,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,19,132,22,132,17,167,19"/>
+<area shape="rect" id="Node000001" title="Re&#45;encrypt dir to the .gpg&#45;id Init() wrote although its commit failed, without any Git step (they wou..." alt="" coords="426,14,663,42"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="180,5,378,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,28,379,30,378,25,413,28"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="5,14,132,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,28,132,30,132,25,166,27"/>
 </map>

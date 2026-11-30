@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 21:05:45</td>
+            <td class="headerValue">2026-11-30 22:55:51</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -689,7 +689,7 @@
 <span id="L616"><span class="lineNum">     616</span>              :    * @brief Whether no command is running and nothing is queued.</span>
 <span id="L617"><span class="lineNum">     617</span>              :    * @return true when the executor has nothing in flight.</span>
 <span id="L618"><span class="lineNum">     618</span>              :    */</span>
-<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">        1091 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
+<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">        1093 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
 <span id="L620"><span class="lineNum">     620</span>              :   /**</span>
 <span id="L621"><span class="lineNum">     621</span>              :    * @brief Whether the stdout of the item whose finished() or error() is</span>
 <span id="L622"><span class="lineNum">     622</span>              :    * being emitted encodes back (toUtf8(), as every writer here does) to</span>

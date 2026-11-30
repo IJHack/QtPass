@@ -1,11 +1,13 @@
 <map id="RealPass::refuseUnverifiedTree" name="RealPass::refuseUnverifiedTree">
-<area shape="rect" id="Node000001" title="For a folder pass is about to re&#45;encrypt in a move or copy: refuse when an entry pass&#39;s walk takes (h..." alt="" coords="426,32,648,60"/>
-<area shape="rect" id="Node000002" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="223,5,332,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,33,332,27,332,22,413,33"/>
-<area shape="rect" id="Node000003" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="177,57,378,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="408,58,379,64,378,59,413,58"/>
-<area shape="rect" id="Node000004" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="7,31,127,58"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="159,57,128,55,128,49,164,56"/>
-<area shape="rect" id="Node000005" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="5,83,129,110"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="159,86,129,92,129,86,164,85"/>
+<area shape="rect" id="Node000001" title="For a folder pass is about to re&#45;encrypt in a move or copy: refuse when an entry pass&#39;s walk takes (h..." alt="" coords="686,36,909,64"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="478,5,586,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="668,35,587,28,587,23,674,35"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#a504c98c8acd00f248f47668297c8efe6" title="Whether a move or copy is refused for what pass would do along the way: re&#45;encrypt to an unverified l..." alt="" coords="426,57,638,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="673,64,639,70,639,65,668,64"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="177,65,378,93"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="408,79,379,82,378,77,413,79"/>
+<area shape="rect" id="Node000005" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="7,39,127,66"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,65,128,63,128,57,164,64"/>
+<area shape="rect" id="Node000006" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="5,91,129,118"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="159,94,129,100,129,94,164,93"/>
 </map>

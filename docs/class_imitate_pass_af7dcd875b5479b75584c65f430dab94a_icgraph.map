@@ -1,0 +1,8 @@
+<map id="ImitatePass::keepPreviousList" name="ImitatePass::keepPreviousList">
+<area shape="rect" id="Node000001" title="Take previous as the PreviousList of the run Init() starts for gpgIdFile, unless a run is active or a..." alt="" coords="426,5,641,33"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="5,5,132,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="408,15,378,16,180,16,132,18,132,13,180,11,378,11,413,14"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="180,26,378,71"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="413,33,379,40,378,34,408,34"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="162,33,132,31,132,25,167,32"/>
+</map>

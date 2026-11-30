@@ -42,18 +42,18 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryMed">77.3&nbsp;%</td>
-            <td class="headerCovTableEntry">770</td>
-            <td class="headerCovTableEntry">595</td>
+            <td class="headerCovTableEntryMed">77.5&nbsp;%</td>
+            <td class="headerCovTableEntry">777</td>
+            <td class="headerCovTableEntry">602</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 21:05:45</td>
+            <td class="headerValue">2026-11-30 22:55:51</td>
             <td></td>
             <td class="headerItem">Functions:</td>
-            <td class="headerCovTableEntryHi">91.2&nbsp;%</td>
-            <td class="headerCovTableEntry">57</td>
-            <td class="headerCovTableEntry">52</td>
+            <td class="headerCovTableEntryHi">91.7&nbsp;%</td>
+            <td class="headerCovTableEntry">60</td>
+            <td class="headerCovTableEntry">55</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -1580,128 +1580,147 @@
 <span id="L1507"><span class="lineNum">    1507</span> <span class="tlaGNC">          44 :   if (refuseLinkedPath(src)) {</span></span>
 <span id="L1508"><span class="lineNum">    1508</span> <span class="tlaGNC">          32 :     return;</span></span>
 <span id="L1509"><span class="lineNum">    1509</span>              :   }</span>
-<span id="L1510"><span class="lineNum">    1510</span> <span class="tlaGNC">          42 :   QFileInfo srcFileInfo = QFileInfo(src);</span></span>
-<span id="L1511"><span class="lineNum">    1511</span> <span class="tlaGNC">          42 :   QFileInfo destFileInfo = QFileInfo(dest);</span></span>
-<span id="L1512"><span class="lineNum">    1512</span>              :   // Everything below judges where pass puts the source, not dest as spelled</span>
-<span id="L1513"><span class="lineNum">    1513</span>              :   // here: pass appends .gpg, or moves into a folder (or a link to one) of</span>
-<span id="L1514"><span class="lineNum">    1514</span>              :   // the destination's name. Its folders count too: mv into a linked folder</span>
-<span id="L1515"><span class="lineNum">    1515</span>              :   // moves out of the store, and cp writes through a link at the name.</span>
-<span id="L1516"><span class="lineNum">    1516</span> <span class="tlaGNC">          42 :   const PassMoveTarget target = passMoveTarget(src, dest);</span></span>
-<span id="L1517"><span class="lineNum">    1517</span> <span class="tlaGNC">          42 :   if (refuseLinkedPath(target.written)) {</span></span>
-<span id="L1518"><span class="lineNum">    1518</span>              :     return;</span>
-<span id="L1519"><span class="lineNum">    1519</span>              :   }</span>
-<span id="L1520"><span class="lineNum">    1520</span>              : </span>
-<span id="L1521"><span class="lineNum">    1521</span>              :   // pass re-encrypts a moved or copied entry at its new place, and gpg</span>
-<span id="L1522"><span class="lineNum">    1522</span>              :   // never returns from a FIFO named like one.</span>
-<span id="L1523"><span class="lineNum">    1523</span> <span class="tlaGNC">         136 :   if (refuseSpecialEntry(srcFileInfo.exists() &amp;&amp; !srcFileInfo.isFile() &amp;&amp;</span></span>
-<span id="L1524"><span class="lineNum">    1524</span> <span class="tlaGNC">          22 :                                  !srcFileInfo.isDir()</span></span>
-<span id="L1525"><span class="lineNum">    1525</span> <span class="tlaGNC">         113 :                              ? src</span></span>
-<span id="L1526"><span class="lineNum">    1526</span>              :                              : QString())) {</span>
-<span id="L1527"><span class="lineNum">    1527</span>              :     return;</span>
-<span id="L1528"><span class="lineNum">    1528</span>              :   }</span>
-<span id="L1529"><span class="lineNum">    1529</span>              : </span>
-<span id="L1530"><span class="lineNum">    1530</span>              :   // pass always forces when called from QtPass, so refuse file-onto-file:</span>
-<span id="L1531"><span class="lineNum">    1531</span>              :   // the user declined to overwrite it.</span>
-<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">          37 :   if (!force &amp;&amp; srcFileInfo.isFile() &amp;&amp; destFileInfo.isFile()) {</span></span>
-<span id="L1533"><span class="lineNum">    1533</span>              :     return;</span>
-<span id="L1534"><span class="lineNum">    1534</span>              :   }</span>
-<span id="L1535"><span class="lineNum">    1535</span>              :   // Nor anything else already where pass writes: the entry of that name in</span>
-<span id="L1536"><span class="lineNum">    1536</span>              :   // a folder an entry is dropped on or renamed into, or a folder of the</span>
-<span id="L1537"><span class="lineNum">    1537</span>              :   // moved folder's name inside the one it goes into, which cp -r merges</span>
-<span id="L1538"><span class="lineNum">    1538</span>              :   // into, writing through a link inside it. Force is consent for the entry</span>
-<span id="L1539"><span class="lineNum">    1539</span>              :   // named as dest only.</span>
-<span id="L1540"><span class="lineNum">    1540</span> <span class="tlaGNC">          72 :   const QString cleanSrc = QDir::cleanPath(QDir(src).absolutePath());</span></span>
-<span id="L1541"><span class="lineNum">    1541</span>              :   const QString &amp;occupied = target.written;</span>
-<span id="L1542"><span class="lineNum">    1542</span> <span class="tlaGNC">          36 :   if (QFileInfo::exists(occupied)) {</span></span>
-<span id="L1543"><span class="lineNum">    1543</span> <span class="tlaGNC">          10 :     if (sameObject(occupied, src)) {</span></span>
-<span id="L1544"><span class="lineNum">    1544</span>              :       // The source itself. Renamed to its own name or dropped on its own</span>
-<span id="L1545"><span class="lineNum">    1545</span>              :       // folder: nothing to do. Respelled in case only on a case-insensitive</span>
-<span id="L1546"><span class="lineNum">    1546</span>              :       // file system: pass renames it.</span>
-<span id="L1547"><span class="lineNum">    1547</span> <span class="tlaGNC">           3 :       if (occupied == cleanSrc) {</span></span>
-<span id="L1548"><span class="lineNum">    1548</span>              :         return;</span>
-<span id="L1549"><span class="lineNum">    1549</span>              :       }</span>
-<span id="L1550"><span class="lineNum">    1550</span> <span class="tlaGNC">           8 :     } else if (!(force &amp;&amp; srcFileInfo.isFile() &amp;&amp;</span></span>
-<span id="L1551"><span class="lineNum">    1551</span> <span class="tlaGNC">           9 :                  occupied == QDir::cleanPath(QDir(dest).absolutePath()))) {</span></span>
-<span id="L1552"><span class="lineNum">    1552</span>              :       const QString why =</span>
-<span id="L1553"><span class="lineNum">    1553</span> <span class="tlaGNC">           6 :           tr(&quot;%1 already exists, and pass would replace it. Nothing was &quot;</span></span>
-<span id="L1554"><span class="lineNum">    1554</span>              :              &quot;changed; rename one of them first.&quot;)</span>
-<span id="L1555"><span class="lineNum">    1555</span> <span class="tlaGNC">          12 :               .arg(QDir::toNativeSeparators(occupied));</span></span>
-<span id="L1556"><span class="lineNum">    1556</span> <span class="tlaGNC">           6 :       emit startingExecuteWrapper();</span></span>
-<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaGNC">          12 :       emit critical(id == PASS_MOVE ? tr(&quot;Not moved&quot;) : tr(&quot;Not copied&quot;), why);</span></span>
-<span id="L1558"><span class="lineNum">    1558</span> <span class="tlaGNC">           6 :       emit processErrorExit(1, why);</span></span>
-<span id="L1559"><span class="lineNum">    1559</span>              :       return;</span>
-<span id="L1560"><span class="lineNum">    1560</span>              :     }</span>
-<span id="L1561"><span class="lineNum">    1561</span>              :   }</span>
-<span id="L1562"><span class="lineNum">    1562</span>              : </span>
-<span id="L1563"><span class="lineNum">    1563</span>              :   // pass re-encrypts what it moves or copies to the destination's list, a</span>
-<span id="L1564"><span class="lineNum">    1564</span>              :   // folder's entries also to the lists that go along with it, and, when it</span>
-<span id="L1565"><span class="lineNum">    1565</span>              :   // writes into an existing folder, everything already in that folder too</span>
-<span id="L1566"><span class="lineNum">    1566</span>              :   // (reencrypt_path on the whole destination).</span>
-<span id="L1567"><span class="lineNum">    1567</span> <span class="tlaGNC">          28 :   const bool intoFolder = QFileInfo(target.newPath).isDir();</span></span>
-<span id="L1568"><span class="lineNum">    1568</span> <span class="tlaGNC">          51 :   if (refuseUnverifiedList(target.written) ||</span></span>
-<span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">          79 :       (srcFileInfo.isDir() &amp;&amp; refuseUnverifiedTree(src, true)) ||</span></span>
-<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">          35 :       (intoFolder &amp;&amp; refuseUnverifiedTree(target.newPath, false))) {</span></span>
-<span id="L1571"><span class="lineNum">    1571</span>              :     return;</span>
-<span id="L1572"><span class="lineNum">    1572</span>              :   }</span>
-<span id="L1573"><span class="lineNum">    1573</span>              :   // cp -r follows a link inside the folder on BSD and macOS.</span>
-<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">          14 :   if (id == PASS_COPY &amp;&amp; srcFileInfo.isDir() &amp;&amp; refuseLinkInCopiedFolder(src)) {</span></span>
-<span id="L1575"><span class="lineNum">    1575</span>              :     return;</span>
-<span id="L1576"><span class="lineNum">    1576</span>              :   }</span>
-<span id="L1577"><span class="lineNum">    1577</span>              :   // pass stages what it moved or copied with `git add` on the new path,</span>
-<span id="L1578"><span class="lineNum">    1578</span>              :   // and a folder brings whatever lies in it along. It commits there, and a</span>
-<span id="L1579"><span class="lineNum">    1579</span>              :   // move commits the removal where the original was as well.</span>
-<span id="L1580"><span class="lineNum">    1580</span>              :   const QStringList committing = id == PASS_MOVE</span>
-<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaGNC">          22 :                                      ? QStringList{src, target.newPath}</span></span>
-<span id="L1582"><span class="lineNum">    1582</span> <span class="tlaGNC">          29 :                                      : QStringList{target.newPath};</span></span>
-<span id="L1583"><span class="lineNum">    1583</span> <span class="tlaGNC">          36 :   if (refuseUnfinishedGitOperation() || refusePendingPull() ||</span></span>
-<span id="L1584"><span class="lineNum">    1584</span> <span class="tlaGNC">          72 :       refuseUnrecordedChanges({src, target.newPath}, committing) ||</span></span>
-<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">          12 :       refuseIgnoredThatMoves(src, target.newPath)) {</span></span>
-<span id="L1586"><span class="lineNum">    1586</span>              :     return;</span>
-<span id="L1587"><span class="lineNum">    1587</span>              :   }</span>
-<span id="L1588"><span class="lineNum">    1588</span>              :   // A line two key blocks hold may encrypt to either: every list pass</span>
-<span id="L1589"><span class="lineNum">    1589</span>              :   // re-encrypts to here, last, so the refusals above run no gpg.</span>
-<span id="L1590"><span class="lineNum">    1590</span> <span class="tlaGNC">          12 :   QStringList lines = getRecipientList(target.written, m_settings.passStore);</span></span>
-<span id="L1591"><span class="lineNum">    1591</span> <span class="tlaGNC">          12 :   if (srcFileInfo.isDir()) {</span></span>
-<span id="L1592"><span class="lineNum">    1592</span> <span class="tlaGNC">          16 :     lines &lt;&lt; listLinesUnder(src, QString());</span></span>
-<span id="L1593"><span class="lineNum">    1593</span>              :   }</span>
-<span id="L1594"><span class="lineNum">    1594</span> <span class="tlaGNC">          12 :   if (intoFolder) {</span></span>
-<span id="L1595"><span class="lineNum">    1595</span> <span class="tlaGNC">          10 :     lines &lt;&lt; listLinesUnder(target.newPath, QString());</span></span>
-<span id="L1596"><span class="lineNum">    1596</span>              :   }</span>
-<span id="L1597"><span class="lineNum">    1597</span> <span class="tlaGNC">          12 :   if (refuseKeyLinesHeldTwice(lines)) {</span></span>
-<span id="L1598"><span class="lineNum">    1598</span>              :     return;</span>
-<span id="L1599"><span class="lineNum">    1599</span>              :   }</span>
-<span id="L1600"><span class="lineNum">    1600</span>              : </span>
-<span id="L1601"><span class="lineNum">    1601</span> <span class="tlaGNC">          12 :   QStringList args;</span></span>
-<span id="L1602"><span class="lineNum">    1602</span>              :   args &lt;&lt; subcommand;</span>
-<span id="L1603"><span class="lineNum">    1603</span> <span class="tlaGNC">          12 :   if (force) {</span></span>
-<span id="L1604"><span class="lineNum">    1604</span> <span class="tlaGNC">           6 :     args &lt;&lt; &quot;-f&quot;;</span></span>
-<span id="L1605"><span class="lineNum">    1605</span>              :   }</span>
-<span id="L1606"><span class="lineNum">    1606</span>              :   // A source or destination that begins with &quot;-&quot; is a path, not an option.</span>
-<span id="L1607"><span class="lineNum">    1607</span> <span class="tlaGNC">          24 :   args &lt;&lt; &quot;--&quot;;</span></span>
-<span id="L1608"><span class="lineNum">    1608</span>              :   args &lt;&lt; target.passSrc;</span>
-<span id="L1609"><span class="lineNum">    1609</span>              :   args &lt;&lt; target.passDest;</span>
-<span id="L1610"><span class="lineNum">    1610</span>              :   m_reencryptScopes.enqueue(target.newPath);</span>
-<span id="L1611"><span class="lineNum">    1611</span> <span class="tlaGNC">          24 :   executePass(id, args);</span></span>
-<span id="L1612"><span class="lineNum">    1612</span> <span class="tlaGNC">          42 : }</span></span>
-<span id="L1613"><span class="lineNum">    1613</span>              : </span>
-<span id="L1614"><span class="lineNum">    1614</span>              : // Not `pass grep` (find -L follows links out of the store): the native</span>
-<span id="L1615"><span class="lineNum">    1615</span>              : // search walks real files only (Util::regularFilesUnder), so it needs gpg.</span>
-<span id="L1616"><span class="lineNum">    1616</span> <span class="tlaGNC">           2 : void RealPass::Grep(QString pattern, bool caseInsensitive) {</span></span>
-<span id="L1617"><span class="lineNum">    1617</span> <span class="tlaGNC">           2 :   if (m_settings.gpgExecutable.isEmpty()) {</span></span>
-<span id="L1618"><span class="lineNum">    1618</span> <span class="tlaGNC">           1 :     emit statusMsg(tr(&quot;Search needs the GPG executable to be configured.&quot;),</span></span>
-<span id="L1619"><span class="lineNum">    1619</span>              :                    5000);</span>
-<span id="L1620"><span class="lineNum">    1620</span> <span class="tlaGNC">           1 :     emit finishedGrep({});</span></span>
-<span id="L1621"><span class="lineNum">    1621</span> <span class="tlaGNC">           1 :     return;</span></span>
-<span id="L1622"><span class="lineNum">    1622</span>              :   }</span>
-<span id="L1623"><span class="lineNum">    1623</span> <span class="tlaGNC">           2 :   m_grep.search(pattern, caseInsensitive, m_settings.gpgExecutable,</span></span>
-<span id="L1624"><span class="lineNum">    1624</span> <span class="tlaGNC">           1 :                 m_settings.passStore, exec.environment());</span></span>
-<span id="L1625"><span class="lineNum">    1625</span>              : }</span>
-<span id="L1626"><span class="lineNum">    1626</span>              : </span>
-<span id="L1627"><span class="lineNum">    1627</span> <span class="tlaGNC">          87 : void RealPass::executePass(PROCESS id, const QStringList &amp;args, QString input,</span></span>
-<span id="L1628"><span class="lineNum">    1628</span>              :                            bool readStdout, bool readStderr) {</span>
-<span id="L1629"><span class="lineNum">    1629</span> <span class="tlaGNC">          87 :   executeWrapper(id, m_settings.passExecutable, args, std::move(input),</span></span>
-<span id="L1630"><span class="lineNum">    1630</span>              :                  readStdout, readStderr);</span>
-<span id="L1631"><span class="lineNum">    1631</span> <span class="tlaGNC">          87 : }</span></span>
+<span id="L1510"><span class="lineNum">    1510</span>              :   // Everything below judges where pass puts the source, not dest as spelled</span>
+<span id="L1511"><span class="lineNum">    1511</span>              :   // here: pass appends .gpg, or moves into a folder (or a link to one) of</span>
+<span id="L1512"><span class="lineNum">    1512</span>              :   // the destination's name. Its folders count too: mv into a linked folder</span>
+<span id="L1513"><span class="lineNum">    1513</span>              :   // moves out of the store, and cp writes through a link at the name.</span>
+<span id="L1514"><span class="lineNum">    1514</span> <span class="tlaGNC">          42 :   const PassMoveTarget target = passMoveTarget(src, dest);</span></span>
+<span id="L1515"><span class="lineNum">    1515</span> <span class="tlaGNC">          42 :   if (refuseLinkedPath(target.written)) {</span></span>
+<span id="L1516"><span class="lineNum">    1516</span>              :     return;</span>
+<span id="L1517"><span class="lineNum">    1517</span>              :   }</span>
+<span id="L1518"><span class="lineNum">    1518</span>              : </span>
+<span id="L1519"><span class="lineNum">    1519</span>              :   // pass re-encrypts a moved or copied entry at its new place, and gpg</span>
+<span id="L1520"><span class="lineNum">    1520</span>              :   // never returns from a FIFO named like one.</span>
+<span id="L1521"><span class="lineNum">    1521</span> <span class="tlaGNC">          38 :   const QFileInfo srcFileInfo(src);</span></span>
+<span id="L1522"><span class="lineNum">    1522</span> <span class="tlaGNC">         136 :   if (refuseSpecialEntry(srcFileInfo.exists() &amp;&amp; !srcFileInfo.isFile() &amp;&amp;</span></span>
+<span id="L1523"><span class="lineNum">    1523</span> <span class="tlaGNC">          22 :                                  !srcFileInfo.isDir()</span></span>
+<span id="L1524"><span class="lineNum">    1524</span> <span class="tlaGNC">         113 :                              ? src</span></span>
+<span id="L1525"><span class="lineNum">    1525</span>              :                              : QString())) {</span>
+<span id="L1526"><span class="lineNum">    1526</span>              :     return;</span>
+<span id="L1527"><span class="lineNum">    1527</span>              :   }</span>
+<span id="L1528"><span class="lineNum">    1528</span>              : </span>
+<span id="L1529"><span class="lineNum">    1529</span> <span class="tlaGNC">          37 :   if (stopsAtOccupiedTarget(id, src, srcFileInfo, dest, target.written,</span></span>
+<span id="L1530"><span class="lineNum">    1530</span> <span class="tlaGNC">          65 :                             force) ||</span></span>
+<span id="L1531"><span class="lineNum">    1531</span> <span class="tlaGNC">          28 :       refuseMoveOrCopyRisks(id, src, srcFileInfo, target)) {</span></span>
+<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">          25 :     return;</span></span>
+<span id="L1533"><span class="lineNum">    1533</span>              :   }</span>
+<span id="L1534"><span class="lineNum">    1534</span>              : </span>
+<span id="L1535"><span class="lineNum">    1535</span> <span class="tlaGNC">          12 :   QStringList args;</span></span>
+<span id="L1536"><span class="lineNum">    1536</span>              :   args &lt;&lt; subcommand;</span>
+<span id="L1537"><span class="lineNum">    1537</span> <span class="tlaGNC">          12 :   if (force) {</span></span>
+<span id="L1538"><span class="lineNum">    1538</span> <span class="tlaGNC">           6 :     args &lt;&lt; &quot;-f&quot;;</span></span>
+<span id="L1539"><span class="lineNum">    1539</span>              :   }</span>
+<span id="L1540"><span class="lineNum">    1540</span>              :   // A source or destination that begins with &quot;-&quot; is a path, not an option.</span>
+<span id="L1541"><span class="lineNum">    1541</span> <span class="tlaGNC">          24 :   args &lt;&lt; &quot;--&quot;;</span></span>
+<span id="L1542"><span class="lineNum">    1542</span>              :   args &lt;&lt; target.passSrc;</span>
+<span id="L1543"><span class="lineNum">    1543</span>              :   args &lt;&lt; target.passDest;</span>
+<span id="L1544"><span class="lineNum">    1544</span>              :   m_reencryptScopes.enqueue(target.newPath);</span>
+<span id="L1545"><span class="lineNum">    1545</span> <span class="tlaGNC">          24 :   executePass(id, args);</span></span>
+<span id="L1546"><span class="lineNum">    1546</span> <span class="tlaGNC">          42 : }</span></span>
+<span id="L1547"><span class="lineNum">    1547</span>              : </span>
+<span id="L1548"><span class="lineNum">    1548</span> <span class="tlaGNC">          37 : auto RealPass::stopsAtOccupiedTarget(PROCESS id, const QString &amp;src,</span></span>
+<span id="L1549"><span class="lineNum">    1549</span>              :                                      const QFileInfo &amp;srcFileInfo,</span>
+<span id="L1550"><span class="lineNum">    1550</span>              :                                      const QString &amp;dest,</span>
+<span id="L1551"><span class="lineNum">    1551</span>              :                                      const QString &amp;occupied, bool force)</span>
+<span id="L1552"><span class="lineNum">    1552</span>              :     -&gt; bool {</span>
+<span id="L1553"><span class="lineNum">    1553</span>              :   // pass always forces when called from QtPass, so refuse file-onto-file:</span>
+<span id="L1554"><span class="lineNum">    1554</span>              :   // the user declined to overwrite it.</span>
+<span id="L1555"><span class="lineNum">    1555</span> <span class="tlaGNC">          61 :   if (!force &amp;&amp; srcFileInfo.isFile() &amp;&amp; QFileInfo(dest).isFile()) {</span></span>
+<span id="L1556"><span class="lineNum">    1556</span>              :     return true;</span>
+<span id="L1557"><span class="lineNum">    1557</span>              :   }</span>
+<span id="L1558"><span class="lineNum">    1558</span>              :   // Nor anything else already where pass writes: the entry of that name in</span>
+<span id="L1559"><span class="lineNum">    1559</span>              :   // a folder an entry is dropped on or renamed into, or a folder of the</span>
+<span id="L1560"><span class="lineNum">    1560</span>              :   // moved folder's name inside the one it goes into, which cp -r merges</span>
+<span id="L1561"><span class="lineNum">    1561</span>              :   // into, writing through a link inside it. Force is consent for the entry</span>
+<span id="L1562"><span class="lineNum">    1562</span>              :   // named as dest only.</span>
+<span id="L1563"><span class="lineNum">    1563</span> <span class="tlaGNC">          36 :   if (!QFileInfo::exists(occupied)) {</span></span>
+<span id="L1564"><span class="lineNum">    1564</span>              :     return false;</span>
+<span id="L1565"><span class="lineNum">    1565</span>              :   }</span>
+<span id="L1566"><span class="lineNum">    1566</span> <span class="tlaGNC">          10 :   if (sameObject(occupied, src)) {</span></span>
+<span id="L1567"><span class="lineNum">    1567</span>              :     // The source itself. Renamed to its own name or dropped on its own</span>
+<span id="L1568"><span class="lineNum">    1568</span>              :     // folder: nothing to do. Respelled in case only on a case-insensitive</span>
+<span id="L1569"><span class="lineNum">    1569</span>              :     // file system: pass renames it.</span>
+<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">           6 :     return occupied == QDir::cleanPath(QDir(src).absolutePath());</span></span>
+<span id="L1571"><span class="lineNum">    1571</span>              :   }</span>
+<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">           7 :   if (force &amp;&amp; srcFileInfo.isFile() &amp;&amp;</span></span>
+<span id="L1573"><span class="lineNum">    1573</span> <span class="tlaGNC">           9 :       occupied == QDir::cleanPath(QDir(dest).absolutePath())) {</span></span>
+<span id="L1574"><span class="lineNum">    1574</span>              :     return false;</span>
+<span id="L1575"><span class="lineNum">    1575</span>              :   }</span>
+<span id="L1576"><span class="lineNum">    1576</span>              :   const QString why =</span>
+<span id="L1577"><span class="lineNum">    1577</span> <span class="tlaGNC">           6 :       tr(&quot;%1 already exists, and pass would replace it. Nothing was &quot;</span></span>
+<span id="L1578"><span class="lineNum">    1578</span>              :          &quot;changed; rename one of them first.&quot;)</span>
+<span id="L1579"><span class="lineNum">    1579</span> <span class="tlaGNC">          12 :           .arg(QDir::toNativeSeparators(occupied));</span></span>
+<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaGNC">           6 :   emit startingExecuteWrapper();</span></span>
+<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaGNC">          12 :   emit critical(id == PASS_MOVE ? tr(&quot;Not moved&quot;) : tr(&quot;Not copied&quot;), why);</span></span>
+<span id="L1582"><span class="lineNum">    1582</span> <span class="tlaGNC">           6 :   emit processErrorExit(1, why);</span></span>
+<span id="L1583"><span class="lineNum">    1583</span>              :   return true;</span>
+<span id="L1584"><span class="lineNum">    1584</span>              : }</span>
+<span id="L1585"><span class="lineNum">    1585</span>              : </span>
+<span id="L1586"><span class="lineNum">    1586</span> <span class="tlaGNC">          28 : auto RealPass::refuseMoveOrCopyRisks(PROCESS id, const QString &amp;src,</span></span>
+<span id="L1587"><span class="lineNum">    1587</span>              :                                      const QFileInfo &amp;srcFileInfo,</span>
+<span id="L1588"><span class="lineNum">    1588</span>              :                                      const PassMoveTarget &amp;target) -&gt; bool {</span>
+<span id="L1589"><span class="lineNum">    1589</span>              :   // pass re-encrypts what it moves or copies to the destination's list, a</span>
+<span id="L1590"><span class="lineNum">    1590</span>              :   // folder's entries also to the lists that go along with it, and, when it</span>
+<span id="L1591"><span class="lineNum">    1591</span>              :   // writes into an existing folder, everything already in that folder too</span>
+<span id="L1592"><span class="lineNum">    1592</span>              :   // (reencrypt_path on the whole destination).</span>
+<span id="L1593"><span class="lineNum">    1593</span> <span class="tlaGNC">          28 :   const bool intoFolder = QFileInfo(target.newPath).isDir();</span></span>
+<span id="L1594"><span class="lineNum">    1594</span> <span class="tlaGNC">          51 :   if (refuseUnverifiedList(target.written) ||</span></span>
+<span id="L1595"><span class="lineNum">    1595</span> <span class="tlaGNC">          79 :       (srcFileInfo.isDir() &amp;&amp; refuseUnverifiedTree(src, true)) ||</span></span>
+<span id="L1596"><span class="lineNum">    1596</span> <span class="tlaGNC">          35 :       (intoFolder &amp;&amp; refuseUnverifiedTree(target.newPath, false))) {</span></span>
+<span id="L1597"><span class="lineNum">    1597</span>              :     return true;</span>
+<span id="L1598"><span class="lineNum">    1598</span>              :   }</span>
+<span id="L1599"><span class="lineNum">    1599</span>              :   // cp -r follows a link inside the folder on BSD and macOS.</span>
+<span id="L1600"><span class="lineNum">    1600</span> <span class="tlaGNC">          14 :   if (id == PASS_COPY &amp;&amp; srcFileInfo.isDir() &amp;&amp; refuseLinkInCopiedFolder(src)) {</span></span>
+<span id="L1601"><span class="lineNum">    1601</span>              :     return true;</span>
+<span id="L1602"><span class="lineNum">    1602</span>              :   }</span>
+<span id="L1603"><span class="lineNum">    1603</span>              :   // pass stages what it moved or copied with `git add` on the new path,</span>
+<span id="L1604"><span class="lineNum">    1604</span>              :   // and a folder brings whatever lies in it along. It commits there, and a</span>
+<span id="L1605"><span class="lineNum">    1605</span>              :   // move commits the removal where the original was as well.</span>
+<span id="L1606"><span class="lineNum">    1606</span>              :   const QStringList committing = id == PASS_MOVE</span>
+<span id="L1607"><span class="lineNum">    1607</span> <span class="tlaGNC">          22 :                                      ? QStringList{src, target.newPath}</span></span>
+<span id="L1608"><span class="lineNum">    1608</span> <span class="tlaGNC">          29 :                                      : QStringList{target.newPath};</span></span>
+<span id="L1609"><span class="lineNum">    1609</span> <span class="tlaGNC">          36 :   if (refuseUnfinishedGitOperation() || refusePendingPull() ||</span></span>
+<span id="L1610"><span class="lineNum">    1610</span> <span class="tlaGNC">          72 :       refuseUnrecordedChanges({src, target.newPath}, committing) ||</span></span>
+<span id="L1611"><span class="lineNum">    1611</span> <span class="tlaGNC">          12 :       refuseIgnoredThatMoves(src, target.newPath)) {</span></span>
+<span id="L1612"><span class="lineNum">    1612</span>              :     return true;</span>
+<span id="L1613"><span class="lineNum">    1613</span>              :   }</span>
+<span id="L1614"><span class="lineNum">    1614</span>              :   // A line two key blocks hold may encrypt to either: every list pass</span>
+<span id="L1615"><span class="lineNum">    1615</span>              :   // re-encrypts to here, last, so the refusals above run no gpg.</span>
+<span id="L1616"><span class="lineNum">    1616</span> <span class="tlaGNC">          12 :   return refuseKeyLinesHeldTwice(</span></span>
+<span id="L1617"><span class="lineNum">    1617</span> <span class="tlaGNC">          24 :       linesPassEncryptsTo(src, target, srcFileInfo.isDir(), intoFolder));</span></span>
+<span id="L1618"><span class="lineNum">    1618</span>              : }</span>
+<span id="L1619"><span class="lineNum">    1619</span>              : </span>
+<span id="L1620"><span class="lineNum">    1620</span> <span class="tlaGNC">          12 : auto RealPass::linesPassEncryptsTo(const QString &amp;src,</span></span>
+<span id="L1621"><span class="lineNum">    1621</span>              :                                    const PassMoveTarget &amp;target, bool srcIsDir,</span>
+<span id="L1622"><span class="lineNum">    1622</span>              :                                    bool intoFolder) -&gt; QStringList {</span>
+<span id="L1623"><span class="lineNum">    1623</span> <span class="tlaGNC">          12 :   QStringList lines = getRecipientList(target.written, m_settings.passStore);</span></span>
+<span id="L1624"><span class="lineNum">    1624</span> <span class="tlaGNC">          12 :   if (srcIsDir) {</span></span>
+<span id="L1625"><span class="lineNum">    1625</span> <span class="tlaGNC">          16 :     lines &lt;&lt; listLinesUnder(src, QString());</span></span>
+<span id="L1626"><span class="lineNum">    1626</span>              :   }</span>
+<span id="L1627"><span class="lineNum">    1627</span> <span class="tlaGNC">          12 :   if (intoFolder) {</span></span>
+<span id="L1628"><span class="lineNum">    1628</span> <span class="tlaGNC">          10 :     lines &lt;&lt; listLinesUnder(target.newPath, QString());</span></span>
+<span id="L1629"><span class="lineNum">    1629</span>              :   }</span>
+<span id="L1630"><span class="lineNum">    1630</span> <span class="tlaGNC">          12 :   return lines;</span></span>
+<span id="L1631"><span class="lineNum">    1631</span>              : }</span>
+<span id="L1632"><span class="lineNum">    1632</span>              : </span>
+<span id="L1633"><span class="lineNum">    1633</span>              : // Not `pass grep` (find -L follows links out of the store): the native</span>
+<span id="L1634"><span class="lineNum">    1634</span>              : // search walks real files only (Util::regularFilesUnder), so it needs gpg.</span>
+<span id="L1635"><span class="lineNum">    1635</span> <span class="tlaGNC">           2 : void RealPass::Grep(QString pattern, bool caseInsensitive) {</span></span>
+<span id="L1636"><span class="lineNum">    1636</span> <span class="tlaGNC">           2 :   if (m_settings.gpgExecutable.isEmpty()) {</span></span>
+<span id="L1637"><span class="lineNum">    1637</span> <span class="tlaGNC">           1 :     emit statusMsg(tr(&quot;Search needs the GPG executable to be configured.&quot;),</span></span>
+<span id="L1638"><span class="lineNum">    1638</span>              :                    5000);</span>
+<span id="L1639"><span class="lineNum">    1639</span> <span class="tlaGNC">           1 :     emit finishedGrep({});</span></span>
+<span id="L1640"><span class="lineNum">    1640</span> <span class="tlaGNC">           1 :     return;</span></span>
+<span id="L1641"><span class="lineNum">    1641</span>              :   }</span>
+<span id="L1642"><span class="lineNum">    1642</span> <span class="tlaGNC">           2 :   m_grep.search(pattern, caseInsensitive, m_settings.gpgExecutable,</span></span>
+<span id="L1643"><span class="lineNum">    1643</span> <span class="tlaGNC">           1 :                 m_settings.passStore, exec.environment());</span></span>
+<span id="L1644"><span class="lineNum">    1644</span>              : }</span>
+<span id="L1645"><span class="lineNum">    1645</span>              : </span>
+<span id="L1646"><span class="lineNum">    1646</span> <span class="tlaGNC">          87 : void RealPass::executePass(PROCESS id, const QStringList &amp;args, QString input,</span></span>
+<span id="L1647"><span class="lineNum">    1647</span>              :                            bool readStdout, bool readStderr) {</span>
+<span id="L1648"><span class="lineNum">    1648</span> <span class="tlaGNC">          87 :   executeWrapper(id, m_settings.passExecutable, args, std::move(input),</span></span>
+<span id="L1649"><span class="lineNum">    1649</span>              :                  readStdout, readStderr);</span>
+<span id="L1650"><span class="lineNum">    1650</span> <span class="tlaGNC">          87 : }</span></span>
         </pre>
               </td>
             </tr>
