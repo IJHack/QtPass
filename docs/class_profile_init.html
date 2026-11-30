@@ -139,6 +139,10 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a9eb52a792687817c5cffa2a57eaa83ee" id="r_a9eb52a792687817c5cffa2a57eaa83ee"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a9eb52a792687817c5cffa2a57eaa83ee">signingKeyUnavailable</a> (const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s, QString *note) -&gt; bool</td></tr>
+<tr class="memdesc:a9eb52a792687817c5cffa2a57eaa83ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the profile has a signing key whose secret key gpg does not hold, so no list may be written: writing one takes the next generation, and an unsigned list then leaves this device's record ahead of the store's own.  <br /></td></tr>
+<tr class="memitem:a2efaecbddc766e7cf8fdade2ab15c83c" id="r_a2efaecbddc766e7cf8fdade2ab15c83c"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a2efaecbddc766e7cf8fdade2ab15c83c">entriesOnThisList</a> (const QString &amp;dir, bool viaPass) -&gt; QStringList</td></tr>
+<tr class="memdesc:a2efaecbddc766e7cf8fdade2ab15c83c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The encrypted entries under <code class="param">dir</code> that the new root list covers: visible regular <span class="tt">.gpg</span> files, sub-folders included, except those under a sub-folder whose own <span class="tt">.gpg-id</span> decides for them (as pass reads it with <code class="param">viaPass</code>, as the native backend does without).  <br /></td></tr>
 <tr class="memitem:ad02510c0e01ce2370690838e17f7a6d5" id="r_ad02510c0e01ce2370690838e17f7a6d5"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ad02510c0e01ce2370690838e17f7a6d5">writeGpgId</a> (const QString &amp;gpgIdFile, const QList&lt; <a class="el" href="struct_user_info.html">UserInfo</a> &gt; &amp;users, bool signed_, QString *note, QByteArray *written=nullptr) -&gt; bool</td></tr>
 <tr class="memdesc:ad02510c0e01ce2370690838e17f7a6d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the enabled recipients to <code class="param">gpgIdFile</code>, whole or not at all; with <code class="param">signed_</code> the list carries the generation and folder header a signed store's lists are checked against (<a class="el" href="class_gpg_id_generation.html" title="Rollback detection for signed .gpg-id files.">GpgIdGeneration</a>).  <br /></td></tr>
 <tr class="memitem:afe19dd50dc653f56630443479959eb9e" id="r_afe19dd50dc653f56630443479959eb9e"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#afe19dd50dc653f56630443479959eb9e">signGpgId</a> (const QString &amp;gpgIdFile, const QByteArray &amp;contents, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s, QString *note) -&gt; bool</td></tr>
@@ -211,7 +215,7 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the commit was made. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00425">425</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00438">438</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -223,6 +227,59 @@ Static Private Member Functions</h2></td></tr>
 </div>
 <div id="dynsection-1-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a5588f9cb4ba9610c1f1899c10628dffb_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a2efaecbddc766e7cf8fdade2ab15c83c" name="a2efaecbddc766e7cf8fdade2ab15c83c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2efaecbddc766e7cf8fdade2ab15c83c">&#9670;&#160;</a></span>entriesOnThisList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto ProfileInit::entriesOnThisList </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>dir</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>viaPass</em></span>&#160;) -&gt; QStringList</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The encrypted entries under <code class="param">dir</code> that the new root list covers: visible regular <span class="tt">.gpg</span> files, sub-folders included, except those under a sub-folder whose own <span class="tt">.gpg-id</span> decides for them (as pass reads it with <code class="param">viaPass</code>, as the native backend does without). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dir</td><td>The store, absolute. </td></tr>
+    <tr><td class="paramname">viaPass</td><td>Whether the profile uses the <span class="tt">pass</span> backend. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The entries that kept their old recipients. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00245">245</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
+</div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2efaecbddc766e7cf8fdade2ab15c83c_cgraph.svg" width="431" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary">
+</div>
+<div id="dynsection-3-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2efaecbddc766e7cf8fdade2ab15c83c_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -264,17 +321,17 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when a commit would not fail for lack of an identity. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00495">495</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00508">508</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
 </div>
-<div id="dynsection-2-content" class="dyncontent hidden">
+<div id="dynsection-4-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_aad9f0e985b23f16b59893e4c9e7a6c13_cgraph.svg" width="100%" height="471"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary">
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary">
 </div>
-<div id="dynsection-3-content" class="dyncontent hidden">
+<div id="dynsection-5-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_aad9f0e985b23f16b59893e4c9e7a6c13_icgraph.svg" width="444" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -313,10 +370,10 @@ Static Private Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The environment for a gpg process. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00150">150</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
 </div>
-<div id="dynsection-4-content" class="dyncontent hidden">
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_aa5826d5206206e64edd2fce29d06b2af_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -365,17 +422,17 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the repository exists and the commit is made. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00457">457</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00470">470</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
 </div>
-<div id="dynsection-5-content" class="dyncontent hidden">
+<div id="dynsection-7-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a52111b898d794f14ec9d7dbe668dc5a2_cgraph.svg" width="100%" height="491"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a52111b898d794f14ec9d7dbe668dc5a2_icgraph.svg" width="611" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -437,16 +494,16 @@ Static Private Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true when the .gpg-id (and signature/commit if requested) is in place. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00165">165</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-9-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2db1e191f7ff50e0c42d07d55e60dd94_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
 </div>
-<div id="dynsection-8-content" class="dyncontent hidden">
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a2db1e191f7ff50e0c42d07d55e60dd94_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -485,10 +542,10 @@ Static Private Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if the path exists but has no .gpg-id file. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00154">154</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary">
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-11-summary" class="dynsummary">
 </div>
-<div id="dynsection-9-content" class="dyncontent hidden">
+<div id="dynsection-11-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a1d8b28d9c505d6419193cade236a8865_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -537,11 +594,11 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when git must not be run. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00408">408</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-10-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00421">421</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary">
 </div>
-<div id="dynsection-10-content" class="dyncontent hidden">
+<div id="dynsection-12-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a21a8281b13a960c70a69723d0b46c13b_icgraph.svg" width="100%" height="444"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -602,17 +659,17 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the command succeeded. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00381">381</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-11-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00394">394</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-13-summary" class="dynsummary">
 </div>
-<div id="dynsection-11-content" class="dyncontent hidden">
+<div id="dynsection-13-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a9d0e4d0f6fd056a9a16fbbd2e3a51e43_cgraph.svg" width="100%" height="471"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-12-summary" class="dynsummary">
+<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-14-summary" class="dynsummary">
 </div>
-<div id="dynsection-12-content" class="dyncontent hidden">
+<div id="dynsection-14-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a9d0e4d0f6fd056a9a16fbbd2e3a51e43_icgraph.svg" width="100%" height="441"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -667,18 +724,71 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the signature is in place. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00354">354</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-13-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00367">367</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-15-summary" class="dynsummary">
 </div>
-<div id="dynsection-13-content" class="dyncontent hidden">
+<div id="dynsection-15-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_afe19dd50dc653f56630443479959eb9e_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-14-summary" class="dynsummary">
+<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-16-summary" class="dynsummary">
 </div>
-<div id="dynsection-14-content" class="dyncontent hidden">
+<div id="dynsection-16-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_afe19dd50dc653f56630443479959eb9e_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a9eb52a792687817c5cffa2a57eaa83ee" name="a9eb52a792687817c5cffa2a57eaa83ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eb52a792687817c5cffa2a57eaa83ee">&#9670;&#160;</a></span>signingKeyUnavailable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto ProfileInit::signingKeyUnavailable </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString *</td>          <td class="paramname"><span class="paramname"><em>note</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the profile has a signing key whose secret key gpg does not hold, so no list may be written: writing one takes the next generation, and an unsigned list then leaves this device's record ahead of the store's own. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>The settings naming gpg, its home and the signing key. </td></tr>
+    <tr><td class="paramname">note</td><td>Receives the translated reason, naming a configured GPG home that does not exist. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when initialising must stop. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00224">224</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
+</div>
+<div id="dynsection-17-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a9eb52a792687817c5cffa2a57eaa83ee_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-18-summary" class="dynsummary">
+</div>
+<div id="dynsection-18-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_a9eb52a792687817c5cffa2a57eaa83ee_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -738,17 +848,17 @@ Static Private Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the file was written. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00297">297</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
-<div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-15-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="profileinit_8cpp_source.html#l00310">310</a> of file <a class="el" href="profileinit_8cpp_source.html">profileinit.cpp</a>.</p>
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
 </div>
-<div id="dynsection-15-content" class="dyncontent hidden">
+<div id="dynsection-19-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_ad02510c0e01ce2370690838e17f7a6d5_cgraph.svg" width="100%" height="522"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-16-summary" class="dynsummary">
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-20-summary" class="dynsummary">
 </div>
-<div id="dynsection-16-content" class="dyncontent hidden">
+<div id="dynsection-20-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_profile_init_ad02510c0e01ce2370690838e17f7a6d5_icgraph.svg" width="100%" height="405"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

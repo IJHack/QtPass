@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-30 12:54:55</td>
+            <td class="headerValue">2026-11-30 21:05:45</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -296,43 +296,83 @@
 <span id="L223"><span class="lineNum">     223</span>              :    * @param listed The folder's recipients, as listed in its `.gpg-id`.</span>
 <span id="L224"><span class="lineNum">     224</span>              :    */</span>
 <span id="L225"><span class="lineNum">     225</span>              :   void selectRecipients(const QStringList &amp;listed);</span>
-<span id="L226"><span class="lineNum">     226</span>              : </span>
-<span id="L227"><span class="lineNum">     227</span>              :   /**</span>
-<span id="L228"><span class="lineNum">     228</span>              :    * @brief Populate user list.</span>
-<span id="L229"><span class="lineNum">     229</span>              :    * @param filter Optional filter text.</span>
-<span id="L230"><span class="lineNum">     230</span>              :    */</span>
-<span id="L231"><span class="lineNum">     231</span>              :   void populateList(const QString &amp;filter = QString());</span>
-<span id="L232"><span class="lineNum">     232</span>              :   /**</span>
-<span id="L233"><span class="lineNum">     233</span>              :    * @brief Check if user passes filter.</span>
-<span id="L234"><span class="lineNum">     234</span>              :    * @param user User to check.</span>
-<span id="L235"><span class="lineNum">     235</span>              :    * @param filter Text filter.</span>
-<span id="L236"><span class="lineNum">     236</span>              :    * @param nameFilter Regex filter.</span>
-<span id="L237"><span class="lineNum">     237</span>              :    * @return true if user passes.</span>
-<span id="L238"><span class="lineNum">     238</span>              :    */</span>
-<span id="L239"><span class="lineNum">     239</span>              :   bool passesFilter(const UserInfo &amp;user, const QString &amp;filter,</span>
-<span id="L240"><span class="lineNum">     240</span>              :                     const QRegularExpression &amp;nameFilter) const;</span>
-<span id="L241"><span class="lineNum">     241</span>              :   /**</span>
-<span id="L242"><span class="lineNum">     242</span>              :    * @brief Check if GPG key is expired.</span>
-<span id="L243"><span class="lineNum">     243</span>              :    * @param user User to check.</span>
-<span id="L244"><span class="lineNum">     244</span>              :    * @return true if key is expired.</span>
-<span id="L245"><span class="lineNum">     245</span>              :    */</span>
-<span id="L246"><span class="lineNum">     246</span>              :   auto isUserExpired(const UserInfo &amp;user) const -&gt; bool;</span>
-<span id="L247"><span class="lineNum">     247</span>              :   /**</span>
-<span id="L248"><span class="lineNum">     248</span>              :    * @brief Build display text for user: the user ID and key ID on a line</span>
-<span id="L249"><span class="lineNum">     249</span>              :    *        each, each cut to 256 characters (the row only shows them).</span>
-<span id="L250"><span class="lineNum">     250</span>              :    * @param user User info.</span>
-<span id="L251"><span class="lineNum">     251</span>              :    * @return Formatted text.</span>
-<span id="L252"><span class="lineNum">     252</span>              :    */</span>
-<span id="L253"><span class="lineNum">     253</span>              :   QString buildUserText(const UserInfo &amp;user) const;</span>
-<span id="L254"><span class="lineNum">     254</span>              :   /**</span>
-<span id="L255"><span class="lineNum">     255</span>              :    * @brief Apply visual styling to user item.</span>
-<span id="L256"><span class="lineNum">     256</span>              :    * @param item List item.</span>
-<span id="L257"><span class="lineNum">     257</span>              :    * @param user User info.</span>
-<span id="L258"><span class="lineNum">     258</span>              :    */</span>
-<span id="L259"><span class="lineNum">     259</span>              :   void applyUserStyling(QListWidgetItem *item, const UserInfo &amp;user) const;</span>
-<span id="L260"><span class="lineNum">     260</span>              : };</span>
-<span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span>              : #endif // SRC_USERSDIALOG_H_</span>
+<span id="L226"><span class="lineNum">     226</span>              :   /**</span>
+<span id="L227"><span class="lineNum">     227</span>              :    * @brief List @p line as a ticked row of its own, named by @p why, so</span>
+<span id="L228"><span class="lineNum">     228</span>              :    * OK writes it back as it was.</span>
+<span id="L229"><span class="lineNum">     229</span>              :    * @param line The `.gpg-id` line.</span>
+<span id="L230"><span class="lineNum">     230</span>              :    * @param why Why it is kept as written, shown after &quot; ?? &quot;.</span>
+<span id="L231"><span class="lineNum">     231</span>              :    */</span>
+<span id="L232"><span class="lineNum">     232</span>              :   void keepAsWritten(const QString &amp;line, const QString &amp;why);</span>
+<span id="L233"><span class="lineNum">     233</span>              :   /**</span>
+<span id="L234"><span class="lineNum">     234</span>              :    * @brief Tick the rows of the keys @p ids, which a probe of @p lines</span>
+<span id="L235"><span class="lineNum">     235</span>              :    * reached. A key on more than one row (a shared subkey) is ticked only</span>
+<span id="L236"><span class="lineNum">     236</span>              :    * by a line naming its own primary key; other lines are kept as written.</span>
+<span id="L237"><span class="lineNum">     237</span>              :    * @param ids The key IDs the probe reached.</span>
+<span id="L238"><span class="lineNum">     238</span>              :    * @param lines The lines that were probed.</span>
+<span id="L239"><span class="lineNum">     239</span>              :    * @return false, ticking nothing, when one of @p ids has no row.</span>
+<span id="L240"><span class="lineNum">     240</span>              :    */</span>
+<span id="L241"><span class="lineNum">     241</span>              :   auto tickReached(const QStringList &amp;ids, const QStringList &amp;lines) -&gt; bool;</span>
+<span id="L242"><span class="lineNum">     242</span>              :   /**</span>
+<span id="L243"><span class="lineNum">     243</span>              :    * @brief Keep as written, and warn about, the lines a key ID or</span>
+<span id="L244"><span class="lineNum">     244</span>              :    * fingerprint names that two key blocks hold, or every line when the</span>
+<span id="L245"><span class="lineNum">     245</span>              :    * keyring cannot be listed; those lines leave @p recipients.</span>
+<span id="L246"><span class="lineNum">     246</span>              :    * @param recipients The lines still to settle; updated.</span>
+<span id="L247"><span class="lineNum">     247</span>              :    * @return Whether any line is left to settle.</span>
+<span id="L248"><span class="lineNum">     248</span>              :    */</span>
+<span id="L249"><span class="lineNum">     249</span>              :   auto setAsideHeldTwice(QStringList *recipients) -&gt; bool;</span>
+<span id="L250"><span class="lineNum">     250</span>              :   /**</span>
+<span id="L251"><span class="lineNum">     251</span>              :    * @brief After gpg refused the list as a whole, probe each line on its</span>
+<span id="L252"><span class="lineNum">     252</span>              :    * own (address and name lines first, at most ten), tick what each</span>
+<span id="L253"><span class="lineNum">     253</span>              :    * reaches, and keep the lines gpg cannot encrypt to as written.</span>
+<span id="L254"><span class="lineNum">     254</span>              :    * @param recipients The lines still to settle; left holding the ones a</span>
+<span id="L255"><span class="lineNum">     255</span>              :    *        probe could not settle.</span>
+<span id="L256"><span class="lineNum">     256</span>              :    * @return Whether any line is left for the keyring search.</span>
+<span id="L257"><span class="lineNum">     257</span>              :    */</span>
+<span id="L258"><span class="lineNum">     258</span>              :   auto probeEachLine(QStringList *recipients) -&gt; bool;</span>
+<span id="L259"><span class="lineNum">     259</span>              :   /**</span>
+<span id="L260"><span class="lineNum">     260</span>              :    * @brief Tick the keys a keyring search resolves @p recipients to, and</span>
+<span id="L261"><span class="lineNum">     261</span>              :    * list the lines no key answers to, or that were not looked up, as rows</span>
+<span id="L262"><span class="lineNum">     262</span>              :    * of their own.</span>
+<span id="L263"><span class="lineNum">     263</span>              :    * @param recipients The lines a probe could not settle.</span>
+<span id="L264"><span class="lineNum">     264</span>              :    */</span>
+<span id="L265"><span class="lineNum">     265</span>              :   void searchKeyring(const QStringList &amp;recipients);</span>
+<span id="L266"><span class="lineNum">     266</span>              : </span>
+<span id="L267"><span class="lineNum">     267</span>              :   /**</span>
+<span id="L268"><span class="lineNum">     268</span>              :    * @brief Populate user list.</span>
+<span id="L269"><span class="lineNum">     269</span>              :    * @param filter Optional filter text.</span>
+<span id="L270"><span class="lineNum">     270</span>              :    */</span>
+<span id="L271"><span class="lineNum">     271</span>              :   void populateList(const QString &amp;filter = QString());</span>
+<span id="L272"><span class="lineNum">     272</span>              :   /**</span>
+<span id="L273"><span class="lineNum">     273</span>              :    * @brief Check if user passes filter.</span>
+<span id="L274"><span class="lineNum">     274</span>              :    * @param user User to check.</span>
+<span id="L275"><span class="lineNum">     275</span>              :    * @param filter Text filter.</span>
+<span id="L276"><span class="lineNum">     276</span>              :    * @param nameFilter Regex filter.</span>
+<span id="L277"><span class="lineNum">     277</span>              :    * @return true if user passes.</span>
+<span id="L278"><span class="lineNum">     278</span>              :    */</span>
+<span id="L279"><span class="lineNum">     279</span>              :   bool passesFilter(const UserInfo &amp;user, const QString &amp;filter,</span>
+<span id="L280"><span class="lineNum">     280</span>              :                     const QRegularExpression &amp;nameFilter) const;</span>
+<span id="L281"><span class="lineNum">     281</span>              :   /**</span>
+<span id="L282"><span class="lineNum">     282</span>              :    * @brief Check if GPG key is expired.</span>
+<span id="L283"><span class="lineNum">     283</span>              :    * @param user User to check.</span>
+<span id="L284"><span class="lineNum">     284</span>              :    * @return true if key is expired.</span>
+<span id="L285"><span class="lineNum">     285</span>              :    */</span>
+<span id="L286"><span class="lineNum">     286</span>              :   auto isUserExpired(const UserInfo &amp;user) const -&gt; bool;</span>
+<span id="L287"><span class="lineNum">     287</span>              :   /**</span>
+<span id="L288"><span class="lineNum">     288</span>              :    * @brief Build display text for user: the user ID and key ID on a line</span>
+<span id="L289"><span class="lineNum">     289</span>              :    *        each, each cut to 256 characters (the row only shows them).</span>
+<span id="L290"><span class="lineNum">     290</span>              :    * @param user User info.</span>
+<span id="L291"><span class="lineNum">     291</span>              :    * @return Formatted text.</span>
+<span id="L292"><span class="lineNum">     292</span>              :    */</span>
+<span id="L293"><span class="lineNum">     293</span>              :   QString buildUserText(const UserInfo &amp;user) const;</span>
+<span id="L294"><span class="lineNum">     294</span>              :   /**</span>
+<span id="L295"><span class="lineNum">     295</span>              :    * @brief Apply visual styling to user item.</span>
+<span id="L296"><span class="lineNum">     296</span>              :    * @param item List item.</span>
+<span id="L297"><span class="lineNum">     297</span>              :    * @param user User info.</span>
+<span id="L298"><span class="lineNum">     298</span>              :    */</span>
+<span id="L299"><span class="lineNum">     299</span>              :   void applyUserStyling(QListWidgetItem *item, const UserInfo &amp;user) const;</span>
+<span id="L300"><span class="lineNum">     300</span>              : };</span>
+<span id="L301"><span class="lineNum">     301</span>              : </span>
+<span id="L302"><span class="lineNum">     302</span>              : #endif // SRC_USERSDIALOG_H_</span>
         </pre>
               </td>
             </tr>

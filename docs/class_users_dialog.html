@@ -203,6 +203,16 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a9a6a4c61df81a43cf26fc0bfccedae01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name the folders below this one that have a recipient list of their own: saving here does not change theirs, so someone removed here can still read what is in them. Folders below that cannot be read are named too, since whether they have one is unknown.  <br /></td></tr>
 <tr class="memitem:a3c3a5d0fdc783f2ad1b52f59a4903d31" id="r_a3c3a5d0fdc783f2ad1b52f59a4903d31"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3c3a5d0fdc783f2ad1b52f59a4903d31">selectRecipients</a> (const QStringList &amp;listed)</td></tr>
 <tr class="memdesc:a3c3a5d0fdc783f2ad1b52f59a4903d31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick the keys the folder is encrypted to, and list recipients no key in the keyring answers to, so saving does not drop them silently. A line that names a key by a subkey or a secondary user ID ticks that key, so unticking it removes the line too.  <br /></td></tr>
+<tr class="memitem:a4fd588966100e1aeeb73ee7f9ca3cb99" id="r_a4fd588966100e1aeeb73ee7f9ca3cb99"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4fd588966100e1aeeb73ee7f9ca3cb99">keepAsWritten</a> (const QString &amp;line, const QString &amp;why)</td></tr>
+<tr class="memdesc:a4fd588966100e1aeeb73ee7f9ca3cb99"><td class="mdescLeft">&#160;</td><td class="mdescRight">List <code class="param">line</code> as a ticked row of its own, named by <code class="param">why</code>, so OK writes it back as it was.  <br /></td></tr>
+<tr class="memitem:a4f0e135f567507483704f68176265038" id="r_a4f0e135f567507483704f68176265038"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a4f0e135f567507483704f68176265038">tickReached</a> (const QStringList &amp;ids, const QStringList &amp;lines) -&gt; bool</td></tr>
+<tr class="memdesc:a4f0e135f567507483704f68176265038"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick the rows of the keys <code class="param">ids</code>, which a probe of <code class="param">lines</code> reached. A key on more than one row (a shared subkey) is ticked only by a line naming its own primary key; other lines are kept as written.  <br /></td></tr>
+<tr class="memitem:a5b102b0beca4cd35f90e68dab491eda0" id="r_a5b102b0beca4cd35f90e68dab491eda0"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a5b102b0beca4cd35f90e68dab491eda0">setAsideHeldTwice</a> (QStringList *recipients) -&gt; bool</td></tr>
+<tr class="memdesc:a5b102b0beca4cd35f90e68dab491eda0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep as written, and warn about, the lines a key ID or fingerprint names that two key blocks hold, or every line when the keyring cannot be listed; those lines leave <code class="param">recipients</code>.  <br /></td></tr>
+<tr class="memitem:ab3631bb618263cf5723df402849210ab" id="r_ab3631bb618263cf5723df402849210ab"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab3631bb618263cf5723df402849210ab">probeEachLine</a> (QStringList *recipients) -&gt; bool</td></tr>
+<tr class="memdesc:ab3631bb618263cf5723df402849210ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">After gpg refused the list as a whole, probe each line on its own (address and name lines first, at most ten), tick what each reaches, and keep the lines gpg cannot encrypt to as written.  <br /></td></tr>
+<tr class="memitem:a43476366f1d433ef70ba5152b6e907aa" id="r_a43476366f1d433ef70ba5152b6e907aa"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a43476366f1d433ef70ba5152b6e907aa">searchKeyring</a> (const QStringList &amp;recipients)</td></tr>
+<tr class="memdesc:a43476366f1d433ef70ba5152b6e907aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick the keys a keyring search resolves <code class="param">recipients</code> to, and list the lines no key answers to, or that were not looked up, as rows of their own.  <br /></td></tr>
 <tr class="memitem:a9742afa42c3edaec91f62ddcb116002d" id="r_a9742afa42c3edaec91f62ddcb116002d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9742afa42c3edaec91f62ddcb116002d">populateList</a> (const QString &amp;filter=QString())</td></tr>
 <tr class="memdesc:a9742afa42c3edaec91f62ddcb116002d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate user list.  <br /></td></tr>
 <tr class="memitem:ad8f7dcefe8f44773b5931295c2e35833" id="r_ad8f7dcefe8f44773b5931295c2e35833"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad8f7dcefe8f44773b5931295c2e35833">passesFilter</a> (const <a class="el" href="struct_user_info.html">UserInfo</a> &amp;user, const QString &amp;filter, const QRegularExpression &amp;nameFilter) const</td></tr>
@@ -422,7 +432,7 @@ Private Attributes</h2></td></tr>
 
 <p>Handle dialog acceptance. </p>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00571">571</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00594">594</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -474,7 +484,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00773">773</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00796">796</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -522,7 +532,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Formatted text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00755">755</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00778">778</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
@@ -605,7 +615,7 @@ Private Attributes</h2></td></tr>
 <p>Whether at least one key is ticked. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if Init would get a recipient. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00619">619</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00642">642</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -647,7 +657,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if key is expired. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00720">720</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00743">743</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
@@ -688,7 +698,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00640">640</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00663">663</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary">
 </div>
@@ -700,6 +710,52 @@ Private Attributes</h2></td></tr>
 </div>
 <div id="dynsection-16-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a0a9df57e10de95c375523902b4bbdc5b_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4fd588966100e1aeeb73ee7f9ca3cb99" name="a4fd588966100e1aeeb73ee7f9ca3cb99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fd588966100e1aeeb73ee7f9ca3cb99">&#9670;&#160;</a></span>keepAsWritten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void UsersDialog::keepAsWritten </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>why</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>List <code class="param">line</code> as a ticked row of its own, named by <code class="param">why</code>, so OK writes it back as it was. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line</td><td>The <span class="tt">.gpg-id</span> line. </td></tr>
+    <tr><td class="paramname">why</td><td>Why it is kept as written, shown after " ?? ". </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00362">362</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-17-summary" class="dynsummary">
+</div>
+<div id="dynsection-17-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a4fd588966100e1aeeb73ee7f9ca3cb99_icgraph.svg" width="100%" height="415"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -735,7 +791,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00630">630</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00653">653</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
 
 </div>
 </div>
@@ -765,17 +821,17 @@ Private Attributes</h2></td></tr>
 <p>Whether the folder's recipient list reads differently now from when <a class="el" href="#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys.">loadRecipients()</a> read it: a pull, a sync or another program changed it while the dialog was open. </p>
 <dl class="section return"><dt>Returns</dt><dd>True when the state or the recipients differ. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00564">564</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-17-summary" class="dynsummary">
-</div>
-<div id="dynsection-17-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a776e02e4e7cb49add8d32654595d2c29_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00587">587</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>
 <div id="dynsection-18-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a776e02e4e7cb49add8d32654595d2c29_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-19-summary" class="dynsummary">
+</div>
+<div id="dynsection-19-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a776e02e4e7cb49add8d32654595d2c29_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -808,16 +864,16 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if successful, false if keys could not be loaded. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00081">81</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-19-summary" class="dynsummary">
-</div>
-<div id="dynsection-19-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aeeb98a4267c9aaa8c8087d4fb3774565_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
 <div id="dynsection-20-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aeeb98a4267c9aaa8c8087d4fb3774565_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-21-summary" class="dynsummary">
+</div>
+<div id="dynsection-21-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aeeb98a4267c9aaa8c8087d4fb3774565_icgraph.svg" width="451" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -848,17 +904,17 @@ Private Attributes</h2></td></tr>
 
 <p>Load recipients and handle missing keys. </p>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00537">537</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-21-summary" class="dynsummary">
-</div>
-<div id="dynsection-21-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aa1508b1fe6dc8fba34257d72a1633a4b_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00560">560</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
 <div id="dynsection-22-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aa1508b1fe6dc8fba34257d72a1633a4b_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-23-summary" class="dynsummary">
+</div>
+<div id="dynsection-23-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aa1508b1fe6dc8fba34257d72a1633a4b_icgraph.svg" width="451" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -896,16 +952,16 @@ Private Attributes</h2></td></tr>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00096">96</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-23-summary" class="dynsummary">
-</div>
-<div id="dynsection-23-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aae28ed1da1149c4e1d1685a6e4c9d3a2_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
 <div id="dynsection-24-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aae28ed1da1149c4e1d1685a6e4c9d3a2_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-25-summary" class="dynsummary">
+</div>
+<div id="dynsection-25-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_aae28ed1da1149c4e1d1685a6e4c9d3a2_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -936,11 +992,11 @@ Private Attributes</h2></td></tr>
 
 <p>Handle select all checkbox. </p>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00813">813</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-25-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00836">836</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-26-summary" class="dynsummary">
 </div>
-<div id="dynsection-25-content" class="dyncontent hidden">
+<div id="dynsection-26-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ae4d6d585d09d26213b5c1fe757974544_cgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -971,11 +1027,11 @@ Private Attributes</h2></td></tr>
 
 <p>Import a GPG key and refresh the list. </p>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00830">830</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-26-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00853">853</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-27-summary" class="dynsummary">
 </div>
-<div id="dynsection-26-content" class="dyncontent hidden">
+<div id="dynsection-27-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a0b5cc847c9d780a1a317329a49a52906_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1012,11 +1068,11 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00809">809</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-27-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00832">832</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary">
 </div>
-<div id="dynsection-27-content" class="dyncontent hidden">
+<div id="dynsection-28-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a20609c91440503dc7f84f26a43d01509_cgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1065,17 +1121,17 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if user passes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00704">704</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-28-summary" class="dynsummary">
-</div>
-<div id="dynsection-28-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ad8f7dcefe8f44773b5931295c2e35833_cgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00727">727</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-29-summary" class="dynsummary">
 </div>
 <div id="dynsection-29-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ad8f7dcefe8f44773b5931295c2e35833_cgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary">
+</div>
+<div id="dynsection-30-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ad8f7dcefe8f44773b5931295c2e35833_icgraph.svg" width="100%" height="484"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1112,18 +1168,66 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00661">661</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-30-summary" class="dynsummary">
-</div>
-<div id="dynsection-30-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9742afa42c3edaec91f62ddcb116002d_cgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00684">684</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-31-summary" class="dynsummary">
 </div>
 <div id="dynsection-31-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9742afa42c3edaec91f62ddcb116002d_cgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary">
+</div>
+<div id="dynsection-32-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9742afa42c3edaec91f62ddcb116002d_icgraph.svg" width="446" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab3631bb618263cf5723df402849210ab" name="ab3631bb618263cf5723df402849210ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3631bb618263cf5723df402849210ab">&#9670;&#160;</a></span>probeEachLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto UsersDialog::probeEachLine </td>
+          <td>(</td>
+          <td class="paramtype">QStringList *</td>          <td class="paramname"><span class="paramname"><em>recipients</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>After gpg refused the list as a whole, probe each line on its own (address and name lines first, at most ten), tick what each reaches, and keep the lines gpg cannot encrypt to as written. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">recipients</td><td>The lines still to settle; left holding the ones a probe could not settle. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether any line is left for the keyring search. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00451">451</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-33-summary" class="dynsummary">
+</div>
+<div id="dynsection-33-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ab3631bb618263cf5723df402849210ab_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-34-summary" class="dynsummary">
+</div>
+<div id="dynsection-34-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ab3631bb618263cf5723df402849210ab_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1153,17 +1257,64 @@ Private Attributes</h2></td></tr>
 <p>Attach <a class="el" href="namespace_window_state_store.html" title="Persist and restore a top-level window&#39;s geometry, one way for the main window and every dialog.">WindowStateStore</a>, which restores the dialog's saved geometry now and saves it under "usersDialog" when the dialog closes. </p>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00077">77</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-32-summary" class="dynsummary">
+<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-35-summary" class="dynsummary">
 </div>
-<div id="dynsection-32-content" class="dyncontent hidden">
+<div id="dynsection-35-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a72f07ae1b408688108f0855624c789d2_cgraph.svg" width="100%" height="464"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-33" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-33-summary" class="dynsummary">
+<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-36-summary" class="dynsummary">
 </div>
-<div id="dynsection-33-content" class="dyncontent hidden">
+<div id="dynsection-36-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a72f07ae1b408688108f0855624c789d2_icgraph.svg" width="443" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a43476366f1d433ef70ba5152b6e907aa" name="a43476366f1d433ef70ba5152b6e907aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43476366f1d433ef70ba5152b6e907aa">&#9670;&#160;</a></span>searchKeyring()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void UsersDialog::searchKeyring </td>
+          <td>(</td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>recipients</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tick the keys a keyring search resolves <code class="param">recipients</code> to, and list the lines no key answers to, or that were not looked up, as rows of their own. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">recipients</td><td>The lines a probe could not settle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00484">484</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-37-summary" class="dynsummary">
+</div>
+<div id="dynsection-37-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a43476366f1d433ef70ba5152b6e907aa_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-38-summary" class="dynsummary">
+</div>
+<div id="dynsection-38-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a43476366f1d433ef70ba5152b6e907aa_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1195,10 +1346,10 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>All listed users; the selected ones have enabled == true. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8h_source.html#l00084">84</a> of file <a class="el" href="usersdialog_8h_source.html">usersdialog.h</a>.</p>
-<div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-34-summary" class="dynsummary">
+<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-39-summary" class="dynsummary">
 </div>
-<div id="dynsection-34-content" class="dyncontent hidden">
+<div id="dynsection-39-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a106ab7fe0698daa57d92a2a6f1a337c7_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1235,11 +1386,11 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00815">815</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-35-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00838">838</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-40-summary" class="dynsummary">
 </div>
-<div id="dynsection-35-content" class="dyncontent hidden">
+<div id="dynsection-40-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9a4174d9ae0e84c8742e24f1092a63b9_icgraph.svg" width="488" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1276,18 +1427,66 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00316">316</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-36-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00330">330</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-41-summary" class="dynsummary">
 </div>
-<div id="dynsection-36-content" class="dyncontent hidden">
+<div id="dynsection-41-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a3c3a5d0fdc783f2ad1b52f59a4903d31_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-37-summary" class="dynsummary">
+<div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-42-summary" class="dynsummary">
 </div>
-<div id="dynsection-37-content" class="dyncontent hidden">
+<div id="dynsection-42-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a3c3a5d0fdc783f2ad1b52f59a4903d31_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a5b102b0beca4cd35f90e68dab491eda0" name="a5b102b0beca4cd35f90e68dab491eda0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b102b0beca4cd35f90e68dab491eda0">&#9670;&#160;</a></span>setAsideHeldTwice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto UsersDialog::setAsideHeldTwice </td>
+          <td>(</td>
+          <td class="paramtype">QStringList *</td>          <td class="paramname"><span class="paramname"><em>recipients</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Keep as written, and warn about, the lines a key ID or fingerprint names that two key blocks hold, or every line when the keyring cannot be listed; those lines leave <code class="param">recipients</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">recipients</td><td>The lines still to settle; updated. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether any line is left to settle. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00427">427</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-43-summary" class="dynsummary">
+</div>
+<div id="dynsection-43-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a5b102b0beca4cd35f90e68dab491eda0_cgraph.svg" width="632" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-44-summary" class="dynsummary">
+</div>
+<div id="dynsection-44-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a5b102b0beca4cd35f90e68dab491eda0_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1324,10 +1523,10 @@ Private Attributes</h2></td></tr>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8h_source.html#l00078">78</a> of file <a class="el" href="usersdialog_8h_source.html">usersdialog.h</a>.</p>
-<div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-38-summary" class="dynsummary">
+<div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-45-summary" class="dynsummary">
 </div>
-<div id="dynsection-38-content" class="dyncontent hidden">
+<div id="dynsection-45-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_ab30de74144c09f81f4d3324207e911cd_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -1359,16 +1558,16 @@ Private Attributes</h2></td></tr>
 <p>Name the folders below this one that have a recipient list of their own: saving here does not change theirs, so someone removed here can still read what is in them. Folders below that cannot be read are named too, since whether they have one is unknown. </p>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00143">143</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-39-summary" class="dynsummary">
+<div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-46-summary" class="dynsummary">
 </div>
-<div id="dynsection-39-content" class="dyncontent hidden">
+<div id="dynsection-46-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9a6a4c61df81a43cf26fc0bfccedae01_cgraph.svg" width="656" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-40-summary" class="dynsummary">
+<div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-47-summary" class="dynsummary">
 </div>
-<div id="dynsection-40-content" class="dyncontent hidden">
+<div id="dynsection-47-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a9a6a4c61df81a43cf26fc0bfccedae01_icgraph.svg" width="464" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -1411,17 +1610,70 @@ Private Attributes</h2></td></tr>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00109">109</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-41-summary" class="dynsummary">
+<div id="dynsection-48" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-48-summary" class="dynsummary">
 </div>
-<div id="dynsection-41-content" class="dyncontent hidden">
+<div id="dynsection-48-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a3af163e9ad85e7f272460ba74c6fccc4_cgraph.svg" width="390" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-42-summary" class="dynsummary">
+<div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-49-summary" class="dynsummary">
 </div>
-<div id="dynsection-42-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a3af163e9ad85e7f272460ba74c6fccc4_icgraph.svg" width="100%" height="414"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-49-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a3af163e9ad85e7f272460ba74c6fccc4_icgraph.svg" width="100%" height="419"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4f0e135f567507483704f68176265038" name="a4f0e135f567507483704f68176265038"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f0e135f567507483704f68176265038">&#9670;&#160;</a></span>tickReached()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto UsersDialog::tickReached </td>
+          <td>(</td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>ids</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>lines</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tick the rows of the keys <code class="param">ids</code>, which a probe of <code class="param">lines</code> reached. A key on more than one row (a shared subkey) is ticked only by a line naming its own primary key; other lines are kept as written. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ids</td><td>The key IDs the probe reached. </td></tr>
+    <tr><td class="paramname">lines</td><td>The lines that were probed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false, ticking nothing, when one of <code class="param">ids</code> has no row. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00379">379</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-50" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-50-summary" class="dynsummary">
+</div>
+<div id="dynsection-50-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a4f0e135f567507483704f68176265038_cgraph.svg" width="451" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-51" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-51-summary" class="dynsummary">
+</div>
+<div id="dynsection-51-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a4f0e135f567507483704f68176265038_icgraph.svg" width="100%" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1451,17 +1703,17 @@ Private Attributes</h2></td></tr>
 
 <p>Enable OK only while at least one key is ticked (<a class="el" href="#adb673bcebad1749f22183ce146b846cd" title="Whether at least one key is ticked.">hasSelection()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00624">624</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
-<div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-43-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="usersdialog_8cpp_source.html#l00647">647</a> of file <a class="el" href="usersdialog_8cpp_source.html">usersdialog.cpp</a>.</p>
+<div id="dynsection-52" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-52-summary" class="dynsummary">
 </div>
-<div id="dynsection-43-content" class="dyncontent hidden">
+<div id="dynsection-52-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a0506ad62cc53b4e491d4548029511b98_cgraph.svg" width="464" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-44-summary" class="dynsummary">
+<div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-53-summary" class="dynsummary">
 </div>
-<div id="dynsection-44-content" class="dyncontent hidden">
+<div id="dynsection-53-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_users_dialog_a0506ad62cc53b4e491d4548029511b98_icgraph.svg" width="100%" height="522"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

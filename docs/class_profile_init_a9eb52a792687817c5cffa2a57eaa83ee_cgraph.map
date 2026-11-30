@@ -1,0 +1,7 @@
+<map id="ProfileInit::signingKeyUnavailable" name="ProfileInit::signingKeyUnavailable">
+<area shape="rect" id="Node000001" title="Whether the profile has a signing key whose secret key gpg does not hold, so no list may be written: ..." alt="" coords="5,5,246,33"/>
+<area shape="rect" id="Node000002" href="$class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6" title="Split the settings value into keys, upper&#45;cased the way gpg prints fingerprints." alt="" coords="294,5,511,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,17,281,19,275,19,246,22"/>
+<area shape="rect" id="Node000003" href="$class_gpg_id_signer.html#a772cffc3e742e90ae31d253e012494e8" title="The keys this signer was given." alt="" coords="559,5,697,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="511,17,546,19,541,19,511,22"/>
+</map>

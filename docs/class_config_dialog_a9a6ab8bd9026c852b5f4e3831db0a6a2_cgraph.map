@@ -1,182 +1,186 @@
 <map id="ConfigDialog::initialiseProfileStore" name="ConfigDialog::initialiseProfileStore">
-<area shape="rect" id="Node000001" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="5,638,174,683"/>
-<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#a34ba20416835e4de168d4c66f9076b2b" title="Get currently active pass backend instance." alt="" coords="239,211,416,238"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,638,95,566,115,465,131,410,154,355,183,304,220,259,243,243,240,248,224,262,187,307,159,358,136,411,120,466,101,566,94,638"/>
-<area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="1332,265,1487,293"/>
-<area shape="poly" id="edge96_Node000001_Node000013" title=" " alt="" coords="103,637,168,545,218,486,277,426,346,369,422,321,463,303,505,289,548,280,593,277,871,276,1319,278,1315,281,871,282,593,282,549,285,506,294,465,308,425,326,349,373,281,430,222,490,172,549,107,639"/>
-<area shape="rect" id="Node000027" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="254,569,401,597"/>
-<area shape="poly" id="edge31_Node000001_Node000027" title=" " alt="" coords="144,636,221,607,252,600,248,603,223,612,147,640"/>
-<area shape="rect" id="Node000073" href="$class_util.html#acfa7240a7682876cf78d5a44bbbb81de" title="Ensure a folder path always ends with &#39;/&#39;." alt="" coords="235,723,420,750"/>
-<area shape="poly" id="edge97_Node000001_Node000073" title=" " alt="" coords="157,681,222,702,266,717,261,719,221,707,159,686"/>
-<area shape="rect" id="Node000074" href="$class_users_dialog.html#a106ab7fe0698daa57d92a2a6f1a337c7" title="The key list with the user&#39;s choice in each entry&#39;s enabled flag." alt="" coords="227,775,428,802"/>
-<area shape="poly" id="edge98_Node000001_Node000074" title=" " alt="" coords="114,681,163,721,223,759,242,768,237,770,220,764,160,726,114,686"/>
-<area shape="rect" id="Node000075" href="$class_users_dialog.html#ab30de74144c09f81f4d3324207e911cd" title="Choose whether OK runs Pass::Init on the folder." alt="" coords="222,827,433,854"/>
-<area shape="poly" id="edge99_Node000001_Node000075" title=" " alt="" coords="104,680,152,747,185,782,223,812,236,820,231,821,220,816,182,786,148,750,104,686"/>
-<area shape="rect" id="Node000076" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="505,804,683,832"/>
-<area shape="poly" id="edge100_Node000001_Node000076" title=" " alt="" coords="173,662,321,677,388,691,435,709,453,729,460,750,467,770,483,789,493,797,488,797,479,793,462,773,455,751,448,731,431,713,387,696,321,682,175,667"/>
-<area shape="rect" id="Node000077" href="$namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849" title="Show a warning in plain text." alt="" coords="229,621,426,649"/>
-<area shape="poly" id="edge102_Node000001_Node000077" title=" " alt="" coords="172,649,216,646,211,649,175,654"/>
-<area shape="rect" id="Node000003" href="$class_pass_backend_factory.html#a51cc8fe2ab743a6fa1e81182d83a7843" title="Get the active backend, constructing and initialising it on first use after construction or invalidat..." alt="" coords="518,197,670,242"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="415,220,505,219,500,223,417,225"/>
-<area shape="rect" id="Node000004" href="$class_pass_backend_factory.html#ab2ef5455daf9d9d09008ca95254da91a" title="Get the lazily&#45;constructed ImitatePass backend." alt="" coords="793,146,946,191"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="669,203,780,184,775,187,672,208"/>
-<area shape="rect" id="Node000008" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="1032,213,1243,241"/>
-<area shape="poly" id="edge27_Node000003_Node000008" title=" " alt="" coords="670,218,1018,224,1014,227,671,223"/>
-<area shape="rect" id="Node000017" href="$class_pass_backend_factory.html#a736cc5bb20a13171ce8537f9b4570bb8" title="Get the lazily&#45;constructed RealPass backend." alt="" coords="793,77,946,122"/>
-<area shape="poly" id="edge17_Node000003_Node000017" title=" " alt="" coords="632,194,689,163,754,131,781,123,776,127,756,136,691,167,635,198"/>
-<area shape="rect" id="Node000025" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="791,340,948,368"/>
-<area shape="poly" id="edge28_Node000003_Node000025" title=" " alt="" coords="642,239,828,332,823,334,642,245"/>
-<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a64932bbae7860c2ee6bef6e3d6ed7bc6" title="Construct the backend and connect its content search." alt="" coords="1047,155,1228,182"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="945,166,1034,167,1029,170,947,171"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="946,183,1059,209,1054,210,947,188"/>
-<area shape="rect" id="Node000006" href="$class_native_grep.html#a195784ff0ea005b58f4f26beed4be27a" title="The newest search is over." alt="" coords="1332,109,1487,137"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1224,152,1320,137,1315,140,1226,157"/>
-<area shape="rect" id="Node000007" href="$class_pass.html#a74344f203b81f87b4d42a6281a176db4" title="The newest Grep() is over; an empty list means no entry matched." alt="" coords="1340,161,1480,189"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="1228,168,1326,172,1321,174,1229,173"/>
-<area shape="rect" id="Node000009" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="1312,213,1507,241"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1243,225,1299,226,1294,228,1244,230"/>
-<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="1213,239,1321,261,1316,262,1214,244"/>
-<area shape="rect" id="Node000010" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="1595,187,1760,214"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1507,215,1582,209,1577,211,1509,220"/>
-<area shape="rect" id="Node000011" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1576,239,1779,266"/>
-<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1507,234,1564,241,1559,242,1508,239"/>
-<area shape="rect" id="Node000012" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1827,239,2050,266"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="1778,250,1814,252,1808,253,1780,255"/>
-<area shape="poly" id="edge13_Node000013_Node000011" title=" " alt="" coords="1487,269,1563,263,1558,265,1488,274"/>
-<area shape="rect" id="Node000014" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="1610,290,1745,335"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1487,286,1597,302,1592,303,1488,291"/>
-<area shape="rect" id="Node000015" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1841,290,2036,335"/>
-<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1745,310,1828,312,1823,313,1746,315"/>
-<area shape="rect" id="Node000016" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1836,360,2041,404"/>
-<area shape="poly" id="edge16_Node000014_Node000016" title=" " alt="" coords="1746,328,1839,355,1834,355,1746,333"/>
-<area shape="rect" id="Node000018" href="$class_real_pass.html#a6bfb05f4c53a784e8c3ab12a787c74f6" title="Construct a RealPass instance." alt="" coords="1065,85,1210,113"/>
-<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="945,97,1052,98,1047,100,947,102"/>
-<area shape="poly" id="edge20_Node000018_Node000006" title=" " alt="" coords="1210,103,1319,114,1314,116,1211,108"/>
-<area shape="poly" id="edge21_Node000018_Node000007" title=" " alt="" coords="1179,111,1292,146,1328,157,1322,158,1290,151,1180,116"/>
-<area shape="rect" id="Node000019" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="1333,5,1486,33"/>
-<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="1175,82,1290,43,1327,36,1322,38,1292,48,1177,87"/>
-<area shape="rect" id="Node000020" href="$class_real_pass.html#a6d7163b691663d92f31ca20886f9979f" title="The executor is about to run (or drop) its next item: for an insert, take its entry from m_insertQueu..." alt="" coords="1323,57,1496,85"/>
-<area shape="poly" id="edge22_Node000018_Node000020" title=" " alt="" coords="1210,89,1310,81,1305,83,1212,94"/>
-<area shape="rect" id="Node000021" href="$class_real_pass.html#aab2302e8117d96d1a1bfefb6e0bc099b" title="A SHA&#45;256 of the size and first 64 KiB of the regular file path (opened without following a link or b..." alt="" coords="2098,593,2289,621"/>
-<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="1487,83,1529,95,1554,108,1577,121,1649,140,1715,146,1834,141,1889,142,1943,152,1970,163,1997,178,2024,199,2052,225,2068,246,2080,266,2091,305,2090,345,2083,384,2076,424,2073,464,2079,506,2100,550,2118,569,2141,586,2136,586,2115,573,2096,553,2074,508,2068,465,2071,423,2078,383,2085,344,2085,306,2075,268,2064,249,2048,229,2021,203,1994,183,1968,168,1942,157,1889,147,1834,147,1715,151,1648,145,1575,126,1551,113,1527,100,1488,88"/>
-<area shape="rect" id="Node000023" href="$class_executor.html#a554cab50d6449b456ad4e8309ee11a90" title="Return the environment passed to child processes." alt="" coords="1593,84,1762,112"/>
-<area shape="poly" id="edge25_Node000020_Node000023" title=" " alt="" coords="1496,77,1581,87,1575,89,1497,82"/>
-<area shape="rect" id="Node000024" href="$class_executor.html#ae542d7fba49e96e26fb93c52a9860b22" title="Set the environment passed to all child processes." alt="" coords="1583,32,1772,60"/>
-<area shape="poly" id="edge26_Node000020_Node000024" title=" " alt="" coords="1496,60,1570,55,1565,57,1498,66"/>
-<area shape="rect" id="Node000022" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="2348,609,2505,637"/>
-<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="2290,611,2335,617,2330,617,2290,616"/>
-<area shape="poly" id="edge30_Node000025_Node000025" title=" " alt="" coords="824,339,817,331,823,321,840,315,870,313,901,316,919,324,914,325,900,321,869,319,841,321,826,326,822,331,829,340"/>
-<area shape="rect" id="Node000026" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="1056,327,1218,354"/>
-<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="947,347,1043,344,1038,346,949,352"/>
-<area shape="poly" id="edge48_Node000027_Node000025" title=" " alt="" coords="336,567,391,499,432,460,480,427,554,396,632,374,708,361,779,356,774,358,709,366,633,380,556,401,482,432,436,464,395,503,340,571"/>
-<area shape="rect" id="Node000028" href="$class_profile_init.html#a5588f9cb4ba9610c1f1899c10628dffb" title="git init in dir, stage the .gpg&#45;id and its signature, and commit them (signed when pass...." alt="" coords="504,441,684,469"/>
-<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="346,567,404,527,480,485,518,472,514,476,482,490,407,531,349,571"/>
-<area shape="rect" id="Node000029" href="$class_profile_init.html#a21a8281b13a960c70a69723d0b46c13b" title="Whether staging files in dir is refused because git could wait on something there for good: a ...." alt="" coords="780,441,959,469"/>
-<area shape="poly" id="edge49_Node000027_Node000029" title=" " alt="" coords="366,566,480,530,629,495,767,471,762,474,630,501,482,535,369,571"/>
-<area shape="rect" id="Node000041" href="$class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6" title="Split the settings value into keys, upper&#45;cased the way gpg prints fingerprints." alt="" coords="486,596,703,624"/>
-<area shape="poly" id="edge46_Node000027_Node000041" title=" " alt="" coords="401,588,472,596,467,599,402,593"/>
-<area shape="rect" id="Node000043" href="$class_util.html#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="510,648,678,676"/>
-<area shape="poly" id="edge50_Node000027_Node000043" title=" " alt="" coords="394,595,434,607,458,620,482,633,509,643,503,644,480,638,456,625,432,612,396,600"/>
-<area shape="rect" id="Node000044" href="$class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06" title="The signing key to use: the setting, or with none set, the PASSWORD_STORE_SIGNING_KEY exported for pa..." alt="" coords="481,700,707,728"/>
-<area shape="poly" id="edge51_Node000027_Node000044" title=" " alt="" coords="401,591,435,608,452,627,459,648,467,667,483,685,492,693,487,693,479,689,462,670,454,650,447,630,431,612,402,597"/>
-<area shape="rect" id="Node000045" href="$class_profile_init.html#afe19dd50dc653f56630443479959eb9e" title="Sign the list just written as gpgIdFile, over the bytes contents that were written." alt="" coords="516,752,672,780"/>
-<area shape="poly" id="edge52_Node000027_Node000045" title=" " alt="" coords="401,589,419,597,435,608,449,624,456,641,460,674,463,707,470,722,483,737,504,752,499,753,479,741,465,725,458,708,454,675,451,642,444,627,431,612,417,602,402,595"/>
-<area shape="rect" id="Node000064" href="$class_profile_init.html#ad02510c0e01ce2370690838e17f7a6d5" title="Write the enabled recipients to gpgIdFile, whole or not at all; with signed_ the list carries the gen..." alt="" coords="513,544,675,572"/>
-<area shape="poly" id="edge82_Node000027_Node000064" title=" " alt="" coords="401,574,500,566,495,568,403,579"/>
-<area shape="poly" id="edge33_Node000028_Node000029" title=" " alt="" coords="684,453,767,454,762,456,685,458"/>
-<area shape="rect" id="Node000030" href="$class_profile_init.html#a9d0e4d0f6fd056a9a16fbbd2e3a51e43" title="Run one set&#45;up git command on git and wait for it: init and add, which read what lies in the folder,..." alt="" coords="1072,379,1203,406"/>
-<area shape="poly" id="edge34_Node000028_Node000030" title=" " alt="" coords="680,438,755,427,1059,398,1054,400,756,432,682,443"/>
-<area shape="rect" id="Node000031" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="1581,609,1774,637"/>
-<area shape="poly" id="edge35_Node000030_Node000031" title=" " alt="" coords="1203,391,1277,397,1363,414,1407,427,1451,444,1492,466,1530,493,1542,506,1549,519,1555,545,1561,571,1567,583,1578,595,1586,602,1581,601,1575,598,1563,586,1556,573,1550,546,1544,521,1538,509,1527,497,1489,471,1449,449,1406,432,1362,419,1276,403,1204,396"/>
-<area shape="rect" id="Node000032" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="1857,568,2020,596"/>
-<area shape="poly" id="edge36_Node000031_Node000032" title=" " alt="" coords="1769,606,1844,597,1839,598,1770,611"/>
-<area shape="rect" id="Node000033" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="2098,512,2289,540"/>
-<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="2004,565,2115,543,2109,544,2005,570"/>
-<area shape="rect" id="Node000034" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="2337,489,2516,534"/>
-<area shape="poly" id="edge38_Node000033_Node000034" title=" " alt="" coords="2289,517,2324,517,2319,518,2290,522"/>
-<area shape="rect" id="Node000036" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="2344,557,2509,585"/>
-<area shape="poly" id="edge40_Node000033_Node000036" title=" " alt="" coords="2268,538,2340,554,2334,554,2268,543"/>
-<area shape="rect" id="Node000040" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="2337,420,2516,464"/>
-<area shape="poly" id="edge44_Node000033_Node000040" title=" " alt="" coords="2234,509,2345,471,2351,469,2235,514"/>
-<area shape="rect" id="Node000035" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="2584,436,2762,480"/>
-<area shape="poly" id="edge39_Node000034_Node000035" title=" " alt="" coords="2516,489,2571,480,2566,481,2517,494"/>
-<area shape="rect" id="Node000037" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="2564,571,2782,598"/>
-<area shape="poly" id="edge41_Node000036_Node000037" title=" " alt="" coords="2509,573,2551,578,2545,578,2510,578"/>
-<area shape="rect" id="Node000038" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="2567,635,2779,662"/>
-<area shape="poly" id="edge42_Node000036_Node000038" title=" " alt="" coords="2476,583,2516,595,2616,630,2611,629,2515,600,2476,588"/>
-<area shape="rect" id="Node000039" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="2571,519,2775,546"/>
-<area shape="poly" id="edge43_Node000036_Node000039" title=" " alt="" coords="2509,556,2568,549,2563,550,2510,561"/>
-<area shape="poly" id="edge45_Node000040_Node000035" title=" " alt="" coords="2516,445,2571,451,2565,451,2516,450"/>
-<area shape="rect" id="Node000042" href="$class_gpg_id_signer.html#a772cffc3e742e90ae31d253e012494e8" title="The keys this signer was given." alt="" coords="800,751,939,778"/>
-<area shape="poly" id="edge47_Node000041_Node000042" title=" " alt="" coords="687,621,709,634,721,646,728,659,734,684,740,708,746,719,757,730,788,750,783,750,754,735,742,722,735,710,729,685,723,661,716,650,706,639,687,627"/>
-<area shape="poly" id="edge53_Node000045_Node000042" title=" " alt="" coords="672,763,788,764,782,766,673,768"/>
-<area shape="rect" id="Node000046" href="$class_gpg_id_signer.html#a2b57de99acd94df386ea1a0e52efbbe7" title="Write &lt;file&gt;.sig, a detached signature by the first key over contents, the bytes the caller just wrot..." alt="" coords="802,803,937,830"/>
-<area shape="poly" id="edge54_Node000045_Node000046" title=" " alt="" coords="673,778,789,801,784,802,673,783"/>
-<area shape="rect" id="Node000047" href="$class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0" title="Whether any signing key is configured at all." alt="" coords="1330,969,1490,997"/>
-<area shape="poly" id="edge55_Node000046_Node000047" title=" " alt="" coords="905,828,1033,877,1161,918,1292,954,1329,965,1324,965,1290,959,1160,924,1031,882,905,833"/>
-<area shape="rect" id="Node000048" href="$class_gpg_id_signer.html#a4861ba0784a1a7644ca697e3a72cd5b5" title="Create a signer." alt="" coords="1044,739,1231,766"/>
-<area shape="poly" id="edge56_Node000046_Node000048" title=" " alt="" coords="932,799,983,787,1065,770,1060,771,984,792,933,805"/>
-<area shape="rect" id="Node000049" href="$class_gpg_id_signer.html#a291af0865f896e7b0f7c2595de6dc3ea" title="Run gpg with args through m_exec." alt="" coords="1613,813,1742,841"/>
-<area shape="poly" id="edge58_Node000046_Node000049" title=" " alt="" coords="885,828,946,886,987,919,1033,946,1101,976,1158,990,1291,1006,1359,1017,1414,1027,1439,1029,1465,1027,1494,1019,1527,1006,1579,946,1653,855,1658,852,1583,950,1530,1011,1496,1025,1466,1032,1439,1034,1413,1033,1358,1023,1291,1011,1157,996,1100,981,1030,951,984,923,942,890,883,833"/>
-<area shape="rect" id="Node000050" href="$class_executor.html#a5440c036f0ef72157c9cd1d6dff43f86" title="Translate a native path for a WSL&#45;routed executable." alt="" coords="1302,660,1517,688"/>
-<area shape="poly" id="edge59_Node000046_Node000050" title=" " alt="" coords="937,814,1018,812,1107,806,1187,794,1219,786,1241,776,1258,759,1265,739,1272,718,1289,698,1298,696,1303,694,1293,703,1277,721,1270,741,1263,761,1245,780,1220,791,1188,799,1107,811,1018,817,938,819"/>
-<area shape="rect" id="Node000051" href="$class_gpg_id_signer.html#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary&#45;k..." alt="" coords="1065,840,1210,868"/>
-<area shape="poly" id="edge62_Node000046_Node000051" title=" " alt="" coords="938,823,1052,841,1047,842,938,829"/>
-<area shape="rect" id="Node000061" href="$class_util.html#a5d33d7a093ab7e104320384f4ec3213c" title="Write bytes as the file path through stageFileReplacing()." alt="" coords="1051,687,1224,714"/>
-<area shape="poly" id="edge79_Node000046_Node000061" title=" " alt="" coords="937,806,961,799,982,788,997,773,1005,757,1014,741,1030,725,1040,722,1045,720,1033,729,1018,744,1010,760,1002,776,985,792,963,804,938,811"/>
-<area shape="poly" id="edge57_Node000048_Node000031" title=" " alt="" coords="1220,736,1241,724,1257,705,1264,685,1271,665,1289,646,1325,629,1362,616,1439,601,1516,599,1586,606,1581,607,1516,604,1440,607,1363,621,1327,634,1293,651,1276,667,1269,687,1262,708,1245,728,1222,741"/>
-<area shape="poly" id="edge60_Node000050_Node000031" title=" " alt="" coords="1486,657,1588,640,1583,641,1487,662"/>
-<area shape="poly" id="edge61_Node000050_Node000038" title=" " alt="" coords="1518,671,1937,671,2195,671,2382,666,2554,658,2548,659,2382,671,2195,676,1937,676,1518,676"/>
-<area shape="poly" id="edge63_Node000051_Node000047" title=" " alt="" coords="1160,865,1292,954,1317,966,1312,965,1290,959,1159,871"/>
-<area shape="poly" id="edge76_Node000051_Node000049" title=" " alt="" coords="1189,837,1242,819,1266,808,1290,799,1372,790,1454,790,1531,797,1600,810,1595,810,1531,802,1454,795,1372,795,1292,804,1268,813,1244,824,1190,842"/>
-<area shape="poly" id="edge77_Node000051_Node000050" title=" " alt="" coords="1210,839,1241,820,1253,805,1260,791,1264,760,1268,729,1276,713,1289,699,1295,697,1300,695,1293,702,1280,716,1273,731,1269,761,1265,792,1258,808,1245,824,1212,844"/>
-<area shape="rect" id="Node000052" href="$class_gpg_id_signer.html#ab6a7091fd332bc9c877c17295a90dc90" title="Whether exactly one key block holds the key that made a signature." alt="" coords="1308,813,1511,841"/>
-<area shape="poly" id="edge64_Node000051_Node000052" title=" " alt="" coords="1210,844,1295,838,1290,839,1211,849"/>
-<area shape="rect" id="Node000054" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="1337,865,1482,893"/>
-<area shape="poly" id="edge67_Node000051_Node000054" title=" " alt="" coords="1211,858,1324,871,1319,871,1211,863"/>
-<area shape="rect" id="Node000055" href="$class_gpg_id_signer.html#ad3a4aac2f2738560981e3eb288344620" title="Read a list or signature of the store: under m_storeRoot when set (see setStoreRoot())." alt="" coords="1315,712,1504,740"/>
-<area shape="poly" id="edge68_Node000051_Node000055" title=" " alt="" coords="1207,837,1241,820,1256,804,1265,788,1273,772,1289,756,1311,746,1316,745,1293,760,1277,775,1269,791,1261,808,1245,824,1209,842"/>
-<area shape="rect" id="Node000060" href="$class_gpg_id_signer.html#a07ad9a63bb51e600fbec248d3028c2f0" title="Pick the fingerprints out of gpg&#39;s &#45;&#45;status&#45;fd VALIDSIG line." alt="" coords="1291,917,1528,945"/>
-<area shape="poly" id="edge78_Node000051_Node000060" title=" " alt="" coords="1179,866,1292,902,1328,913,1322,913,1290,907,1178,871"/>
-<area shape="poly" id="edge66_Node000052_Node000049" title=" " alt="" coords="1511,825,1600,827,1595,827,1512,830"/>
-<area shape="rect" id="Node000053" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="1614,968,1741,996"/>
-<area shape="poly" id="edge65_Node000052_Node000053" title=" " alt="" coords="1498,839,1530,851,1567,874,1602,902,1656,957,1651,955,1598,906,1564,879,1527,856,1497,844"/>
-<area shape="rect" id="Node000056" href="$class_util.html#a8e427903937505b5e19ebbea7050494e" title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes." alt="" coords="2116,711,2271,738"/>
-<area shape="poly" id="edge69_Node000055_Node000056" title=" " alt="" coords="1505,723,2104,724,2098,725,1505,728"/>
-<area shape="rect" id="Node000057" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="1577,761,1778,789"/>
-<area shape="poly" id="edge71_Node000055_Node000057" title=" " alt="" coords="1489,738,1586,758,1581,758,1489,743"/>
-<area shape="poly" id="edge70_Node000056_Node000022" title=" " alt="" coords="2227,708,2376,644,2381,643,2228,713"/>
-<area shape="rect" id="Node000058" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="2112,788,2275,816"/>
-<area shape="poly" id="edge72_Node000057_Node000058" title=" " alt="" coords="1749,787,1827,798,1968,804,2099,806,2094,806,1968,810,1826,803,1749,792"/>
-<area shape="rect" id="Node000059" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="1842,761,2035,789"/>
-<area shape="poly" id="edge73_Node000057_Node000059" title=" " alt="" coords="1778,773,1829,775,1823,775,1778,778"/>
-<area shape="poly" id="edge75_Node000059_Node000056" title=" " alt="" coords="2011,758,2103,742,2108,741,2012,763"/>
-<area shape="poly" id="edge74_Node000059_Node000058" title=" " alt="" coords="2036,783,2099,792,2094,792,2036,788"/>
-<area shape="rect" id="Node000062" href="$class_util.html#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (..." alt="" coords="1322,559,1497,586"/>
-<area shape="poly" id="edge80_Node000061_Node000062" title=" " alt="" coords="1219,684,1241,672,1257,656,1265,638,1273,620,1289,602,1310,594,1315,591,1293,607,1277,623,1270,640,1261,659,1245,676,1221,688"/>
-<area shape="rect" id="Node000063" href="$class_util.html#ab0e1c40d3ccc706e0d74d246361a2640" title="Give the file at from the name to, atomically and without following anything: the operating system&#39;s ..." alt="" coords="1616,557,1739,585"/>
-<area shape="poly" id="edge81_Node000062_Node000063" title=" " alt="" coords="1497,569,1603,571,1597,572,1498,575"/>
-<area shape="poly" id="edge95_Node000064_Node000061" title=" " alt="" coords="675,565,709,582,721,596,728,610,733,638,738,664,745,676,757,686,794,706,833,719,875,727,917,730,999,727,1072,717,1066,719,999,732,917,736,874,732,832,724,791,711,754,691,741,679,733,666,728,639,723,611,717,599,706,587,676,570"/>
-<area shape="rect" id="Node000065" href="$class_gpg_id_generation.html#a9fedf696ffcf21f2ef7d465c634bf540" title="Record the bytes just written for gpgIdFile, so that this device recognises its own list afterwards a..." alt="" coords="755,493,984,521"/>
-<area shape="poly" id="edge83_Node000064_Node000065" title=" " alt="" coords="672,541,778,523,773,526,674,546"/>
-<area shape="rect" id="Node000070" href="$class_gpg_id_generation.html#a8a0a444b882b99932d353adaedcfd6a4" title="Reserve the generation to write next for gpgIdFile: one above both what this device remembers and ver..." alt="" coords="760,597,979,625"/>
-<area shape="poly" id="edge89_Node000064_Node000070" title=" " alt="" coords="669,570,782,593,777,595,670,575"/>
-<area shape="rect" id="Node000071" href="$class_gpg_id_generation.html#af7f352375eac190196e889e05cfb67bd" title="The store id to write into a list of storeRoot: the one this device knows the store by; else onDisk,..." alt="" coords="767,649,972,677"/>
-<area shape="poly" id="edge91_Node000064_Node000071" title=" " alt="" coords="676,568,709,582,724,595,734,609,742,622,757,634,771,643,766,643,754,639,738,626,729,612,720,599,706,587,676,574"/>
-<area shape="rect" id="Node000072" href="$class_gpg_id_generation.html#adf82e57f1cda154b35f36dfde958120f" title="A complete list: the header in front of the recipients." alt="" coords="762,545,977,573"/>
-<area shape="poly" id="edge93_Node000064_Node000072" title=" " alt="" coords="675,556,749,558,744,559,677,561"/>
-<area shape="rect" id="Node000066" href="$class_gpg_id_generation.html#a392a429416dece996856ac0eb7d2b3e1" title="The digest of a list as the record keeps it: SHA&#45;256 of the exact bytes, hexadecimal,..." alt="" coords="1048,483,1227,510"/>
-<area shape="poly" id="edge84_Node000065_Node000066" title=" " alt="" coords="983,500,1035,500,1030,501,985,505"/>
-<area shape="rect" id="Node000067" href="$class_gpg_id_generation.html#a4db52b6f2f6464a1f2fa4f0aa0c126fc" title="The header lines for a list." alt="" coords="1318,507,1502,534"/>
-<area shape="poly" id="edge85_Node000065_Node000067" title=" " alt="" coords="984,516,1032,519,1173,522,1304,523,1299,524,1173,528,1032,524,985,521"/>
-<area shape="rect" id="Node000068" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="1056,635,1218,662"/>
-<area shape="poly" id="edge86_Node000065_Node000068" title=" " alt="" coords="950,519,985,531,1036,568,1108,625,1103,624,1033,572,982,536,951,524"/>
-<area shape="rect" id="Node000069" href="$class_gpg_id_generation.html#aed2c33b54281cbd539752f1090ecb2e4" title="The header a .gpg&#45;id&#39;s bytes declare." alt="" coords="1050,431,1225,458"/>
-<area shape="poly" id="edge87_Node000065_Node000069" title=" " alt="" coords="931,490,1063,461,1058,463,933,495"/>
-<area shape="poly" id="edge88_Node000069_Node000067" title=" " alt="" coords="1197,456,1244,469,1350,501,1345,502,1242,474,1197,462"/>
-<area shape="poly" id="edge90_Node000070_Node000068" title=" " alt="" coords="973,623,1044,635,1038,636,974,628"/>
-<area shape="poly" id="edge92_Node000071_Node000068" title=" " alt="" coords="972,655,1043,653,1038,654,973,660"/>
-<area shape="poly" id="edge94_Node000072_Node000067" title=" " alt="" coords="976,549,1305,527,1300,529,978,554"/>
-<area shape="poly" id="edge101_Node000076_Node000053" title=" " alt="" coords="621,829,690,866,790,915,908,965,1032,1006,1169,1040,1226,1050,1279,1056,1332,1057,1389,1054,1528,1034,1583,1019,1631,1003,1636,1002,1585,1024,1529,1039,1389,1059,1332,1062,1278,1061,1225,1055,1168,1045,1031,1011,906,970,788,920,688,871,620,835"/>
-<area shape="poly" id="edge103_Node000077_Node000076" title=" " alt="" coords="405,647,435,665,448,681,455,697,459,729,463,760,470,775,483,789,494,799,488,798,479,793,466,778,458,762,454,730,450,699,443,684,431,669,405,652"/>
+<area shape="rect" id="Node000001" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="5,788,174,833"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#a34ba20416835e4de168d4c66f9076b2b" title="Get currently active pass backend instance." alt="" coords="239,468,416,496"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,786,306,506,308,512,109,789"/>
+<area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="1346,96,1501,124"/>
+<area shape="poly" id="edge98_Node000001_Node000013" title=" " alt="" coords="93,787,108,723,134,630,173,519,226,402,258,345,294,291,334,241,378,197,427,160,480,132,537,114,600,108,885,108,1333,109,1329,112,885,113,600,113,538,119,482,137,430,165,382,201,338,245,298,294,263,348,231,405,178,521,139,632,113,724,98,788"/>
+<area shape="rect" id="Node000027" href="$class_profile_init.html#a2db1e191f7ff50e0c42d07d55e60dd94" title="Write the recipients and, if wanted, put the folder under git." alt="" coords="254,718,401,746"/>
+<area shape="poly" id="edge31_Node000001_Node000027" title=" " alt="" coords="142,785,221,756,251,748,247,752,223,761,145,790"/>
+<area shape="rect" id="Node000075" href="$class_util.html#acfa7240a7682876cf78d5a44bbbb81de" title="Ensure a folder path always ends with &#39;/&#39;." alt="" coords="235,770,420,798"/>
+<area shape="poly" id="edge99_Node000001_Node000075" title=" " alt="" coords="172,799,221,794,217,797,175,803"/>
+<area shape="rect" id="Node000076" href="$class_users_dialog.html#a106ab7fe0698daa57d92a2a6f1a337c7" title="The key list with the user&#39;s choice in each entry&#39;s enabled flag." alt="" coords="227,822,428,850"/>
+<area shape="poly" id="edge100_Node000001_Node000076" title=" " alt="" coords="173,817,214,822,209,825,175,822"/>
+<area shape="rect" id="Node000077" href="$class_users_dialog.html#ab30de74144c09f81f4d3324207e911cd" title="Choose whether OK runs Pass::Init on the folder." alt="" coords="222,874,433,902"/>
+<area shape="poly" id="edge101_Node000001_Node000077" title=" " alt="" coords="145,831,223,858,252,868,247,870,221,864,146,836"/>
+<area shape="rect" id="Node000078" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="512,976,690,1004"/>
+<area shape="poly" id="edge102_Node000001_Node000078" title=" " alt="" coords="102,831,123,863,150,900,183,935,223,963,256,977,290,988,362,1000,432,1004,499,1004,494,1005,432,1010,361,1006,289,993,254,982,220,967,180,939,146,903,119,866,102,836"/>
+<area shape="rect" id="Node000079" href="$namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849" title="Show a warning in plain text." alt="" coords="229,926,426,954"/>
+<area shape="poly" id="edge104_Node000001_Node000079" title=" " alt="" coords="114,831,163,872,223,911,242,920,237,921,220,915,160,876,114,836"/>
+<area shape="rect" id="Node000003" href="$class_pass_backend_factory.html#a51cc8fe2ab743a6fa1e81182d83a7843" title="Get the active backend, constructing and initialising it on first use after construction or invalidat..." alt="" coords="525,268,677,313"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="347,466,557,320,554,324,351,470"/>
+<area shape="rect" id="Node000004" href="$class_pass_backend_factory.html#ab2ef5455daf9d9d09008ca95254da91a" title="Get the lazily&#45;constructed ImitatePass backend." alt="" coords="807,199,960,243"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="677,269,794,242,790,245,679,274"/>
+<area shape="rect" id="Node000008" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="1046,147,1257,175"/>
+<area shape="poly" id="edge27_Node000003_Node000008" title=" " alt="" coords="627,266,689,222,728,201,768,184,834,167,903,157,969,152,1033,153,1028,155,969,158,903,162,835,172,770,189,730,205,692,226,631,270"/>
+<area shape="rect" id="Node000017" href="$class_pass_backend_factory.html#a736cc5bb20a13171ce8537f9b4570bb8" title="Get the lazily&#45;constructed RealPass backend." alt="" coords="807,268,960,313"/>
+<area shape="poly" id="edge17_Node000003_Node000017" title=" " alt="" coords="677,288,794,289,789,292,679,293"/>
+<area shape="rect" id="Node000025" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="805,360,962,388"/>
+<area shape="poly" id="edge28_Node000003_Node000025" title=" " alt="" coords="677,310,822,355,817,357,678,316"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a64932bbae7860c2ee6bef6e3d6ed7bc6" title="Construct the backend and connect its content search." alt="" coords="1061,204,1242,232"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="959,218,1048,218,1043,220,961,223"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="959,202,1074,177,1069,180,961,206"/>
+<area shape="rect" id="Node000006" href="$class_native_grep.html#a195784ff0ea005b58f4f26beed4be27a" title="The newest search is over." alt="" coords="1346,203,1501,231"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1242,215,1333,217,1328,218,1243,220"/>
+<area shape="rect" id="Node000007" href="$class_pass.html#a74344f203b81f87b4d42a6281a176db4" title="The newest Grep() is over; an empty list means no entry matched." alt="" coords="1354,255,1494,283"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="1229,230,1341,253,1336,254,1230,235"/>
+<area shape="rect" id="Node000009" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="1326,148,1521,176"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1257,159,1313,161,1308,163,1258,164"/>
+<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="1229,144,1334,126,1329,129,1231,149"/>
+<area shape="rect" id="Node000010" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="1609,195,1774,223"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1507,174,1596,191,1591,193,1508,179"/>
+<area shape="rect" id="Node000011" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1590,143,1793,171"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1521,158,1577,159,1572,160,1523,163"/>
+<area shape="rect" id="Node000012" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1841,143,2064,171"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="1792,154,1828,156,1822,158,1794,160"/>
+<area shape="poly" id="edge13_Node000013_Node000011" title=" " alt="" coords="1501,121,1595,139,1590,140,1502,126"/>
+<area shape="rect" id="Node000014" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="1624,75,1759,119"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1501,104,1611,100,1606,102,1502,109"/>
+<area shape="rect" id="Node000015" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1855,75,2050,119"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1759,94,1842,96,1837,98,1760,100"/>
+<area shape="rect" id="Node000016" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1850,5,2055,50"/>
+<area shape="poly" id="edge16_Node000014_Node000016" title=" " alt="" coords="1759,77,1853,54,1848,56,1761,82"/>
+<area shape="rect" id="Node000018" href="$class_real_pass.html#a6bfb05f4c53a784e8c3ab12a787c74f6" title="Construct a RealPass instance." alt="" coords="1079,256,1224,284"/>
+<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="959,282,1066,276,1061,278,961,287"/>
+<area shape="poly" id="edge20_Node000018_Node000006" title=" " alt="" coords="1224,254,1337,233,1332,235,1226,259"/>
+<area shape="poly" id="edge21_Node000018_Node000007" title=" " alt="" coords="1224,267,1340,269,1335,270,1225,273"/>
+<area shape="rect" id="Node000019" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="1347,359,1500,387"/>
+<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="1224,280,1258,295,1274,307,1283,320,1292,333,1306,344,1335,358,1330,358,1304,349,1288,336,1279,323,1270,311,1256,299,1225,286"/>
+<area shape="rect" id="Node000020" href="$class_real_pass.html#a6d7163b691663d92f31ca20886f9979f" title="The executor is about to run (or drop) its next item: for an insert, take its entry from m_insertQueu..." alt="" coords="1337,307,1510,335"/>
+<area shape="poly" id="edge22_Node000018_Node000020" title=" " alt="" coords="1224,281,1333,303,1328,304,1225,286"/>
+<area shape="rect" id="Node000021" href="$class_real_pass.html#aab2302e8117d96d1a1bfefb6e0bc099b" title="A SHA&#45;256 of the size and first 64 KiB of the regular file path (opened without following a link or b..." alt="" coords="2112,420,2303,448"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="1498,333,1591,349,1864,389,2099,421,2094,422,1863,394,1590,354,1499,338"/>
+<area shape="rect" id="Node000023" href="$class_executor.html#a554cab50d6449b456ad4e8309ee11a90" title="Return the environment passed to child processes." alt="" coords="1607,312,1776,340"/>
+<area shape="poly" id="edge25_Node000020_Node000023" title=" " alt="" coords="1510,320,1595,324,1589,325,1511,325"/>
+<area shape="rect" id="Node000024" href="$class_executor.html#ae542d7fba49e96e26fb93c52a9860b22" title="Set the environment passed to all child processes." alt="" coords="1597,260,1786,288"/>
+<area shape="poly" id="edge26_Node000020_Node000024" title=" " alt="" coords="1506,304,1596,291,1591,292,1508,309"/>
+<area shape="rect" id="Node000022" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="2362,472,2519,500"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="2273,446,2363,468,2357,469,2273,451"/>
+<area shape="poly" id="edge30_Node000025_Node000025" title=" " alt="" coords="838,360,831,352,837,342,854,336,884,334,915,336,933,345,928,346,914,342,883,339,855,341,840,346,836,351,843,360"/>
+<area shape="rect" id="Node000026" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="1070,308,1232,336"/>
+<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="958,357,1064,339,1059,341,960,362"/>
+<area shape="poly" id="edge48_Node000027_Node000025" title=" " alt="" coords="337,715,393,653,434,617,480,587,515,573,548,567,606,569,634,570,662,567,690,556,720,536,733,522,739,507,744,476,747,443,754,426,768,410,796,393,792,396,771,414,759,429,753,444,749,476,745,509,737,525,723,540,692,561,663,572,634,575,606,574,548,572,516,578,482,591,437,621,397,656,341,719"/>
+<area shape="rect" id="Node000028" href="$class_profile_init.html#a5588f9cb4ba9610c1f1899c10628dffb" title="git init in dir, stage the .gpg&#45;id and its signature, and commit them (signed when pass...." alt="" coords="512,819,691,847"/>
+<area shape="poly" id="edge32_Node000027_Node000028" title=" " alt="" coords="401,743,434,756,449,767,459,778,468,789,482,799,514,814,509,814,480,803,465,792,455,781,446,771,432,761,402,748"/>
+<area shape="rect" id="Node000029" href="$class_profile_init.html#a21a8281b13a960c70a69723d0b46c13b" title="Whether staging files in dir is refused because git could wait on something there for good: a ...." alt="" coords="794,819,973,847"/>
+<area shape="poly" id="edge49_Node000027_Node000029" title=" " alt="" coords="402,742,790,814,786,818,402,748"/>
+<area shape="rect" id="Node000041" href="$class_profile_init.html#a2efaecbddc766e7cf8fdade2ab15c83c" title="The encrypted entries under dir that the new root list covers: visible regular .gpg files,..." alt="" coords="499,923,703,951"/>
+<area shape="poly" id="edge46_Node000027_Node000041" title=" " alt="" coords="401,737,420,745,435,756,450,776,457,795,459,834,461,873,468,891,483,908,489,915,484,914,479,912,464,893,456,874,454,835,452,796,445,778,431,760,417,750,402,743"/>
+<area shape="rect" id="Node000043" href="$class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06" title="The signing key to use: the setting, or with none set, the PASSWORD_STORE_SIGNING_KEY exported for pa..." alt="" coords="488,499,714,527"/>
+<area shape="poly" id="edge50_Node000027_Node000043" title=" " alt="" coords="334,716,354,681,387,634,429,585,480,543,507,531,503,534,482,547,433,588,391,637,359,684,338,719"/>
+<area shape="rect" id="Node000044" href="$class_profile_init.html#afe19dd50dc653f56630443479959eb9e" title="Sign the list just written as gpgIdFile, over the bytes contents that were written." alt="" coords="523,718,679,746"/>
+<area shape="poly" id="edge51_Node000027_Node000044" title=" " alt="" coords="401,729,510,730,505,733,402,734"/>
+<area shape="rect" id="Node000064" href="$class_profile_init.html#a9eb52a792687817c5cffa2a57eaa83ee" title="Whether the profile has a signing key whose secret key gpg does not hold, so no list may be written: ..." alt="" coords="481,871,721,899"/>
+<area shape="poly" id="edge81_Node000027_Node000064" title=" " alt="" coords="401,739,435,756,447,769,454,782,459,808,465,833,472,845,483,856,491,864,486,863,479,860,467,848,460,835,454,809,449,784,442,772,431,760,402,744"/>
+<area shape="rect" id="Node000066" href="$class_profile_init.html#ad02510c0e01ce2370690838e17f7a6d5" title="Write the enabled recipients to gpgIdFile, whole or not at all; with signed_ the list carries the gen..." alt="" coords="520,600,682,628"/>
+<area shape="poly" id="edge84_Node000027_Node000066" title=" " alt="" coords="361,715,555,633,551,636,363,720"/>
+<area shape="poly" id="edge33_Node000028_Node000029" title=" " alt="" coords="691,830,781,832,776,834,692,836"/>
+<area shape="rect" id="Node000030" href="$class_profile_init.html#a9d0e4d0f6fd056a9a16fbbd2e3a51e43" title="Run one set&#45;up git command on git and wait for it: init and add, which read what lies in the folder,..." alt="" coords="1086,974,1217,1002"/>
+<area shape="poly" id="edge34_Node000028_Node000030" title=" " alt="" coords="691,844,876,877,955,893,999,907,1015,920,1024,933,1033,946,1047,959,1074,973,1069,972,1044,963,1029,950,1020,936,1011,923,996,911,953,898,875,882,691,850"/>
+<area shape="rect" id="Node000031" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="1595,1000,1788,1028"/>
+<area shape="poly" id="edge35_Node000030_Node000031" title=" " alt="" coords="1217,994,1305,1004,1448,1010,1582,1015,1577,1015,1448,1016,1305,1009,1217,1000"/>
+<area shape="rect" id="Node000032" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="1871,1004,2034,1032"/>
+<area shape="poly" id="edge36_Node000031_Node000032" title=" " alt="" coords="1788,1013,1858,1017,1853,1017,1788,1018"/>
+<area shape="rect" id="Node000033" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="2112,1007,2303,1035"/>
+<area shape="poly" id="edge37_Node000032_Node000033" title=" " alt="" coords="2034,1017,2100,1020,2094,1020,2034,1022"/>
+<area shape="rect" id="Node000034" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="2351,1069,2530,1114"/>
+<area shape="poly" id="edge38_Node000033_Node000034" title=" " alt="" coords="2257,1033,2353,1065,2347,1064,2256,1038"/>
+<area shape="rect" id="Node000036" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="2358,948,2523,976"/>
+<area shape="poly" id="edge40_Node000033_Node000036" title=" " alt="" coords="2265,1004,2365,981,2371,980,2266,1009"/>
+<area shape="rect" id="Node000040" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="2351,1000,2530,1045"/>
+<area shape="poly" id="edge44_Node000033_Node000040" title=" " alt="" coords="2303,1019,2338,1022,2333,1022,2303,1024"/>
+<area shape="rect" id="Node000035" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="2598,1060,2776,1105"/>
+<area shape="poly" id="edge39_Node000034_Node000035" title=" " alt="" coords="2530,1086,2579,1086,2585,1086,2530,1091"/>
+<area shape="rect" id="Node000037" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="2578,1000,2796,1028"/>
+<area shape="poly" id="edge41_Node000036_Node000037" title=" " alt="" coords="2510,974,2605,997,2600,996,2509,979"/>
+<area shape="rect" id="Node000038" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="2581,896,2793,924"/>
+<area shape="poly" id="edge42_Node000036_Node000038" title=" " alt="" coords="2509,945,2600,928,2605,928,2510,950"/>
+<area shape="rect" id="Node000039" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="2585,948,2789,976"/>
+<area shape="poly" id="edge43_Node000036_Node000039" title=" " alt="" coords="2524,960,2572,962,2566,962,2524,965"/>
+<area shape="poly" id="edge45_Node000040_Node000035" title=" " alt="" coords="2530,1041,2585,1057,2580,1057,2530,1047"/>
+<area shape="rect" id="Node000042" href="$class_util.html#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="800,972,967,1000"/>
+<area shape="poly" id="edge47_Node000041_Node000042" title=" " alt="" coords="685,949,788,969,783,969,684,954"/>
+<area shape="rect" id="Node000045" href="$class_gpg_id_signer.html#a772cffc3e742e90ae31d253e012494e8" title="The keys this signer was given." alt="" coords="1082,922,1220,950"/>
+<area shape="poly" id="edge52_Node000044_Node000045" title=" " alt="" coords="680,742,876,777,959,794,999,805,1012,818,1019,831,1025,857,1030,883,1036,895,1047,907,1071,923,1065,922,1044,911,1032,898,1025,885,1019,858,1014,833,1007,821,996,810,958,799,875,782,680,747"/>
+<area shape="rect" id="Node000046" href="$class_gpg_id_signer.html#a2b57de99acd94df386ea1a0e52efbbe7" title="Write &lt;file&gt;.sig, a detached signature by the first key over contents, the bytes the caller just wrot..." alt="" coords="816,718,951,746"/>
+<area shape="poly" id="edge53_Node000044_Node000046" title=" " alt="" coords="679,729,802,731,797,732,680,734"/>
+<area shape="rect" id="Node000047" href="$class_gpg_id_signer.html#a2157ca742c6ae1d1971a01f0dc7f86f0" title="Whether any signing key is configured at all." alt="" coords="1344,871,1504,899"/>
+<area shape="poly" id="edge54_Node000046_Node000047" title=" " alt="" coords="952,740,1120,771,1201,791,1258,812,1274,823,1283,835,1292,846,1306,856,1332,869,1326,868,1304,861,1288,850,1279,838,1270,827,1256,817,1199,796,1119,776,952,745"/>
+<area shape="rect" id="Node000048" href="$class_gpg_id_signer.html#a4861ba0784a1a7644ca697e3a72cd5b5" title="Create a signer." alt="" coords="1058,870,1245,898"/>
+<area shape="poly" id="edge55_Node000046_Node000048" title=" " alt="" coords="952,739,977,748,999,762,1017,784,1024,807,1031,829,1047,850,1066,863,1060,862,1044,854,1026,831,1019,808,1013,786,996,766,975,753,952,744"/>
+<area shape="rect" id="Node000049" href="$class_gpg_id_signer.html#a291af0865f896e7b0f7c2595de6dc3ea" title="Run gpg with args through m_exec." alt="" coords="1627,664,1756,692"/>
+<area shape="poly" id="edge57_Node000046_Node000049" title=" " alt="" coords="951,718,1045,704,1175,685,1305,673,1424,670,1542,673,1614,676,1609,677,1542,678,1424,676,1305,678,1175,690,1046,709,952,723"/>
+<area shape="rect" id="Node000050" href="$class_executor.html#a5440c036f0ef72157c9cd1d6dff43f86" title="Translate a native path for a WSL&#45;routed executable." alt="" coords="1316,923,1531,951"/>
+<area shape="poly" id="edge58_Node000046_Node000050" title=" " alt="" coords="952,743,999,763,1014,776,1024,789,1032,801,1047,812,1076,825,1103,831,1152,833,1201,835,1228,842,1258,856,1274,869,1283,883,1292,896,1306,908,1321,917,1316,917,1304,913,1288,900,1279,886,1270,873,1256,861,1227,847,1200,841,1151,839,1102,837,1075,830,1044,817,1029,804,1019,792,1010,779,996,767,952,748"/>
+<area shape="rect" id="Node000051" href="$class_gpg_id_signer.html#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary&#45;k..." alt="" coords="1079,718,1224,746"/>
+<area shape="poly" id="edge61_Node000046_Node000051" title=" " alt="" coords="951,729,1066,731,1061,732,952,734"/>
+<area shape="rect" id="Node000061" href="$class_util.html#a5d33d7a093ab7e104320384f4ec3213c" title="Write bytes as the file path through stageFileReplacing()." alt="" coords="1065,616,1238,644"/>
+<area shape="poly" id="edge78_Node000046_Node000061" title=" " alt="" coords="918,715,997,681,1045,660,1087,648,1082,650,1047,665,999,686,920,720"/>
+<area shape="poly" id="edge56_Node000048_Node000031" title=" " alt="" coords="1230,895,1258,908,1274,921,1283,935,1291,949,1306,960,1355,976,1424,989,1582,1008,1577,1008,1423,994,1353,981,1304,965,1288,952,1278,938,1270,925,1256,913,1230,901"/>
+<area shape="poly" id="edge59_Node000050_Node000031" title=" " alt="" coords="1482,949,1543,966,1591,984,1624,996,1619,996,1589,989,1542,972,1481,954"/>
+<area shape="poly" id="edge60_Node000050_Node000038" title=" " alt="" coords="1531,926,1727,914,1951,908,2209,908,2568,910,2563,910,2209,913,1951,913,1727,919,1532,931"/>
+<area shape="poly" id="edge62_Node000051_Node000047" title=" " alt="" coords="1225,743,1259,762,1270,774,1277,786,1283,811,1289,835,1296,846,1307,856,1332,872,1326,872,1303,860,1292,849,1284,837,1278,812,1272,788,1266,777,1255,766,1224,748"/>
+<area shape="poly" id="edge75_Node000051_Node000049" title=" " alt="" coords="1221,715,1305,701,1468,686,1614,680,1609,681,1469,691,1305,706,1222,720"/>
+<area shape="poly" id="edge76_Node000051_Node000050" title=" " alt="" coords="1177,743,1218,773,1259,813,1274,840,1281,864,1288,887,1307,908,1315,916,1310,915,1303,912,1284,889,1276,866,1269,842,1255,816,1215,777,1176,749"/>
+<area shape="rect" id="Node000052" href="$class_gpg_id_signer.html#ab6a7091fd332bc9c877c17295a90dc90" title="Whether exactly one key block holds the key that made a signature." alt="" coords="1322,819,1525,847"/>
+<area shape="poly" id="edge63_Node000051_Node000052" title=" " alt="" coords="1215,743,1258,761,1273,772,1283,784,1292,794,1306,804,1324,814,1319,813,1304,809,1289,798,1279,787,1270,776,1256,766,1215,749"/>
+<area shape="rect" id="Node000054" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="1351,715,1496,743"/>
+<area shape="poly" id="edge66_Node000051_Node000054" title=" " alt="" coords="1224,728,1338,729,1333,730,1225,734"/>
+<area shape="rect" id="Node000055" href="$class_gpg_id_signer.html#ad3a4aac2f2738560981e3eb288344620" title="Read a list or signature of the store: under m_storeRoot when set (see setStoreRoot())." alt="" coords="1329,563,1518,591"/>
+<area shape="poly" id="edge67_Node000051_Node000055" title=" " alt="" coords="1176,715,1381,600,1386,598,1179,720"/>
+<area shape="rect" id="Node000060" href="$class_gpg_id_signer.html#a07ad9a63bb51e600fbec248d3028c2f0" title="Pick the fingerprints out of gpg&#39;s &#45;&#45;status&#45;fd VALIDSIG line." alt="" coords="1305,767,1542,795"/>
+<area shape="poly" id="edge77_Node000051_Node000060" title=" " alt="" coords="1225,742,1331,764,1326,764,1225,747"/>
+<area shape="poly" id="edge65_Node000052_Node000049" title=" " alt="" coords="1511,816,1541,804,1578,781,1612,755,1665,705,1670,703,1616,759,1581,786,1544,809,1512,821"/>
+<area shape="rect" id="Node000053" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="1628,947,1755,975"/>
+<area shape="poly" id="edge64_Node000052_Node000053" title=" " alt="" coords="1507,845,1543,857,1610,895,1665,937,1659,936,1607,899,1541,862,1507,850"/>
+<area shape="rect" id="Node000056" href="$class_util.html#a8e427903937505b5e19ebbea7050494e" title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes." alt="" coords="2130,524,2285,552"/>
+<area shape="poly" id="edge68_Node000055_Node000056" title=" " alt="" coords="1518,566,1590,561,1877,547,2117,540,2112,541,1877,552,1590,566,1519,571"/>
+<area shape="rect" id="Node000057" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="1591,575,1792,603"/>
+<area shape="poly" id="edge70_Node000055_Node000057" title=" " alt="" coords="1519,579,1579,583,1573,584,1519,584"/>
+<area shape="poly" id="edge69_Node000056_Node000022" title=" " alt="" coords="2272,521,2363,504,2357,505,2274,526"/>
+<area shape="rect" id="Node000058" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="2126,602,2289,630"/>
+<area shape="poly" id="edge71_Node000057_Node000058" title=" " alt="" coords="1763,601,1841,612,1982,618,2113,619,2108,620,1982,623,1840,617,1763,606"/>
+<area shape="rect" id="Node000059" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="1856,575,2049,603"/>
+<area shape="poly" id="edge72_Node000057_Node000059" title=" " alt="" coords="1792,586,1843,589,1837,589,1793,592"/>
+<area shape="poly" id="edge74_Node000059_Node000056" title=" " alt="" coords="2025,572,2122,555,2117,556,2026,577"/>
+<area shape="poly" id="edge73_Node000059_Node000058" title=" " alt="" coords="2049,596,2113,605,2108,606,2050,602"/>
+<area shape="rect" id="Node000062" href="$class_util.html#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (..." alt="" coords="1336,486,1511,514"/>
+<area shape="poly" id="edge79_Node000061_Node000062" title=" " alt="" coords="1229,614,1256,601,1270,589,1279,577,1288,564,1303,550,1333,532,1362,521,1367,519,1335,536,1307,554,1293,567,1284,580,1274,593,1258,606,1231,618"/>
+<area shape="rect" id="Node000063" href="$class_util.html#ab0e1c40d3ccc706e0d74d246361a2640" title="Give the file at from the name to, atomically and without following anything: the operating system&#39;s ..." alt="" coords="1630,474,1753,502"/>
+<area shape="poly" id="edge80_Node000062_Node000063" title=" " alt="" coords="1511,493,1617,491,1611,492,1512,498"/>
+<area shape="rect" id="Node000065" href="$class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6" title="Split the settings value into keys, upper&#45;cased the way gpg prints fingerprints." alt="" coords="775,920,992,948"/>
+<area shape="poly" id="edge82_Node000064_Node000065" title=" " alt="" coords="684,897,788,917,783,918,685,902"/>
+<area shape="poly" id="edge83_Node000065_Node000045" title=" " alt="" coords="992,932,1069,935,1064,935,993,938"/>
+<area shape="poly" id="edge97_Node000066_Node000061" title=" " alt="" coords="681,626,770,637,883,641,998,637,1052,637,1047,638,998,642,883,646,769,642,682,631"/>
+<area shape="rect" id="Node000067" href="$class_gpg_id_generation.html#a9fedf696ffcf21f2ef7d465c634bf540" title="Record the bytes just written for gpgIdFile, so that this device recognises its own list afterwards a..." alt="" coords="769,496,998,524"/>
+<area shape="poly" id="edge85_Node000066_Node000067" title=" " alt="" coords="677,598,720,580,734,569,743,558,753,546,768,535,787,528,782,531,771,539,756,550,747,561,738,573,723,585,680,602"/>
+<area shape="rect" id="Node000072" href="$class_gpg_id_generation.html#a8a0a444b882b99932d353adaedcfd6a4" title="Reserve the generation to write next for gpgIdFile: one above both what this device remembers and ver..." alt="" coords="774,600,993,628"/>
+<area shape="poly" id="edge91_Node000066_Node000072" title=" " alt="" coords="682,612,761,613,756,615,683,617"/>
+<area shape="rect" id="Node000073" href="$class_gpg_id_generation.html#af7f352375eac190196e889e05cfb67bd" title="The store id to write into a list of storeRoot: the one this device knows the store by; else onDisk,..." alt="" coords="781,548,986,576"/>
+<area shape="poly" id="edge93_Node000066_Node000073" title=" " alt="" coords="679,597,792,578,787,581,681,602"/>
+<area shape="rect" id="Node000074" href="$class_gpg_id_generation.html#adf82e57f1cda154b35f36dfde958120f" title="A complete list: the header in front of the recipients." alt="" coords="776,423,991,451"/>
+<area shape="poly" id="edge95_Node000066_Node000074" title=" " alt="" coords="681,601,702,592,720,580,737,558,744,534,750,509,767,483,789,467,816,455,812,458,792,471,771,487,755,511,749,535,742,560,723,584,704,597,684,605"/>
+<area shape="rect" id="Node000068" href="$class_gpg_id_generation.html#a392a429416dece996856ac0eb7d2b3e1" title="The digest of a list as the record keeps it: SHA&#45;256 of the exact bytes, hexadecimal,..." alt="" coords="1062,512,1241,540"/>
+<area shape="poly" id="edge86_Node000067_Node000068" title=" " alt="" coords="997,515,1049,519,1044,521,999,520"/>
+<area shape="rect" id="Node000069" href="$class_gpg_id_generation.html#a4db52b6f2f6464a1f2fa4f0aa0c126fc" title="The header lines for a list." alt="" coords="1332,411,1516,439"/>
+<area shape="poly" id="edge87_Node000067_Node000069" title=" " alt="" coords="913,494,973,468,1045,446,1115,434,1186,427,1318,423,1313,424,1186,432,1115,440,1046,452,975,473,915,498"/>
+<area shape="rect" id="Node000070" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="1070,564,1232,592"/>
+<area shape="poly" id="edge88_Node000067_Node000070" title=" " alt="" coords="949,522,998,534,1046,549,1079,560,1074,560,1045,554,997,540,949,527"/>
+<area shape="rect" id="Node000071" href="$class_gpg_id_generation.html#aed2c33b54281cbd539752f1090ecb2e4" title="The header a .gpg&#45;id&#39;s bytes declare." alt="" coords="1064,460,1239,488"/>
+<area shape="poly" id="edge89_Node000067_Node000071" title=" " alt="" coords="991,493,1051,487,1046,489,992,498"/>
+<area shape="poly" id="edge90_Node000071_Node000069" title=" " alt="" coords="1231,457,1331,441,1326,443,1233,462"/>
+<area shape="poly" id="edge92_Node000072_Node000070" title=" " alt="" coords="991,597,1057,590,1052,592,992,602"/>
+<area shape="poly" id="edge94_Node000073_Node000070" title=" " alt="" coords="986,566,1057,572,1052,573,987,571"/>
+<area shape="poly" id="edge96_Node000074_Node000069" title=" " alt="" coords="942,420,1045,402,1151,397,1257,402,1319,410,1314,411,1257,408,1151,402,1046,408,944,425"/>
+<area shape="poly" id="edge103_Node000078_Node000053" title=" " alt="" coords="691,1001,770,1009,906,1017,1013,1020,1120,1018,1257,1010,1449,992,1610,973,1615,973,1449,998,1257,1016,1120,1023,1013,1025,906,1022,769,1014,691,1006"/>
+<area shape="poly" id="edge105_Node000079_Node000078" title=" " alt="" coords="406,951,510,973,505,974,406,957"/>
 </map>

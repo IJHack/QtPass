@@ -1,5 +1,12 @@
 var NAVTREEINDEX6 =
 {
+"filecontent_8h_source.html":[4,0,1,18],
+"files.html":[4,0],
+"firstrunwizard_8cpp.html":[4,0,1,19],
+"firstrunwizard_8cpp_source.html":[4,0,1,19],
+"firstrunwizard_8h.html":[4,0,1,20],
+"firstrunwizard_8h_source.html":[4,0,1,20],
+"functions.html":[3,3,0],
 "functions.html":[3,3,0,0],
 "functions_a.html":[3,3,0,1],
 "functions_b.html":[3,3,0,2],
@@ -242,12 +249,5 @@ var NAVTREEINDEX6 =
 "processoutputpanel_8h.html":[4,0,1,59],
 "processoutputpanel_8h_source.html":[4,0,1,59],
 "profile_8h.html":[4,0,1,60],
-"profile_8h.html#acc376c3fd7f5d385732533f298b9007b":[4,0,1,60,0],
-"profile_8h_source.html":[4,0,1,60],
-"profileinit_8cpp.html":[4,0,1,61],
-"profileinit_8cpp_source.html":[4,0,1,61],
-"profileinit_8h.html":[4,0,1,62],
-"profileinit_8h_source.html":[4,0,1,62],
-"qpushbuttonasqrcode_8cpp.html":[4,0,1,63],
-"qpushbuttonasqrcode_8cpp_source.html":[4,0,1,63]
+"profile_8h.html#acc376c3fd7f5d385732533f298b9007b":[4,0,1,60,0]
 };

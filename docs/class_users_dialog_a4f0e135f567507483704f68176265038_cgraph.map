@@ -1,0 +1,5 @@
+<map id="UsersDialog::tickReached" name="UsersDialog::tickReached">
+<area shape="rect" id="Node000001" title="Tick the rows of the keys ids, which a probe of lines reached. A key on more than one row (a shared s..." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000002" href="$class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99" title="List line as a ticked row of its own, named by why, so OK writes it back as it was." alt="" coords="242,5,445,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,17,229,19,223,19,194,22"/>
+</map>
