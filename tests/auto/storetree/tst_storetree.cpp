@@ -41,6 +41,8 @@ private slots:
   void aFolderListedDuringABuildIsInTheFreshModel();
   void aCurrentFolderNotListedAtTheSwapComesBack();
   void aPickAfterTheSwapEndsTheRestore();
+  void aRestoreEndsWithTheLateListings();
+  void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -645,6 +647,63 @@ void tst_storetree::aPickAfterTheSwapEndsTheRestore() {
   tree.m_restoreCurrent = folder;
   tree.setFilter(QRegularExpression());
   QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+}
+
+/**
+ * @brief A restore waits only for the listings a swap did not wait for: a
+ *        folder that does not show once they are in is not made current
+ *        later, when the user clears a search without matches (Henk's note
+ *        on #2409).
+ */
+void tst_storetree::aRestoreEndsWithTheLateListings() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString folder = m_store + QStringLiteral("/folder");
+  QVERIFY(waitFor(tree, folder).isValid());
+  view.setCurrentIndex(QModelIndex());
+  // As a swap at the deadline leaves it, with one listing still under way.
+  tree.m_restoreCurrent = folder;
+  tree.m_stillListing = {folder};
+  // A search without matches: the folder does not show.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("nomatchatall")));
+  QVERIFY(!tree.m_restoreCurrent.isEmpty());
+  emit tree.fileSystem().directoryLoaded(folder);
+  QVERIFY(tree.m_restoreCurrent.isEmpty());
+  // The search box cleared, steps later.
+  tree.setFilter(QRegularExpression());
+  QVERIFY2(!view.currentIndex().isValid(), "the left folder stays left");
+}
+
+/**
+ * @brief A current folder a full swap cannot show (its only match was
+ *        removed) is reported lost and not waited for: clearing the search
+ *        later does not make it current again.
+ */
+void tst_storetree::aCurrentHiddenAfterAFullSwapIsNotWaitedFor() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/fades")));
+  const QString match = makeEntry(QStringLiteral("fades/pickfade.gpg"));
+  makeEntry(QStringLiteral("fades/other.gpg"));
+  const QString fades = m_store + QStringLiteral("/fades");
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  view.expand(waitFor(tree, fades));
+  QVERIFY(waitFor(tree, match).isValid());
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("pickfade")));
+  view.setCurrentIndex(waitFor(tree, fades));
+  QTest::qWait(500);
+
+  QSignalSpy lost(&tree, &StoreTree::currentEntryLost);
+  const QFileSystemModel *before = &tree.fileSystem();
+  QVERIFY(QFile::remove(match));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QCOMPARE(lost.count(), 1);
+  QVERIFY(tree.m_restoreCurrent.isEmpty());
+  tree.setFilter(QRegularExpression());
+  QVERIFY2(!view.currentIndex().isValid(), "not made current later");
 }
 
 QTEST_MAIN(tst_storetree)

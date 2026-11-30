@@ -169,8 +169,8 @@ signals:
    *        again: it was removed or renamed, or its folder was not listed
    *        yet. Nothing is current then, so currentDir() gives the store
    *        root, and a menu opened on that entry must not act on the root
-   *        instead. One that still exists is made current again once it
-   *        shows.
+   *        instead. One that still exists is made current again if it
+   *        shows once the listings still under way at the swap are in.
    * @param path Absolute path the current entry had.
    */
   void currentEntryLost(const QString &path);
@@ -207,8 +207,9 @@ private:
   void shownListed(const QString &path);
   /**
    * @brief Make the entry a swap could not show current again, once it
-   *        shows; an entry made current meanwhile, even one deselected
-   *        since, ends the wait.
+   *        shows. The wait ends when the listings the swap did not wait for
+   *        are in, or when another entry is made current, even one
+   *        deselected since.
    */
   void restoreCurrent();
 
