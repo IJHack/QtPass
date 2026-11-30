@@ -34,6 +34,7 @@ private slots:
   void theTreeFollowsChangesWithoutQtWatchingThem();
   void aBurstOfChangesIsOneReload();
   void aReloadAskedForDuringOneRunsAfterIt();
+  void aReloadSwapsOnceItsListingsAreIn();
   void aFolderCollapsedDuringAReloadStaysWatched();
   void aStoreShownAgainIsListedAfresh();
   void aSearchWidenedAfterAReloadStillFindsEveryFolder();
@@ -422,6 +423,27 @@ void tst_storetree::aReloadAskedForDuringOneRunsAfterIt() {
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != first, 10000);
   const QFileSystemModel *second = &tree.fileSystem();
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != second, 10000);
+}
+
+/**
+ * @brief A reload swaps in its model as soon as every folder is listed, not
+ *        at the deadline: with the deadline far off, the swap still comes.
+ */
+void tst_storetree::aReloadSwapsOnceItsListingsAreIn() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/inner.gpg")).isValid());
+  QTest::qWait(500);
+  tree.m_freshDeadline.setInterval(60000);
+  const QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QVERIFY(!tree.m_freshDeadline.isActive());
+  QVERIFY(
+      tree.indexFor(m_store + QStringLiteral("/folder/inner.gpg")).isValid());
 }
 
 /**
