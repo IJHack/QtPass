@@ -204,8 +204,8 @@ auto RealPass::refuseMisreadList(const QString &file, const QString &within,
   const std::optional<QByteArray> bytes = Util::readRegularFileInStore(
       m_settings.passStore, gpgIdFile, Util::kMaxGpgIdBytes);
   if (!bytes && QFileInfo::exists(gpgIdFile)) {
-    //: %1 is the list's path, %2 a size such as "1 MiB".
     emit critical(tr("Recipient list cannot be read"),
+                  //: %1 is the list's path, %2 a size such as "1 MiB".
                   tr("%1 is not a regular file of at most %2, so QtPass "
                      "cannot show who pass would encrypt to. Nothing was "
                      "encrypted. Check the recipients in Users for that "
@@ -220,8 +220,8 @@ auto RealPass::refuseMisreadList(const QString &file, const QString &within,
     checked.insert(absolute);
     return false;
   }
-  //: %1 is the list's path, %2 says what is wrong with it.
   emit critical(tr("Recipient list reads differently"),
+                //: %1 is the list's path, %2 says what is wrong with it.
                 tr("pass reads %1 differently from the Users dialog (%2), so "
                    "it could encrypt to recipients the dialog does not show. "
                    "Nothing was encrypted. Check the recipients in Users for "
@@ -327,8 +327,9 @@ auto RealPass::refuseLineBreakName(const QString &path) -> bool {
   QString shown = name;
   shown.replace(QLatin1Char('\n'), QStringLiteral("\\n"))
       .replace(QLatin1Char('\r'), QStringLiteral("\\r"));
-  //: %1 is a name in the password store, line breaks shown as \n and \r.
   emit critical(tr("Name holds a line break"),
+                //: %1 is a name in the password store, each line break in it
+                //: shown as a backslash followed by n or r.
                 tr("\"%1\" holds a line break. pass would read the recipient "
                    "list of another folder for it, so nothing was changed. "
                    "Move or rename it first.")
