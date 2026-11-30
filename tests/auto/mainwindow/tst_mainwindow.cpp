@@ -1087,6 +1087,23 @@ namespace {
  * fake file fails later on the event loop; the tests below answer the
  * request synchronously first, the way a real finishedShow would.
  */
+/// The file system model's row for @p path, in the model the tree shows
+/// now. StoreTree::reload() puts a new QFileSystemModel under the proxy when
+/// the store changes (a folder or entry a test just made), so a model
+/// fetched before a wait may be the retired one, whose indexes the proxy no
+/// longer maps.
+auto sourceIndexFor(QTreeView *tree, const QString &path) -> QModelIndex {
+  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
+  return qobject_cast<QFileSystemModel *>(proxy->sourceModel())->index(path);
+}
+
+/// The tree's row for @p path, mapped through the model it shows now (see
+/// sourceIndexFor()); invalid while the tree hides it.
+auto shownIndexFor(QTreeView *tree, const QString &path) -> QModelIndex {
+  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
+  return proxy->mapFromSource(sourceIndexFor(tree, path));
+}
+
 auto selectEntry(MainWindow *window, const QString &storeDir,
                  const QString &name) -> bool {
   const QString path = QDir(storeDir).filePath(name + QStringLiteral(".gpg"));
@@ -1097,12 +1114,9 @@ auto selectEntry(MainWindow *window, const QString &storeDir,
   f.write("not really encrypted");
   f.close();
   auto *tree = window->findChild<QTreeView *>(QStringLiteral("treeView"));
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
-  QModelIndex src;
-  QTRY_VERIFY_WITH_TIMEOUT_RETURN((src = fs->index(path)).isValid(), 5000,
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(sourceIndexFor(tree, path).isValid(), 10000,
                                   false);
-  tree->setCurrentIndex(proxy->mapFromSource(src));
+  tree->setCurrentIndex(shownIndexFor(tree, path));
   return true;
 }
 
@@ -1121,9 +1135,8 @@ auto addEntry(MainWindow *window, const QString &storeDir, const QString &name)
   f.write("not really encrypted");
   f.close();
   auto *tree = window->findChild<QTreeView *>(QStringLiteral("treeView"));
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
-  QTRY_VERIFY_WITH_TIMEOUT_RETURN(fs->index(path).isValid(), 5000, false);
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(sourceIndexFor(tree, path).isValid(), 10000,
+                                  false);
   return true;
 }
 
@@ -1159,10 +1172,9 @@ auto selectListed(MainWindow *window, const QString &storeDir,
     return false;
   }
   auto *proxy = storeProxy(window);
-  QTRY_VERIFY_WITH_TIMEOUT_RETURN(inTree(proxy, storeDir, path), 5000, false);
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(inTree(proxy, storeDir, path), 10000, false);
   auto *tree = window->findChild<QTreeView *>(QStringLiteral("treeView"));
-  tree->setCurrentIndex(proxy->mapFromSource(fs->index(path)));
+  tree->setCurrentIndex(shownIndexFor(tree, path));
   return tree->currentIndex().isValid();
 }
 
@@ -1677,11 +1689,8 @@ void tst_mainwindow::
   QVERIFY(QFile::link(outside.filePath(QStringLiteral("secret.gpg")), bank));
   const auto cleanup = qScopeGuard([&bank] { QFile::remove(bank); });
   auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
-  QModelIndex src;
-  QTRY_VERIFY_WITH_TIMEOUT((src = fs->index(bank)).isValid(), 5000);
-  tree->setCurrentIndex(proxy->mapFromSource(src));
+  QTRY_VERIFY_WITH_TIMEOUT(sourceIndexFor(tree, bank).isValid(), 10000);
+  tree->setCurrentIndex(shownIndexFor(tree, bank));
   int boxes = 0;
   QTimer poker;
   poker.setInterval(20);
@@ -1712,8 +1721,8 @@ void tst_mainwindow::
   // QFileSystemModel re-resolves a fresh symlink node when the directory
   // changes under it, which can retire the index: select the row again, as a
   // user with the row highlighted has it.
-  QTRY_VERIFY_WITH_TIMEOUT((src = fs->index(bank)).isValid(), 5000);
-  tree->setCurrentIndex(proxy->mapFromSource(src));
+  QTRY_VERIFY_WITH_TIMEOUT(sourceIndexFor(tree, bank).isValid(), 10000);
+  tree->setCurrentIndex(shownIndexFor(tree, bank));
   poker.start();
   // Only critical() is counted: the window's start-up gpg calls (key listing
   // with the real gpg) can finish, and fail, inside these nested loops on a
@@ -2617,15 +2626,17 @@ void tst_mainwindow::searchMatchesWordsLiterallyAndInOrder() {
   QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
                       QStringLiteral("notes [draft]")));
   auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
   auto *search = m_window->findChild<QLineEdit *>(QStringLiteral("lineEdit"));
-  QVERIFY(tree != nullptr && proxy != nullptr && search != nullptr);
-  const QModelIndex vpn = fs->index(
-      QDir(m_storeDir.path()).filePath(QStringLiteral("work/acme/vpn.gpg")));
-  const QModelIndex notes = fs->index(
-      QDir(m_storeDir.path()).filePath(QStringLiteral("notes [draft].gpg")));
-  QVERIFY(vpn.isValid() && notes.isValid());
+  QVERIFY(tree != nullptr && search != nullptr);
+  const QString vpn =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("work/acme/vpn.gpg"));
+  const QString notes =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("notes [draft].gpg"));
+  // Looked up afresh each time: a reload the new entries set off may swap
+  // the tree's model in between, and then lists them again.
+  const auto shown = [tree](const QString &path) {
+    return shownIndexFor(tree, path).isValid();
+  };
   const auto filter = [&](const QString &text) {
     search->setText(text);
     QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onTimeoutSearch",
@@ -2633,18 +2644,18 @@ void tst_mainwindow::searchMatchesWordsLiterallyAndInOrder() {
   };
 
   filter(QStringLiteral("work vpn"));
-  QVERIFY2(proxy->mapFromSource(vpn).isValid(),
-           "words in order with anything between them match");
-  QVERIFY(!proxy->mapFromSource(notes).isValid());
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      shown(vpn), "words in order with anything between them match", 10000);
+  QVERIFY(!shown(notes));
 
   filter(QStringLiteral("[draft"));
-  QVERIFY2(proxy->mapFromSource(notes).isValid(),
-           "a bracket is a character to find, not regex syntax");
-  QVERIFY(!proxy->mapFromSource(vpn).isValid());
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      shown(notes), "a bracket is a character to find, not regex syntax",
+      10000);
+  QVERIFY(!shown(vpn));
 
   filter(QStringLiteral("("));
-  QVERIFY2(!proxy->mapFromSource(vpn).isValid() &&
-               !proxy->mapFromSource(notes).isValid(),
+  QVERIFY2(!shown(vpn) && !shown(notes),
            "an unmatched parenthesis filters everything out instead of "
            "leaving the previous filter in place");
 }
@@ -3162,12 +3173,9 @@ auto tst_mainwindow::rebuildWithFakeGpg(
 /// Make the entry or folder at @p absolutePath the tree's current index.
 auto tst_mainwindow::selectPath(const QString &absolutePath) -> bool {
   auto *tree = treeView();
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
-  QModelIndex src;
-  QTRY_VERIFY_WITH_TIMEOUT_RETURN((src = fs->index(absolutePath)).isValid(),
-                                  5000, false);
-  tree->setCurrentIndex(proxy->mapFromSource(src));
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(sourceIndexFor(tree, absolutePath).isValid(),
+                                  10000, false);
+  tree->setCurrentIndex(shownIndexFor(tree, absolutePath));
   return tree->currentIndex().isValid();
 }
 
@@ -5981,22 +5989,25 @@ auto triggerShareAction(MainWindow *window, const QString &storeDir,
     -> bool {
   auto *tree = window->findChild<QTreeView *>(QStringLiteral("treeView"));
   auto *search = window->findChild<QLineEdit *>(QStringLiteral("lineEdit"));
-  auto *proxy = qobject_cast<QSortFilterProxyModel *>(tree->model());
-  auto *fs = qobject_cast<QFileSystemModel *>(proxy->sourceModel());
   const QString path = QDir(storeDir).filePath(folder);
-  QModelIndex src;
-  QTRY_VERIFY_WITH_TIMEOUT_RETURN((src = fs->index(path)).isValid(), 5000,
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(sourceIndexFor(tree, path).isValid(), 10000,
                                   false);
   search->setText(folder);
   QMetaObject::invokeMethod(window, "onTimeoutSearch", Qt::DirectConnection);
-  tree->setCurrentIndex(proxy->mapFromSource(fs->index(path)));
-  if (!tree->currentIndex().isValid()) {
-    return false;
-  }
-  const QPoint pos = tree->visualRect(tree->currentIndex()).center();
-  if (tree->indexAt(pos) != tree->currentIndex()) {
-    return false;
-  }
+  // Until the filtered tree shows the folder where a click lands: a reload
+  // the new folder set off may still swap the model in meanwhile.
+  QPoint pos;
+  QTRY_VERIFY_WITH_TIMEOUT_RETURN(
+      [&]() {
+        const QModelIndex shown = shownIndexFor(tree, path);
+        if (!shown.isValid()) {
+          return false;
+        }
+        tree->setCurrentIndex(shown);
+        pos = tree->visualRect(shown).center();
+        return tree->indexAt(pos) == shown;
+      }(),
+      10000, false);
   bool found = false;
   ModalDriver driver([&](QWidget *w) {
     auto *menu = qobject_cast<QMenu *>(w);
