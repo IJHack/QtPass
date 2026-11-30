@@ -59,9 +59,9 @@ push or a PR; ask for those as usual (see the `qtpass-github` skill).
    change, and recheck the gap there; another PR may have fixed it.
 2. Make the smallest change that closes the gap. Do not rewrite the section
    around it.
-3. Check the worktree: `git status --short` must list only the docs you
-   edited, and `git diff --check` and `git diff --cached --check` must both
-   print nothing.
+3. Stage the docs you edited, new files included (`git add <file>...`).
+   Then `git status --short` must list only those files, and
+   `git diff --cached --check` must print nothing.
 4. Run the lint block in `SKILL.md`. If the page is also on qtpass.org (see
    "Site relation"), note that the site needs a rebuild.
 
