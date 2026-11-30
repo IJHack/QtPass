@@ -190,20 +190,7 @@ auto ProfileInit::initialise(const QString &dir, const QList<UserInfo> &users,
   // takes the next generation, and a list that then cannot be signed left
   // this device's record one ahead of the store's own, refused afterwards
   // as a rollback.
-  if (!s.passSigningKey.trimmed().isEmpty() && !signerFor(s).haveSecretKey()) {
-    out = tr("The secret key of the signing key %1 is not available, so no "
-             "recipient list was written.")
-              .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).first());
-    // withGpgHome() fell back to the inherited home, as for signing below.
-    if (!s.gpgHome.isEmpty()) {
-      QDir home(s.gpgHome);
-      home.makeAbsolute();
-      if (!home.exists()) {
-        out += QLatin1Char(' ') + tr("The configured GPG home %1 does not "
-                                     "exist.")
-                                      .arg(home.path());
-      }
-    }
+  if (signingKeyUnavailable(s, &out)) {
     return false;
   }
   QByteArray written;
@@ -223,26 +210,59 @@ auto ProfileInit::initialise(const QString &dir, const QList<UserInfo> &users,
     return false;
   }
 
+  const QStringList existing =
+      entriesOnThisList(folder.absolutePath(), s.usePass);
+  if (!existing.isEmpty()) {
+    out = tr("%1 already contains %n encrypted file(s); they were not "
+             "re-encrypted. Switch to the profile and open Users to do that.",
+             nullptr, static_cast<int>(existing.size()))
+              .arg(folder.absolutePath());
+  }
+  return true;
+}
+
+auto ProfileInit::signingKeyUnavailable(const AppSettings &s, QString *note)
+    -> bool {
+  if (s.passSigningKey.trimmed().isEmpty() || signerFor(s).haveSecretKey()) {
+    return false;
+  }
+  *note = tr("The secret key of the signing key %1 is not available, so no "
+             "recipient list was written.")
+              .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).first());
+  // withGpgHome() fell back to the inherited home, as for signing.
+  if (!s.gpgHome.isEmpty()) {
+    QDir home(s.gpgHome);
+    home.makeAbsolute();
+    if (!home.exists()) {
+      *note += QLatin1Char(' ') + tr("The configured GPG home %1 does not "
+                                     "exist.")
+                                      .arg(home.path());
+    }
+  }
+  return true;
+}
+
+auto ProfileInit::entriesOnThisList(const QString &dir, bool viaPass)
+    -> QStringList {
   // Entries in sub-folders too: a store taken over whole has most of them
   // there. Visible regular files only, not through links, .git not walked.
   // Not those under a sub-folder with a .gpg-id of its own: its recipients
   // did not change here, and Users on the profile's root leaves it alone,
   // as pass does.
-  const QString root = QDir::cleanPath(folder.absolutePath());
-  const bool viaPass = s.usePass;
+  const QString root = QDir::cleanPath(dir);
   const QString rootList =
       QFileInfo(QDir(root).filePath(QStringLiteral(".gpg-id")))
           .canonicalFilePath();
   // What a folder's own .gpg-id decides, if it has one.
   const auto ownList = [&rootList,
-                        viaPass](const QString &dir) -> std::optional<bool> {
+                        viaPass](const QString &folder) -> std::optional<bool> {
     // A list of its own: a regular file. A linked .gpg-id is no list to
     // the native backend, as everywhere in QtPass, so its folder's entries
     // still count; pass follows the link (`-f`) and keeps that folder on
     // the linked list, so with it they do not, unless the link leads to the
     // root's own list: that folder follows the root, and Users on it
     // re-encrypts them.
-    const QFileInfo list(QDir(dir).filePath(QStringLiteral(".gpg-id")));
+    const QFileInfo list(QDir(folder).filePath(QStringLiteral(".gpg-id")));
     if (viaPass && list.isFile() && !rootList.isEmpty() &&
         list.canonicalFilePath() == rootList) {
       return false;
@@ -260,38 +280,31 @@ auto ProfileInit::initialise(const QString &dir, const QList<UserInfo> &users,
   const auto underSubStore = [&root, &ownList,
                               &verdictOf](const QString &entry) {
     QStringList climbed;
-    QString dir = QFileInfo(entry).absolutePath();
+    QString at = QFileInfo(entry).absolutePath();
     bool verdict = false;
-    while (dir != root && dir.startsWith(root + QLatin1Char('/'))) {
-      if (const auto known = verdictOf.constFind(dir);
+    while (at != root && at.startsWith(root + QLatin1Char('/'))) {
+      if (const auto known = verdictOf.constFind(at);
           known != verdictOf.constEnd()) {
         verdict = known.value();
         break;
       }
-      climbed << dir;
-      if (const std::optional<bool> own = ownList(dir)) {
+      climbed << at;
+      if (const std::optional<bool> own = ownList(at)) {
         verdict = *own;
         break;
       }
-      dir = QFileInfo(dir).absolutePath();
+      at = QFileInfo(at).absolutePath();
     }
     for (const QString &folder : std::as_const(climbed)) {
       verdictOf.insert(folder, verdict);
     }
     return verdict;
   };
-  QStringList existing =
+  QStringList entries =
       Util::regularFilesUnder(root, {QStringLiteral("*.gpg")});
-  existing.erase(
-      std::remove_if(existing.begin(), existing.end(), underSubStore),
-      existing.end());
-  if (!existing.isEmpty()) {
-    out = tr("%1 already contains %n encrypted file(s); they were not "
-             "re-encrypted. Switch to the profile and open Users to do that.",
-             nullptr, static_cast<int>(existing.size()))
-              .arg(folder.absolutePath());
-  }
-  return true;
+  entries.erase(std::remove_if(entries.begin(), entries.end(), underSubStore),
+                entries.end());
+  return entries;
 }
 
 auto ProfileInit::writeGpgId(const QString &gpgIdFile,

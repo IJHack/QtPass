@@ -96,6 +96,29 @@ public:
 private:
   ProfileInit() = default;
   /**
+   * @brief Whether the profile has a signing key whose secret key gpg does
+   * not hold, so no list may be written: writing one takes the next
+   * generation, and an unsigned list then leaves this device's record ahead
+   * of the store's own.
+   * @param s The settings naming gpg, its home and the signing key.
+   * @param note Receives the translated reason, naming a configured GPG
+   *        home that does not exist.
+   * @return true when initialising must stop.
+   */
+  static auto signingKeyUnavailable(const AppSettings &s, QString *note)
+      -> bool;
+  /**
+   * @brief The encrypted entries under @p dir that the new root list
+   * covers: visible regular `.gpg` files, sub-folders included, except
+   * those under a sub-folder whose own `.gpg-id` decides for them (as pass
+   * reads it with @p viaPass, as the native backend does without).
+   * @param dir The store, absolute.
+   * @param viaPass Whether the profile uses the `pass` backend.
+   * @return The entries that kept their old recipients.
+   */
+  static auto entriesOnThisList(const QString &dir, bool viaPass)
+      -> QStringList;
+  /**
    * @brief Write the enabled recipients to @p gpgIdFile, whole or not at
    * all; with @p signed_ the list carries the generation and folder header a
    * signed store's lists are checked against (GpgIdGeneration).

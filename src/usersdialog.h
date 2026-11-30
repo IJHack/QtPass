@@ -223,6 +223,46 @@ private:
    * @param listed The folder's recipients, as listed in its `.gpg-id`.
    */
   void selectRecipients(const QStringList &listed);
+  /**
+   * @brief List @p line as a ticked row of its own, named by @p why, so
+   * OK writes it back as it was.
+   * @param line The `.gpg-id` line.
+   * @param why Why it is kept as written, shown after " ?? ".
+   */
+  void keepAsWritten(const QString &line, const QString &why);
+  /**
+   * @brief Tick the rows of the keys @p ids, which a probe of @p lines
+   * reached. A key on more than one row (a shared subkey) is ticked only
+   * by a line naming its own primary key; other lines are kept as written.
+   * @param ids The key IDs the probe reached.
+   * @param lines The lines that were probed.
+   * @return false, ticking nothing, when one of @p ids has no row.
+   */
+  auto tickReached(const QStringList &ids, const QStringList &lines) -> bool;
+  /**
+   * @brief Keep as written, and warn about, the lines a key ID or
+   * fingerprint names that two key blocks hold, or every line when the
+   * keyring cannot be listed; those lines leave @p recipients.
+   * @param recipients The lines still to settle; updated.
+   * @return Whether any line is left to settle.
+   */
+  auto setAsideHeldTwice(QStringList *recipients) -> bool;
+  /**
+   * @brief After gpg refused the list as a whole, probe each line on its
+   * own (address and name lines first, at most ten), tick what each
+   * reaches, and keep the lines gpg cannot encrypt to as written.
+   * @param recipients The lines still to settle; left holding the ones a
+   *        probe could not settle.
+   * @return Whether any line is left for the keyring search.
+   */
+  auto probeEachLine(QStringList *recipients) -> bool;
+  /**
+   * @brief Tick the keys a keyring search resolves @p recipients to, and
+   * list the lines no key answers to, or that were not looked up, as rows
+   * of their own.
+   * @param recipients The lines a probe could not settle.
+   */
+  void searchKeyring(const QStringList &recipients);
 
   /**
    * @brief Populate user list.
