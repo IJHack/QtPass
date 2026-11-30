@@ -101,12 +101,18 @@ void StoreTree::shownListed(const QString &path) {
   }
   // The last listing a swap did not wait for: filter again, as folders it
   // judged before their rows came may match now.
-  if (m_stillListing.remove(clean) && m_stillListing.isEmpty() &&
-      !m_proxy.filterRegularExpression().pattern().isEmpty()) {
+  const bool lastLate =
+      m_stillListing.remove(clean) && m_stillListing.isEmpty();
+  if (lastLate && !m_proxy.filterRegularExpression().pattern().isEmpty()) {
     m_proxy.invalidate();
     m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
   }
   restoreCurrent();
+  if (lastLate) {
+    // The wait ends with the late listings: a folder that does not show by
+    // then is not made current later, steps after the user left it.
+    m_restoreCurrent.clear();
+  }
   emit directoryLoaded(path);
 }
 
@@ -217,7 +223,7 @@ void StoreTree::swapInFresh() {
       m_view->setCurrentIndex(shown);
     } else {
       // Gone, or not listed yet when the swap came at the deadline: then
-      // it is made current again once its listing shows it.
+      // it is made current again if the late listings show it.
       currentLost = true;
       m_restoreCurrent = current;
     }
@@ -227,6 +233,10 @@ void StoreTree::swapInFresh() {
     emit currentEntryLost(current);
   }
   restoreCurrent();
+  if (m_stillListing.isEmpty()) {
+    // Every listing is in: what does not show now is not waited for.
+    m_restoreCurrent.clear();
+  }
   emit directoryLoaded(m_store);
   if (m_reloadAgain) {
     m_reloadAgain = false;
