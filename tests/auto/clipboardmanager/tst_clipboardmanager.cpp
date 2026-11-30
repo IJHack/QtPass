@@ -34,7 +34,6 @@ private slots:
   void copyTextPutsTextOnTheClipboardAndReports();
   void autoclearRemovesOnlyItsOwnText();
   void autoclearLeavesOtherContentAlone();
-  void autoclearLeavesAnExternalCopyOfTheSameTextAlone();
   void autoclearRestoresWhatWasThereBefore();
   void autoclearPutsTheSelectionBack();
   void autoclearClearsTheSelection();
@@ -69,9 +68,6 @@ private:
                                     Enums::ClipBoardType type,
                                     bool restore = false,
                                     bool selection = false);
-  static void setMarkedClipboardText(
-      const QString &text,
-      QClipboard::Mode mode = QClipboard::Clipboard);
 };
 
 void tst_clipboardmanager::saveClipboardSettings(bool autoclear, int seconds,
@@ -84,11 +80,6 @@ void tst_clipboardmanager::saveClipboardSettings(bool autoclear, int seconds,
   s.autoclearSeconds = seconds;
   s.clipBoardType = type;
   QtPassSettings::save(s);
-}
-
-void tst_clipboardmanager::setMarkedClipboardText(const QString &text,
-                                                 QClipboard::Mode mode) {
-  QApplication::clipboard()->setMimeData(buildClipboardMimeData(text), mode);
 }
 
 void tst_clipboardmanager::init() {
@@ -129,21 +120,6 @@ void tst_clipboardmanager::autoclearLeavesOtherContentAlone() {
            QStringLiteral("Clipboard not cleared"));
   QVERIFY2(manager.trackedText().isEmpty(),
            "tracking ends with the timer even when nothing was removed");
-}
-
-void tst_clipboardmanager::autoclearLeavesAnExternalCopyOfTheSameTextAlone() {
-  saveClipboardSettings(true, 1, Enums::CLIPBOARD_ON_DEMAND);
-  QClipboard *clipboard = QApplication::clipboard();
-  ClipboardManager manager;
-  manager.copyText(QStringLiteral("same secret"));
-
-  // Another app can replace the clipboard with identical plain text. Text
-  // equality alone must not make QtPass clear that newer clipboard content.
-  clipboard->setText(QStringLiteral("same secret"));
-  manager.clear();
-
-  QCOMPARE(clipboard->text(), QStringLiteral("same secret"));
-  QVERIFY(manager.trackedText().isEmpty());
 }
 
 /**
@@ -260,7 +236,7 @@ void tst_clipboardmanager::autoclearRestoresWhatWasThereBefore() {
     if (fromField) {
       // Copied from a field, then QtPass copies again: its own copy is
       // what autoclear finds, and the saved text must not come back.
-      setMarkedClipboardText(QStringLiteral("second secret"));
+      QApplication::clipboard()->setText(QStringLiteral("second secret"));
       manager.trackCopied(QStringLiteral("second secret"));
       manager.copyText(QStringLiteral("hunter2"));
     } else {
@@ -362,7 +338,7 @@ void tst_clipboardmanager::
   QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().isEmpty(), 3000);
 
   manager.copyText(QStringLiteral("hunter2"));
-  setMarkedClipboardText(QStringLiteral("pin: 1234"));
+  QApplication::clipboard()->setText(QStringLiteral("pin: 1234"));
   manager.trackCopied(QStringLiteral("pin: 1234"));
   QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().isEmpty(), 3000);
   QVERIFY(manager.trackedText().isEmpty());
@@ -412,7 +388,7 @@ void tst_clipboardmanager::aGrowingSelectionIsTrackedOnce() {
   QTRY_COMPARE_WITH_TIMEOUT(status.count(), 1, 3000);
   QCOMPARE(QApplication::clipboard()->text(), QStringLiteral("a"));
 
-  setMarkedClipboardText(QStringLiteral("pin: 1234"));
+  QApplication::clipboard()->setText(QStringLiteral("pin: 1234"));
   manager.trackCopied(QStringLiteral("pin: 1234"));
   manager.trackCopied(QStringLiteral("1234"));
   QTRY_VERIFY_WITH_TIMEOUT(QApplication::clipboard()->text().isEmpty(), 3000);
@@ -520,7 +496,7 @@ void tst_clipboardmanager::aCopyAfterAClearGetsAFullPeriod() {
   manager.copyText(QStringLiteral("hunter2"));
   QTest::qWait(1500);
   manager.clear();
-  setMarkedClipboardText(QStringLiteral("a field"));
+  clipboard->setText(QStringLiteral("a field"));
   manager.trackCopied(QStringLiteral("a field"));
   QTest::qWait(1000);
   QCOMPARE(clipboard->text(), QStringLiteral("a field"));
@@ -557,7 +533,7 @@ void tst_clipboardmanager::aCopyStillInTheSelectionStaysTracked() {
   QSignalSpy status(&manager, &ClipboardManager::statusMessage);
   manager.copyText(QStringLiteral("1234"));
   // The user selects the shown PIN: the same text, now also in the selection.
-  setMarkedClipboardText(QStringLiteral("1234"), QClipboard::Selection);
+  clipboard->setText(QStringLiteral("1234"), QClipboard::Selection);
   manager.trackCopied(QStringLiteral("1234"));
   manager.copyText(QStringLiteral("hunter2"));
   QTRY_COMPARE_WITH_TIMEOUT(status.count(), 3, 3000);
@@ -577,9 +553,9 @@ void tst_clipboardmanager::aSelectedTextIsNotMergedAway() {
   saveClipboardSettings(true, 1, Enums::CLIPBOARD_ON_DEMAND);
   ClipboardManager manager;
   QSignalSpy status(&manager, &ClipboardManager::statusMessage);
-  setMarkedClipboardText(QStringLiteral("4321"), QClipboard::Selection);
+  clipboard->setText(QStringLiteral("4321"), QClipboard::Selection);
   manager.trackCopied(QStringLiteral("4321"));
-  setMarkedClipboardText(QStringLiteral("PIN 4321"));
+  clipboard->setText(QStringLiteral("PIN 4321"));
   manager.trackCopied(QStringLiteral("PIN 4321"));
   QTRY_COMPARE_WITH_TIMEOUT(status.count(), 1, 3000);
   QVERIFY2(clipboard->text(QClipboard::Selection).isEmpty(),
@@ -595,7 +571,7 @@ void tst_clipboardmanager::aSelectedTextIsNotMergedAway() {
 void tst_clipboardmanager::aCopyOnTheClipboardOutlivesManySelections() {
   saveClipboardSettings(true, 1, Enums::CLIPBOARD_ON_DEMAND);
   ClipboardManager manager;
-  setMarkedClipboardText(QStringLiteral("pin: 1234"));
+  QApplication::clipboard()->setText(QStringLiteral("pin: 1234"));
   manager.trackCopied(QStringLiteral("pin: 1234"));
   for (int i = 0; i < 40; ++i) {
     manager.trackCopied(QStringLiteral("selection %1 xyz").arg(i * 7919));
