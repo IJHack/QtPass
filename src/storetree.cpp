@@ -20,6 +20,14 @@ StoreTree::StoreTree(QTreeView *view, QObject *parent)
   m_view->setIndentation(15);
   m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
   m_view->setContextMenuPolicy(Qt::CustomContextMenu);
+  // An entry picked after a swap ends a restore still waiting: a later
+  // listing must not undo that pick, or a deselect after it.
+  connect(m_view->selectionModel(), &QItemSelectionModel::currentChanged, this,
+          [this](const QModelIndex &current) {
+            if (current.isValid()) {
+              m_restoreCurrent.clear();
+            }
+          });
 
   // A burst of changes (a pull, a re-encryption) ends in one reload.
   m_reloadTimer.setSingleShot(true);
@@ -114,7 +122,7 @@ void StoreTree::restoreCurrent() {
   if (!shown.isValid()) {
     return;
   }
-  // Unless something else was picked meanwhile.
+  // Unless something else is current (a pick also ends the wait).
   if (!m_view->currentIndex().isValid()) {
     m_view->setCurrentIndex(shown);
   }

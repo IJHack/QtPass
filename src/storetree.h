@@ -207,7 +207,8 @@ private:
   void shownListed(const QString &path);
   /**
    * @brief Make the entry a swap could not show current again, once it
-   *        shows, unless another entry was made current meanwhile.
+   *        shows; an entry made current meanwhile, even one deselected
+   *        since, ends the wait.
    */
   void restoreCurrent();
 

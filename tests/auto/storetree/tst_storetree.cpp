@@ -40,6 +40,7 @@ private slots:
   void aCurrentFolderThatIsGoneIsReported();
   void aFolderListedDuringABuildIsInTheFreshModel();
   void aCurrentFolderNotListedAtTheSwapComesBack();
+  void aPickAfterTheSwapEndsTheRestore();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -615,6 +616,35 @@ void tst_storetree::aCurrentFolderNotListedAtTheSwapComesBack() {
   QTRY_COMPARE_WITH_TIMEOUT(tree.currentDir(false), late + QDir::separator(),
                             5000);
   QVERIFY(tree.indexFor(late + QStringLiteral("/pick.gpg")).isValid());
+}
+
+/**
+ * @brief An entry picked while a restore waits ends it: a later listing
+ *        must not make the lost folder current again, also not after that
+ *        pick was cleared again (a deselect).
+ */
+void tst_storetree::aPickAfterTheSwapEndsTheRestore() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QModelIndex top = waitFor(tree, m_store + QStringLiteral("/top.gpg"));
+  QVERIFY(waitFor(tree, folder).isValid());
+  view.setCurrentIndex(QModelIndex());
+  // As a swap leaves it when the current folder was not listed yet.
+  tree.m_restoreCurrent = folder;
+  view.setCurrentIndex(top);
+  view.setCurrentIndex(QModelIndex());
+  // A listing, or a key in the search, tries the restore.
+  tree.setFilter(QRegularExpression());
+  QVERIFY2(!view.currentIndex().isValid(), "the deselect stays");
+  QVERIFY(tree.m_restoreCurrent.isEmpty());
+
+  // Without a pick the restore does run.
+  tree.m_restoreCurrent = folder;
+  tree.setFilter(QRegularExpression());
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
 }
 
 QTEST_MAIN(tst_storetree)
