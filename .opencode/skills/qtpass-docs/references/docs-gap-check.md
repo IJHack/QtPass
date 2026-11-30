@@ -21,15 +21,16 @@ Pick one before you answer or edit:
 
 Where the code holds the truth for claims the docs often make:
 
-| Claim in the docs               | Source of truth                                                           |
-| ------------------------------- | ------------------------------------------------------------------------- |
-| Minimum Qt version              | `qtpass.pri` (the `error()` lines) and the Qt versions in the CI matrix   |
-| Command-line options            | `main/main.cpp`                                                           |
-| Settings names and defaults     | `src/settingsconstants.cpp`, `src/qtpasssettings.cpp`                     |
-| `pass` versus gpg/Git behaviour | `src/realpass.cpp` versus `src/imitatepass.cpp`                           |
-| UI labels and messages          | the `tr()` string in `src/` or the `.ui` file, not a translation          |
-| Release contents                | the merged PRs and `CHANGELOG.md`, not the release notes draft            |
-| Download names and platforms    | the release assets (`gh release view <tag>`), and `gh-pages` for the site |
+| Claim in the docs               | Source of truth                                                             |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| Minimum Qt version              | `qtpass.pri` (the `error()` lines) and the Qt versions in the CI matrix     |
+| Command-line options            | `main/main.cpp`                                                             |
+| Settings names and defaults     | `src/settingsconstants.cpp`, `src/qtpasssettings.cpp`                       |
+| `pass` versus gpg/Git behaviour | `src/realpass.cpp` versus `src/imitatepass.cpp`                             |
+| English UI labels and messages  | the `tr()` string in `src/` or the `.ui` file                               |
+| Translated UI labels            | `localization/localization_<lang>.ts` (the `.qm` built from it is embedded) |
+| Release contents                | the merged PRs and `CHANGELOG.md`, not the release notes draft              |
+| Download names and platforms    | the release assets (`gh release view <tag>`), and `gh-pages` for the site   |
 
 Cite evidence as `file:line` for code and as file plus heading for docs.
 
@@ -54,11 +55,13 @@ bug, not a docs gap: use the `qtpass-fixing` skill.
 Wait for the user's yes on the report. A yes for the edit is not a yes for a
 push or a PR; ask for those as usual (see the `qtpass-github` skill).
 
-1. Recheck the gap on a fresh `origin/main`; another PR may have fixed it.
+1. Start a new worktree from a fresh `origin/main`, so it holds only your
+   change, and recheck the gap there; another PR may have fixed it.
 2. Make the smallest change that closes the gap. Do not rewrite the section
    around it.
-3. Check the files you touched: `git status --short` must list only docs, and
-   `git diff --cached --check` must print nothing.
+3. Check the worktree: `git status --short` must list only the docs you
+   edited, and `git diff --check` and `git diff --cached --check` must both
+   print nothing.
 4. Run the lint block in `SKILL.md`. If the page is also on qtpass.org (see
    "Site relation"), note that the site needs a rebuild.
 
