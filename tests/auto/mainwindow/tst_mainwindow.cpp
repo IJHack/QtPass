@@ -516,6 +516,7 @@ private Q_SLOTS:
   void contextMenuOnEmptySpaceOffersFolderActions();
   void contextMenuOnAPasswordOffersEditRenameDelete();
   void contextMenuOnAFolderOffersSharing();
+  void aTreeMenuClosesWhenItsFolderIsGone();
   void shareMenuExportsThePublicKey();
   void shareMenuReencryptAsksFirst();
   void reencryptQuestionKeepsItsWarning();
@@ -5912,6 +5913,41 @@ void tst_mainwindow::contextMenuOnAFolderOffersSharing() {
   QVERIFY2(driver.boxTexts.value(0).contains(
                QStringLiteral("Export your public key")),
            qPrintable(driver.boxTexts.value(0)));
+}
+
+/**
+ * @brief A tree menu opened on a folder that is then removed on disk closes
+ *        once the tree has listed the store again: nothing is current any
+ *        more, and Add password, Add folder, Users and Rename folder would
+ *        act on the store root instead (Henk's review of #2409).
+ */
+void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  QVERIFY(QDir(m_storeDir.path()).mkpath(QStringLiteral("going-folder")));
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("going-folder/inside")));
+  const QString folder =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("going-folder"));
+  QVERIFY(selectPath(folder));
+  auto *tree = treeView();
+  const QPoint pos = tree->visualRect(tree->currentIndex()).center();
+  QVERIFY(tree->indexAt(pos) == tree->currentIndex());
+  // Let the listings settle, so only the removal below asks for a reload.
+  QTest::qWait(1000);
+
+  QElapsedTimer open;
+  ModalDriver driver([&open, &folder](QWidget *w) {
+    if (qobject_cast<QMenu *>(w) != nullptr) {
+      open.start();
+      QDir(folder).removeRecursively();
+    }
+    // Left open: the driver closes it only after 3 s.
+  });
+  emit tree->customContextMenuRequested(pos);
+  QCOMPARE(driver.seen, 1);
+  QVERIFY2(open.isValid() && open.elapsed() < 2500,
+           qPrintable(QString::number(open.elapsed())));
 }
 
 namespace {

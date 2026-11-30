@@ -65,7 +65,8 @@ public:
 
   /**
    * @brief List the store again in a fresh file system model and swap it in
-   *        once the store root and every expanded folder are listed,
+   *        once the store root and every folder listed before (expanded
+   *        or not, so a search still sees inside it) are listed again,
    *        keeping the expanded folders, the current entry and the scroll
    *        position. Runs by itself a moment after a listed folder changed.
    */
@@ -163,6 +164,13 @@ signals:
    * @param path Absolute folder path.
    */
   void directoryLoaded(const QString &path);
+  /**
+   * @brief The current entry or folder was removed or renamed: after a
+   *        reload() nothing is current, so currentDir() gives the store root.
+   *        A menu opened on that entry must not act on the root instead.
+   * @param path Absolute path the current entry had.
+   */
+  void currentEntryGone(const QString &path);
 
 private:
   /**
@@ -206,7 +214,10 @@ private:
   bool m_reloadAgain = false;
   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */
   QTimer m_freshDeadline;
-  /** @brief The folders the shown model has listed. */
+  /**
+   * @brief The folders the shown model has listed; reload() lists all of
+   *        them again.
+   */
   QFileSystemWatcher m_watcher;
   /** @brief Waits for the watched folders to be quiet, then reload(). */
   QTimer m_reloadTimer;

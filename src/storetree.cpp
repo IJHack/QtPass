@@ -97,14 +97,12 @@ void StoreTree::reload() {
   m_fresh->setRootPath(root);
   m_freshPending.insert(root);
   m_fresh->fetchMore(m_fresh->index(root));
-  // The expanded folders that still exist, so the swap can show them
-  // expanded at once.
+  // Every folder the shown model listed and that still exists, expanded or
+  // not: a search judges a folder that was never listed by its name alone,
+  // and cannot expand one it hides, so a widened search would miss what is
+  // inside. The swap can also show the expanded ones expanded at once.
   for (const QString &dir : m_watcher.directories()) {
     if (dir == root || !QFileInfo(dir).isDir()) {
-      continue;
-    }
-    const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
-    if (!shown.isValid() || !m_view->isExpanded(shown)) {
       continue;
     }
     m_freshPending.insert(dir);
@@ -141,12 +139,18 @@ void StoreTree::swapInFresh() {
   m_proxy.setModelAndStore(m_fs.get(), m_store);
   setUpColumns();
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
+  // The folders reload() had listed stay watched, as long as they exist; a
+  // folder the new model lists later is watched then.
   const QStringList watched = m_watcher.directories();
-  if (!watched.isEmpty()) {
-    m_watcher.removePaths(watched);
+  QStringList gone;
+  for (const QString &dir : watched) {
+    if (!QFileInfo(dir).isDir()) {
+      gone << dir;
+    }
   }
-  // The expanded folders are watched again as they are expanded below; one
-  // expanded later is watched then.
+  if (!gone.isEmpty()) {
+    m_watcher.removePaths(gone);
+  }
   watchDir(m_store);
   for (const QString &dir : std::as_const(expanded)) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
@@ -154,13 +158,19 @@ void StoreTree::swapInFresh() {
       m_view->expand(shown);
     }
   }
+  bool currentGone = false;
   if (!current.isEmpty()) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(current));
     if (shown.isValid()) {
       m_view->setCurrentIndex(shown);
+    } else {
+      currentGone = true;
     }
   }
   m_view->verticalScrollBar()->setValue(scroll);
+  if (currentGone) {
+    emit currentEntryGone(current);
+  }
   emit directoryLoaded(m_store);
   if (m_reloadAgain) {
     m_reloadAgain = false;

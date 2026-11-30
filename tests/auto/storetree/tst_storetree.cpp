@@ -36,6 +36,8 @@ private slots:
   void aReloadAskedForDuringOneRunsAfterIt();
   void aFolderCollapsedDuringAReloadStaysWatched();
   void aStoreShownAgainIsListedAfresh();
+  void aSearchWidenedAfterAReloadStillFindsEveryFolder();
+  void aCurrentFolderThatIsGoneIsReported();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -472,6 +474,79 @@ void tst_storetree::aStoreShownAgainIsListedAfresh() {
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
   QVERIFY(
       waitFor(tree, m_store + QStringLiteral("/folder/back.gpg")).isValid());
+}
+
+/**
+ * @brief A search widened after a reload still finds entries in folders it
+ *        hid: the fresh model lists every folder the old one had, not only
+ *        the expanded ones, and keeps watching them for the next reload
+ *        (Henk's review of #2409). A folder never listed is judged by its
+ *        name alone, and a hidden one cannot be expanded.
+ */
+void tst_storetree::aSearchWidenedAfterAReloadStillFindsEveryFolder() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/other")));
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/work")));
+  makeEntry(QStringLiteral("other/banana.gpg"));
+  makeEntry(QStringLiteral("work/bank.gpg"));
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString other = m_store + QStringLiteral("/other");
+  const QString work = m_store + QStringLiteral("/work");
+  QVERIFY(waitFor(tree, other).isValid());
+  QVERIFY(waitFor(tree, work).isValid());
+  // A key typed, as MainWindow does it: expandAll(), then the filter.
+  view.expandAll();
+  QTRY_COMPARE(view.model()->rowCount(tree.indexFor(other)), 1);
+  QTRY_COMPARE(view.model()->rowCount(tree.indexFor(work)), 1);
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("bank")));
+  QVERIFY(!tree.indexFor(other).isValid());
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("work/saved.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  // A second save: the hidden folder must still be watched after the first
+  // swap, or this reload no longer lists it.
+  const QFileSystemModel *again = &tree.fileSystem();
+  makeEntry(QStringLiteral("work/saved-again.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != again, 10000);
+
+  // Backspace: the search widens to "ban".
+  view.expandAll();
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("ban")));
+  QVERIFY(tree.indexFor(work).isValid());
+  QTRY_VERIFY2_WITH_TIMEOUT(tree.indexFor(other).isValid(),
+                            "other/banana is found", 3000);
+}
+
+/**
+ * @brief A current folder removed on disk is reported after the reload, so
+ *        a menu opened on it closes instead of acting on the store root; a
+ *        current folder that is still there is not reported.
+ */
+void tst_storetree::aCurrentFolderThatIsGoneIsReported() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QString deeper = folder + QStringLiteral("/deeper");
+  view.expand(waitFor(tree, folder));
+  view.setCurrentIndex(waitFor(tree, deeper));
+  QSignalSpy gone(&tree, &StoreTree::currentEntryGone);
+  QTest::qWait(500);
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/beside-deeper.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QCOMPARE(gone.count(), 0);
+  QCOMPARE(tree.currentDir(false), deeper + QDir::separator());
+
+  const QFileSystemModel *listed = &tree.fileSystem();
+  QVERIFY(QDir(deeper).removeRecursively());
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
+  QCOMPARE(gone.count(), 1);
+  QCOMPARE(gone.first().at(0).toString(), deeper);
 }
 
 QTEST_MAIN(tst_storetree)

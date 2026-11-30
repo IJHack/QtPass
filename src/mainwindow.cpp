@@ -2023,6 +2023,9 @@ void MainWindow::showContextMenu(const QPoint &pos) {
       addShareMenu(contextMenu, s);
     }
   }
+  // Its actions read the current entry when picked: once that is gone they
+  // would act on the store root instead.
+  connect(m_tree, &StoreTree::currentEntryGone, &contextMenu, &QMenu::close);
   contextMenu.exec(globalPos);
 }
 
