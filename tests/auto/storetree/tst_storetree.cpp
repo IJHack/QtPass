@@ -700,6 +700,9 @@ void tst_storetree::aCurrentHiddenAfterAFullSwapIsNotWaitedFor() {
   const QFileSystemModel *before = &tree.fileSystem();
   QVERIFY(QFile::remove(match));
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  // On a slow runner the swap may come at the deadline, with listings
+  // still under way: the wait ends only once they are in.
+  QTRY_VERIFY_WITH_TIMEOUT(tree.m_stillListing.isEmpty(), 10000);
   QCOMPARE(lost.count(), 1);
   QVERIFY(tree.m_restoreCurrent.isEmpty());
   tree.setFilter(QRegularExpression());
