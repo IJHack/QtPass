@@ -1,11 +1,11 @@
 ---
 name: qtpass-docs
-description: Updates QtPass documentation (README.md, FAQ.md, CHANGELOG.md, CONTRIBUTING.md, Doxygen comments), formats it with prettier and keeps qtpass.org pages in step. Use when editing docs, adding a FAQ or troubleshooting entry, writing a CHANGELOG line, fixing a Doxygen warning that fails CI, or formatting Markdown.
+description: Updates QtPass documentation (README.md, FAQ.md, CHANGELOG.md, CONTRIBUTING.md, Doxygen comments), formats it with prettier, checks it against the code and keeps qtpass.org pages in step. Use when editing docs, checking whether a doc still matches the code, adding a FAQ or troubleshooting entry, writing a CHANGELOG line, fixing a Doxygen warning that fails CI, or formatting Markdown.
 license: GPL-3.0-or-later
 metadata:
   audience: developers
   workflow: documentation
-  version: "1.1"
+  version: "1.2"
 ---
 
 # QtPass Documentation
@@ -79,6 +79,15 @@ Your GPG key may not be trusted or has expired. Run `gpg --edit-key <KEYID>` and
    rich diff and confirm the new heading's anchor is the one you expect.
 6. If you renamed a heading, find links to the old anchor:
    `grep -rn "old-heading-id" --include=*.md .`
+
+## Checking the docs against the code
+
+Before you answer a behaviour question from the docs, or edit a claim about
+behaviour, defaults, versions or options, confirm it in the code. When the
+two disagree, report the gap first and fix it only after a yes. Read
+[references/docs-gap-check.md](references/docs-gap-check.md) for the
+classification, where the code holds the truth, the gap report format and the
+fix steps.
 
 ## Updating README.md
 
