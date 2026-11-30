@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — 1.8.5
+## [1.8.5](https://github.com/IJHack/QtPass/tree/v1.8.5) (2026-11-30)
 
 ### Upgrade Notes
 
