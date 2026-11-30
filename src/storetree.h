@@ -177,6 +177,7 @@ signals:
 
 private:
   friend class tst_storetree;
+  friend class tst_mainwindow;
 
   /**
    * @brief A file system model as the tree uses it: `*.gpg` only, and not

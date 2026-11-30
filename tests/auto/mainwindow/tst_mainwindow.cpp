@@ -83,6 +83,7 @@
 #include "../../../src/processoutputpanel.h"
 #include "../../../src/qtpass.h"
 #include "../../../src/qtpasssettings.h"
+#include "../../../src/storetree.h"
 #include "../../../src/trayicon.h"
 #include "../../../src/usersdialog.h"
 #include "../../../src/util.h"
@@ -553,6 +554,7 @@ private:
                           const std::function<void(AppSettings &)> &tweak = {})
       -> QString;
   auto selectPath(const QString &absolutePath) -> bool;
+  auto waitForQuietTree() -> bool;
   auto treeView() -> QTreeView *;
   auto browser() -> QTextBrowser *;
   auto searchBox() -> QLineEdit *;
@@ -2628,6 +2630,12 @@ void tst_mainwindow::searchMatchesWordsLiterallyAndInOrder() {
   auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
   auto *search = m_window->findChild<QLineEdit *>(QStringLiteral("lineEdit"));
   QVERIFY(tree != nullptr && search != nullptr);
+  // The checks that something is not shown only mean something on a tree
+  // that is not between two models: wait for the reload the new entries
+  // set off, and check at the end that no other came.
+  QVERIFY(waitForQuietTree());
+  const QAbstractItemModel *listed =
+      qobject_cast<QSortFilterProxyModel *>(tree->model())->sourceModel();
   const QString vpn =
       QDir(m_storeDir.path()).filePath(QStringLiteral("work/acme/vpn.gpg"));
   const QString notes =
@@ -2658,6 +2666,10 @@ void tst_mainwindow::searchMatchesWordsLiterallyAndInOrder() {
   QVERIFY2(!shown(vpn) && !shown(notes),
            "an unmatched parenthesis filters everything out instead of "
            "leaving the previous filter in place");
+  QVERIFY2(
+      qobject_cast<QSortFilterProxyModel *>(tree->model())->sourceModel() ==
+          listed,
+      "no reload swapped the model while the filters were checked");
 }
 
 /**
@@ -3177,6 +3189,29 @@ auto tst_mainwindow::selectPath(const QString &absolutePath) -> bool {
                                   10000, false);
   tree->setCurrentIndex(shownIndexFor(tree, absolutePath));
   return tree->currentIndex().isValid();
+}
+
+/// Wait until the store tree has been quiet for a second: no reload queued
+/// (a change the watcher saw), no fresh model being built, and no listing
+/// still under way after a swap. A test that stages the tree's model (name
+/// filters) or checks what it does not show needs the model it looks at to
+/// stay the one the tree shows.
+auto tst_mainwindow::waitForQuietTree() -> bool {
+  const StoreTree *tree = m_window->m_tree;
+  QElapsedTimer quiet;
+  quiet.start();
+  QElapsedTimer total;
+  total.start();
+  while (total.elapsed() < 20000) {
+    QTest::qWait(20);
+    if (tree->m_reloadTimer.isActive() || tree->m_fresh != nullptr ||
+        !tree->m_stillListing.isEmpty()) {
+      quiet.restart();
+    } else if (quiet.elapsed() >= 1000) {
+      return true;
+    }
+  }
+  return false;
 }
 
 auto tst_mainwindow::treeView() -> QTreeView * {
@@ -4685,6 +4720,9 @@ void tst_mainwindow::newSearchTextCancelsAWaitingOpen() {
   QVERIFY(
       addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("waited")));
   const QString path = QDir(m_storeDir.path()).filePath("waited.gpg");
+  // A reload the new entries set off would swap in a model without the
+  // name filter staged below, and the open would land at once.
+  QVERIFY(waitForQuietTree());
   QSortFilterProxyModel *tree = storeProxy(m_window.data());
 
   QVERIFY(hideAllBut(tree, m_storeDir.path(), path, QStringLiteral("aaa.gpg")));
@@ -4726,6 +4764,8 @@ void tst_mainwindow::acceptedSettingsCancelAWaitingOpen() {
   QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
                    QStringLiteral("re-rooted")));
   const QString path = QDir(m_storeDir.path()).filePath("re-rooted.gpg");
+  // As in newSearchTextCancelsAWaitingOpen(): no swap may undo the stage.
+  QVERIFY(waitForQuietTree());
   QSortFilterProxyModel *tree = storeProxy(m_window.data());
 
   QVERIFY(hideAllBut(tree, m_storeDir.path(), path, QStringLiteral("aaa.gpg")));
