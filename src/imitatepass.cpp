@@ -765,64 +765,15 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   // the entries were encrypted to the store root's.
   path = Util::normalizeFolderPath(
       QDir::cleanPath(Util::joinPath(m_settings.passStore, inStore)));
-  // A running re-encryption cannot take a second folder: the new list would
-  // be written and its entries left encrypted to the old recipients, which
-  // for a removed person means they can still read them. Nothing is written.
-  if (m_reencryptActive) {
-    emit critical(tr("Recipients not changed"),
-                  tr("A re-encryption is still running. Wait until it has "
-                     "finished, then save the recipients again."));
-    return;
-  }
   const GpgIdSigner signer = gpgIdSigner();
-  if (signer.enabled() && !signer.haveSecretKey()) {
-    emit critical(tr("No signing key!"),
-                  tr("None of the secret signing keys is available.\n"
-                     "You will not be able to change the user list!"));
-    return;
-  }
-
-  const bool useGit = gitReady();
   const QString gpgIdFile = path + ".gpg-id";
-  // Each name free or a regular file, before anything is written: a folder
-  // named .gpg-id.sig stopped the change after the new list was on disk,
-  // which was then neither committed nor were the entries re-encrypted to
-  // it, while the dialog had closed as if done. Links were refused above.
-  for (const QString &name : {gpgIdFile, gpgIdFile + QStringLiteral(".sig")}) {
-    if (const QFileInfo info(name); info.exists() && !info.isFile()) {
-      emit critical(tr("Recipients not changed"),
-                    tr("%1 is not a regular file, so the recipients were not "
-                       "changed. Move it out of the way, then save the "
-                       "recipients again.")
-                        .arg(QDir::toNativeSeparators(name)));
-      return;
-    }
-  }
-  // The last point before the write: a list that changed since the users
-  // dialog read it is not replaced by the old one plus the change.
-  if (refuseChangedList()) {
+  if (refuseInitBeforeWrite(gpgIdFile, signer)) {
     return;
   }
+  const bool useGit = gitReady();
   // What the folder's entries were encrypted to until now: the run below
   // re-encrypts those to the new list and leaves any other for the user.
-  std::optional<PreviousList> previous;
-  {
-    QStringList before;
-    if (loadVerifiedRecipients(
-            Pass::getGpgIdPath(QDir(path).filePath(QStringLiteral("x.gpg")),
-                               m_settings.passStore),
-            &before, nullptr) &&
-        !before.isEmpty()) {
-      previous = PreviousList{gpgIdFile, before};
-    }
-  }
-  // A list replaced earlier whose run did not finish stays the one to go
-  // by: it, not the one in between, tells whom the changes removed.
-  const auto keepPrevious = [this, &previous, &gpgIdFile]() {
-    if (!(m_previousList && m_previousList->gpgIdFile == gpgIdFile)) {
-      m_previousList = previous;
-    }
-  };
+  const std::optional<PreviousList> previous = previousListOf(path, gpgIdFile);
   // A line two key blocks hold may encrypt to either: refused after the
   // other checks, so a refusal for them runs no gpg, and before anything
   // is written.
@@ -850,26 +801,13 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
     // it, so entries were pushed without their recipients file (#1682).
     const int gitExit = gitAddGpgId(gpgIdFile, sigToCommit, &gitOut, &gitErr);
     if (gitExit != 0) {
-      Pass::finished(PASS_INIT, gitExit, gitOut, gitErr);
-      // The new list is on disk either way. Stopping here left every entry
-      // readable by whoever was just removed from it, so re-encrypt without
-      // Git and say the change is not committed. Putting the old list back
-      // is no way out: with signing the generation record has moved on and
-      // would refuse it as a rollback.
-      const QString why = gitErr.trimmed();
-      if (!m_reencryptActive) {
-        keepPrevious();
-      }
-      reencryptWithoutGit(
-          path,
-          why.isEmpty() ? tr("Git exited with code %1.").arg(gitExit) : why);
+      reencryptAfterFailedCommit(path, gitExit, gitOut, gitErr, gpgIdFile,
+                                 previous);
       return;
     }
   }
   m_writtenGpgId = WrittenGpgId{gpgIdFile, written};
-  if (!m_reencryptActive) {
-    keepPrevious();
-  }
+  keepPreviousList(gpgIdFile, previous);
   reencryptPath(path);
   if (!m_reencryptActive) {
     // Refused before it started; reencryptPath() said why. The list it
@@ -880,6 +818,84 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   if (useGit) {
     Pass::finished(PASS_INIT, 0, gitOut, gitErr);
   }
+}
+
+void ImitatePass::keepPreviousList(
+    const QString &gpgIdFile, const std::optional<PreviousList> &previous) {
+  if (m_reencryptActive) {
+    return;
+  }
+  // A list replaced earlier whose run did not finish stays the one to go
+  // by: it, not the one in between, tells whom the changes removed.
+  if (!(m_previousList && m_previousList->gpgIdFile == gpgIdFile)) {
+    m_previousList = previous;
+  }
+}
+
+void ImitatePass::reencryptAfterFailedCommit(
+    const QString &path, int gitExit, const QString &gitOut,
+    const QString &gitErr, const QString &gpgIdFile,
+    const std::optional<PreviousList> &previous) {
+  Pass::finished(PASS_INIT, gitExit, gitOut, gitErr);
+  // The new list is on disk either way. Stopping here left every entry
+  // readable by whoever was just removed from it, so re-encrypt without
+  // Git and say the change is not committed. Putting the old list back
+  // is no way out: with signing the generation record has moved on and
+  // would refuse it as a rollback.
+  const QString why = gitErr.trimmed();
+  keepPreviousList(gpgIdFile, previous);
+  reencryptWithoutGit(
+      path, why.isEmpty() ? tr("Git exited with code %1.").arg(gitExit) : why);
+}
+
+auto ImitatePass::refuseInitBeforeWrite(const QString &gpgIdFile,
+                                        const GpgIdSigner &signer) -> bool {
+  // A running re-encryption cannot take a second folder: the new list would
+  // be written and its entries left encrypted to the old recipients, which
+  // for a removed person means they can still read them. Nothing is written.
+  if (m_reencryptActive) {
+    emit critical(tr("Recipients not changed"),
+                  tr("A re-encryption is still running. Wait until it has "
+                     "finished, then save the recipients again."));
+    return true;
+  }
+  if (signer.enabled() && !signer.haveSecretKey()) {
+    emit critical(tr("No signing key!"),
+                  tr("None of the secret signing keys is available.\n"
+                     "You will not be able to change the user list!"));
+    return true;
+  }
+
+  // Each name free or a regular file, before anything is written: a folder
+  // named .gpg-id.sig stopped the change after the new list was on disk,
+  // which was then neither committed nor were the entries re-encrypted to
+  // it, while the dialog had closed as if done. Links were refused above.
+  for (const QString &name : {gpgIdFile, gpgIdFile + QStringLiteral(".sig")}) {
+    if (const QFileInfo info(name); info.exists() && !info.isFile()) {
+      emit critical(tr("Recipients not changed"),
+                    tr("%1 is not a regular file, so the recipients were not "
+                       "changed. Move it out of the way, then save the "
+                       "recipients again.")
+                        .arg(QDir::toNativeSeparators(name)));
+      return true;
+    }
+  }
+  // The last point before the write: a list that changed since the users
+  // dialog read it is not replaced by the old one plus the change.
+  return refuseChangedList();
+}
+
+auto ImitatePass::previousListOf(const QString &path, const QString &gpgIdFile)
+    -> std::optional<PreviousList> {
+  QStringList before;
+  if (loadVerifiedRecipients(
+          Pass::getGpgIdPath(QDir(path).filePath(QStringLiteral("x.gpg")),
+                             m_settings.passStore),
+          &before, nullptr) &&
+      !before.isEmpty()) {
+    return PreviousList{gpgIdFile, before};
+  }
+  return std::nullopt;
 }
 
 auto ImitatePass::loadVerifiedRecipients(const QString &gpgIdFile,
