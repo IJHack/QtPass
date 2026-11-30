@@ -49,8 +49,7 @@ auto StoreTree::makeModel() -> std::unique_ptr<QFileSystemModel> {
   connect(raw, &QFileSystemModel::directoryLoaded, this,
           [this, raw](const QString &path) {
             if (raw == m_fs.get()) {
-              watchDir(path);
-              emit directoryLoaded(path);
+              shownListed(path);
             } else if (raw == m_fresh.get()) {
               m_freshPending.remove(QDir::cleanPath(path));
               if (m_freshPending.isEmpty()) {
@@ -78,6 +77,48 @@ void StoreTree::watchDir(const QString &dir) {
   if (!m_watcher.directories().contains(clean)) {
     m_watcher.addPath(clean);
   }
+}
+
+void StoreTree::shownListed(const QString &path) {
+  const QString clean = QDir::cleanPath(path);
+  watchDir(clean);
+  // Listed during a build: the fresh model lists it too, or a search after
+  // the swap would judge it by its name alone.
+  if (m_fresh != nullptr) {
+    const QModelIndex fresh = m_fresh->index(clean);
+    if (fresh.isValid() && m_fresh->canFetchMore(fresh)) {
+      m_freshPending.insert(clean);
+      m_fresh->fetchMore(fresh);
+    }
+  }
+  // The last listing a swap did not wait for: filter again, as folders it
+  // judged before their rows came may match now.
+  if (m_stillListing.remove(clean) && m_stillListing.isEmpty() &&
+      !m_proxy.filterRegularExpression().pattern().isEmpty()) {
+    m_proxy.invalidate();
+    m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
+  }
+  restoreCurrent();
+  emit directoryLoaded(path);
+}
+
+void StoreTree::restoreCurrent() {
+  if (m_restoreCurrent.isEmpty()) {
+    return;
+  }
+  if (!QFileInfo::exists(m_restoreCurrent)) {
+    m_restoreCurrent.clear();
+    return;
+  }
+  const QModelIndex shown = indexFor(m_restoreCurrent);
+  if (!shown.isValid()) {
+    return;
+  }
+  // Unless something else was picked meanwhile.
+  if (!m_view->currentIndex().isValid()) {
+    m_view->setCurrentIndex(shown);
+  }
+  m_restoreCurrent.clear();
 }
 
 void StoreTree::reload() {
@@ -135,7 +176,10 @@ void StoreTree::swapInFresh() {
 
   m_retired = std::move(m_fs);
   m_fs = std::move(m_fresh);
+  // Swapped at the deadline, the listings still under way finish in it.
+  m_stillListing = m_freshPending;
   m_freshPending.clear();
+  m_restoreCurrent.clear();
   m_proxy.setModelAndStore(m_fs.get(), m_store);
   setUpColumns();
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
@@ -158,19 +202,23 @@ void StoreTree::swapInFresh() {
       m_view->expand(shown);
     }
   }
-  bool currentGone = false;
+  bool currentLost = false;
   if (!current.isEmpty()) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(current));
     if (shown.isValid()) {
       m_view->setCurrentIndex(shown);
     } else {
-      currentGone = true;
+      // Gone, or not listed yet when the swap came at the deadline: then
+      // it is made current again once its listing shows it.
+      currentLost = true;
+      m_restoreCurrent = current;
     }
   }
   m_view->verticalScrollBar()->setValue(scroll);
-  if (currentGone) {
-    emit currentEntryGone(current);
+  if (currentLost) {
+    emit currentEntryLost(current);
   }
+  restoreCurrent();
   emit directoryLoaded(m_store);
   if (m_reloadAgain) {
     m_reloadAgain = false;
@@ -185,6 +233,8 @@ void StoreTree::setStore(const QString &path) {
   m_freshDeadline.stop();
   m_fresh.reset();
   m_freshPending.clear();
+  m_stillListing.clear();
+  m_restoreCurrent.clear();
   m_reloadAgain = false;
   if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {
     m_watcher.removePaths(watched);
@@ -214,6 +264,7 @@ void StoreTree::setFilter(const QRegularExpression &pattern) {
   m_proxy.setFilterRegularExpression(pattern);
   // Filtering re-derives the mapping; the root must be looked up again.
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
+  restoreCurrent();
 }
 
 auto StoreTree::dirFor(const QModelIndex &index, bool forPass) const

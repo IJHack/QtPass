@@ -165,14 +165,19 @@ signals:
    */
   void directoryLoaded(const QString &path);
   /**
-   * @brief The current entry or folder was removed or renamed: after a
-   *        reload() nothing is current, so currentDir() gives the store root.
-   *        A menu opened on that entry must not act on the root instead.
+   * @brief After a reload() the current entry or folder could not be shown
+   *        again: it was removed or renamed, or its folder was not listed
+   *        yet. Nothing is current then, so currentDir() gives the store
+   *        root, and a menu opened on that entry must not act on the root
+   *        instead. One that still exists is made current again once it
+   *        shows.
    * @param path Absolute path the current entry had.
    */
-  void currentEntryGone(const QString &path);
+  void currentEntryLost(const QString &path);
 
 private:
+  friend class tst_storetree;
+
   /**
    * @brief A file system model as the tree uses it: `*.gpg` only, and not
    *        watching (see the class description).
@@ -193,6 +198,18 @@ private:
    * @brief Swap in the model reload() built, restoring the view.
    */
   void swapInFresh();
+  /**
+   * @brief The shown model listed @p path: watch it, list it in a model
+   *        being built too, and filter again once the listings a swap did
+   *        not wait for are done.
+   * @param path Absolute folder path.
+   */
+  void shownListed(const QString &path);
+  /**
+   * @brief Make the entry a swap could not show current again, once it
+   *        shows, unless another entry was made current meanwhile.
+   */
+  void restoreCurrent();
 
   /** @brief The tree view this object drives; owned by the main window. */
   QTreeView *m_view;
@@ -210,6 +227,10 @@ private:
   std::unique_ptr<QFileSystemModel> m_fresh;
   /** @brief Folders m_fresh still has to list before the swap. */
   QSet<QString> m_freshPending;
+  /** @brief Folders still being listed when m_fresh was swapped in. */
+  QSet<QString> m_stillListing;
+  /** @brief The current entry a swap could not show yet. */
+  QString m_restoreCurrent;
   /** @brief A reload() came while m_fresh was built: run one after it. */
   bool m_reloadAgain = false;
   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */

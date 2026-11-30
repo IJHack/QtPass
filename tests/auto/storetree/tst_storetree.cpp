@@ -38,6 +38,8 @@ private slots:
   void aStoreShownAgainIsListedAfresh();
   void aSearchWidenedAfterAReloadStillFindsEveryFolder();
   void aCurrentFolderThatIsGoneIsReported();
+  void aFolderListedDuringABuildIsInTheFreshModel();
+  void aCurrentFolderNotListedAtTheSwapComesBack();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -533,7 +535,7 @@ void tst_storetree::aCurrentFolderThatIsGoneIsReported() {
   const QString deeper = folder + QStringLiteral("/deeper");
   view.expand(waitFor(tree, folder));
   view.setCurrentIndex(waitFor(tree, deeper));
-  QSignalSpy gone(&tree, &StoreTree::currentEntryGone);
+  QSignalSpy gone(&tree, &StoreTree::currentEntryLost);
   QTest::qWait(500);
 
   const QFileSystemModel *before = &tree.fileSystem();
@@ -547,6 +549,72 @@ void tst_storetree::aCurrentFolderThatIsGoneIsReported() {
   QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
   QCOMPARE(gone.count(), 1);
   QCOMPARE(gone.first().at(0).toString(), deeper);
+}
+
+/**
+ * @brief A folder the shown model lists while reload() builds is listed in
+ *        the fresh model too: the build took its list of folders before, so
+ *        a search after the swap judged it by its name alone.
+ */
+void tst_storetree::aFolderListedDuringABuildIsInTheFreshModel() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/during/inside")));
+  makeEntry(QStringLiteral("during/inside/needle.gpg"));
+  const QString inside = m_store + QStringLiteral("/during/inside");
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  view.expand(waitFor(tree, m_store + QStringLiteral("/during")));
+  QVERIFY(waitFor(tree, inside).isValid());
+  QTest::qWait(500);
+  QVERIFY(!tree.m_watcher.directories().contains(inside));
+
+  QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  QVERIFY(tree.m_fresh != nullptr);
+  // The shown model reports the listing while the build runs.
+  emit before->directoryLoaded(inside);
+  // A search before the swap: the folder is not expanded, and once hidden
+  // the next key's expandAll() cannot reach it.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("needle")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+
+  view.expandAll();
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("needl")));
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      tree.indexFor(inside + QStringLiteral("/needle.gpg")).isValid(),
+      "during/inside/needle is found", 3000);
+}
+
+/**
+ * @brief A current folder the swap came too early for (the deadline, before
+ *        its listing) is reported lost, then made current again once it is
+ *        listed; the search is applied again then, so it shows.
+ */
+void tst_storetree::aCurrentFolderNotListedAtTheSwapComesBack() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/late")));
+  makeEntry(QStringLiteral("late/pick.gpg"));
+  const QString late = m_store + QStringLiteral("/late");
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  view.expand(waitFor(tree, late));
+  QVERIFY(waitFor(tree, late + QStringLiteral("/pick.gpg")).isValid());
+  // The folder shows only through its entry.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("pick")));
+  view.setCurrentIndex(waitFor(tree, late));
+  QTest::qWait(500);
+
+  QSignalSpy lost(&tree, &StoreTree::currentEntryLost);
+  tree.m_freshDeadline.setInterval(0);
+  const QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QCOMPARE(lost.count(), 1);
+  QTRY_COMPARE_WITH_TIMEOUT(tree.currentDir(false), late + QDir::separator(),
+                            5000);
+  QVERIFY(tree.indexFor(late + QStringLiteral("/pick.gpg")).isValid());
 }
 
 QTEST_MAIN(tst_storetree)
