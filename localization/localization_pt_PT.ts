@@ -1607,7 +1607,7 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2063"/>
-        <location filename="../src/realpass.cpp" line="1335"/>
+        <location filename="../src/realpass.cpp" line="1336"/>
         <source>Re-encryption failed</source>
         <translation>Falha na recifragem</translation>
     </message>
@@ -4176,12 +4176,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation type="unfinished">Não será feito push: uma recifragem anterior neste repositório não terminou</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="547"/>
+        <location filename="../src/realpass.cpp" line="548"/>
         <source>Checking the recipient lists under %1…</source>
         <translation type="unfinished">A verificar as listas de destinatários em %1…</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="506"/>
+        <location filename="../src/realpass.cpp" line="507"/>
         <source>Cannot check the recipient lists</source>
         <translation type="unfinished">Não é possível verificar as listas de destinatários</translation>
     </message>
@@ -4196,25 +4196,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="208"/>
+        <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
+        <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="224"/>
+        <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
+        <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4229,25 +4229,24 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="331"/>
+        <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <extracomment>%1 is a name in the password store, line breaks shown as 
- and <byte value="xd"/>.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="332"/>
+        <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
+        <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="509"/>
+        <location filename="../src/realpass.cpp" line="510"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
         <translation type="unfinished">%1 contém um ficheiro ou pasta cujo nome não é UTF-8 válido. O QtPass não consegue ver o que está por trás desse nome, enquanto o pass o recifraria, pelo que nada foi alterado. Mude-lhe o nome e tente novamente.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/realpass.cpp" line="751"/>
+        <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -4255,7 +4254,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         </translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="782"/>
+        <location filename="../src/realpass.cpp" line="783"/>
         <source>The folder holds changes Git has not recorded, and pass would commit and push them along with this one:
 
 %1
@@ -4264,47 +4263,47 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="816"/>
+        <location filename="../src/realpass.cpp" line="817"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="827"/>
+        <location filename="../src/realpass.cpp" line="828"/>
         <source>Changes Git has not recorded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="844"/>
+        <location filename="../src/realpass.cpp" line="845"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Guardado, mas sem commit</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="845"/>
+        <location filename="../src/realpass.cpp" line="846"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="880"/>
+        <location filename="../src/realpass.cpp" line="881"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="884"/>
+        <location filename="../src/realpass.cpp" line="885"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="889"/>
-        <location filename="../src/realpass.cpp" line="1556"/>
+        <location filename="../src/realpass.cpp" line="890"/>
+        <location filename="../src/realpass.cpp" line="1557"/>
         <source>Not copied</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="968"/>
+        <location filename="../src/realpass.cpp" line="969"/>
         <source>Git ignores these files only where they are now, and pass would commit and push them where they land:
 
 %1
@@ -4313,33 +4312,33 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="973"/>
+        <location filename="../src/realpass.cpp" line="974"/>
         <source>Ignored files would be committed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1149"/>
+        <location filename="../src/realpass.cpp" line="1150"/>
         <source>Could not remove the link %1.</source>
         <translation>Não foi possível remover a ligação %1.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1150"/>
+        <location filename="../src/realpass.cpp" line="1151"/>
         <source>Delete failed</source>
         <translation>Falha ao remover</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1200"/>
+        <location filename="../src/realpass.cpp" line="1201"/>
         <source>The link %1 was removed, but git could not record it: %2</source>
         <translation type="unfinished">A ligação %1 foi removida, mas o git não conseguiu registá-la: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1202"/>
-        <location filename="../src/realpass.cpp" line="1362"/>
+        <location filename="../src/realpass.cpp" line="1203"/>
+        <location filename="../src/realpass.cpp" line="1363"/>
         <source>Delete incomplete</source>
         <translation type="unfinished">Eliminação incompleta</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1321"/>
+        <location filename="../src/realpass.cpp" line="1322"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
         <translation type="unfinished">Os destinatários foram alterados, mas não foi possível recifrar algumas entradas para eles: essas continuam cifradas para os destinatários anteriores, que ainda as podem ler. Com o Git, a alteração é registada num commit local e não é enviada (push): o QtPass não faz push deste repositório automaticamente até uma recifragem ser bem-sucedida, e um push feito manualmente envia-a.</translation>
     </message>
@@ -4348,22 +4347,22 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
         <translation type="obsolete">Os destinatários foram alterados, mas não foi possível recifrar algumas entradas para eles: essas continuam cifradas para os destinatários anteriores, que ainda as podem ler. Com o Git, a alteração foi registada num commit local e não foi enviada (push) agora; o próximo push irá enviá-la.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1359"/>
+        <location filename="../src/realpass.cpp" line="1360"/>
         <source>The link %1 was removed and git no longer tracks it, but the commit failed: %2</source>
         <translation type="unfinished">A ligação %1 foi removida e o git já não a acompanha, mas o commit falhou: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1552"/>
+        <location filename="../src/realpass.cpp" line="1553"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1556"/>
+        <location filename="../src/realpass.cpp" line="1557"/>
         <source>Not moved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1617"/>
+        <location filename="../src/realpass.cpp" line="1618"/>
         <source>Search needs the GPG executable to be configured.</source>
         <translation>A pesquisa requer que o executável do GPG esteja configurado.</translation>
     </message>
