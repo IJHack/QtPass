@@ -141,7 +141,7 @@ Signals</h2></td></tr>
 <tr class="memitem:a81c25204e753e2bfd4baf4122282246d" id="r_a81c25204e753e2bfd4baf4122282246d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a81c25204e753e2bfd4baf4122282246d">directoryLoaded</a> (const QString &amp;path)</td></tr>
 <tr class="memdesc:a81c25204e753e2bfd4baf4122282246d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The file system model the view shows finished listing a folder; also once for the store root after <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> swapped models.  <br /></td></tr>
 <tr class="memitem:ad9e7bd3f2ed64547882cbec40acd4420" id="r_ad9e7bd3f2ed64547882cbec40acd4420"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad9e7bd3f2ed64547882cbec40acd4420">currentEntryLost</a> (const QString &amp;path)</td></tr>
-<tr class="memdesc:ad9e7bd3f2ed64547882cbec40acd4420"><td class="mdescLeft">&#160;</td><td class="mdescRight">After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again once it shows.  <br /></td></tr>
+<tr class="memdesc:ad9e7bd3f2ed64547882cbec40acd4420"><td class="mdescLeft">&#160;</td><td class="mdescRight">After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again if it shows once the listings still under way at the swap are in.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -189,7 +189,7 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a108f2dc2ddfff8c0010640c253707680" id="r_a108f2dc2ddfff8c0010640c253707680"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a108f2dc2ddfff8c0010640c253707680">shownListed</a> (const QString &amp;path)</td></tr>
 <tr class="memdesc:a108f2dc2ddfff8c0010640c253707680"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shown model listed <code class="param">path:</code> watch it, list it in a model being built too, and filter again once the listings a swap did not wait for are done.  <br /></td></tr>
 <tr class="memitem:a8e6aa32dc18334b18fcf796e2615c1d8" id="r_a8e6aa32dc18334b18fcf796e2615c1d8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8e6aa32dc18334b18fcf796e2615c1d8">restoreCurrent</a> ()</td></tr>
-<tr class="memdesc:a8e6aa32dc18334b18fcf796e2615c1d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the entry a swap could not show current again, once it shows; an entry made current meanwhile, even one deselected since, ends the wait.  <br /></td></tr>
+<tr class="memdesc:a8e6aa32dc18334b18fcf796e2615c1d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make the entry a swap could not show current again, once it shows. The wait ends when the listings the swap did not wait for are in, or when another entry is made current, even one deselected since.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -316,7 +316,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Folder path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00294">294</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00304">304</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -355,7 +355,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again once it shows. </p>
+<p>After a <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> the current entry or folder could not be shown again: it was removed or renamed, or its folder was not listed yet. Nothing is current then, so <a class="el" href="#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index.">currentDir()</a> gives the store root, and a menu opened on that entry must not act on the root instead. One that still exists is made current again if it shows once the listings still under way at the swap are in. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">path</td><td>Absolute path the current entry had. </td></tr>
@@ -409,7 +409,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Entry name or path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00312">312</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00322">322</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -445,7 +445,7 @@ Friends</h2></td></tr>
 <p>The view's current index. </p>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index, possibly invalid. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00329">329</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00339">339</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 
 </div>
 </div>
@@ -525,7 +525,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Folder path ending in the native separator (see forPass). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00278">278</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00288">288</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -572,7 +572,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Entry name or path, empty when <code class="param">index</code> is not a file. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00298">298</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00308">308</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -620,7 +620,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>QFileInfo of the underlying path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00316">316</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00326">326</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -696,7 +696,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00320">320</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00330">330</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary">
 </div>
@@ -799,7 +799,7 @@ Friends</h2></td></tr>
 
 <p>List the store again in a fresh file system model and swap it in once the store root and every folder listed before (expanded or not, so a search still sees inside it) are listed again, keeping the expanded folders, the current entry and the scroll position. Runs by itself a moment after a listed folder changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00132">132</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00138">138</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
@@ -832,9 +832,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Make the entry a swap could not show current again, once it shows; an entry made current meanwhile, even one deselected since, ends the wait. </p>
+<p>Make the entry a swap could not show current again, once it shows. The wait ends when the listings the swap did not wait for are in, or when another entry is made current, even one deselected since. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00113">113</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00119">119</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -876,7 +876,7 @@ Friends</h2></td></tr>
 <p>The proxy's root index for the current store. </p>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index of the store root. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00325">325</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00335">335</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -909,7 +909,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00271">271</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00281">281</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
@@ -948,7 +948,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00269">269</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00279">279</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
 </div>
@@ -987,7 +987,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00237">237</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00247">247</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-27-summary" class="dynsummary">
 </div>
@@ -1138,7 +1138,7 @@ Friends</h2></td></tr>
 
 <p>Swap in the model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> built, restoring the view. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00163">163</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8cpp_source.html#l00169">169</a> of file <a class="el" href="storetree_8cpp_source.html">storetree.cpp</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
@@ -1277,7 +1277,7 @@ Friends</h2></td></tr>
 
 <p>The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> is building, until it is swapped in. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00228">228</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00229">229</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1303,7 +1303,7 @@ Friends</h2></td></tr>
 
 <p>Ends the wait for m_fresh: it is swapped in as it is. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00238">238</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00239">239</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1329,7 +1329,7 @@ Friends</h2></td></tr>
 
 <p>Folders m_fresh still has to list before the swap. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00230">230</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00231">231</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1355,7 +1355,7 @@ Friends</h2></td></tr>
 
 <p>Source model over the store directory, filtered to <span class="tt">*.gpg</span>; replaced by <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a> and <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00221">221</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00222">222</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1381,7 +1381,7 @@ Friends</h2></td></tr>
 
 <p>Proxy the view shows: hides <span class="tt">.git</span>, strips <span class="tt">.gpg</span>, applies the search filter and handles drag and drop. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00250">250</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00251">251</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1407,7 +1407,7 @@ Friends</h2></td></tr>
 
 <p>A <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> came while m_fresh was built: run one after it. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00236">236</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00237">237</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1433,7 +1433,7 @@ Friends</h2></td></tr>
 
 <p>Waits for the watched folders to be quiet, then <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00245">245</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00246">246</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1459,7 +1459,7 @@ Friends</h2></td></tr>
 
 <p>The current entry a swap could not show yet. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00234">234</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00235">235</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1485,7 +1485,7 @@ Friends</h2></td></tr>
 
 <p>The model <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> replaced, kept until the next one: a caller still holding it reads stale rows instead of freed memory. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00226">226</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00227">227</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1511,7 +1511,7 @@ Friends</h2></td></tr>
 
 <p>Folders still being listed when m_fresh was swapped in. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00232">232</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00233">233</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1537,7 +1537,7 @@ Friends</h2></td></tr>
 
 <p>Absolute store directory last passed to <a class="el" href="#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt...">setStore()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00252">252</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00253">253</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1563,7 +1563,7 @@ Friends</h2></td></tr>
 
 <p>The tree view this object drives; owned by the main window. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00216">216</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00217">217</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>
@@ -1589,7 +1589,7 @@ Friends</h2></td></tr>
 
 <p>The folders the shown model has listed; <a class="el" href="#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder...">reload()</a> lists all of them again. </p>
 
-<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00243">243</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storetree_8h_source.html#l00244">244</a> of file <a class="el" href="storetree_8h_source.html">storetree.h</a>.</p>
 
 </div>
 </div>

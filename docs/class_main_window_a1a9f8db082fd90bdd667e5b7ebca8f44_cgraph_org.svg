@@ -2174,7 +2174,7 @@
 <!-- Node95 -->
 <g id="Node000095" class="node">
 <title>Node95</title>
-<g id="a_Node000095"><a xlink:href="class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" target="_top" xlink:title="Make the entry a swap could not show current again, once it shows; an entry made current meanwhile,...">
+<g id="a_Node000095"><a xlink:href="class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" target="_top" xlink:title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th...">
 <polygon fill="white" stroke="#666666" points="1898.12,-1444.75 1759.88,-1444.75 1759.88,-1424 1898.12,-1424 1898.12,-1444.75"/>
 <text xml:space="preserve" text-anchor="middle" x="1829" y="-1431.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::restoreCurrent</text>
 </a>

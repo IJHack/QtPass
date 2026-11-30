@@ -1,5 +1,5 @@
 <map id="StoreTree::restoreCurrent" name="StoreTree::restoreCurrent">
-<area shape="rect" id="Node000001" title="Make the entry a swap could not show current again, once it shows; an entry made current meanwhile,..." alt="" coords="2918,220,3103,247"/>
+<area shape="rect" id="Node000001" title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th..." alt="" coords="2918,220,3103,247"/>
 <area shape="rect" id="Node000002" href="$class_store_tree.html#ad9e7bd3f2ed64547882cbec40acd4420" title="After a reload() the current entry or folder could not be shown again: it was removed or renamed,..." alt="" coords="2454,245,2651,272"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2901,239,2651,256,2651,251,2906,239"/>
 <area shape="rect" id="Node000006" href="$class_store_tree.html#a257949e8588be4692744e1a98630cc04" title="Swap in the model reload() built, restoring the view." alt="" coords="2234,194,2406,222"/>
