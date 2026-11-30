@@ -899,6 +899,40 @@ private:
    * @param result Outcome produced by reencryptFiles().
    */
   void finishReencrypt(const ReencryptResult &result);
+  /**
+   * @brief Tell the user which entries a run could not re-encrypt, the
+   * first few by name.
+   * @param failed The entries that failed; nothing is shown when empty.
+   */
+  void reportFailedEntries(const QStringList &failed);
+  /**
+   * @brief Bring the record of entries a removed recipient still reads up
+   * to date with a run, and hold the automatic push for the run's folder
+   * when the change is not done there, or release it after a full, clean
+   * run.
+   * @param result The run's outcome.
+   * @param agreedRun Whether the run took only entries the user agreed to,
+   *        which settles those, not the folder's other holds.
+   * @return Whether an entry in the run's folder is still read by someone
+   *         the change removed.
+   */
+  auto settleAutoPushHold(const ReencryptResult &result, bool agreedRun)
+      -> bool;
+  /**
+   * @brief The status line for a run, and the push after it when one is
+   * due and nothing holds it.
+   * @param result The run's outcome.
+   * @param stillRead Whether a removed recipient still reads an entry in
+   *        the run's folder (settleAutoPushHold()).
+   */
+  void reportReencryptOutcome(const ReencryptResult &result, bool stillRead);
+  /**
+   * @brief Keep what the run named in unexpectedRecipients(), with the
+   * bytes and readers it was named for: reencryptAlso() takes the user's
+   * yes from there.
+   * @param result The run's outcome.
+   */
+  void rememberUnexpected(const ReencryptResult &result);
 
   /**
    * @brief A `.gpg-id` Init() wrote but could not commit.

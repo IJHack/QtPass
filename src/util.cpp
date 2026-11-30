@@ -187,17 +187,14 @@ auto openFollowedRegularFile(const QString &path, QFile &file) -> bool {
   }
   return true;
 }
-} // namespace
-#endif
 
-auto Util::repositoryPassClimbsTo(const QString &store) -> QString {
-#ifdef Q_OS_WIN
-  Q_UNUSED(store);
-  return {};
-#else
-  if (!store.contains(QLatin1Char(':'))) {
-    return {};
-  }
+/**
+ * @brief Where git starts its walk for @p store: the real path of its
+ * nearest existing folder, with the part that does not exist yet appended.
+ * @param store The store as pass gets it (`PASSWORD_STORE_DIR`).
+ * @return The path, or empty when no part of it exists.
+ */
+auto gitWalkStart(const QString &store) -> QString {
   // git walks up from the real folder, so the real path is the one to walk,
   // and for a store that does not exist yet the one it will have: its
   // nearest existing folder resolved, the rest appended. By the raw string:
@@ -222,10 +219,18 @@ auto Util::repositoryPassClimbsTo(const QString &store) -> QString {
     path = slash == 0 ? QStringLiteral("/") : path.left(slash);
   }
   const QString real = QFileInfo(path).canonicalFilePath();
-  QString start = real.isEmpty() ? QDir::cleanPath(path) : real;
-  if (!rest.isEmpty()) {
-    start = QDir::cleanPath(start + u'/' + rest);
-  }
+  const QString start = real.isEmpty() ? QDir::cleanPath(path) : real;
+  return rest.isEmpty() ? start : QDir::cleanPath(start + u'/' + rest);
+}
+
+/**
+ * @brief The ceiling git stops below when pass runs it for @p store
+ * (`GIT_CEILING_DIRECTORIES=$PREFIX/..`), as git reads that list.
+ * @param store The store as pass gets it.
+ * @param start Where git starts its walk (gitWalkStart()).
+ * @return The longest entry @p start lies under, or empty for none.
+ */
+auto passCeilingFor(const QString &store, const QString &start) -> QString {
   // The pieces of pass's ceiling as git takes them (setup.c,
   // canonicalize_ceiling_entry): relative ones are dropped, the rest
   // resolved, one that cannot be resolved is dropped; after an empty piece
@@ -252,64 +257,98 @@ auto Util::repositoryPassClimbsTo(const QString &store) -> QString {
       ceiling = entry;
     }
   }
-  // What git takes for a repository (setup.c, is_git_directory()): HEAD
-  // naming a ref or an object, objects/ and refs/. An empty or broken .git
-  // is passed by, as git passes it by.
-  const auto isGitDirectory = [](const QString &candidate) {
-    const QDir dir(candidate);
-    if (!QFileInfo(dir.filePath(QStringLiteral("objects"))).isDir() ||
-        !QFileInfo(dir.filePath(QStringLiteral("refs"))).isDir()) {
-      return false;
-    }
-    // As git (setup.c, validate_headref()): a HEAD that is a link counts
-    // when the link text starts with "refs/", without reading what it
-    // names, and not otherwise. Anything else is read only when it is a
-    // regular file, without waiting: a HEAD that is a FIFO (a pushed commit
-    // can carry a link to one, or to a device) blocked the open and the
-    // read on the GUI thread when Settings opened.
-    const QString headPath = dir.filePath(QStringLiteral("HEAD"));
-    if (const QFileInfo headInfo(headPath); headInfo.isSymLink()) {
-      // The link text as stored (Qt 6.6), not the path it resolves to.
-      return headInfo.readSymLink().startsWith(QLatin1String("refs/"));
-    }
-    QFile head;
-    if (!openFollowedRegularFile(headPath, head)) {
-      return false;
-    }
-    static const QRegularExpression valid(
-        QStringLiteral("^(?:ref: refs/|[0-9a-f]{40}\\s*$|[0-9a-f]{64}\\s*$)"));
-    return valid.match(QString::fromUtf8(head.read(256))).hasMatch();
-  };
-  // At each folder, as git: a .git folder that is a repository, or a .git
-  // file naming one ("gitdir: ..."), is the repository. Any other .git file
-  // stops git with an error, and pass then commits nothing; a .git folder
-  // that is no repository is passed by.
-  enum class Found { Nothing, Repository, Refused };
-  const auto repositoryAt = [&isGitDirectory](const QString &dir) {
-    const QString dotGit = QDir(dir).filePath(QStringLiteral(".git"));
-    const QFileInfo info(dotGit);
-    if (info.isDir()) {
-      return isGitDirectory(dotGit) ? Found::Repository : Found::Nothing;
-    }
-    if (!info.exists()) {
-      return Found::Nothing;
-    }
-    // The same for a .git file (or a link to one): a FIFO there blocked in
-    // open().
-    QFile file;
-    if (!openFollowedRegularFile(dotGit, file)) {
-      return Found::Refused;
-    }
-    const QString line = QString::fromUtf8(file.readLine(4096)).trimmed();
-    if (!line.startsWith(QLatin1String("gitdir: "))) {
-      return Found::Refused;
-    }
-    const QString target = line.mid(8);
-    return isGitDirectory(target.startsWith(u'/') ? target
-                                                  : QDir(dir).filePath(target))
-               ? Found::Repository
-               : Found::Refused;
-  };
+  return ceiling;
+}
+
+/**
+ * @brief Whether git takes @p candidate for a repository (setup.c,
+ * is_git_directory()): HEAD naming a ref or an object, objects/ and refs/.
+ * An empty or broken .git is passed by, as git passes it by.
+ * @param candidate The folder.
+ * @return Whether it is a repository to git.
+ */
+auto isGitDirectory(const QString &candidate) -> bool {
+  const QDir dir(candidate);
+  if (!QFileInfo(dir.filePath(QStringLiteral("objects"))).isDir() ||
+      !QFileInfo(dir.filePath(QStringLiteral("refs"))).isDir()) {
+    return false;
+  }
+  // As git (setup.c, validate_headref()): a HEAD that is a link counts
+  // when the link text starts with "refs/", without reading what it
+  // names, and not otherwise. Anything else is read only when it is a
+  // regular file, without waiting: a HEAD that is a FIFO (a pushed commit
+  // can carry a link to one, or to a device) blocked the open and the
+  // read on the GUI thread when Settings opened.
+  const QString headPath = dir.filePath(QStringLiteral("HEAD"));
+  if (const QFileInfo headInfo(headPath); headInfo.isSymLink()) {
+    // The link text as stored (Qt 6.6), not the path it resolves to.
+    return headInfo.readSymLink().startsWith(QLatin1String("refs/"));
+  }
+  QFile head;
+  if (!openFollowedRegularFile(headPath, head)) {
+    return false;
+  }
+  static const QRegularExpression valid(
+      QStringLiteral("^(?:ref: refs/|[0-9a-f]{40}\\s*$|[0-9a-f]{64}\\s*$)"));
+  return valid.match(QString::fromUtf8(head.read(256))).hasMatch();
+}
+
+/// What git finds at one folder of its walk.
+enum class Found {
+  Nothing,    ///< No repository: git goes on up.
+  Repository, ///< A repository: git stops and uses it.
+  Refused     ///< A .git git cannot use: git stops with an error.
+};
+
+/**
+ * @brief What git finds at @p dir: a .git folder that is a repository,
+ * or a .git file naming one (`gitdir: ...`), is the repository. Any other
+ * .git file stops git with an error, and pass then commits nothing; a .git
+ * folder that is no repository is passed by.
+ * @param dir The folder.
+ * @return What git does there.
+ */
+auto repositoryAt(const QString &dir) -> Found {
+  const QString dotGit = QDir(dir).filePath(QStringLiteral(".git"));
+  const QFileInfo info(dotGit);
+  if (info.isDir()) {
+    return isGitDirectory(dotGit) ? Found::Repository : Found::Nothing;
+  }
+  if (!info.exists()) {
+    return Found::Nothing;
+  }
+  // The same for a .git file (or a link to one): a FIFO there blocked in
+  // open().
+  QFile file;
+  if (!openFollowedRegularFile(dotGit, file)) {
+    return Found::Refused;
+  }
+  const QString line = QString::fromUtf8(file.readLine(4096)).trimmed();
+  if (!line.startsWith(QLatin1String("gitdir: "))) {
+    return Found::Refused;
+  }
+  const QString target = line.mid(8);
+  return isGitDirectory(target.startsWith(u'/') ? target
+                                                : QDir(dir).filePath(target))
+             ? Found::Repository
+             : Found::Refused;
+}
+} // namespace
+#endif
+
+auto Util::repositoryPassClimbsTo(const QString &store) -> QString {
+#ifdef Q_OS_WIN
+  Q_UNUSED(store);
+  return {};
+#else
+  if (!store.contains(QLatin1Char(':'))) {
+    return {};
+  }
+  const QString start = gitWalkStart(store);
+  if (start.isEmpty()) {
+    return {};
+  }
+  const QString ceiling = passCeilingFor(store, start);
   // The store's own repository comes first; only without one does git look
   // further up, and never into the ceiling. By name from here: the real
   // path holds no link or "..".
