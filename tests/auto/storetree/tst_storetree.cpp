@@ -5,6 +5,7 @@
 #include <QFileSystemModel>
 #include <QHeaderView>
 #include <QRegularExpression>
+#include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTreeView>
 #include <QtTest>
@@ -30,6 +31,16 @@ private slots:
   void searchNeverMatchesAnEarlierStore();
   void aStoreReachedThroughALinkStillLists();
   void aLinkInsideTheStoreIsListedButNeverEntered();
+  void theTreeFollowsChangesWithoutQtWatchingThem();
+  void aBurstOfChangesIsOneReload();
+  void aReloadAskedForDuringOneRunsAfterIt();
+  void aFolderCollapsedDuringAReloadStaysWatched();
+  void aStoreShownAgainIsListedAfresh();
+  void aSearchWidenedAfterAReloadStillFindsEveryFolder();
+  void aCurrentFolderThatIsGoneIsReported();
+  void aFolderListedDuringABuildIsInTheFreshModel();
+  void aCurrentFolderNotListedAtTheSwapComesBack();
+  void aPickAfterTheSwapEndsTheRestore();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -305,6 +316,335 @@ void tst_storetree::aLinkInsideTheStoreIsListedButNeverEntered() {
   QVERIFY2(listed.contains(m_store + QStringLiteral("/folder/inner.gpg")),
            qPrintable(listed.join(", ")));
 #endif
+}
+
+/**
+ * @brief The file system model does not watch the store: Qt finds each
+ *        changed row of a watched folder by a linear search, so a pulled
+ *        commit rewriting N entries of one folder froze the window for N²
+ *        comparisons (scan finding ANT-2026-OJ33F28Z). StoreTree watches the
+ *        listed folders itself and lists the store again: an added and a
+ *        removed entry show, and the expanded folder and the current entry
+ *        stay.
+ */
+void tst_storetree::theTreeFollowsChangesWithoutQtWatchingThem() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(tree.fileSystem().testOption(QFileSystemModel::DontWatchForChanges));
+  const QModelIndex folder = waitFor(tree, m_store + QStringLiteral("/folder"));
+  view.expand(folder);
+  const QString inner = m_store + QStringLiteral("/folder/inner.gpg");
+  view.setCurrentIndex(waitFor(tree, inner));
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/added.gpg"));
+  QVERIFY(QFile::remove(m_store + QStringLiteral("/top.gpg")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QVERIFY(tree.fileSystem().testOption(QFileSystemModel::DontWatchForChanges));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/added.gpg")).isValid());
+  QVERIFY2(!tree.indexFor(m_store + QStringLiteral("/top.gpg")).isValid(),
+           "a removed entry is gone");
+  const QModelIndex folderNow =
+      tree.indexFor(m_store + QStringLiteral("/folder"));
+  QVERIFY(folderNow.isValid());
+  QVERIFY2(view.isExpanded(folderNow), "the expanded folder stays expanded");
+  QCOMPARE(tree.fileFor(view.currentIndex(), false), inner);
+  QCOMPARE(view.rootIndex(), tree.rootIndex());
+  QVERIFY(view.isColumnHidden(1) && view.isColumnHidden(2) &&
+          view.isColumnHidden(3));
+}
+
+/**
+ * @brief A burst of changes, as a pull that rewrites many entries, ends in
+ *        one listing of the store, not one per change.
+ */
+void tst_storetree::aBurstOfChangesIsOneReload() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  const int n = 2000;
+  const QString prefix(120, QLatin1Char('x'));
+  for (int i = 0; i < n; ++i) {
+    makeEntry(QStringLiteral("%1%2.gpg").arg(prefix).arg(i));
+  }
+  QVERIFY(waitFor(tree,
+                  m_store + QStringLiteral("/%1%2.gpg").arg(prefix).arg(n - 1))
+              .isValid());
+  QTest::qWait(1000);
+  QSignalSpy loaded(&tree, &StoreTree::directoryLoaded);
+  const QFileSystemModel *before = &tree.fileSystem();
+  // As git does: every entry replaced by a new file.
+  for (int i = 0; i < n; ++i) {
+    const QString path =
+        QDir(m_store).filePath(QStringLiteral("%1%2.gpg").arg(prefix).arg(i));
+    QFile f(path + QStringLiteral(".new"));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("y");
+    f.close();
+    QVERIFY(QFile::remove(path));
+    QVERIFY(QFile::rename(path + QStringLiteral(".new"), path));
+    // Spread over a second, as a pull writes: the window keeps running.
+    if (i % 200 == 199) {
+      QTest::qWait(100);
+    }
+  }
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QTest::qWait(1500);
+  int swaps = 0;
+  for (const QList<QVariant> &args : std::as_const(loaded)) {
+    swaps += args.at(0).toString() == m_store ? 1 : 0;
+  }
+  QVERIFY2(swaps >= 1 && swaps <= 2, qPrintable(QString::number(swaps)));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/%1%2.gpg").arg(prefix).arg(0))
+          .isValid());
+}
+
+/**
+ * @brief A reload() asked for while one is being built runs after it: what
+ *        changed meanwhile may be missing from the first.
+ */
+void tst_storetree::aReloadAskedForDuringOneRunsAfterIt() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  QTest::qWait(500);
+  const QFileSystemModel *first = &tree.fileSystem();
+  tree.reload();
+  tree.reload();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != first, 10000);
+  const QFileSystemModel *second = &tree.fileSystem();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != second, 10000);
+}
+
+/**
+ * @brief A folder the new model listed but that was collapsed by the swap
+ *        is still watched: expanded later, the model does not list it again.
+ */
+void tst_storetree::aFolderCollapsedDuringAReloadStaysWatched() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/inner.gpg")).isValid());
+  QTest::qWait(500);
+  const QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  view.collapse(tree.indexFor(m_store + QStringLiteral("/folder")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  view.expand(tree.indexFor(m_store + QStringLiteral("/folder")));
+  // The entry must come by a reload, not by a listing still under way.
+  QTest::qWait(500);
+  const QFileSystemModel *listed = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/later.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/later.gpg")).isValid());
+}
+
+/**
+ * @brief A store shown again after another is listed afresh: a model that
+ *        listed it before kept its folders as they were, unwatched while
+ *        the other store was shown.
+ */
+void tst_storetree::aStoreShownAgainIsListedAfresh() {
+  const QString other = QDir(m_dir.path()).filePath(QStringLiteral("other"));
+  QVERIFY(QDir().mkpath(other));
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/inner.gpg")).isValid());
+  tree.setStore(other);
+  QTest::qWait(300);
+  makeEntry(QStringLiteral("folder/meanwhile.gpg"));
+  QTest::qWait(500);
+  tree.setStore(m_store);
+  view.expand(waitFor(tree, m_store + QStringLiteral("/folder")));
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/folder/meanwhile.gpg"))
+              .isValid());
+  // The entry must come by a reload, not by a listing still under way.
+  QTest::qWait(500);
+  const QFileSystemModel *listed = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/back.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
+  QVERIFY(
+      waitFor(tree, m_store + QStringLiteral("/folder/back.gpg")).isValid());
+}
+
+/**
+ * @brief A search widened after a reload still finds entries in folders it
+ *        hid: the fresh model lists every folder the old one had, not only
+ *        the expanded ones, and keeps watching them for the next reload
+ *        (Henk's review of #2409). A folder never listed is judged by its
+ *        name alone, and a hidden one cannot be expanded.
+ */
+void tst_storetree::aSearchWidenedAfterAReloadStillFindsEveryFolder() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/other")));
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/work")));
+  makeEntry(QStringLiteral("other/banana.gpg"));
+  makeEntry(QStringLiteral("work/bank.gpg"));
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString other = m_store + QStringLiteral("/other");
+  const QString work = m_store + QStringLiteral("/work");
+  QVERIFY(waitFor(tree, other).isValid());
+  QVERIFY(waitFor(tree, work).isValid());
+  // A key typed, as MainWindow does it: expandAll(), then the filter.
+  view.expandAll();
+  QTRY_COMPARE(view.model()->rowCount(tree.indexFor(other)), 1);
+  QTRY_COMPARE(view.model()->rowCount(tree.indexFor(work)), 1);
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("bank")));
+  QVERIFY(!tree.indexFor(other).isValid());
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("work/saved.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  // A second save: the hidden folder must still be watched after the first
+  // swap, or this reload no longer lists it.
+  const QFileSystemModel *again = &tree.fileSystem();
+  makeEntry(QStringLiteral("work/saved-again.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != again, 10000);
+
+  // Backspace: the search widens to "ban".
+  view.expandAll();
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("ban")));
+  QVERIFY(tree.indexFor(work).isValid());
+  QTRY_VERIFY2_WITH_TIMEOUT(tree.indexFor(other).isValid(),
+                            "other/banana is found", 3000);
+}
+
+/**
+ * @brief A current folder removed on disk is reported after the reload, so
+ *        a menu opened on it closes instead of acting on the store root; a
+ *        current folder that is still there is not reported.
+ */
+void tst_storetree::aCurrentFolderThatIsGoneIsReported() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QString deeper = folder + QStringLiteral("/deeper");
+  view.expand(waitFor(tree, folder));
+  view.setCurrentIndex(waitFor(tree, deeper));
+  QSignalSpy gone(&tree, &StoreTree::currentEntryLost);
+  QTest::qWait(500);
+
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("folder/beside-deeper.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QCOMPARE(gone.count(), 0);
+  QCOMPARE(tree.currentDir(false), deeper + QDir::separator());
+
+  const QFileSystemModel *listed = &tree.fileSystem();
+  QVERIFY(QDir(deeper).removeRecursively());
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
+  QCOMPARE(gone.count(), 1);
+  QCOMPARE(gone.first().at(0).toString(), deeper);
+}
+
+/**
+ * @brief A folder the shown model lists while reload() builds is listed in
+ *        the fresh model too: the build took its list of folders before, so
+ *        a search after the swap judged it by its name alone.
+ */
+void tst_storetree::aFolderListedDuringABuildIsInTheFreshModel() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/during/inside")));
+  makeEntry(QStringLiteral("during/inside/needle.gpg"));
+  const QString inside = m_store + QStringLiteral("/during/inside");
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  view.expand(waitFor(tree, m_store + QStringLiteral("/during")));
+  QVERIFY(waitFor(tree, inside).isValid());
+  QTest::qWait(500);
+  QVERIFY(!tree.m_watcher.directories().contains(inside));
+
+  QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  QVERIFY(tree.m_fresh != nullptr);
+  // The shown model reports the listing while the build runs.
+  emit before->directoryLoaded(inside);
+  // A search before the swap: the folder is not expanded, and once hidden
+  // the next key's expandAll() cannot reach it.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("needle")));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+
+  view.expandAll();
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("needl")));
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      tree.indexFor(inside + QStringLiteral("/needle.gpg")).isValid(),
+      "during/inside/needle is found", 3000);
+}
+
+/**
+ * @brief A current folder the swap came too early for (the deadline, before
+ *        its listing) is reported lost, then made current again once it is
+ *        listed; the search is applied again then, so it shows.
+ */
+void tst_storetree::aCurrentFolderNotListedAtTheSwapComesBack() {
+  QVERIFY(QDir().mkpath(m_store + QStringLiteral("/late")));
+  makeEntry(QStringLiteral("late/pick.gpg"));
+  const QString late = m_store + QStringLiteral("/late");
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  view.expand(waitFor(tree, late));
+  QVERIFY(waitFor(tree, late + QStringLiteral("/pick.gpg")).isValid());
+  // The folder shows only through its entry.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("pick")));
+  view.setCurrentIndex(waitFor(tree, late));
+  QTest::qWait(500);
+
+  QSignalSpy lost(&tree, &StoreTree::currentEntryLost);
+  tree.m_freshDeadline.setInterval(0);
+  const QFileSystemModel *before = &tree.fileSystem();
+  tree.reload();
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QCOMPARE(lost.count(), 1);
+  QTRY_COMPARE_WITH_TIMEOUT(tree.currentDir(false), late + QDir::separator(),
+                            5000);
+  QVERIFY(tree.indexFor(late + QStringLiteral("/pick.gpg")).isValid());
+}
+
+/**
+ * @brief An entry picked while a restore waits ends it: a later listing
+ *        must not make the lost folder current again, also not after that
+ *        pick was cleared again (a deselect).
+ */
+void tst_storetree::aPickAfterTheSwapEndsTheRestore() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QModelIndex top = waitFor(tree, m_store + QStringLiteral("/top.gpg"));
+  QVERIFY(waitFor(tree, folder).isValid());
+  view.setCurrentIndex(QModelIndex());
+  // As a swap leaves it when the current folder was not listed yet.
+  tree.m_restoreCurrent = folder;
+  view.setCurrentIndex(top);
+  view.setCurrentIndex(QModelIndex());
+  // A listing, or a key in the search, tries the restore.
+  tree.setFilter(QRegularExpression());
+  QVERIFY2(!view.currentIndex().isValid(), "the deselect stays");
+  QVERIFY(tree.m_restoreCurrent.isEmpty());
+
+  // Without a pick the restore does run.
+  tree.m_restoreCurrent = folder;
+  tree.setFilter(QRegularExpression());
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
 }
 
 QTEST_MAIN(tst_storetree)

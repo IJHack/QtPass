@@ -167,6 +167,15 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- Pulling a commit that rewrites thousands of entries in one folder no
+  longer freezes the window. The tree let Qt watch every folder it listed,
+  and Qt finds each changed row by a linear search, so anyone who could push
+  to a shared store could freeze QtPass for everyone who pulled, for about
+  half a minute with 20000 entries and longer with more. QtPass now watches
+  the listed folders itself and, once they are quiet for a moment, lists the
+  store again, keeping the expanded folders, the selected entry and the
+  scroll position: under a second for the same 20000 entries (scan finding
+  ANT-2026-OJ33F28Z).
 - A gpg, Git or pass run that will not end can now be stopped. QtPass runs
   them one at a time and waited for each without limit, so a store entry
   crafted to keep gpg busy for minutes held up every later show, save and
