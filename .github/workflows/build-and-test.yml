@@ -222,7 +222,37 @@ jobs:
         # this makes it write to the standard streams, where the log can see it.
         env:
           QT_FORCE_STDERR_LOGGING: ${{ runner.os == 'Windows' && '1' || '' }}
-        run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }} check TESTARGS="--platform offscreen"
+        # Two loggers: the plain report on the console, as before, and a JUnit
+        # file per suite for the upload below.
+        run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }} check TESTARGS="--platform offscreen -o -,txt -o qtpass.junit.xml,junitxml"
+
+      # The upload below installs Codecov's test-results-parser with pip.
+      # "Install Qt" leaves a Python 3.15 first in PATH, which has no wheel
+      # of it yet: pip then builds it from source, fails, and the upload
+      # step reports success with nothing uploaded.
+      - name: A Python with a wheel of the Codecov parser
+        if: steps.need_build.outputs.run_build == 'true' && !cancelled()
+        # Informational, as the upload is: a Python that cannot be installed
+        # must not fail a job whose tests passed, nor skip the steps below.
+        continue-on-error: true
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Upload test results to Codecov
+        # Also after a failed make check: a test that fails on one platform
+        # only, or only now and then, is what Test Analytics is for.
+        if: steps.need_build.outputs.run_build == 'true' && !cancelled()
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: "tests/auto/*/qtpass.junit.xml"
+          report_type: test_results
+          flags: ${{ matrix.name }}-qt${{ matrix.qt }}
+          use_pypi: true
+          # Informational, as in documentation.yml: an upload that fails
+          # must not fail a job whose tests passed.
+          fail_ci_if_error: false
 
       - name: Clipboard tests on X11
         if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
