@@ -518,6 +518,8 @@ private Q_SLOTS:
   void contextMenuOnAPasswordOffersEditRenameDelete();
   void contextMenuOnAFolderOffersSharing();
   void aTreeMenuClosesWhenItsFolderIsGone();
+  void aTreeMenuActsOnTheEntryItWasOpenedOn();
+  void aTreeMenuDoesNothingOnceItsEntryIsGone();
   void shareMenuExportsThePublicKey();
   void shareMenuReencryptAsksFirst();
   void reencryptQuestionKeepsItsWarning();
@@ -5969,7 +5971,10 @@ void tst_mainwindow::contextMenuOnAFolderOffersSharing() {
  *        more, and Add password, Add folder, Users and Rename folder would
  *        act on the store root instead (Henk's review of #2409). It waits
  *        for that close rather than timing it: a slow runner may take
- *        seconds to list the store.
+ *        seconds to list the store. On macOS the file system model may
+ *        remove the row itself and make a neighbour current: then the menu
+ *        stays open, its actions refuse (see
+ *        aTreeMenuDoesNothingOnceItsEntryIsGone()), and the wait ends there.
  */
 void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   m_window->show();
@@ -5992,6 +5997,7 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   // open after 30 s is closed here, and that fails the test.
   QPointer<QMenu> menu;
   bool forced = false;
+  bool handedOn = false;
   QElapsedTimer open;
   QTimer poll;
   poll.setInterval(20);
@@ -6002,6 +6008,13 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
         open.start();
         QDir(folder).removeRecursively();
       }
+    } else if (const QModelIndex now = tree->currentIndex();
+               now.isValid() &&
+               m_window->m_tree->fileInfo(now).absoluteFilePath() != folder) {
+      // Another entry is current: nothing will close the menu, and its
+      // actions go by the folder it was opened on.
+      handedOn = true;
+      menu->close();
     } else if (open.elapsed() > 30000) {
       forced = true;
       menu->close();
@@ -6030,6 +6043,129 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   QVERIFY2(open.isValid(), "the menu opened");
   QVERIFY2(!forced,
            qPrintable(QStringLiteral("the menu closed by itself; ") + stalled));
+  if (handedOn) {
+    qInfo("another entry became current; the menu was left open");
+  }
+}
+
+namespace {
+/**
+ * Open the tree's context menu on the current entry and pick Delete from it
+ * after @p meanwhile ran with the menu open. Every question is answered No.
+ * Returns the texts of the message boxes seen, or a single "no menu" /
+ * "no Delete" when the menu or the action was not there.
+ */
+auto deleteFromMenuAfter(QTreeView *tree,
+                         const std::function<void()> &meanwhile)
+    -> QStringList {
+  const QPoint pos = tree->visualRect(tree->currentIndex()).center();
+  if (tree->indexAt(pos) != tree->currentIndex()) {
+    return {QStringLiteral("no menu")};
+  }
+  bool picked = false;
+  const ModalDriver::Handler answerNo = answerBox(QMessageBox::No);
+  ModalDriver driver([&](QWidget *w) {
+    auto *menu = qobject_cast<QMenu *>(w);
+    if (menu == nullptr) {
+      answerNo(w);
+      return;
+    }
+    meanwhile();
+    if (QAction *del = actionByText(menu, QStringLiteral("Delete"))) {
+      picked = true;
+      del->trigger();
+    }
+    menu->close();
+  });
+  emit tree->customContextMenuRequested(pos);
+  if (!picked) {
+    return {QStringLiteral("no Delete")};
+  }
+  return driver.boxTexts;
+}
+} // namespace
+
+/**
+ * @brief An action picked from a tree menu runs on the entry the menu was
+ *        opened on, also when another entry became current meanwhile. On
+ *        macOS the file system model hands the current index to a neighbour
+ *        when it removes a row itself, and Delete would remove that one.
+ */
+void tst_mainwindow::aTreeMenuActsOnTheEntryItWasOpenedOn() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-folder/inside")));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-neighbour")));
+  const QString folder =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-folder"));
+  const QString neighbour =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-neighbour.gpg"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(folder));
+  auto *tree = treeView();
+
+  const QStringList asked = deleteFromMenuAfter(
+      tree, [&]() { tree->setCurrentIndex(shownIndexFor(tree, neighbour)); });
+  QCOMPARE(asked.size(), 1);
+  QVERIFY2(asked.first().contains(QStringLiteral("menu-folder")),
+           qPrintable(asked.first()));
+  QVERIFY2(!asked.first().contains(QStringLiteral("menu-neighbour")),
+           qPrintable(asked.first()));
+  QVERIFY(QFileInfo::exists(folder));
+  QVERIFY(QFileInfo::exists(neighbour));
+}
+
+/**
+ * @brief An action picked from a tree menu does nothing when the entry the
+ *        menu was opened on is gone and another one is current: no question
+ *        about that other entry, and a line in the status bar.
+ */
+void tst_mainwindow::aTreeMenuDoesNothingOnceItsEntryIsGone() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-gone/inside")));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-stays")));
+  const QString folder =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-gone"));
+  const QString neighbour =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-stays.gpg"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(folder));
+  auto *tree = treeView();
+
+  bool removed = false;
+  const QStringList asked = deleteFromMenuAfter(tree, [&]() {
+    removed = QDir(folder).removeRecursively();
+    tree->setCurrentIndex(shownIndexFor(tree, neighbour));
+  });
+  QVERIFY(removed);
+  QVERIFY2(asked.isEmpty(), qPrintable(asked.join(QLatin1Char('|'))));
+  QVERIFY(QFileInfo::exists(neighbour));
+  QVERIFY2(m_window->statusBar()->currentMessage().contains(
+               QStringLiteral("no longer in the list")),
+           qPrintable(m_window->statusBar()->currentMessage()));
+
+  // The same while the tree still has the removed folder current: the
+  // reload that drops it comes later.
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-gone-current/inside")));
+  const QString stillCurrent =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-gone-current"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(stillCurrent));
+  m_window->statusBar()->clearMessage();
+  removed = false;
+  const QStringList askedAgain = deleteFromMenuAfter(
+      tree, [&]() { removed = QDir(stillCurrent).removeRecursively(); });
+  QVERIFY(removed);
+  QVERIFY2(askedAgain.isEmpty(), qPrintable(askedAgain.join(QLatin1Char('|'))));
+  QVERIFY2(m_window->statusBar()->currentMessage().contains(
+               QStringLiteral("no longer in the list")),
+           qPrintable(m_window->statusBar()->currentMessage()));
 }
 
 namespace {

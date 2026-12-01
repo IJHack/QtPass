@@ -65,7 +65,6 @@
 #include <QTreeWidget>
 #include <QUrl>
 #include <algorithm>
-#include <array>
 #include <utility>
 
 /**
@@ -1979,6 +1978,35 @@ void MainWindow::addShareMenu(QMenu &contextMenu, const AppSettings &s) {
   connect(shareHelp, &QAction::triggered, this, &MainWindow::showShareHelp);
 }
 
+auto MainWindow::backOnMenuEntry(const QString &openedOn) -> bool {
+  const QModelIndex current = ui->treeView->currentIndex();
+  if (openedOn.isEmpty()) {
+    // Opened beside the entries: for the store itself.
+    if (current.isValid()) {
+      ui->treeView->setCurrentIndex(QModelIndex());
+    }
+    return true;
+  }
+  // Gone, also while the tree still lists it: the reload comes later. A
+  // link that leads nowhere is still an entry.
+  const QFileInfo entry(openedOn);
+  const bool there = entry.exists() || entry.isSymLink();
+  if (there && current.isValid() &&
+      m_tree->fileInfo(current).absoluteFilePath() == openedOn) {
+    return true;
+  }
+  // Asked only about a path that exists: the file system model on macOS
+  // lists a path again once it is asked for one that is gone.
+  const QModelIndex shown = there ? m_tree->indexFor(openedOn) : QModelIndex();
+  if (!shown.isValid()) {
+    showStatusMessage(
+        tr("%1 is no longer in the list.").arg(Util::shownName(openedOn)));
+    return false;
+  }
+  ui->treeView->setCurrentIndex(shown);
+  return true;
+}
+
 void MainWindow::showContextMenu(const QPoint &pos) {
   const AppSettings s = QtPassSettings::load();
   const QModelIndex index = ui->treeView->indexAt(pos);
@@ -1994,37 +2022,45 @@ void MainWindow::showContextMenu(const QPoint &pos) {
   const bool isDir = fileOrFolder.isDir();
 
   QMenu contextMenu;
+  // The actions read the current entry when picked, and that may be another
+  // one by then: a row removed in place by the file system model (its own
+  // watcher, on macOS) hands the current index to a neighbour, and the
+  // reload after it finds that one again. Delete would then remove the
+  // neighbour. So each action first goes back to the entry the menu was
+  // opened on, and does nothing when that is gone.
+  const QString openedOn =
+      selected ? fileOrFolder.absoluteFilePath() : QString();
+  const auto add = [this, &contextMenu, openedOn](const QString &text,
+                                                  void (MainWindow::*slot)()) {
+    connect(contextMenu.addAction(text), &QAction::triggered, this,
+            [this, openedOn, slot]() {
+              if (backOnMenuEntry(openedOn)) {
+                (this->*slot)();
+              }
+            });
+  };
   if (!selected || isDir) {
-    const std::array<std::pair<QString, void (MainWindow::*)()>, 4> onFolder{{
-        {tr("Open folder with file manager"), &MainWindow::openFolder},
-        {tr("Add folder"), &MainWindow::addFolder},
-        {tr("Add password"), &MainWindow::addPassword},
-        {tr("Users"), &MainWindow::onUsers},
-    }};
-    for (const auto &[text, slot] : onFolder) {
-      connect(contextMenu.addAction(text), &QAction::triggered, this, slot);
-    }
+    add(tr("Open folder with file manager"), &MainWindow::openFolder);
+    add(tr("Add folder"), &MainWindow::addFolder);
+    add(tr("Add password"), &MainWindow::addPassword);
+    add(tr("Users"), &MainWindow::onUsers);
   } else if (fileOrFolder.isFile()) {
-    connect(contextMenu.addAction(tr("Edit")), &QAction::triggered, this,
-            &MainWindow::onEdit);
+    add(tr("Edit"), &MainWindow::onEdit);
   }
   if (selected) {
     contextMenu.addSeparator();
     if (isDir) {
-      connect(contextMenu.addAction(tr("Rename folder")), &QAction::triggered,
-              this, &MainWindow::renameFolder);
+      add(tr("Rename folder"), &MainWindow::renameFolder);
     } else if (fileOrFolder.isFile()) {
-      connect(contextMenu.addAction(tr("Rename password")), &QAction::triggered,
-              this, &MainWindow::renamePassword);
+      add(tr("Rename password"), &MainWindow::renamePassword);
     }
-    connect(contextMenu.addAction(tr("Delete")), &QAction::triggered, this,
-            &MainWindow::onDelete);
+    add(tr("Delete"), &MainWindow::onDelete);
     if (isDir) {
       addShareMenu(contextMenu, s);
     }
   }
-  // Its actions read the current entry when picked: once that is gone they
-  // would act on the store root instead.
+  // With the current entry gone and nothing else current, the menu has
+  // nothing left to act on.
   connect(m_tree, &StoreTree::currentEntryLost, &contextMenu, &QMenu::close);
   contextMenu.exec(globalPos);
 }
