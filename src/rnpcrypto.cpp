@@ -329,6 +329,115 @@ auto matchingPrimaries(rnp_ffi_t ffi, Usage usage, Match match) -> QStringList {
 }
 
 /**
+ * The key named exactly, by fingerprint or long key ID: no other key is
+ * tried. Sets @p why when there is none, or when it cannot be used for
+ * @p usage.
+ * @param ffi The RNP context.
+ * @param type "fingerprint" or "keyid".
+ * @param lookup The hex digits, without 0x or blanks.
+ * @param recipient The line as written, for the reason.
+ * @param why Receives the reason on failure.
+ * @param usage What the key is for.
+ * @return The key, or null.
+ */
+auto locateExactKey(rnp_ffi_t ffi, const char *type, const QString &lookup,
+                    const QString &recipient, QString *why, Usage usage)
+    -> Key {
+  rnp_key_handle_t handle = nullptr;
+  rnp_locate_key(ffi, type, lookup.toUpper().toLatin1().constData(), &handle);
+  if (handle == nullptr) {
+    setError(why,
+             (usage == Usage::Encrypt ? QStringLiteral("No public key for %1")
+                                      : QStringLiteral("No secret key for %1"))
+                 .arg(recipient));
+    return nullptr;
+  }
+  Key key(handle);
+  // Named exactly, so no other key is tried; say why it cannot be used
+  // rather than leaving RNP's generic error for later.
+  const QString primary = primaryFingerprint(handle);
+  rnp_key_handle_t primaryHandle = nullptr;
+  rnp_locate_key(ffi, "fingerprint", primary.toLatin1().constData(),
+                 &primaryHandle);
+  const Key primaryKey(primaryHandle);
+  if (primaryHandle == nullptr || !usableFor(primaryHandle, usage)) {
+    setError(why,
+             (usage == Usage::Encrypt
+                  ? QStringLiteral("The key %1 cannot be encrypted to: it "
+                                   "is expired or revoked, or has no valid "
+                                   "encryption subkey")
+                  : QStringLiteral("The key %1 cannot sign: it is expired "
+                                   "or revoked, has no valid signing key, "
+                                   "or its secret key is not here"))
+                 .arg(recipient));
+    return nullptr;
+  }
+  return key;
+}
+
+/**
+ * The primary keys a recipient that is not an exact key names: a short key
+ * ID, an e-mail address, or a whole or partial user ID, each only among
+ * keys usable for @p usage.
+ * @param ffi The RNP context.
+ * @param id The recipient, trimmed.
+ * @param keyId @p id without a 0x prefix.
+ * @param isHexId Whether @p keyId is all hex digits.
+ * @param usage What the key is for.
+ * @return Their primary fingerprints; more than one is an error to the
+ *         caller.
+ */
+auto primariesNamedBy(rnp_ffi_t ffi, const QString &id, const QString &keyId,
+                      bool isHexId, Usage usage) -> QStringList {
+  if (isHexId && keyId.size() == 8) {
+    // A short key ID: the last eight digits of a key's (or subkey's) ID.
+    const QString shortId = keyId.toUpper();
+    return matchingPrimaries(ffi, usage, [&shortId](rnp_key_handle_t key) {
+      char *keyId = nullptr;
+      if (rnp_key_get_keyid(key, &keyId) != RNP_SUCCESS) {
+        return false;
+      }
+      const bool hit = QString::fromLatin1(keyId).endsWith(shortId);
+      rnp_buffer_destroy(keyId);
+      return hit;
+    });
+  }
+  static const QRegularExpression address(
+      QStringLiteral(R"(^(?:<[^\s<>@]+@[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+)$)"));
+  if (address.match(id).hasMatch()) {
+    // An e-mail address (a .gpg-id often lists just that) names the key
+    // whose user ID has that address, compared without regard to case, not
+    // every user ID that contains it: as part of a name, alice@example.org
+    // would also find malice@example.org. Stricter than gpg -r, which
+    // searches for a substring.
+    QString mailbox = id;
+    mailbox.remove(QLatin1Char('<')).remove(QLatin1Char('>'));
+    return matchingPrimaries(ffi, usage, [&mailbox](rnp_key_handle_t key) {
+      return anyUserIdMatches(key, [&mailbox](const QString &uid) {
+        return mailboxOf(uid).compare(mailbox, Qt::CaseInsensitive) == 0;
+      });
+    });
+  }
+  // The whole user ID first, then part of one (gpg -r takes both). Both
+  // through matchingPrimaries, so an expired key is skipped and two keys
+  // with the same user ID (after a key rotation, say) are an error, not a
+  // pick.
+  QStringList primaries =
+      matchingPrimaries(ffi, usage, [&id](rnp_key_handle_t key) {
+        return anyUserIdMatches(
+            key, [&id](const QString &uid) { return uid == id; });
+      });
+  if (primaries.isEmpty()) {
+    primaries = matchingPrimaries(ffi, usage, [&id](rnp_key_handle_t key) {
+      return anyUserIdMatches(key, [&id](const QString &uid) {
+        return uid.contains(id, Qt::CaseInsensitive);
+      });
+    });
+  }
+  return primaries;
+}
+
+/**
  * The key a .gpg-id line names, as gpg -r reads it: a fingerprint (40 hex
  * digits, spaces allowed), a long (16) or short (8) key ID, with or without
  * 0x, or else a user ID or part of one, such as an e-mail address. A short
@@ -375,83 +484,11 @@ auto locateKey(rnp_ffi_t ffi, const QString &recipient, QString *why,
     lookup = keyId;
   }
   if (type != nullptr) {
-    rnp_key_handle_t handle = nullptr;
-    rnp_locate_key(ffi, type, lookup.toUpper().toLatin1().constData(), &handle);
-    if (handle == nullptr) {
-      setError(why, (usage == Usage::Encrypt
-                         ? QStringLiteral("No public key for %1")
-                         : QStringLiteral("No secret key for %1"))
-                        .arg(recipient));
-      return nullptr;
-    }
-    Key key(handle);
-    // Named exactly, so no other key is tried; say why it cannot be used
-    // rather than leaving RNP's generic error for later.
-    const QString primary = primaryFingerprint(handle);
-    rnp_key_handle_t primaryHandle = nullptr;
-    rnp_locate_key(ffi, "fingerprint", primary.toLatin1().constData(),
-                   &primaryHandle);
-    const Key primaryKey(primaryHandle);
-    if (primaryHandle == nullptr || !usableFor(primaryHandle, usage)) {
-      setError(why,
-               (usage == Usage::Encrypt
-                    ? QStringLiteral("The key %1 cannot be encrypted to: it "
-                                     "is expired or revoked, or has no valid "
-                                     "encryption subkey")
-                    : QStringLiteral("The key %1 cannot sign: it is expired "
-                                     "or revoked, has no valid signing key, "
-                                     "or its secret key is not here"))
-                   .arg(recipient));
-      return nullptr;
-    }
-    return key;
+    return locateExactKey(ffi, type, lookup, recipient, why, usage);
   }
 
-  QStringList primaries;
-  if (isHexId && keyId.size() == 8) {
-    // A short key ID: the last eight digits of a key's (or subkey's) ID.
-    const QString shortId = keyId.toUpper();
-    primaries = matchingPrimaries(ffi, usage, [&shortId](rnp_key_handle_t key) {
-      char *keyId = nullptr;
-      if (rnp_key_get_keyid(key, &keyId) != RNP_SUCCESS) {
-        return false;
-      }
-      const bool hit = QString::fromLatin1(keyId).endsWith(shortId);
-      rnp_buffer_destroy(keyId);
-      return hit;
-    });
-  } else if (static const QRegularExpression address(QStringLiteral(
-                 R"(^(?:<[^\s<>@]+@[^\s<>@]+>|[^\s<>@]+@[^\s<>@]+)$)"));
-             address.match(id).hasMatch()) {
-    // An e-mail address (a .gpg-id often lists just that) names the key
-    // whose user ID has that address, compared without regard to case, not
-    // every user ID that contains it: as part of a name, alice@example.org
-    // would also find malice@example.org. Stricter than gpg -r, which
-    // searches for a substring.
-    QString mailbox = id;
-    mailbox.remove(QLatin1Char('<')).remove(QLatin1Char('>'));
-    primaries = matchingPrimaries(ffi, usage, [&mailbox](rnp_key_handle_t key) {
-      return anyUserIdMatches(key, [&mailbox](const QString &uid) {
-        return mailboxOf(uid).compare(mailbox, Qt::CaseInsensitive) == 0;
-      });
-    });
-  } else {
-    // The whole user ID first, then part of one (gpg -r takes both). Both
-    // through matchingPrimaries, so an expired key is skipped and two keys
-    // with the same user ID (after a key rotation, say) are an error, not a
-    // pick.
-    primaries = matchingPrimaries(ffi, usage, [&id](rnp_key_handle_t key) {
-      return anyUserIdMatches(key,
-                              [&id](const QString &uid) { return uid == id; });
-    });
-    if (primaries.isEmpty()) {
-      primaries = matchingPrimaries(ffi, usage, [&id](rnp_key_handle_t key) {
-        return anyUserIdMatches(key, [&id](const QString &uid) {
-          return uid.contains(id, Qt::CaseInsensitive);
-        });
-      });
-    }
-  }
+  const QStringList primaries =
+      primariesNamedBy(ffi, id, keyId, isHexId, usage);
   if (primaries.size() > 1) {
     setError(why,
              QStringLiteral("%1 matches more than one key").arg(recipient));
