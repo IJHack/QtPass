@@ -166,12 +166,7 @@ void StoreTree::reload() {
   m_freshDeadline.start();
 }
 
-void StoreTree::swapInFresh() {
-  m_freshDeadline.stop();
-  if (m_fresh == nullptr) {
-    return;
-  }
-  // What the view shows now, by path.
+auto StoreTree::expandedDirs() const -> QStringList {
   QStringList expanded;
   for (const QString &dir : m_watcher.directories()) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));
@@ -184,6 +179,29 @@ void StoreTree::swapInFresh() {
             [](const QString &a, const QString &b) {
               return a.count(QLatin1Char('/')) < b.count(QLatin1Char('/'));
             });
+  return expanded;
+}
+
+void StoreTree::unwatchGoneDirs() {
+  const QStringList watched = m_watcher.directories();
+  QStringList gone;
+  for (const QString &dir : watched) {
+    if (!QFileInfo(dir).isDir()) {
+      gone << dir;
+    }
+  }
+  if (!gone.isEmpty()) {
+    m_watcher.removePaths(gone);
+  }
+}
+
+void StoreTree::swapInFresh() {
+  m_freshDeadline.stop();
+  if (m_fresh == nullptr) {
+    return;
+  }
+  // What the view shows now, by path.
+  const QStringList expanded = expandedDirs();
   const QString current =
       m_fs->filePath(m_proxy.mapToSource(m_view->currentIndex()));
   const int scroll = m_view->verticalScrollBar()->value();
@@ -199,16 +217,7 @@ void StoreTree::swapInFresh() {
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
   // The folders reload() had listed stay watched, as long as they exist; a
   // folder the new model lists later is watched then.
-  const QStringList watched = m_watcher.directories();
-  QStringList gone;
-  for (const QString &dir : watched) {
-    if (!QFileInfo(dir).isDir()) {
-      gone << dir;
-    }
-  }
-  if (!gone.isEmpty()) {
-    m_watcher.removePaths(gone);
-  }
+  unwatchGoneDirs();
   watchDir(m_store);
   for (const QString &dir : std::as_const(expanded)) {
     const QModelIndex shown = m_proxy.mapFromSource(m_fs->index(dir));

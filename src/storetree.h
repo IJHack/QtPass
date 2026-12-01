@@ -200,6 +200,15 @@ private:
    */
   void swapInFresh();
   /**
+   * @brief The watched folders the view shows expanded, for swapInFresh().
+   * @return Their absolute paths, parents before their children.
+   */
+  [[nodiscard]] auto expandedDirs() const -> QStringList;
+  /**
+   * @brief Stop watching the folders that no longer exist.
+   */
+  void unwatchGoneDirs();
+  /**
    * @brief The shown model listed @p path: watch it, list it in a model
    *        being built too, and filter again once the listings a swap did
    *        not wait for are done.
