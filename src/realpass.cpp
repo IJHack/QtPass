@@ -1227,47 +1227,54 @@ void RealPass::finished(int id, int exitCode, const QString &out,
   }
   const auto pid = static_cast<PROCESS>(id);
   if (pid == PASS_INIT || pid == PASS_MOVE || pid == PASS_COPY) {
-    // Without a recorded scope (not queued through Init/Move/Copy), the
-    // whole store: held as a whole, released by nothing short of it.
-    const QString scope =
-        m_reencryptPending.isEmpty() ? QString() : m_reencryptPending.dequeue();
-    // Counted by the Executor over the whole of stderr: err itself is
-    // capped. Outside an emission of its own (a test driving finished())
-    // there is no count, and err is all there is.
-    const QHash<QString, qint64> status = exec.lastStatusCounts();
-    if (exitCode == 0 && (status.isEmpty() ? reencryptFailed(out, err)
-                                           : reencryptFailed(out, status))) {
-      holdAutoPush(scope);
-      sendDeferredPush();
-      reportReencryptFailure(pid, out, err);
-      return;
-    }
-    // A run that failed may have stopped after its commit (pass init commits
-    // the new .gpg-id before re-encrypting; signing it may fail, the process
-    // may be killed): held as well, until a clean init covers it. A move or
-    // copy that failed before re-encrypting anything (the destination
-    // exists, a mistyped name) changed no recipients: not held.
-    if (exitCode != 0 && (pid == PASS_INIT ||
-                          out.contains(QLatin1String(": reencrypting to ")))) {
-      holdAutoPush(scope);
-    }
-    // pass init re-encrypts everything under its folder: a clean run
-    // releases the holds there. A move or copy covers only its entries.
-    if (pid == PASS_INIT && exitCode == 0 && !scope.isEmpty()) {
-      releaseAutoPush(scope);
-    }
-    if (exitCode == 0 && !scope.isEmpty()) {
-      reportUnrecorded({scope});
-    }
-    sendDeferredPush();
-    // The status lines are for this check, not for the output panel.
-    Pass::finished(id, exitCode, out, withoutStatusLines(err));
+    finishRecipientRun(pid, exitCode, out, err);
     return;
   }
   if (pid == PASS_INSERT && exitCode == 0 && !m_insertDone.target.isEmpty()) {
     reportUnrecorded({m_insertDone.target});
   }
   Pass::finished(id, exitCode, out, err);
+}
+
+/// Holds or releases the automatic push by how the run went, then hands
+/// the completion on.
+void RealPass::finishRecipientRun(PROCESS pid, int exitCode, const QString &out,
+                                  const QString &err) {
+  // Without a recorded scope (not queued through Init/Move/Copy), the
+  // whole store: held as a whole, released by nothing short of it.
+  const QString scope =
+      m_reencryptPending.isEmpty() ? QString() : m_reencryptPending.dequeue();
+  // Counted by the Executor over the whole of stderr: err itself is
+  // capped. Outside an emission of its own (a test driving finished())
+  // there is no count, and err is all there is.
+  const QHash<QString, qint64> status = exec.lastStatusCounts();
+  if (exitCode == 0 && (status.isEmpty() ? reencryptFailed(out, err)
+                                         : reencryptFailed(out, status))) {
+    holdAutoPush(scope);
+    sendDeferredPush();
+    reportReencryptFailure(pid, out, err);
+    return;
+  }
+  // A run that failed may have stopped after its commit (pass init commits
+  // the new .gpg-id before re-encrypting; signing it may fail, the process
+  // may be killed): held as well, until a clean init covers it. A move or
+  // copy that failed before re-encrypting anything (the destination
+  // exists, a mistyped name) changed no recipients: not held.
+  if (exitCode != 0 &&
+      (pid == PASS_INIT || out.contains(QLatin1String(": reencrypting to ")))) {
+    holdAutoPush(scope);
+  }
+  // pass init re-encrypts everything under its folder: a clean run
+  // releases the holds there. A move or copy covers only its entries.
+  if (pid == PASS_INIT && exitCode == 0 && !scope.isEmpty()) {
+    releaseAutoPush(scope);
+  }
+  if (exitCode == 0 && !scope.isEmpty()) {
+    reportUnrecorded({scope});
+  }
+  sendDeferredPush();
+  // The status lines are for this check, not for the output panel.
+  Pass::finished(pid, exitCode, out, withoutStatusLines(err));
 }
 
 auto RealPass::reencryptFailed(const QString &out, const QString &err) -> bool {
