@@ -1086,6 +1086,16 @@ protected slots:
 
 private:
   /**
+   * @brief What skippedGpgId() concludes at one folder on its way up.
+   * @param dir Absolute folder path.
+   * @return Nothing when the folder has no list and never had one here, so
+   *         the walk goes on; else the answer: no skipped list when the
+   *         folder has its own, or its `.gpg-id` path when that is a link,
+   *         is gone after it was accepted, or the record cannot be read
+   *         (with the record's error).
+   */
+  static auto gpgIdVerdictIn(const QString &dir) -> std::optional<SkippedWalk>;
+  /**
    * @brief The folders (cleaned absolute paths) whose re-encryption did not
    *        finish, for every store and both backends.
    * @return The shared set, for this session.
