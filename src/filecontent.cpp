@@ -35,7 +35,7 @@ static auto isOtpUri(const QString &value) -> bool {
  * @return The URI, trimmed, or an empty string when the line is not one.
  */
 static auto bareOtpUriOf(const QString &line) -> QString {
-  const QString trimmed = line.trimmed();
+  QString trimmed = line.trimmed();
   if (isOtpUri(trimmed)) {
     return trimmed;
   }

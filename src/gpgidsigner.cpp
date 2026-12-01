@@ -42,7 +42,7 @@ auto GpgIdSigner::keysFromSetting(const QString &passSigningKey)
 }
 
 auto GpgIdSigner::settingOrExported(const QString &passSigningKey) -> QString {
-  const QString own = passSigningKey.trimmed();
+  QString own = passSigningKey.trimmed();
   if (!own.isEmpty()) {
     return own;
   }

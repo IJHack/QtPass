@@ -372,7 +372,7 @@ struct Transaction {
   /// reservation not yet written, or a record from before digests).
   [[nodiscard]] auto digest(const QString &key) const
       -> std::optional<QString> {
-    const QString value = record().lists.value(key).digest;
+    QString value = record().lists.value(key).digest;
     if (value.isEmpty()) {
       return std::nullopt;
     }
@@ -908,9 +908,9 @@ auto GpgIdGeneration::storeIdFor(const QString &storeRoot,
   }
   // Joining a store that has an id already: take it over, rather than
   // giving the store a second one every other device would refuse.
-  const QString id = onDisk && isStoreId(onDisk->toLatin1())
-                         ? *onDisk
-                         : QUuid::createUuid().toString(QUuid::Id128).toLower();
+  QString id = onDisk && isStoreId(onDisk->toLatin1())
+                   ? *onDisk
+                   : QUuid::createUuid().toString(QUuid::Id128).toLower();
   if (!t.pinStore(storeKey, id, error)) {
     return std::nullopt;
   }
