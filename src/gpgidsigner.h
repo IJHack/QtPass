@@ -38,7 +38,7 @@ public:
    * them to freeze %QtPass for minutes (scan ANT-2026-XQUAU1HG); 4 KiB holds
    * two.
    */
-  static constexpr qint64 kMaxSignatureBytes = 4 * 1024;
+  static constexpr qint64 kMaxSignatureBytes = qint64{4} * 1024;
 
   /**
    * @brief Blocking process runner: Executor::executeBlocking()'s shape.

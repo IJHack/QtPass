@@ -325,21 +325,33 @@ struct Transaction {
     return false;
   }
 
+  /// The record read when the transaction began. Only after ok() said it
+  /// was read: every Transaction in this file checks ok() first.
+  [[nodiscard]] auto record() -> Record & {
+    // NOLINTNEXTLINE(bugprone-unchecked-optional-access): ok() checked it.
+    return *entries;
+  }
+  /// The record, read-only; as record().
+  [[nodiscard]] auto record() const -> const Record & {
+    // NOLINTNEXTLINE(bugprone-unchecked-optional-access): ok() checked it.
+    return *entries;
+  }
+
   /// Whether anything is recorded for @p key, a generation 0 included.
   [[nodiscard]] auto known(const QString &key) const -> bool {
-    return entries->lists.contains(key);
+    return record().lists.contains(key);
   }
 
   /// The remembered generation for @p key, 0 when never seen.
   [[nodiscard]] auto generation(const QString &key) const -> qint64 {
-    return entries->lists.value(key).generation;
+    return record().lists.value(key).generation;
   }
 
   /// The store id this device knows the store by, for @p key of its root;
   /// nothing before the first one.
   [[nodiscard]] auto store(const QString &key) const -> std::optional<QString> {
-    const auto it = entries->stores.constFind(key);
-    if (it == entries->stores.constEnd()) {
+    const auto it = record().stores.constFind(key);
+    if (it == record().stores.constEnd()) {
       return std::nullopt;
     }
     return it.value();
@@ -347,12 +359,12 @@ struct Transaction {
 
   /// Remember @p id for the store with @p key, through to disk.
   auto pinStore(const QString &key, const QString &id, QString *error) -> bool {
-    Stores updated = entries->stores;
+    Stores updated = record().stores;
     updated.insert(key, id);
     if (!saveStores(storesFile, updated, error)) {
       return false;
     }
-    entries->stores = std::move(updated);
+    record().stores = std::move(updated);
     return true;
   }
 
@@ -360,7 +372,7 @@ struct Transaction {
   /// reservation not yet written, or a record from before digests).
   [[nodiscard]] auto digest(const QString &key) const
       -> std::optional<QString> {
-    const QString value = entries->lists.value(key).digest;
+    const QString value = record().lists.value(key).digest;
     if (value.isEmpty()) {
       return std::nullopt;
     }
@@ -371,12 +383,12 @@ struct Transaction {
   /// to disk.
   auto remember(const QString &key, qint64 generation, const QString &digest,
                 QString *error) -> bool {
-    Entries updated = entries->lists;
+    Entries updated = record().lists;
     updated[key] = Entry{generation, digest};
     if (!saveRecord(path, updated, error)) {
       return false;
     }
-    entries->lists = std::move(updated);
+    record().lists = std::move(updated);
     return true;
   }
 

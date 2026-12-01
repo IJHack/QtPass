@@ -22,7 +22,7 @@
 namespace {
 
 /// The template files are a few lines each; anything larger is not one.
-constexpr qint64 kMaxTemplateFileBytes = 64 * 1024;
+constexpr qint64 kMaxTemplateFileBytes = qint64{64} * 1024;
 
 /**
  * Reads a template file of the store. Store contents are written by whoever

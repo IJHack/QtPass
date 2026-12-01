@@ -558,7 +558,7 @@ public:
    * otherwise hand it a sparse file of gigabytes to read before the
    * signature is even checked. Far beyond any real list.
    */
-  static constexpr qint64 kMaxGpgIdBytes = 1024 * 1024;
+  static constexpr qint64 kMaxGpgIdBytes = qint64{1024} * 1024;
 
   /**
    * @brief Read @p path whole, as the regular file it is (openRegularFile()),
