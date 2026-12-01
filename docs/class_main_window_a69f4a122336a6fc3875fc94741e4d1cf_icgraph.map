@@ -1,42 +1,43 @@
 <map id="MainWindow::showStatusMessage" name="MainWindow::showStatusMessage">
-<area shape="rect" id="Node000001" title="Show a message in the status bar for the given duration." alt="" coords="1389,287,1634,314"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="544,176,769,204"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1463,280,1406,260,1340,240,1187,214,1032,199,888,192,770,190,769,185,889,187,1032,194,1188,209,1342,235,1408,255,1468,280"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="817,227,1057,254"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1432,283,1341,268,1193,254,1057,246,1057,241,1194,249,1341,263,1438,283"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#ab03270fd7d6947737a5e3d57684c8547" title="Welcome message and the permanent logo in the status bar." alt="" coords="558,448,755,476"/>
-<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="1491,325,1429,387,1387,416,1342,439,1265,463,1184,479,1102,489,1022,493,872,490,751,479,751,474,872,485,1022,488,1102,484,1183,474,1263,458,1340,434,1385,412,1425,383,1486,327"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="568,347,746,374"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="1440,318,1341,338,1177,353,1013,361,746,365,746,359,1013,356,1177,348,1341,333,1435,319"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1147,397,1298,425"/>
-<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="1472,321,1411,353,1342,382,1285,399,1284,394,1340,377,1409,348,1467,322"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="1121,278,1324,323"/>
-<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="1371,301,1325,303,1325,298,1376,300"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a02ec9927bda826675653c0af916c8f33" title="Begin a re&#45;encryption pass on the current path." alt="" coords="1105,95,1341,122"/>
-<area shape="poly" id="edge19_Node000001_Node000012" title=" " alt="" coords="1479,276,1417,228,1340,173,1254,126,1255,120,1342,169,1420,224,1485,277"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="293,347,490,374"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="629,213,569,263,497,312,427,348,425,344,495,308,566,258,625,215"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="435,331,421,328,391,325,364,327,348,332,344,337,351,347,346,346,339,338,345,328,362,322,391,320,422,322,441,331"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,308,239,336"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="275,354,174,339,173,334,280,352"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,384,232,412"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="275,377,227,386,226,381,280,375"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,329,342,345,337,347,254,334"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="167,369,152,365,122,363,94,365,78,370,74,375,81,383,76,384,69,375,75,365,93,359,122,357,153,360,172,368"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="839,224,737,207,737,202,844,223"/>
-<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="582,443,543,432,476,404,420,377,421,372,478,399,545,427,587,443"/>
-<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="549,361,490,363,490,358,554,360"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="821,397,1053,425"/>
-<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="1129,411,1053,414,1053,409,1134,411"/>
-<area shape="poly" id="edge16_Node000010_Node000003" title=" " alt="" coords="803,406,679,401,544,388,470,378,470,372,544,383,679,396,809,406"/>
-<area shape="poly" id="edge18_Node000011_Node000006" title=" " alt="" coords="1103,276,1007,258,1007,252,1109,276"/>
-<area shape="poly" id="edge22_Node000012_Node000002" title=" " alt="" coords="1104,126,759,178,758,173,1109,124"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="836,57,1038,102"/>
-<area shape="poly" id="edge20_Node000012_Node000013" title=" " alt="" coords="1087,95,1039,92,1038,87,1092,94"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="836,5,1038,33"/>
-<area shape="poly" id="edge23_Node000012_Node000014" title=" " alt="" coords="1172,88,1118,68,1056,47,1015,36,1014,31,1057,42,1120,63,1178,88"/>
-<area shape="poly" id="edge21_Node000013_Node000002" title=" " alt="" coords="850,108,818,123,690,178,688,173,816,118,855,106"/>
-<area shape="rect" id="Node000015" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="287,271,496,298"/>
-<area shape="poly" id="edge24_Node000014_Node000015" title=" " alt="" coords="840,38,818,47,738,73,677,97,618,125,545,167,467,222,410,272,406,268,464,218,543,162,616,120,675,92,736,68,817,42,845,36"/>
-<area shape="poly" id="edge25_Node000015_Node000004" title=" " alt="" coords="269,302,228,310,226,305,274,300"/>
+<area shape="rect" id="Node000001" title="Show a message in the status bar for the given duration." alt="" coords="1376,244,1621,272"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a80c1aa27d97964e2b426735c94cf7df8" title="Make the entry a tree menu was opened on current again, for the action picked from it: the current in..." alt="" coords="1094,5,1326,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1481,230,1457,190,1423,140,1379,90,1327,48,1302,36,1302,31,1329,44,1382,86,1427,137,1462,188,1486,232"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,279,756,306"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1358,271,1209,286,1044,295,894,298,757,297,757,292,894,293,1044,290,1208,281,1364,271"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="804,380,1044,408"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1475,282,1412,336,1372,361,1329,380,1257,399,1183,408,1110,411,1044,409,1044,404,1110,406,1182,403,1256,394,1327,375,1370,356,1409,331,1470,283"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#ab03270fd7d6947737a5e3d57684c8547" title="Welcome message and the permanent logo in the status bar." alt="" coords="546,108,742,136"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="1436,239,1327,210,1186,174,1043,150,885,134,743,127,742,121,885,129,1044,145,1187,169,1329,205,1441,239"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="554,385,733,413"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="1481,283,1455,318,1420,355,1377,390,1329,416,1243,443,1153,458,1063,463,974,461,890,453,814,441,697,416,697,411,815,436,891,447,974,455,1063,458,1153,453,1242,438,1327,411,1374,385,1416,351,1451,315,1476,286"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#a974b178baf718f5f5fe81d391aa666d7" title="Toolbar &quot;OTP&quot;: copy the current entry&#39;s one&#45;time code. Uses the code the panel already shows for this..." alt="" coords="1134,57,1286,85"/>
+<area shape="poly" id="edge15_Node000001_Node000010" title=" " alt="" coords="1474,231,1412,169,1371,135,1327,106,1284,88,1284,83,1329,101,1375,131,1416,165,1479,233"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="1108,321,1312,366"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="1437,276,1289,323,1287,318,1432,277"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a02ec9927bda826675653c0af916c8f33" title="Begin a re&#45;encryption pass on the current path." alt="" coords="1092,219,1328,246"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="1358,246,1328,246,1328,240,1363,246"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,193,483,221"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="582,274,429,224,430,219,587,273"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,178,414,174,385,172,358,174,343,179,339,184,346,193,340,193,334,184,339,175,357,169,385,167,415,169,433,178"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,193,239,221"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,217,240,219,238,214,274,215"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,269,232,297"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="318,228,174,271,172,266,322,224"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="253,196,289,197,284,200,255,201"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,255,151,250,122,248,94,250,79,255,75,260,82,268,77,269,70,260,76,251,93,245,122,243,153,245,171,253"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="845,375,803,364,733,336,674,309,675,304,735,331,805,359,851,376"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="558,141,532,151,419,195,417,190,530,146,562,139"/>
+<area shape="poly" id="edge14_Node000009_Node000004" title=" " alt="" coords="608,376,529,320,404,224,406,219,533,316,613,376"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="808,57,1040,85"/>
+<area shape="poly" id="edge16_Node000010_Node000011" title=" " alt="" coords="1116,72,1040,74,1040,69,1121,71"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="790,62,731,64,664,69,597,80,532,99,491,119,455,145,401,195,398,191,451,141,489,115,530,94,595,75,663,64,730,59,795,60"/>
+<area shape="poly" id="edge19_Node000012_Node000007" title=" " alt="" coords="1095,364,1006,382,1006,377,1090,364"/>
+<area shape="poly" id="edge23_Node000013_Node000003" title=" " alt="" coords="1133,251,1044,270,894,285,757,292,756,287,894,280,1043,265,1138,250"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="823,210,1025,255"/>
+<area shape="poly" id="edge21_Node000013_Node000014" title=" " alt="" coords="1074,233,1026,235,1025,230,1079,232"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="823,159,1025,186"/>
+<area shape="poly" id="edge24_Node000013_Node000015" title=" " alt="" coords="1123,215,993,190,993,184,1128,215"/>
+<area shape="poly" id="edge22_Node000014_Node000003" title=" " alt="" coords="805,258,713,281,711,275,811,257"/>
+<area shape="rect" id="Node000016" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="539,160,748,188"/>
+<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="804,174,749,176,748,171,810,173"/>
 </map>

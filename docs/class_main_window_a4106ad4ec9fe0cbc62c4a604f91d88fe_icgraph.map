@@ -1,22 +1,21 @@
 <map id="MainWindow::editPassword" name="MainWindow::editPassword">
-<area shape="rect" id="Node000001" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1052,56,1250,84"/>
+<area shape="rect" id="Node000001" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1052,48,1250,76"/>
 <area shape="rect" id="Node000002" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="538,5,755,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1082,51,1003,38,875,26,756,21,756,16,875,20,1004,33,1087,52"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="810,48,1004,92"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1033,70,1004,72,1004,67,1039,70"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="830,116,984,144"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1080,88,967,118,966,113,1074,88"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,65,483,93"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="571,36,449,67,448,62,566,37"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,50,414,46,385,44,357,46,342,51,338,56,345,66,340,64,333,56,339,47,356,41,385,39,415,41,434,50"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,91,239,118"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="299,96,240,105,239,100,305,95"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,39,232,66"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="269,68,232,66,232,61,274,67"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="205,85,289,79,284,81,206,91"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="166,24,151,20,122,17,94,19,79,24,75,29,82,38,77,38,70,30,76,20,93,14,122,12,153,14,171,23"/>
-<area shape="poly" id="edge12_Node000007_Node000004" title=" " alt="" coords="815,130,239,111,239,106,815,124"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,65,762,93"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="815,112,721,96,722,91,820,113"/>
-<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="513,79,484,82,483,77,518,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1083,44,1003,30,875,20,756,18,756,13,875,14,1004,25,1089,44"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="810,40,1004,84"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1033,62,1004,64,1004,59,1039,62"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="830,108,984,136"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1080,80,967,110,966,105,1074,80"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,49,483,77"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="543,37,472,51,471,46,548,36"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,34,414,30,385,28,357,30,342,35,338,40,345,50,340,48,333,40,339,31,356,25,385,23,415,25,434,34"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,49,239,77"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,73,239,75,239,69,274,72"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,125,232,153"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="322,82,173,127,172,122,317,81"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,52,289,54,284,55,255,57"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="166,110,151,106,122,104,94,106,79,111,75,116,82,125,77,124,70,116,76,107,93,101,122,99,153,101,171,110"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,75,762,102"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="812,110,760,106,760,100,818,110"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="513,76,484,75,483,70,518,76"/>
 </map>

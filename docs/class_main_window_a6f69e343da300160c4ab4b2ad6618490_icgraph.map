@@ -1,52 +1,46 @@
 <map id="MainWindow::refuseLinkedFolder" name="MainWindow::refuseLinkedFolder">
-<area shape="rect" id="Node000001" title="Refuse, with a message, a tree&#45;picked folder that is or lies behind a symlink or junction: what it po..." alt="" coords="1563,125,1759,170"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a43847693f774d77737aa23aa4a1ac272" title="Toolbar/context&#45;menu &quot;Add folder&quot;: ask for a name, create the folder under the current one (refusing ..." alt="" coords="821,159,997,186"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1545,152,998,172,997,167,1550,150"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a93b9f16badab892958d7b5bb28c55aa5" title="Share menu &quot;Add recipient&quot;: open UsersDialog for dir (keys already in the keyring only)." alt="" coords="1316,5,1513,33"/>
-<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="1619,114,1571,81,1514,48,1483,36,1483,31,1516,43,1574,77,1624,115"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a3f29a7235acf922406190b6477167a80" title="Toolbar &quot;Delete&quot; or the Delete key: confirm, then remove the current entry or folder...." alt="" coords="823,107,995,134"/>
-<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="1545,142,1515,143,995,126,995,120,1515,138,1551,142"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#ae65d3d151c79c84cedefbe6999ae89f3" title="Toolbar/context&#45;menu &quot;Users&quot;: open UsersDialog for the current folder, unless it lies behind a link." alt="" coords="826,211,992,238"/>
-<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="1545,161,1516,167,992,220,992,214,1515,162,1551,160"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="1313,57,1515,85"/>
-<area shape="poly" id="edge20_Node000001_Node000012" title=" " alt="" coords="1569,120,1462,88,1462,83,1575,120"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="1318,263,1511,290"/>
-<area shape="poly" id="edge22_Node000001_Node000013" title=" " alt="" coords="1621,178,1572,214,1516,246,1468,265,1467,260,1514,241,1569,210,1616,180"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,260,762,288"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="837,190,811,202,738,232,677,262,675,257,736,227,809,197,832,192"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,260,239,288"/>
-<area shape="poly" id="edge9_Node000002_Node000005" title=" " alt="" coords="803,181,568,205,287,242,185,262,183,257,286,237,568,200,808,179"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,436,483,464"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="614,297,409,438,406,433,609,297"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,420,414,417,385,415,357,417,342,422,338,427,345,436,340,434,333,427,339,417,356,411,385,409,415,412,434,421"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="321,428,285,408,196,344,133,291,134,286,199,340,288,404,326,429"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,436,232,464"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="269,450,232,452,232,447,274,450"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="166,294,288,380,374,436,369,436,285,384,165,299"/>
-<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,421,151,417,122,415,94,417,79,422,75,427,82,436,77,435,70,427,76,417,93,411,122,409,153,412,171,421"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="1056,7,1265,34"/>
-<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="1297,20,1266,23,1265,17,1303,19"/>
-<area shape="poly" id="edge12_Node000008_Node000005" title=" " alt="" coords="1038,11,883,9,790,12,690,20,587,35,484,57,383,88,288,130,240,160,197,197,137,261,133,258,193,193,237,156,285,125,381,83,482,52,586,29,689,15,789,7,883,4,1043,9"/>
-<area shape="poly" id="edge14_Node000009_Node000003" title=" " alt="" coords="829,139,812,150,767,176,725,207,664,262,661,257,722,203,764,172,809,145,825,141"/>
-<area shape="poly" id="edge16_Node000009_Node000005" title=" " alt="" coords="826,104,764,96,689,89,610,89,531,99,473,114,415,133,305,179,212,225,149,261,145,257,210,221,303,174,413,128,472,109,531,94,609,84,689,84,764,91,831,103"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="543,108,750,136"/>
-<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="806,122,751,124,750,119,811,120"/>
-<area shape="poly" id="edge18_Node000011_Node000003" title=" " alt="" coords="814,242,725,262,724,257,819,241"/>
-<area shape="poly" id="edge19_Node000011_Node000005" title=" " alt="" coords="810,233,239,269,239,264,811,228"/>
-<area shape="poly" id="edge21_Node000012_Node000008" title=" " alt="" coords="1324,54,1233,38,1233,32,1329,53"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="810,263,1008,290"/>
-<area shape="poly" id="edge23_Node000013_Node000014" title=" " alt="" coords="1300,277,1008,279,1008,274,1305,276"/>
-<area shape="rect" id="Node000015" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1061,352,1260,380"/>
-<area shape="poly" id="edge26_Node000013_Node000015" title=" " alt="" coords="1361,295,1203,354,1202,349,1356,296"/>
-<area shape="poly" id="edge24_Node000014_Node000003" title=" " alt="" coords="792,276,763,278,762,272,797,275"/>
-<area shape="poly" id="edge25_Node000014_Node000005" title=" " alt="" coords="812,294,763,302,622,308,480,305,349,298,239,289,239,284,349,293,480,300,621,302,762,297,817,293"/>
-<area shape="rect" id="Node000016" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="538,435,755,462"/>
-<area shape="poly" id="edge27_Node000015_Node000016" title=" " alt="" coords="1116,386,1064,408,1008,424,944,436,878,444,756,451,756,446,877,438,943,431,1007,419,1063,403,1111,387"/>
-<area shape="rect" id="Node000017" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="812,314,1006,359"/>
-<area shape="poly" id="edge29_Node000015_Node000017" title=" " alt="" coords="1043,352,1006,350,1006,345,1049,352"/>
-<area shape="rect" id="Node000018" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="832,383,986,410"/>
-<area shape="poly" id="edge30_Node000015_Node000018" title=" " alt="" coords="1049,380,986,390,986,385,1043,380"/>
-<area shape="poly" id="edge28_Node000016_Node000004" title=" " alt="" coords="520,449,484,452,484,447,525,449"/>
-<area shape="poly" id="edge31_Node000018_Node000003" title=" " alt="" coords="825,377,809,374,728,331,667,291,668,285,731,327,811,369,830,378"/>
-<area shape="poly" id="edge32_Node000018_Node000005" title=" " alt="" coords="814,386,576,357,286,311,187,291,186,286,287,306,577,351,820,385"/>
+<area shape="rect" id="Node000001" title="Refuse, with a message, a tree&#45;picked folder that is or lies behind a symlink or junction: what it po..." alt="" coords="1563,176,1759,220"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a43847693f774d77737aa23aa4a1ac272" title="Toolbar/context&#45;menu &quot;Add folder&quot;: ask for a name, create the folder under the current one (refusing ..." alt="" coords="821,5,997,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1622,165,1574,130,1545,112,1514,98,1447,75,1377,57,1236,33,1105,22,998,20,997,14,1105,17,1237,28,1378,52,1449,70,1516,93,1547,107,1577,125,1627,166"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a93b9f16badab892958d7b5bb28c55aa5" title="Share menu &quot;Add recipient&quot;: open UsersDialog for dir (keys already in the keyring only)." alt="" coords="1316,261,1513,289"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1586,225,1516,251,1473,263,1472,258,1515,246,1581,226"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a3f29a7235acf922406190b6477167a80" title="Toolbar &quot;Delete&quot; or the Delete key: confirm, then remove the current entry or folder...." alt="" coords="1328,107,1500,134"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="1570,170,1461,138,1461,132,1576,170"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#ae65d3d151c79c84cedefbe6999ae89f3" title="Toolbar/context&#45;menu &quot;Users&quot;: open UsersDialog for the current folder, unless it lies behind a link." alt="" coords="1078,159,1243,186"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="1545,192,1244,179,1244,174,1551,192"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="1313,313,1515,341"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="1625,229,1575,269,1516,303,1483,315,1482,310,1514,298,1572,265,1620,231"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="1318,209,1511,237"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="1550,209,1512,216,1511,211,1545,210"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,132,762,160"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="845,37,811,54,733,95,670,134,668,129,730,90,809,49,840,39"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,184,483,212"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="556,164,459,186,458,181,561,162"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,169,414,165,385,163,357,165,342,170,338,175,345,184,340,183,333,175,339,165,356,159,385,157,415,160,434,169"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,184,239,212"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,208,240,209,238,204,274,206"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,260,232,288"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="318,218,174,262,172,257,322,215"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,186,289,188,284,190,255,191"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,245,151,241,122,239,94,241,79,246,75,251,82,259,77,260,70,251,76,241,93,235,122,233,153,236,171,244"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="1056,312,1265,340"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="1329,292,1234,314,1233,309,1324,293"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="1325,104,1265,98,1191,94,1115,94,966,102,831,117,725,134,724,129,830,112,965,97,1115,88,1191,88,1265,93,1331,103"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="1057,107,1264,134"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="1310,121,1264,123,1264,118,1316,120"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="1074,155,1007,148,881,143,763,143,763,138,881,137,1008,143,1079,155"/>
+<area shape="poly" id="edge17_Node000012_Node000008" title=" " alt="" coords="1294,327,1266,329,1266,324,1300,327"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="810,157,1008,185"/>
+<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="1299,219,1183,213,1055,200,980,188,980,183,1056,195,1183,208,1305,218"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1061,260,1260,288"/>
+<area shape="poly" id="edge21_Node000013_Node000015" title=" " alt="" coords="1329,240,1234,262,1233,257,1324,241"/>
+<area shape="poly" id="edge20_Node000014_Node000003" title=" " alt="" coords="792,160,763,160,763,154,798,160"/>
+<area shape="rect" id="Node000016" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="538,209,755,237"/>
+<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="1043,268,810,251,732,240,732,235,811,246,1048,268"/>
+<area shape="rect" id="Node000017" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="812,312,1006,356"/>
+<area shape="poly" id="edge24_Node000015_Node000017" title=" " alt="" coords="1087,291,1006,314,1005,308,1082,292"/>
+<area shape="rect" id="Node000018" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="832,209,986,237"/>
+<area shape="poly" id="edge25_Node000015_Node000018" title=" " alt="" coords="1071,256,981,240,982,235,1076,256"/>
+<area shape="poly" id="edge23_Node000016_Node000004" title=" " alt="" coords="520,211,484,210,483,205,525,211"/>
+<area shape="poly" id="edge26_Node000018_Node000003" title=" " alt="" coords="836,205,810,199,692,163,693,158,811,194,842,205"/>
 </map>

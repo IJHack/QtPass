@@ -1,0 +1,9 @@
+<map id="MainWindow::backOnMenuEntry" name="MainWindow::backOnMenuEntry">
+<area shape="rect" id="Node000001" title="Make the entry a tree menu was opened on current again, for the action picked from it: the current in..." alt="" coords="5,32,237,60"/>
+<area shape="rect" id="Node000002" href="$class_util.html#ad56543fef6f716ae7acb2e201cdf965e" title="A name or path from the store, as a label or list shows it: one line, at most max characters." alt="" coords="341,5,474,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,32,328,26,322,27,238,38"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a69f4a122336a6fc3875fc94741e4d1cf" title="Show a message in the status bar for the given duration." alt="" coords="285,57,530,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="237,53,272,59,267,59,237,59"/>
+<area shape="rect" id="Node000003" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="578,5,705,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,17,565,19,560,19,475,22"/>
+</map>

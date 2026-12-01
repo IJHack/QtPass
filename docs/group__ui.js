@@ -200,6 +200,7 @@ var group__ui =
       [ "applyTextBrowserSettings", "class_main_window.html#ac5705aca84795de049d9a0f0a0d5e3fb", null ],
       [ "applyWindowFlagsSettings", "class_main_window.html#a8c981247a44bc74f5152c312c15a8a79", null ],
       [ "askReencryptUnexpected", "class_main_window.html#a160d3f39317769c411799998839f5ab5", null ],
+      [ "backOnMenuEntry", "class_main_window.html#a80c1aa27d97964e2b426735c94cf7df8", null ],
       [ "browserContextMenu", "class_main_window.html#aa24503cb5aa74e6f7153d6b9c941457d", null ],
       [ "cancelContentSearch", "class_main_window.html#acea360ee08a3087d30db0c94ae8306ad", null ],
       [ "cancelOtpRequest", "class_main_window.html#a083c74efb3eabf7f2ccd7fa691bf8841", null ],
