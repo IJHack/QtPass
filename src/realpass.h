@@ -73,6 +73,14 @@ class RealPass : public Pass {
   void finishRecipientRun(Enums::PROCESS pid, int exitCode, const QString &out,
                           const QString &err);
   /**
+   * @brief Remove a linked folder for Remove(): unlink it here, so that
+   * `pass rm -rf` cannot follow it, and have pass's git forget and commit
+   * it. Reports a failure, or ends with finishedRemove() or the queued
+   * commit.
+   * @param full The link's cleaned absolute path.
+   */
+  void removeLinkedFolder(const QString &full);
+  /**
    * @brief Once the last queued init, move or copy has completed, make the
    * push asked for meanwhile (GitPush()). An automatic one is dropped while
    * a re-encryption in this store is held, and the status line says why; one
