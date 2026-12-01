@@ -89,6 +89,9 @@ jobs:
       - name: Install the libFuzzer runtime
         if: steps.need_fuzz.outputs.run_fuzz == 'true'
         run: |
+          # A mirror that does not answer is given up after 30 s and tried again,
+          # five times: one slow mirror failed the job before.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
           sudo apt-get update
           sudo apt-get install -y clang-18 libclang-rt-18-dev
 

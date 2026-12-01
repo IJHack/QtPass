@@ -169,6 +169,9 @@ jobs:
         env:
           EXTRA_PACKAGES: ${{ matrix.extra_packages }}
         run: |
+          # A mirror that does not answer is given up after 30 s and tried again,
+          # five times: one slow mirror failed the job before.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
           sudo apt-get update
           # shellcheck disable=SC2086 # a space-separated package list
           sudo apt-get install -y pinentry-tty pass pass-extension-otp $EXTRA_PACKAGES

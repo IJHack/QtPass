@@ -125,7 +125,11 @@ jobs:
           sudo cp -r "doxygen-${DOXYGEN_VERSION}/bin/"* /usr/local/bin/
           rm -rf doxygen.tar.gz "doxygen-${DOXYGEN_VERSION}"
           # Install graphviz via apt
-          sudo apt-get update && sudo apt-get install -y graphviz
+          # A mirror that does not answer is given up after 30 s and tried again,
+          # five times: one slow mirror failed the job before.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y graphviz
 
       - name: Extract version
         if: steps.need_docs.outputs.run_docs == 'true'
@@ -165,7 +169,12 @@ jobs:
 
       - name: Install lcov
         if: steps.need_docs.outputs.run_docs == 'true'
-        run: sudo apt-get update && sudo apt-get install -y lcov
+        run: |
+          # A mirror that does not answer is given up after 30 s and tried again,
+          # five times: one slow mirror failed the job before.
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
+          sudo apt-get update
+          sudo apt-get install -y lcov
 
       - name: qmake
         if: steps.need_docs.outputs.run_docs == 'true'
