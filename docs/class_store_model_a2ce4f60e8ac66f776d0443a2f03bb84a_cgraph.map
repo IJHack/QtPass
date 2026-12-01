@@ -1,0 +1,17 @@
+<map id="StoreModel::showsFolder" name="StoreModel::showsFolder">
+<area shape="rect" id="Node000001" title="showThis() for a folder with rows: shown when any of them is, or, in a search, when its own name matc..." alt="" coords="5,108,190,136"/>
+<area shape="rect" id="Node000002" href="$class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown." alt="" coords="238,108,402,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,128,224,130,219,132,191,133"/>
+<area shape="poly" id="edge8_Node000002_Node000001" title=" " alt="" coords="234,114,206,115,205,110,240,112"/>
+<area shape="rect" id="Node000003" href="$class_util.html#a2a7a32586578a9b631bc6b2a821ce616" title="Returns a regex to match .gpg file extensions." alt="" coords="462,5,601,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,105,389,75,449,43,469,38,464,40,451,48,392,80,344,110"/>
+<area shape="rect" id="Node000004" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="450,57,613,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="380,105,459,88,454,90,381,110"/>
+<area shape="rect" id="Node000005" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="661,133,807,161"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="402,124,648,141,643,143,403,130"/>
+<area shape="rect" id="Node000006" href="$class_util.html#a303cdce7f33f076823a0581defb52ca4" title="Whether the way from storeRoot down to path passes through a symbolic link or NTFS junction: path its..." alt="" coords="467,159,596,186"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="381,134,459,154,453,155,380,139"/>
+<area shape="rect" id="Node000007" href="$class_store_model.html#a571b6ec5b8d818ad6b86d4f98091b513" title="The path of a file system model index, as the node keeps it." alt="" coords="458,211,605,238"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="343,134,392,164,451,195,470,205,464,204,449,200,389,169,342,139"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="596,162,643,159,649,158,597,167"/>
+</map>

@@ -1,15 +1,15 @@
 <map id="StoreModel::pathOf" name="StoreModel::pathOf">
-<area shape="rect" id="Node000001" title="The path of a file system model index, as the node keeps it." alt="" coords="2062,111,2209,138"/>
-<area shape="rect" id="Node000002" href="$class_store_model.html#ab68d55f45eea235695da5bb987c6bde2" title="Whether a proxy index is a link (or junction) inside the store, the store root excluded." alt="" coords="1827,65,2014,93"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2049,107,1989,96,1990,91,2054,107"/>
-<area shape="rect" id="Node000017" href="$class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown." alt="" coords="1838,148,2002,176"/>
-<area shape="poly" id="edge23_Node000001_Node000017" title=" " alt="" coords="2050,140,2003,150,2003,145,2044,140"/>
+<area shape="rect" id="Node000001" title="The path of a file system model index, as the node keeps it." alt="" coords="2062,148,2209,176"/>
+<area shape="rect" id="Node000002" href="$class_store_model.html#ab68d55f45eea235695da5bb987c6bde2" title="Whether a proxy index is a link (or junction) inside the store, the store root excluded." alt="" coords="1827,84,2014,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2069,143,1969,115,1970,110,2075,143"/>
+<area shape="rect" id="Node000017" href="$class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown." alt="" coords="1838,187,2002,214"/>
+<area shape="poly" id="edge23_Node000001_Node000017" title=" " alt="" coords="2050,177,2002,189,2001,183,2044,178"/>
 <area shape="rect" id="Node000003" href="$class_store_model.html#ae0a7af8395b4b9862a1afc322047f2b4" title="Nothing to fetch under a link inside the store, so the file system model never lists what the link po..." alt="" coords="1575,5,1770,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1843,61,1733,36,1733,31,1848,61"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1867,78,1778,48,1735,36,1735,31,1779,43,1872,78"/>
 <area shape="rect" id="Node000004" href="$class_store_model.html#aa567b884188c3a6fb57cbb9bf22aaac8" title="Fetch more rows, except under a link inside the store." alt="" coords="1588,57,1757,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1809,76,1758,77,1758,71,1814,76"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1809,86,1758,83,1758,78,1814,86"/>
 <area shape="rect" id="Node000005" href="$class_store_model.html#aa3dee919cc1ea95f64adfdf55d68b988" title="No children for a link inside the store: it is listed by name but never entered, so the view shows no..." alt="" coords="1582,109,1763,137"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1826,96,1755,111,1754,106,1821,97"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="1814,109,1763,117,1763,111,1808,109"/>
 <area shape="rect" id="Node000006" href="$class_main_window.html#ae9a674e42e112906d72b37ede211ca4d" title="Depth&#45;first search for the first entry under a folder." alt="" coords="1358,109,1518,137"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1565,123,1519,126,1519,121,1570,123"/>
 <area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="1476,94,1464,90,1438,88,1414,90,1401,95,1398,100,1404,110,1399,108,1393,100,1398,91,1413,85,1438,83,1465,85,1481,94"/>
@@ -39,7 +39,9 @@
 <area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="306,236,150,264,149,259,304,231"/>
 <area shape="poly" id="edge19_Node000015_Node000015" title=" " alt="" coords="163,251,172,244,169,238,153,233,122,231,88,234,73,240,72,243,75,247,97,259,92,259,71,251,67,244,69,237,86,228,122,225,154,228,172,234,177,245,165,256"/>
 <area shape="poly" id="edge21_Node000016_Node000011" title=" " alt="" coords="569,153,501,155,501,150,574,152"/>
-<area shape="poly" id="edge25_Node000017_Node000017" title=" " alt="" coords="1956,132,1944,129,1920,127,1898,129,1886,133,1883,139,1888,149,1883,146,1877,139,1882,129,1897,123,1920,121,1946,124,1961,133"/>
 <area shape="rect" id="Node000018" href="$class_store_model.html#a02542fddfeea1874e849c0bb1d94f6c1" title="Filter whether a row should be displayed." alt="" coords="1566,161,1779,189"/>
-<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="1820,167,1779,172,1779,167,1825,167"/>
+<area shape="poly" id="edge24_Node000017_Node000018" title=" " alt="" coords="1820,190,1779,189,1779,183,1825,191"/>
+<area shape="rect" id="Node000019" href="$class_store_model.html#a2ce4f60e8ac66f776d0443a2f03bb84a" title="showThis() for a folder with rows: shown when any of them is, or, in a search, when its own name matc..." alt="" coords="1580,213,1765,241"/>
+<area shape="poly" id="edge25_Node000017_Node000019" title=" " alt="" coords="1846,217,1765,229,1765,223,1841,217"/>
+<area shape="poly" id="edge26_Node000019_Node000017" title=" " alt="" coords="1749,208,1835,201,1840,201,1750,213"/>
 </map>

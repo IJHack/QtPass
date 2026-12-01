@@ -22,6 +22,7 @@ var class_store_model =
     [ "setModelAndStore", "class_store_model.html#a71787f93027b50575cfbdcbb1d8de071", null ],
     [ "setPass", "class_store_model.html#a90d7f788202bdb64c4722ee897a01363", null ],
     [ "setStore", "class_store_model.html#a8578051e478ac18e32bb50bc9cb82ee8", null ],
+    [ "showsFolder", "class_store_model.html#a2ce4f60e8ac66f776d0443a2f03bb84a", null ],
     [ "showThis", "class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691", null ],
     [ "supportedDragActions", "class_store_model.html#aa0d2f19f9d92f85e5a7696f747bd5648", null ],
     [ "supportedDropActions", "class_store_model.html#af6982f1562988c413ae9e95e87a713a1", null ],

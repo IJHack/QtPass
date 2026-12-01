@@ -194,6 +194,8 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:ab68d55f45eea235695da5bb987c6bde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a proxy index is a link (or junction) inside the store, the store root excluded.  <br /></td></tr>
 <tr class="memitem:a571b6ec5b8d818ad6b86d4f98091b513" id="r_a571b6ec5b8d818ad6b86d4f98091b513"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a571b6ec5b8d818ad6b86d4f98091b513">pathOf</a> (const QModelIndex &amp;sourceIndex) const -&gt; QString</td></tr>
 <tr class="memdesc:a571b6ec5b8d818ad6b86d4f98091b513"><td class="mdescLeft">&#160;</td><td class="mdescRight">The path of a file system model index, as the node keeps it.  <br /></td></tr>
+<tr class="memitem:a2ce4f60e8ac66f776d0443a2f03bb84a" id="r_a2ce4f60e8ac66f776d0443a2f03bb84a"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a2ce4f60e8ac66f776d0443a2f03bb84a">showsFolder</a> (const QModelIndex &amp;index, const QString &amp;path, bool inside, bool outside) const -&gt; bool</td></tr>
+<tr class="memdesc:a2ce4f60e8ac66f776d0443a2f03bb84a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown.">showThis()</a> for a folder with rows: shown when any of them is, or, in a search, when its own name matches.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -297,7 +299,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if drop is possible. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00259">259</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00264">264</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -345,7 +347,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>false for a link inside the store, otherwise as the base class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00153">153</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00158">158</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -392,7 +394,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Display data for the role. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00189">189</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00194">194</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -463,7 +465,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if drop was handled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00295">295</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00300">300</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -516,7 +518,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true once the operation has been dispatched to the backend; false for an escaping path, an unknown kind or a bad target. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00336">336</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00341">341</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -563,7 +565,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00157">157</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00162">162</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -615,7 +617,7 @@ Private Attributes</h2></td></tr>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
 <div id="dynsection-11-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a02542fddfeea1874e849c0bb1d94f6c1_cgraph.svg" width="100%" height="483"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a02542fddfeea1874e849c0bb1d94f6c1_cgraph.svg" width="100%" height="522"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -652,7 +654,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Item flags. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00217">217</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00222">222</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -682,7 +684,7 @@ Private Attributes</h2></td></tr>
 <p>Get the password store root path. </p>
 <dl class="section return"><dt>Returns</dt><dd>Store path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8h_source.html#l00273">273</a> of file <a class="el" href="storemodel_8h_source.html">storemodel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8h_source.html#l00285">285</a> of file <a class="el" href="storemodel_8h_source.html">storemodel.h</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -730,7 +732,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>false for a link inside the store, otherwise as the base class. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00149">149</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00154">154</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
@@ -778,7 +780,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true for a link inside the store. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00127">127</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00132">132</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary">
 </div>
@@ -831,7 +833,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if left &lt; right. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00410">410</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00415">415</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -867,7 +869,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>MIME data object. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00232">232</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00237">237</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>
@@ -909,7 +911,7 @@ Private Attributes</h2></td></tr>
 <p>Get supported MIME types for drag/drop. </p>
 <dl class="section return"><dt>Returns</dt><dd>List of MIME type strings. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00226">226</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00231">231</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -945,7 +947,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The payload, or nothing when <code class="param">data</code> is null, carries no payload of ours, or the payload does not deserialise cleanly. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00318">318</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00323">323</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -993,7 +995,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The absolute path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00142">142</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00147">147</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -1052,7 +1054,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true once the operation has been dispatched. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00387">387</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00392">392</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
@@ -1092,7 +1094,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Proxy index for <span class="tt">path</span>, or an invalid index if no source model is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00170">170</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00175">175</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
 </div>
@@ -1130,7 +1132,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00163">163</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00168">168</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-26-summary" class="dynsummary">
 </div>
@@ -1196,7 +1198,72 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00177">177</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00182">182</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2ce4f60e8ac66f776d0443a2f03bb84a" name="a2ce4f60e8ac66f776d0443a2f03bb84a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ce4f60e8ac66f776d0443a2f03bb84a">&#9670;&#160;</a></span>showsFolder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto StoreModel::showsFolder </td>
+          <td>(</td>
+          <td class="paramtype">const QModelIndex &amp;</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>inside</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>outside</em></span>&#160;) const -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="#a3f87cb8b3ca0d20117f37386e4701691" title="Check if a specific index should be shown.">showThis()</a> for a folder with rows: shown when any of them is, or, in a search, when its own name matches. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>The folder's index in the source model. </td></tr>
+    <tr><td class="paramname">path</td><td>Its path relative to the store. </td></tr>
+    <tr><td class="paramname">inside</td><td>Whether it lies inside the store, below its root. </td></tr>
+    <tr><td class="paramname">outside</td><td>Whether it lies outside the store. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether the folder is shown. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00095">95</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-28-summary" class="dynsummary">
+</div>
+<div id="dynsection-28-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a2ce4f60e8ac66f776d0443a2f03bb84a_cgraph.svg" width="100%" height="483"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-29-summary" class="dynsummary">
+</div>
+<div id="dynsection-29-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a2ce4f60e8ac66f776d0443a2f03bb84a_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -1233,17 +1300,17 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>true if index should be visible. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00057">57</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
-<div id="dynsection-28" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-28-summary" class="dynsummary">
+<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-30-summary" class="dynsummary">
 </div>
-<div id="dynsection-28-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a3f87cb8b3ca0d20117f37386e4701691_cgraph.svg" width="580" height="244"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-30-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a3f87cb8b3ca0d20117f37386e4701691_cgraph.svg" width="602" height="296"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-29-summary" class="dynsummary">
+<div id="dynsection-31" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-31-summary" class="dynsummary">
 </div>
-<div id="dynsection-29-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a3f87cb8b3ca0d20117f37386e4701691_icgraph.svg" width="436" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-31-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a3f87cb8b3ca0d20117f37386e4701691_icgraph.svg" width="436" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1274,7 +1341,7 @@ Private Attributes</h2></td></tr>
 <p>Get supported drag actions. </p>
 <dl class="section return"><dt>Returns</dt><dd>Supported Qt::DropActions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00213">213</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00218">218</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1304,7 +1371,7 @@ Private Attributes</h2></td></tr>
 <p>Get supported drop actions. </p>
 <dl class="section return"><dt>Returns</dt><dd>Supported Qt::DropActions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00209">209</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00214">214</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1340,11 +1407,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A case-insensitive pattern; empty for no words. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00110">110</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
-<div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-30-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00115">115</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-32-summary" class="dynsummary">
 </div>
-<div id="dynsection-30-content" class="dyncontent hidden">
+<div id="dynsection-32-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a4a762ee2bc32b9ddab12901d0bff75d1_icgraph.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

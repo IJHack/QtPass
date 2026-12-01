@@ -12,8 +12,8 @@
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="The path of a file system model index, as the node keeps it.">
-<polygon fill="#999999" stroke="#666666" points="1653,-126.75 1542.5,-126.75 1542.5,-106 1653,-106 1653,-126.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1597.75" y="-113.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::pathOf</text>
+<polygon fill="#999999" stroke="#666666" points="1653,-98.75 1542.5,-98.75 1542.5,-78 1653,-78 1653,-98.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1597.75" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::pathOf</text>
 </a>
 </g>
 </g>
@@ -21,8 +21,8 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="class_store_model.html#ab68d55f45eea235695da5bb987c6bde2" target="_top" xlink:title="Whether a proxy index is a link (or junction) inside the store, the store root excluded.">
-<polygon fill="white" stroke="#666666" points="1506.5,-160.75 1366,-160.75 1366,-140 1506.5,-140 1506.5,-160.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1436.25" y="-147.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::isLinkInStore</text>
+<polygon fill="white" stroke="#666666" points="1506.5,-146.75 1366,-146.75 1366,-126 1506.5,-126 1506.5,-146.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1436.25" y="-133.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::isLinkInStore</text>
 </a>
 </g>
 </g>
@@ -30,8 +30,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1534.82,-129.58C1519.4,-132.86 1503.04,-136.35 1488.22,-139.51"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1535.31,-133.05 1544.36,-127.54 1533.85,-126.2 1535.31,-133.05"/>
+<path fill="none" stroke="#63b8ff" d="M1550.08,-102.42C1525.55,-109.8 1495.93,-118.72 1473.2,-125.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1550.94,-105.82 1559.51,-99.58 1548.92,-99.11 1550.94,-105.82"/>
 </a>
 </g>
 </g>
@@ -39,8 +39,8 @@
 <g id="Node000017" class="node">
 <title>Node17</title>
 <g id="a_Node000017"><a xlink:href="class_store_model.html#a3f87cb8b3ca0d20117f37386e4701691" target="_top" xlink:title="Check if a specific index should be shown.">
-<polygon fill="white" stroke="#666666" points="1497.88,-98.75 1374.62,-98.75 1374.62,-78 1497.88,-78 1497.88,-98.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1436.25" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::showThis</text>
+<polygon fill="white" stroke="#666666" points="1497.88,-69.75 1374.62,-69.75 1374.62,-49 1497.88,-49 1497.88,-69.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1436.25" y="-56.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::showThis</text>
 </a>
 </g>
 </g>
@@ -48,8 +48,8 @@
 <g id="edge23_Node000001_Node000017" class="edge">
 <title>Node1&#45;&gt;Node17</title>
 <g id="a_edge23_Node000001_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1531.14,-104.86C1520.28,-102.95 1509.04,-100.98 1498.29,-99.09"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1530.36,-108.27 1540.81,-106.56 1531.57,-101.38 1530.36,-108.27"/>
+<path fill="none" stroke="#63b8ff" d="M1531.14,-76.45C1519.81,-74.39 1508.08,-72.25 1496.91,-70.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1530.35,-79.86 1540.82,-78.21 1531.6,-72.97 1530.35,-79.86"/>
 </a>
 </g>
 </g>
@@ -66,8 +66,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1380.35,-163.81C1353.32,-170.43 1321.14,-178.3 1295.7,-184.53"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1380.86,-167.29 1389.74,-161.51 1379.19,-160.49 1380.86,-167.29"/>
+<path fill="none" stroke="#63b8ff" d="M1398.16,-151.21C1378.15,-158.94 1352.92,-168.24 1330,-175.38 1319.51,-178.64 1308.11,-181.78 1297.34,-184.55"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1399.24,-154.55 1407.29,-147.65 1396.7,-148.02 1399.24,-154.55"/>
 </a>
 </g>
 </g>
@@ -84,8 +84,8 @@
 <g id="edge3_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge3_Node000002_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1354.53,-153.01C1341.06,-153.45 1327.27,-153.9 1314.34,-154.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1354.34,-156.52 1364.22,-152.69 1354.11,-149.52 1354.34,-156.52"/>
+<path fill="none" stroke="#63b8ff" d="M1354.53,-145.16C1341.06,-146.62 1327.27,-148.12 1314.34,-149.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1354.67,-148.66 1364.23,-144.1 1353.91,-141.7 1354.67,-148.66"/>
 </a>
 </g>
 </g>
@@ -102,8 +102,8 @@
 <g id="edge4_Node000002_Node000005" class="edge">
 <title>Node2&#45;&gt;Node5</title>
 <g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1363.7,-137.53C1346.57,-134.46 1328.45,-131.21 1311.87,-128.23"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1362.84,-140.93 1373.3,-139.26 1364.07,-134.04 1362.84,-140.93"/>
+<path fill="none" stroke="#63b8ff" d="M1354.3,-128.01C1342.26,-126.77 1329.96,-125.5 1318.25,-124.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1353.92,-131.49 1364.23,-129.04 1354.64,-124.53 1353.92,-131.49"/>
 </a>
 </g>
 </g>
@@ -369,15 +369,6 @@
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node17 -->
-<g id="edge25_Node000017_Node000017" class="edge">
-<title>Node17&#45;&gt;Node17</title>
-<g id="a_edge25_Node000017_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1464.67,-110.24C1460.9,-114.08 1451.43,-116.75 1436.25,-116.75 1408.49,-116.75 1399.82,-107.81 1410.23,-99.15"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1468.13,-109.66 1462.59,-100.63 1461.28,-111.14 1468.13,-109.66"/>
-</a>
-</g>
-</g>
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
@@ -391,8 +382,35 @@
 <g id="edge24_Node000017_Node000018" class="edge">
 <title>Node17&#45;&gt;Node18</title>
 <g id="a_edge24_Node000017_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1362.83,-84.44C1352.11,-83.85 1341.03,-83.25 1330.19,-82.66"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1362.59,-87.93 1372.77,-84.98 1362.97,-80.94 1362.59,-87.93"/>
+<path fill="none" stroke="#63b8ff" d="M1362.83,-66.86C1352.11,-67.97 1341.03,-69.11 1330.19,-70.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1363.18,-70.34 1372.77,-65.83 1362.47,-63.38 1363.18,-70.34"/>
+</a>
+</g>
+</g>
+<!-- Node19 -->
+<g id="Node000019" class="node">
+<title>Node19</title>
+<g id="a_Node000019"><a xlink:href="class_store_model.html#a2ce4f60e8ac66f776d0443a2f03bb84a" target="_top" xlink:title="showThis() for a folder with rows: shown when any of them is, or, in a search, when its own name matc...">
+<polygon fill="white" stroke="#666666" points="1319.5,-49.75 1181.25,-49.75 1181.25,-29 1319.5,-29 1319.5,-49.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1250.38" y="-36.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::showsFolder</text>
+</a>
+</g>
+</g>
+<!-- Node17&#45;&gt;Node19 -->
+<g id="edge25_Node000017_Node000019" class="edge">
+<title>Node17&#45;&gt;Node19</title>
+<g id="a_edge25_Node000017_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1378.58,-46.92C1360.05,-44.4 1339.26,-42.05 1319.95,-40.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1377.91,-50.36 1388.3,-48.3 1378.89,-43.43 1377.91,-50.36"/>
+</a>
+</g>
+</g>
+<!-- Node19&#45;&gt;Node17 -->
+<g id="edge26_Node000019_Node000017" class="edge">
+<title>Node19&#45;&gt;Node17</title>
+<g id="a_edge26_Node000019_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1308.08,-51.83C1329.06,-54.69 1352.93,-57.32 1374.28,-59.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1308.65,-48.38 1298.25,-50.44 1307.66,-55.31 1308.65,-48.38"/>
 </a>
 </g>
 </g>
