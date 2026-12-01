@@ -56,22 +56,22 @@ auto GpgIdSigner::run(const QStringList &args, QString *out, QString *err,
   return m_exec(m_gpg, args, input, out, err);
 }
 
-auto GpgIdSigner::haveSecretKey() const -> bool {
-  if (!enabled()) {
-    return false;
-  }
-  // Only the first key signs (see sign()), so only its secret key matters:
-  // a usable second key would let Init start and fail at the signature.
-  const QString &key = m_keys.first();
-  QString out;
-  const int rc =
-      run({QStringLiteral("--with-colons"), QStringLiteral("--fixed-list-mode"),
-           QStringLiteral("--list-secret-keys"), QStringLiteral("--"), key},
-          &out);
-  if (rc != 0) {
-    qCDebug(lcQtPass) << "GPG list-secret-keys failed with code:" << rc;
-    return false;
-  }
+namespace {
+/// One key of a `--list-secret-keys` listing, as haveSecretKey() judges it.
+struct Key {
+  bool signs = false;   ///< Can sign: valid, `s` capability, secret here.
+  bool valid = false;   ///< Not revoked, expired or invalid.
+  bool primary = false; ///< A `sec` record, not an `ssb`.
+  QString fpr;          ///< Its own fingerprint, from the `fpr` after it.
+};
+
+/**
+ * @brief Read gpg's `--with-colons --list-secret-keys` output into blocks:
+ *        a primary key, then its subkeys.
+ * @param out gpg's standard output.
+ * @return The blocks, in listing order.
+ */
+auto signingBlocks(const QString &out) -> QList<QList<Key>> {
   // Records, one per line: a key (sec, or ssb for a subkey) and later its
   // own fpr (an rvk may come between). A user ID is a record of its own,
   // with its colons and line breaks escaped, so nothing a key's owner
@@ -79,15 +79,6 @@ auto GpgIdSigner::haveSecretKey() const -> bool {
   // fingerprint could be fooled by one. A key signs when it can (s in its
   // own capabilities), is not revoked, expired or invalid, and its secret
   // part is here (field 15 is # for a stub).
-  // Configured as a subkey, that subkey must sign. Configured as a primary
-  // key, gpg's --local-user picks a signing key from its whole block, so
-  // the primary or any of its subkeys will do.
-  struct Key {
-    bool signs = false;
-    bool valid = false;
-    bool primary = false;
-    QString fpr;
-  };
   QList<QList<Key>> blocks;
   bool awaitingFpr = false;
   const QStringList lines = out.split(QLatin1Char('\n'));
@@ -118,6 +109,19 @@ auto GpgIdSigner::haveSecretKey() const -> bool {
       awaitingFpr = false;
     }
   }
+  return blocks;
+}
+
+/**
+ * @brief Whether @p blocks hold a secret key that signs as @p key.
+ * @param blocks The listing, as signingBlocks() reads it.
+ * @param key The configured key's fingerprint.
+ * @return Whether gpg can sign with @p key here.
+ */
+auto signsWith(const QList<QList<Key>> &blocks, const QString &key) -> bool {
+  // Configured as a subkey, that subkey must sign. Configured as a primary
+  // key, gpg's --local-user picks a signing key from its whole block, so
+  // the primary or any of its subkeys will do.
   for (const QList<Key> &block : std::as_const(blocks)) {
     // A revoked or expired primary key takes its subkeys with it.
     if (block.isEmpty() || !block.first().valid) {
@@ -137,6 +141,26 @@ auto GpgIdSigner::haveSecretKey() const -> bool {
     }
   }
   return false;
+}
+} // namespace
+
+auto GpgIdSigner::haveSecretKey() const -> bool {
+  if (!enabled()) {
+    return false;
+  }
+  // Only the first key signs (see sign()), so only its secret key matters:
+  // a usable second key would let Init start and fail at the signature.
+  const QString &key = m_keys.first();
+  QString out;
+  const int rc =
+      run({QStringLiteral("--with-colons"), QStringLiteral("--fixed-list-mode"),
+           QStringLiteral("--list-secret-keys"), QStringLiteral("--"), key},
+          &out);
+  if (rc != 0) {
+    qCDebug(lcQtPass) << "GPG list-secret-keys failed with code:" << rc;
+    return false;
+  }
+  return signsWith(signingBlocks(out), key);
 }
 
 auto GpgIdSigner::sign(const QString &gpgIdFile, const QByteArray &contents,

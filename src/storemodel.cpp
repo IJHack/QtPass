@@ -79,22 +79,7 @@ auto StoreModel::showThis(const QModelIndex &index) const -> bool {
   }
   const bool link = inside && Util::isLinkedFolder(filePath);
   if (!link && sourceModel()->rowCount(index) > 0) {
-    for (int nChild = 0; nChild < sourceModel()->rowCount(index); ++nChild) {
-      const QModelIndex childIndex = sourceModel()->index(nChild, 0, index);
-      if (!childIndex.isValid()) {
-        break;
-      }
-      if (showThis(childIndex)) {
-        return true;
-      }
-    }
-    // Or, in a search, by its own name as data() shows it: `admins.gpg` is
-    // found by that name even when none of its entries is. Without a search
-    // a folder still shows only for what it holds, so .git and folders of
-    // other files stay out.
-    return inside && !outside && !path.startsWith(QLatin1String(".git")) &&
-           !filterRegularExpression().pattern().isEmpty() &&
-           path.contains(filterRegularExpression());
+    return showsFolder(index, path, inside, outside);
   }
   if (outside || path.startsWith(".git")) {
     return false;
@@ -105,6 +90,26 @@ auto StoreModel::showThis(const QModelIndex &index) const -> bool {
     path.replace(Util::endsWithGpg(), "");
   }
   return path.contains(filterRegularExpression());
+}
+
+auto StoreModel::showsFolder(const QModelIndex &index, const QString &path,
+                             bool inside, bool outside) const -> bool {
+  for (int nChild = 0; nChild < sourceModel()->rowCount(index); ++nChild) {
+    const QModelIndex childIndex = sourceModel()->index(nChild, 0, index);
+    if (!childIndex.isValid()) {
+      break;
+    }
+    if (showThis(childIndex)) {
+      return true;
+    }
+  }
+  // Or, in a search, by its own name as data() shows it: `admins.gpg` is
+  // found by that name even when none of its entries is. Without a search
+  // a folder still shows only for what it holds, so .git and folders of
+  // other files stay out.
+  return inside && !outside && !path.startsWith(QLatin1String(".git")) &&
+         !filterRegularExpression().pattern().isEmpty() &&
+         path.contains(filterRegularExpression());
 }
 
 auto StoreModel::wordsFilter(const QString &query) -> QRegularExpression {

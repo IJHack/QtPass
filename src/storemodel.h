@@ -154,6 +154,18 @@ private:
    */
   [[nodiscard]] auto pathOf(const QModelIndex &sourceIndex) const -> QString;
 
+  /**
+   * @brief showThis() for a folder with rows: shown when any of them is,
+   *        or, in a search, when its own name matches.
+   * @param index The folder's index in the source model.
+   * @param path Its path relative to the store.
+   * @param inside Whether it lies inside the store, below its root.
+   * @param outside Whether it lies outside the store.
+   * @return Whether the folder is shown.
+   */
+  [[nodiscard]] auto showsFolder(const QModelIndex &index, const QString &path,
+                                 bool inside, bool outside) const -> bool;
+
 public:
   /**
    * @brief Construct a StoreModel.
