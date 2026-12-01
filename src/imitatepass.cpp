@@ -1816,7 +1816,7 @@ auto ImitatePass::reencryptFiles(const QString &dir) -> ReencryptResult {
                                }),
                 files.end());
   }
-  result.total = files.size();
+  result.total = static_cast<int>(files.size());
   emit reencryptProgress(0, result.total);
 
   QString currentDir;
@@ -2193,14 +2193,14 @@ void ImitatePass::reportFailedEntries(const QStringList &failed) {
     return;
   }
   QStringList listed = failed.mid(0, kReencryptMaxListedFailures);
-  const int more = failed.size() - listed.size();
+  const int more = static_cast<int>(failed.size() - listed.size());
   if (more > 0) {
     listed << tr("... and %n more", nullptr, more);
   }
-  emit critical(
-      tr("Re-encryption failed"),
-      tr("%n file(s) could not be re-encrypted:", nullptr, failed.size()) +
-          "\n\n" + listed.join('\n'));
+  emit critical(tr("Re-encryption failed"),
+                tr("%n file(s) could not be re-encrypted:", nullptr,
+                   static_cast<int>(failed.size())) +
+                    "\n\n" + listed.join('\n'));
 }
 
 auto ImitatePass::settleAutoPushHold(const ReencryptResult &result,
@@ -2285,7 +2285,7 @@ void ImitatePass::reportReencryptOutcome(const ReencryptResult &result,
         m_reencryptPushing = false;
       } else {
         emit statusMsg(tr("Not pushing: %n file(s) failed to re-encrypt",
-                          nullptr, result.failed.size()),
+                          nullptr, static_cast<int>(result.failed.size())),
                        5000);
       }
     }

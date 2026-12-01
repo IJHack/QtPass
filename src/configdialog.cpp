@@ -793,7 +793,7 @@ void ConfigDialog::setProfiles(Profiles profiles,
   int currentRow = -1;
   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {
     if (i.key() == currentProfile) {
-      currentRow = m_entries.size();
+      currentRow = static_cast<int>(m_entries.size());
     }
     m_entries.append({i.key(), i.value(), i.key()});
     ui->profileList->addItem(i.key());
@@ -930,7 +930,7 @@ void ConfigDialog::on_addButton_clicked() {
   entry.profile.path = ui->storePath->text();
   m_entries.append(entry);
   ui->profileList->addItem(entry.name);
-  ui->profileList->setCurrentRow(m_entries.size() - 1);
+  ui->profileList->setCurrentRow(static_cast<int>(m_entries.size()) - 1);
   ui->profileName->setFocus();
   ui->profileName->selectAll();
   validate();

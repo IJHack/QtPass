@@ -1149,7 +1149,7 @@ auto RealPass::entryFingerprint(const QString &path) -> QByteArray {
   // insert, and a co-writer could pad an entry to gigabytes. An encryption
   // never gives the same head twice, as the session key encrypted to each
   // recipient comes first and is fresh every time.
-  constexpr qint64 kHeadBytes = 64 * 1024;
+  constexpr qint64 kHeadBytes = qint64{64} * 1024;
   const QByteArray head = file.read(kHeadBytes);
   if (head.isEmpty() && file.size() > 0) {
     return {};

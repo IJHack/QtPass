@@ -17,7 +17,7 @@ constexpr qsizetype kMaxLines = 40;
 /// See kMaxLines.
 constexpr qsizetype kMaxChars = 4000;
 /// Characters of a message kept whole under "Show Details...".
-constexpr qsizetype kMaxDetailChars = 256 * 1024;
+constexpr qsizetype kMaxDetailChars = qsizetype{256} * 1024;
 
 /**
  * @brief The first @p chars UTF-16 units of @p text, or its last with

@@ -178,7 +178,7 @@ public:
    * it held in memory and then shown (scan ANT-2026-VQGRD45V). The end is
    * kept because that is where the error is.
    */
-  static constexpr qsizetype kMaxStderrBytes = 64 * 1024;
+  static constexpr qsizetype kMaxStderrBytes = qsizetype{64} * 1024;
 
   /**
    * @class CappedOutput

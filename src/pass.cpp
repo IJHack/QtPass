@@ -1447,10 +1447,12 @@ auto Pass::refuseChangedList() -> bool {
   if (!m_expectedList) {
     return false;
   }
+  // A copy: recipientsForEditing() is a member call, after which the
+  // optional cannot be known to hold a value any more.
+  const ExpectedList expected = *m_expectedList;
   const RecipientsForEditing now =
-      recipientsForEditing(m_expectedList->dir, m_expectedList->passStore);
-  if (now.state == m_expectedList->state &&
-      now.recipients == m_expectedList->recipients) {
+      recipientsForEditing(expected.dir, expected.passStore);
+  if (now.state == expected.state && now.recipients == expected.recipients) {
     return false;
   }
   const QString why =
