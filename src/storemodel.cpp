@@ -122,7 +122,7 @@ auto StoreModel::wordsFilter(const QString &query) -> QRegularExpression {
                QLatin1Char(')');
   }
   if (pattern.isEmpty()) {
-    return QRegularExpression();
+    return {};
   }
   return QRegularExpression(QLatin1Char('^') + pattern,
                             QRegularExpression::CaseInsensitiveOption |
@@ -151,6 +151,7 @@ auto StoreModel::pathOf(const QModelIndex &sourceIndex) const -> QString {
                                    : info.absoluteFilePath();
 }
 
+// NOLINTNEXTLINE(google-default-arguments): see the declaration.
 auto StoreModel::hasChildren(const QModelIndex &parent) const -> bool {
   return !isLinkInStore(parent) && QSortFilterProxyModel::hasChildren(parent);
 }

@@ -46,10 +46,10 @@
 namespace {
 /// Dynamic property markOtpFieldEdited() sets on the line edit the user typed
 /// in; normalizeOtpField() reads it from the field that is the OTP one.
-const char kOtpEditedProperty[] = "qtpassOtpEdited";
+constexpr const char *kOtpEditedProperty = "qtpassOtpEdited";
 /// Dynamic property holding a field row's verbatim source line, so
 /// getPassword() can write an untouched field back exactly as it was read.
-const char kOriginalLineProperty[] = "qtpassOriginalLine";
+constexpr const char *kOriginalLineProperty = "qtpassOriginalLine";
 } // namespace
 
 PasswordDialog::PasswordDialog(PasswordConfiguration passConfig,

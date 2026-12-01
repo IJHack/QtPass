@@ -9,6 +9,7 @@
 #define SRC_PASSWORDCONFIGURATION_H_
 
 #include <QString>
+#include <array>
 
 /**
  * @struct PasswordConfiguration
@@ -44,7 +45,7 @@ struct PasswordConfiguration {
    * @brief The alphabet of each character set, indexed by CharacterSet. Only
    * the CUSTOM entry is meant to be changed after construction.
    */
-  QString Characters[CHARSETS_COUNT];
+  std::array<QString, CHARSETS_COUNT> Characters;
   /**
    * @brief Construct a PasswordConfiguration with sensible defaults.
    */

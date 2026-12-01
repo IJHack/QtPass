@@ -201,8 +201,11 @@ public:
    * @param parent Proxy index.
    * @return false for a link inside the store, otherwise as the base class.
    */
+  // The default argument is QAbstractItemModel's own, kept as declared there.
+  // NOLINTBEGIN(google-default-arguments)
   [[nodiscard]] auto
   hasChildren(const QModelIndex &parent = QModelIndex()) const -> bool override;
+  // NOLINTEND(google-default-arguments)
   /**
    * @brief Nothing to fetch under a link inside the store, so the file
    *        system model never lists what the link points to.

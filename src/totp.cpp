@@ -24,15 +24,16 @@
 #include <QUrlQuery>
 #include <QtEndian>
 #include <QtGlobal>
+#include <string_view>
 
 #include <algorithm>
 
 namespace {
 
 /// Steam Guard's alphabet: no A, E, I, L, O, S, U, Z, 0 or 1.
-constexpr char kSteamAlphabet[] = "23456789BCDFGHJKMNPQRTVWXY";
-/// Number of symbols in kSteamAlphabet, excluding the terminating NUL.
-constexpr quint64 kSteamAlphabetSize = sizeof(kSteamAlphabet) - 1;
+constexpr std::string_view kSteamAlphabet = "23456789BCDFGHJKMNPQRTVWXY";
+/// Number of symbols in kSteamAlphabet.
+constexpr quint64 kSteamAlphabetSize = kSteamAlphabet.size();
 /// Shortest HMAC output the dynamic truncation below can read from (SHA-1).
 constexpr int kMinHmacSize = 20;
 
