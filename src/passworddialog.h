@@ -356,6 +356,15 @@ private:
    */
   auto resolveNewEntry(QString *problem) const -> QString;
   /**
+   * @brief Why a name inside the store cannot be saved as a new entry: it
+   * would be hidden, lies behind a link, or is taken by an entry or folder.
+   * @param absolute The entry's absolute path, without `.gpg`.
+   * @param rel The same path relative to the store root.
+   * @return A translated reason, or an empty string when the name is free.
+   */
+  auto whyNotSavedAs(const QString &absolute, const QString &rel) const
+      -> QString;
+  /**
    * @brief Re-runs resolveNewEntry() as the user types or picks a folder:
    * shows the problem (if any) in the status label and enables OK only for a
    * usable name.

@@ -1160,6 +1160,70 @@ auto RealPass::entryFingerprint(const QString &path) -> QByteArray {
   return hash.result();
 }
 
+void RealPass::removeLinkedFolder(const QString &full) {
+  if (!Util::removeTree(full)) {
+    const QString why = tr("Could not remove the link %1.").arg(full);
+    emit critical(tr("Delete failed"), why);
+    emit processErrorExit(1, why);
+    return;
+  }
+  if (m_settings.useGit) {
+    // `pass git` exits 0 whatever git did, so ask by output whether git
+    // knew the link (these quick lookups block; the commit is queued).
+    const QString rel = QDir(m_settings.passStore).relativeFilePath(full);
+    // With the store's environment (PASSWORD_STORE_DIR), as executePass.
+    QString known;
+    QString err;
+    // The link is gone from disk either way. A failed lookup or rm leaves
+    // git tracking it: say so rather than report a clean removal.
+    bool recorded = Executor::executeBlocking(
+                        exec.environment(), m_settings.passExecutable,
+                        {"git", "ls-files", "--", rel}, &known, &err) == 0;
+    if (recorded && !known.trimmed().isEmpty()) {
+      recorded =
+          Executor::executeBlocking(
+              exec.environment(), m_settings.passExecutable,
+              {"git", "rm", "-q", "--cached", "--", rel}, &known, &err) == 0;
+      if (recorded) {
+        // `pass git commit` is git's commit as it is: pass adds -S only
+        // to the commits it makes itself, so ask as its git_commit() does.
+        QString signs;
+        const bool sign =
+            Executor::executeBlocking(
+                exec.environment(), m_settings.passExecutable,
+                {"git", "config", "--bool", "--get", "pass.signcommits"},
+                &signs, nullptr) == 0 &&
+            signs.trimmed() == QLatin1String("true");
+        QStringList commit{"git", "commit", "-q"};
+        if (sign) {
+          commit << "-S";
+        }
+        // Queued, as every other commit, so a signer or hook that waits
+        // (a pinentry, an agent) does not freeze the window; finished()
+        // judges it by what is left staged, since `pass git` exits 0
+        // whatever git did.
+        m_linkCommits.enqueue(
+            {rel, m_settings.passExecutable, exec.environment()});
+        executePass(GIT_COMMIT,
+                    commit + QStringList{"-m",
+                                         "Remove for " + rel + " using QtPass.",
+                                         "--", rel});
+        return;
+      }
+    }
+    if (!recorded) {
+      const QString why =
+          tr("The link %1 was removed, but git could not record it: %2")
+              .arg(rel, err.trimmed());
+      emit critical(tr("Delete incomplete"), why);
+      emit processErrorExit(1, why);
+    }
+  }
+  // Nothing ran for pass to finish: the removal is done here, and the
+  // store changed.
+  emit finishedRemove(QString(), QString());
+}
+
 void RealPass::Remove(QString file, bool isDir) {
   // Nothing behind a link is the store's to delete.
   if (refuseLinkedPath(isDir ? file : file + ".gpg", LinkScope::ParentsOnly)) {
@@ -1173,67 +1237,7 @@ void RealPass::Remove(QString file, bool isDir) {
   // git is only asked to forget it. pass rm -f on a linked .gpg unlinks.
   const QString full = QDir::cleanPath(m_settings.passStore + file);
   if (isDir && Util::isLinkedFolder(full)) {
-    if (!Util::removeTree(full)) {
-      const QString why = tr("Could not remove the link %1.").arg(full);
-      emit critical(tr("Delete failed"), why);
-      emit processErrorExit(1, why);
-      return;
-    }
-    if (m_settings.useGit) {
-      // `pass git` exits 0 whatever git did, so ask by output whether git
-      // knew the link (these quick lookups block; the commit is queued).
-      const QString rel = QDir(m_settings.passStore).relativeFilePath(full);
-      // With the store's environment (PASSWORD_STORE_DIR), as executePass.
-      QString known;
-      QString err;
-      // The link is gone from disk either way. A failed lookup or rm leaves
-      // git tracking it: say so rather than report a clean removal.
-      bool recorded = Executor::executeBlocking(
-                          exec.environment(), m_settings.passExecutable,
-                          {"git", "ls-files", "--", rel}, &known, &err) == 0;
-      if (recorded && !known.trimmed().isEmpty()) {
-        recorded =
-            Executor::executeBlocking(
-                exec.environment(), m_settings.passExecutable,
-                {"git", "rm", "-q", "--cached", "--", rel}, &known, &err) == 0;
-        if (recorded) {
-          // `pass git commit` is git's commit as it is: pass adds -S only
-          // to the commits it makes itself, so ask as its git_commit() does.
-          QString signs;
-          const bool sign =
-              Executor::executeBlocking(
-                  exec.environment(), m_settings.passExecutable,
-                  {"git", "config", "--bool", "--get", "pass.signcommits"},
-                  &signs, nullptr) == 0 &&
-              signs.trimmed() == QLatin1String("true");
-          QStringList commit{"git", "commit", "-q"};
-          if (sign) {
-            commit << "-S";
-          }
-          // Queued, as every other commit, so a signer or hook that waits
-          // (a pinentry, an agent) does not freeze the window; finished()
-          // judges it by what is left staged, since `pass git` exits 0
-          // whatever git did.
-          m_linkCommits.enqueue(
-              {rel, m_settings.passExecutable, exec.environment()});
-          executePass(
-              GIT_COMMIT,
-              commit + QStringList{"-m", "Remove for " + rel + " using QtPass.",
-                                   "--", rel});
-          return;
-        }
-      }
-      if (!recorded) {
-        const QString why =
-            tr("The link %1 was removed, but git could not record it: %2")
-                .arg(rel, err.trimmed());
-        emit critical(tr("Delete incomplete"), why);
-        emit processErrorExit(1, why);
-      }
-    }
-    // Nothing ran for pass to finish: the removal is done here, and the
-    // store changed.
-    emit finishedRemove(QString(), QString());
+    removeLinkedFolder(full);
     return;
   }
   executePass(PASS_REMOVE, {"rm", (isDir ? "-rf" : "-f"), "--", file});
