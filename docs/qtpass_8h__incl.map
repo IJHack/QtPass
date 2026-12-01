@@ -1,24 +1,26 @@
 <map id="src/qtpass.h" name="src/qtpass.h">
-<area shape="rect" id="Node000001" title="QtPass: UI&#45;neutral glue that turns backend completion signals into formatted output,..." alt="" coords="347,5,446,33"/>
-<area shape="rect" id="Node000002" href="$clipboardmanager_8h.html" title="ClipboardManager, which puts secrets on the clipboard and removes them again, and the MIME data that ..." alt="" coords="186,81,336,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="375,33,299,76,297,71,370,35"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="5,157,79,184"/>
-<area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="344,30,265,52,175,83,118,115,71,149,68,145,116,111,173,79,263,46,349,28"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="360,81,433,109"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="398,31,399,67,394,64,395,36"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="458,81,538,109"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="415,31,470,72,465,72,414,36"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="562,81,639,109"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="433,31,553,75,547,76,433,36"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="103,157,202,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,108,186,150,183,145,239,110"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="222,112,94,154,93,149,221,107"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="226,157,295,184"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="263,107,263,142,258,140,259,111"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="320,157,412,184"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="280,107,338,148,332,148,279,112"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="437,157,506,184"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="299,107,424,152,419,152,298,112"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="530,157,604,184"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="318,107,518,155,512,157,317,112"/>
+<area shape="rect" id="Node000001" title="QtPass: UI&#45;neutral glue that turns backend completion signals into formatted output,..." alt="" coords="410,5,509,33"/>
+<area shape="rect" id="Node000002" href="$clipboardmanager_8h.html" title="ClipboardManager, which puts secrets on the clipboard and removes them again, and the MIME data that ..." alt="" coords="248,81,398,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="438,33,362,76,360,71,433,35"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,157,79,184"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="407,33,328,55,238,84,154,118,82,152,80,147,151,113,236,78,327,50,412,31"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="423,81,496,109"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="461,31,462,67,457,64,458,36"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="520,81,601,109"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="478,31,533,72,528,71,477,36"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="625,81,702,109"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="496,31,615,75,610,76,495,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="103,157,197,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="295,109,195,153,194,148,290,110"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="220,157,320,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="316,108,290,146,287,142,311,110"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="274,112,94,158,93,153,272,107"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="343,157,413,184"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="334,107,362,145,357,143,332,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="437,157,530,184"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="353,107,444,150,438,150,351,112"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="554,157,623,184"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="371,107,541,155,536,156,370,112"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="648,157,722,184"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="398,107,635,156,630,157,397,112"/>
 </map>

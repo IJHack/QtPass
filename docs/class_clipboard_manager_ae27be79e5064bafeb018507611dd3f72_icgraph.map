@@ -1,0 +1,18 @@
+<map id="ClipboardManager::saveWhatWasThere" name="ClipboardManager::saveWhatWasThere">
+<area shape="rect" id="Node000001" title="Save what mode holds before the first secret of an autoclear window, for clear() to put back; saved a..." alt="" coords="1051,36,1264,81"/>
+<area shape="rect" id="Node000002" href="$class_clipboard_manager.html#a7c807bebb29c44b69965ebee13becb99" title="Copy text into the system clipboard (or the X11 primary selection when configured) and arm the autocl..." alt="" coords="796,44,1003,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1032,58,1003,61,1003,56,1037,58"/>
+<area shape="rect" id="Node000003" href="$class_clipboard_manager.html#a5542929aedc19e3572d1b25328959c6c" title="Handle clipboard copying for a shown entry." alt="" coords="546,5,734,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="778,44,734,41,734,36,784,44"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="531,74,748,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="778,72,749,78,749,73,783,71"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,74,483,102"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="513,88,484,90,483,85,518,87"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="427,58,413,55,385,52,358,54,343,59,340,65,346,74,341,73,334,65,340,55,357,49,385,47,415,50,432,59"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,74,239,102"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="269,97,239,99,239,94,274,96"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,150,232,178"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="322,107,173,152,172,147,317,106"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="254,76,289,78,284,79,255,81"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="166,135,151,131,122,128,94,130,79,135,75,141,82,150,77,149,70,141,76,131,93,125,122,123,153,126,171,134"/>
+</map>

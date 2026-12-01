@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"class_pass.html#a3aadcc1218b87ee1c457953feaaaafbc":[1,0,3,117],
+"class_pass.html#a3d45abeffc8d61f58828959e74b26176":[1,0,3,55],
 "class_pass.html#a433f0bf99f1a4fdd8e56944ff234eb2b":[1,0,3,112],
 "class_pass.html#a45818547e0b844bd6f111a67b3e9b249":[1,0,3,53],
 "class_pass.html#a4a2fc7833af61945b684295de61894cd":[1,0,3,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "class_q_push_button_show_password.html#a2205735cfa6683a8574d8d125f3112fb":[1,6,4,4],
 "class_q_push_button_show_password.html#a3ac89ce3aabb2e32696459c0b936ce78":[1,6,4,3],
 "class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122":[1,6,4,1],
-"class_q_push_button_show_password.html#ad2776ccae25516e9fb7c64fb16e6167d":[1,6,4,5],
-"class_q_push_button_show_password.html#aed1d368f2dac66057349e9b7d45c62d1":[1,6,4,2],
-"class_q_push_button_with_clipboard.html":[1,6,5]
+"class_q_push_button_show_password.html#ad2776ccae25516e9fb7c64fb16e6167d":[1,6,4,5]
 };

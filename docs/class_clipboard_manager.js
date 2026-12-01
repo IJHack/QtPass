@@ -5,6 +5,8 @@ var class_clipboard_manager =
     [ "copyIfAlways", "class_clipboard_manager.html#a5542929aedc19e3572d1b25328959c6c", null ],
     [ "copyText", "class_clipboard_manager.html#a7c807bebb29c44b69965ebee13becb99", null ],
     [ "forgetIfSaved", "class_clipboard_manager.html#a764964ed0180589399caa5b03504283c", null ],
+    [ "makeRoomInOtherCopies", "class_clipboard_manager.html#a535603bc11d44354f0deaa3261fbd5ee", null ],
+    [ "saveWhatWasThere", "class_clipboard_manager.html#ae27be79e5064bafeb018507611dd3f72", null ],
     [ "setAutoclearTimer", "class_clipboard_manager.html#a6614eba6805293ea0ff96118c0567872", null ],
     [ "statusMessage", "class_clipboard_manager.html#ac2d547f75aeb2c6bb2755be4b30c777b", null ],
     [ "trackCopied", "class_clipboard_manager.html#a17f2c6bd33ca83f2044ef232b8edf65a", null ],

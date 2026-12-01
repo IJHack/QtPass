@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"struct_native_grep_1_1_worker.html":[1,0,1,0],
+"struct_native_grep_1_1_worker.html#a5dd658bbb228077a92546358b9437d85":[1,0,1,0,1],
 "struct_native_grep_1_1_worker.html#ab2d52f36bec34c01a8f6fef909380a24":[1,0,1,0,0],
 "struct_pass_1_1_edit_readers.html":[1,0,3,1],
 "struct_pass_1_1_edit_readers.html#a793cefb7b24491480fa6a3dda1aae0b3":[1,0,3,1,0],
