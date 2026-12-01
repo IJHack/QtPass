@@ -1,5 +1,8 @@
 <map id="RnpCrypto::listKeys" name="RnpCrypto::listKeys">
-<area shape="rect" id="Node000001" title="The primary keys in the keyring." alt="" coords="231,5,379,33"/>
-<area shape="rect" id="Node000002" href="$class_rnp_crypto.html#ae6e958a87ecd1fa49b1159b2ad07e579" title="Writes the keyring to dir: keyring.gpg, public and secret keys in one file (OpenPGP keys,..." alt="" coords="5,5,183,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,19,183,22,183,17,218,19"/>
+<area shape="rect" id="Node000001" title="The primary keys in the keyring." alt="" coords="465,44,613,72"/>
+<area shape="rect" id="Node000002" href="$class_rnp_crypto.html#afdceaceeece4d4929fbd62debe429998" title="Whether saveKeyring() may write the secret keys without the user&#39;s consent: each is protected by a pa..." alt="" coords="231,5,417,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="447,46,418,44,418,38,452,46"/>
+<area shape="rect" id="Node000003" href="$class_rnp_crypto.html#ae6e958a87ecd1fa49b1159b2ad07e579" title="Writes the keyring to dir: keyring.gpg, public and secret keys in one file (OpenPGP keys,..." alt="" coords="5,44,183,72"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="446,62,417,65,231,65,183,64,183,59,231,60,417,60,452,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,43,184,49,183,44,218,42"/>
 </map>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"struct_named_value.html#a2c5db0fcfdabcee423cc74c6e5362867":[1,3,2,0],
 "struct_named_value.html#a6fe60f7b7f43af03ac3a00e0a8d1b1e8":[1,3,2,1],
 "struct_named_value.html#a7e9785f69be8f0cce61f22113bbf725d":[1,3,2,2],
 "struct_native_grep_1_1_worker.html":[1,0,1,0],

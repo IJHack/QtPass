@@ -487,6 +487,7 @@ var group__backend =
       [ "~RnpCrypto", "class_rnp_crypto.html#a83c893c7557cd64c31902561c1dee980", null ],
       [ "decrypt", "class_rnp_crypto.html#a9a472ef22897f9d80c62ddb62a342696", null ],
       [ "encrypt", "class_rnp_crypto.html#ac87baaf06247c5f80e3f32a36c44c60b", null ],
+      [ "everySecretIsProtected", "class_rnp_crypto.html#afdceaceeece4d4929fbd62debe429998", null ],
       [ "importKeys", "class_rnp_crypto.html#a4c706b9a5c20ce2c1eb8c666c8af1bcd", null ],
       [ "isValid", "class_rnp_crypto.html#abcf881c3df59955359ec12f5cb794f1c", null ],
       [ "listKeys", "class_rnp_crypto.html#abb1ff64a36e7589409a89d853785e072", null ],

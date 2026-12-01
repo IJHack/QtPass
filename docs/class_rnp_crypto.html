@@ -180,6 +180,11 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a08e85cba6d5f77da56509a1882273222" id="r_a08e85cba6d5f77da56509a1882273222"><td class="memItemLeft">static constexpr qint64&#160;</td><td class="memItemRight"><a class="el" href="#a08e85cba6d5f77da56509a1882273222">kMaxKeyringBytes</a> = 64LL * 1024 * 1024</td></tr>
 <tr class="memdesc:a08e85cba6d5f77da56509a1882273222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most bytes of a keyring file: <a class="el" href="#ae6e958a87ecd1fa49b1159b2ad07e579" title="Writes the keyring to dir: keyring.gpg, public and secret keys in one file (OpenPGP keys,...">saveKeyring()</a> writes no larger one, <a class="el" href="#ac556c26fad6682ee3090fc1fc5fe6e67" title="Adds the keyring in dir (as saveKeyring() wrote it) to this one. Secret keys stay protected until an ...">loadKeyring()</a> reads no larger one.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:afdceaceeece4d4929fbd62debe429998" id="r_afdceaceeece4d4929fbd62debe429998"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#afdceaceeece4d4929fbd62debe429998">everySecretIsProtected</a> (QString *error) const -&gt; bool</td></tr>
+<tr class="memdesc:afdceaceeece4d4929fbd62debe429998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#ae6e958a87ecd1fa49b1159b2ad07e579" title="Writes the keyring to dir: keyring.gpg, public and secret keys in one file (OpenPGP keys,...">saveKeyring()</a> may write the secret keys without the user's consent: each is protected by a passphrase, in a way RNP can name.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a90630c8fa95947522fdaec175b62ea8b" id="r_a90630c8fa95947522fdaec175b62ea8b"><td class="memItemLeft">rnp_ffi_st *&#160;</td><td class="memItemRight"><a class="el" href="#a90630c8fa95947522fdaec175b62ea8b">m_ffi</a> = nullptr</td></tr>
@@ -338,6 +343,54 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="afdceaceeece4d4929fbd62debe429998" name="afdceaceeece4d4929fbd62debe429998"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdceaceeece4d4929fbd62debe429998">&#9670;&#160;</a></span>everySecretIsProtected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto RnpCrypto::everySecretIsProtected </td>
+          <td>(</td>
+          <td class="paramtype">QString *</td>          <td class="paramname"><span class="paramname"><em>error</em></span></td><td>)</td>
+          <td> const -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="#ae6e958a87ecd1fa49b1159b2ad07e579" title="Writes the keyring to dir: keyring.gpg, public and secret keys in one file (OpenPGP keys,...">saveKeyring()</a> may write the secret keys without the user's consent: each is protected by a passphrase, in a way RNP can name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">error</td><td>Set to the reason when one is not. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false when a secret key is unprotected, has a protection RNP cannot name, or the keys cannot be walked. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l01056">1056</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_afdceaceeece4d4929fbd62debe429998_cgraph.svg" width="394" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary">
+</div>
+<div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_afdceaceeece4d4929fbd62debe429998_icgraph.svg" width="423" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a4c706b9a5c20ce2c1eb8c666c8af1bcd" name="a4c706b9a5c20ce2c1eb8c666c8af1bcd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4c706b9a5c20ce2c1eb8c666c8af1bcd">&#9670;&#160;</a></span>importKeys()</h2>
 
@@ -433,12 +486,12 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>One entry per primary key, in the keyring's order. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00822">822</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
-<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-0-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00860">860</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
 </div>
-<div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_abb1ff64a36e7589409a89d853785e072_icgraph.svg" width="384" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_abb1ff64a36e7589409a89d853785e072_icgraph.svg" width="619" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -472,11 +525,11 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the keyring loaded (or there was none). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l01137">1137</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
-<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-1-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l01151">1151</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary">
 </div>
-<div id="dynsection-1-content" class="dyncontent hidden">
+<div id="dynsection-3-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_ac556c26fad6682ee3090fc1fc5fe6e67_cgraph.svg" width="594" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -517,7 +570,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether every secret part of the key here is now protected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00987">987</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00997">997</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
 
 </div>
 </div>
@@ -557,12 +610,12 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the keyring was written; false, and nothing written, also when it would be larger than <a class="el" href="#ac556c26fad6682ee3090fc1fc5fe6e67" title="Adds the keyring in dir (as saveKeyring() wrote it) to this one. Secret keys stay protected until an ...">loadKeyring()</a> reads. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l01046">1046</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l01083">1083</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
 </div>
-<div id="dynsection-2-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_ae6e958a87ecd1fa49b1159b2ad07e579_cgraph.svg" width="100%" height="407"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-4-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_rnp_crypto_ae6e958a87ecd1fa49b1159b2ad07e579_cgraph.svg" width="100%" height="457"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -656,7 +709,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The binary signature, empty on failure. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00882">882</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00892">892</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
 
 </div>
 </div>
@@ -695,7 +748,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The signing key's fingerprint and its primary key's, as <a class="el" href="class_gpg_id_signer.html#a07ad9a63bb51e600fbec248d3028c2f0" title="Pick the fingerprints out of gpg&#39;s --status-fd VALIDSIG line.">GpgIdSigner::validSigFingerprints()</a> gives them; empty when no signature counts. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00934">934</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8cpp_source.html#l00944">944</a> of file <a class="el" href="rnpcrypto_8cpp_source.html">rnpcrypto.cpp</a>.</p>
 
 </div>
 </div>
@@ -776,7 +829,7 @@ Private Attributes</h2></td></tr>
 
 <p>RNP's handle holding this object's keyring; null when RNP could not be initialised, and every operation then fails with an error. </p>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00290">290</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00300">300</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
 
 </div>
 </div>
@@ -802,7 +855,7 @@ Private Attributes</h2></td></tr>
 
 <p>Largest plaintext <a class="el" href="#a9a472ef22897f9d80c62ddb62a342696" title="Decrypts an OpenPGP message with any secret key in the keyring.">decrypt()</a> returns, in bytes. </p>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00297">297</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00307">307</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
 
 </div>
 </div>
@@ -828,7 +881,7 @@ Private Attributes</h2></td></tr>
 
 <p>Asked for the passphrase of a locked secret key during decryption; set with <a class="el" href="#a34d4b3fba554ee557ae749a3455992bf" title="Sets how secret-key passphrases are obtained.">setPassphraseProvider()</a>, empty for none. </p>
 
-<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00295">295</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="rnpcrypto_8h_source.html#l00305">305</a> of file <a class="el" href="rnpcrypto_8h_source.html">rnpcrypto.h</a>.</p>
 
 </div>
 </div>

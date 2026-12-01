@@ -1,0 +1,5 @@
+<map id="RnpCrypto::everySecretIsProtected" name="RnpCrypto::everySecretIsProtected">
+<area shape="rect" id="Node000001" title="Whether saveKeyring() may write the secret keys without the user&#39;s consent: each is protected by a pa..." alt="" coords="5,5,192,50"/>
+<area shape="rect" id="Node000002" href="$class_rnp_crypto.html#abb1ff64a36e7589409a89d853785e072" title="The primary keys in the keyring." alt="" coords="240,14,388,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,25,227,27,222,28,192,30"/>
+</map>
