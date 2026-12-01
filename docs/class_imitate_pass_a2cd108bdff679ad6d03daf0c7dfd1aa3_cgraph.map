@@ -88,7 +88,7 @@
 <area shape="poly" id="edge42_Node000036_Node000039" title=" " alt="" coords="1153,194,1211,222,1274,247,1303,258,1298,258,1272,252,1208,227,1153,199"/>
 <area shape="poly" id="edge43_Node000036_Node000040" title=" " alt="" coords="1225,167,1360,172,1432,182,1503,197,1569,222,1627,255,1621,254,1567,227,1502,202,1431,187,1359,178,1226,172"/>
 <area shape="rect" id="Node000041" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="1306,5,1469,33"/>
-<area shape="poly" id="edge44_Node000036_Node000041" title=" " alt="" coords="1140,149,1223,84,1246,62,1272,44,1294,37,1289,39,1274,48,1250,66,1227,88,1143,153"/>
+<area shape="poly" id="edge44_Node000036_Node000041" title=" " alt="" coords="1144,149,1223,91,1246,66,1256,54,1272,44,1294,36,1289,38,1274,48,1259,58,1250,69,1227,94,1147,153"/>
 <area shape="rect" id="Node000042" href="$class_gpg_id_generation.html#a2e43ee7d9b9fe9a24572a1b2e1c9654d" title="Whether header fits the store this device knows by pinned: its store line names that id,..." alt="" coords="1281,211,1494,238"/>
 <area shape="poly" id="edge45_Node000036_Node000042" title=" " alt="" coords="1225,192,1296,207,1290,208,1226,198"/>
 <area shape="rect" id="Node000043" href="$class_gpg_id_generation.html#aa86015bb280ffcb87fe676eed5fd3820" title="The refusal for a list older than the one accepted here: a rollback, or an unbound list that could be..." alt="" coords="1290,109,1485,137"/>
@@ -105,7 +105,9 @@
 <area shape="poly" id="edge57_Node000047_Node000002" title=" " alt="" coords="404,408,516,385,512,388,407,412"/>
 <area shape="rect" id="Node000048" href="$class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c" title="The folder list getGpgIdPath() passed over on its way up to the one it returns, if it passed one over..." alt="" coords="506,411,654,438"/>
 <area shape="poly" id="edge58_Node000047_Node000048" title=" " alt="" coords="432,422,494,423,489,426,433,427"/>
-<area shape="rect" id="Node000049" href="$class_gpg_id_generation.html#aa3fa72700010970eb5cec52fc489a936" title="Whether this device accepted or wrote a list at gpgIdFile before, of any generation: a headerless lis..." alt="" coords="752,217,922,245"/>
+<area shape="rect" id="Node000049" href="$class_pass.html#a4fd58bb9b18c50cb6b92a6683bde18e2" title="What skippedGpgId() concludes at one folder on its way up." alt="" coords="761,217,913,245"/>
 <area shape="poly" id="edge59_Node000048_Node000049" title=" " alt="" coords="652,408,679,396,722,364,760,326,816,260,820,256,764,330,725,368,682,400,655,413"/>
-<area shape="poly" id="edge60_Node000049_Node000041" title=" " alt="" coords="858,215,917,177,993,137,1069,104,1130,83,1272,43,1308,36,1303,38,1274,48,1132,88,1071,109,995,142,920,182,861,219"/>
+<area shape="rect" id="Node000050" href="$class_gpg_id_generation.html#aa3fa72700010970eb5cec52fc489a936" title="Whether this device accepted or wrote a list at gpgIdFile before, of any generation: a headerless lis..." alt="" coords="1024,53,1194,81"/>
+<area shape="poly" id="edge60_Node000049_Node000050" title=" " alt="" coords="860,215,1074,88,1069,91,863,219"/>
+<area shape="poly" id="edge61_Node000050_Node000041" title=" " alt="" coords="1193,50,1294,35,1289,37,1195,55"/>
 </map>

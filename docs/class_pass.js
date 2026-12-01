@@ -60,6 +60,7 @@ var class_pass =
     [ "GitPull_b", "class_pass.html#a87e2fdc79528cc18678d7c489301af83", null ],
     [ "GitPush", "class_pass.html#a7b5fa97ca6f3795512ac7c10db5c8f09", null ],
     [ "GitPushAutomatic", "class_pass.html#a45818547e0b844bd6f111a67b3e9b249", null ],
+    [ "gpgIdVerdictIn", "class_pass.html#a4fd58bb9b18c50cb6b92a6683bde18e2", null ],
     [ "gpgSupportsEd25519", "class_pass.html#a57cc7915c4d3f4a795b0ec8ad4056482", null ],
     [ "Grep", "class_pass.html#a3d45abeffc8d61f58828959e74b26176", null ],
     [ "handleProcessError", "class_pass.html#a23d86a80c0e1772771f097062dc0ab7c", null ],

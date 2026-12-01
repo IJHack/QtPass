@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"struct_imitate_pass_1_1_written_gpg_id.html#a5c9d73507728e1049b8ea31fb2db9103":[1,0,0,4,0],
+"struct_import_key_dialog_1_1_block_keys.html":[1,2,7,0],
+"struct_import_key_dialog_1_1_block_keys.html#a5896c6023a179fae8a96f73b0179af79":[1,2,7,0,0],
 "struct_import_key_dialog_1_1_block_keys.html#adbbe0af66db9c5973f2f51c12946bcf7":[1,2,7,0,1],
 "struct_named_value.html":[1,3,2],
 "struct_named_value.html#a2c5db0fcfdabcee423cc74c6e5362867":[1,3,2,0],

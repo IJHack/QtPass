@@ -43,17 +43,17 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">96.2&nbsp;%</td>
-            <td class="headerCovTableEntry">887</td>
-            <td class="headerCovTableEntry">853</td>
+            <td class="headerCovTableEntry">890</td>
+            <td class="headerCovTableEntry">856</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 12:42:51</td>
+            <td class="headerValue">2026-12-01 13:04:29</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">86</td>
-            <td class="headerCovTableEntry">86</td>
+            <td class="headerCovTableEntry">87</td>
+            <td class="headerCovTableEntry">87</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -951,22 +951,22 @@
 <span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">         332 :   const auto reportedOut = qScopeGuard([this] { m_reportedInsert.clear(); });</span></span>
 <span id="L879"><span class="lineNum">     879</span>              : </span>
 <span id="L880"><span class="lineNum">     880</span> <span class="tlaGNC">         332 :   if (exitCode != 0) {</span></span>
-<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">          67 :     handleProcessError(pid, exitCode, out, err);</span></span>
+<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">          66 :     handleProcessError(pid, exitCode, out, err);</span></span>
 <span id="L882"><span class="lineNum">     882</span>              :     return;</span>
 <span id="L883"><span class="lineNum">     883</span>              :   }</span>
 <span id="L884"><span class="lineNum">     884</span>              : </span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">         265 :   if (pid == PASS_SHOW) {</span></span>
-<span id="L886"><span class="lineNum">     886</span> <span class="tlaGNC">          51 :     emit finishedShow(out, shownFile, exec.lastOutputLossless());</span></span>
+<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">         266 :   if (pid == PASS_SHOW) {</span></span>
+<span id="L886"><span class="lineNum">     886</span> <span class="tlaGNC">          52 :     emit finishedShow(out, shownFile, exec.lastOutputLossless());</span></span>
 <span id="L887"><span class="lineNum">     887</span>              :     return;</span>
 <span id="L888"><span class="lineNum">     888</span>              :   }</span>
 <span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">         214 :   emitProcessFinishedSignal(pid, out, err);</span></span>
 <span id="L890"><span class="lineNum">     890</span>              : }</span>
 <span id="L891"><span class="lineNum">     891</span>              : </span>
-<span id="L892"><span class="lineNum">     892</span> <span class="tlaGNC">          67 : void Pass::handleProcessError(PROCESS pid, int exitCode, const QString &amp;out,</span></span>
+<span id="L892"><span class="lineNum">     892</span> <span class="tlaGNC">          66 : void Pass::handleProcessError(PROCESS pid, int exitCode, const QString &amp;out,</span></span>
 <span id="L893"><span class="lineNum">     893</span>              :                               const QString &amp;err) {</span>
 <span id="L894"><span class="lineNum">     894</span>              :   Q_UNUSED(out);</span>
 <span id="L895"><span class="lineNum">     895</span>              : </span>
-<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          67 :   if (pid == PASS_INSERT) {</span></span>
+<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          66 :   if (pid == PASS_INSERT) {</span></span>
 <span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">          20 :     const QString friendly = gpgErrorMessage(err);</span></span>
 <span id="L898"><span class="lineNum">     898</span>              :     const QString why =</span>
 <span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">          20 :         friendly.isEmpty() ? err : formatInsertError(friendly, err);</span></span>
@@ -986,10 +986,10 @@
 <span id="L913"><span class="lineNum">     913</span>              :     return;</span>
 <span id="L914"><span class="lineNum">     914</span>              :   }</span>
 <span id="L915"><span class="lineNum">     915</span>              : </span>
-<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">          47 :   if (pid == GPG_GENKEYS) {</span></span>
+<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">          46 :   if (pid == GPG_GENKEYS) {</span></span>
 <span id="L917"><span class="lineNum">     917</span> <span class="tlaGNC">           1 :     emit generateGPGKeysFailed(err);</span></span>
 <span id="L918"><span class="lineNum">     918</span>              :   }</span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">          47 :   emit processErrorExit(exitCode, err);</span></span>
+<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">          46 :   emit processErrorExit(exitCode, err);</span></span>
 <span id="L920"><span class="lineNum">     920</span>              : }</span>
 <span id="L921"><span class="lineNum">     921</span>              : </span>
 <span id="L922"><span class="lineNum">     922</span> <span class="tlaGNC">          54 : auto Pass::withoutStatusLines(const QString &amp;err) -&gt; QString {</span></span>
@@ -1262,10 +1262,10 @@
 <span id="L1189"><span class="lineNum">    1189</span>              : #endif</span>
 <span id="L1190"><span class="lineNum">    1190</span>              : </span>
 <span id="L1191"><span class="lineNum">    1191</span>              : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaGNC">        4371 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaGNC">        4375 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1193"><span class="lineNum">    1193</span>              :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1194"><span class="lineNum">    1194</span> <span class="tlaGNC">        7867 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1195"><span class="lineNum">    1195</span> <span class="tlaGNC">        3496 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1194"><span class="lineNum">    1194</span> <span class="tlaGNC">        7875 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1195"><span class="lineNum">    1195</span> <span class="tlaGNC">        3500 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1196"><span class="lineNum">    1196</span>              : }</span>
 <span id="L1197"><span class="lineNum">    1197</span>              : </span>
 <span id="L1198"><span class="lineNum">    1198</span>              : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1359,8 +1359,8 @@
 <span id="L1286"><span class="lineNum">    1286</span> <span class="tlaGNC">          68 :   const QString store = scopePath(QString());</span></span>
 <span id="L1287"><span class="lineNum">    1287</span> <span class="tlaGNC">          68 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1288"><span class="lineNum">    1288</span> <span class="tlaGNC">          68 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1289"><span class="lineNum">    1289</span> <span class="tlaGNC">         182 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1290"><span class="lineNum">    1290</span> <span class="tlaGNC">         364 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1289"><span class="lineNum">    1289</span> <span class="tlaGNC">         186 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1290"><span class="lineNum">    1290</span> <span class="tlaGNC">         372 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1291"><span class="lineNum">    1291</span> <span class="tlaGNC">          68 :                      });</span></span>
 <span id="L1292"><span class="lineNum">    1292</span>              : }</span>
 <span id="L1293"><span class="lineNum">    1293</span>              : </span>
@@ -1641,366 +1641,373 @@
 <span id="L1568"><span class="lineNum">    1568</span>              :   return true;</span>
 <span id="L1569"><span class="lineNum">    1569</span>              : }</span>
 <span id="L1570"><span class="lineNum">    1570</span>              : </span>
-<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">         287 : auto Pass::skippedGpgId(const QString &amp;forFile, const QString &amp;passStore,</span></span>
-<span id="L1572"><span class="lineNum">    1572</span>              :                         QString *recordError, SkippedWalks *walks)</span>
-<span id="L1573"><span class="lineNum">    1573</span>              :     -&gt; std::optional&lt;QString&gt; {</span>
-<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">         287 :   const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</span></span>
-<span id="L1575"><span class="lineNum">    1575</span>              :   // A folder's answer depends only on it and the folders above it: kept</span>
-<span id="L1576"><span class="lineNum">    1576</span>              :   // for every folder climbed, a tree check asks each one record lookup,</span>
-<span id="L1577"><span class="lineNum">    1577</span>              :   // where climbing again from every folder cost depth squared.</span>
-<span id="L1578"><span class="lineNum">    1578</span> <span class="tlaGNC">         287 :   QStringList climbed;</span></span>
-<span id="L1579"><span class="lineNum">    1579</span>              :   // By value: on a hit they come out of walks, which the inserts below</span>
-<span id="L1580"><span class="lineNum">    1580</span>              :   // may rehash.</span>
-<span id="L1581"><span class="lineNum">    1581</span> <span class="tlaGNC">         287 :   const auto answer = [&amp;climbed, walks, recordError](</span></span>
-<span id="L1582"><span class="lineNum">    1582</span>              :                           std::optional&lt;QString&gt; skipped, QString why) {</span>
-<span id="L1583"><span class="lineNum">    1583</span> <span class="tlaGNC">         287 :     if (walks != nullptr) {</span></span>
-<span id="L1584"><span class="lineNum">    1584</span> <span class="tlaGNC">         430 :       for (const QString &amp;folder : std::as_const(climbed)) {</span></span>
-<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">         430 :         walks-&gt;insert(folder, {skipped, why});</span></span>
-<span id="L1586"><span class="lineNum">    1586</span>              :       }</span>
-<span id="L1587"><span class="lineNum">    1587</span>              :     }</span>
-<span id="L1588"><span class="lineNum">    1588</span> <span class="tlaGNC">         287 :     if (recordError != nullptr &amp;&amp; !why.isEmpty()) {</span></span>
-<span id="L1589"><span class="lineNum">    1589</span> <span class="tlaGNC">           1 :       *recordError = why;</span></span>
-<span id="L1590"><span class="lineNum">    1590</span>              :     }</span>
-<span id="L1591"><span class="lineNum">    1591</span> <span class="tlaGNC">         287 :     return skipped;</span></span>
-<span id="L1592"><span class="lineNum">    1592</span> <span class="tlaGNC">         287 :   };</span></span>
-<span id="L1593"><span class="lineNum">    1593</span>              :   // The same walk as nearestGpgId(), stopping at the list it finds, and</span>
-<span id="L1594"><span class="lineNum">    1594</span>              :   // short of the store root: the root's own list has no parent to fall</span>
-<span id="L1595"><span class="lineNum">    1595</span>              :   // back to, and the signature check refuses it when it is missing. It</span>
-<span id="L1596"><span class="lineNum">    1596</span>              :   // starts at the folder asked for, not at its nearest existing one: a</span>
-<span id="L1597"><span class="lineNum">    1597</span>              :   // folder removed together with its list is asked of the record too.</span>
-<span id="L1598"><span class="lineNum">    1598</span>              :   QString dir = lookup.folder;</span>
-<span id="L1599"><span class="lineNum">    1599</span> <span class="tlaGNC">         711 :   while (dir.startsWith(lookup.storePrefix, kPathCase)) {</span></span>
-<span id="L1600"><span class="lineNum">    1600</span> <span class="tlaGNC">         657 :     if (walks != nullptr) {</span></span>
-<span id="L1601"><span class="lineNum">    1601</span> <span class="tlaGNC">         413 :       if (const auto known = walks-&gt;constFind(dir);</span></span>
-<span id="L1602"><span class="lineNum">    1602</span>              :           known != walks-&gt;constEnd()) {</span>
-<span id="L1603"><span class="lineNum">    1603</span> <span class="tlaGNC">         396 :         return answer(known-&gt;skipped, known-&gt;recordError);</span></span>
-<span id="L1604"><span class="lineNum">    1604</span>              :       }</span>
-<span id="L1605"><span class="lineNum">    1605</span>              :     }</span>
-<span id="L1606"><span class="lineNum">    1606</span>              :     climbed &lt;&lt; dir;</span>
-<span id="L1607"><span class="lineNum">    1607</span> <span class="tlaGNC">         918 :     const QFileInfo candidate(dir + QStringLiteral(&quot;/.gpg-id&quot;));</span></span>
-<span id="L1608"><span class="lineNum">    1608</span> <span class="tlaGNC">         459 :     if (isOwnGpgId(candidate)) {</span></span>
-<span id="L1609"><span class="lineNum">    1609</span> <span class="tlaGNC">          34 :       return answer(std::nullopt, QString());</span></span>
-<span id="L1610"><span class="lineNum">    1610</span>              :     }</span>
-<span id="L1611"><span class="lineNum">    1611</span>              :     // A link under the name (dangling or not), or nothing under it where</span>
-<span id="L1612"><span class="lineNum">    1612</span>              :     // this device accepted a list before: both are the folder's list gone,</span>
-<span id="L1613"><span class="lineNum">    1613</span>              :     // not a folder that never had one.</span>
-<span id="L1614"><span class="lineNum">    1614</span> <span class="tlaGNC">         442 :     if (candidate.isSymLink() || candidate.isJunction()) {</span></span>
-<span id="L1615"><span class="lineNum">    1615</span> <span class="tlaGNC">          10 :       return answer(candidate.absoluteFilePath(), QString());</span></span>
-<span id="L1616"><span class="lineNum">    1616</span>              :     }</span>
-<span id="L1617"><span class="lineNum">    1617</span>              :     // An unreadable record is not &quot;never seen&quot;: whether a list was accepted</span>
-<span id="L1618"><span class="lineNum">    1618</span>              :     // here cannot be told, so this folder is refused too (fail closed), with</span>
-<span id="L1619"><span class="lineNum">    1619</span>              :     // the record's own reason for the caller to show.</span>
-<span id="L1620"><span class="lineNum">    1620</span> <span class="tlaGNC">         437 :     QString why;</span></span>
-<span id="L1621"><span class="lineNum">    1621</span>              :     const std::optional&lt;bool&gt; seen =</span>
-<span id="L1622"><span class="lineNum">    1622</span> <span class="tlaGNC">         874 :         GpgIdGeneration::seen(candidate.absoluteFilePath(), &amp;why);</span></span>
-<span id="L1623"><span class="lineNum">    1623</span> <span class="tlaGNC">         437 :     if (!seen) {</span></span>
-<span id="L1624"><span class="lineNum">    1624</span> <span class="tlaGNC">           2 :       return answer(candidate.absoluteFilePath(),</span></span>
-<span id="L1625"><span class="lineNum">    1625</span>              :                     why.isEmpty()</span>
-<span id="L1626"><span class="lineNum">    1626</span> <span class="tlaGNC">           2 :                         ? tr(&quot;The generation record of the recipient lists &quot;</span></span>
-<span id="L1627"><span class="lineNum">    1627</span>              :                              &quot;cannot be read.&quot;)</span>
-<span id="L1628"><span class="lineNum">    1628</span> <span class="tlaGNC">           1 :                         : why);</span></span>
-<span id="L1629"><span class="lineNum">    1629</span>              :     }</span>
-<span id="L1630"><span class="lineNum">    1630</span> <span class="tlaGNC">         436 :     if (*seen) {</span></span>
-<span id="L1631"><span class="lineNum">    1631</span> <span class="tlaGNC">          24 :       return answer(candidate.absoluteFilePath(), QString());</span></span>
-<span id="L1632"><span class="lineNum">    1632</span>              :     }</span>
-<span id="L1633"><span class="lineNum">    1633</span> <span class="tlaGNC">         848 :     const QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());</span></span>
-<span id="L1634"><span class="lineNum">    1634</span> <span class="tlaGNC">         424 :     if (parent == dir) {</span></span>
-<span id="L1635"><span class="lineNum">    1635</span>              :       break;</span>
-<span id="L1636"><span class="lineNum">    1636</span>              :     }</span>
-<span id="L1637"><span class="lineNum">    1637</span> <span class="tlaGNC">         424 :     dir = parent;</span></span>
-<span id="L1638"><span class="lineNum">    1638</span> <span class="tlaGNC">         459 :   }</span></span>
-<span id="L1639"><span class="lineNum">    1639</span> <span class="tlaGNC">         108 :   return answer(std::nullopt, QString());</span></span>
-<span id="L1640"><span class="lineNum">    1640</span> <span class="tlaGNC">         287 : }</span></span>
-<span id="L1641"><span class="lineNum">    1641</span>              : </span>
-<span id="L1642"><span class="lineNum">    1642</span> <span class="tlaGNC">         304 : auto Pass::linkedGpgId(const QString &amp;forFile, const QString &amp;passStore,</span></span>
-<span id="L1643"><span class="lineNum">    1643</span>              :                        LinkedWalks *walks) -&gt; std::optional&lt;QString&gt; {</span>
-<span id="L1644"><span class="lineNum">    1644</span> <span class="tlaGNC">         304 :   const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</span></span>
-<span id="L1645"><span class="lineNum">    1645</span>              :   // As in skippedGpgId(): a folder's answer depends only on it and the</span>
-<span id="L1646"><span class="lineNum">    1646</span>              :   // folders above it, so a tree check climbs each folder once instead of</span>
-<span id="L1647"><span class="lineNum">    1647</span>              :   // once per folder below it.</span>
-<span id="L1648"><span class="lineNum">    1648</span> <span class="tlaGNC">         304 :   QStringList climbed;</span></span>
-<span id="L1649"><span class="lineNum">    1649</span> <span class="tlaGNC">         304 :   const auto answer = [&amp;climbed, walks](std::optional&lt;QString&gt; linked) {</span></span>
-<span id="L1650"><span class="lineNum">    1650</span> <span class="tlaGNC">         304 :     if (walks != nullptr) {</span></span>
-<span id="L1651"><span class="lineNum">    1651</span> <span class="tlaGNC">         381 :       for (const QString &amp;folder : std::as_const(climbed)) {</span></span>
-<span id="L1652"><span class="lineNum">    1652</span> <span class="tlaGNC">         218 :         walks-&gt;insert(folder, linked);</span></span>
-<span id="L1653"><span class="lineNum">    1653</span>              :       }</span>
-<span id="L1654"><span class="lineNum">    1654</span>              :     }</span>
-<span id="L1655"><span class="lineNum">    1655</span> <span class="tlaGNC">         304 :     return linked;</span></span>
-<span id="L1656"><span class="lineNum">    1656</span> <span class="tlaGNC">         304 :   };</span></span>
-<span id="L1657"><span class="lineNum">    1657</span>              :   // The walk of nearestGpgId(), root included, stopping at the list it</span>
-<span id="L1658"><span class="lineNum">    1658</span>              :   // finds.</span>
-<span id="L1659"><span class="lineNum">    1659</span> <span class="tlaGNC">         304 :   QDir dir = lookup.start;</span></span>
-<span id="L1660"><span class="lineNum">    1660</span> <span class="tlaGNC">        1142 :   while (dir.exists()) {</span></span>
-<span id="L1661"><span class="lineNum">    1661</span> <span class="tlaGNC">        1142 :     const QString here = QDir::cleanPath(dir.absolutePath());</span></span>
-<span id="L1662"><span class="lineNum">    1662</span> <span class="tlaGNC">        1142 :     if (!isAtOrUnder(here, lookup.storeDir, lookup.storePrefix)) {</span></span>
-<span id="L1663"><span class="lineNum">    1663</span>              :       break;</span>
-<span id="L1664"><span class="lineNum">    1664</span>              :     }</span>
-<span id="L1665"><span class="lineNum">    1665</span> <span class="tlaGNC">        1062 :     if (walks != nullptr) {</span></span>
-<span id="L1666"><span class="lineNum">    1666</span>              :       // By value: the inserts in answer() may rehash walks.</span>
-<span id="L1667"><span class="lineNum">    1667</span> <span class="tlaGNC">         306 :       if (const auto known = walks-&gt;constFind(here);</span></span>
-<span id="L1668"><span class="lineNum">    1668</span>              :           known != walks-&gt;constEnd()) {</span>
-<span id="L1669"><span class="lineNum">    1669</span> <span class="tlaGNC">         176 :         return answer(std::optional&lt;QString&gt;(*known));</span></span>
-<span id="L1670"><span class="lineNum">    1670</span>              :       }</span>
+<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">         459 : auto Pass::gpgIdVerdictIn(const QString &amp;dir) -&gt; std::optional&lt;SkippedWalk&gt; {</span></span>
+<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">         918 :   const QFileInfo candidate(dir + QStringLiteral(&quot;/.gpg-id&quot;));</span></span>
+<span id="L1573"><span class="lineNum">    1573</span> <span class="tlaGNC">         459 :   if (isOwnGpgId(candidate)) {</span></span>
+<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">          34 :     return SkippedWalk{std::nullopt, QString()};</span></span>
+<span id="L1575"><span class="lineNum">    1575</span>              :   }</span>
+<span id="L1576"><span class="lineNum">    1576</span>              :   // A link under the name (dangling or not), or nothing under it where</span>
+<span id="L1577"><span class="lineNum">    1577</span>              :   // this device accepted a list before: both are the folder's list gone,</span>
+<span id="L1578"><span class="lineNum">    1578</span>              :   // not a folder that never had one.</span>
+<span id="L1579"><span class="lineNum">    1579</span> <span class="tlaGNC">         442 :   if (candidate.isSymLink() || candidate.isJunction()) {</span></span>
+<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaGNC">          10 :     return SkippedWalk{candidate.absoluteFilePath(), QString()};</span></span>
+<span id="L1581"><span class="lineNum">    1581</span>              :   }</span>
+<span id="L1582"><span class="lineNum">    1582</span>              :   // An unreadable record is not &quot;never seen&quot;: whether a list was accepted</span>
+<span id="L1583"><span class="lineNum">    1583</span>              :   // here cannot be told, so this folder is refused too (fail closed), with</span>
+<span id="L1584"><span class="lineNum">    1584</span>              :   // the record's own reason for the caller to show.</span>
+<span id="L1585"><span class="lineNum">    1585</span> <span class="tlaGNC">         437 :   QString why;</span></span>
+<span id="L1586"><span class="lineNum">    1586</span>              :   const std::optional&lt;bool&gt; seen =</span>
+<span id="L1587"><span class="lineNum">    1587</span> <span class="tlaGNC">         874 :       GpgIdGeneration::seen(candidate.absoluteFilePath(), &amp;why);</span></span>
+<span id="L1588"><span class="lineNum">    1588</span> <span class="tlaGNC">         437 :   if (!seen) {</span></span>
+<span id="L1589"><span class="lineNum">    1589</span> <span class="tlaGNC">           2 :     return SkippedWalk{candidate.absoluteFilePath(),</span></span>
+<span id="L1590"><span class="lineNum">    1590</span>              :                        why.isEmpty()</span>
+<span id="L1591"><span class="lineNum">    1591</span> <span class="tlaGNC">           1 :                            ? tr(&quot;The generation record of the recipient lists &quot;</span></span>
+<span id="L1592"><span class="lineNum">    1592</span>              :                                 &quot;cannot be read.&quot;)</span>
+<span id="L1593"><span class="lineNum">    1593</span>              :                            : why};</span>
+<span id="L1594"><span class="lineNum">    1594</span>              :   }</span>
+<span id="L1595"><span class="lineNum">    1595</span> <span class="tlaGNC">         436 :   if (*seen) {</span></span>
+<span id="L1596"><span class="lineNum">    1596</span> <span class="tlaGNC">          24 :     return SkippedWalk{candidate.absoluteFilePath(), QString()};</span></span>
+<span id="L1597"><span class="lineNum">    1597</span>              :   }</span>
+<span id="L1598"><span class="lineNum">    1598</span> <span class="tlaGNC">         424 :   return std::nullopt;</span></span>
+<span id="L1599"><span class="lineNum">    1599</span> <span class="tlaGNC">         459 : }</span></span>
+<span id="L1600"><span class="lineNum">    1600</span>              : </span>
+<span id="L1601"><span class="lineNum">    1601</span> <span class="tlaGNC">         287 : auto Pass::skippedGpgId(const QString &amp;forFile, const QString &amp;passStore,</span></span>
+<span id="L1602"><span class="lineNum">    1602</span>              :                         QString *recordError, SkippedWalks *walks)</span>
+<span id="L1603"><span class="lineNum">    1603</span>              :     -&gt; std::optional&lt;QString&gt; {</span>
+<span id="L1604"><span class="lineNum">    1604</span> <span class="tlaGNC">         287 :   const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</span></span>
+<span id="L1605"><span class="lineNum">    1605</span>              :   // A folder's answer depends only on it and the folders above it: kept</span>
+<span id="L1606"><span class="lineNum">    1606</span>              :   // for every folder climbed, a tree check asks each one record lookup,</span>
+<span id="L1607"><span class="lineNum">    1607</span>              :   // where climbing again from every folder cost depth squared.</span>
+<span id="L1608"><span class="lineNum">    1608</span> <span class="tlaGNC">         287 :   QStringList climbed;</span></span>
+<span id="L1609"><span class="lineNum">    1609</span>              :   // By value: on a hit they come out of walks, which the inserts below</span>
+<span id="L1610"><span class="lineNum">    1610</span>              :   // may rehash.</span>
+<span id="L1611"><span class="lineNum">    1611</span> <span class="tlaGNC">         287 :   const auto answer = [&amp;climbed, walks, recordError](</span></span>
+<span id="L1612"><span class="lineNum">    1612</span>              :                           std::optional&lt;QString&gt; skipped, QString why) {</span>
+<span id="L1613"><span class="lineNum">    1613</span> <span class="tlaGNC">         287 :     if (walks != nullptr) {</span></span>
+<span id="L1614"><span class="lineNum">    1614</span> <span class="tlaGNC">         430 :       for (const QString &amp;folder : std::as_const(climbed)) {</span></span>
+<span id="L1615"><span class="lineNum">    1615</span> <span class="tlaGNC">         430 :         walks-&gt;insert(folder, {skipped, why});</span></span>
+<span id="L1616"><span class="lineNum">    1616</span>              :       }</span>
+<span id="L1617"><span class="lineNum">    1617</span>              :     }</span>
+<span id="L1618"><span class="lineNum">    1618</span> <span class="tlaGNC">         287 :     if (recordError != nullptr &amp;&amp; !why.isEmpty()) {</span></span>
+<span id="L1619"><span class="lineNum">    1619</span> <span class="tlaGNC">           1 :       *recordError = why;</span></span>
+<span id="L1620"><span class="lineNum">    1620</span>              :     }</span>
+<span id="L1621"><span class="lineNum">    1621</span> <span class="tlaGNC">         287 :     return skipped;</span></span>
+<span id="L1622"><span class="lineNum">    1622</span> <span class="tlaGNC">         287 :   };</span></span>
+<span id="L1623"><span class="lineNum">    1623</span>              :   // The same walk as nearestGpgId(), stopping at the list it finds, and</span>
+<span id="L1624"><span class="lineNum">    1624</span>              :   // short of the store root: the root's own list has no parent to fall</span>
+<span id="L1625"><span class="lineNum">    1625</span>              :   // back to, and the signature check refuses it when it is missing. It</span>
+<span id="L1626"><span class="lineNum">    1626</span>              :   // starts at the folder asked for, not at its nearest existing one: a</span>
+<span id="L1627"><span class="lineNum">    1627</span>              :   // folder removed together with its list is asked of the record too.</span>
+<span id="L1628"><span class="lineNum">    1628</span>              :   QString dir = lookup.folder;</span>
+<span id="L1629"><span class="lineNum">    1629</span> <span class="tlaGNC">         711 :   while (dir.startsWith(lookup.storePrefix, kPathCase)) {</span></span>
+<span id="L1630"><span class="lineNum">    1630</span> <span class="tlaGNC">         657 :     if (walks != nullptr) {</span></span>
+<span id="L1631"><span class="lineNum">    1631</span> <span class="tlaGNC">         413 :       if (const auto known = walks-&gt;constFind(dir);</span></span>
+<span id="L1632"><span class="lineNum">    1632</span>              :           known != walks-&gt;constEnd()) {</span>
+<span id="L1633"><span class="lineNum">    1633</span> <span class="tlaGNC">         396 :         return answer(known-&gt;skipped, known-&gt;recordError);</span></span>
+<span id="L1634"><span class="lineNum">    1634</span>              :       }</span>
+<span id="L1635"><span class="lineNum">    1635</span>              :     }</span>
+<span id="L1636"><span class="lineNum">    1636</span>              :     climbed &lt;&lt; dir;</span>
+<span id="L1637"><span class="lineNum">    1637</span> <span class="tlaGNC">         459 :     if (const std::optional&lt;SkippedWalk&gt; found = gpgIdVerdictIn(dir)) {</span></span>
+<span id="L1638"><span class="lineNum">    1638</span> <span class="tlaGNC">          70 :       return answer(found-&gt;skipped, found-&gt;recordError);</span></span>
+<span id="L1639"><span class="lineNum">    1639</span>              :     }</span>
+<span id="L1640"><span class="lineNum">    1640</span> <span class="tlaGNC">         848 :     const QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());</span></span>
+<span id="L1641"><span class="lineNum">    1641</span> <span class="tlaGNC">         424 :     if (parent == dir) {</span></span>
+<span id="L1642"><span class="lineNum">    1642</span>              :       break;</span>
+<span id="L1643"><span class="lineNum">    1643</span>              :     }</span>
+<span id="L1644"><span class="lineNum">    1644</span> <span class="tlaGNC">         424 :     dir = parent;</span></span>
+<span id="L1645"><span class="lineNum">    1645</span>              :   }</span>
+<span id="L1646"><span class="lineNum">    1646</span> <span class="tlaGNC">         108 :   return answer(std::nullopt, QString());</span></span>
+<span id="L1647"><span class="lineNum">    1647</span> <span class="tlaGNC">         287 : }</span></span>
+<span id="L1648"><span class="lineNum">    1648</span>              : </span>
+<span id="L1649"><span class="lineNum">    1649</span> <span class="tlaGNC">         304 : auto Pass::linkedGpgId(const QString &amp;forFile, const QString &amp;passStore,</span></span>
+<span id="L1650"><span class="lineNum">    1650</span>              :                        LinkedWalks *walks) -&gt; std::optional&lt;QString&gt; {</span>
+<span id="L1651"><span class="lineNum">    1651</span> <span class="tlaGNC">         304 :   const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);</span></span>
+<span id="L1652"><span class="lineNum">    1652</span>              :   // As in skippedGpgId(): a folder's answer depends only on it and the</span>
+<span id="L1653"><span class="lineNum">    1653</span>              :   // folders above it, so a tree check climbs each folder once instead of</span>
+<span id="L1654"><span class="lineNum">    1654</span>              :   // once per folder below it.</span>
+<span id="L1655"><span class="lineNum">    1655</span> <span class="tlaGNC">         304 :   QStringList climbed;</span></span>
+<span id="L1656"><span class="lineNum">    1656</span> <span class="tlaGNC">         304 :   const auto answer = [&amp;climbed, walks](std::optional&lt;QString&gt; linked) {</span></span>
+<span id="L1657"><span class="lineNum">    1657</span> <span class="tlaGNC">         304 :     if (walks != nullptr) {</span></span>
+<span id="L1658"><span class="lineNum">    1658</span> <span class="tlaGNC">         381 :       for (const QString &amp;folder : std::as_const(climbed)) {</span></span>
+<span id="L1659"><span class="lineNum">    1659</span> <span class="tlaGNC">         218 :         walks-&gt;insert(folder, linked);</span></span>
+<span id="L1660"><span class="lineNum">    1660</span>              :       }</span>
+<span id="L1661"><span class="lineNum">    1661</span>              :     }</span>
+<span id="L1662"><span class="lineNum">    1662</span> <span class="tlaGNC">         304 :     return linked;</span></span>
+<span id="L1663"><span class="lineNum">    1663</span> <span class="tlaGNC">         304 :   };</span></span>
+<span id="L1664"><span class="lineNum">    1664</span>              :   // The walk of nearestGpgId(), root included, stopping at the list it</span>
+<span id="L1665"><span class="lineNum">    1665</span>              :   // finds.</span>
+<span id="L1666"><span class="lineNum">    1666</span> <span class="tlaGNC">         304 :   QDir dir = lookup.start;</span></span>
+<span id="L1667"><span class="lineNum">    1667</span> <span class="tlaGNC">        1142 :   while (dir.exists()) {</span></span>
+<span id="L1668"><span class="lineNum">    1668</span> <span class="tlaGNC">        1142 :     const QString here = QDir::cleanPath(dir.absolutePath());</span></span>
+<span id="L1669"><span class="lineNum">    1669</span> <span class="tlaGNC">        1142 :     if (!isAtOrUnder(here, lookup.storeDir, lookup.storePrefix)) {</span></span>
+<span id="L1670"><span class="lineNum">    1670</span>              :       break;</span>
 <span id="L1671"><span class="lineNum">    1671</span>              :     }</span>
-<span id="L1672"><span class="lineNum">    1672</span>              :     climbed &lt;&lt; here;</span>
-<span id="L1673"><span class="lineNum">    1673</span> <span class="tlaGNC">         974 :     const QFileInfo candidate(dir.absoluteFilePath(&quot;.gpg-id&quot;));</span></span>
-<span id="L1674"><span class="lineNum">    1674</span> <span class="tlaGNC">         974 :     if (isOwnGpgId(candidate)) {</span></span>
-<span id="L1675"><span class="lineNum">    1675</span> <span class="tlaGNC">         174 :       return answer(std::nullopt);</span></span>
-<span id="L1676"><span class="lineNum">    1676</span>              :     }</span>
-<span id="L1677"><span class="lineNum">    1677</span> <span class="tlaGNC">         887 :     if (candidate.isSymLink() || candidate.isJunction()) {</span></span>
-<span id="L1678"><span class="lineNum">    1678</span> <span class="tlaGNC">          98 :       return answer(candidate.absoluteFilePath());</span></span>
-<span id="L1679"><span class="lineNum">    1679</span>              :     }</span>
-<span id="L1680"><span class="lineNum">    1680</span> <span class="tlaGNC">         838 :     if (!dir.cdUp()) {</span></span>
-<span id="L1681"><span class="lineNum">    1681</span>              :       break;</span>
-<span id="L1682"><span class="lineNum">    1682</span>              :     }</span>
-<span id="L1683"><span class="lineNum">    1683</span> <span class="tlaGNC">         974 :   }</span></span>
-<span id="L1684"><span class="lineNum">    1684</span> <span class="tlaGNC">         160 :   return answer(std::nullopt);</span></span>
-<span id="L1685"><span class="lineNum">    1685</span> <span class="tlaGNC">         608 : }</span></span>
-<span id="L1686"><span class="lineNum">    1686</span>              : </span>
-<span id="L1687"><span class="lineNum">    1687</span>              : namespace {</span>
-<span id="L1688"><span class="lineNum">    1688</span>              : </span>
-<span id="L1689"><span class="lineNum">    1689</span>              : /// What the Users dialog may preselect for a verified list, given what the</span>
-<span id="L1690"><span class="lineNum">    1690</span>              : /// generation record says about it.</span>
-<span id="L1691"><span class="lineNum">    1691</span> <span class="tlaGNC">           7 : auto judgedRecipients(GpgIdGeneration::Verdict verdict,</span></span>
-<span id="L1692"><span class="lineNum">    1692</span>              :                       const QByteArray &amp;contents, const QString &amp;gpgIdPath,</span>
-<span id="L1693"><span class="lineNum">    1693</span>              :                       const QString &amp;why) -&gt; Pass::RecipientsForEditing {</span>
-<span id="L1694"><span class="lineNum">    1694</span>              :   using RecipientsForEditing = Pass::RecipientsForEditing;</span>
-<span id="L1695"><span class="lineNum">    1695</span> <span class="tlaGNC">           7 :   RecipientsForEditing result;</span></span>
-<span id="L1696"><span class="lineNum">    1696</span> <span class="tlaGNC">           7 :   switch (verdict) {</span></span>
-<span id="L1697"><span class="lineNum">    1697</span> <span class="tlaGNC">           1 :   case GpgIdGeneration::Verdict::Accepted:</span></span>
-<span id="L1698"><span class="lineNum">    1698</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Verified;</span></span>
-<span id="L1699"><span class="lineNum">    1699</span> <span class="tlaGNC">           1 :     result.recipients = Pass::parseRecipients(contents, gpgIdPath);</span></span>
-<span id="L1700"><span class="lineNum">    1700</span> <span class="tlaGNC">           1 :     break;</span></span>
-<span id="L1701"><span class="lineNum">    1701</span> <span class="tlaGNC">           1 :   case GpgIdGeneration::Verdict::Rollback:</span></span>
-<span id="L1702"><span class="lineNum">    1702</span>              :     // Authentic and this folder's, only older: the recovery goes through</span>
-<span id="L1703"><span class="lineNum">    1703</span>              :     // this dialog, so it is preselected, with the reason in view.</span>
-<span id="L1704"><span class="lineNum">    1704</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::VerifiedRollback;</span></span>
-<span id="L1705"><span class="lineNum">    1705</span> <span class="tlaGNC">           1 :     result.recipients = Pass::parseRecipients(contents, gpgIdPath);</span></span>
-<span id="L1706"><span class="lineNum">    1706</span> <span class="tlaGNC">           1 :     result.warning = why;</span></span>
+<span id="L1672"><span class="lineNum">    1672</span> <span class="tlaGNC">        1062 :     if (walks != nullptr) {</span></span>
+<span id="L1673"><span class="lineNum">    1673</span>              :       // By value: the inserts in answer() may rehash walks.</span>
+<span id="L1674"><span class="lineNum">    1674</span> <span class="tlaGNC">         306 :       if (const auto known = walks-&gt;constFind(here);</span></span>
+<span id="L1675"><span class="lineNum">    1675</span>              :           known != walks-&gt;constEnd()) {</span>
+<span id="L1676"><span class="lineNum">    1676</span> <span class="tlaGNC">         176 :         return answer(std::optional&lt;QString&gt;(*known));</span></span>
+<span id="L1677"><span class="lineNum">    1677</span>              :       }</span>
+<span id="L1678"><span class="lineNum">    1678</span>              :     }</span>
+<span id="L1679"><span class="lineNum">    1679</span>              :     climbed &lt;&lt; here;</span>
+<span id="L1680"><span class="lineNum">    1680</span> <span class="tlaGNC">         974 :     const QFileInfo candidate(dir.absoluteFilePath(&quot;.gpg-id&quot;));</span></span>
+<span id="L1681"><span class="lineNum">    1681</span> <span class="tlaGNC">         974 :     if (isOwnGpgId(candidate)) {</span></span>
+<span id="L1682"><span class="lineNum">    1682</span> <span class="tlaGNC">         174 :       return answer(std::nullopt);</span></span>
+<span id="L1683"><span class="lineNum">    1683</span>              :     }</span>
+<span id="L1684"><span class="lineNum">    1684</span> <span class="tlaGNC">         887 :     if (candidate.isSymLink() || candidate.isJunction()) {</span></span>
+<span id="L1685"><span class="lineNum">    1685</span> <span class="tlaGNC">          98 :       return answer(candidate.absoluteFilePath());</span></span>
+<span id="L1686"><span class="lineNum">    1686</span>              :     }</span>
+<span id="L1687"><span class="lineNum">    1687</span> <span class="tlaGNC">         838 :     if (!dir.cdUp()) {</span></span>
+<span id="L1688"><span class="lineNum">    1688</span>              :       break;</span>
+<span id="L1689"><span class="lineNum">    1689</span>              :     }</span>
+<span id="L1690"><span class="lineNum">    1690</span> <span class="tlaGNC">         974 :   }</span></span>
+<span id="L1691"><span class="lineNum">    1691</span> <span class="tlaGNC">         160 :   return answer(std::nullopt);</span></span>
+<span id="L1692"><span class="lineNum">    1692</span> <span class="tlaGNC">         608 : }</span></span>
+<span id="L1693"><span class="lineNum">    1693</span>              : </span>
+<span id="L1694"><span class="lineNum">    1694</span>              : namespace {</span>
+<span id="L1695"><span class="lineNum">    1695</span>              : </span>
+<span id="L1696"><span class="lineNum">    1696</span>              : /// What the Users dialog may preselect for a verified list, given what the</span>
+<span id="L1697"><span class="lineNum">    1697</span>              : /// generation record says about it.</span>
+<span id="L1698"><span class="lineNum">    1698</span> <span class="tlaGNC">           7 : auto judgedRecipients(GpgIdGeneration::Verdict verdict,</span></span>
+<span id="L1699"><span class="lineNum">    1699</span>              :                       const QByteArray &amp;contents, const QString &amp;gpgIdPath,</span>
+<span id="L1700"><span class="lineNum">    1700</span>              :                       const QString &amp;why) -&gt; Pass::RecipientsForEditing {</span>
+<span id="L1701"><span class="lineNum">    1701</span>              :   using RecipientsForEditing = Pass::RecipientsForEditing;</span>
+<span id="L1702"><span class="lineNum">    1702</span> <span class="tlaGNC">           7 :   RecipientsForEditing result;</span></span>
+<span id="L1703"><span class="lineNum">    1703</span> <span class="tlaGNC">           7 :   switch (verdict) {</span></span>
+<span id="L1704"><span class="lineNum">    1704</span> <span class="tlaGNC">           1 :   case GpgIdGeneration::Verdict::Accepted:</span></span>
+<span id="L1705"><span class="lineNum">    1705</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Verified;</span></span>
+<span id="L1706"><span class="lineNum">    1706</span> <span class="tlaGNC">           1 :     result.recipients = Pass::parseRecipients(contents, gpgIdPath);</span></span>
 <span id="L1707"><span class="lineNum">    1707</span> <span class="tlaGNC">           1 :     break;</span></span>
-<span id="L1708"><span class="lineNum">    1708</span> <span class="tlaGNC">           5 :   case GpgIdGeneration::Verdict::Unbound:</span></span>
-<span id="L1709"><span class="lineNum">    1709</span>              :   case GpgIdGeneration::Verdict::Conflict:</span>
-<span id="L1710"><span class="lineNum">    1710</span>              :   case GpgIdGeneration::Verdict::WrongFolder:</span>
-<span id="L1711"><span class="lineNum">    1711</span>              :   case GpgIdGeneration::Verdict::WrongStore:</span>
-<span id="L1712"><span class="lineNum">    1712</span>              :   case GpgIdGeneration::Verdict::Malformed:</span>
-<span id="L1713"><span class="lineNum">    1713</span>              :   case GpgIdGeneration::Verdict::RecordUnavailable:</span>
-<span id="L1714"><span class="lineNum">    1714</span>              :     // Signed, but not shown to be this folder's list, not a list to trust,</span>
-<span id="L1715"><span class="lineNum">    1715</span>              :     // or nothing to judge it by: preselecting it would sign it in.</span>
-<span id="L1716"><span class="lineNum">    1716</span> <span class="tlaGNC">           5 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
-<span id="L1717"><span class="lineNum">    1717</span>              :     result.warning =</span>
-<span id="L1718"><span class="lineNum">    1718</span> <span class="tlaGNC">           5 :         Pass::tr(&quot;%1 Nothing is preselected: saving would sign whatever is &quot;</span></span>
-<span id="L1719"><span class="lineNum">    1719</span>              :                  &quot;in it. Select the recipients yourself.&quot;)</span>
-<span id="L1720"><span class="lineNum">    1720</span> <span class="tlaGNC">          10 :             .arg(why);</span></span>
-<span id="L1721"><span class="lineNum">    1721</span> <span class="tlaGNC">           5 :     break;</span></span>
-<span id="L1722"><span class="lineNum">    1722</span>              :   }</span>
-<span id="L1723"><span class="lineNum">    1723</span> <span class="tlaGNC">           7 :   return result;</span></span>
-<span id="L1724"><span class="lineNum">    1724</span>              : }</span>
-<span id="L1725"><span class="lineNum">    1725</span>              : </span>
-<span id="L1726"><span class="lineNum">    1726</span>              : } // namespace</span>
-<span id="L1727"><span class="lineNum">    1727</span>              : </span>
-<span id="L1728"><span class="lineNum">    1728</span> <span class="tlaGNC">          90 : auto Pass::recipientsForEditing(const QString &amp;dir, const QString &amp;passStore)</span></span>
-<span id="L1729"><span class="lineNum">    1729</span>              :     -&gt; RecipientsForEditing {</span>
-<span id="L1730"><span class="lineNum">    1730</span> <span class="tlaGNC">          90 :   RecipientsForEditing result;</span></span>
-<span id="L1731"><span class="lineNum">    1731</span> <span class="tlaGNC">          90 :   const QString folder = dir.isEmpty() ? QString() : dir;</span></span>
-<span id="L1732"><span class="lineNum">    1732</span> <span class="tlaGNC">          90 :   const QString gpgIdPath = getGpgIdPath(folder, passStore);</span></span>
-<span id="L1733"><span class="lineNum">    1733</span>              :   GpgIdSigner signer(m_settings.gpgExecutable,</span>
-<span id="L1734"><span class="lineNum">    1734</span> <span class="tlaGNC">         270 :                      GpgIdSigner::keysFromSetting(m_settings.passSigningKey));</span></span>
-<span id="L1735"><span class="lineNum">    1735</span>              :   signer.setStoreRoot(passStore);</span>
-<span id="L1736"><span class="lineNum">    1736</span> <span class="tlaGNC">          90 :   if (!signer.enabled()) {</span></span>
-<span id="L1737"><span class="lineNum">    1737</span>              :     // A list that is there but cannot be read as one (too large, not a</span>
-<span id="L1738"><span class="lineNum">    1738</span>              :     // regular file, unreadable) is not an empty list: preselecting nothing</span>
-<span id="L1739"><span class="lineNum">    1739</span>              :     // without a word would let OK write a new list over it, and later</span>
-<span id="L1740"><span class="lineNum">    1740</span>              :     // re-encryptions drop whoever it named.</span>
-<span id="L1741"><span class="lineNum">    1741</span>              :     // Read once and parsed from those bytes: a second read could find</span>
-<span id="L1742"><span class="lineNum">    1742</span>              :     // something else under the name. A link counts as there, dangling too.</span>
-<span id="L1743"><span class="lineNum">    1743</span> <span class="tlaGNC">          80 :     const QFileInfo info(gpgIdPath);</span></span>
-<span id="L1744"><span class="lineNum">    1744</span> <span class="tlaGNC">          80 :     if (!info.exists() &amp;&amp; !info.isSymLink()) {</span></span>
-<span id="L1745"><span class="lineNum">    1745</span>              :       result.state = RecipientsForEditing::State::Unsigned;</span>
-<span id="L1746"><span class="lineNum">    1746</span> <span class="tlaGNC">          18 :       return result;</span></span>
-<span id="L1747"><span class="lineNum">    1747</span>              :     }</span>
-<span id="L1748"><span class="lineNum">    1748</span>              :     const std::optional&lt;QByteArray&gt; bytes = Util::readRegularFileInStore(</span>
-<span id="L1749"><span class="lineNum">    1749</span> <span class="tlaGNC">          62 :         passStore, gpgIdPath, Util::kMaxGpgIdBytes);</span></span>
-<span id="L1750"><span class="lineNum">    1750</span> <span class="tlaGNC">          62 :     if (!bytes) {</span></span>
-<span id="L1751"><span class="lineNum">    1751</span> <span class="tlaGNC">           2 :       result.state = RecipientsForEditing::State::Rejected;</span></span>
-<span id="L1752"><span class="lineNum">    1752</span>              :       result.warning =</span>
-<span id="L1753"><span class="lineNum">    1753</span> <span class="tlaGNC">           2 :           tr(&quot;%1 cannot be read as a recipient list (a regular file of at &quot;</span></span>
-<span id="L1754"><span class="lineNum">    1754</span>              :              &quot;most %2), so nothing is preselected. Check it before choosing &quot;</span>
-<span id="L1755"><span class="lineNum">    1755</span>              :              &quot;recipients here: OK writes a new list over it.&quot;)</span>
-<span id="L1756"><span class="lineNum">    1756</span> <span class="tlaGNC">           2 :               .arg(gpgIdPath,</span></span>
-<span id="L1757"><span class="lineNum">    1757</span> <span class="tlaGNC">           4 :                    QLocale().formattedDataSize(Util::kMaxGpgIdBytes));</span></span>
-<span id="L1758"><span class="lineNum">    1758</span> <span class="tlaGNC">           2 :       return result;</span></span>
-<span id="L1759"><span class="lineNum">    1759</span>              :     }</span>
-<span id="L1760"><span class="lineNum">    1760</span>              :     result.state = RecipientsForEditing::State::Unsigned;</span>
-<span id="L1761"><span class="lineNum">    1761</span> <span class="tlaGNC">          60 :     result.recipients = parseRecipients(*bytes, gpgIdPath);</span></span>
-<span id="L1762"><span class="lineNum">    1762</span> <span class="tlaGNC">          60 :     const QString misread = passReadsDifferently(*bytes);</span></span>
-<span id="L1763"><span class="lineNum">    1763</span> <span class="tlaGNC">          60 :     if (!misread.isEmpty()) {</span></span>
-<span id="L1764"><span class="lineNum">    1764</span>              :       //: %1 is the list's path, %2 says what is wrong with it.</span>
-<span id="L1765"><span class="lineNum">    1765</span>              :       result.warning =</span>
-<span id="L1766"><span class="lineNum">    1766</span> <span class="tlaGNC">           3 :           tr(&quot;pass reads %1 differently from this dialog (%2), so it may &quot;</span></span>
-<span id="L1767"><span class="lineNum">    1767</span>              :              &quot;encrypt to recipients not shown here. QtPass will not encrypt &quot;</span>
-<span id="L1768"><span class="lineNum">    1768</span>              :              &quot;with it through pass: check the recipients, then OK writes the &quot;</span>
-<span id="L1769"><span class="lineNum">    1769</span>              :              &quot;list anew.&quot;)</span>
-<span id="L1770"><span class="lineNum">    1770</span> <span class="tlaGNC">           6 :               .arg(gpgIdPath, misread);</span></span>
-<span id="L1771"><span class="lineNum">    1771</span>              :     }</span>
-<span id="L1772"><span class="lineNum">    1772</span> <span class="tlaGNC">          60 :     return result;</span></span>
-<span id="L1773"><span class="lineNum">    1773</span> <span class="tlaGNC">          80 :   }</span></span>
-<span id="L1774"><span class="lineNum">    1774</span> <span class="tlaGNC">          10 :   QString recordError;</span></span>
-<span id="L1775"><span class="lineNum">    1775</span> <span class="tlaGNC">          10 :   if (const std::optional&lt;QString&gt; skipped =</span></span>
-<span id="L1776"><span class="lineNum">    1776</span> <span class="tlaGNC">          10 :           skippedGpgId(folder, passStore, &amp;recordError)) {</span></span>
-<span id="L1777"><span class="lineNum">    1777</span>              :     // The folder's own list was removed or replaced by a link (or the record</span>
-<span id="L1778"><span class="lineNum">    1778</span>              :     // that would tell cannot be read): the list the walk found further up</span>
-<span id="L1779"><span class="lineNum">    1779</span>              :     // was not signed for this folder, so preselecting it would sign it in</span>
-<span id="L1780"><span class="lineNum">    1780</span>              :     // here with one click.</span>
-<span id="L1781"><span class="lineNum">    1781</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
-<span id="L1782"><span class="lineNum">    1782</span>              :     result.warning =</span>
-<span id="L1783"><span class="lineNum">    1783</span>              :         recordError.isEmpty()</span>
-<span id="L1784"><span class="lineNum">    1784</span> <span class="tlaGNC">           2 :             ? tr(&quot;The recipient list %1 is missing or is not a regular file, &quot;</span></span>
-<span id="L1785"><span class="lineNum">    1785</span>              :                  &quot;so nothing is preselected: the list of a parent folder was &quot;</span>
-<span id="L1786"><span class="lineNum">    1786</span>              :                  &quot;not signed for this one. Select this folder's recipients &quot;</span>
-<span id="L1787"><span class="lineNum">    1787</span>              :                  &quot;yourself; OK writes and signs a fresh list.&quot;)</span>
-<span id="L1788"><span class="lineNum">    1788</span>              :                   .arg(*skipped)</span>
-<span id="L1789"><span class="lineNum">    1789</span> <span class="tlaGNC">           1 :             : tr(&quot;%1 Nothing is preselected: whether %2 was removed cannot &quot;</span></span>
-<span id="L1790"><span class="lineNum">    1790</span>              :                  &quot;be told.&quot;)</span>
-<span id="L1791"><span class="lineNum">    1791</span>              :                   .arg(recordError, *skipped);</span>
-<span id="L1792"><span class="lineNum">    1792</span> <span class="tlaGNC">           1 :     return result;</span></span>
-<span id="L1793"><span class="lineNum">    1793</span>              :   }</span>
-<span id="L1794"><span class="lineNum">    1794</span> <span class="tlaGNC">           9 :   if (!QFileInfo::exists(gpgIdPath)) {</span></span>
-<span id="L1795"><span class="lineNum">    1795</span>              :     // A folder without a list yet (new store, new profile): nothing to</span>
-<span id="L1796"><span class="lineNum">    1796</span>              :     // verify and nothing to preselect.</span>
-<span id="L1797"><span class="lineNum">    1797</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Verified;</span></span>
-<span id="L1798"><span class="lineNum">    1798</span> <span class="tlaGNC">           1 :     return result;</span></span>
-<span id="L1799"><span class="lineNum">    1799</span>              :   }</span>
-<span id="L1800"><span class="lineNum">    1800</span> <span class="tlaGNC">           8 :   QByteArray contents;</span></span>
-<span id="L1801"><span class="lineNum">    1801</span> <span class="tlaGNC">           8 :   if (!signer.verifyFile(gpgIdPath, &amp;contents)) {</span></span>
-<span id="L1802"><span class="lineNum">    1802</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
-<span id="L1803"><span class="lineNum">    1803</span>              :     result.warning =</span>
-<span id="L1804"><span class="lineNum">    1804</span> <span class="tlaGNC">           1 :         tr(&quot;The recipient list %1 does not verify against the signing key, &quot;</span></span>
-<span id="L1805"><span class="lineNum">    1805</span>              :            &quot;so nothing is preselected: saving would sign whatever is in it. &quot;</span>
-<span id="L1806"><span class="lineNum">    1806</span>              :            &quot;Select the recipients yourself; OK writes and signs a fresh list.&quot;)</span>
-<span id="L1807"><span class="lineNum">    1807</span> <span class="tlaGNC">           2 :             .arg(gpgIdPath);</span></span>
-<span id="L1808"><span class="lineNum">    1808</span> <span class="tlaGNC">           1 :     return result;</span></span>
-<span id="L1809"><span class="lineNum">    1809</span>              :   }</span>
-<span id="L1810"><span class="lineNum">    1810</span> <span class="tlaGNC">           7 :   QString why;</span></span>
-<span id="L1811"><span class="lineNum">    1811</span>              :   const GpgIdGeneration::Verdict verdict =</span>
-<span id="L1812"><span class="lineNum">    1812</span> <span class="tlaGNC">           7 :       GpgIdGeneration::accept(gpgIdPath, contents, passStore, &amp;why);</span></span>
-<span id="L1813"><span class="lineNum">    1813</span> <span class="tlaGNC">           7 :   return judgedRecipients(verdict, contents, gpgIdPath, why);</span></span>
-<span id="L1814"><span class="lineNum">    1814</span> <span class="tlaGNC">          90 : }</span></span>
-<span id="L1815"><span class="lineNum">    1815</span>              : </span>
-<span id="L1816"><span class="lineNum">    1816</span> <span class="tlaGNC">          57 : auto Pass::getRecipientList(const QString &amp;for_file, const QString &amp;passStore)</span></span>
-<span id="L1817"><span class="lineNum">    1817</span>              :     -&gt; QStringList {</span>
-<span id="L1818"><span class="lineNum">    1818</span> <span class="tlaGNC">          57 :   const QString gpgIdPath = getGpgIdPath(for_file, passStore);</span></span>
-<span id="L1819"><span class="lineNum">    1819</span>              :   // The root .gpg-id comes back whatever it is; a link is not a list.</span>
-<span id="L1820"><span class="lineNum">    1820</span> <span class="tlaGNC">          57 :   if (Util::isLinkedFolder(gpgIdPath)) {</span></span>
-<span id="L1821"><span class="lineNum">    1821</span> <span class="tlaGNC">           1 :     return {};</span></span>
-<span id="L1822"><span class="lineNum">    1822</span>              :   }</span>
-<span id="L1823"><span class="lineNum">    1823</span>              :   const std::optional&lt;QByteArray&gt; bytes =</span>
-<span id="L1824"><span class="lineNum">    1824</span> <span class="tlaGNC">          56 :       Util::readRegularFileInStore(passStore, gpgIdPath, Util::kMaxGpgIdBytes);</span></span>
-<span id="L1825"><span class="lineNum">    1825</span> <span class="tlaGNC">          56 :   if (!bytes) {</span></span>
-<span id="L1826"><span class="lineNum">    1826</span> <span class="tlaGNC">          29 :     return {};</span></span>
-<span id="L1827"><span class="lineNum">    1827</span>              :   }</span>
-<span id="L1828"><span class="lineNum">    1828</span> <span class="tlaGNC">          27 :   return parseRecipients(*bytes, gpgIdPath);</span></span>
-<span id="L1829"><span class="lineNum">    1829</span>              : }</span>
-<span id="L1830"><span class="lineNum">    1830</span>              : </span>
-<span id="L1831"><span class="lineNum">    1831</span> <span class="tlaGNC">         321 : auto Pass::parseRecipients(const QByteArray &amp;contents,</span></span>
-<span id="L1832"><span class="lineNum">    1832</span>              :                            const QString &amp;sourceName) -&gt; QStringList {</span>
-<span id="L1833"><span class="lineNum">    1833</span> <span class="tlaGNC">         321 :   QStringList recipients;</span></span>
-<span id="L1834"><span class="lineNum">    1834</span>              :   const QString text = QString::fromUtf8(contents);</span>
-<span id="L1835"><span class="lineNum">    1835</span> <span class="tlaGNC">        7196 :   for (const QString &amp;line : text.split(QLatin1Char('\n'))) {</span></span>
-<span id="L1836"><span class="lineNum">    1836</span> <span class="tlaGNC">       13750 :     QString recipient = line.split(QLatin1Char('#')).first().trimmed();</span></span>
-<span id="L1837"><span class="lineNum">    1837</span> <span class="tlaGNC">        6875 :     if (recipient.isEmpty()) {</span></span>
-<span id="L1838"><span class="lineNum">    1838</span> <span class="tlaGNC">         422 :       continue;</span></span>
-<span id="L1839"><span class="lineNum">    1839</span>              :     }</span>
-<span id="L1840"><span class="lineNum">    1840</span> <span class="tlaGNC">        6453 :     if (!Util::isValidKeyId(recipient)) {</span></span>
-<span id="L1841"><span class="lineNum">    1841</span>              :       // Never drop a recipient silently: the list is written back verbatim</span>
-<span id="L1842"><span class="lineNum">    1842</span>              :       // by UsersDialog, so a skipped line disappears from .gpg-id.</span>
-<span id="L1843"><span class="lineNum">    1843</span> <span class="tlaGNC">           4 :       qCWarning(lcQtPass) &lt;&lt; &quot;Skipping unusable recipient in&quot; &lt;&lt; sourceName</span></span>
-<span id="L1844"><span class="lineNum">    1844</span> <span class="tlaGNC">           2 :                           &lt;&lt; &quot;:&quot; &lt;&lt; recipient;</span></span>
-<span id="L1845"><span class="lineNum">    1845</span> <span class="tlaGNC">           2 :       continue;</span></span>
-<span id="L1846"><span class="lineNum">    1846</span> <span class="tlaGNC">           2 :     }</span></span>
-<span id="L1847"><span class="lineNum">    1847</span>              :     recipients += recipient;</span>
-<span id="L1848"><span class="lineNum">    1848</span>              :   }</span>
-<span id="L1849"><span class="lineNum">    1849</span> <span class="tlaGNC">         321 :   return recipients;</span></span>
-<span id="L1850"><span class="lineNum">    1850</span>              : }</span>
-<span id="L1851"><span class="lineNum">    1851</span>              : </span>
-<span id="L1852"><span class="lineNum">    1852</span> <span class="tlaGNC">         107 : auto Pass::passReadsDifferently(const QByteArray &amp;contents) -&gt; QString {</span></span>
-<span id="L1853"><span class="lineNum">    1853</span> <span class="tlaGNC">         107 :   if (contents.startsWith(&quot;\xEF\xBB\xBF&quot;)) {</span></span>
-<span id="L1854"><span class="lineNum">    1854</span>              :     return tr(&quot;it starts with a byte-order mark&quot;);</span>
+<span id="L1708"><span class="lineNum">    1708</span> <span class="tlaGNC">           1 :   case GpgIdGeneration::Verdict::Rollback:</span></span>
+<span id="L1709"><span class="lineNum">    1709</span>              :     // Authentic and this folder's, only older: the recovery goes through</span>
+<span id="L1710"><span class="lineNum">    1710</span>              :     // this dialog, so it is preselected, with the reason in view.</span>
+<span id="L1711"><span class="lineNum">    1711</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::VerifiedRollback;</span></span>
+<span id="L1712"><span class="lineNum">    1712</span> <span class="tlaGNC">           1 :     result.recipients = Pass::parseRecipients(contents, gpgIdPath);</span></span>
+<span id="L1713"><span class="lineNum">    1713</span> <span class="tlaGNC">           1 :     result.warning = why;</span></span>
+<span id="L1714"><span class="lineNum">    1714</span> <span class="tlaGNC">           1 :     break;</span></span>
+<span id="L1715"><span class="lineNum">    1715</span> <span class="tlaGNC">           5 :   case GpgIdGeneration::Verdict::Unbound:</span></span>
+<span id="L1716"><span class="lineNum">    1716</span>              :   case GpgIdGeneration::Verdict::Conflict:</span>
+<span id="L1717"><span class="lineNum">    1717</span>              :   case GpgIdGeneration::Verdict::WrongFolder:</span>
+<span id="L1718"><span class="lineNum">    1718</span>              :   case GpgIdGeneration::Verdict::WrongStore:</span>
+<span id="L1719"><span class="lineNum">    1719</span>              :   case GpgIdGeneration::Verdict::Malformed:</span>
+<span id="L1720"><span class="lineNum">    1720</span>              :   case GpgIdGeneration::Verdict::RecordUnavailable:</span>
+<span id="L1721"><span class="lineNum">    1721</span>              :     // Signed, but not shown to be this folder's list, not a list to trust,</span>
+<span id="L1722"><span class="lineNum">    1722</span>              :     // or nothing to judge it by: preselecting it would sign it in.</span>
+<span id="L1723"><span class="lineNum">    1723</span> <span class="tlaGNC">           5 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
+<span id="L1724"><span class="lineNum">    1724</span>              :     result.warning =</span>
+<span id="L1725"><span class="lineNum">    1725</span> <span class="tlaGNC">           5 :         Pass::tr(&quot;%1 Nothing is preselected: saving would sign whatever is &quot;</span></span>
+<span id="L1726"><span class="lineNum">    1726</span>              :                  &quot;in it. Select the recipients yourself.&quot;)</span>
+<span id="L1727"><span class="lineNum">    1727</span> <span class="tlaGNC">          10 :             .arg(why);</span></span>
+<span id="L1728"><span class="lineNum">    1728</span> <span class="tlaGNC">           5 :     break;</span></span>
+<span id="L1729"><span class="lineNum">    1729</span>              :   }</span>
+<span id="L1730"><span class="lineNum">    1730</span> <span class="tlaGNC">           7 :   return result;</span></span>
+<span id="L1731"><span class="lineNum">    1731</span>              : }</span>
+<span id="L1732"><span class="lineNum">    1732</span>              : </span>
+<span id="L1733"><span class="lineNum">    1733</span>              : } // namespace</span>
+<span id="L1734"><span class="lineNum">    1734</span>              : </span>
+<span id="L1735"><span class="lineNum">    1735</span> <span class="tlaGNC">          90 : auto Pass::recipientsForEditing(const QString &amp;dir, const QString &amp;passStore)</span></span>
+<span id="L1736"><span class="lineNum">    1736</span>              :     -&gt; RecipientsForEditing {</span>
+<span id="L1737"><span class="lineNum">    1737</span> <span class="tlaGNC">          90 :   RecipientsForEditing result;</span></span>
+<span id="L1738"><span class="lineNum">    1738</span> <span class="tlaGNC">          90 :   const QString folder = dir.isEmpty() ? QString() : dir;</span></span>
+<span id="L1739"><span class="lineNum">    1739</span> <span class="tlaGNC">          90 :   const QString gpgIdPath = getGpgIdPath(folder, passStore);</span></span>
+<span id="L1740"><span class="lineNum">    1740</span>              :   GpgIdSigner signer(m_settings.gpgExecutable,</span>
+<span id="L1741"><span class="lineNum">    1741</span> <span class="tlaGNC">         270 :                      GpgIdSigner::keysFromSetting(m_settings.passSigningKey));</span></span>
+<span id="L1742"><span class="lineNum">    1742</span>              :   signer.setStoreRoot(passStore);</span>
+<span id="L1743"><span class="lineNum">    1743</span> <span class="tlaGNC">          90 :   if (!signer.enabled()) {</span></span>
+<span id="L1744"><span class="lineNum">    1744</span>              :     // A list that is there but cannot be read as one (too large, not a</span>
+<span id="L1745"><span class="lineNum">    1745</span>              :     // regular file, unreadable) is not an empty list: preselecting nothing</span>
+<span id="L1746"><span class="lineNum">    1746</span>              :     // without a word would let OK write a new list over it, and later</span>
+<span id="L1747"><span class="lineNum">    1747</span>              :     // re-encryptions drop whoever it named.</span>
+<span id="L1748"><span class="lineNum">    1748</span>              :     // Read once and parsed from those bytes: a second read could find</span>
+<span id="L1749"><span class="lineNum">    1749</span>              :     // something else under the name. A link counts as there, dangling too.</span>
+<span id="L1750"><span class="lineNum">    1750</span> <span class="tlaGNC">          80 :     const QFileInfo info(gpgIdPath);</span></span>
+<span id="L1751"><span class="lineNum">    1751</span> <span class="tlaGNC">          80 :     if (!info.exists() &amp;&amp; !info.isSymLink()) {</span></span>
+<span id="L1752"><span class="lineNum">    1752</span>              :       result.state = RecipientsForEditing::State::Unsigned;</span>
+<span id="L1753"><span class="lineNum">    1753</span> <span class="tlaGNC">          18 :       return result;</span></span>
+<span id="L1754"><span class="lineNum">    1754</span>              :     }</span>
+<span id="L1755"><span class="lineNum">    1755</span>              :     const std::optional&lt;QByteArray&gt; bytes = Util::readRegularFileInStore(</span>
+<span id="L1756"><span class="lineNum">    1756</span> <span class="tlaGNC">          62 :         passStore, gpgIdPath, Util::kMaxGpgIdBytes);</span></span>
+<span id="L1757"><span class="lineNum">    1757</span> <span class="tlaGNC">          62 :     if (!bytes) {</span></span>
+<span id="L1758"><span class="lineNum">    1758</span> <span class="tlaGNC">           2 :       result.state = RecipientsForEditing::State::Rejected;</span></span>
+<span id="L1759"><span class="lineNum">    1759</span>              :       result.warning =</span>
+<span id="L1760"><span class="lineNum">    1760</span> <span class="tlaGNC">           2 :           tr(&quot;%1 cannot be read as a recipient list (a regular file of at &quot;</span></span>
+<span id="L1761"><span class="lineNum">    1761</span>              :              &quot;most %2), so nothing is preselected. Check it before choosing &quot;</span>
+<span id="L1762"><span class="lineNum">    1762</span>              :              &quot;recipients here: OK writes a new list over it.&quot;)</span>
+<span id="L1763"><span class="lineNum">    1763</span> <span class="tlaGNC">           2 :               .arg(gpgIdPath,</span></span>
+<span id="L1764"><span class="lineNum">    1764</span> <span class="tlaGNC">           4 :                    QLocale().formattedDataSize(Util::kMaxGpgIdBytes));</span></span>
+<span id="L1765"><span class="lineNum">    1765</span> <span class="tlaGNC">           2 :       return result;</span></span>
+<span id="L1766"><span class="lineNum">    1766</span>              :     }</span>
+<span id="L1767"><span class="lineNum">    1767</span>              :     result.state = RecipientsForEditing::State::Unsigned;</span>
+<span id="L1768"><span class="lineNum">    1768</span> <span class="tlaGNC">          60 :     result.recipients = parseRecipients(*bytes, gpgIdPath);</span></span>
+<span id="L1769"><span class="lineNum">    1769</span> <span class="tlaGNC">          60 :     const QString misread = passReadsDifferently(*bytes);</span></span>
+<span id="L1770"><span class="lineNum">    1770</span> <span class="tlaGNC">          60 :     if (!misread.isEmpty()) {</span></span>
+<span id="L1771"><span class="lineNum">    1771</span>              :       //: %1 is the list's path, %2 says what is wrong with it.</span>
+<span id="L1772"><span class="lineNum">    1772</span>              :       result.warning =</span>
+<span id="L1773"><span class="lineNum">    1773</span> <span class="tlaGNC">           3 :           tr(&quot;pass reads %1 differently from this dialog (%2), so it may &quot;</span></span>
+<span id="L1774"><span class="lineNum">    1774</span>              :              &quot;encrypt to recipients not shown here. QtPass will not encrypt &quot;</span>
+<span id="L1775"><span class="lineNum">    1775</span>              :              &quot;with it through pass: check the recipients, then OK writes the &quot;</span>
+<span id="L1776"><span class="lineNum">    1776</span>              :              &quot;list anew.&quot;)</span>
+<span id="L1777"><span class="lineNum">    1777</span> <span class="tlaGNC">           6 :               .arg(gpgIdPath, misread);</span></span>
+<span id="L1778"><span class="lineNum">    1778</span>              :     }</span>
+<span id="L1779"><span class="lineNum">    1779</span> <span class="tlaGNC">          60 :     return result;</span></span>
+<span id="L1780"><span class="lineNum">    1780</span> <span class="tlaGNC">          80 :   }</span></span>
+<span id="L1781"><span class="lineNum">    1781</span> <span class="tlaGNC">          10 :   QString recordError;</span></span>
+<span id="L1782"><span class="lineNum">    1782</span> <span class="tlaGNC">          10 :   if (const std::optional&lt;QString&gt; skipped =</span></span>
+<span id="L1783"><span class="lineNum">    1783</span> <span class="tlaGNC">          10 :           skippedGpgId(folder, passStore, &amp;recordError)) {</span></span>
+<span id="L1784"><span class="lineNum">    1784</span>              :     // The folder's own list was removed or replaced by a link (or the record</span>
+<span id="L1785"><span class="lineNum">    1785</span>              :     // that would tell cannot be read): the list the walk found further up</span>
+<span id="L1786"><span class="lineNum">    1786</span>              :     // was not signed for this folder, so preselecting it would sign it in</span>
+<span id="L1787"><span class="lineNum">    1787</span>              :     // here with one click.</span>
+<span id="L1788"><span class="lineNum">    1788</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
+<span id="L1789"><span class="lineNum">    1789</span>              :     result.warning =</span>
+<span id="L1790"><span class="lineNum">    1790</span>              :         recordError.isEmpty()</span>
+<span id="L1791"><span class="lineNum">    1791</span> <span class="tlaGNC">           2 :             ? tr(&quot;The recipient list %1 is missing or is not a regular file, &quot;</span></span>
+<span id="L1792"><span class="lineNum">    1792</span>              :                  &quot;so nothing is preselected: the list of a parent folder was &quot;</span>
+<span id="L1793"><span class="lineNum">    1793</span>              :                  &quot;not signed for this one. Select this folder's recipients &quot;</span>
+<span id="L1794"><span class="lineNum">    1794</span>              :                  &quot;yourself; OK writes and signs a fresh list.&quot;)</span>
+<span id="L1795"><span class="lineNum">    1795</span>              :                   .arg(*skipped)</span>
+<span id="L1796"><span class="lineNum">    1796</span> <span class="tlaGNC">           1 :             : tr(&quot;%1 Nothing is preselected: whether %2 was removed cannot &quot;</span></span>
+<span id="L1797"><span class="lineNum">    1797</span>              :                  &quot;be told.&quot;)</span>
+<span id="L1798"><span class="lineNum">    1798</span>              :                   .arg(recordError, *skipped);</span>
+<span id="L1799"><span class="lineNum">    1799</span> <span class="tlaGNC">           1 :     return result;</span></span>
+<span id="L1800"><span class="lineNum">    1800</span>              :   }</span>
+<span id="L1801"><span class="lineNum">    1801</span> <span class="tlaGNC">           9 :   if (!QFileInfo::exists(gpgIdPath)) {</span></span>
+<span id="L1802"><span class="lineNum">    1802</span>              :     // A folder without a list yet (new store, new profile): nothing to</span>
+<span id="L1803"><span class="lineNum">    1803</span>              :     // verify and nothing to preselect.</span>
+<span id="L1804"><span class="lineNum">    1804</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Verified;</span></span>
+<span id="L1805"><span class="lineNum">    1805</span> <span class="tlaGNC">           1 :     return result;</span></span>
+<span id="L1806"><span class="lineNum">    1806</span>              :   }</span>
+<span id="L1807"><span class="lineNum">    1807</span> <span class="tlaGNC">           8 :   QByteArray contents;</span></span>
+<span id="L1808"><span class="lineNum">    1808</span> <span class="tlaGNC">           8 :   if (!signer.verifyFile(gpgIdPath, &amp;contents)) {</span></span>
+<span id="L1809"><span class="lineNum">    1809</span> <span class="tlaGNC">           1 :     result.state = RecipientsForEditing::State::Rejected;</span></span>
+<span id="L1810"><span class="lineNum">    1810</span>              :     result.warning =</span>
+<span id="L1811"><span class="lineNum">    1811</span> <span class="tlaGNC">           1 :         tr(&quot;The recipient list %1 does not verify against the signing key, &quot;</span></span>
+<span id="L1812"><span class="lineNum">    1812</span>              :            &quot;so nothing is preselected: saving would sign whatever is in it. &quot;</span>
+<span id="L1813"><span class="lineNum">    1813</span>              :            &quot;Select the recipients yourself; OK writes and signs a fresh list.&quot;)</span>
+<span id="L1814"><span class="lineNum">    1814</span> <span class="tlaGNC">           2 :             .arg(gpgIdPath);</span></span>
+<span id="L1815"><span class="lineNum">    1815</span> <span class="tlaGNC">           1 :     return result;</span></span>
+<span id="L1816"><span class="lineNum">    1816</span>              :   }</span>
+<span id="L1817"><span class="lineNum">    1817</span> <span class="tlaGNC">           7 :   QString why;</span></span>
+<span id="L1818"><span class="lineNum">    1818</span>              :   const GpgIdGeneration::Verdict verdict =</span>
+<span id="L1819"><span class="lineNum">    1819</span> <span class="tlaGNC">           7 :       GpgIdGeneration::accept(gpgIdPath, contents, passStore, &amp;why);</span></span>
+<span id="L1820"><span class="lineNum">    1820</span> <span class="tlaGNC">           7 :   return judgedRecipients(verdict, contents, gpgIdPath, why);</span></span>
+<span id="L1821"><span class="lineNum">    1821</span> <span class="tlaGNC">          90 : }</span></span>
+<span id="L1822"><span class="lineNum">    1822</span>              : </span>
+<span id="L1823"><span class="lineNum">    1823</span> <span class="tlaGNC">          57 : auto Pass::getRecipientList(const QString &amp;for_file, const QString &amp;passStore)</span></span>
+<span id="L1824"><span class="lineNum">    1824</span>              :     -&gt; QStringList {</span>
+<span id="L1825"><span class="lineNum">    1825</span> <span class="tlaGNC">          57 :   const QString gpgIdPath = getGpgIdPath(for_file, passStore);</span></span>
+<span id="L1826"><span class="lineNum">    1826</span>              :   // The root .gpg-id comes back whatever it is; a link is not a list.</span>
+<span id="L1827"><span class="lineNum">    1827</span> <span class="tlaGNC">          57 :   if (Util::isLinkedFolder(gpgIdPath)) {</span></span>
+<span id="L1828"><span class="lineNum">    1828</span> <span class="tlaGNC">           1 :     return {};</span></span>
+<span id="L1829"><span class="lineNum">    1829</span>              :   }</span>
+<span id="L1830"><span class="lineNum">    1830</span>              :   const std::optional&lt;QByteArray&gt; bytes =</span>
+<span id="L1831"><span class="lineNum">    1831</span> <span class="tlaGNC">          56 :       Util::readRegularFileInStore(passStore, gpgIdPath, Util::kMaxGpgIdBytes);</span></span>
+<span id="L1832"><span class="lineNum">    1832</span> <span class="tlaGNC">          56 :   if (!bytes) {</span></span>
+<span id="L1833"><span class="lineNum">    1833</span> <span class="tlaGNC">          29 :     return {};</span></span>
+<span id="L1834"><span class="lineNum">    1834</span>              :   }</span>
+<span id="L1835"><span class="lineNum">    1835</span> <span class="tlaGNC">          27 :   return parseRecipients(*bytes, gpgIdPath);</span></span>
+<span id="L1836"><span class="lineNum">    1836</span>              : }</span>
+<span id="L1837"><span class="lineNum">    1837</span>              : </span>
+<span id="L1838"><span class="lineNum">    1838</span> <span class="tlaGNC">         321 : auto Pass::parseRecipients(const QByteArray &amp;contents,</span></span>
+<span id="L1839"><span class="lineNum">    1839</span>              :                            const QString &amp;sourceName) -&gt; QStringList {</span>
+<span id="L1840"><span class="lineNum">    1840</span> <span class="tlaGNC">         321 :   QStringList recipients;</span></span>
+<span id="L1841"><span class="lineNum">    1841</span>              :   const QString text = QString::fromUtf8(contents);</span>
+<span id="L1842"><span class="lineNum">    1842</span> <span class="tlaGNC">        7196 :   for (const QString &amp;line : text.split(QLatin1Char('\n'))) {</span></span>
+<span id="L1843"><span class="lineNum">    1843</span> <span class="tlaGNC">       13750 :     QString recipient = line.split(QLatin1Char('#')).first().trimmed();</span></span>
+<span id="L1844"><span class="lineNum">    1844</span> <span class="tlaGNC">        6875 :     if (recipient.isEmpty()) {</span></span>
+<span id="L1845"><span class="lineNum">    1845</span> <span class="tlaGNC">         422 :       continue;</span></span>
+<span id="L1846"><span class="lineNum">    1846</span>              :     }</span>
+<span id="L1847"><span class="lineNum">    1847</span> <span class="tlaGNC">        6453 :     if (!Util::isValidKeyId(recipient)) {</span></span>
+<span id="L1848"><span class="lineNum">    1848</span>              :       // Never drop a recipient silently: the list is written back verbatim</span>
+<span id="L1849"><span class="lineNum">    1849</span>              :       // by UsersDialog, so a skipped line disappears from .gpg-id.</span>
+<span id="L1850"><span class="lineNum">    1850</span> <span class="tlaGNC">           4 :       qCWarning(lcQtPass) &lt;&lt; &quot;Skipping unusable recipient in&quot; &lt;&lt; sourceName</span></span>
+<span id="L1851"><span class="lineNum">    1851</span> <span class="tlaGNC">           2 :                           &lt;&lt; &quot;:&quot; &lt;&lt; recipient;</span></span>
+<span id="L1852"><span class="lineNum">    1852</span> <span class="tlaGNC">           2 :       continue;</span></span>
+<span id="L1853"><span class="lineNum">    1853</span> <span class="tlaGNC">           2 :     }</span></span>
+<span id="L1854"><span class="lineNum">    1854</span>              :     recipients += recipient;</span>
 <span id="L1855"><span class="lineNum">    1855</span>              :   }</span>
-<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">         106 :   if (contents.contains('\0')) {</span></span>
-<span id="L1857"><span class="lineNum">    1857</span>              :     return tr(&quot;it holds a NUL byte&quot;);</span>
-<span id="L1858"><span class="lineNum">    1858</span>              :   }</span>
-<span id="L1859"><span class="lineNum">    1859</span> <span class="tlaGNC">         104 :   if (contents.contains('\r')) {</span></span>
-<span id="L1860"><span class="lineNum">    1860</span>              :     return tr(&quot;it has Windows line ends (a carriage return)&quot;);</span>
-<span id="L1861"><span class="lineNum">    1861</span>              :   }</span>
-<span id="L1862"><span class="lineNum">    1862</span>              :   const QString text = QString::fromUtf8(contents);</span>
-<span id="L1863"><span class="lineNum">    1863</span> <span class="tlaGNC">         103 :   if (text.toUtf8() != contents) {</span></span>
-<span id="L1864"><span class="lineNum">    1864</span>              :     return tr(&quot;it is not valid UTF-8&quot;);</span>
+<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">         321 :   return recipients;</span></span>
+<span id="L1857"><span class="lineNum">    1857</span>              : }</span>
+<span id="L1858"><span class="lineNum">    1858</span>              : </span>
+<span id="L1859"><span class="lineNum">    1859</span> <span class="tlaGNC">         107 : auto Pass::passReadsDifferently(const QByteArray &amp;contents) -&gt; QString {</span></span>
+<span id="L1860"><span class="lineNum">    1860</span> <span class="tlaGNC">         107 :   if (contents.startsWith(&quot;\xEF\xBB\xBF&quot;)) {</span></span>
+<span id="L1861"><span class="lineNum">    1861</span>              :     return tr(&quot;it starts with a byte-order mark&quot;);</span>
+<span id="L1862"><span class="lineNum">    1862</span>              :   }</span>
+<span id="L1863"><span class="lineNum">    1863</span> <span class="tlaGNC">         106 :   if (contents.contains('\0')) {</span></span>
+<span id="L1864"><span class="lineNum">    1864</span>              :     return tr(&quot;it holds a NUL byte&quot;);</span>
 <span id="L1865"><span class="lineNum">    1865</span>              :   }</span>
-<span id="L1866"><span class="lineNum">    1866</span> <span class="tlaGNC">         102 :   const QStringList lines = text.split(QLatin1Char('\n'));</span></span>
-<span id="L1867"><span class="lineNum">    1867</span> <span class="tlaGNC">        6432 :   for (qsizetype i = 0; i &lt; lines.size(); ++i) {</span></span>
-<span id="L1868"><span class="lineNum">    1868</span>              :     const QString &amp;line = lines.at(i);</span>
-<span id="L1869"><span class="lineNum">    1869</span> <span class="tlaGNC">        6340 :     const QString recipient = line.left(line.indexOf(QLatin1Char('#')));</span></span>
-<span id="L1870"><span class="lineNum">    1870</span> <span class="tlaGNC">      132806 :     for (const QChar c : recipient) {</span></span>
-<span id="L1871"><span class="lineNum">    1871</span>              :       // read strips blanks and tabs; trimmed() strips every space.</span>
-<span id="L1872"><span class="lineNum">    1872</span> <span class="tlaGNC">      126473 :       if (c.isSpace() &amp;&amp; c != QLatin1Char(' ') &amp;&amp; c != QLatin1Char('\t')) {</span></span>
-<span id="L1873"><span class="lineNum">    1873</span> <span class="tlaGNC">           7 :         return tr(&quot;line %1 holds whitespace other than blanks and tabs&quot;)</span></span>
-<span id="L1874"><span class="lineNum">    1874</span> <span class="tlaGNC">           7 :             .arg(i + 1);</span></span>
-<span id="L1875"><span class="lineNum">    1875</span>              :       }</span>
-<span id="L1876"><span class="lineNum">    1876</span>              :     }</span>
-<span id="L1877"><span class="lineNum">    1877</span>              :     const QString trimmed = recipient.trimmed();</span>
-<span id="L1878"><span class="lineNum">    1878</span> <span class="tlaGNC">        6333 :     if (trimmed.startsWith(QLatin1Char('-'))) {</span></span>
-<span id="L1879"><span class="lineNum">    1879</span> <span class="tlaGNC">           2 :       return tr(&quot;line %1 starts with a dash&quot;).arg(i + 1);</span></span>
-<span id="L1880"><span class="lineNum">    1880</span>              :     }</span>
-<span id="L1881"><span class="lineNum">    1881</span>              :     // The text after the last line feed: read hands it over but the loop</span>
-<span id="L1882"><span class="lineNum">    1882</span>              :     // ends without using it.</span>
-<span id="L1883"><span class="lineNum">    1883</span> <span class="tlaGNC">        6331 :     if (i == lines.size() - 1 &amp;&amp; !trimmed.isEmpty()) {</span></span>
-<span id="L1884"><span class="lineNum">    1884</span>              :       return tr(&quot;its last line has no line end&quot;);</span>
-<span id="L1885"><span class="lineNum">    1885</span>              :     }</span>
-<span id="L1886"><span class="lineNum">    1886</span>              :   }</span>
-<span id="L1887"><span class="lineNum">    1887</span> <span class="tlaGNC">          92 :   return {};</span></span>
-<span id="L1888"><span class="lineNum">    1888</span>              : }</span>
-<span id="L1889"><span class="lineNum">    1889</span>              : </span>
-<span id="L1890"><span class="lineNum">    1890</span>              : /* Copyright (C) 2017 Jason A. Donenfeld &lt;Jason@zx2c4.com&gt;. All Rights Reserved.</span>
-<span id="L1891"><span class="lineNum">    1891</span>              :  */</span>
-<span id="L1892"><span class="lineNum">    1892</span>              : </span>
-<span id="L1893"><span class="lineNum">    1893</span> <span class="tlaGNC">        7620 : auto Pass::boundedRandom(quint32 bound) -&gt; quint32 {</span></span>
-<span id="L1894"><span class="lineNum">    1894</span> <span class="tlaGNC">        7620 :   if (bound &lt; 2) {</span></span>
-<span id="L1895"><span class="lineNum">    1895</span>              :     return 0;</span>
-<span id="L1896"><span class="lineNum">    1896</span>              :   }</span>
-<span id="L1897"><span class="lineNum">    1897</span>              : </span>
-<span id="L1898"><span class="lineNum">    1898</span>              :   quint32 randval;</span>
-<span id="L1899"><span class="lineNum">    1899</span>              :   // arc4random_uniform-style rejection against modulo bias: drop values</span>
-<span id="L1900"><span class="lineNum">    1900</span>              :   // below 2^32 % bound, which (1 + ~bound) % bound computes in quint32.</span>
-<span id="L1901"><span class="lineNum">    1901</span> <span class="tlaGNC">        7616 :   const quint32 rejectionThreshold = (1 + ~bound) % bound;</span></span>
-<span id="L1902"><span class="lineNum">    1902</span>              : </span>
-<span id="L1903"><span class="lineNum">    1903</span>              :   do {</span>
-<span id="L1904"><span class="lineNum">    1904</span>              :     randval = QRandomGenerator::system()-&gt;generate();</span>
-<span id="L1905"><span class="lineNum">    1905</span> <span class="tlaGNC">        7616 :   } while (randval &lt; rejectionThreshold);</span></span>
-<span id="L1906"><span class="lineNum">    1906</span>              : </span>
-<span id="L1907"><span class="lineNum">    1907</span> <span class="tlaGNC">        7616 :   return randval % bound;</span></span>
-<span id="L1908"><span class="lineNum">    1908</span>              : }</span>
+<span id="L1866"><span class="lineNum">    1866</span> <span class="tlaGNC">         104 :   if (contents.contains('\r')) {</span></span>
+<span id="L1867"><span class="lineNum">    1867</span>              :     return tr(&quot;it has Windows line ends (a carriage return)&quot;);</span>
+<span id="L1868"><span class="lineNum">    1868</span>              :   }</span>
+<span id="L1869"><span class="lineNum">    1869</span>              :   const QString text = QString::fromUtf8(contents);</span>
+<span id="L1870"><span class="lineNum">    1870</span> <span class="tlaGNC">         103 :   if (text.toUtf8() != contents) {</span></span>
+<span id="L1871"><span class="lineNum">    1871</span>              :     return tr(&quot;it is not valid UTF-8&quot;);</span>
+<span id="L1872"><span class="lineNum">    1872</span>              :   }</span>
+<span id="L1873"><span class="lineNum">    1873</span> <span class="tlaGNC">         102 :   const QStringList lines = text.split(QLatin1Char('\n'));</span></span>
+<span id="L1874"><span class="lineNum">    1874</span> <span class="tlaGNC">        6432 :   for (qsizetype i = 0; i &lt; lines.size(); ++i) {</span></span>
+<span id="L1875"><span class="lineNum">    1875</span>              :     const QString &amp;line = lines.at(i);</span>
+<span id="L1876"><span class="lineNum">    1876</span> <span class="tlaGNC">        6340 :     const QString recipient = line.left(line.indexOf(QLatin1Char('#')));</span></span>
+<span id="L1877"><span class="lineNum">    1877</span> <span class="tlaGNC">      132806 :     for (const QChar c : recipient) {</span></span>
+<span id="L1878"><span class="lineNum">    1878</span>              :       // read strips blanks and tabs; trimmed() strips every space.</span>
+<span id="L1879"><span class="lineNum">    1879</span> <span class="tlaGNC">      126473 :       if (c.isSpace() &amp;&amp; c != QLatin1Char(' ') &amp;&amp; c != QLatin1Char('\t')) {</span></span>
+<span id="L1880"><span class="lineNum">    1880</span> <span class="tlaGNC">           7 :         return tr(&quot;line %1 holds whitespace other than blanks and tabs&quot;)</span></span>
+<span id="L1881"><span class="lineNum">    1881</span> <span class="tlaGNC">           7 :             .arg(i + 1);</span></span>
+<span id="L1882"><span class="lineNum">    1882</span>              :       }</span>
+<span id="L1883"><span class="lineNum">    1883</span>              :     }</span>
+<span id="L1884"><span class="lineNum">    1884</span>              :     const QString trimmed = recipient.trimmed();</span>
+<span id="L1885"><span class="lineNum">    1885</span> <span class="tlaGNC">        6333 :     if (trimmed.startsWith(QLatin1Char('-'))) {</span></span>
+<span id="L1886"><span class="lineNum">    1886</span> <span class="tlaGNC">           2 :       return tr(&quot;line %1 starts with a dash&quot;).arg(i + 1);</span></span>
+<span id="L1887"><span class="lineNum">    1887</span>              :     }</span>
+<span id="L1888"><span class="lineNum">    1888</span>              :     // The text after the last line feed: read hands it over but the loop</span>
+<span id="L1889"><span class="lineNum">    1889</span>              :     // ends without using it.</span>
+<span id="L1890"><span class="lineNum">    1890</span> <span class="tlaGNC">        6331 :     if (i == lines.size() - 1 &amp;&amp; !trimmed.isEmpty()) {</span></span>
+<span id="L1891"><span class="lineNum">    1891</span>              :       return tr(&quot;its last line has no line end&quot;);</span>
+<span id="L1892"><span class="lineNum">    1892</span>              :     }</span>
+<span id="L1893"><span class="lineNum">    1893</span>              :   }</span>
+<span id="L1894"><span class="lineNum">    1894</span> <span class="tlaGNC">          92 :   return {};</span></span>
+<span id="L1895"><span class="lineNum">    1895</span>              : }</span>
+<span id="L1896"><span class="lineNum">    1896</span>              : </span>
+<span id="L1897"><span class="lineNum">    1897</span>              : /* Copyright (C) 2017 Jason A. Donenfeld &lt;Jason@zx2c4.com&gt;. All Rights Reserved.</span>
+<span id="L1898"><span class="lineNum">    1898</span>              :  */</span>
+<span id="L1899"><span class="lineNum">    1899</span>              : </span>
+<span id="L1900"><span class="lineNum">    1900</span> <span class="tlaGNC">        7620 : auto Pass::boundedRandom(quint32 bound) -&gt; quint32 {</span></span>
+<span id="L1901"><span class="lineNum">    1901</span> <span class="tlaGNC">        7620 :   if (bound &lt; 2) {</span></span>
+<span id="L1902"><span class="lineNum">    1902</span>              :     return 0;</span>
+<span id="L1903"><span class="lineNum">    1903</span>              :   }</span>
+<span id="L1904"><span class="lineNum">    1904</span>              : </span>
+<span id="L1905"><span class="lineNum">    1905</span>              :   quint32 randval;</span>
+<span id="L1906"><span class="lineNum">    1906</span>              :   // arc4random_uniform-style rejection against modulo bias: drop values</span>
+<span id="L1907"><span class="lineNum">    1907</span>              :   // below 2^32 % bound, which (1 + ~bound) % bound computes in quint32.</span>
+<span id="L1908"><span class="lineNum">    1908</span> <span class="tlaGNC">        7616 :   const quint32 rejectionThreshold = (1 + ~bound) % bound;</span></span>
 <span id="L1909"><span class="lineNum">    1909</span>              : </span>
-<span id="L1910"><span class="lineNum">    1910</span> <span class="tlaGNC">        1209 : auto Pass::generateRandomPassword(const QString &amp;charset, unsigned int length)</span></span>
-<span id="L1911"><span class="lineNum">    1911</span>              :     -&gt; QString {</span>
-<span id="L1912"><span class="lineNum">    1912</span> <span class="tlaGNC">        1209 :   if (charset.isEmpty() || length == 0U) {</span></span>
-<span id="L1913"><span class="lineNum">    1913</span> <span class="tlaGNC">           2 :     return {};</span></span>
-<span id="L1914"><span class="lineNum">    1914</span>              :   }</span>
-<span id="L1915"><span class="lineNum">    1915</span> <span class="tlaGNC">        1207 :   QString out;</span></span>
-<span id="L1916"><span class="lineNum">    1916</span> <span class="tlaGNC">        8827 :   for (unsigned int i = 0; i &lt; length; ++i) {</span></span>
-<span id="L1917"><span class="lineNum">    1917</span> <span class="tlaGNC">        7620 :     out.append(charset.at(static_cast&lt;int&gt;(</span></span>
-<span id="L1918"><span class="lineNum">    1918</span> <span class="tlaGNC">        7620 :         boundedRandom(static_cast&lt;quint32&gt;(charset.length())))));</span></span>
-<span id="L1919"><span class="lineNum">    1919</span>              :   }</span>
-<span id="L1920"><span class="lineNum">    1920</span>              :   return out;</span>
-<span id="L1921"><span class="lineNum">    1921</span>              : }</span>
-<span id="L1922"><span class="lineNum">    1922</span>              : </span>
-<span id="L1923"><span class="lineNum">    1923</span> <span class="tlaGNC">           2 : auto Pass::pullTimedOut(int timeoutMs) -&gt; QString {</span></span>
-<span id="L1924"><span class="lineNum">    1924</span>              :   // The count in a variable first: older lupdate versions lose a tr() with</span>
-<span id="L1925"><span class="lineNum">    1925</span>              :   // template arguments among its arguments.</span>
-<span id="L1926"><span class="lineNum">    1926</span> <span class="tlaGNC">           2 :   const int seconds = (timeoutMs + 999) / 1000;</span></span>
-<span id="L1927"><span class="lineNum">    1927</span>              :   return tr(&quot;Git pull did not finish within %n second(s); editing the entry &quot;</span>
-<span id="L1928"><span class="lineNum">    1928</span>              :             &quot;as it is here.&quot;,</span>
-<span id="L1929"><span class="lineNum">    1929</span> <span class="tlaGNC">           2 :             nullptr, seconds);</span></span>
-<span id="L1930"><span class="lineNum">    1930</span>              : }</span>
+<span id="L1910"><span class="lineNum">    1910</span>              :   do {</span>
+<span id="L1911"><span class="lineNum">    1911</span>              :     randval = QRandomGenerator::system()-&gt;generate();</span>
+<span id="L1912"><span class="lineNum">    1912</span> <span class="tlaGNC">        7616 :   } while (randval &lt; rejectionThreshold);</span></span>
+<span id="L1913"><span class="lineNum">    1913</span>              : </span>
+<span id="L1914"><span class="lineNum">    1914</span> <span class="tlaGNC">        7616 :   return randval % bound;</span></span>
+<span id="L1915"><span class="lineNum">    1915</span>              : }</span>
+<span id="L1916"><span class="lineNum">    1916</span>              : </span>
+<span id="L1917"><span class="lineNum">    1917</span> <span class="tlaGNC">        1209 : auto Pass::generateRandomPassword(const QString &amp;charset, unsigned int length)</span></span>
+<span id="L1918"><span class="lineNum">    1918</span>              :     -&gt; QString {</span>
+<span id="L1919"><span class="lineNum">    1919</span> <span class="tlaGNC">        1209 :   if (charset.isEmpty() || length == 0U) {</span></span>
+<span id="L1920"><span class="lineNum">    1920</span> <span class="tlaGNC">           2 :     return {};</span></span>
+<span id="L1921"><span class="lineNum">    1921</span>              :   }</span>
+<span id="L1922"><span class="lineNum">    1922</span> <span class="tlaGNC">        1207 :   QString out;</span></span>
+<span id="L1923"><span class="lineNum">    1923</span> <span class="tlaGNC">        8827 :   for (unsigned int i = 0; i &lt; length; ++i) {</span></span>
+<span id="L1924"><span class="lineNum">    1924</span> <span class="tlaGNC">        7620 :     out.append(charset.at(static_cast&lt;int&gt;(</span></span>
+<span id="L1925"><span class="lineNum">    1925</span> <span class="tlaGNC">        7620 :         boundedRandom(static_cast&lt;quint32&gt;(charset.length())))));</span></span>
+<span id="L1926"><span class="lineNum">    1926</span>              :   }</span>
+<span id="L1927"><span class="lineNum">    1927</span>              :   return out;</span>
+<span id="L1928"><span class="lineNum">    1928</span>              : }</span>
+<span id="L1929"><span class="lineNum">    1929</span>              : </span>
+<span id="L1930"><span class="lineNum">    1930</span> <span class="tlaGNC">           2 : auto Pass::pullTimedOut(int timeoutMs) -&gt; QString {</span></span>
+<span id="L1931"><span class="lineNum">    1931</span>              :   // The count in a variable first: older lupdate versions lose a tr() with</span>
+<span id="L1932"><span class="lineNum">    1932</span>              :   // template arguments among its arguments.</span>
+<span id="L1933"><span class="lineNum">    1933</span> <span class="tlaGNC">           2 :   const int seconds = (timeoutMs + 999) / 1000;</span></span>
+<span id="L1934"><span class="lineNum">    1934</span>              :   return tr(&quot;Git pull did not finish within %n second(s); editing the entry &quot;</span>
+<span id="L1935"><span class="lineNum">    1935</span>              :             &quot;as it is here.&quot;,</span>
+<span id="L1936"><span class="lineNum">    1936</span> <span class="tlaGNC">           2 :             nullptr, seconds);</span></span>
+<span id="L1937"><span class="lineNum">    1937</span>              : }</span>
         </pre>
               </td>
             </tr>

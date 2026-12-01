@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 12:42:51</td>
+            <td class="headerValue">2026-12-01 13:04:29</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -174,8 +174,8 @@
 <span id="L101"><span class="lineNum">     101</span>              :   return path;</span>
 <span id="L102"><span class="lineNum">     102</span>              : }</span>
 <span id="L103"><span class="lineNum">     103</span>              : </span>
-<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">      143337 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">      143337 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">      137441 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">      137441 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
 <span id="L106"><span class="lineNum">     106</span>              : }</span>
 <span id="L107"><span class="lineNum">     107</span>              : </span>
 <span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">        1421 : auto Util::joinPath(const QString &amp;dir, const QString &amp;name) -&gt; QString {</span></span>
@@ -800,9 +800,9 @@
 <span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">         220 :   return QFile(executable).exists();</span></span>
 <span id="L728"><span class="lineNum">     728</span>              : }</span>
 <span id="L729"><span class="lineNum">     729</span>              : </span>
-<span id="L730"><span class="lineNum">     730</span> <span class="tlaGNC">      141492 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
-<span id="L731"><span class="lineNum">     731</span> <span class="tlaGNC">      141499 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
-<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">      141492 :   return expr;</span></span>
+<span id="L730"><span class="lineNum">     730</span> <span class="tlaGNC">      135733 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
+<span id="L731"><span class="lineNum">     731</span> <span class="tlaGNC">      135740 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
+<span id="L732"><span class="lineNum">     732</span> <span class="tlaGNC">      135733 :   return expr;</span></span>
 <span id="L733"><span class="lineNum">     733</span>              : }</span>
 <span id="L734"><span class="lineNum">     734</span>              : </span>
 <span id="L735"><span class="lineNum">     735</span>              : // Stops at whitespace, quotes and brackets so a URL on its own line keeps no</span>
@@ -968,14 +968,14 @@
 <span id="L895"><span class="lineNum">     895</span> <span class="tlaGNC">         157 :   return html;</span></span>
 <span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">         157 : }</span></span>
 <span id="L897"><span class="lineNum">     897</span>              : </span>
-<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">     5345484 : auto Util::isOtherBlockBreak(QChar c) -&gt; bool {</span></span>
-<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">     5345484 :   const char16_t u = c.unicode();</span></span>
-<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">     5345484 :   return u == u'\r' || u == 0x2029 || u == 0xFDD0 || u == 0xFDD1;</span></span>
+<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">     5345450 : auto Util::isOtherBlockBreak(QChar c) -&gt; bool {</span></span>
+<span id="L899"><span class="lineNum">     899</span> <span class="tlaGNC">     5345450 :   const char16_t u = c.unicode();</span></span>
+<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">     5345450 :   return u == u'\r' || u == 0x2029 || u == 0xFDD0 || u == 0xFDD1;</span></span>
 <span id="L901"><span class="lineNum">     901</span>              : }</span>
 <span id="L902"><span class="lineNum">     902</span>              : </span>
 <span id="L903"><span class="lineNum">     903</span> <span class="tlaGNC">         227 : auto Util::withoutOtherBlockBreaks(QString text) -&gt; QString {</span></span>
-<span id="L904"><span class="lineNum">     904</span> <span class="tlaGNC">      564387 :   for (QChar &amp;c : text) {</span></span>
-<span id="L905"><span class="lineNum">     905</span> <span class="tlaGNC">      564160 :     if (isOtherBlockBreak(c)) {</span></span>
+<span id="L904"><span class="lineNum">     904</span> <span class="tlaGNC">      564353 :   for (QChar &amp;c : text) {</span></span>
+<span id="L905"><span class="lineNum">     905</span> <span class="tlaGNC">      564126 :     if (isOtherBlockBreak(c)) {</span></span>
 <span id="L906"><span class="lineNum">     906</span> <span class="tlaGNC">        8002 :       c = QLatin1Char(' ');</span></span>
 <span id="L907"><span class="lineNum">     907</span>              :     }</span>
 <span id="L908"><span class="lineNum">     908</span>              :   }</span>
@@ -984,14 +984,14 @@
 <span id="L911"><span class="lineNum">     911</span>              : </span>
 <span id="L912"><span class="lineNum">     912</span> <span class="tlaGNC">         538 : auto Util::hasLongUnbrokenRun(QStringView text) -&gt; bool {</span></span>
 <span id="L913"><span class="lineNum">     913</span>              :   qsizetype run = 0;</span>
-<span id="L914"><span class="lineNum">     914</span> <span class="tlaGNC">    11196749 :   for (const QChar c : text) {</span></span>
+<span id="L914"><span class="lineNum">     914</span> <span class="tlaGNC">    11196715 :   for (const QChar c : text) {</span></span>
 <span id="L915"><span class="lineNum">     915</span>              :     // A no-break space (U+00A0, U+2007, U+202F) is white space to</span>
 <span id="L916"><span class="lineNum">     916</span>              :     // isSpace(), but Qt does not wrap at it.</span>
 <span id="L917"><span class="lineNum">     917</span>              :     const char16_t u = c.unicode();</span>
 <span id="L918"><span class="lineNum">     918</span>              :     const bool breaks =</span>
-<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">    11196224 :         c.isSpace() &amp;&amp; u != 0x00A0 &amp;&amp; u != 0x2007 &amp;&amp; u != 0x202F;</span></span>
-<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">    11126875 :     run = breaks ? 0 : run + 1;</span></span>
-<span id="L921"><span class="lineNum">     921</span> <span class="tlaGNC">    11196224 :     if (run &gt; kMaxUnbrokenRun) {</span></span>
+<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">    11196190 :         c.isSpace() &amp;&amp; u != 0x00A0 &amp;&amp; u != 0x2007 &amp;&amp; u != 0x202F;</span></span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">    11126847 :     run = breaks ? 0 : run + 1;</span></span>
+<span id="L921"><span class="lineNum">     921</span> <span class="tlaGNC">    11196190 :     if (run &gt; kMaxUnbrokenRun) {</span></span>
 <span id="L922"><span class="lineNum">     922</span>              :       return true;</span>
 <span id="L923"><span class="lineNum">     923</span>              :     }</span>
 <span id="L924"><span class="lineNum">     924</span>              :   }</span>
@@ -1040,14 +1040,14 @@
 <span id="L967"><span class="lineNum">     967</span>              :   // Text before this index is in bounded already, or dropped.</span>
 <span id="L968"><span class="lineNum">     968</span>              :   qsizetype from = 0;</span>
 <span id="L969"><span class="lineNum">     969</span>              :   qsizetype run = 0;</span>
-<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">    20772379 :   for (qsizetype i = 0; i &lt; text.size(); ++i) {</span></span>
+<span id="L970"><span class="lineNum">     970</span> <span class="tlaGNC">    20772345 :   for (qsizetype i = 0; i &lt; text.size(); ++i) {</span></span>
 <span id="L971"><span class="lineNum">     971</span>              :     const QChar ch = text.at(i);</span>
-<span id="L972"><span class="lineNum">     972</span> <span class="tlaGNC">    20753295 :     if (!ch.isSpace() || ch == QLatin1Char('\t') || ch == QLatin1Char('\n')) {</span></span>
+<span id="L972"><span class="lineNum">     972</span> <span class="tlaGNC">    20753261 :     if (!ch.isSpace() || ch == QLatin1Char('\t') || ch == QLatin1Char('\n')) {</span></span>
 <span id="L973"><span class="lineNum">     973</span>              :       run = 0;</span>
-<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">    20599249 :       continue;</span></span>
+<span id="L974"><span class="lineNum">     974</span> <span class="tlaGNC">    20599220 :       continue;</span></span>
 <span id="L975"><span class="lineNum">     975</span>              :     }</span>
-<span id="L976"><span class="lineNum">     976</span> <span class="tlaGNC">      154046 :     if (++run &lt;= kMaxSpaceRun) {</span></span>
-<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">       18509 :       continue;</span></span>
+<span id="L976"><span class="lineNum">     976</span> <span class="tlaGNC">      154041 :     if (++run &lt;= kMaxSpaceRun) {</span></span>
+<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">       18504 :       continue;</span></span>
 <span id="L978"><span class="lineNum">     978</span>              :     }</span>
 <span id="L979"><span class="lineNum">     979</span> <span class="tlaGNC">      135537 :     if (run == kMaxSpaceRun + 1) {</span></span>
 <span id="L980"><span class="lineNum">     980</span> <span class="tlaGNC">           6 :       bounded += QStringView(text).sliced(from, i - from);</span></span>
@@ -1135,8 +1135,8 @@
 <span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">         798 : }</span></span>
 <span id="L1063"><span class="lineNum">    1063</span>              : </span>
 <span id="L1064"><span class="lineNum">    1064</span>              : /// A symlink or an NTFS junction: never entered, never listed.</span>
-<span id="L1065"><span class="lineNum">    1065</span> <span class="tlaGNC">      156260 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
-<span id="L1066"><span class="lineNum">    1066</span> <span class="tlaGNC">      156260 :   return entry.isSymLink() || entry.isJunction();</span></span>
+<span id="L1065"><span class="lineNum">    1065</span> <span class="tlaGNC">      150369 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
+<span id="L1066"><span class="lineNum">    1066</span> <span class="tlaGNC">      150369 :   return entry.isSymLink() || entry.isJunction();</span></span>
 <span id="L1067"><span class="lineNum">    1067</span>              : }</span>
 <span id="L1068"><span class="lineNum">    1068</span>              : </span>
 <span id="L1069"><span class="lineNum">    1069</span>              : /// Hidden by attribute, or by the dot convention on every platform: Qt 6.11</span>
@@ -1219,11 +1219,11 @@
 <span id="L1146"><span class="lineNum">    1146</span>              : #endif</span>
 <span id="L1147"><span class="lineNum">    1147</span>              : }</span>
 <span id="L1148"><span class="lineNum">    1148</span>              : </span>
-<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">      143416 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L1150"><span class="lineNum">    1150</span> <span class="tlaGNC">      286832 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
+<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">      137525 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L1150"><span class="lineNum">    1150</span> <span class="tlaGNC">      275050 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
 <span id="L1151"><span class="lineNum">    1151</span>              : }</span>
 <span id="L1152"><span class="lineNum">    1152</span>              : </span>
-<span id="L1153"><span class="lineNum">    1153</span> <span class="tlaGNC">      139235 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
+<span id="L1153"><span class="lineNum">    1153</span> <span class="tlaGNC">      133370 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
 <span id="L1154"><span class="lineNum">    1154</span>              :                        bool includeSelf) -&gt; bool {</span>
 <span id="L1155"><span class="lineNum">    1155</span>              :   // &quot;C:/Store&quot; and &quot;c:/store&quot; are one directory on Windows; a path spelled</span>
 <span id="L1156"><span class="lineNum">    1156</span>              :   // the other way must not skip the walk (as in Pass::getGpgIdPath).</span>
@@ -1232,24 +1232,24 @@
 <span id="L1159"><span class="lineNum">    1159</span>              : #else</span>
 <span id="L1160"><span class="lineNum">    1160</span>              :   constexpr auto cs = Qt::CaseSensitive;</span>
 <span id="L1161"><span class="lineNum">    1161</span>              : #endif</span>
-<span id="L1162"><span class="lineNum">    1162</span> <span class="tlaGNC">      139235 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
+<span id="L1162"><span class="lineNum">    1162</span> <span class="tlaGNC">      133370 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
 <span id="L1163"><span class="lineNum">    1163</span>              :   // A root of &quot;/&quot; or &quot;C:/&quot; already ends in the separator.</span>
 <span id="L1164"><span class="lineNum">    1164</span>              :   const QString prefix =</span>
-<span id="L1165"><span class="lineNum">    1165</span> <span class="tlaGNC">      139235 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
+<span id="L1165"><span class="lineNum">    1165</span> <span class="tlaGNC">      133370 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
 <span id="L1166"><span class="lineNum">    1166</span>              :   const auto isRoot = [&amp;](const QString &amp;p) {</span>
-<span id="L1167"><span class="lineNum">    1167</span> <span class="tlaGNC">      142439 :     return p.compare(root, cs) == 0;</span></span>
+<span id="L1167"><span class="lineNum">    1167</span> <span class="tlaGNC">      136562 :     return p.compare(root, cs) == 0;</span></span>
 <span id="L1168"><span class="lineNum">    1168</span>              :   };</span>
-<span id="L1169"><span class="lineNum">    1169</span> <span class="tlaGNC">      139235 :   QString current = QDir::cleanPath(path);</span></span>
-<span id="L1170"><span class="lineNum">    1170</span> <span class="tlaGNC">      139235 :   if (!current.startsWith(prefix, cs)) {</span></span>
+<span id="L1169"><span class="lineNum">    1169</span> <span class="tlaGNC">      133370 :   QString current = QDir::cleanPath(path);</span></span>
+<span id="L1170"><span class="lineNum">    1170</span> <span class="tlaGNC">      133370 :   if (!current.startsWith(prefix, cs)) {</span></span>
 <span id="L1171"><span class="lineNum">    1171</span>              :     // Not under the store as named: only the entry itself can be judged.</span>
 <span id="L1172"><span class="lineNum">    1172</span> <span class="tlaGNC">         568 :     return includeSelf &amp;&amp; !isRoot(current) &amp;&amp; isLinkedFolder(current);</span></span>
 <span id="L1173"><span class="lineNum">    1173</span>              :   }</span>
-<span id="L1174"><span class="lineNum">    1174</span> <span class="tlaGNC">      138951 :   if (!includeSelf) {</span></span>
-<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaGNC">      275896 :     current = QFileInfo(current).path();</span></span>
+<span id="L1174"><span class="lineNum">    1174</span> <span class="tlaGNC">      133086 :   if (!includeSelf) {</span></span>
+<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaGNC">      264166 :     current = QFileInfo(current).path();</span></span>
 <span id="L1176"><span class="lineNum">    1176</span>              :   }</span>
-<span id="L1177"><span class="lineNum">    1177</span> <span class="tlaGNC">      142155 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
-<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaGNC">        6408 :        current = QFileInfo(current).path()) {</span></span>
-<span id="L1179"><span class="lineNum">    1179</span> <span class="tlaGNC">        3257 :     if (isLinkedFolder(current)) {</span></span>
+<span id="L1177"><span class="lineNum">    1177</span> <span class="tlaGNC">      136278 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
+<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaGNC">        6384 :        current = QFileInfo(current).path()) {</span></span>
+<span id="L1179"><span class="lineNum">    1179</span> <span class="tlaGNC">        3245 :     if (isLinkedFolder(current)) {</span></span>
 <span id="L1180"><span class="lineNum">    1180</span>              :       return true;</span>
 <span id="L1181"><span class="lineNum">    1181</span>              :     }</span>
 <span id="L1182"><span class="lineNum">    1182</span>              :   }</span>
