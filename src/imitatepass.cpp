@@ -2070,18 +2070,65 @@ auto ImitatePass::reencryptFiles(const QString &dir) -> ReencryptResult {
 void ImitatePass::finishReencrypt(const ReencryptResult &result) {
   // Written by this device now, under the list they were re-encrypted to.
   EntryRecord::remember(result.rewritten);
-  if (!result.failed.isEmpty()) {
-    QStringList listed = result.failed.mid(0, kReencryptMaxListedFailures);
-    const int more = result.failed.size() - listed.size();
-    if (more > 0) {
-      listed << tr("... and %n more", nullptr, more);
-    }
-    emit critical(tr("Re-encryption failed"),
-                  tr("%n file(s) could not be re-encrypted:", nullptr,
-                     result.failed.size()) +
-                      "\n\n" + listed.join('\n'));
+  reportFailedEntries(result.failed);
+  // A run of only the entries the user agreed to settles those, not the
+  // rest of the folder's holds (settleAutoPushHold()).
+  const bool agreedRun = !m_reencryptAgreed.isEmpty();
+  const bool stillRead = settleAutoPushHold(result, agreedRun);
+  reportReencryptOutcome(result, stillRead);
+  if (m_uncommittedGpgId) {
+    const UncommittedGpgId uncommitted = *m_uncommittedGpgId;
+    m_uncommittedGpgId.reset();
+    reportUncommittedGpgId(uncommitted.folder, uncommitted.gitError,
+                           !result.cancelled && !result.aborted &&
+                               result.failed.isEmpty() &&
+                               result.unexpected.isEmpty());
   }
+  m_writtenGpgId.reset();
+  // Whom the change removed is known only from the list it replaced: kept
+  // until a full run of the folder has judged every entry, so a cancelled
+  // or stopped one does not forget it.
+  if (!result.cancelled && !result.aborted && !agreedRun) {
+    m_previousList.reset();
+  }
+  m_reencryptTrusted.clear();
+  m_reencryptAgreed.clear();
+  rememberUnexpected(result);
+  // No push after a cancel or abort; otherwise one asked for meanwhile is
+  // still to make (by a run to come, or once a pending move settles).
+  if (result.cancelled || result.aborted) {
+    m_pushAfterReencrypt = false;
+    m_deferredPushByHand = false;
+  }
+  const QString scope = m_reencryptScope;
+  m_reencryptActive = false;
+  emit endReencryptPath();
+  // Asked after the run is over, so the interface is free for the question;
+  // the entries were not touched, so nothing waits on the answer.
+  if (!result.unexpected.isEmpty() && !result.cancelled && !result.aborted) {
+    emit unexpectedRecipients(scope, result.unexpected,
+                              result.unexpectedDetails);
+  }
+  startMovedReencrypts();
+}
 
+void ImitatePass::reportFailedEntries(const QStringList &failed) {
+  if (failed.isEmpty()) {
+    return;
+  }
+  QStringList listed = failed.mid(0, kReencryptMaxListedFailures);
+  const int more = failed.size() - listed.size();
+  if (more > 0) {
+    listed << tr("... and %n more", nullptr, more);
+  }
+  emit critical(
+      tr("Re-encryption failed"),
+      tr("%n file(s) could not be re-encrypted:", nullptr, failed.size()) +
+          "\n\n" + listed.join('\n'));
+}
+
+auto ImitatePass::settleAutoPushHold(const ReencryptResult &result,
+                                     bool agreedRun) -> bool {
   // The recipients change is committed already: a run that did not finish
   // leaves entries for the previous recipients, which the next automatic
   // push (after any edit) would publish with it. A clean run releases only
@@ -2093,7 +2140,6 @@ void ImitatePass::finishReencrypt(const ReencryptResult &result) {
   // Kept per entry across runs, until one re-encrypts it, finds nobody
   // removed reading it, or it is gone. A run of only the entries the user
   // agreed to settles those, not the rest of the folder's holds.
-  const bool agreedRun = !m_reencryptAgreed.isEmpty();
   for (const QString &file : result.walked) {
     m_removedReaders.remove(file);
   }
@@ -2118,7 +2164,11 @@ void ImitatePass::finishReencrypt(const ReencryptResult &result) {
   } else if (!agreedRun) {
     releaseAutoPush(m_reencryptScope);
   }
+  return stillRead;
+}
 
+void ImitatePass::reportReencryptOutcome(const ReencryptResult &result,
+                                         bool stillRead) {
   if (result.cancelled) {
     emit statusMsg(tr("Re-encryption cancelled: %1 of %2 files checked, "
                       "%3 re-encrypted, %4 failed")
@@ -2164,23 +2214,9 @@ void ImitatePass::finishReencrypt(const ReencryptResult &result) {
       }
     }
   }
-  if (m_uncommittedGpgId) {
-    const UncommittedGpgId uncommitted = *m_uncommittedGpgId;
-    m_uncommittedGpgId.reset();
-    reportUncommittedGpgId(uncommitted.folder, uncommitted.gitError,
-                           !result.cancelled && !result.aborted &&
-                               result.failed.isEmpty() &&
-                               result.unexpected.isEmpty());
-  }
-  m_writtenGpgId.reset();
-  // Whom the change removed is known only from the list it replaced: kept
-  // until a full run of the folder has judged every entry, so a cancelled
-  // or stopped one does not forget it.
-  if (!result.cancelled && !result.aborted && !agreedRun) {
-    m_previousList.reset();
-  }
-  m_reencryptTrusted.clear();
-  m_reencryptAgreed.clear();
+}
+
+void ImitatePass::rememberUnexpected(const ReencryptResult &result) {
   // What was named, with the bytes it was named for: reencryptAlso() holds
   // the user's yes to those.
   m_lastUnexpected.clear();
@@ -2189,22 +2225,6 @@ void ImitatePass::finishReencrypt(const ReencryptResult &result) {
                             Agreed{result.unexpectedHashes.value(i),
                                    result.unexpectedReaders.value(i)});
   }
-  // No push after a cancel or abort; otherwise one asked for meanwhile is
-  // still to make (by a run to come, or once a pending move settles).
-  if (result.cancelled || result.aborted) {
-    m_pushAfterReencrypt = false;
-    m_deferredPushByHand = false;
-  }
-  const QString scope = m_reencryptScope;
-  m_reencryptActive = false;
-  emit endReencryptPath();
-  // Asked after the run is over, so the interface is free for the question;
-  // the entries were not touched, so nothing waits on the answer.
-  if (!result.unexpected.isEmpty() && !result.cancelled && !result.aborted) {
-    emit unexpectedRecipients(scope, result.unexpected,
-                              result.unexpectedDetails);
-  }
-  startMovedReencrypts();
 }
 
 void ImitatePass::reencryptAlso(const QString &dir, const QStringList &files,
