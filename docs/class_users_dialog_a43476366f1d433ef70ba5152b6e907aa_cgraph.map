@@ -1,51 +1,34 @@
 <map id="UsersDialog::searchKeyring" name="UsersDialog::searchKeyring">
-<area shape="rect" id="Node000001" title="Tick the keys a keyring search resolves recipients to, and list the lines no key answers to,..." alt="" coords="5,274,206,302"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#a6ed6c10b07137f62e127b290ebd428a2" title="List GPG keys matching patterns." alt="" coords="254,274,363,302"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,285,240,286,236,289,207,290"/>
-<area shape="rect" id="Node000003" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="411,159,603,187"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,271,470,194,466,197,336,276"/>
-<area shape="rect" id="Node000013" href="$gpgkeystate_8cpp.html#a12e5b0425a769a2aa80c91f3f5e1ddc8" title="Parse a gpg colon listing into one UserInfo per key." alt="" coords="425,311,589,339"/>
-<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="363,295,418,307,413,308,364,301"/>
+<area shape="rect" id="Node000001" title="Tick the keys a keyring search resolves recipients to, and list the lines no key answers to,..." alt="" coords="5,122,206,150"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a6ed6c10b07137f62e127b290ebd428a2" title="List GPG keys matching patterns." alt="" coords="254,122,363,150"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,133,240,135,235,136,207,138"/>
+<area shape="rect" id="Node000003" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="411,83,603,111"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="363,123,420,114,415,115,364,128"/>
+<area shape="rect" id="Node000013" href="$gpgkeystate_8cpp.html#a12e5b0425a769a2aa80c91f3f5e1ddc8" title="Parse a gpg colon listing into one UserInfo per key." alt="" coords="425,159,589,187"/>
+<area shape="poly" id="edge13_Node000002_Node000013" title=" " alt="" coords="363,143,418,156,412,156,363,149"/>
 <area shape="rect" id="Node000004" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="651,83,814,111"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="549,156,650,121,676,115,671,117,652,126,551,161"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="603,94,638,97,633,97,604,100"/>
 <area shape="rect" id="Node000005" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="862,83,1052,111"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="813,94,849,96,843,98,814,100"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="814,94,849,97,843,97,814,100"/>
 <area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="1100,5,1278,50"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1005,80,1100,54,1095,56,1007,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1005,80,1095,56,1100,54,1006,85"/>
 <area shape="rect" id="Node000008" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="1106,143,1272,171"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1013,109,1121,138,1115,139,1013,114"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1013,109,1121,139,1115,139,1013,114"/>
 <area shape="rect" id="Node000012" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="1100,75,1278,119"/>
-<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="1052,94,1087,96,1082,98,1053,100"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="1052,94,1087,97,1082,97,1052,100"/>
 <area shape="rect" id="Node000007" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="1346,13,1525,58"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1278,28,1333,32,1328,33,1279,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1279,28,1333,32,1328,32,1279,33"/>
 <area shape="rect" id="Node000009" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="1326,91,1545,119"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1258,140,1354,122,1349,123,1259,145"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1258,140,1349,123,1354,122,1259,145"/>
 <area shape="rect" id="Node000010" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="1329,143,1542,171"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="1272,154,1316,157,1311,157,1273,160"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="1272,154,1316,157,1311,157,1272,160"/>
 <area shape="rect" id="Node000011" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="1333,195,1538,223"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="1258,169,1354,191,1349,191,1258,174"/>
-<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="1278,72,1334,61,1329,62,1280,77"/>
-<area shape="poly" id="edge27_Node000013_Node000013" title=" " alt="" coords="473,310,467,302,472,293,485,287,507,285,531,287,545,296,539,296,529,292,507,290,487,292,475,296,473,302,478,311"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="1259,169,1354,191,1349,191,1258,174"/>
+<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="1278,72,1329,62,1334,61,1279,77"/>
+<area shape="poly" id="edge17_Node000013_Node000013" title=" " alt="" coords="473,158,467,150,472,141,485,135,507,133,531,135,545,144,540,143,529,140,507,138,487,140,475,144,473,150,478,160"/>
 <area shape="rect" id="Node000014" href="$gpgkeystate_8cpp.html#ab1cf61cd18b2400baaea7e88b55651dd" title="Classify a record of a gpg colon listing by its first field." alt="" coords="675,159,790,187"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="520,308,573,255,610,224,650,197,661,194,666,192,653,202,613,229,576,259,523,313"/>
-<area shape="rect" id="Node000015" href="$gpgkeystate_8cpp.html#ab4971658d9c682542957f596dc275178" title="Replace the key ID of the key being built with its fingerprint." alt="" coords="667,235,798,263"/>
-<area shape="poly" id="edge16_Node000013_Node000015" title=" " alt="" coords="549,308,650,273,676,267,671,269,652,278,551,313"/>
-<area shape="rect" id="Node000016" href="$gpgkeystate_8cpp.html#a10a7a502b6b816c2ad7d1d175d9f5a0c" title="Start a key from a pub or sec record: key ID, the user ID the record may carry, validity,..." alt="" coords="654,311,811,339"/>
-<area shape="poly" id="edge18_Node000013_Node000016" title=" " alt="" coords="589,322,641,325,635,325,590,328"/>
-<area shape="rect" id="Node000017" href="$gpgkeystate_8cpp.html#adb7dc883e7b40a750d4ba9789eb59581" title="Handle a uid record in GPG colon output: its name is the key&#39;s name unless an earlier uid vouches at ..." alt="" coords="666,387,799,415"/>
-<area shape="poly" id="edge20_Node000013_Node000017" title=" " alt="" coords="551,337,677,382,672,382,551,342"/>
-<area shape="rect" id="Node000020" href="$class_util.html#aced819d4368806d046f0dc24a91843f7" title="Returns a regex to match newline characters." alt="" coords="655,439,810,467"/>
-<area shape="poly" id="edge26_Node000013_Node000020" title=" " alt="" coords="526,337,581,379,653,424,669,434,664,433,650,429,578,384,524,342"/>
-<area shape="rect" id="Node000021" href="$struct_user_info.html#aebbc7aa95fa4142a0059e7dec61acefa" title="Construct a UserInfo with default (invalid/disabled) state." alt="" coords="663,491,802,519"/>
-<area shape="poly" id="edge28_Node000013_Node000021" title=" " alt="" coords="519,337,572,404,610,442,653,476,665,485,659,484,650,481,606,446,568,407,517,341"/>
-<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="694,158,688,150,693,141,708,135,733,133,759,135,775,144,769,144,757,140,732,138,709,140,696,145,693,150,699,159"/>
-<area shape="poly" id="edge17_Node000015_Node000015" title=" " alt="" coords="694,234,688,226,693,217,708,211,733,209,759,211,775,220,769,220,757,216,732,214,709,216,696,221,693,226,699,235"/>
-<area shape="poly" id="edge19_Node000016_Node000016" title=" " alt="" coords="694,310,688,302,693,293,708,287,733,285,759,287,775,296,769,296,757,292,732,290,709,292,696,297,693,302,699,311"/>
-<area shape="poly" id="edge23_Node000017_Node000017" title=" " alt="" coords="694,386,688,378,693,369,708,363,733,361,759,363,775,372,769,372,757,368,732,366,709,368,696,373,693,378,699,388"/>
-<area shape="rect" id="Node000018" href="$gpgkeystate_8cpp.html#a6a934d2eca2c610e4ebb4ceb0bd8eeac" title="Decode a field of GPG colon output: gpg writes a colon, a backslash and control characters in a user ..." alt="" coords="889,350,1025,378"/>
-<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="799,387,871,378,876,377,800,393"/>
-<area shape="rect" id="Node000019" href="$gpgkeystate_8cpp.html#a64f383089339f59a6f57485277a7684c" title="How far a uid record&#39;s own validity vouches for its name." alt="" coords="900,426,1014,454"/>
-<area shape="poly" id="edge24_Node000017_Node000019" title=" " alt="" coords="799,410,888,427,882,427,799,415"/>
-<area shape="poly" id="edge22_Node000018_Node000018" title=" " alt="" coords="918,348,912,341,917,331,932,325,957,323,983,326,999,335,994,334,982,331,957,328,933,330,921,335,917,341,923,350"/>
-<area shape="poly" id="edge25_Node000019_Node000019" title=" " alt="" coords="918,424,912,417,917,407,932,401,957,399,983,402,999,411,994,410,982,407,957,404,933,406,921,411,917,417,923,426"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="589,170,662,173,657,173,590,176"/>
+<area shape="rect" id="Node000015" href="$class_util.html#aced819d4368806d046f0dc24a91843f7" title="Returns a regex to match newline characters." alt="" coords="655,211,810,239"/>
+<area shape="poly" id="edge16_Node000013_Node000015" title=" " alt="" coords="571,185,657,207,652,207,570,190"/>
+<area shape="poly" id="edge15_Node000014_Node000014" title=" " alt="" coords="694,158,688,150,693,141,708,135,733,133,759,135,775,144,769,143,757,140,732,138,709,140,696,145,693,150,699,160"/>
 </map>

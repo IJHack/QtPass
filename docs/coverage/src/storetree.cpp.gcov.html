@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 13:04:29</td>
+            <td class="headerValue">2026-12-01 13:45:15</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">92.0&nbsp;%</td>
@@ -96,11 +96,11 @@
 <span id="L23"><span class="lineNum">      23</span>              :   // An entry picked after a swap ends a restore still waiting: a later</span>
 <span id="L24"><span class="lineNum">      24</span>              :   // listing must not undo that pick, or a deselect after it.</span>
 <span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">         227 :   connect(m_view-&gt;selectionModel(), &amp;QItemSelectionModel::currentChanged, this,</span></span>
-<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">         393 :           [this](const QModelIndex &amp;current) {</span></span>
+<span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">         391 :           [this](const QModelIndex &amp;current) {</span></span>
 <span id="L27"><span class="lineNum">      27</span>              :             if (current.isValid()) {</span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         125 :               m_restoreCurrent.clear();</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">         123 :               m_restoreCurrent.clear();</span></span>
 <span id="L29"><span class="lineNum">      29</span>              :             }</span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">         166 :           });</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">         164 :           });</span></span>
 <span id="L31"><span class="lineNum">      31</span>              : </span>
 <span id="L32"><span class="lineNum">      32</span>              :   // A burst of changes (a pull, a re-encryption) ends in one reload.</span>
 <span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">         227 :   m_reloadTimer.setSingleShot(true);</span></span>

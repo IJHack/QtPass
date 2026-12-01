@@ -1,39 +1,4 @@
 <map id="handleUidRecord" name="handleUidRecord">
-<area shape="rect" id="Node000001" title="Handle a uid record in GPG colon output: its name is the key&#39;s name unless an earlier uid vouches at ..." alt="" coords="1503,111,1636,138"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="1601,95,1591,92,1569,89,1549,91,1538,96,1535,101,1540,111,1535,109,1530,102,1534,92,1548,86,1570,84,1593,87,1607,96"/>
-<area shape="rect" id="Node000002" href="$gpgkeystate_8cpp.html#a12e5b0425a769a2aa80c91f3f5e1ddc8" title="Parse a gpg colon listing into one UserInfo per key." alt="" coords="1291,111,1455,138"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="1485,125,1456,127,1456,122,1491,124"/>
-<area shape="poly" id="edge14_Node000002_Node000002" title=" " alt="" coords="1405,95,1395,92,1373,89,1353,91,1342,96,1339,101,1344,111,1339,109,1334,102,1338,92,1352,86,1373,84,1396,87,1410,96"/>
-<area shape="rect" id="Node000003" href="$class_pass.html#a6ed6c10b07137f62e127b290ebd428a2" title="List GPG keys matching patterns." alt="" coords="1089,84,1198,112"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1273,113,1199,107,1199,101,1278,113"/>
-<area shape="rect" id="Node000012" href="$class_first_run_wizard.html#a0c84624a1297411114912e7d8ef62f9b" title="The secret keys gpg lists for gpgExecutable." alt="" coords="1045,136,1243,164"/>
-<area shape="poly" id="edge15_Node000002_Node000012" title=" " alt="" coords="1278,135,1244,141,1243,136,1273,136"/>
-<area shape="rect" id="Node000004" href="$class_pass.html#a170c0e1d359eb3f2d7b5f75f60082bd6" title="List GPG keys." alt="" coords="835,5,944,33"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="1088,78,996,48,944,34,945,29,997,43,1094,78"/>
-<area shape="rect" id="Node000005" href="$class_users_dialog.html#aae28ed1da1149c4e1d1685a6e4c9d3a2" title="Mark which keys have secret counterparts." alt="" coords="782,57,997,85"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="1071,91,997,85,997,80,1076,90"/>
-<area shape="rect" id="Node000009" href="$class_users_dialog.html#a43476366f1d433ef70ba5152b6e907aa" title="Tick the keys a keyring search resolves recipients to, and list the lines no key answers to,..." alt="" coords="789,109,990,137"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="1071,105,990,116,990,111,1076,104"/>
-<area shape="rect" id="Node000006" href="$class_users_dialog.html#aeeb98a4267c9aaa8c8087d4fb3774565" title="Load GPG keys and determine secret key status." alt="" coords="530,56,723,84"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="764,71,723,73,723,68,769,70"/>
-<area shape="rect" id="Node000007" href="$class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906" title="Import a GPG key and refresh the list." alt="" coords="256,48,454,92"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="512,70,455,72,455,67,517,69"/>
-<area shape="rect" id="Node000008" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,52,193,80"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="556,52,470,38,355,30,241,38,154,54,152,49,240,33,355,24,470,33,562,51"/>
-<area shape="rect" id="Node000010" href="$class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31" title="Tick the keys the folder is encrypted to, and list recipients no key in the keyring answers to,..." alt="" coords="518,109,734,137"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="771,123,735,126,734,121,776,123"/>
-<area shape="poly" id="edge13_Node000010_Node000007" title=" " alt="" coords="535,106,455,92,455,87,540,105"/>
-<area shape="rect" id="Node000011" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="253,116,458,144"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="500,127,458,130,457,125,506,126"/>
-<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="269,113,240,107,150,83,150,78,241,102,275,111"/>
-<area shape="rect" id="Node000013" href="$class_key_wizard_page.html#a42f52524e4dae186f78a6ef00b2546b4" title="List the secret keys of the chosen gpg into the wizard and the widget, ticking every usable key and g..." alt="" coords="804,165,975,193"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="1032,163,976,172,975,167,1026,163"/>
-<area shape="rect" id="Node000014" href="$class_key_wizard_page.html#a7d7d221d80c65382462761e221b73225" title="Run KeygenDialog on a private ImitatePass built from the wizard&#39;s settings, so the chosen gpg is used..." alt="" coords="532,165,720,193"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="786,179,720,182,720,177,791,179"/>
-<area shape="rect" id="Node000017" href="$class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" title="List the secret keys for the gpg chosen on the previous page." alt="" coords="518,217,734,245"/>
-<area shape="poly" id="edge20_Node000013_Node000017" title=" " alt="" coords="804,196,701,219,700,214,798,197"/>
-<area shape="rect" id="Node000015" href="$class_key_wizard_page.html#af4836dab87ec18aaf72adfa7ab82ba4a" title="Build the page." alt="" coords="241,168,470,196"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="514,180,471,183,470,178,520,180"/>
-<area shape="rect" id="Node000016" href="$class_first_run_wizard.html#a6c41409d82a55dc7612b31ccdc9a592d" title="Build the wizard from the current settings." alt="" coords="9,160,189,204"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="222,182,190,184,189,179,228,181"/>
+<area shape="rect" id="Node000001" title="Handle a uid record in GPG colon output: its name is the key&#39;s name unless an earlier uid vouches at ..." alt="" coords="5,29,138,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="92,14,85,10,71,8,58,10,51,14,49,20,53,29,48,28,44,20,47,11,56,5,72,3,87,5,97,14"/>
 </map>
