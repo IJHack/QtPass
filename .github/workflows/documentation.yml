@@ -173,7 +173,7 @@ jobs:
 
       - name: Build
         if: steps.need_docs.outputs.run_docs == 'true'
-        run: make
+        run: make -j"$(nproc)"
 
       - name: Run tests and generate coverage
         if: steps.need_docs.outputs.run_docs == 'true'

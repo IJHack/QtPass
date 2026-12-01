@@ -170,6 +170,9 @@ jobs:
           $ErrorActionPreference = "Stop"
 
           qmake qtpass.pro CONFIG+=release
+          # nmake has no -j: MSVC compiles the sources of one batch rule in
+          # parallel instead.
+          $env:CL = "/MP"
           nmake
 
           New-Item -ItemType Directory -Force -Path dist\qtpass | Out-Null
@@ -390,7 +393,7 @@ jobs:
           set -euo pipefail
 
           qmake qtpass.pro CONFIG+=release
-          make
+          make -j"$(sysctl -n hw.ncpu)"
 
           APP_PATH="main/QtPass.app"
           if [ ! -d "$APP_PATH" ]; then
