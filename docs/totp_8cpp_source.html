@@ -528,7 +528,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('totp_8cpp_sour
 <div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>  }</div>
 <div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>  <span class="comment">// Percent-encoding and the added fields can take a value near the length</span></div>
 <div class="line"><a id="l00475" name="l00475"></a><span class="lineno">  475</span>  <span class="comment">// cap past it; a URI parse() refuses would store an OTP that makes no code.</span></div>
-<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>  <span class="keyword">const</span> QString uri = <a class="code hl_function" href="class_totp.html#a9cae7b2213a242c4bb6fb6dfb5f42351">toUri</a>(canonical);</div>
+<div class="line"><a id="l00476" name="l00476"></a><span class="lineno">  476</span>  QString uri = <a class="code hl_function" href="class_totp.html#a9cae7b2213a242c4bb6fb6dfb5f42351">toUri</a>(canonical);</div>
 <div class="line"><a id="l00477" name="l00477"></a><span class="lineno">  477</span>  <span class="keywordflow">if</span> (uri.size() &gt; <a class="code hl_variable" href="class_totp.html#a79b5e8d618fa81604df1699b2d4b2e9a">MAX_CONFIG_LENGTH</a>) {</div>
 <div class="line"><a id="l00478" name="l00478"></a><span class="lineno">  478</span>    <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00479" name="l00479"></a><span class="lineno">  479</span>  }</div>

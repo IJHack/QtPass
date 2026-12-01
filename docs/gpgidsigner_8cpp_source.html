@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('gpgidsigner_8c
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06">   44</a></span><span class="keyword">auto</span> <a class="code hl_function" href="class_gpg_id_signer.html#a45718128b6b878f3ff1d736eeeb49b06">GpgIdSigner::settingOrExported</a>(<span class="keyword">const</span> QString &amp;passSigningKey) -&gt; QString {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  <span class="keyword">const</span> QString own = passSigningKey.trimmed();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  QString own = passSigningKey.trimmed();</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordflow">if</span> (!own.isEmpty()) {</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> own;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  }</div>

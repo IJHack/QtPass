@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 19:51:36</td>
+            <td class="headerValue">2026-12-01 20:10:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -546,7 +546,7 @@
 <span id="L473"><span class="lineNum">     473</span>              :   }</span>
 <span id="L474"><span class="lineNum">     474</span>              :   // Percent-encoding and the added fields can take a value near the length</span>
 <span id="L475"><span class="lineNum">     475</span>              :   // cap past it; a URI parse() refuses would store an OTP that makes no code.</span>
-<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">          38 :   const QString uri = toUri(canonical);</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">          38 :   QString uri = toUri(canonical);</span></span>
 <span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">          38 :   if (uri.size() &gt; MAX_CONFIG_LENGTH) {</span></span>
 <span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">           1 :     return {};</span></span>
 <span id="L479"><span class="lineNum">     479</span>              :   }</span>

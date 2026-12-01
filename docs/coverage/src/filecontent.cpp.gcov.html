@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 19:51:36</td>
+            <td class="headerValue">2026-12-01 20:10:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -108,7 +108,7 @@
 <span id="L35"><span class="lineNum">      35</span>              :  * @return The URI, trimmed, or an empty string when the line is not one.</span>
 <span id="L36"><span class="lineNum">      36</span>              :  */</span>
 <span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">       31068 : static auto bareOtpUriOf(const QString &amp;line) -&gt; QString {</span></span>
-<span id="L38"><span class="lineNum">      38</span>              :   const QString trimmed = line.trimmed();</span>
+<span id="L38"><span class="lineNum">      38</span>              :   QString trimmed = line.trimmed();</span>
 <span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">       31068 :   if (isOtpUri(trimmed)) {</span></span>
 <span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          28 :     return trimmed;</span></span>
 <span id="L41"><span class="lineNum">      41</span>              :   }</span>
