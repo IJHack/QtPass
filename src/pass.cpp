@@ -302,7 +302,8 @@ bool Pass::gpgSupportsEd25519(const QString &gpgExecutable) {
   if (Executor::executeBlocking(exe, {"--version"}, &out, &err) != 0) {
     return false;
   }
-  QRegularExpression versionRegex(R"(gpg \(GnuPG\) (\d+)\.(\d+))");
+  static const QRegularExpression versionRegex(
+      QStringLiteral(R"(gpg \(GnuPG\) (\d+)\.(\d+))"));
   QRegularExpressionMatch match = versionRegex.match(out);
   if (!match.hasMatch()) {
     return false;
@@ -1000,10 +1001,10 @@ void Pass::updateEnv() {
   // pass hands PASSWORD_STORE_GPG_OPTS to every gpg it runs: the user's own
   // options (split as pass's shell splits them: spaces, tabs, newlines),
   // then the output limit ImitatePass passes directly.
+  static const QRegularExpression whitespace(QStringLiteral("\\s+"));
   QStringList gpgOpts = QProcessEnvironment::systemEnvironment()
                             .value(QStringLiteral("PASSWORD_STORE_GPG_OPTS"))
-                            .split(QRegularExpression(QStringLiteral("\\s+")),
-                                   Qt::SkipEmptyParts);
+                            .split(whitespace, Qt::SkipEmptyParts);
   gpgOpts << maxOutputArgs();
   setEnvVar(QStringLiteral("PASSWORD_STORE_GPG_OPTS"),
             gpgOpts.join(QLatin1Char(' ')));
@@ -1241,7 +1242,7 @@ auto gpgIdLookup(const QString &for_file, const QString &passStore)
   const QString folder =
       QDir::cleanPath(isFolder ? fullPath : QFileInfo(fullPath).absolutePath());
   QString start = folder;
-  while (!QFileInfo(start).exists() &&
+  while (!QFileInfo::exists(start) &&
          isAtOrUnder(QDir::cleanPath(start), storeDir, storePrefix) &&
          QDir::cleanPath(start) != storeDir) {
     start = QFileInfo(start).absolutePath();

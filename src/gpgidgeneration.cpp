@@ -34,7 +34,7 @@ const qint64 GpgIdGeneration::kMaxGeneration = 999999999999999999LL;
 
 namespace {
 constexpr int kMaxDigits = 18;
-const QByteArray kOurComment = QByteArrayLiteral("# QtPass-GpgId-");
+constexpr QByteArrayView kOurComment("# QtPass-GpgId-");
 
 // Not a QObject: messages live under the class name. lupdate gets that context
 // from the class's own methods, but drops strings in the free functions and
@@ -78,11 +78,11 @@ auto isStoreId(const QByteArray &id) -> bool {
          });
 }
 
-const QString kRecordName = QStringLiteral("QtPass-gpgid-generations.json");
+constexpr QLatin1StringView kRecordName("QtPass-gpgid-generations.json");
 /// The store ids live in a file of their own, under the record's lock: a
 /// QtPass from before store ids rewrites the record whole, and would drop
 /// anything it does not know from it.
-const QString kStoresName = QStringLiteral("QtPass-gpgid-stores.json");
+constexpr QLatin1StringView kStoresName("QtPass-gpgid-stores.json");
 constexpr int kRecordFormat = 1;
 
 /// A file QtPass reads and writes itself, not QSettings: no cache between

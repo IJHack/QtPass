@@ -228,7 +228,7 @@ auto ProfileInit::signingKeyUnavailable(const AppSettings &s, QString *note)
   }
   *note = tr("The secret key of the signing key %1 is not available, so no "
              "recipient list was written.")
-              .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).first());
+              .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).constFirst());
   // withGpgHome() fell back to the inherited home, as for signing.
   if (!s.gpgHome.isEmpty()) {
     QDir home(s.gpgHome);

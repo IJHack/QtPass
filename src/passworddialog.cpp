@@ -211,11 +211,13 @@ void PasswordDialog::save() {
   // comes through critical() before Insert() returns, with nothing started
   // that could still report.
   QString refusal;
+  // The lambda refers to a local: safe, as the connection ends right after
+  // Insert(), while refusal is still in scope.
+  const auto keepRefusal = [&refusal](const QString &, const QString &message) {
+    refusal = message;
+  };
   const QMetaObject::Connection refused =
-      connect(m_pass, &Pass::critical, this,
-              [&refusal](const QString &, const QString &message) {
-                refusal = message;
-              });
+      connect(m_pass, &Pass::critical, this, keepRefusal);
   // Reports from inserts already queued (an earlier dialog that a hanging
   // queue let close while its save was still pending) must pass before one is
   // taken as this dialog's own. The count is read before our own Insert()

@@ -448,8 +448,8 @@ auto ConfigDialog::signerKeys(const QString &signingKey,
     const QString cacheKey = gpg + QLatin1Char('\n') +
                              env.value(QStringLiteral("GNUPGHOME")) +
                              QLatin1Char('\n') + key;
-    auto cached = m_primaryOf.constFind(cacheKey);
-    if (cached == m_primaryOf.cend()) {
+    auto cached = m_primaryOf.find(cacheKey);
+    if (cached == m_primaryOf.end()) {
       QString out;
       // Blocking, once per key: no trustdb check, which a large keyring
       // would make slow.
