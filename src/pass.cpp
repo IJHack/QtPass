@@ -397,7 +397,7 @@ auto Pass::resolveGpgconfCommand(const QString &gpgPath)
   if (parts.isEmpty()) {
     return {"gpgconf", {}};
   }
-  const QString first = parts.first();
+  const QString &first = parts.first();
   if (QFileInfo(first).fileName().compare("wsl", Qt::CaseInsensitive) == 0 ||
       QFileInfo(first).fileName().compare("wsl.exe", Qt::CaseInsensitive) ==
           0) {
@@ -1610,8 +1610,10 @@ auto Pass::skippedGpgId(const QString &forFile, const QString &passStore,
   QStringList climbed;
   // By value: on a hit they come out of walks, which the inserts below
   // may rehash.
+  // NOLINTBEGIN(performance-unnecessary-value-param): by value, see above.
   const auto answer = [&climbed, walks, recordError](
                           std::optional<QString> skipped, QString why) {
+    // NOLINTEND(performance-unnecessary-value-param)
     if (walks != nullptr) {
       for (const QString &folder : std::as_const(climbed)) {
         walks->insert(folder, {skipped, why});

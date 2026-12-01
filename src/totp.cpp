@@ -473,7 +473,7 @@ auto Totp::normalize(const QString &config, const QString &label,
   }
   // Percent-encoding and the added fields can take a value near the length
   // cap past it; a URI parse() refuses would store an OTP that makes no code.
-  const QString uri = toUri(canonical);
+  QString uri = toUri(canonical);
   if (uri.size() > MAX_CONFIG_LENGTH) {
     return {};
   }

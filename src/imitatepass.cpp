@@ -2592,7 +2592,7 @@ auto ImitatePass::copyDestination(const QString &src, const QString &dest,
   // Like `pass cp`, dest may be an existing folder (a drag-and-drop copy hands
   // over the folder, not the new file name). Resolve the real target the same
   // way Move does: into the folder, .gpg appended, no clobbering without force.
-  const QString destFile = resolveMoveDestination(src, dest, force);
+  QString destFile = resolveMoveDestination(src, dest, force);
   if (destFile.isEmpty()) {
     return refuse(dest);
   }
