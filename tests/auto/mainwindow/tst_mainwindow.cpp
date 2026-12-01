@@ -518,6 +518,7 @@ private Q_SLOTS:
   void contextMenuOnAPasswordOffersEditRenameDelete();
   void contextMenuOnAFolderOffersSharing();
   void aTreeMenuClosesWhenItsFolderIsGone();
+  void aTreeMenuClosesWhenTheCurrentEntryMovesOn();
   void shareMenuExportsThePublicKey();
   void shareMenuReencryptAsksFirst();
   void reencryptQuestionKeepsItsWarning();
@@ -6030,6 +6031,56 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   QVERIFY2(open.isValid(), "the menu opened");
   QVERIFY2(!forced,
            qPrintable(QStringLiteral("the menu closed by itself; ") + stalled));
+}
+
+/**
+ * @brief A tree menu closes when the current index moves to another entry
+ *        while it is open: its actions read the current entry when picked,
+ *        and Delete would remove that other one. On macOS the file system
+ *        model removes a deleted folder's row itself and hands the current
+ *        index to a neighbour, which the reload after it finds again, so
+ *        currentEntryLost() never comes.
+ */
+void tst_mainwindow::aTreeMenuClosesWhenTheCurrentEntryMovesOn() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-folder/inside")));
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-neighbour")));
+  const QString folder =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-folder"));
+  const QString neighbour =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-neighbour.gpg"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(folder));
+  auto *tree = treeView();
+  const QPoint pos = tree->visualRect(tree->currentIndex()).center();
+  QVERIFY(tree->indexAt(pos) == tree->currentIndex());
+
+  // A menu still open after 10 s is closed here, and that fails the test.
+  QPointer<QMenu> menu;
+  bool forced = false;
+  QElapsedTimer open;
+  QTimer poll;
+  poll.setInterval(20);
+  connect(&poll, &QTimer::timeout, this, [&]() {
+    if (menu.isNull()) {
+      menu = qobject_cast<QMenu *>(QApplication::activePopupWidget());
+      if (!menu.isNull()) {
+        open.start();
+        tree->setCurrentIndex(shownIndexFor(tree, neighbour));
+      }
+    } else if (open.elapsed() > 10000) {
+      forced = true;
+      menu->close();
+    }
+  });
+  poll.start();
+  emit tree->customContextMenuRequested(pos);
+  poll.stop();
+  QVERIFY2(open.isValid(), "the menu opened");
+  QVERIFY2(!forced, "the menu closed when another entry became current");
 }
 
 namespace {

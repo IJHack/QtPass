@@ -2026,6 +2026,21 @@ void MainWindow::showContextMenu(const QPoint &pos) {
   // Its actions read the current entry when picked: once that is gone they
   // would act on the store root instead.
   connect(m_tree, &StoreTree::currentEntryLost, &contextMenu, &QMenu::close);
+  // Nor may they act on another entry. A row removed in place by the file
+  // system model (its own watcher, on macOS) hands the current index to a
+  // neighbour, and the reload after it finds that one again: Delete would
+  // then remove the neighbour.
+  const auto pathOf = [this](const QModelIndex &at) {
+    return at.isValid() ? m_tree->fileInfo(at).absoluteFilePath() : QString();
+  };
+  const QString openedOn = pathOf(ui->treeView->currentIndex());
+  connect(ui->treeView->selectionModel(), &QItemSelectionModel::currentChanged,
+          &contextMenu,
+          [&contextMenu, pathOf, openedOn](const QModelIndex &now) {
+            if (pathOf(now) != openedOn) {
+              contextMenu.close();
+            }
+          });
   contextMenu.exec(globalPos);
 }
 
