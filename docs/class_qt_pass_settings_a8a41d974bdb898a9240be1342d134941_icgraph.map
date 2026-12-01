@@ -1,5 +1,5 @@
 <map id="QtPassSettings::QtPassSettings" name="QtPassSettings::QtPassSettings">
-<area shape="rect" id="Node000001" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="4402,1114,4625,1142"/>
+<area shape="rect" id="Node000001" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="4402,1114,4625,1142"/>
 <area shape="rect" id="Node000002" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="4151,1114,4354,1142"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="4383,1129,4355,1130,4353,1126,4388,1127"/>
 <area shape="rect" id="Node000003" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="3050,976,3221,1003"/>

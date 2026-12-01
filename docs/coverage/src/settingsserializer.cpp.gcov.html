@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">98.7&nbsp;%</td>
-            <td class="headerCovTableEntry">153</td>
+            <td class="headerCovTableEntryHi">99.3&nbsp;%</td>
             <td class="headerCovTableEntry">151</td>
+            <td class="headerCovTableEntry">150</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 20:10:08</td>
+            <td class="headerValue">2026-12-01 21:33:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">        7798 :       qs.value(SettingsConstants::passwordChars, QString()).toString();</span></span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
 <span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">        3899 :   return config;</span></span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaUNC">           0 : }</span></span>
+<span id="L42"><span class="lineNum">      42</span>              : }</span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">        3886 : auto SettingsSerializer::load(QSettings &amp;qs) -&gt; AppSettings {</span></span>
 <span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">        3886 :   AppSettings s;</span></span>
@@ -294,7 +294,7 @@
 <span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">        2126 :               static_cast&lt;int&gt;(s.passwordConfiguration.selected));</span></span>
 <span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">        1063 :   qs.setValue(</span></span>
 <span id="L223"><span class="lineNum">     223</span>              :       SettingsConstants::passwordChars,</span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">        2126 :       s.passwordConfiguration.Characters[PasswordConfiguration::CUSTOM]);</span></span>
+<span id="L224"><span class="lineNum">     224</span>              :       s.passwordConfiguration.Characters[PasswordConfiguration::CUSTOM]);</span>
 <span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">        1063 :   qs.setValue(SettingsConstants::avoidCapitals, s.avoidCapitals);</span></span>
 <span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">        1063 :   qs.setValue(SettingsConstants::avoidNumbers, s.avoidNumbers);</span></span>
 <span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">        1063 :   qs.setValue(SettingsConstants::lessRandom, s.lessRandom);</span></span>

@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('pathvalidator_
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keywordflow">if</span> (canonical.isEmpty() || canonical.compare(root, cs) == 0) {</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keyword">const</span> <span class="keyword">auto</span> atOrUnder = [cs](<span class="keyword">const</span> QString &amp;p, <span class="keyword">const</span> QString &amp;dir) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keyword">const</span> <span class="keyword">auto</span> atOrUnder = [](<span class="keyword">const</span> QString &amp;p, <span class="keyword">const</span> QString &amp;dir) {</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">const</span> QString prefix =</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        dir.endsWith(QLatin1Char(<span class="charliteral">&#39;/&#39;</span>)) ? dir : dir + QLatin1Char(<span class="charliteral">&#39;/&#39;</span>);</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> p.compare(dir, cs) == 0 || p.startsWith(prefix, cs);</div>

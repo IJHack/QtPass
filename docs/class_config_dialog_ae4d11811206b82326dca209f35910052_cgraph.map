@@ -30,6 +30,6 @@
 <area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="1433,72,1484,62,1489,61,1434,77"/>
 <area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="495,191,697,219"/>
 <area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="448,202,482,205,476,205,448,208"/>
-<area shape="rect" id="Node000016" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="745,191,969,219"/>
+<area shape="rect" id="Node000016" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="745,191,969,219"/>
 <area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="698,202,732,205,727,205,698,208"/>
 </map>

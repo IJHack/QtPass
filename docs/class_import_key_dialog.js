@@ -1,7 +1,7 @@
 var class_import_key_dialog =
 [
     [ "BlockKeys", "struct_import_key_dialog_1_1_block_keys.html", "struct_import_key_dialog_1_1_block_keys" ],
-    [ "ImportKeyDialog", "class_import_key_dialog.html#a7a454d3a77debc1cb8d34b8761f5d5a4", null ],
+    [ "ImportKeyDialog", "class_import_key_dialog.html#a9f64a0a25b707c6260b78f8db6958899", null ],
     [ "~ImportKeyDialog", "class_import_key_dialog.html#a3f791b9599a6c0903fb4c244d01c58bb", null ],
     [ "fitsTheEditor", "class_import_key_dialog.html#a2f1be126d17c6681dafb50f30c1417e8", null ],
     [ "importedKeyId", "class_import_key_dialog.html#a6ed8032e86a5f18fd07e23abcb8c5404", null ],

@@ -24,7 +24,7 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="316,147,421,170,536,187,647,200,642,202,536,192,421,175,317,152"/>
 <area shape="rect" id="Node000005" href="$class_util.html#acfa7240a7682876cf78d5a44bbbb81de" title="Ensure a folder path always ends with &#39;/&#39;." alt="" coords="421,57,606,85"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="316,119,443,87,439,91,319,123"/>
-<area shape="rect" id="Node000007" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="905,461,1128,489"/>
+<area shape="rect" id="Node000007" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="905,461,1128,489"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="857,473,892,475,886,476,857,478"/>
 <area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="365,314,423,315,484,321,547,333,607,353,645,373,680,398,735,450,729,450,677,402,642,377,605,358,546,339,484,327,422,321,367,319"/>
 <area shape="rect" id="Node000009" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="436,133,592,161"/>

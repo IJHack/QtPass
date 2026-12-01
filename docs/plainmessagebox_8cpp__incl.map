@@ -1,45 +1,47 @@
 <map id="src/plainmessagebox.cpp" name="src/plainmessagebox.cpp">
-<area shape="rect" id="Node000001" title="Implements the PlainMessageBox helpers; the text format is set before the text so it is never laid ou..." alt="" coords="761,5,947,33"/>
-<area shape="rect" id="Node000002" href="$plainmessagebox_8h.html" title="QMessageBox helpers that force Qt::PlainText so store&#45;controlled names can never be read as rich&#45;text..." alt="" coords="370,81,519,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="778,35,534,80,532,75,783,33"/>
-<area shape="rect" id="Node000005" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="723,81,777,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="838,32,782,74,779,70,833,35"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="802,81,906,109"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="855,31,856,67,852,64,852,36"/>
-<area shape="rect" id="Node000019" title=" " alt="" coords="931,81,1065,109"/>
-<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="880,31,961,74,956,74,879,36"/>
-<area shape="rect" id="Node000020" title=" " alt="" coords="1089,81,1139,109"/>
-<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="906,31,1077,80,1071,81,905,36"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="263,157,378,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="425,108,357,151,354,146,420,111"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="401,157,488,184"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="446,107,447,142,442,140,443,111"/>
-<area shape="poly" id="edge19_Node000005_Node000004" title=" " alt="" coords="720,104,503,158,502,153,725,102"/>
-<area shape="rect" id="Node000006" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="511,157,620,184"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="725,106,614,153,612,148,720,108"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="299,308,368,336"/>
-<area shape="poly" id="edge17_Node000005_Node000010" title=" " alt="" coords="758,107,773,139,785,179,786,223,781,243,769,262,742,281,702,296,652,307,596,315,480,323,384,324,384,319,480,317,595,309,651,302,700,291,740,277,765,258,776,241,781,222,779,180,768,140,756,112"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="662,232,755,260"/>
-<area shape="poly" id="edge18_Node000005_Node000014" title=" " alt="" coords="748,107,718,219,714,216,744,110"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="821,157,985,184"/>
-<area shape="poly" id="edge15_Node000005_Node000015" title=" " alt="" coords="778,107,865,150,860,150,777,112"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="1010,157,1162,184"/>
-<area shape="poly" id="edge16_Node000005_Node000016" title=" " alt="" coords="777,102,790,106,897,131,999,153,994,153,896,136,789,111,777,108"/>
-<area shape="rect" id="Node000017" title=" " alt="" coords="1186,157,1260,184"/>
-<area shape="poly" id="edge20_Node000005_Node000017" title=" " alt="" coords="778,103,790,106,895,124,978,132,1063,138,1173,156,1168,156,1063,144,978,137,894,129,789,111,778,108"/>
-<area shape="rect" id="Node000007" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="14,232,91,260"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="508,183,500,187,391,201,304,209,218,218,107,235,106,229,217,212,304,204,390,196,499,182,513,182"/>
-<area shape="rect" id="Node000009" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="116,232,296,260"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="508,184,286,231,285,226,513,182"/>
-<area shape="poly" id="edge13_Node000006_Node000010" title=" " alt="" coords="509,186,419,212,380,225,361,234,351,247,345,262,337,294,333,291,339,260,347,244,357,230,378,220,417,207,514,184"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="371,232,467,260"/>
-<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="542,184,460,228,458,223,537,186"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="491,232,555,260"/>
-<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="560,183,540,221,537,217,556,186"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="579,232,638,260"/>
-<area shape="poly" id="edge12_Node000006_Node000013" title=" " alt="" coords="575,182,596,220,591,218,572,187"/>
-<area shape="poly" id="edge14_Node000006_Node000014" title=" " alt="" coords="592,182,672,225,667,225,591,188"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="5,308,100,336"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="54,258,55,293,50,292,51,263"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="229,258,301,300,296,300,228,263"/>
+<area shape="rect" id="Node000001" title="Implements the PlainMessageBox helpers; the text format is set before the text so it is never laid ou..." alt="" coords="488,5,674,33"/>
+<area shape="rect" id="Node000002" href="$plainmessagebox_8h.html" title="QMessageBox helpers that force Qt::PlainText so store&#45;controlled names can never be read as rich&#45;text..." alt="" coords="112,81,261,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,36,273,80,272,75,512,32"/>
+<area shape="rect" id="Node000005" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="450,81,504,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="565,32,509,74,506,70,560,35"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="529,81,633,109"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="583,31,583,67,579,64,580,36"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="658,81,792,109"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="607,31,689,74,683,74,607,36"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="816,81,866,109"/>
+<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="633,31,804,80,799,81,633,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,157,120,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="163,111,99,151,96,146,166,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="143,157,230,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="188,107,189,142,184,140,185,112"/>
+<area shape="poly" id="edge20_Node000005_Node000004" title=" " alt="" coords="448,105,245,157,244,152,452,101"/>
+<area shape="rect" id="Node000006" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="768,157,877,184"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="504,103,518,106,755,155,750,156,517,111,505,108"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="369,308,438,336"/>
+<area shape="poly" id="edge18_Node000005_Node000010" title=" " alt="" coords="447,97,413,102,369,110,327,129,309,142,294,158,286,177,285,195,291,214,303,233,336,269,373,300,368,299,332,273,299,237,286,217,280,196,280,175,290,155,306,138,325,124,368,105,412,96,452,95"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1039,232,1131,260"/>
+<area shape="poly" id="edge19_Node000005_Node000015" title=" " alt="" coords="505,103,518,106,622,122,704,126,787,132,834,140,890,154,978,187,1052,225,1046,224,975,192,888,159,833,146,786,138,704,132,621,127,517,111,505,108"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="304,157,469,184"/>
+<area shape="poly" id="edge16_Node000005_Node000016" title=" " alt="" coords="463,108,416,149,413,144,459,111"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="493,157,645,184"/>
+<area shape="poly" id="edge17_Node000005_Node000017" title=" " alt="" coords="494,107,544,147,539,147,493,112"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="669,157,744,184"/>
+<area shape="poly" id="edge21_Node000005_Node000018" title=" " alt="" coords="505,102,657,152,652,153,505,108"/>
+<area shape="rect" id="Node000007" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="937,232,1014,260"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="850,182,938,226,932,225,849,188"/>
+<area shape="rect" id="Node000009" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="732,232,913,260"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="824,183,825,218,820,215,821,187"/>
+<area shape="poly" id="edge14_Node000006_Node000010" title=" " alt="" coords="765,183,756,187,682,193,586,197,494,209,457,219,431,234,421,247,414,261,406,294,402,291,409,260,416,244,427,230,455,214,493,204,586,192,682,187,756,182,770,182"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="441,232,537,260"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="770,183,553,234,552,228,765,184"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="561,232,625,260"/>
+<area shape="poly" id="edge12_Node000006_Node000013" title=" " alt="" coords="784,184,641,232,639,227,779,185"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="649,232,708,260"/>
+<area shape="poly" id="edge13_Node000006_Node000014" title=" " alt="" coords="799,184,718,228,717,223,794,186"/>
+<area shape="poly" id="edge15_Node000006_Node000015" title=" " alt="" coords="870,182,1027,228,1021,228,869,188"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="929,308,1023,336"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="978,259,978,294,974,291,974,262"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="750,261,454,314,454,309,745,261"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="795,308,850,336"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="824,259,825,294,820,291,821,262"/>
 </map>

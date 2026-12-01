@@ -16,7 +16,7 @@
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="660,110,714,107,709,108,661,115"/>
 <area shape="rect" id="Node000008" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="708,135,911,162"/>
 <area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="661,131,695,136,690,137,661,136"/>
-<area shape="rect" id="Node000009" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="959,135,1182,162"/>
+<area shape="rect" id="Node000009" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="959,135,1182,162"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="911,146,946,148,940,149,911,151"/>
 <area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="640,164,696,161,690,162,641,169"/>
 <area shape="rect" id="Node000011" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="742,186,877,231"/>

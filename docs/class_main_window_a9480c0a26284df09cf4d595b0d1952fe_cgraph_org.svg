@@ -182,7 +182,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" target="_top" xlink:title="Private default constructor to enforce singleton usage and prevent direct instantiation.">
+<g id="a_Node000007"><a xlink:href="class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" target="_top" xlink:title="Deleted: QtPassSettings is used through its static functions and never instantiated....">
 <polygon fill="white" stroke="#666666" points="1939.38,-2017.12 1771.88,-2017.12 1771.88,-1996.38 1939.38,-1996.38 1939.38,-2017.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1855.62" y="-2003.62" font-family="Helvetica,sans-Serif" font-size="10.00">QtPassSettings::QtPassSettings</text>
 </a>

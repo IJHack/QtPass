@@ -10,7 +10,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,25,559,27,554,28,463,30"/>
 <area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="546,80,748,108"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="498,93,533,95,528,96,499,99"/>
-<area shape="rect" id="Node000006" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="796,80,1020,108"/>
+<area shape="rect" id="Node000006" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="796,80,1020,108"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="749,92,783,94,778,95,749,97"/>
 <area shape="rect" id="Node000008" href="$namespace_enums.html#a10371ee44aefcd45e202978699eb03ca" title="The command label for pid, as the output panel shows it." alt="" coords="568,156,726,184"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="462,166,555,169,550,169,462,171"/>

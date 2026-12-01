@@ -43,12 +43,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">97.3&nbsp;%</td>
-            <td class="headerCovTableEntry">149</td>
-            <td class="headerCovTableEntry">145</td>
+            <td class="headerCovTableEntry">148</td>
+            <td class="headerCovTableEntry">144</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 20:10:08</td>
+            <td class="headerValue">2026-12-01 21:33:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -96,35 +96,35 @@
 <span id="L23"><span class="lineNum">      23</span>              : #include &lt;QProcess&gt;</span>
 <span id="L24"><span class="lineNum">      24</span>              : #include &lt;QRegularExpression&gt;</span>
 <span id="L25"><span class="lineNum">      25</span>              : #include &lt;QString&gt;</span>
-<span id="L26"><span class="lineNum">      26</span>              : </span>
-<span id="L27"><span class="lineNum">      27</span>              : // Locale-independent: gpg's machine-readable status output via --status-fd 1.</span>
-<span id="L28"><span class="lineNum">      28</span>              : // See doc/DETAILS in the GnuPG source for IMPORT_OK / IMPORTED grammar.</span>
-<span id="L29"><span class="lineNum">      29</span>              : // Doxygen reads `Type name(args);` as a function, so these three constants</span>
-<span id="L30"><span class="lineNum">      30</span>              : // are hidden from it and described here instead.</span>
-<span id="L31"><span class="lineNum">      31</span>              : /// @cond</span>
-<span id="L32"><span class="lineNum">      32</span>              : // All three are anchored at the start of the line: gpg echoes the key's</span>
-<span id="L33"><span class="lineNum">      33</span>              : // user ID, which whoever made the key chooses, on the IMPORTED line and in</span>
-<span id="L34"><span class="lineNum">      34</span>              : // the human line, so &quot;[GNUPG:] IMPORT_OK 1 &lt;hex&gt;&quot; inside a user ID must not</span>
-<span id="L35"><span class="lineNum">      35</span>              : // pass for gpg's own status line and name the fingerprint to verify.</span>
-<span id="L36"><span class="lineNum">      36</span>              : // `[GNUPG:] IMPORT_OK &lt;reason&gt; &lt;fingerprint&gt;`: captures the full fingerprint</span>
-<span id="L37"><span class="lineNum">      37</span>              : // (40 hex, or 64 for v5/v6 keys), the preferred identifier, which ends the</span>
-<span id="L38"><span class="lineNum">      38</span>              : // line.</span>
-<span id="L39"><span class="lineNum">      39</span>              : static const QRegularExpression IMPORT_OK_RE(QStringLiteral(</span>
-<span id="L40"><span class="lineNum">      40</span>              :     R&quot;(^\[GNUPG:\] IMPORT_OK \d+ ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$)&quot;));</span>
-<span id="L41"><span class="lineNum">      41</span>              : // `[GNUPG:] IMPORTED &lt;keyid&gt; &lt;userid&gt;`: captures the 16-hex long key id, tried</span>
-<span id="L42"><span class="lineNum">      42</span>              : // after IMPORT_OK_RE.</span>
-<span id="L43"><span class="lineNum">      43</span>              : static const QRegularExpression IMPORTED_RE(</span>
-<span id="L44"><span class="lineNum">      44</span>              :     QStringLiteral(R&quot;(^\[GNUPG:\] IMPORTED ([0-9A-Fa-f]{16})(?: |$))&quot;));</span>
-<span id="L45"><span class="lineNum">      45</span>              : // Fallback for the human-readable (English-locale) `gpg: key &lt;id&gt;: ...</span>
-<span id="L46"><span class="lineNum">      46</span>              : // imported` line, last resort when no status line was seen.</span>
-<span id="L47"><span class="lineNum">      47</span>              : static const QRegularExpression KEY_IMPORTED_FALLBACK(QStringLiteral(</span>
-<span id="L48"><span class="lineNum">      48</span>              :     R&quot;(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)&quot;));</span>
-<span id="L49"><span class="lineNum">      49</span>              : /// @endcond</span>
-<span id="L50"><span class="lineNum">      50</span>              : </span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          29 : ImportKeyDialog::ImportKeyDialog(const QString &amp;gpgExe, QWidget *parent,</span></span>
-<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          29 :                                  int timeoutMs)</span></span>
-<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          29 :     : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(gpgExe),</span></span>
-<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          58 :       m_timeoutMs(timeoutMs) {</span></span>
+<span id="L26"><span class="lineNum">      26</span>              : #include &lt;utility&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>              : </span>
+<span id="L28"><span class="lineNum">      28</span>              : // Locale-independent: gpg's machine-readable status output via --status-fd 1.</span>
+<span id="L29"><span class="lineNum">      29</span>              : // See doc/DETAILS in the GnuPG source for IMPORT_OK / IMPORTED grammar.</span>
+<span id="L30"><span class="lineNum">      30</span>              : // Doxygen reads `Type name(args);` as a function, so these three constants</span>
+<span id="L31"><span class="lineNum">      31</span>              : // are hidden from it and described here instead.</span>
+<span id="L32"><span class="lineNum">      32</span>              : /// @cond</span>
+<span id="L33"><span class="lineNum">      33</span>              : // All three are anchored at the start of the line: gpg echoes the key's</span>
+<span id="L34"><span class="lineNum">      34</span>              : // user ID, which whoever made the key chooses, on the IMPORTED line and in</span>
+<span id="L35"><span class="lineNum">      35</span>              : // the human line, so &quot;[GNUPG:] IMPORT_OK 1 &lt;hex&gt;&quot; inside a user ID must not</span>
+<span id="L36"><span class="lineNum">      36</span>              : // pass for gpg's own status line and name the fingerprint to verify.</span>
+<span id="L37"><span class="lineNum">      37</span>              : // `[GNUPG:] IMPORT_OK &lt;reason&gt; &lt;fingerprint&gt;`: captures the full fingerprint</span>
+<span id="L38"><span class="lineNum">      38</span>              : // (40 hex, or 64 for v5/v6 keys), the preferred identifier, which ends the</span>
+<span id="L39"><span class="lineNum">      39</span>              : // line.</span>
+<span id="L40"><span class="lineNum">      40</span>              : static const QRegularExpression IMPORT_OK_RE(QStringLiteral(</span>
+<span id="L41"><span class="lineNum">      41</span>              :     R&quot;(^\[GNUPG:\] IMPORT_OK \d+ ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$)&quot;));</span>
+<span id="L42"><span class="lineNum">      42</span>              : // `[GNUPG:] IMPORTED &lt;keyid&gt; &lt;userid&gt;`: captures the 16-hex long key id, tried</span>
+<span id="L43"><span class="lineNum">      43</span>              : // after IMPORT_OK_RE.</span>
+<span id="L44"><span class="lineNum">      44</span>              : static const QRegularExpression IMPORTED_RE(</span>
+<span id="L45"><span class="lineNum">      45</span>              :     QStringLiteral(R&quot;(^\[GNUPG:\] IMPORTED ([0-9A-Fa-f]{16})(?: |$))&quot;));</span>
+<span id="L46"><span class="lineNum">      46</span>              : // Fallback for the human-readable (English-locale) `gpg: key &lt;id&gt;: ...</span>
+<span id="L47"><span class="lineNum">      47</span>              : // imported` line, last resort when no status line was seen.</span>
+<span id="L48"><span class="lineNum">      48</span>              : static const QRegularExpression KEY_IMPORTED_FALLBACK(QStringLiteral(</span>
+<span id="L49"><span class="lineNum">      49</span>              :     R&quot;(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)&quot;));</span>
+<span id="L50"><span class="lineNum">      50</span>              : /// @endcond</span>
+<span id="L51"><span class="lineNum">      51</span>              : </span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          29 : ImportKeyDialog::ImportKeyDialog(QString gpgExe, QWidget *parent, int timeoutMs)</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          29 :     : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(std::move(gpgExe)),</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          29 :       m_timeoutMs(timeoutMs) {</span></span>
 <span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          29 :   ui-&gt;setupUi(this);</span></span>
 <span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          29 :   ui-&gt;importButton-&gt;setEnabled(false);</span></span>
 <span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          29 : }</span></span>

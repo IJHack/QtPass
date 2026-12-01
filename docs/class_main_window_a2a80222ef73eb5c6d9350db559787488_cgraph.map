@@ -21,7 +21,7 @@
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1859,170,1974,179,2114,193,2265,215,2414,247,2515,278,2613,316,2766,387,2760,386,2610,320,2513,283,2413,252,2264,221,2113,198,1974,184,1859,176"/>
 <area shape="rect" id="Node000008" href="$class_util.html#aa1d5ab65c22c21fe556ba0251e035f23" title="Create path and any missing parents as pass would." alt="" coords="1950,261,2106,289"/>
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1828,180,1870,193,1935,221,1992,253,1987,253,1933,226,1868,198,1828,186"/>
-<area shape="rect" id="Node000007" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="2955,393,3178,421"/>
+<area shape="rect" id="Node000007" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="2955,393,3178,421"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="2907,405,2942,407,2937,407,2908,410"/>
 <area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="1982,260,1975,252,1981,243,1999,237,2028,235,2060,237,2079,246,2074,246,2059,242,2028,240,2000,242,1984,247,1980,252,1987,262"/>
 <area shape="rect" id="Node000009" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="2220,261,2382,289"/>

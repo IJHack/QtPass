@@ -37,7 +37,7 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2843,546,2863,555,2879,569,3022,1270,3017,1268,2875,571,2860,560,2844,552"/>
 <area shape="rect" id="Node000006" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="2958,513,3094,558"/>
 <area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="2843,536,2945,536,2940,537,2844,541"/>
-<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="3175,1284,3399,1312"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="3175,1284,3399,1312"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="3127,1295,3162,1298,3157,1298,3128,1301"/>
 <area shape="rect" id="Node000007" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="3190,444,3384,488"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="3093,515,3188,492,3183,494,3095,520"/>

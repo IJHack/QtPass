@@ -24,7 +24,7 @@ var searchData=
   ['usepass_21',['usePass',['../class_config_dialog.html#a7f3e2d9557dc842724d7754504e9ee0a',1,'ConfigDialog']]],
   ['usepwgen_22',['usePwgen',['../class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995',1,'ConfigDialog::usePwgen()'],['../class_password_dialog.html#abe02aee12f78e5914cf79162df9e77e4',1,'PasswordDialog::usePwgen()']]],
   ['useqrencode_23',['useQrencode',['../class_config_dialog.html#a6dbe2089e9c89952aac994d4a359c3f9',1,'ConfigDialog']]],
-  ['userinfo_24',['UserInfo',['../struct_user_info.html#aebbc7aa95fa4142a0059e7dec61acefa',1,'UserInfo']]],
+  ['userinfo_24',['UserInfo',['../struct_user_info.html#a45a5e129d7d3c237ec3e3a891f0b37c4',1,'UserInfo']]],
   ['usersdialog_25',['UsersDialog',['../class_users_dialog.html#aadc5be04d9f54b8d827348bf9248ae22',1,'UsersDialog::UsersDialog(Pass *pass, const AppSettings &amp;s, QString dir, QWidget *parent=nullptr)'],['../class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296',1,'UsersDialog::UsersDialog(Pass *pass, const AppSettings &amp;s, QString dir, Preselect preselect, QWidget *parent=nullptr)']]],
   ['useselection_26',['useSelection',['../class_config_dialog.html#af93386c7b55bd8ae35fda6f096d46eb6',1,'ConfigDialog']]],
   ['usetrayicon_27',['useTrayIcon',['../class_config_dialog.html#aac383b23ed9b34eb52918de2b10d9567',1,'ConfigDialog']]]

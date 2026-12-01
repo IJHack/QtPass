@@ -135,7 +135,7 @@ var searchData=
   ['signingkeyunavailable_132',['signingKeyUnavailable',['../class_profile_init.html#a9eb52a792687817c5cffa2a57eaa83ee',1,'ProfileInit']]],
   ['signingstores_133',['SigningStores',['../struct_config_dialog_1_1_signing_stores.html',1,'ConfigDialog']]],
   ['signingstores_134',['signingStores',['../class_config_dialog.html#a8a0804534596a8293402575b60bf1fcf',1,'ConfigDialog']]],
-  ['simpletransaction_135',['SimpleTransaction',['../class_simple_transaction.html',1,'SimpleTransaction'],['../class_simple_transaction.html#addd388511742931041e60cf7a2604fb5',1,'SimpleTransaction::SimpleTransaction()']]],
+  ['simpletransaction_135',['SimpleTransaction',['../class_simple_transaction.html',1,'SimpleTransaction'],['../class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e',1,'SimpleTransaction::SimpleTransaction()']]],
   ['simpletransaction_2ecpp_136',['simpletransaction.cpp',['../simpletransaction_8cpp.html',1,'']]],
   ['simpletransaction_2eh_137',['simpletransaction.h',['../simpletransaction_8h.html',1,'']]],
   ['singleapplication_138',['SingleApplication',['../class_single_application.html',1,'SingleApplication'],['../class_single_application.html#a55e5986206cf99fe05d33169d9eb71f5',1,'SingleApplication::SingleApplication()']]],

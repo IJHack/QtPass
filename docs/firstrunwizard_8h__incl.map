@@ -1,35 +1,37 @@
 <map id="src/firstrunwizard.h" name="src/firstrunwizard.h">
-<area shape="rect" id="Node000001" title="The first&#45;run wizard and its four pages: programs, key, store and summary." alt="" coords="695,5,840,33"/>
-<area shape="rect" id="Node000002" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="422,81,532,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="713,34,545,79,543,74,718,33"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="146,232,216,260"/>
-<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="692,23,528,34,427,43,322,55,222,73,133,95,62,124,36,140,16,158,9,173,11,185,21,197,37,207,83,224,134,236,129,238,81,229,35,212,17,201,6,187,4,172,12,155,32,136,60,119,132,90,221,67,322,50,426,37,528,28,697,21"/>
-<area shape="rect" id="Node000011" href="$userinfo_8h.html" title="UserInfo, one GPG key as listed by gpg, with the selection flag the recipient dialogs use." alt="" coords="678,81,764,109"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="761,32,739,70,736,66,757,35"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="788,81,843,109"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="777,31,801,69,796,67,775,36"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="867,81,943,109"/>
-<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="793,31,870,74,865,73,792,36"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="967,81,1075,109"/>
-<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="813,31,963,76,958,76,813,36"/>
-<area shape="rect" id="Node000003" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="573,157,650,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="501,107,577,149,572,149,500,112"/>
-<area shape="rect" id="Node000005" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="27,157,207,184"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="421,110,197,156,196,150,423,105"/>
-<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="419,106,348,126,309,140,272,159,233,189,201,222,198,218,229,185,269,154,307,136,347,121,424,104"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="282,157,378,184"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="453,108,371,152,369,147,448,110"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="402,157,466,184"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="471,108,451,145,448,141,467,111"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="490,157,549,184"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="486,107,507,144,502,142,483,112"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="675,157,767,184"/>
-<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="521,107,666,152,660,152,520,112"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="564,232,659,260"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="613,183,614,218,610,215,610,187"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="129,182,162,220,157,220,127,187"/>
-<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="741,107,762,123,780,143,789,165,788,176,781,186,752,201,698,213,544,230,370,241,231,246,231,241,370,236,543,225,697,207,750,196,778,182,783,174,783,165,775,146,758,127,740,112"/>
-<area shape="poly" id="edge14_Node000011_Node000010" title=" " alt="" coords="723,107,723,143,719,139,719,111"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="843,157,938,184"/>
-<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="752,107,849,150,844,150,751,112"/>
+<area shape="rect" id="Node000001" title="The first&#45;run wizard and its four pages: programs, key, store and summary." alt="" coords="724,5,870,33"/>
+<area shape="rect" id="Node000002" href="$appsettings_8h.html" title="AppSettings, the value object holding every flat QtPass setting." alt="" coords="418,81,528,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="736,34,544,80,542,75,741,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="606,232,676,260"/>
+<area shape="poly" id="edge17_Node000001_Node000006" title=" " alt="" coords="765,33,729,55,698,83,677,116,663,152,646,219,643,215,657,150,672,113,694,79,726,51,760,35"/>
+<area shape="rect" id="Node000012" href="$userinfo_8h.html" title="UserInfo, one GPG key as listed by gpg, with the selection flag the recipient dialogs use." alt="" coords="707,81,794,109"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="791,32,768,70,765,66,787,35"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="818,81,872,109"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="807,31,831,69,826,67,805,36"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="896,81,973,109"/>
+<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="822,31,900,74,894,73,821,36"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="997,81,1104,109"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="843,31,993,76,988,76,842,36"/>
+<area shape="rect" id="Node000003" href="$enums_8h.html" title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues." alt="" coords="88,157,165,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="417,109,181,159,180,153,419,104"/>
+<area shape="rect" id="Node000005" href="$passwordconfiguration_8h.html" title="Value object for the password generator: chosen character set, its alphabets and the length." alt="" coords="310,157,490,184"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="462,108,425,148,422,143,458,110"/>
+<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="511,107,553,126,592,155,616,185,633,219,628,217,612,188,589,159,550,131,511,112"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="189,157,285,184"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="428,110,294,154,293,149,433,108"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="514,157,579,184"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="487,107,525,146,520,145,485,112"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,157,64,184"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="416,103,269,124,80,159,78,154,268,119,420,101"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="704,157,797,184"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="523,107,693,153,687,154,523,112"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="79,232,174,260"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="128,183,129,218,124,216,125,187"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="443,182,594,230,589,230,443,188"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="372,232,428,260"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="402,183,402,218,398,215,398,187"/>
+<area shape="poly" id="edge14_Node000012_Node000006" title=" " alt="" coords="771,107,790,123,808,142,817,163,816,175,811,186,787,211,756,228,723,238,692,244,691,239,722,233,754,223,784,206,807,183,811,174,812,164,803,145,787,126,769,112"/>
+<area shape="poly" id="edge15_Node000012_Node000011" title=" " alt="" coords="752,107,753,143,748,139,749,111"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="872,157,968,184"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="781,107,879,150,873,150,780,112"/>
 </map>

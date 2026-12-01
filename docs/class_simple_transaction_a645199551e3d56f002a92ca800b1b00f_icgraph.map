@@ -1,5 +1,7 @@
 <map id="SimpleTransaction::transactionEnd" name="SimpleTransaction::transactionEnd">
-<area shape="rect" id="Node000001" title="Close the transaction opened by the matching transactionStart()." alt="" coords="254,5,402,50"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass_1_1_transaction_helper.html#a7b512b63d63c4e2339ebfee98404cf04" title="End transaction on destruction." alt="" coords="5,5,206,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,28,206,30,206,25,241,27"/>
+<area shape="rect" id="Node000001" title="Close the transaction opened by the matching transactionStart()." alt="" coords="254,40,402,85"/>
+<area shape="rect" id="Node000002" href="$class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e" title="Construct a SimpleTransaction in its initial idle state." alt="" coords="31,5,180,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,49,180,42,180,37,241,48"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass_1_1_transaction_helper.html#a7b512b63d63c4e2339ebfee98404cf04" title="End transaction on destruction." alt="" coords="5,75,206,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,77,207,84,206,79,241,76"/>
 </map>

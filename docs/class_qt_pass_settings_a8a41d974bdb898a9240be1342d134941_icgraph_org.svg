@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Private default constructor to enforce singleton usage and prevent direct instantiation.">
+<g id="a_Node000001"><a xlink:title="Deleted: QtPassSettings is used through its static functions and never instantiated....">
 <polygon fill="#999999" stroke="#666666" points="3464.75,-2967.65 3297.25,-2967.65 3297.25,-2946.9 3464.75,-2946.9 3464.75,-2967.65"/>
 <text xml:space="preserve" text-anchor="middle" x="3381" y="-2954.15" font-family="Helvetica,sans-Serif" font-size="10.00">QtPassSettings::QtPassSettings</text>
 </a>

@@ -1,5 +1,7 @@
 <map id="SimpleTransaction::transactionAdd" name="SimpleTransaction::transactionAdd">
-<area shape="rect" id="Node000001" title="Note that process has been queued." alt="" coords="252,5,400,50"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass.html#afea4899feebac58489e710f4f8eba501" title="Open a transaction for every execution." alt="" coords="5,14,204,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,28,204,30,204,25,239,27"/>
+<area shape="rect" id="Node000001" title="Note that process has been queued." alt="" coords="252,28,400,72"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#afea4899feebac58489e710f4f8eba501" title="Open a transaction for every execution." alt="" coords="5,5,204,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,38,204,36,204,30,239,37"/>
+<area shape="rect" id="Node000003" href="$class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e" title="Construct a SimpleTransaction in its initial idle state." alt="" coords="30,57,179,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,62,179,72,179,67,239,61"/>
 </map>

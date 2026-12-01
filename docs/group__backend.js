@@ -507,7 +507,7 @@ var group__backend =
       [ "m_passphrase", "class_rnp_crypto.html#ad475a4fc09c8491055d81f980ce8e271", null ]
     ] ],
     [ "SimpleTransaction", "class_simple_transaction.html", [
-      [ "SimpleTransaction", "class_simple_transaction.html#addd388511742931041e60cf7a2604fb5", null ],
+      [ "SimpleTransaction", "class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e", null ],
       [ "transactionAdd", "class_simple_transaction.html#a09853d5e4cf4b047fa185705487e67f9", null ],
       [ "transactionEnd", "class_simple_transaction.html#a645199551e3d56f002a92ca800b1b00f", null ],
       [ "transactionIsOver", "class_simple_transaction.html#a342b1b5c98d1a38143680619f0566ff1", null ],

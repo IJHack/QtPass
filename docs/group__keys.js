@@ -90,7 +90,7 @@ var group__keys =
         [ "publicKeys", "struct_import_key_dialog_1_1_block_keys.html#a5896c6023a179fae8a96f73b0179af79", null ],
         [ "secretKeys", "struct_import_key_dialog_1_1_block_keys.html#adbbe0af66db9c5973f2f51c12946bcf7", null ]
       ] ],
-      [ "ImportKeyDialog", "class_import_key_dialog.html#a7a454d3a77debc1cb8d34b8761f5d5a4", null ],
+      [ "ImportKeyDialog", "class_import_key_dialog.html#a9f64a0a25b707c6260b78f8db6958899", null ],
       [ "~ImportKeyDialog", "class_import_key_dialog.html#a3f791b9599a6c0903fb4c244d01c58bb", null ],
       [ "fitsTheEditor", "class_import_key_dialog.html#a2f1be126d17c6681dafb50f30c1417e8", null ],
       [ "importedKeyId", "class_import_key_dialog.html#a6ed8032e86a5f18fd07e23abcb8c5404", null ],
@@ -138,7 +138,7 @@ var group__keys =
       [ "ui", "class_keygen_dialog.html#aa6e89ea0c59169dfd0c4205a143b369f", null ]
     ] ],
     [ "UserInfo", "struct_user_info.html", [
-      [ "UserInfo", "struct_user_info.html#aebbc7aa95fa4142a0059e7dec61acefa", null ],
+      [ "UserInfo", "struct_user_info.html#a45a5e129d7d3c237ec3e3a891f0b37c4", null ],
       [ "fullyValid", "struct_user_info.html#a93677d46e6641eb4148c5f09ed5850a5", null ],
       [ "isValid", "struct_user_info.html#aa5b7b2f037ffc50ade5b78f09599d43a", null ],
       [ "marginallyValid", "struct_user_info.html#a1bd803884a9f1fb8a954d891c14bf2fd", null ],

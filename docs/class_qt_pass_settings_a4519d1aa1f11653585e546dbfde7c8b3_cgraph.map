@@ -11,7 +11,7 @@
 <area shape="rect" id="Node000006" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="518,5,713,33"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="426,54,529,36,524,38,427,59"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="710,78,749,84,743,85,711,84"/>
-<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1012,83,1235,110"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="1012,83,1235,110"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="964,94,999,96,993,97,964,99"/>
 <area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="671,31,714,43,810,77,804,77,713,48,671,36"/>
 <area shape="rect" id="Node000007" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="780,5,945,33"/>

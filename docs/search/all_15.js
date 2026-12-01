@@ -42,7 +42,7 @@ var searchData=
   ['usepwgen_39',['usePwgen',['../struct_app_settings.html#a6c2e2a0291def634f07ab1608386676a',1,'AppSettings::usePwgen'],['../class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995',1,'ConfigDialog::usePwgen()'],['../class_password_dialog.html#abe02aee12f78e5914cf79162df9e77e4',1,'PasswordDialog::usePwgen()']]],
   ['useqrencode_40',['useQrencode',['../struct_app_settings.html#ac73a141ef053548af932d5d6cc56e1b9',1,'AppSettings::useQrencode'],['../class_config_dialog.html#a6dbe2089e9c89952aac994d4a359c3f9',1,'ConfigDialog::useQrencode()']]],
   ['userids_41',['userIds',['../struct_rnp_crypto_1_1_key_info.html#a2cef07cc019ce6b9097c31dd2d3b2c32',1,'RnpCrypto::KeyInfo']]],
-  ['userinfo_42',['UserInfo',['../struct_user_info.html',1,'UserInfo'],['../struct_user_info.html#aebbc7aa95fa4142a0059e7dec61acefa',1,'UserInfo::UserInfo()']]],
+  ['userinfo_42',['UserInfo',['../struct_user_info.html',1,'UserInfo'],['../struct_user_info.html#a45a5e129d7d3c237ec3e3a891f0b37c4',1,'UserInfo::UserInfo()']]],
   ['userinfo_2eh_43',['userinfo.h',['../userinfo_8h.html',1,'']]],
   ['usersdialog_44',['UsersDialog',['../class_users_dialog.html',1,'UsersDialog'],['../class_users_dialog.html#aadc5be04d9f54b8d827348bf9248ae22',1,'UsersDialog::UsersDialog(Pass *pass, const AppSettings &amp;s, QString dir, QWidget *parent=nullptr)'],['../class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296',1,'UsersDialog::UsersDialog(Pass *pass, const AppSettings &amp;s, QString dir, Preselect preselect, QWidget *parent=nullptr)']]],
   ['usersdialog_2ecpp_45',['usersdialog.cpp',['../usersdialog_8cpp.html',1,'']]],

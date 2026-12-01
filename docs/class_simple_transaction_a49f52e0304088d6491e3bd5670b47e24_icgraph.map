@@ -1,5 +1,7 @@
 <map id="SimpleTransaction::transactionStart" name="SimpleTransaction::transactionStart">
-<area shape="rect" id="Node000001" title="Open a transaction: the processes added until the matching transactionEnd() are reported as one opera..." alt="" coords="243,5,391,50"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass_1_1_transaction_helper.html#a6ec9134c9e606f93ad7adb598d6b233d" title="Start transaction." alt="" coords="5,5,195,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,28,195,30,195,25,230,27"/>
+<area shape="rect" id="Node000001" title="Open a transaction: the processes added until the matching transactionEnd() are reported as one opera..." alt="" coords="243,40,391,85"/>
+<area shape="rect" id="Node000002" href="$class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e" title="Construct a SimpleTransaction in its initial idle state." alt="" coords="26,5,174,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="225,49,175,42,174,37,230,47"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass_1_1_transaction_helper.html#a6ec9134c9e606f93ad7adb598d6b233d" title="Start transaction." alt="" coords="5,75,195,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="225,77,196,84,195,79,230,76"/>
 </map>

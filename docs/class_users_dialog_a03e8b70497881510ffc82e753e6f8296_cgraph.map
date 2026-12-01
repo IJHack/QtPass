@@ -232,7 +232,7 @@
 <area shape="poly" id="edge130_Node000092_Node000092" title=" " alt="" coords="1095,1252,1093,1244,1101,1235,1118,1229,1144,1228,1173,1230,1191,1239,1186,1239,1172,1235,1144,1233,1120,1235,1104,1240,1098,1246,1099,1255"/>
 <area shape="rect" id="Node000094" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1308,1332,1510,1360"/>
 <area shape="poly" id="edge132_Node000093_Node000094" title=" " alt="" coords="1227,1203,1253,1215,1292,1240,1328,1267,1386,1321,1380,1320,1324,1271,1289,1244,1251,1220,1226,1209"/>
-<area shape="rect" id="Node000095" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Private default constructor to enforce singleton usage and prevent direct instantiation." alt="" coords="1569,1351,1793,1378"/>
+<area shape="rect" id="Node000095" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="1569,1351,1793,1378"/>
 <area shape="poly" id="edge133_Node000094_Node000095" title=" " alt="" coords="1510,1350,1556,1356,1551,1356,1510,1355"/>
 <area shape="poly" id="edge136_Node000096_Node000096" title=" " alt="" coords="834,1308,827,1300,833,1291,850,1285,879,1283,910,1285,928,1294,923,1294,909,1290,879,1288,851,1290,836,1295,832,1300,839,1310"/>
 <area shape="rect" id="Node000097" href="$class_qt_pass_settings.html#ac1f692aef9f02af744bcce281ba627fe" title="Save dialog geometry." alt="" coords="1050,1324,1238,1368"/>

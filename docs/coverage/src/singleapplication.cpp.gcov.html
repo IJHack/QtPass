@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryMed">86.3&nbsp;%</td>
-            <td class="headerCovTableEntry">117</td>
-            <td class="headerCovTableEntry">101</td>
+            <td class="headerCovTableEntryMed">86.2&nbsp;%</td>
+            <td class="headerCovTableEntry">116</td>
+            <td class="headerCovTableEntry">100</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 20:10:08</td>
+            <td class="headerValue">2026-12-01 21:33:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">93.3&nbsp;%</td>
@@ -99,8 +99,8 @@
 <span id="L26"><span class="lineNum">      26</span> <span class="tlaGNC">           8 : SingleApplication::SingleApplication(</span></span>
 <span id="L27"><span class="lineNum">      27</span>              :     int &amp;argc, char *argv[], // NOLINT(modernize-avoid-c-arrays)</span>
 <span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">           8 :     QString uniqueKey)</span></span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">           8 :     : QApplication(argc, argv), _isRunning(false),</span></span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">          16 :       _uniqueKey(std::move(uniqueKey)), _lock(lockPathFor(_uniqueKey)) {</span></span>
+<span id="L29"><span class="lineNum">      29</span>              :     : QApplication(argc, argv), _uniqueKey(std::move(uniqueKey)),</span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">          16 :       _lock(lockPathFor(_uniqueKey)) {</span></span>
 <span id="L31"><span class="lineNum">      31</span>              :   // Stale only when its process is gone: a running instance holds the lock</span>
 <span id="L32"><span class="lineNum">      32</span>              :   // for as long as it runs, far beyond any age limit.</span>
 <span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">           8 :   _lock.setStaleLockTime(0);</span></span>

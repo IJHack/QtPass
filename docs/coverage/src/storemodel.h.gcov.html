@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 20:10:08</td>
+            <td class="headerValue">2026-12-01 21:33:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -274,152 +274,155 @@
 <span id="L201"><span class="lineNum">     201</span>              :    * @param parent Proxy index.</span>
 <span id="L202"><span class="lineNum">     202</span>              :    * @return false for a link inside the store, otherwise as the base class.</span>
 <span id="L203"><span class="lineNum">     203</span>              :    */</span>
-<span id="L204"><span class="lineNum">     204</span>              :   [[nodiscard]] auto</span>
-<span id="L205"><span class="lineNum">     205</span>              :   hasChildren(const QModelIndex &amp;parent = QModelIndex()) const -&gt; bool override;</span>
-<span id="L206"><span class="lineNum">     206</span>              :   /**</span>
-<span id="L207"><span class="lineNum">     207</span>              :    * @brief Nothing to fetch under a link inside the store, so the file</span>
-<span id="L208"><span class="lineNum">     208</span>              :    *        system model never lists what the link points to.</span>
-<span id="L209"><span class="lineNum">     209</span>              :    * @param parent Proxy index.</span>
-<span id="L210"><span class="lineNum">     210</span>              :    * @return false for a link inside the store, otherwise as the base class.</span>
-<span id="L211"><span class="lineNum">     211</span>              :    */</span>
-<span id="L212"><span class="lineNum">     212</span>              :   [[nodiscard]] auto canFetchMore(const QModelIndex &amp;parent) const</span>
-<span id="L213"><span class="lineNum">     213</span>              :       -&gt; bool override;</span>
-<span id="L214"><span class="lineNum">     214</span>              :   /**</span>
-<span id="L215"><span class="lineNum">     215</span>              :    * @brief Fetch more rows, except under a link inside the store.</span>
-<span id="L216"><span class="lineNum">     216</span>              :    * @param parent Proxy index.</span>
-<span id="L217"><span class="lineNum">     217</span>              :    */</span>
-<span id="L218"><span class="lineNum">     218</span>              :   void fetchMore(const QModelIndex &amp;parent) override;</span>
-<span id="L219"><span class="lineNum">     219</span>              : </span>
-<span id="L220"><span class="lineNum">     220</span>              :   /**</span>
-<span id="L221"><span class="lineNum">     221</span>              :    * @brief Initialize model with source model and store path.</span>
-<span id="L222"><span class="lineNum">     222</span>              :    * @param sourceModel Filesystem model to wrap.</span>
-<span id="L223"><span class="lineNum">     223</span>              :    * @param passStore Root path of password store.</span>
-<span id="L224"><span class="lineNum">     224</span>              :    */</span>
-<span id="L225"><span class="lineNum">     225</span>              :   void setModelAndStore(QFileSystemModel *sourceModel,</span>
-<span id="L226"><span class="lineNum">     226</span>              :                         const QString &amp;passStore);</span>
-<span id="L227"><span class="lineNum">     227</span>              : </span>
-<span id="L228"><span class="lineNum">     228</span>              :   /**</span>
-<span id="L229"><span class="lineNum">     229</span>              :    * @brief Set the source filesystem root and map it to a proxy index.</span>
-<span id="L230"><span class="lineNum">     230</span>              :    *</span>
-<span id="L231"><span class="lineNum">     231</span>              :    * Wraps the recurring `mapFromSource(fs-&gt;setRootPath(path))` dance used to</span>
-<span id="L232"><span class="lineNum">     232</span>              :    * point the tree view at a directory, so callers don't reach through to the</span>
-<span id="L233"><span class="lineNum">     233</span>              :    * wrapped QFileSystemModel.</span>
-<span id="L234"><span class="lineNum">     234</span>              :    * @param path Directory to make the source root.</span>
-<span id="L235"><span class="lineNum">     235</span>              :    * @return Proxy index for `path`, or an invalid index if no source model is</span>
-<span id="L236"><span class="lineNum">     236</span>              :    * set.</span>
-<span id="L237"><span class="lineNum">     237</span>              :    */</span>
-<span id="L238"><span class="lineNum">     238</span>              :   auto rootIndexFor(const QString &amp;path) -&gt; QModelIndex;</span>
-<span id="L239"><span class="lineNum">     239</span>              : </span>
-<span id="L240"><span class="lineNum">     240</span>              :   /**</span>
-<span id="L241"><span class="lineNum">     241</span>              :    * @brief The tree filter for what is typed in the search box.</span>
-<span id="L242"><span class="lineNum">     242</span>              :    *</span>
-<span id="L243"><span class="lineNum">     243</span>              :    * The words, split at spaces, are matched literally and in order, with</span>
-<span id="L244"><span class="lineNum">     244</span>              :    * anything in between: &quot;work vpn&quot; finds work/acme/vpn. Each word is taken</span>
-<span id="L245"><span class="lineNum">     245</span>              :    * at its first place after the one before, which is where an in-order</span>
-<span id="L246"><span class="lineNum">     246</span>              :    * match can always continue, and the pattern is anchored with atomic</span>
-<span id="L247"><span class="lineNum">     247</span>              :    * groups, so a path is searched once: a greedy `.*` join backtracked</span>
-<span id="L248"><span class="lineNum">     248</span>              :    * through every repeat of a word in a long path.</span>
-<span id="L249"><span class="lineNum">     249</span>              :    * @param query The search box text, with slashes as separators.</span>
-<span id="L250"><span class="lineNum">     250</span>              :    * @return A case-insensitive pattern; empty for no words.</span>
-<span id="L251"><span class="lineNum">     251</span>              :    */</span>
-<span id="L252"><span class="lineNum">     252</span>              :   [[nodiscard]] static auto wordsFilter(const QString &amp;query)</span>
-<span id="L253"><span class="lineNum">     253</span>              :       -&gt; QRegularExpression;</span>
-<span id="L254"><span class="lineNum">     254</span>              : </span>
-<span id="L255"><span class="lineNum">     255</span>              :   /**</span>
-<span id="L256"><span class="lineNum">     256</span>              :    * @brief Update the store path used for filtering without changing the source</span>
-<span id="L257"><span class="lineNum">     257</span>              :    * model.</span>
-<span id="L258"><span class="lineNum">     258</span>              :    * @param passStore New root path of password store.</span>
-<span id="L259"><span class="lineNum">     259</span>              :    */</span>
-<span id="L260"><span class="lineNum">     260</span>              :   void setStore(const QString &amp;passStore);</span>
-<span id="L261"><span class="lineNum">     261</span>              : </span>
-<span id="L262"><span class="lineNum">     262</span>              :   /**</span>
-<span id="L263"><span class="lineNum">     263</span>              :    * @brief Get display data for index.</span>
-<span id="L264"><span class="lineNum">     264</span>              :    * @param index Model index.</span>
-<span id="L265"><span class="lineNum">     265</span>              :    * @param role Data role (e.g., Qt::DisplayRole).</span>
-<span id="L266"><span class="lineNum">     266</span>              :    * @return Display data for the role.</span>
-<span id="L267"><span class="lineNum">     267</span>              :    */</span>
-<span id="L268"><span class="lineNum">     268</span>              :   [[nodiscard]] auto data(const QModelIndex &amp;index, int role) const</span>
-<span id="L269"><span class="lineNum">     269</span>              :       -&gt; QVariant override;</span>
-<span id="L270"><span class="lineNum">     270</span>              : </span>
-<span id="L271"><span class="lineNum">     271</span>              :   /**</span>
-<span id="L272"><span class="lineNum">     272</span>              :    * @brief Compare two indices for sorting.</span>
-<span id="L273"><span class="lineNum">     273</span>              :    * @param source_left Left index to compare.</span>
-<span id="L274"><span class="lineNum">     274</span>              :    * @param source_right Right index to compare.</span>
-<span id="L275"><span class="lineNum">     275</span>              :    * @return true if left &lt; right.</span>
-<span id="L276"><span class="lineNum">     276</span>              :    */</span>
-<span id="L277"><span class="lineNum">     277</span>              :   [[nodiscard]] auto lessThan(const QModelIndex &amp;source_left,</span>
-<span id="L278"><span class="lineNum">     278</span>              :                               const QModelIndex &amp;source_right) const</span>
-<span id="L279"><span class="lineNum">     279</span>              :       -&gt; bool override;</span>
-<span id="L280"><span class="lineNum">     280</span>              : </span>
-<span id="L281"><span class="lineNum">     281</span>              :   /**</span>
-<span id="L282"><span class="lineNum">     282</span>              :    * @brief Get the password store root path.</span>
-<span id="L283"><span class="lineNum">     283</span>              :    * @return Store path.</span>
-<span id="L284"><span class="lineNum">     284</span>              :    */</span>
-<span id="L285"><span class="lineNum">     285</span>              :   [[nodiscard]] auto getStore() const -&gt; QString { return store; }</span>
-<span id="L286"><span class="lineNum">     286</span>              : </span>
-<span id="L287"><span class="lineNum">     287</span>              :   // QAbstractItemModel interface</span>
-<span id="L288"><span class="lineNum">     288</span>              : public:</span>
-<span id="L289"><span class="lineNum">     289</span>              :   /**</span>
-<span id="L290"><span class="lineNum">     290</span>              :    * @brief Get supported drop actions.</span>
-<span id="L291"><span class="lineNum">     291</span>              :    * @return Supported Qt::DropActions.</span>
-<span id="L292"><span class="lineNum">     292</span>              :    */</span>
-<span id="L293"><span class="lineNum">     293</span>              :   [[nodiscard]] auto supportedDropActions() const -&gt; Qt::DropActions override;</span>
-<span id="L294"><span class="lineNum">     294</span>              : </span>
-<span id="L295"><span class="lineNum">     295</span>              :   /**</span>
-<span id="L296"><span class="lineNum">     296</span>              :    * @brief Get supported drag actions.</span>
-<span id="L297"><span class="lineNum">     297</span>              :    * @return Supported Qt::DropActions.</span>
-<span id="L298"><span class="lineNum">     298</span>              :    */</span>
-<span id="L299"><span class="lineNum">     299</span>              :   [[nodiscard]] auto supportedDragActions() const -&gt; Qt::DropActions override;</span>
-<span id="L300"><span class="lineNum">     300</span>              : </span>
-<span id="L301"><span class="lineNum">     301</span>              :   /**</span>
-<span id="L302"><span class="lineNum">     302</span>              :    * @brief Get item flags for index.</span>
-<span id="L303"><span class="lineNum">     303</span>              :    * @param index Model index.</span>
-<span id="L304"><span class="lineNum">     304</span>              :    * @return Item flags.</span>
-<span id="L305"><span class="lineNum">     305</span>              :    */</span>
-<span id="L306"><span class="lineNum">     306</span>              :   [[nodiscard]] auto flags(const QModelIndex &amp;index) const</span>
-<span id="L307"><span class="lineNum">     307</span>              :       -&gt; Qt::ItemFlags override;</span>
-<span id="L308"><span class="lineNum">     308</span>              : </span>
-<span id="L309"><span class="lineNum">     309</span>              :   /**</span>
-<span id="L310"><span class="lineNum">     310</span>              :    * @brief Get supported MIME types for drag/drop.</span>
-<span id="L311"><span class="lineNum">     311</span>              :    * @return List of MIME type strings.</span>
-<span id="L312"><span class="lineNum">     312</span>              :    */</span>
-<span id="L313"><span class="lineNum">     313</span>              :   [[nodiscard]] auto mimeTypes() const -&gt; QStringList override;</span>
-<span id="L314"><span class="lineNum">     314</span>              : </span>
-<span id="L315"><span class="lineNum">     315</span>              :   /**</span>
-<span id="L316"><span class="lineNum">     316</span>              :    * @brief Create MIME data from indexes.</span>
-<span id="L317"><span class="lineNum">     317</span>              :    * @param indexes List of selected indexes.</span>
-<span id="L318"><span class="lineNum">     318</span>              :    * @return MIME data object.</span>
-<span id="L319"><span class="lineNum">     319</span>              :    */</span>
-<span id="L320"><span class="lineNum">     320</span>              :   [[nodiscard]] auto mimeData(const QModelIndexList &amp;indexes) const</span>
-<span id="L321"><span class="lineNum">     321</span>              :       -&gt; QMimeData * override;</span>
-<span id="L322"><span class="lineNum">     322</span>              : </span>
-<span id="L323"><span class="lineNum">     323</span>              :   /**</span>
-<span id="L324"><span class="lineNum">     324</span>              :    * @brief Check if drop is possible.</span>
-<span id="L325"><span class="lineNum">     325</span>              :    * @param data MIME data to drop.</span>
-<span id="L326"><span class="lineNum">     326</span>              :    * @param action Drop action.</span>
-<span id="L327"><span class="lineNum">     327</span>              :    * @param row Target row.</span>
-<span id="L328"><span class="lineNum">     328</span>              :    * @param column Target column.</span>
-<span id="L329"><span class="lineNum">     329</span>              :    * @param parent Target parent index.</span>
-<span id="L330"><span class="lineNum">     330</span>              :    * @return true if drop is possible.</span>
-<span id="L331"><span class="lineNum">     331</span>              :    */</span>
-<span id="L332"><span class="lineNum">     332</span>              :   auto canDropMimeData(const QMimeData *data, Qt::DropAction action, int row,</span>
-<span id="L333"><span class="lineNum">     333</span>              :                        int column, const QModelIndex &amp;parent) const</span>
-<span id="L334"><span class="lineNum">     334</span>              :       -&gt; bool override;</span>
-<span id="L335"><span class="lineNum">     335</span>              : </span>
-<span id="L336"><span class="lineNum">     336</span>              :   /**</span>
-<span id="L337"><span class="lineNum">     337</span>              :    * @brief Handle dropped MIME data.</span>
-<span id="L338"><span class="lineNum">     338</span>              :    * @param data MIME data to drop.</span>
-<span id="L339"><span class="lineNum">     339</span>              :    * @param action Drop action.</span>
-<span id="L340"><span class="lineNum">     340</span>              :    * @param row Target row.</span>
-<span id="L341"><span class="lineNum">     341</span>              :    * @param column Target column.</span>
-<span id="L342"><span class="lineNum">     342</span>              :    * @param parent Target parent index.</span>
-<span id="L343"><span class="lineNum">     343</span>              :    * @return true if drop was handled.</span>
-<span id="L344"><span class="lineNum">     344</span>              :    */</span>
-<span id="L345"><span class="lineNum">     345</span>              :   auto dropMimeData(const QMimeData *data, Qt::DropAction action, int row,</span>
-<span id="L346"><span class="lineNum">     346</span>              :                     int column, const QModelIndex &amp;parent) -&gt; bool override;</span>
-<span id="L347"><span class="lineNum">     347</span>              : };</span>
-<span id="L348"><span class="lineNum">     348</span>              : </span>
-<span id="L349"><span class="lineNum">     349</span>              : #endif // SRC_STOREMODEL_H_</span>
+<span id="L204"><span class="lineNum">     204</span>              :   // The default argument is QAbstractItemModel's own, kept as declared there.</span>
+<span id="L205"><span class="lineNum">     205</span>              :   // NOLINTBEGIN(google-default-arguments)</span>
+<span id="L206"><span class="lineNum">     206</span>              :   [[nodiscard]] auto</span>
+<span id="L207"><span class="lineNum">     207</span>              :   hasChildren(const QModelIndex &amp;parent = QModelIndex()) const -&gt; bool override;</span>
+<span id="L208"><span class="lineNum">     208</span>              :   // NOLINTEND(google-default-arguments)</span>
+<span id="L209"><span class="lineNum">     209</span>              :   /**</span>
+<span id="L210"><span class="lineNum">     210</span>              :    * @brief Nothing to fetch under a link inside the store, so the file</span>
+<span id="L211"><span class="lineNum">     211</span>              :    *        system model never lists what the link points to.</span>
+<span id="L212"><span class="lineNum">     212</span>              :    * @param parent Proxy index.</span>
+<span id="L213"><span class="lineNum">     213</span>              :    * @return false for a link inside the store, otherwise as the base class.</span>
+<span id="L214"><span class="lineNum">     214</span>              :    */</span>
+<span id="L215"><span class="lineNum">     215</span>              :   [[nodiscard]] auto canFetchMore(const QModelIndex &amp;parent) const</span>
+<span id="L216"><span class="lineNum">     216</span>              :       -&gt; bool override;</span>
+<span id="L217"><span class="lineNum">     217</span>              :   /**</span>
+<span id="L218"><span class="lineNum">     218</span>              :    * @brief Fetch more rows, except under a link inside the store.</span>
+<span id="L219"><span class="lineNum">     219</span>              :    * @param parent Proxy index.</span>
+<span id="L220"><span class="lineNum">     220</span>              :    */</span>
+<span id="L221"><span class="lineNum">     221</span>              :   void fetchMore(const QModelIndex &amp;parent) override;</span>
+<span id="L222"><span class="lineNum">     222</span>              : </span>
+<span id="L223"><span class="lineNum">     223</span>              :   /**</span>
+<span id="L224"><span class="lineNum">     224</span>              :    * @brief Initialize model with source model and store path.</span>
+<span id="L225"><span class="lineNum">     225</span>              :    * @param sourceModel Filesystem model to wrap.</span>
+<span id="L226"><span class="lineNum">     226</span>              :    * @param passStore Root path of password store.</span>
+<span id="L227"><span class="lineNum">     227</span>              :    */</span>
+<span id="L228"><span class="lineNum">     228</span>              :   void setModelAndStore(QFileSystemModel *sourceModel,</span>
+<span id="L229"><span class="lineNum">     229</span>              :                         const QString &amp;passStore);</span>
+<span id="L230"><span class="lineNum">     230</span>              : </span>
+<span id="L231"><span class="lineNum">     231</span>              :   /**</span>
+<span id="L232"><span class="lineNum">     232</span>              :    * @brief Set the source filesystem root and map it to a proxy index.</span>
+<span id="L233"><span class="lineNum">     233</span>              :    *</span>
+<span id="L234"><span class="lineNum">     234</span>              :    * Wraps the recurring `mapFromSource(fs-&gt;setRootPath(path))` dance used to</span>
+<span id="L235"><span class="lineNum">     235</span>              :    * point the tree view at a directory, so callers don't reach through to the</span>
+<span id="L236"><span class="lineNum">     236</span>              :    * wrapped QFileSystemModel.</span>
+<span id="L237"><span class="lineNum">     237</span>              :    * @param path Directory to make the source root.</span>
+<span id="L238"><span class="lineNum">     238</span>              :    * @return Proxy index for `path`, or an invalid index if no source model is</span>
+<span id="L239"><span class="lineNum">     239</span>              :    * set.</span>
+<span id="L240"><span class="lineNum">     240</span>              :    */</span>
+<span id="L241"><span class="lineNum">     241</span>              :   auto rootIndexFor(const QString &amp;path) -&gt; QModelIndex;</span>
+<span id="L242"><span class="lineNum">     242</span>              : </span>
+<span id="L243"><span class="lineNum">     243</span>              :   /**</span>
+<span id="L244"><span class="lineNum">     244</span>              :    * @brief The tree filter for what is typed in the search box.</span>
+<span id="L245"><span class="lineNum">     245</span>              :    *</span>
+<span id="L246"><span class="lineNum">     246</span>              :    * The words, split at spaces, are matched literally and in order, with</span>
+<span id="L247"><span class="lineNum">     247</span>              :    * anything in between: &quot;work vpn&quot; finds work/acme/vpn. Each word is taken</span>
+<span id="L248"><span class="lineNum">     248</span>              :    * at its first place after the one before, which is where an in-order</span>
+<span id="L249"><span class="lineNum">     249</span>              :    * match can always continue, and the pattern is anchored with atomic</span>
+<span id="L250"><span class="lineNum">     250</span>              :    * groups, so a path is searched once: a greedy `.*` join backtracked</span>
+<span id="L251"><span class="lineNum">     251</span>              :    * through every repeat of a word in a long path.</span>
+<span id="L252"><span class="lineNum">     252</span>              :    * @param query The search box text, with slashes as separators.</span>
+<span id="L253"><span class="lineNum">     253</span>              :    * @return A case-insensitive pattern; empty for no words.</span>
+<span id="L254"><span class="lineNum">     254</span>              :    */</span>
+<span id="L255"><span class="lineNum">     255</span>              :   [[nodiscard]] static auto wordsFilter(const QString &amp;query)</span>
+<span id="L256"><span class="lineNum">     256</span>              :       -&gt; QRegularExpression;</span>
+<span id="L257"><span class="lineNum">     257</span>              : </span>
+<span id="L258"><span class="lineNum">     258</span>              :   /**</span>
+<span id="L259"><span class="lineNum">     259</span>              :    * @brief Update the store path used for filtering without changing the source</span>
+<span id="L260"><span class="lineNum">     260</span>              :    * model.</span>
+<span id="L261"><span class="lineNum">     261</span>              :    * @param passStore New root path of password store.</span>
+<span id="L262"><span class="lineNum">     262</span>              :    */</span>
+<span id="L263"><span class="lineNum">     263</span>              :   void setStore(const QString &amp;passStore);</span>
+<span id="L264"><span class="lineNum">     264</span>              : </span>
+<span id="L265"><span class="lineNum">     265</span>              :   /**</span>
+<span id="L266"><span class="lineNum">     266</span>              :    * @brief Get display data for index.</span>
+<span id="L267"><span class="lineNum">     267</span>              :    * @param index Model index.</span>
+<span id="L268"><span class="lineNum">     268</span>              :    * @param role Data role (e.g., Qt::DisplayRole).</span>
+<span id="L269"><span class="lineNum">     269</span>              :    * @return Display data for the role.</span>
+<span id="L270"><span class="lineNum">     270</span>              :    */</span>
+<span id="L271"><span class="lineNum">     271</span>              :   [[nodiscard]] auto data(const QModelIndex &amp;index, int role) const</span>
+<span id="L272"><span class="lineNum">     272</span>              :       -&gt; QVariant override;</span>
+<span id="L273"><span class="lineNum">     273</span>              : </span>
+<span id="L274"><span class="lineNum">     274</span>              :   /**</span>
+<span id="L275"><span class="lineNum">     275</span>              :    * @brief Compare two indices for sorting.</span>
+<span id="L276"><span class="lineNum">     276</span>              :    * @param source_left Left index to compare.</span>
+<span id="L277"><span class="lineNum">     277</span>              :    * @param source_right Right index to compare.</span>
+<span id="L278"><span class="lineNum">     278</span>              :    * @return true if left &lt; right.</span>
+<span id="L279"><span class="lineNum">     279</span>              :    */</span>
+<span id="L280"><span class="lineNum">     280</span>              :   [[nodiscard]] auto lessThan(const QModelIndex &amp;source_left,</span>
+<span id="L281"><span class="lineNum">     281</span>              :                               const QModelIndex &amp;source_right) const</span>
+<span id="L282"><span class="lineNum">     282</span>              :       -&gt; bool override;</span>
+<span id="L283"><span class="lineNum">     283</span>              : </span>
+<span id="L284"><span class="lineNum">     284</span>              :   /**</span>
+<span id="L285"><span class="lineNum">     285</span>              :    * @brief Get the password store root path.</span>
+<span id="L286"><span class="lineNum">     286</span>              :    * @return Store path.</span>
+<span id="L287"><span class="lineNum">     287</span>              :    */</span>
+<span id="L288"><span class="lineNum">     288</span>              :   [[nodiscard]] auto getStore() const -&gt; QString { return store; }</span>
+<span id="L289"><span class="lineNum">     289</span>              : </span>
+<span id="L290"><span class="lineNum">     290</span>              :   // QAbstractItemModel interface</span>
+<span id="L291"><span class="lineNum">     291</span>              : public:</span>
+<span id="L292"><span class="lineNum">     292</span>              :   /**</span>
+<span id="L293"><span class="lineNum">     293</span>              :    * @brief Get supported drop actions.</span>
+<span id="L294"><span class="lineNum">     294</span>              :    * @return Supported Qt::DropActions.</span>
+<span id="L295"><span class="lineNum">     295</span>              :    */</span>
+<span id="L296"><span class="lineNum">     296</span>              :   [[nodiscard]] auto supportedDropActions() const -&gt; Qt::DropActions override;</span>
+<span id="L297"><span class="lineNum">     297</span>              : </span>
+<span id="L298"><span class="lineNum">     298</span>              :   /**</span>
+<span id="L299"><span class="lineNum">     299</span>              :    * @brief Get supported drag actions.</span>
+<span id="L300"><span class="lineNum">     300</span>              :    * @return Supported Qt::DropActions.</span>
+<span id="L301"><span class="lineNum">     301</span>              :    */</span>
+<span id="L302"><span class="lineNum">     302</span>              :   [[nodiscard]] auto supportedDragActions() const -&gt; Qt::DropActions override;</span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              :   /**</span>
+<span id="L305"><span class="lineNum">     305</span>              :    * @brief Get item flags for index.</span>
+<span id="L306"><span class="lineNum">     306</span>              :    * @param index Model index.</span>
+<span id="L307"><span class="lineNum">     307</span>              :    * @return Item flags.</span>
+<span id="L308"><span class="lineNum">     308</span>              :    */</span>
+<span id="L309"><span class="lineNum">     309</span>              :   [[nodiscard]] auto flags(const QModelIndex &amp;index) const</span>
+<span id="L310"><span class="lineNum">     310</span>              :       -&gt; Qt::ItemFlags override;</span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span>              :   /**</span>
+<span id="L313"><span class="lineNum">     313</span>              :    * @brief Get supported MIME types for drag/drop.</span>
+<span id="L314"><span class="lineNum">     314</span>              :    * @return List of MIME type strings.</span>
+<span id="L315"><span class="lineNum">     315</span>              :    */</span>
+<span id="L316"><span class="lineNum">     316</span>              :   [[nodiscard]] auto mimeTypes() const -&gt; QStringList override;</span>
+<span id="L317"><span class="lineNum">     317</span>              : </span>
+<span id="L318"><span class="lineNum">     318</span>              :   /**</span>
+<span id="L319"><span class="lineNum">     319</span>              :    * @brief Create MIME data from indexes.</span>
+<span id="L320"><span class="lineNum">     320</span>              :    * @param indexes List of selected indexes.</span>
+<span id="L321"><span class="lineNum">     321</span>              :    * @return MIME data object.</span>
+<span id="L322"><span class="lineNum">     322</span>              :    */</span>
+<span id="L323"><span class="lineNum">     323</span>              :   [[nodiscard]] auto mimeData(const QModelIndexList &amp;indexes) const</span>
+<span id="L324"><span class="lineNum">     324</span>              :       -&gt; QMimeData * override;</span>
+<span id="L325"><span class="lineNum">     325</span>              : </span>
+<span id="L326"><span class="lineNum">     326</span>              :   /**</span>
+<span id="L327"><span class="lineNum">     327</span>              :    * @brief Check if drop is possible.</span>
+<span id="L328"><span class="lineNum">     328</span>              :    * @param data MIME data to drop.</span>
+<span id="L329"><span class="lineNum">     329</span>              :    * @param action Drop action.</span>
+<span id="L330"><span class="lineNum">     330</span>              :    * @param row Target row.</span>
+<span id="L331"><span class="lineNum">     331</span>              :    * @param column Target column.</span>
+<span id="L332"><span class="lineNum">     332</span>              :    * @param parent Target parent index.</span>
+<span id="L333"><span class="lineNum">     333</span>              :    * @return true if drop is possible.</span>
+<span id="L334"><span class="lineNum">     334</span>              :    */</span>
+<span id="L335"><span class="lineNum">     335</span>              :   auto canDropMimeData(const QMimeData *data, Qt::DropAction action, int row,</span>
+<span id="L336"><span class="lineNum">     336</span>              :                        int column, const QModelIndex &amp;parent) const</span>
+<span id="L337"><span class="lineNum">     337</span>              :       -&gt; bool override;</span>
+<span id="L338"><span class="lineNum">     338</span>              : </span>
+<span id="L339"><span class="lineNum">     339</span>              :   /**</span>
+<span id="L340"><span class="lineNum">     340</span>              :    * @brief Handle dropped MIME data.</span>
+<span id="L341"><span class="lineNum">     341</span>              :    * @param data MIME data to drop.</span>
+<span id="L342"><span class="lineNum">     342</span>              :    * @param action Drop action.</span>
+<span id="L343"><span class="lineNum">     343</span>              :    * @param row Target row.</span>
+<span id="L344"><span class="lineNum">     344</span>              :    * @param column Target column.</span>
+<span id="L345"><span class="lineNum">     345</span>              :    * @param parent Target parent index.</span>
+<span id="L346"><span class="lineNum">     346</span>              :    * @return true if drop was handled.</span>
+<span id="L347"><span class="lineNum">     347</span>              :    */</span>
+<span id="L348"><span class="lineNum">     348</span>              :   auto dropMimeData(const QMimeData *data, Qt::DropAction action, int row,</span>
+<span id="L349"><span class="lineNum">     349</span>              :                     int column, const QModelIndex &amp;parent) -&gt; bool override;</span>
+<span id="L350"><span class="lineNum">     350</span>              : };</span>
+<span id="L351"><span class="lineNum">     351</span>              : </span>
+<span id="L352"><span class="lineNum">     352</span>              : #endif // SRC_STOREMODEL_H_</span>
         </pre>
               </td>
             </tr>

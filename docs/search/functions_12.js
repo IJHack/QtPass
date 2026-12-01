@@ -105,7 +105,7 @@ var searchData=
   ['signgpgidfile_102',['signGpgIdFile',['../class_imitate_pass.html#a9055e77fb0300ace61fde6386b50705f',1,'ImitatePass']]],
   ['signingkeyunavailable_103',['signingKeyUnavailable',['../class_profile_init.html#a9eb52a792687817c5cffa2a57eaa83ee',1,'ProfileInit']]],
   ['signingstores_104',['signingStores',['../class_config_dialog.html#a8a0804534596a8293402575b60bf1fcf',1,'ConfigDialog']]],
-  ['simpletransaction_105',['SimpleTransaction',['../class_simple_transaction.html#addd388511742931041e60cf7a2604fb5',1,'SimpleTransaction']]],
+  ['simpletransaction_105',['SimpleTransaction',['../class_simple_transaction.html#affe04ca06a4781f99a8b00fc2dbe642e',1,'SimpleTransaction']]],
   ['singleapplication_106',['SingleApplication',['../class_single_application.html#a55e5986206cf99fe05d33169d9eb71f5',1,'SingleApplication']]],
   ['skippedgpgid_107',['skippedGpgId',['../class_pass.html#a0f50a74f9ba237e4509b47ad1a6bdf6c',1,'Pass']]],
   ['stagefilereplacing_108',['stageFileReplacing',['../class_util.html#add1e4f70c6d7630ace5e350b30f78907',1,'Util']]],
