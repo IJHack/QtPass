@@ -521,7 +521,9 @@ void tst_passworddialog::manyLongFoldersDoNotSizeTheDialog() {
   QVERIFY(QTest::qWaitForWindowExposed(&d));
   const qint64 opened = timer.elapsed();
   QVERIFY2(d.width() < 2000, qPrintable(QString::number(d.width())));
-  QVERIFY2(opened < 1500, qPrintable(QString::number(opened)));
+  // The freeze this guards against took half a minute. A loaded macOS
+  // runner needed 1552 ms for the fixed code, so the limit leaves room.
+  QVERIFY2(opened < 10000, qPrintable(QString::number(opened)));
   auto *box = d.findChild<QComboBox *>(QStringLiteral("folderBox"));
   QVERIFY(box != nullptr);
   QCOMPARE(box->count(), folders.size());
