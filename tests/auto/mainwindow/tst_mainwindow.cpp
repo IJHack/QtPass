@@ -6148,6 +6148,24 @@ void tst_mainwindow::aTreeMenuDoesNothingOnceItsEntryIsGone() {
   QVERIFY2(m_window->statusBar()->currentMessage().contains(
                QStringLiteral("no longer in the list")),
            qPrintable(m_window->statusBar()->currentMessage()));
+
+  // The same while the tree still has the removed folder current: the
+  // reload that drops it comes later.
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(),
+                   QStringLiteral("menu-gone-current/inside")));
+  const QString stillCurrent =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("menu-gone-current"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(stillCurrent));
+  m_window->statusBar()->clearMessage();
+  removed = false;
+  const QStringList askedAgain = deleteFromMenuAfter(
+      tree, [&]() { removed = QDir(stillCurrent).removeRecursively(); });
+  QVERIFY(removed);
+  QVERIFY2(askedAgain.isEmpty(), qPrintable(askedAgain.join(QLatin1Char('|'))));
+  QVERIFY2(m_window->statusBar()->currentMessage().contains(
+               QStringLiteral("no longer in the list")),
+           qPrintable(m_window->statusBar()->currentMessage()));
 }
 
 namespace {

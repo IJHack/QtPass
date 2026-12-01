@@ -1987,14 +1987,17 @@ auto MainWindow::backOnMenuEntry(const QString &openedOn) -> bool {
     }
     return true;
   }
-  if (current.isValid() &&
+  // Gone, also while the tree still lists it: the reload comes later. A
+  // link that leads nowhere is still an entry.
+  const QFileInfo entry(openedOn);
+  const bool there = entry.exists() || entry.isSymLink();
+  if (there && current.isValid() &&
       m_tree->fileInfo(current).absoluteFilePath() == openedOn) {
     return true;
   }
   // Asked only about a path that exists: the file system model on macOS
   // lists a path again once it is asked for one that is gone.
-  const QModelIndex shown =
-      QFileInfo::exists(openedOn) ? m_tree->indexFor(openedOn) : QModelIndex();
+  const QModelIndex shown = there ? m_tree->indexFor(openedOn) : QModelIndex();
   if (!shown.isValid()) {
     showStatusMessage(
         tr("%1 is no longer in the list.").arg(Util::shownName(openedOn)));
