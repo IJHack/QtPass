@@ -469,6 +469,14 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a436e4b1b82ae9f612a71142253e0a676"><td class="mdescLeft">&#160;</td><td class="mdescRight">Note for the user that a leftover is not a regular file and was left.  <br /></td></tr>
 <tr class="memitem:a172222519125f9e053e09a505743d15b" id="r_a172222519125f9e053e09a505743d15b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a172222519125f9e053e09a505743d15b">finishReencrypt</a> (const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;result)</td></tr>
 <tr class="memdesc:a172222519125f9e053e09a505743d15b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report the outcome of a run and emit <a class="el" href="#a9df2c7246a8686cf92c442c00dc55af7" title="A reencryptPath() run is over, whether it finished, failed, was cancelled or was refused; the main wi...">endReencryptPath()</a>.  <br /></td></tr>
+<tr class="memitem:aed34b743092e5a488e1bd96749f76977" id="r_aed34b743092e5a488e1bd96749f76977"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed34b743092e5a488e1bd96749f76977">reportFailedEntries</a> (const QStringList &amp;failed)</td></tr>
+<tr class="memdesc:aed34b743092e5a488e1bd96749f76977"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tell the user which entries a run could not re-encrypt, the first few by name.  <br /></td></tr>
+<tr class="memitem:a8db7c7afcbabbbb8eba52ca5b9a79d91" id="r_a8db7c7afcbabbbb8eba52ca5b9a79d91"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8db7c7afcbabbbb8eba52ca5b9a79d91">settleAutoPushHold</a> (const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;result, bool agreedRun) -&gt; bool</td></tr>
+<tr class="memdesc:a8db7c7afcbabbbb8eba52ca5b9a79d91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bring the record of entries a removed recipient still reads up to date with a run, and hold the automatic push for the run's folder when the change is not done there, or release it after a full, clean run.  <br /></td></tr>
+<tr class="memitem:ac6f0a80c749aedc8db9b7614c7ab57ee" id="r_ac6f0a80c749aedc8db9b7614c7ab57ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac6f0a80c749aedc8db9b7614c7ab57ee">reportReencryptOutcome</a> (const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;result, bool stillRead)</td></tr>
+<tr class="memdesc:ac6f0a80c749aedc8db9b7614c7ab57ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">The status line for a run, and the push after it when one is due and nothing holds it.  <br /></td></tr>
+<tr class="memitem:a7d7f1824009c1218dcfb4dd5c5f82c4c" id="r_a7d7f1824009c1218dcfb4dd5c5f82c4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7d7f1824009c1218dcfb4dd5c5f82c4c">rememberUnexpected</a> (const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;result)</td></tr>
+<tr class="memdesc:a7d7f1824009c1218dcfb4dd5c5f82c4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep what the run named in <a class="el" href="#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re-encrypting one would let someone on its folder&#39;s list read it who cannot n...">unexpectedRecipients()</a>, with the bytes and readers it was named for: <a class="el" href="#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re-encrypt files in dir after the user agreed to it.">reencryptAlso()</a> takes the user's yes from there.  <br /></td></tr>
 <tr class="memitem:ac2b10e33bee018dd0803ac0f2fcf1d62" id="r_ac2b10e33bee018dd0803ac0f2fcf1d62"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ac2b10e33bee018dd0803ac0f2fcf1d62">refuseInitBeforeWrite</a> (const QString &amp;gpgIdFile, const <a class="el" href="class_gpg_id_signer.html">GpgIdSigner</a> &amp;signer) -&gt; bool</td></tr>
 <tr class="memdesc:ac2b10e33bee018dd0803ac0f2fcf1d62"><td class="mdescLeft">&#160;</td><td class="mdescRight">The checks <a class="el" href="#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> runs before it writes anything: no re-encryption running, the signing key's secret key available, the list and its signature free or regular files, and the list unchanged since the users dialog read it. Each refusal is shown.  <br /></td></tr>
 <tr class="memitem:a1102a932479245a3024b9d44b93465e7" id="r_a1102a932479245a3024b9d44b93465e7"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a1102a932479245a3024b9d44b93465e7">previousListOf</a> (const QString &amp;path, const QString &amp;gpgIdFile) -&gt; std::optional&lt; <a class="el" href="struct_imitate_pass_1_1_previous_list.html">PreviousList</a> &gt;</td></tr>
@@ -760,7 +768,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_pass.html#a0a580982bcc672c58aad1289d05c4951">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02689">2689</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02709">2709</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -956,7 +964,7 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The store-relative name; for a path outside the store, its file name alone. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02346">2346</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02366">2366</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -1064,7 +1072,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="class_pass.html#a2e0e5b18743a91c1b2cfe4372a4087c1">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02518">2518</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02538">2538</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-17" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-17-summary" class="dynsummary">
 </div>
@@ -1123,7 +1131,7 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The file, or an empty string when refused. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02489">2489</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02509">2509</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
@@ -1716,7 +1724,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02594">2594</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02614">2614</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
@@ -1778,7 +1786,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02572">2572</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02592">2592</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
@@ -1828,7 +1836,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02329">2329</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02349">2349</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -1894,7 +1902,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="class_pass.html#ad51174f24ecdbc14a55e4588a34b8563">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02604">2604</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02624">2624</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
@@ -2208,7 +2216,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Git is enabled and an executable is configured. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when git commands can actually run. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02580">2580</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02600">2600</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-55" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-55-summary" class="dynsummary">
 </div>
@@ -2396,7 +2404,7 @@ Additional Inherited Members</h2></td></tr>
 <p><a class="el" href="#af1e911c908f7848aa229190053cf6e87" title="Git is enabled and an executable is configured.">gitConfigured()</a> plus a status message when git is enabled but no executable is configured. </p>
 <dl class="section return"><dt>Returns</dt><dd>true when git commands can actually run. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02586">2586</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02606">2606</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-61" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-61-summary" class="dynsummary">
 </div>
@@ -2541,7 +2549,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="class_pass.html#a3d45abeffc8d61f58828959e74b26176">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02695">2695</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02715">2715</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-67" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-67-summary" class="dynsummary">
 </div>
@@ -2911,7 +2919,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="class_pass.html#a386cbd930f4feac9275170912d45b3a3">Pass</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02359">2359</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02379">2379</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-76" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-76-summary" class="dynsummary">
 </div>
@@ -3072,7 +3080,7 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">file</code> now holds the new ciphertext. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02677">2677</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02697">2697</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-82" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-82-summary" class="dynsummary">
 </div>
@@ -3613,7 +3621,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02210">2210</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02230">2230</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-101" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-101-summary" class="dynsummary">
 </div>
@@ -3703,7 +3711,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02457">2457</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02477">2477</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-104" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-104-summary" class="dynsummary">
 </div>
@@ -3925,7 +3933,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p><a class="el" href="#af1e911c908f7848aa229190053cf6e87" title="Git is enabled and an executable is configured.">gitConfigured()</a>, unless the current run is one <a class="el" href="#aa30ada0a871c60297f6bde37cec9df2e" title="Re-encrypt dir to the .gpg-id Init() wrote although its commit failed, without any Git step (they wou...">reencryptWithoutGit()</a> started. </p>
 <dl class="section return"><dt>Returns</dt><dd>Whether the re-encryption run may call Git. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02239">2239</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02259">2259</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-112" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-112-summary" class="dynsummary">
 </div>
@@ -3977,7 +3985,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02243">2243</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02263">2263</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-114" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-114-summary" class="dynsummary">
 </div>
@@ -4131,7 +4139,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if refused (the user told). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02424">2424</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02444">2444</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 <div id="dynsection-120" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-120-summary" class="dynsummary">
 </div>
@@ -4143,6 +4151,47 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div>
 <div id="dynsection-121-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a25f2bfd2e3f97cf4d4ae8696ac81709f_icgraph.svg" width="100%" height="532"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a7d7f1824009c1218dcfb4dd5c5f82c4c" name="a7d7f1824009c1218dcfb4dd5c5f82c4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d7f1824009c1218dcfb4dd5c5f82c4c">&#9670;&#160;</a></span>rememberUnexpected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ImitatePass::rememberUnexpected </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Keep what the run named in <a class="el" href="#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re-encrypting one would let someone on its folder&#39;s list read it who cannot n...">unexpectedRecipients()</a>, with the bytes and readers it was named for: <a class="el" href="#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re-encrypt files in dir after the user agreed to it.">reencryptAlso()</a> takes the user's yes from there. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>The run's outcome. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02219">2219</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-122" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-122-summary" class="dynsummary">
+</div>
+<div id="dynsection-122-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a7d7f1824009c1218dcfb4dd5c5f82c4c_icgraph.svg" width="100%" height="580"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -4186,11 +4235,110 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p>Implements <a class="el" href="class_pass.html#a5aedb6df7aa57385eb19a78cdbd3e764">Pass</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00431">431</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-122" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-122-summary" class="dynsummary">
+<div id="dynsection-123" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-123-summary" class="dynsummary">
 </div>
-<div id="dynsection-122-content" class="dyncontent hidden">
+<div id="dynsection-123-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a181e512eff4b82f5078af432c369d4ee_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aed34b743092e5a488e1bd96749f76977" name="aed34b743092e5a488e1bd96749f76977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed34b743092e5a488e1bd96749f76977">&#9670;&#160;</a></span>reportFailedEntries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ImitatePass::reportFailedEntries </td>
+          <td>(</td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>failed</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tell the user which entries a run could not re-encrypt, the first few by name. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">failed</td><td>The entries that failed; nothing is shown when empty. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02115">2115</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-124" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-124-summary" class="dynsummary">
+</div>
+<div id="dynsection-124-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aed34b743092e5a488e1bd96749f76977_cgraph.svg" width="344" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-125" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-125-summary" class="dynsummary">
+</div>
+<div id="dynsection-125-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aed34b743092e5a488e1bd96749f76977_icgraph.svg" width="100%" height="580"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac6f0a80c749aedc8db9b7614c7ab57ee" name="ac6f0a80c749aedc8db9b7614c7ab57ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6f0a80c749aedc8db9b7614c7ab57ee">&#9670;&#160;</a></span>reportReencryptOutcome()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ImitatePass::reportReencryptOutcome </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>stillRead</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The status line for a run, and the push after it when one is due and nothing holds it. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>The run's outcome. </td></tr>
+    <tr><td class="paramname">stillRead</td><td>Whether a removed recipient still reads an entry in the run's folder (<a class="el" href="#a8db7c7afcbabbbb8eba52ca5b9a79d91" title="Bring the record of entries a removed recipient still reads up to date with a run,...">settleAutoPushHold()</a>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02170">2170</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-126" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-126-summary" class="dynsummary">
+</div>
+<div id="dynsection-126-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_ac6f0a80c749aedc8db9b7614c7ab57ee_cgraph.svg" width="100%" height="561"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-127" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-127-summary" class="dynsummary">
+</div>
+<div id="dynsection-127-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_ac6f0a80c749aedc8db9b7614c7ab57ee_icgraph.svg" width="100%" height="580"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -4237,17 +4385,17 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02260">2260</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-123" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-123-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02280">2280</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-128" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-128-summary" class="dynsummary">
 </div>
-<div id="dynsection-123-content" class="dyncontent hidden">
+<div id="dynsection-128-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a3362c8cb99993b5c1acf9fdefb2bf960_cgraph.svg" width="395" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-124" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-124-summary" class="dynsummary">
+<div id="dynsection-129" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-129-summary" class="dynsummary">
 </div>
-<div id="dynsection-124-content" class="dyncontent hidden">
+<div id="dynsection-129-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a3362c8cb99993b5c1acf9fdefb2bf960_icgraph.svg" width="100%" height="571"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4290,10 +4438,10 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00943">943</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-125" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-125-summary" class="dynsummary">
+<div id="dynsection-130" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-130-summary" class="dynsummary">
 </div>
-<div id="dynsection-125-content" class="dyncontent hidden">
+<div id="dynsection-130-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a436e4b1b82ae9f612a71142253e0a676_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4342,17 +4490,17 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Resolved destination path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02284">2284</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-126" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-126-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02304">2304</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-131" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-131-summary" class="dynsummary">
 </div>
-<div id="dynsection-126-content" class="dyncontent hidden">
+<div id="dynsection-131-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_adfd24194a7787a48b6eddbe8d31fc563_cgraph.svg" width="352" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-127" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-127-summary" class="dynsummary">
+<div id="dynsection-132" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-132-summary" class="dynsummary">
 </div>
-<div id="dynsection-127-content" class="dyncontent hidden">
+<div id="dynsection-132-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_adfd24194a7787a48b6eddbe8d31fc563_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4396,16 +4544,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>Whether nothing needs a human first. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00962">962</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-128" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-128-summary" class="dynsummary">
+<div id="dynsection-133" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-133-summary" class="dynsummary">
 </div>
-<div id="dynsection-128-content" class="dyncontent hidden">
+<div id="dynsection-133-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aa538098e4606fe394d5533c5365820ba_cgraph.svg" width="486" height="143"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-129" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-129-summary" class="dynsummary">
+<div id="dynsection-134" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-134-summary" class="dynsummary">
 </div>
-<div id="dynsection-129-content" class="dyncontent hidden">
+<div id="dynsection-134-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aa538098e4606fe394d5533c5365820ba_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4437,17 +4585,70 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p>Make the push <a class="el" href="#ae61b400e69fcc32c4a80b94fb52107b9" title="Push to remote. While a re-encryption runs the push is held (Users ▸ OK and a copy ask for it as soon...">GitPush()</a> deferred, once no run is in flight and no move is waiting; an automatic one only while the store is not held. </p>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00182">182</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-130" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-130-summary" class="dynsummary">
+<div id="dynsection-135" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-135-summary" class="dynsummary">
 </div>
-<div id="dynsection-130-content" class="dyncontent hidden">
+<div id="dynsection-135-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_ae8e3aad7da8b2e106c3d587f25296e3e_cgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-131" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-131-summary" class="dynsummary">
+<div id="dynsection-136" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-136-summary" class="dynsummary">
 </div>
-<div id="dynsection-131-content" class="dyncontent hidden">
+<div id="dynsection-136-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_ae8e3aad7da8b2e106c3d587f25296e3e_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8db7c7afcbabbbb8eba52ca5b9a79d91" name="a8db7c7afcbabbbb8eba52ca5b9a79d91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8db7c7afcbabbbb8eba52ca5b9a79d91">&#9670;&#160;</a></span>settleAutoPushHold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto ImitatePass::settleAutoPushHold </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_imitate_pass_1_1_reencrypt_result.html">ReencryptResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>agreedRun</em></span>&#160;) -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bring the record of entries a removed recipient still reads up to date with a run, and hold the automatic push for the run's folder when the change is not done there, or release it after a full, clean run. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>The run's outcome. </td></tr>
+    <tr><td class="paramname">agreedRun</td><td>Whether the run took only entries the user agreed to, which settles those, not the folder's other holds. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Whether an entry in the run's folder is still read by someone the change removed. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l02130">2130</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-137" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-137-summary" class="dynsummary">
+</div>
+<div id="dynsection-137-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a8db7c7afcbabbbb8eba52ca5b9a79d91_cgraph.svg" width="640" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-138" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-138-summary" class="dynsummary">
+</div>
+<div id="dynsection-138-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a8db7c7afcbabbbb8eba52ca5b9a79d91_icgraph.svg" width="100%" height="580"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -4508,16 +4709,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>false when signing or removing failed (the user was told). </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00701">701</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-132" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-132-summary" class="dynsummary">
+<div id="dynsection-139" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-139-summary" class="dynsummary">
 </div>
-<div id="dynsection-132-content" class="dyncontent hidden">
+<div id="dynsection-139-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a86a50ad28d84a9c08a43b1de2621bb55_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-133" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-133-summary" class="dynsummary">
+<div id="dynsection-140" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-140-summary" class="dynsummary">
 </div>
-<div id="dynsection-133-content" class="dyncontent hidden">
+<div id="dynsection-140-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a86a50ad28d84a9c08a43b1de2621bb55_icgraph.svg" width="390" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -4557,10 +4758,10 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p>Implements <a class="el" href="class_pass.html#a6520ffa669cd7934091934b24593d99c">Pass</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00217">217</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-134" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-134-summary" class="dynsummary">
+<div id="dynsection-141" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-141-summary" class="dynsummary">
 </div>
-<div id="dynsection-134-content" class="dyncontent hidden">
+<div id="dynsection-141-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_acfffcbf097c9d4615c01e064e335d65d_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4604,16 +4805,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>true on success, false on failure. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00613">613</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-135" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-135-summary" class="dynsummary">
+<div id="dynsection-142" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-142-summary" class="dynsummary">
 </div>
-<div id="dynsection-135-content" class="dyncontent hidden">
+<div id="dynsection-142-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a9055e77fb0300ace61fde6386b50705f_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-136" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-136-summary" class="dynsummary">
+<div id="dynsection-143" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-143-summary" class="dynsummary">
 </div>
-<div id="dynsection-136-content" class="dyncontent hidden">
+<div id="dynsection-143-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a9055e77fb0300ace61fde6386b50705f_icgraph.svg" width="631" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -4645,16 +4846,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p>Start the runs in m_movedToReencrypt, one at a time, while none is in flight; then send a deferred push once nothing is left. </p>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00199">199</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-137" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-137-summary" class="dynsummary">
+<div id="dynsection-144" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-144-summary" class="dynsummary">
 </div>
-<div id="dynsection-137-content" class="dyncontent hidden">
+<div id="dynsection-144-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aa7dcabfb22a244f77dd4e4d2e9906576_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-138" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-138-summary" class="dynsummary">
+<div id="dynsection-145" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-145-summary" class="dynsummary">
 </div>
-<div id="dynsection-138-content" class="dyncontent hidden">
+<div id="dynsection-145-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aa7dcabfb22a244f77dd4e4d2e9906576_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4685,10 +4886,10 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 
 <p>A <a class="el" href="#af331446d163c31f1fca714646c0f6244" title="Re-encrypt entire directory.">reencryptPath()</a> run is about to start its worker thread. </p>
 <p>The main window disables the interface and shows a progress dialog with a Cancel button on it. Always followed by <a class="el" href="#a9df2c7246a8686cf92c442c00dc55af7" title="A reencryptPath() run is over, whether it finished, failed, was cancelled or was refused; the main wi...">endReencryptPath()</a>. </p>
-<div id="dynsection-139" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-139-summary" class="dynsummary">
+<div id="dynsection-146" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-146-summary" class="dynsummary">
 </div>
-<div id="dynsection-139-content" class="dyncontent hidden">
+<div id="dynsection-146-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_aecffecc95bd1c0281849dbfe11231e36_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4726,16 +4927,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01593">1593</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-140" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-140-summary" class="dynsummary">
+<div id="dynsection-147" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-147-summary" class="dynsummary">
 </div>
-<div id="dynsection-140-content" class="dyncontent hidden">
+<div id="dynsection-147-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a44b84cc53695ae8e242ca182546234d4_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-141" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-141-summary" class="dynsummary">
+<div id="dynsection-148" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-148-summary" class="dynsummary">
 </div>
-<div id="dynsection-141-content" class="dyncontent hidden">
+<div id="dynsection-148-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a44b84cc53695ae8e242ca182546234d4_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4781,10 +4982,10 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <p>Reimplemented from <a class="el" href="class_pass.html#a5cb7bb449be8c12124b3c3be6d94e3a7">Pass</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00113">113</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-142" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-142-summary" class="dynsummary">
+<div id="dynsection-149" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-149-summary" class="dynsummary">
 </div>
-<div id="dynsection-142-content" class="dyncontent hidden">
+<div id="dynsection-149-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_ad2f55fd94626cc4a10b69e9dc76e1b32_cgraph.svg" width="100%" height="538"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4828,16 +5029,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>Path suitable for the given executable. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00108">108</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-143" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-143-summary" class="dynsummary">
+<div id="dynsection-150" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-150-summary" class="dynsummary">
 </div>
-<div id="dynsection-143-content" class="dyncontent hidden">
+<div id="dynsection-150-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a9e2ce295e8353748e93fcc7f4776a7b8_cgraph.svg" width="100%" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-144" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-144-summary" class="dynsummary">
+<div id="dynsection-151" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-151-summary" class="dynsummary">
 </div>
-<div id="dynsection-144-content" class="dyncontent hidden">
+<div id="dynsection-151-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a9e2ce295e8353748e93fcc7f4776a7b8_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4884,16 +5085,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
   </table>
   </dd>
 </dl>
-<div id="dynsection-145" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-145-summary" class="dynsummary">
+<div id="dynsection-152" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-152-summary" class="dynsummary">
 </div>
-<div id="dynsection-145-content" class="dyncontent hidden">
+<div id="dynsection-152-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a8d44f23cf427ac1e3183c857f09f260a_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-146" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-146-summary" class="dynsummary">
+<div id="dynsection-153" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-153-summary" class="dynsummary">
 </div>
-<div id="dynsection-146-content" class="dyncontent hidden">
+<div id="dynsection-153-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a8d44f23cf427ac1e3183c857f09f260a_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -4943,16 +5144,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>true on success, false when the file is unreadable or its signature is bad (reported through <a class="el" href="class_pass.html#adbe1f9ea5212ad3dc80b6c5d581f78c9" title="Something went wrong that the user has to be told about in a dialog, such as a refused path or a fail...">critical()</a>). </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01067">1067</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-147" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-147-summary" class="dynsummary">
+<div id="dynsection-154" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-154-summary" class="dynsummary">
 </div>
-<div id="dynsection-147-content" class="dyncontent hidden">
+<div id="dynsection-154-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a4b2388a7e250b886534e79c7ca131dbf_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-148" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-148-summary" class="dynsummary">
+<div id="dynsection-155" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-155-summary" class="dynsummary">
 </div>
-<div id="dynsection-148-content" class="dyncontent hidden">
+<div id="dynsection-155-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a4b2388a7e250b886534e79c7ca131dbf_icgraph.svg" width="100%" height="562"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -5002,16 +5203,16 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 <dl class="section return"><dt>Returns</dt><dd>true when the file was written; false after reporting through <a class="el" href="class_pass.html#adbe1f9ea5212ad3dc80b6c5d581f78c9" title="Something went wrong that the user has to be told about in a dialog, such as a refused path or a fail...">critical()</a>. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00566">566</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-<div id="dynsection-149" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-149-summary" class="dynsummary">
+<div id="dynsection-156" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-156-summary" class="dynsummary">
 </div>
-<div id="dynsection-149-content" class="dyncontent hidden">
+<div id="dynsection-156-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a4819b3c68c49968658849aa8535e1f40_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-150" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-150-summary" class="dynsummary">
+<div id="dynsection-157" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-157-summary" class="dynsummary">
 </div>
-<div id="dynsection-150-content" class="dyncontent hidden">
+<div id="dynsection-157-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_imitate_pass_a4819b3c68c49968658849aa8535e1f40_icgraph.svg" width="384" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -5164,7 +5365,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>What the last run named (<a class="el" href="#a8d44f23cf427ac1e3183c857f09f260a" title="A run left files alone: re-encrypting one would let someone on its folder&#39;s list read it who cannot n...">unexpectedRecipients()</a>), with what was shown; <a class="el" href="#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re-encrypt files in dir after the user agreed to it.">reencryptAlso()</a> takes the user's yes from here. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01007">1007</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01041">1041</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5266,7 +5467,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>Set by <a class="el" href="#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> for the run it starts and cleared by <a class="el" href="#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath().">finishReencrypt()</a>. Written only on the owning thread while no worker runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00943">943</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00977">977</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5342,7 +5543,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>The entries the user agreed to in <a class="el" href="#ab69e1c0e2f8eacdaf133b8fecd00fd29" title="Re-encrypt files in dir after the user agreed to it.">reencryptAlso()</a>, with what they were shown: the run takes only these, and each only while its bytes and its folder's keys are unchanged. Same lifetime as m_reencryptTrusted. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01004">1004</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01038">1038</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5495,7 +5696,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>Entries or folders the current run re-encrypts whatever they are encrypted to: what the user moved or copied there. Cleared by <a class="el" href="#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath().">finishReencrypt()</a>; written only on the owning thread while no worker runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00995">995</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01029">1029</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5520,7 +5721,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>Entries left alone that a recipient taken off their folder's list still reads, by whom: the automatic push for their folder waits until a run re-encrypts them, finds nobody removed reading them, or they are gone. Kept across runs; written only on the owning thread while no worker runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01013">1013</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l01047">1047</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5596,7 +5797,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>Set by <a class="el" href="#aa30ada0a871c60297f6bde37cec9df2e" title="Re-encrypt dir to the .gpg-id Init() wrote although its commit failed, without any Git step (they wou...">reencryptWithoutGit()</a> for the run it starts and cleared by <a class="el" href="#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath().">finishReencrypt()</a>: that run does no Git at all (no pull, backup commit, per-entry commit or push) and ends with <a class="el" href="#a3362c8cb99993b5c1acf9fdefb2bf960" title="Tell the user that the recipients of dir changed on disk but the change is not committed,...">reportUncommittedGpgId()</a>. Written only on the owning thread while no worker runs; the worker only reads it, through <a class="el" href="#af0e30ba675e011cd63447466afc04bed" title="gitConfigured(), unless the current run is one reencryptWithoutGit() started.">reencryptUsesGit()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00915">915</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00949">949</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>
@@ -5621,7 +5822,7 @@ true if no pull is needed, the pull succeeds, or a failed pull leaves no unmerge
 </div><div class="memdoc">
 <p>Set by <a class="el" href="#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> for the run it starts and cleared by <a class="el" href="#a172222519125f9e053e09a505743d15b" title="Report the outcome of a run and emit endReencryptPath().">finishReencrypt()</a>, or at once when that run is refused before it starts. After its pull the worker stops when the list no longer holds these bytes: a merge changed the recipients the user chose. Written only on the owning thread while no worker runs; the worker only reads it. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00929">929</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8h_source.html#l00963">963</a> of file <a class="el" href="imitatepass_8h_source.html">imitatepass.h</a>.</p>
 
 </div>
 </div>

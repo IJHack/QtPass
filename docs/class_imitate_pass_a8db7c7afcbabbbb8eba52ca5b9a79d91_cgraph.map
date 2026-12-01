@@ -1,0 +1,13 @@
+<map id="ImitatePass::settleAutoPushHold" name="ImitatePass::settleAutoPushHold">
+<area shape="rect" id="Node000001" title="Bring the record of entries a removed recipient still reads up to date with a run,..." alt="" coords="5,32,239,60"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a63823c10dde60d0694b377699169a5ca" title="Hold automatic pushes of the store that holds scope (autoPushHeld()): its re&#45;encryption did not finis..." alt="" coords="297,5,444,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="239,31,284,28,279,29,240,36"/>
+<area shape="rect" id="Node000005" href="$class_pass.html#a281b40eaf38860243a3ffaf73c2fd815" title="Release the holds a clean re&#45;encryption of folder covers: those for folder itself and everything unde..." alt="" coords="287,57,454,85"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="239,55,274,61,268,61,239,60"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#ab7bebb6dc42ed85ccdf7de9e7cdd528c" title="The folders (cleaned absolute paths) whose re&#45;encryption did not finish, for every store and both bac..." alt="" coords="502,5,634,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="444,17,489,19,484,19,445,22"/>
+<area shape="rect" id="Node000004" href="$class_pass.html#a2651a5f937fe963d78263f8e93458210" title="path as an absolute, cleaned path, relative ones taken from the current store." alt="" coords="506,57,630,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="426,31,500,53,495,53,426,36"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="426,54,495,38,500,37,427,59"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="454,69,493,71,488,71,454,74"/>
+</map>

@@ -1,0 +1,27 @@
+<map id="ImitatePass::reportReencryptOutcome" name="ImitatePass::reportReencryptOutcome">
+<area shape="rect" id="Node000001" title="The status line for a run, and the push after it when one is due and nothing holds it." alt="" coords="5,230,216,275"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#ac41904b0c2ba9f6bca6ef08b4bdb63e1" title="Whether automatic pushes of the current store are held because its last re&#45;encryption did not finish ..." alt="" coords="299,57,447,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,227,337,92,340,96,146,232"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#ae61b400e69fcc32c4a80b94fb52107b9" title="Push to remote. While a re&#45;encryption runs the push is held (Users ▸ OK and a copy ask for it as soon..." alt="" coords="295,188,450,216"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="216,230,285,218,281,220,217,235"/>
+<area shape="rect" id="Node000009" href="$class_pass.html#a3a8bd6ab55ed8b2338955f01573bc2fb" title="Progress or a non&#45;fatal problem worth a line in the status bar (&quot;Creating backup commit&quot;,..." alt="" coords="790,212,915,240"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="216,256,448,262,585,259,722,250,776,244,781,243,723,255,586,265,448,267,216,262"/>
+<area shape="rect" id="Node000011" href="$class_imitate_pass.html#af0e30ba675e011cd63447466afc04bed" title="gitConfigured(), unless the current run is one reencryptWithoutGit() started." alt="" coords="264,315,482,342"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="190,273,310,309,305,311,190,278"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#ab7bebb6dc42ed85ccdf7de9e7cdd528c" title="The folders (cleaned absolute paths) whose re&#45;encryption did not finish, for every store and both bac..." alt="" coords="560,5,692,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,54,547,35,542,37,445,59"/>
+<area shape="rect" id="Node000004" href="$class_pass.html#a2651a5f937fe963d78263f8e93458210" title="path as an absolute, cleaned path, relative ones taken from the current store." alt="" coords="564,57,688,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="447,69,551,70,546,72,448,74"/>
+<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a6f9682c6103b112a9aa844df7ef6a273" title="Execute git command." alt="" coords="538,109,714,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="415,185,529,147,560,141,555,142,531,152,417,190"/>
+<area shape="rect" id="Node000008" href="$class_imitate_pass.html#a667dcc58337f142307a3f98aaaed8219" title="gitConfigured() plus a status message when git is enabled but no executable is configured." alt="" coords="544,161,708,189"/>
+<area shape="poly" id="edge8_Node000005_Node000008" title=" " alt="" coords="451,191,532,185,527,186,452,196"/>
+<area shape="rect" id="Node000010" href="$class_pass.html#a507057c5ae685ca61469c4dae27fd2e6" title="Whether the GitPush() running now is an automatic one." alt="" coords="542,213,710,241"/>
+<area shape="poly" id="edge10_Node000005_Node000010" title=" " alt="" coords="451,207,530,217,524,218,451,212"/>
+<area shape="rect" id="Node000007" href="$class_pass.html#a66f59138ffe856fd421410d9af9ddc62" title="Execute external wrapper command." alt="" coords="770,109,935,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="714,121,757,123,752,124,714,126"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="814,108,807,100,812,91,828,85,853,83,879,85,895,94,890,94,878,90,852,88,829,90,816,95,813,100,819,110"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="691,187,777,208,772,209,691,192"/>
+<area shape="rect" id="Node000012" href="$class_imitate_pass.html#af1e911c908f7848aa229190053cf6e87" title="Git is enabled and an executable is configured." alt="" coords="530,315,722,342"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="483,326,517,328,512,329,483,331"/>
+</map>
