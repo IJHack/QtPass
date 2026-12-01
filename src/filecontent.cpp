@@ -258,6 +258,55 @@ auto moreLinesNotShown(qsizetype count) -> QString {
                                      "… %n more line(s) not shown", nullptr, n);
 }
 
+/**
+ * @brief The lines of an entry that are no field, as kept and as shown.
+ */
+struct RemainingText {
+  QString data;            ///< Every line, joined with "\n".
+  QString display;         ///< The lines shown, cut at the display cap.
+  qsizetype lines = 0;     ///< How many lines data holds.
+  qsizetype displayed = 0; ///< How many lines display holds.
+  qsizetype notShown = 0;  ///< Shown lines left out past the cap.
+
+  /**
+   * @brief Adds @p line to the text, and to the screen when @p shown.
+   * @param line The line, without its line break.
+   * @param shown Whether the line may be on the screen.
+   */
+  void add(const QString &line, bool shown) {
+    // Joined with "\n" as they go, as split() and join() did.
+    if (lines > 0) {
+      data += QLatin1Char('\n');
+    }
+    data += line;
+    ++lines;
+    if (!shown) {
+      return;
+    }
+    if (displayed == FileContent::kMaxDisplayLines) {
+      ++notShown;
+      return;
+    }
+    if (displayed > 0) {
+      display += QLatin1Char('\n');
+    }
+    display += line;
+    ++displayed;
+  }
+
+  /**
+   * @brief The text for the screen.
+   * @return display, with a "more lines" line when the cap left some
+   *         out.
+   */
+  [[nodiscard]] auto forDisplay() const -> QString {
+    if (notShown > 0) {
+      return display + QLatin1Char('\n') + moreLinesNotShown(notShown);
+    }
+    return display;
+  }
+};
+
 } // namespace
 
 auto FileContent::parse(const QString &fileContent,
@@ -274,11 +323,7 @@ auto FileContent::parse(const QString &fileContent,
     password = passwordLine(*it);
     ++it;
   }
-  QString remainingData;
-  QString remainingDataDisplay;
-  qsizetype remainingLines = 0;
-  qsizetype displayedLines = 0;
-  qsizetype notShown = 0;
+  RemainingText remaining;
   // Past kMaxNamedFields a line is still offered to takeNamedValue(), into
   // this throwaway list, for what it notes about OTP: the line stays text.
   NamedValues pastTheCap;
@@ -318,38 +363,19 @@ auto FileContent::parse(const QString &fileContent,
         pastTheCap.clear();
       }
     }
-    // Joined with "\n" as they go, as split() and join() did.
-    if (remainingLines > 0) {
-      remainingData += QLatin1Char('\n');
-    }
-    remainingData += line;
-    ++remainingLines;
+    remaining.add(line, !isLineHidden(line) && !secretPastTheCap);
     // A bare otpauth:// line, the convention the pass-otp extension uses,
     // or the split form older versions saved.
     if (const QString uri = bareOtpUriOf(line); !uri.isEmpty()) {
       otp.bareLine.offer(uri);
     }
-    if (!isLineHidden(line) && !secretPastTheCap) {
-      if (displayedLines == kMaxDisplayLines) {
-        ++notShown;
-        continue;
-      }
-      if (displayedLines > 0) {
-        remainingDataDisplay += QLatin1Char('\n');
-      }
-      remainingDataDisplay += line;
-      ++displayedLines;
-    }
-  }
-  if (notShown > 0) {
-    remainingDataDisplay += QLatin1Char('\n') + moreLinesNotShown(notShown);
   }
   // The OTP value stays in namedValues/remainingData: the edit dialog reads it
   // from there and PasswordDialog::getPassword() drops empty fields, so
   // stripping it here would delete the secret on the next save. Suppression
   // happens in getRemainingDataForDisplay() and PasswordDisplayPanel.
-  return {password,   namedValues,   remainingData, remainingDataDisplay,
-          otp.pick(), remainingLines};
+  return {password,   namedValues,    remaining.data, remaining.forDisplay(),
+          otp.pick(), remaining.lines};
 }
 
 auto FileContent::isOtpFieldName(const QString &name) -> bool {

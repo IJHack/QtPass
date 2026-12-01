@@ -790,6 +790,16 @@ private:
    */
   auto placeEncryptedFile(const QString &output, const QString &file,
                           bool overwrite, QString *error) -> bool;
+  /**
+   * @brief Finish the oldest pending insert after its gpg step: place the
+   * ciphertext with placeEncryptedFile(), unless gpg failed or a Git
+   * operation stopped half-way meanwhile. Sets m_insertPlaced.
+   * @param exitCode The gpg step's exit code.
+   * @param error Receives why the entry was not placed, if so.
+   * @return @p exitCode when gpg failed, 1 when the entry was not placed,
+   * else 0.
+   */
+  auto placePendingInsert(int exitCode, QString *error) -> int;
 
   /**
    * @brief Outcome of one reencryptPath() run; filled on the worker thread and
