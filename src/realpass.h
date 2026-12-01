@@ -377,6 +377,18 @@ class RealPass : public Pass {
   auto refuseIgnoredThatMoves(const QString &src, const QString &dest) -> bool;
 
   /**
+   * @brief Those of @p moving that a `.gitignore` inside the folder
+   * @p from ignores, by `git check-ignore -v`: the rule moves with them.
+   * @param repository Where the files lie now, as repositoryOf() gives it.
+   * @param from The folder, relative to that repository.
+   * @param moving Its ignored files, relative to that repository.
+   * @return The files a rule within @p from ignores; none when git could
+   *         not say.
+   */
+  auto ignoredByRulesWithin(const QString &repository, const QString &from,
+                            const QStringList &moving) -> QStringList;
+
+  /**
    * @brief `git check-ignore --stdin -z` on @p paths through `pass git`.
    * @param repository Where to ask, as repositoryOf() gives it.
    * @param paths Paths relative to that repository.
