@@ -6,6 +6,8 @@ TEMPLATE = app
 
 # Shared test helpers (header-only)
 HEADERS += $$PWD/testsettings.h
+# The application's icons, registered before main(): see the file.
+SOURCES += $$PWD/testresources.cpp
 
 # Every suite links the static library built in src/ and finds its headers
 # there. The library already contains the moc output for its own classes, so
