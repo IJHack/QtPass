@@ -239,8 +239,9 @@ auto passCeilingFor(const QString &store, const QString &start) -> QString {
   // ceiling: "/repo/:vault/.." holds "/repo/".
   QString ceiling;
   bool afterEmpty = false;
-  for (const QString &piece :
-       (store + QStringLiteral("/..")).split(QLatin1Char(':'))) {
+  const QStringList pieces =
+      (store + QStringLiteral("/..")).split(QLatin1Char(':'));
+  for (const QString &piece : pieces) {
     if (piece.isEmpty()) {
       afterEmpty = true;
       continue;

@@ -90,8 +90,9 @@ auto SettingsSerializer::load(QSettings &qs) -> AppSettings {
   // Saved, it is what the user left, an empty list included.
   if (qs.contains(SettingsConstants::secretFieldNames)) {
     s.secretFieldNames.clear();
-    for (const QString &name :
-         qs.value(SettingsConstants::secretFieldNames).toStringList()) {
+    const QStringList names =
+        qs.value(SettingsConstants::secretFieldNames).toStringList();
+    for (const QString &name : names) {
       if (!name.trimmed().isEmpty()) {
         s.secretFieldNames << name.trimmed();
       }

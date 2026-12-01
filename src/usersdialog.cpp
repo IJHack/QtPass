@@ -96,7 +96,7 @@ auto UsersDialog::loadGpgKeys() -> bool {
 void UsersDialog::markSecretKeys(QList<UserInfo> &users) {
   QList<UserInfo> secret_keys = m_pass->listKeys("", true);
   QSet<QString> secretKeyIds;
-  for (const UserInfo &sec : secret_keys) {
+  for (const UserInfo &sec : std::as_const(secret_keys)) {
     secretKeyIds.insert(sec.key_id);
   }
   for (auto &user : users) {

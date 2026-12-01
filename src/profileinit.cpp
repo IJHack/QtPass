@@ -57,8 +57,8 @@ auto gitEnvironment(const QString &dir, const AppSettings &s)
   // repository, so a pushed bare-repository layout there would be read.
   Util::requireExplicitBareRepository(env);
   if (!s.gitUseParentRepository) {
-    for (const auto &[name, value] :
-         Util::gitStoreVariables(dir, s.gitExecutable)) {
+    const auto variables = Util::gitStoreVariables(dir, s.gitExecutable);
+    for (const auto &[name, value] : variables) {
       env.insert(name, value);
     }
   }

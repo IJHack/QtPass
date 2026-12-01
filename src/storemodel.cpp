@@ -116,8 +116,8 @@ auto StoreModel::wordsFilter(const QString &query) -> QRegularExpression {
   // Regular expressions belong to the content search; here a typed "[" or
   // "(" must not switch filtering off, so each word is escaped.
   QString pattern;
-  for (const QString &word :
-       query.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+  const QStringList words = query.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+  for (const QString &word : words) {
     pattern += QStringLiteral("(?>.*?") + QRegularExpression::escape(word) +
                QLatin1Char(')');
   }
