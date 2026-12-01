@@ -232,6 +232,9 @@ jobs:
       # step reports success with nothing uploaded.
       - name: A Python with a wheel of the Codecov parser
         if: steps.need_build.outputs.run_build == 'true' && !cancelled()
+        # Informational, as the upload is: a Python that cannot be installed
+        # must not fail a job whose tests passed, nor skip the steps below.
+        continue-on-error: true
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
