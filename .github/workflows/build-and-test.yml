@@ -190,7 +190,12 @@ jobs:
 
       - name: make
         if: steps.need_build.outputs.run_build == 'true'
-        run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }}
+        # On every core of the runner. nmake has no -j: there MSVC compiles
+        # the sources of one batch rule in parallel (CL=/MP adds the option
+        # to every cl call).
+        env:
+          CL: ${{ runner.os == 'Windows' && '/MP' || '' }}
+        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)"' || 'make -j"$(nproc)"' }}
 
       - name: make check
         if: steps.need_build.outputs.run_build == 'true'
