@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 21:33:24</td>
+            <td class="headerValue">2026-12-01 22:17:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -89,7 +89,7 @@
 <span id="L16"><span class="lineNum">      16</span>              :  *</span>
 <span id="L17"><span class="lineNum">      17</span>              :  * The button is icon-only (theme icon `qrcode`) and carries the text of the</span>
 <span id="L18"><span class="lineNum">      18</span>              :  * field it sits next to. It does not render the QR code itself: on activation</span>
-<span id="L19"><span class="lineNum">      19</span>              :  * it re-emits `clicked(const QString&amp;)` with the stored text. The owning</span>
+<span id="L19"><span class="lineNum">      19</span>              :  * it emits `textClicked(const QString&amp;)` with the stored text. The owning</span>
 <span id="L20"><span class="lineNum">      20</span>              :  * PasswordDisplayPanel passes that on, and QtPass::showTextAsQRCode() opens</span>
 <span id="L21"><span class="lineNum">      21</span>              :  * the QR dialog.</span>
 <span id="L22"><span class="lineNum">      22</span>              :  */</span>
@@ -120,26 +120,27 @@
 <span id="L47"><span class="lineNum">      47</span>              : signals:</span>
 <span id="L48"><span class="lineNum">      48</span>              :   /**</span>
 <span id="L49"><span class="lineNum">      49</span>              :    * @brief Emitted when the button is activated with the current text payload.</span>
-<span id="L50"><span class="lineNum">      50</span>              :    * @param text The stored text.</span>
-<span id="L51"><span class="lineNum">      51</span>              :    */</span>
-<span id="L52"><span class="lineNum">      52</span>              :   void clicked(const QString &amp;text);</span>
-<span id="L53"><span class="lineNum">      53</span>              : </span>
-<span id="L54"><span class="lineNum">      54</span>              : private:</span>
-<span id="L55"><span class="lineNum">      55</span>              :   /**</span>
-<span id="L56"><span class="lineNum">      56</span>              :    * @brief Connected to `QPushButton::clicked(bool)`; re-emits the overload</span>
-<span id="L57"><span class="lineNum">      57</span>              :    * carrying the stored text so receivers do not need to look it up.</span>
-<span id="L58"><span class="lineNum">      58</span>              :    * @param checked Unused; the button is not checkable.</span>
-<span id="L59"><span class="lineNum">      59</span>              :    */</span>
-<span id="L60"><span class="lineNum">      60</span>              :   void buttonClicked(bool checked);</span>
-<span id="L61"><span class="lineNum">      61</span>              : </span>
-<span id="L62"><span class="lineNum">      62</span>              : private:</span>
-<span id="L63"><span class="lineNum">      63</span>              :   /** @brief Text to be rendered as a QR code; set by the owning panel. */</span>
-<span id="L64"><span class="lineNum">      64</span>              :   QString textToCopy;</span>
-<span id="L65"><span class="lineNum">      65</span>              :   /** @brief The `qrcode` icon shown on the button. */</span>
-<span id="L66"><span class="lineNum">      66</span>              :   QIcon iconEdit;</span>
-<span id="L67"><span class="lineNum">      67</span>              : };</span>
-<span id="L68"><span class="lineNum">      68</span>              : </span>
-<span id="L69"><span class="lineNum">      69</span>              : #endif // SRC_QPUSHBUTTONASQRCODE_H_</span>
+<span id="L50"><span class="lineNum">      50</span>              :    * Not named clicked(): that would hide QAbstractButton::clicked(bool).</span>
+<span id="L51"><span class="lineNum">      51</span>              :    * @param text The stored text.</span>
+<span id="L52"><span class="lineNum">      52</span>              :    */</span>
+<span id="L53"><span class="lineNum">      53</span>              :   void textClicked(const QString &amp;text);</span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span>              : private:</span>
+<span id="L56"><span class="lineNum">      56</span>              :   /**</span>
+<span id="L57"><span class="lineNum">      57</span>              :    * @brief Connected to `QPushButton::clicked(bool)`; emits textClicked()</span>
+<span id="L58"><span class="lineNum">      58</span>              :    * with the stored text so receivers do not need to look it up.</span>
+<span id="L59"><span class="lineNum">      59</span>              :    * @param checked Unused; the button is not checkable.</span>
+<span id="L60"><span class="lineNum">      60</span>              :    */</span>
+<span id="L61"><span class="lineNum">      61</span>              :   void buttonClicked(bool checked);</span>
+<span id="L62"><span class="lineNum">      62</span>              : </span>
+<span id="L63"><span class="lineNum">      63</span>              : private:</span>
+<span id="L64"><span class="lineNum">      64</span>              :   /** @brief Text to be rendered as a QR code; set by the owning panel. */</span>
+<span id="L65"><span class="lineNum">      65</span>              :   QString textToCopy;</span>
+<span id="L66"><span class="lineNum">      66</span>              :   /** @brief The `qrcode` icon shown on the button. */</span>
+<span id="L67"><span class="lineNum">      67</span>              :   QIcon iconEdit;</span>
+<span id="L68"><span class="lineNum">      68</span>              : };</span>
+<span id="L69"><span class="lineNum">      69</span>              : </span>
+<span id="L70"><span class="lineNum">      70</span>              : #endif // SRC_QPUSHBUTTONASQRCODE_H_</span>
         </pre>
               </td>
             </tr>

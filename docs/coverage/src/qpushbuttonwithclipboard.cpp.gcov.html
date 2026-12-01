@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 21:33:24</td>
+            <td class="headerValue">2026-12-01 22:17:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">80.0&nbsp;%</td>
@@ -108,7 +108,7 @@
 <span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">           4 : void QPushButtonWithClipboard::buttonClicked(bool /*unused*/) {</span></span>
 <span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">           4 :   setIcon(iconEditPushed);</span></span>
 <span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">           4 :   QTimer::singleShot(500, this, &amp;QPushButtonWithClipboard::changeIconDefault);</span></span>
-<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">           4 :   emit clicked(textToCopy);</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">           4 :   emit textClicked(textToCopy);</span></span>
 <span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">           4 : }</span></span>
 <span id="L40"><span class="lineNum">      40</span>              : </span>
 <span id="L41"><span class="lineNum">      41</span> <span class="tlaUNC">           0 : void QPushButtonWithClipboard::changeIconDefault() { setIcon(iconEdit); }</span></span>

@@ -11,20 +11,20 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Connected to QPushButton::clicked(bool); re&#45;emits the overload carrying the stored text so receivers ...">
-<polygon fill="#999999" stroke="#666666" points="1967,-93.12 1837,-93.12 1837,-59.62 1967,-59.62 1967,-93.12"/>
-<text xml:space="preserve" text-anchor="start" x="1845" y="-79.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
-<text xml:space="preserve" text-anchor="middle" x="1902" y="-66.88" font-family="Helvetica,sans-Serif" font-size="10.00">::buttonClicked</text>
+<g id="a_Node000001"><a xlink:title="Connected to QPushButton::clicked(bool); emits textClicked() with the stored text so receivers do not...">
+<polygon fill="#999999" stroke="#666666" points="1967,-41.12 1837,-41.12 1837,-7.62 1967,-7.62 1967,-41.12"/>
+<text xml:space="preserve" text-anchor="start" x="1845" y="-27.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
+<text xml:space="preserve" text-anchor="middle" x="1902" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">::buttonClicked</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="class_q_push_button_as_q_r_code.html#a63baaf712643365fe4ebf1a9084fceb8" target="_top" xlink:title="Emitted when the button is activated with the current text payload.">
-<polygon fill="white" stroke="#666666" points="1798,-93.12 1668,-93.12 1668,-59.62 1798,-59.62 1798,-93.12"/>
-<text xml:space="preserve" text-anchor="start" x="1676" y="-79.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
-<text xml:space="preserve" text-anchor="middle" x="1733" y="-66.88" font-family="Helvetica,sans-Serif" font-size="10.00">::clicked</text>
+<g id="a_Node000002"><a xlink:href="class_q_push_button_as_q_r_code.html#a8b9e33d9c6a605b6071267d0f5bd3c00" target="_top" xlink:title="Construct a QPushButtonAsQRCode with an optional initial text.">
+<polygon fill="white" stroke="#666666" points="1801,-93.12 1665,-93.12 1665,-59.62 1801,-59.62 1801,-93.12"/>
+<text xml:space="preserve" text-anchor="start" x="1673" y="-79.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
+<text xml:space="preserve" text-anchor="middle" x="1733" y="-66.88" font-family="Helvetica,sans-Serif" font-size="10.00">::QPushButtonAsQRCode</text>
 </a>
 </g>
 </g>
@@ -32,36 +32,27 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1825.56,-69.65C1816.51,-69.59 1807.34,-69.63 1798.47,-69.78"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1825.36,-73.15 1835.4,-69.77 1825.44,-66.15 1825.36,-73.15"/>
+<path fill="none" stroke="#63b8ff" d="M1835.02,-44.92C1819.91,-49.63 1803.99,-54.58 1789.37,-59.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1835.9,-48.31 1844.41,-42 1833.82,-41.63 1835.9,-48.31"/>
 </a>
 </g>
 </g>
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="class_q_push_button_as_q_r_code.html#a8b9e33d9c6a605b6071267d0f5bd3c00" target="_top" xlink:title="Construct a QPushButtonAsQRCode with an optional initial text.">
-<polygon fill="white" stroke="#666666" points="1801,-41.12 1665,-41.12 1665,-7.62 1801,-7.62 1801,-41.12"/>
-<text xml:space="preserve" text-anchor="start" x="1673" y="-27.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
-<text xml:space="preserve" text-anchor="middle" x="1733" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">::QPushButtonAsQRCode</text>
+<g id="a_Node000016"><a xlink:href="class_q_push_button_as_q_r_code.html#afaa814e1dfddbed237bd6429f174bf4e" target="_top" xlink:title="Emitted when the button is activated with the current text payload. Not named clicked(): that would h...">
+<polygon fill="white" stroke="#666666" points="1798,-41.12 1668,-41.12 1668,-7.62 1798,-7.62 1798,-41.12"/>
+<text xml:space="preserve" text-anchor="start" x="1676" y="-27.62" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonAsQRCode</text>
+<text xml:space="preserve" text-anchor="middle" x="1733" y="-14.88" font-family="Helvetica,sans-Serif" font-size="10.00">::textClicked</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node16 -->
-<g id="edge24_Node000001_Node000016" class="edge">
+<g id="edge23_Node000001_Node000016" class="edge">
 <title>Node1&#45;&gt;Node16</title>
-<g id="a_edge24_Node000001_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1835.02,-55.83C1819.91,-51.12 1803.99,-46.17 1789.37,-41.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1833.82,-59.12 1844.41,-58.75 1835.9,-52.44 1833.82,-59.12"/>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node1 -->
-<g id="edge23_Node000002_Node000001" class="edge">
-<title>Node2&#45;&gt;Node1</title>
-<g id="a_edge23_Node000002_Node000001"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1809.83,-83.1C1818.88,-83.16 1828.05,-83.11 1836.91,-82.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1810.02,-79.6 1799.98,-82.98 1809.94,-86.6 1810.02,-79.6"/>
+<g id="a_edge23_Node000001_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1825.56,-17.65C1816.51,-17.59 1807.34,-17.63 1798.47,-17.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1825.36,-21.15 1835.4,-17.77 1825.44,-14.15 1825.36,-21.15"/>
 </a>
 </g>
 </g>
@@ -79,8 +70,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1656.17,-64.38C1647.15,-62.95 1638.03,-61.51 1629.25,-60.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1655.59,-67.83 1666.01,-65.94 1656.68,-60.92 1655.59,-67.83"/>
+<path fill="none" stroke="#63b8ff" d="M1653.33,-63.93C1645.26,-62.65 1637.15,-61.37 1629.3,-60.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1652.75,-67.38 1663.17,-65.49 1653.84,-60.47 1652.75,-67.38"/>
 </a>
 </g>
 </g>
@@ -377,12 +368,21 @@
 </a>
 </g>
 </g>
+<!-- Node16&#45;&gt;Node1 -->
+<g id="edge25_Node000016_Node000001" class="edge">
+<title>Node16&#45;&gt;Node1</title>
+<g id="a_edge25_Node000016_Node000001"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1809.83,-31.1C1818.88,-31.16 1828.05,-31.11 1836.91,-30.96"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1810.02,-27.6 1799.98,-30.98 1809.94,-34.6 1810.02,-27.6"/>
+</a>
+</g>
+</g>
 <!-- Node16&#45;&gt;Node3 -->
-<g id="edge25_Node000016_Node000003" class="edge">
+<g id="edge24_Node000016_Node000003" class="edge">
 <title>Node16&#45;&gt;Node3</title>
-<g id="a_edge25_Node000016_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.33,-36.82C1645.26,-38.1 1637.15,-39.38 1629.3,-40.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1653.84,-40.28 1663.17,-35.26 1652.75,-33.37 1653.84,-40.28"/>
+<g id="a_edge24_Node000016_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1656.17,-36.37C1647.15,-37.8 1638.03,-39.24 1629.25,-40.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1656.68,-39.83 1666.01,-34.81 1655.59,-32.92 1656.68,-39.83"/>
 </a>
 </g>
 </g>

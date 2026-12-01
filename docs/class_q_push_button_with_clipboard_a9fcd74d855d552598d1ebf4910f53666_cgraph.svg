@@ -63,7 +63,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02" target="_top" xlink:title="Connected to QPushButton::clicked(bool); shows the pushed icon, arms the revert timer and re&#45;emits cl...">
+<g id="a_Node000002"><a xlink:href="class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02" target="_top" xlink:title="Connected to QPushButton::clicked(bool); shows the pushed icon, arms the revert timer and emits textC...">
 <polygon fill="white" stroke="#666666" points="338,-33.5 190,-33.5 190,0 338,0 338,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="198" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonWithClipboard</text>
 <text xml:space="preserve" text-anchor="middle" x="264" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::buttonClicked</text>
@@ -101,10 +101,10 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="class_q_push_button_with_clipboard.html#a14c2e48aa665e500839ef2a3222e995a" target="_top" xlink:title="Emitted when the button is activated with the stored text.">
+<g id="a_Node000004"><a xlink:href="class_q_push_button_with_clipboard.html#a36575126825cc6701023c0a9443ec579" target="_top" xlink:title="Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbst...">
 <polygon fill="white" stroke="#666666" points="522,-33.5 374,-33.5 374,0 522,0 522,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="382" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonWithClipboard</text>
-<text xml:space="preserve" text-anchor="middle" x="448" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::clicked</text>
+<text xml:space="preserve" text-anchor="middle" x="448" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::textClicked</text>
 </a>
 </g>
 </g>

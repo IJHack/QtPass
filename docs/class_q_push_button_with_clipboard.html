@@ -138,8 +138,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_q_push_b
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
-<tr class="memitem:a14c2e48aa665e500839ef2a3222e995a" id="r_a14c2e48aa665e500839ef2a3222e995a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a14c2e48aa665e500839ef2a3222e995a">clicked</a> (const QString &amp;text)</td></tr>
-<tr class="memdesc:a14c2e48aa665e500839ef2a3222e995a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted when the button is activated with the stored text.  <br /></td></tr>
+<tr class="memitem:a36575126825cc6701023c0a9443ec579" id="r_a36575126825cc6701023c0a9443ec579"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a36575126825cc6701023c0a9443ec579">textClicked</a> (const QString &amp;text)</td></tr>
+<tr class="memdesc:a36575126825cc6701023c0a9443ec579"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbstractButton::clicked(bool).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -155,7 +155,7 @@ Private Slots</h2></td></tr>
 <tr class="memitem:a54c897f5d3d52aafb69bf34f64c2d037" id="r_a54c897f5d3d52aafb69bf34f64c2d037"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a54c897f5d3d52aafb69bf34f64c2d037">changeIconDefault</a> ()</td></tr>
 <tr class="memdesc:a54c897f5d3d52aafb69bf34f64c2d037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restores the default copy icon; fired by a single-shot timer 500 ms after a click.  <br /></td></tr>
 <tr class="memitem:a602f1fd427f6dc9d823bae27f0f50a02" id="r_a602f1fd427f6dc9d823bae27f0f50a02"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a602f1fd427f6dc9d823bae27f0f50a02">buttonClicked</a> (bool checked)</td></tr>
-<tr class="memdesc:a602f1fd427f6dc9d823bae27f0f50a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connected to <span class="tt">QPushButton::clicked(bool)</span>; shows the pushed icon, arms the revert timer and re-emits <span class="tt"><a class="el" href="#a14c2e48aa665e500839ef2a3222e995a" title="Emitted when the button is activated with the stored text.">clicked</a></span> with the stored text.  <br /></td></tr>
+<tr class="memdesc:a602f1fd427f6dc9d823bae27f0f50a02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connected to <span class="tt">QPushButton::clicked(bool)</span>; shows the pushed icon, arms the revert timer and emits <a class="el" href="#a36575126825cc6701023c0a9443ec579" title="Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbst...">textClicked()</a> with the stored text.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -168,7 +168,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>QPushButton that stores a text payload and emits it when activated. </p>
-<p>The button does not touch the clipboard itself. On activation it briefly swaps to a "done" icon (reverted after 500 ms) and re-emits <span class="tt"><a class="el" href="#a14c2e48aa665e500839ef2a3222e995a" title="Emitted when the button is activated with the stored text.">clicked</a>(const QString&amp;)</span> with the stored text; the receiver (normally <span class="tt"><a class="el" href="class_clipboard_manager.html" title="Puts secrets on the system clipboard and takes them off again.">ClipboardManager</a></span> via <span class="tt"><a class="el" href="class_password_display_panel.html" title="Renders decrypted password-file fields into MainWindow&#39;s grid.">PasswordDisplayPanel</a></span>) performs the copy and the autoclear bookkeeping. </p>
+<p>The button does not touch the clipboard itself. On activation it briefly swaps to a "done" icon (reverted after 500 ms) and re-emits <span class="tt"><a class="el" href="#a36575126825cc6701023c0a9443ec579" title="Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbst...">textClicked</a>(const QString&amp;)</span> with the stored text; the receiver (normally <span class="tt"><a class="el" href="class_clipboard_manager.html" title="Puts secrets on the system clipboard and takes them off again.">ClipboardManager</a></span> via <span class="tt"><a class="el" href="class_password_display_panel.html" title="Renders decrypted password-file fields into MainWindow&#39;s grid.">PasswordDisplayPanel</a></span>) performs the copy and the autoclear bookkeeping. </p>
 
 <p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00025">25</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -248,7 +248,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Connected to <span class="tt">QPushButton::clicked(bool)</span>; shows the pushed icon, arms the revert timer and re-emits <span class="tt"><a class="el" href="#a14c2e48aa665e500839ef2a3222e995a" title="Emitted when the button is activated with the stored text.">clicked</a></span> with the stored text. </p>
+<p>Connected to <span class="tt">QPushButton::clicked(bool)</span>; shows the pushed icon, arms the revert timer and emits <a class="el" href="#a36575126825cc6701023c0a9443ec579" title="Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbst...">textClicked()</a> with the stored text. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">checked</td><td>Unused; the button is not checkable. </td></tr>
@@ -307,51 +307,6 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a14c2e48aa665e500839ef2a3222e995a" name="a14c2e48aa665e500839ef2a3222e995a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a14c2e48aa665e500839ef2a3222e995a">&#9670;&#160;</a></span>clicked</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void QPushButtonWithClipboard::clicked </td>
-          <td>(</td>
-          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Emitted when the button is activated with the stored text. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">text</td><td>The stored text associated with this button. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
-</div>
-<div id="dynsection-7-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a14c2e48aa665e500839ef2a3222e995a_cgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
-</div>
-<div id="dynsection-8-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a14c2e48aa665e500839ef2a3222e995a_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
 <a id="ab3e53e28b6caaa7276eec98432020cff" name="ab3e53e28b6caaa7276eec98432020cff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab3e53e28b6caaa7276eec98432020cff">&#9670;&#160;</a></span>getTextToCopy()</h2>
 
@@ -406,11 +361,56 @@ Private Attributes</h2></td></tr>
 </dl>
 
 <p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8cpp_source.html#l00031">31</a> of file <a class="el" href="qpushbuttonwithclipboard_8cpp_source.html">qpushbuttonwithclipboard.cpp</a>.</p>
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
+</div>
+<div id="dynsection-7-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a37c9946fb4910d41ab047c2a2b1a2ca8_icgraph.svg" width="100%" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a36575126825cc6701023c0a9443ec579" name="a36575126825cc6701023c0a9443ec579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36575126825cc6701023c0a9443ec579">&#9670;&#160;</a></span>textClicked</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void QPushButtonWithClipboard::textClicked </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbstractButton::clicked(bool). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The stored text associated with this button. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
+</div>
+<div id="dynsection-8-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a36575126825cc6701023c0a9443ec579_cgraph.svg" width="100%" height="365"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
 <div id="dynsection-9-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a37c9946fb4910d41ab047c2a2b1a2ca8_icgraph.svg" width="100%" height="443"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_q_push_button_with_clipboard_a36575126825cc6701023c0a9443ec579_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -438,7 +438,7 @@ Private Attributes</h2></td></tr>
 
 <p><span class="tt">edit-copy</span> icon shown at rest. </p>
 
-<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00072">72</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00073">73</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
 
 </div>
 </div>
@@ -464,7 +464,7 @@ Private Attributes</h2></td></tr>
 
 <p><span class="tt">document-new</span> icon flashed for 500 ms after a click. </p>
 
-<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00074">74</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00075">75</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
 
 </div>
 </div>
@@ -490,7 +490,7 @@ Private Attributes</h2></td></tr>
 
 <p>Text handed to receivers on click; set by the owning panel. </p>
 
-<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00070">70</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="qpushbuttonwithclipboard_8h_source.html#l00071">71</a> of file <a class="el" href="qpushbuttonwithclipboard_8h_source.html">qpushbuttonwithclipboard.h</a>.</p>
 
 </div>
 </div>

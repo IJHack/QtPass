@@ -53,7 +53,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Connected to QPushButton::clicked(bool); shows the pushed icon, arms the revert timer and re&#45;emits cl...">
+<g id="a_Node000001"><a xlink:title="Connected to QPushButton::clicked(bool); shows the pushed icon, arms the revert timer and emits textC...">
 <polygon fill="#999999" stroke="#666666" points="148,-33.5 0,-33.5 0,0 148,0 148,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonWithClipboard</text>
 <text xml:space="preserve" text-anchor="middle" x="74" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::buttonClicked</text>
@@ -82,10 +82,10 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="class_q_push_button_with_clipboard.html#a14c2e48aa665e500839ef2a3222e995a" target="_top" xlink:title="Emitted when the button is activated with the stored text.">
+<g id="a_Node000003"><a xlink:href="class_q_push_button_with_clipboard.html#a36575126825cc6701023c0a9443ec579" target="_top" xlink:title="Emitted when the button is activated with the stored text. Not named clicked(): that would hide QAbst...">
 <polygon fill="white" stroke="#666666" points="332,-33.5 184,-33.5 184,0 332,0 332,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="192" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">QPushButtonWithClipboard</text>
-<text xml:space="preserve" text-anchor="middle" x="258" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::clicked</text>
+<text xml:space="preserve" text-anchor="middle" x="258" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">::textClicked</text>
 </a>
 </g>
 </g>

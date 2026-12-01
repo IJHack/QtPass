@@ -242,12 +242,12 @@ var NAVTREEINDEX3 =
 "class_programs_wizard_page.html#af56daa51f19a313059a61f5bc0e6bca2":[1,5,4,9],
 "class_q_push_button_as_q_r_code.html":[1,6,3],
 "class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc":[1,6,3,1],
-"class_q_push_button_as_q_r_code.html#a63baaf712643365fe4ebf1a9084fceb8":[1,6,3,2],
 "class_q_push_button_as_q_r_code.html#a8b9e33d9c6a605b6071267d0f5bd3c00":[1,6,3,0],
 "class_q_push_button_as_q_r_code.html#a8e79f10b1a94893897a2fcb9cdf2c007":[1,6,3,5],
 "class_q_push_button_as_q_r_code.html#ab66dcc144fb8a7b51867c523a0d5018f":[1,6,3,6],
-"class_q_push_button_as_q_r_code.html#ac2d3260a757c28d04758c1901e5dbd40":[1,6,3,4],
-"class_q_push_button_as_q_r_code.html#ac760ad4c81ab153edbe4ab0e6215aae4":[1,6,3,3],
+"class_q_push_button_as_q_r_code.html#ac2d3260a757c28d04758c1901e5dbd40":[1,6,3,3],
+"class_q_push_button_as_q_r_code.html#ac760ad4c81ab153edbe4ab0e6215aae4":[1,6,3,2],
+"class_q_push_button_as_q_r_code.html#afaa814e1dfddbed237bd6429f174bf4e":[1,6,3,4],
 "class_q_push_button_show_password.html":[1,6,4],
 "class_q_push_button_show_password.html#a1e81689266a6cde3a115466da1aee783":[1,6,4,0]
 };

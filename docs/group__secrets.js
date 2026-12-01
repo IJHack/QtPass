@@ -52,16 +52,15 @@ var group__secrets =
     [ "QPushButtonAsQRCode", "class_q_push_button_as_q_r_code.html", [
       [ "QPushButtonAsQRCode", "class_q_push_button_as_q_r_code.html#a8b9e33d9c6a605b6071267d0f5bd3c00", null ],
       [ "buttonClicked", "class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc", null ],
-      [ "clicked", "class_q_push_button_as_q_r_code.html#a63baaf712643365fe4ebf1a9084fceb8", null ],
       [ "getTextToCopy", "class_q_push_button_as_q_r_code.html#ac760ad4c81ab153edbe4ab0e6215aae4", null ],
       [ "setTextToCopy", "class_q_push_button_as_q_r_code.html#ac2d3260a757c28d04758c1901e5dbd40", null ],
+      [ "textClicked", "class_q_push_button_as_q_r_code.html#afaa814e1dfddbed237bd6429f174bf4e", null ],
       [ "iconEdit", "class_q_push_button_as_q_r_code.html#a8e79f10b1a94893897a2fcb9cdf2c007", null ],
       [ "textToCopy", "class_q_push_button_as_q_r_code.html#ab66dcc144fb8a7b51867c523a0d5018f", null ]
     ] ],
     [ "QPushButtonShowPassword", "class_q_push_button_show_password.html", [
       [ "QPushButtonShowPassword", "class_q_push_button_show_password.html#a1e81689266a6cde3a115466da1aee783", null ],
       [ "buttonClicked", "class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122", null ],
-      [ "clicked", "class_q_push_button_show_password.html#aed1d368f2dac66057349e9b7d45c62d1", null ],
       [ "iconEdit", "class_q_push_button_show_password.html#a3ac89ce3aabb2e32696459c0b936ce78", null ],
       [ "iconEditPushed", "class_q_push_button_show_password.html#a2205735cfa6683a8574d8d125f3112fb", null ],
       [ "line", "class_q_push_button_show_password.html#ad2776ccae25516e9fb7c64fb16e6167d", null ]
@@ -70,9 +69,9 @@ var group__secrets =
       [ "QPushButtonWithClipboard", "class_q_push_button_with_clipboard.html#a9fcd74d855d552598d1ebf4910f53666", null ],
       [ "buttonClicked", "class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02", null ],
       [ "changeIconDefault", "class_q_push_button_with_clipboard.html#a54c897f5d3d52aafb69bf34f64c2d037", null ],
-      [ "clicked", "class_q_push_button_with_clipboard.html#a14c2e48aa665e500839ef2a3222e995a", null ],
       [ "getTextToCopy", "class_q_push_button_with_clipboard.html#ab3e53e28b6caaa7276eec98432020cff", null ],
       [ "setTextToCopy", "class_q_push_button_with_clipboard.html#a37c9946fb4910d41ab047c2a2b1a2ca8", null ],
+      [ "textClicked", "class_q_push_button_with_clipboard.html#a36575126825cc6701023c0a9443ec579", null ],
       [ "iconEdit", "class_q_push_button_with_clipboard.html#adbdd9cd9cc2a5af533f81e17057bda48", null ],
       [ "iconEditPushed", "class_q_push_button_with_clipboard.html#ab6e4e5f78a314a40ae4a059c9cd1208e", null ],
       [ "textToCopy", "class_q_push_button_with_clipboard.html#ae496ba137d74cd4c645fbc809efa2be4", null ]
