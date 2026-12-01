@@ -421,6 +421,7 @@ var group__backend =
       [ "GitPull_b", "class_real_pass.html#ad218ae042cc6d3322ecf10b4b6c45e6d", null ],
       [ "GitPush", "class_real_pass.html#ae32fd82fe5e57b2c45df05bfe2991b5b", null ],
       [ "Grep", "class_real_pass.html#af2aa9ea3311b5a9470392759e20516b3", null ],
+      [ "ignoredByRulesWithin", "class_real_pass.html#a3ab8a980634ca966947c5b5c534b9466", null ],
       [ "Init", "class_real_pass.html#a12a7e631a5040eee70da06585fe047ba", null ],
       [ "Insert", "class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830", null ],
       [ "insertWritten", "class_real_pass.html#ae83239077615fed7e3cd5fccfad9336a", null ],

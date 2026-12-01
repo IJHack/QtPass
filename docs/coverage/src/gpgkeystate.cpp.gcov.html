@@ -43,17 +43,17 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">127</td>
-            <td class="headerCovTableEntry">127</td>
+            <td class="headerCovTableEntry">132</td>
+            <td class="headerCovTableEntry">132</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 04:29:26</td>
+            <td class="headerValue">2026-12-01 04:53:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">11</td>
-            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry">13</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -344,67 +344,91 @@
 <span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          22 :   return holders.size() == 1 ? holders.first() : QString();</span></span>
 <span id="L272"><span class="lineNum">     272</span>              : }</span>
 <span id="L273"><span class="lineNum">     273</span>              : </span>
-<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          26 : auto blocksHolding(const QString &amp;output, const QString &amp;key) -&gt; QStringList {</span></span>
-<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">          26 :   QString wanted = key.trimmed().toUpper();</span></span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          26 :   if (wanted.endsWith(QLatin1Char('!'))) {</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1 :     wanted.chop(1);</span></span>
-<span id="L278"><span class="lineNum">     278</span>              :   }</span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">          26 :   if (wanted.startsWith(QLatin1String(&quot;0X&quot;))) {</span></span>
-<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           2 :     wanted.remove(0, 2);</span></span>
-<span id="L281"><span class="lineNum">     281</span>              :   }</span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          26 :   if (wanted.isEmpty()) {</span></span>
-<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1 :     return {};</span></span>
-<span id="L284"><span class="lineNum">     284</span>              :   }</span>
-<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">          25 :   const bool isId = wanted.size() == 8 || wanted.size() == 16;</span></span>
-<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          25 :   QStringList holders;</span></span>
-<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">          25 :   QString primary;</span></span>
-<span id="L288"><span class="lineNum">     288</span>              :   bool expectPrimary = false;</span>
-<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">          25 :   bool holds = false;</span></span>
-<span id="L290"><span class="lineNum">     290</span>              :   // A pub or sub record carries the key's own ID: the fingerprint's tail</span>
-<span id="L291"><span class="lineNum">     291</span>              :   // for v4 keys, its head for v5/v6. A short ID is the long one's tail.</span>
-<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">          59 :   const auto namesKeyId = [&amp;](const QStringList &amp;props) {</span></span>
-<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">          97 :     return isId &amp;&amp; props[GPG_FIELD_KEY_ID].toUpper().endsWith(wanted);</span></span>
-<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">          25 :   };</span></span>
-<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">          66 :   const auto endBlock = [&amp;] {</span></span>
-<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">          66 :     if (holds &amp;&amp; !primary.isEmpty() &amp;&amp; !holders.contains(primary)) {</span></span>
-<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">          26 :       holders &lt;&lt; primary;</span></span>
-<span id="L298"><span class="lineNum">     298</span>              :     }</span>
-<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          66 :     primary.clear();</span></span>
-<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          66 :     holds = false;</span></span>
-<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">          91 :   };</span></span>
-<span id="L302"><span class="lineNum">     302</span>              :   const QStringList lines =</span>
-<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          25 :       output.split(Util::newLinesRegex(), Qt::SkipEmptyParts);</span></span>
-<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">         197 :   for (const QString &amp;line : lines) {</span></span>
-<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">         172 :     const QStringList props = line.split(QLatin1Char(':'));</span></span>
-<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         172 :     if (props.size() &lt; GPG_MIN_FIELDS) {</span></span>
-<span id="L307"><span class="lineNum">     307</span>              :       continue;</span>
-<span id="L308"><span class="lineNum">     308</span>              :     }</span>
-<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         163 :     switch (classifyRecord(props[0])) {</span></span>
-<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">          41 :     case GpgRecordType::Pub:</span></span>
-<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">          41 :       endBlock();</span></span>
-<span id="L312"><span class="lineNum">     312</span>              :       expectPrimary = true;</span>
-<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">          41 :       holds = holds || namesKeyId(props);</span></span>
-<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">          41 :       break;</span></span>
-<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">          23 :     case GpgRecordType::Sub:</span></span>
-<span id="L316"><span class="lineNum">     316</span>              :       expectPrimary = false;</span>
-<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">          23 :       holds = holds || namesKeyId(props);</span></span>
-<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          23 :       break;</span></span>
-<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          64 :     case GpgRecordType::Fpr:</span></span>
-<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          64 :       if (expectPrimary) {</span></span>
-<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          41 :         primary = props[GPG_FIELD_FINGERPRINT].toUpper();</span></span>
-<span id="L322"><span class="lineNum">     322</span>              :         expectPrimary = false;</span>
-<span id="L323"><span class="lineNum">     323</span>              :       }</span>
-<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">         109 :       if (!isId &amp;&amp; props[GPG_FIELD_FINGERPRINT].toUpper() == wanted) {</span></span>
-<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">          17 :         holds = true;</span></span>
-<span id="L326"><span class="lineNum">     326</span>              :       }</span>
-<span id="L327"><span class="lineNum">     327</span>              :       break;</span>
-<span id="L328"><span class="lineNum">     328</span>              :     default:</span>
-<span id="L329"><span class="lineNum">     329</span>              :       break;</span>
-<span id="L330"><span class="lineNum">     330</span>              :     }</span>
-<span id="L331"><span class="lineNum">     331</span>              :   }</span>
-<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          25 :   endBlock();</span></span>
-<span id="L333"><span class="lineNum">     333</span>              :   return holders;</span>
-<span id="L334"><span class="lineNum">     334</span>              : }</span>
+<span id="L274"><span class="lineNum">     274</span>              : namespace {</span>
+<span id="L275"><span class="lineNum">     275</span>              : /**</span>
+<span id="L276"><span class="lineNum">     276</span>              :  * @brief A key as gpg is given it, reduced to the ID or fingerprint its</span>
+<span id="L277"><span class="lineNum">     277</span>              :  *        colon listing shows: upper case, without a `0x` or a trailing `!`.</span>
+<span id="L278"><span class="lineNum">     278</span>              :  * @param key The key as configured or typed.</span>
+<span id="L279"><span class="lineNum">     279</span>              :  * @return The bare ID or fingerprint; empty for none.</span>
+<span id="L280"><span class="lineNum">     280</span>              :  */</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          26 : auto bareKey(const QString &amp;key) -&gt; QString {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          26 :   QString wanted = key.trimmed().toUpper();</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          26 :   if (wanted.endsWith(QLatin1Char('!'))) {</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1 :     wanted.chop(1);</span></span>
+<span id="L285"><span class="lineNum">     285</span>              :   }</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          26 :   if (wanted.startsWith(QLatin1String(&quot;0X&quot;))) {</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           2 :     wanted.remove(0, 2);</span></span>
+<span id="L288"><span class="lineNum">     288</span>              :   }</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">          26 :   return wanted;</span></span>
+<span id="L290"><span class="lineNum">     290</span>              : }</span>
+<span id="L291"><span class="lineNum">     291</span>              : </span>
+<span id="L292"><span class="lineNum">     292</span>              : /**</span>
+<span id="L293"><span class="lineNum">     293</span>              :  * @brief Add the block's primary fingerprint to @p holders when the block</span>
+<span id="L294"><span class="lineNum">     294</span>              :  *        holds the key, once.</span>
+<span id="L295"><span class="lineNum">     295</span>              :  * @param holders The primaries found so far.</span>
+<span id="L296"><span class="lineNum">     296</span>              :  * @param primary The block's primary fingerprint; empty when none was read.</span>
+<span id="L297"><span class="lineNum">     297</span>              :  * @param holds Whether the block holds the key.</span>
+<span id="L298"><span class="lineNum">     298</span>              :  */</span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          66 : void addHolder(QStringList &amp;holders, const QString &amp;primary, bool holds) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          92 :   if (holds &amp;&amp; !primary.isEmpty() &amp;&amp; !holders.contains(primary)) {</span></span>
+<span id="L301"><span class="lineNum">     301</span>              :     holders &lt;&lt; primary;</span>
+<span id="L302"><span class="lineNum">     302</span>              :   }</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          66 : }</span></span>
+<span id="L304"><span class="lineNum">     304</span>              : } // namespace</span>
+<span id="L305"><span class="lineNum">     305</span>              : </span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">          26 : auto blocksHolding(const QString &amp;output, const QString &amp;key) -&gt; QStringList {</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          26 :   const QString wanted = bareKey(key);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          26 :   if (wanted.isEmpty()) {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1 :     return {};</span></span>
+<span id="L310"><span class="lineNum">     310</span>              :   }</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">          25 :   const bool isId = wanted.size() == 8 || wanted.size() == 16;</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">          25 :   QStringList holders;</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">          25 :   QString primary;</span></span>
+<span id="L314"><span class="lineNum">     314</span>              :   bool expectPrimary = false;</span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">          25 :   bool holds = false;</span></span>
+<span id="L316"><span class="lineNum">     316</span>              :   // A pub or sub record carries the key's own ID: the fingerprint's tail</span>
+<span id="L317"><span class="lineNum">     317</span>              :   // for v4 keys, its head for v5/v6. A short ID is the long one's tail.</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          59 :   const auto namesKeyId = [&amp;](const QStringList &amp;props) {</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          97 :     return isId &amp;&amp; props[GPG_FIELD_KEY_ID].toUpper().endsWith(wanted);</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          25 :   };</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          66 :   const auto endBlock = [&amp;] {</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">          66 :     addHolder(holders, primary, holds);</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">          66 :     primary.clear();</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">          66 :     holds = false;</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">          91 :   };</span></span>
+<span id="L326"><span class="lineNum">     326</span>              :   const QStringList lines =</span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">          25 :       output.split(Util::newLinesRegex(), Qt::SkipEmptyParts);</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">         197 :   for (const QString &amp;line : lines) {</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         172 :     const QStringList props = line.split(QLatin1Char(':'));</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">         172 :     if (props.size() &lt; GPG_MIN_FIELDS) {</span></span>
+<span id="L331"><span class="lineNum">     331</span>              :       continue;</span>
+<span id="L332"><span class="lineNum">     332</span>              :     }</span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         163 :     switch (classifyRecord(props[0])) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">          41 :     case GpgRecordType::Pub:</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          41 :       endBlock();</span></span>
+<span id="L336"><span class="lineNum">     336</span>              :       expectPrimary = true;</span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          41 :       holds = holds || namesKeyId(props);</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">          41 :       break;</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">          23 :     case GpgRecordType::Sub:</span></span>
+<span id="L340"><span class="lineNum">     340</span>              :       expectPrimary = false;</span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">          23 :       holds = holds || namesKeyId(props);</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          23 :       break;</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          64 :     case GpgRecordType::Fpr:</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">          64 :       if (expectPrimary) {</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">          41 :         primary = props[GPG_FIELD_FINGERPRINT].toUpper();</span></span>
+<span id="L346"><span class="lineNum">     346</span>              :         expectPrimary = false;</span>
+<span id="L347"><span class="lineNum">     347</span>              :       }</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">         109 :       if (!isId &amp;&amp; props[GPG_FIELD_FINGERPRINT].toUpper() == wanted) {</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">          17 :         holds = true;</span></span>
+<span id="L350"><span class="lineNum">     350</span>              :       }</span>
+<span id="L351"><span class="lineNum">     351</span>              :       break;</span>
+<span id="L352"><span class="lineNum">     352</span>              :     default:</span>
+<span id="L353"><span class="lineNum">     353</span>              :       break;</span>
+<span id="L354"><span class="lineNum">     354</span>              :     }</span>
+<span id="L355"><span class="lineNum">     355</span>              :   }</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          25 :   endBlock();</span></span>
+<span id="L357"><span class="lineNum">     357</span>              :   return holders;</span>
+<span id="L358"><span class="lineNum">     358</span>              : }</span>
         </pre>
               </td>
             </tr>
