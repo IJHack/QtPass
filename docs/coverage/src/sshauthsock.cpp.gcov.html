@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 22:17:08</td>
+            <td class="headerValue">2026-12-01 22:50:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -183,7 +183,7 @@
 <span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">           5 : void SshAuthSock::initialise(const QString &amp;override) {</span></span>
 <span id="L111"><span class="lineNum">     111</span>              :   // Honour any value already in the environment — terminal launches,</span>
 <span id="L112"><span class="lineNum">     112</span>              :   // explicit `.desktop` Exec= overrides, and parent-process exports must win.</span>
-<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">          10 :   if (!qgetenv(&quot;SSH_AUTH_SOCK&quot;).isEmpty()) {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">           5 :   if (!qEnvironmentVariableIsEmpty(&quot;SSH_AUTH_SOCK&quot;)) {</span></span>
 <span id="L114"><span class="lineNum">     114</span>              :     return;</span>
 <span id="L115"><span class="lineNum">     115</span>              :   }</span>
 <span id="L116"><span class="lineNum">     116</span>              : </span>

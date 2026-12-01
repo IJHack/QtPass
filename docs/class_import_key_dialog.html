@@ -249,7 +249,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00052">52</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00040">40</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -331,7 +331,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>False when a line is longer than kMaxKeyLine or there are more than kMaxKeyLines lines. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00069">69</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00057">57</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -359,7 +359,7 @@ Private Attributes</h2></td></tr>
 <p>Get the imported key id on success. </p>
 <dl class="section return"><dt>Returns</dt><dd>The imported key id (or fingerprint when GnuPG status output provides one), or empty if import failed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00061">61</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00049">49</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -401,7 +401,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when the block held one public key, gpg exited with 0 and a key id could be parsed from its output; false after <a class="el" href="#a651aaa533aeccc853985fe53ce2f5d9a" title="Shows message in a plain-text warning box (gpg&#39;s stderr quotes user IDs, which must not be read as ma...">showError()</a> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00205">205</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00193">193</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -450,7 +450,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The public and the secret keys in it. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00293">293</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00281">281</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
@@ -485,7 +485,7 @@ Private Attributes</h2></td></tr>
 
 <p>"From file" button: picks a file, reads it as a regular file of at most 16 MiB, requires the <span class="tt">-----BEGIN PGP</span> armor header and loads the text into the input field. Binary keyrings are refused with a hint to <span class="tt">gpg --armor --export</span> first, and text that fails <a class="el" href="#a2f1be126d17c6681dafb50f30c1417e8" title="Whether text is laid out as armor can be, so the input field can show it at a bounded cost.">fitsTheEditor()</a> with the limits it broke. </p>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00112">112</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00100">100</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -520,7 +520,7 @@ Private Attributes</h2></td></tr>
 
 <p>"Import" button: runs <a class="el" href="#af52a70ba1bca574418328a2327c82a94" title="Lists the keys in input first, with nothing written, and refuses a block that holds a private key or ...">importFromString()</a> on the trimmed input and closes the dialog with <span class="tt">accept()</span> on success. </p>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00189">189</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00177">177</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
@@ -555,7 +555,7 @@ Private Attributes</h2></td></tr>
 
 <p>Enables the Import button only while the input field holds non-blank text. </p>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00200">200</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00188">188</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 
 </div>
 </div>
@@ -584,7 +584,7 @@ Private Attributes</h2></td></tr>
 
 <p>"From clipboard" button: replaces the input field with the clipboard text, unless the clipboard is empty or the text fails <a class="el" href="#a2f1be126d17c6681dafb50f30c1417e8" title="Whether text is laid out as armor can be, so the input field can show it at a bounded cost.">fitsTheEditor()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00173">173</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00161">161</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -627,7 +627,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The imported key id or fingerprint, or empty if not found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00307">307</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00294">294</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -692,7 +692,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when gpg exited with 0; false after <a class="el" href="#a651aaa533aeccc853985fe53ce2f5d9a" title="Shows message in a plain-text warning box (gpg&#39;s stderr quotes user IDs, which must not be read as ma...">showError()</a> otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00267">267</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00255">255</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
@@ -739,7 +739,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00340">340</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00345">345</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary">
 </div>
@@ -786,7 +786,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00346">346</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="importkeydialog_8cpp_source.html#l00351">351</a> of file <a class="el" href="importkeydialog_8cpp_source.html">importkeydialog.cpp</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>

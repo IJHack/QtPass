@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('profileinit_8c
 <div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>  }</div>
 <div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>  *note = tr(<span class="stringliteral">&quot;The secret key of the signing key %1 is not available, so no &quot;</span></div>
 <div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>             <span class="stringliteral">&quot;recipient list was written.&quot;</span>)</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>              .arg(<a class="code hl_function" href="class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6">GpgIdSigner::keysFromSetting</a>(s.passSigningKey).first());</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>              .arg(<a class="code hl_function" href="class_gpg_id_signer.html#ad3a52326de6aaea36bbb4394576708b6">GpgIdSigner::keysFromSetting</a>(s.passSigningKey).constFirst());</div>
 <div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>  <span class="comment">// withGpgHome() fell back to the inherited home, as for signing.</span></div>
 <div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>  <span class="keywordflow">if</span> (!s.gpgHome.isEmpty()) {</div>
 <div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    QDir home(s.gpgHome);</div>

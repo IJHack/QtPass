@@ -164,8 +164,6 @@ Public Slots</h2></td></tr>
 <tr class="memdesc:a02c5373d61038b8d1dfe4dea1bf0a168"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a style-imposed menu bar or toolbar palette that belongs to the other theme (Breeze header palette after a light/dark switch).  <br /></td></tr>
 <tr class="memitem:a2e75cb047acc25f6c62884b7bd90d388" id="r_a2e75cb047acc25f6c62884b7bd90d388"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2e75cb047acc25f6c62884b7bd90d388">refreshMarkedSecrets</a> (const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s)</td></tr>
 <tr class="memdesc:a2e75cb047acc25f6c62884b7bd90d388"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hand the display panel what a template marks secret, in the settings or the store's .templates, when "Hide password" is on. Read each time, so an edit there counts at once.  <br /></td></tr>
-<tr class="memitem:a46ed98f1afe90052e5eb3780d304e704" id="r_a46ed98f1afe90052e5eb3780d304e704"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a46ed98f1afe90052e5eb3780d304e704">grepLineForDisplay</a> (const QString &amp;line, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s) const -&gt; QString</td></tr>
-<tr class="memdesc:a46ed98f1afe90052e5eb3780d304e704"><td class="mdescLeft">&#160;</td><td class="mdescRight">A content search match as the results list shows it, by the display panel's rules: a one-time password secret never, the password and a hidden field (<a class="el" href="class_password_display_panel.html#af0b6c619d59cff43692b8087999fe3a5" title="Whether a field is shown behind the eye button: the password, a field a template marks,...">PasswordDisplayPanel::hides()</a>) without their value.  <br /></td></tr>
 <tr class="memitem:a270b5f2701f275c3de734f4150a3d897" id="r_a270b5f2701f275c3de734f4150a3d897"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a270b5f2701f275c3de734f4150a3d897">onGrepFinished</a> (const QList&lt; QPair&lt; QString, QStringList &gt; &gt; &amp;results)</td></tr>
 <tr class="memdesc:a270b5f2701f275c3de734f4150a3d897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle results from a completed grep search.  <br /></td></tr>
 <tr class="memitem:a6961588ebf3c0640200e0cfa920af3be" id="r_a6961588ebf3c0640200e0cfa920af3be"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6961588ebf3c0640200e0cfa920af3be">onPush</a> ()</td></tr>
@@ -298,6 +296,8 @@ Private Slots</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a46ed98f1afe90052e5eb3780d304e704" id="r_a46ed98f1afe90052e5eb3780d304e704"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a46ed98f1afe90052e5eb3780d304e704">grepLineForDisplay</a> (const QString &amp;line, const <a class="el" href="struct_app_settings.html">AppSettings</a> &amp;s) const -&gt; QString</td></tr>
+<tr class="memdesc:a46ed98f1afe90052e5eb3780d304e704"><td class="mdescLeft">&#160;</td><td class="mdescRight">A content search match as the results list shows it, by the display panel's rules: a one-time password secret never, the password and a hidden field (<a class="el" href="class_password_display_panel.html#af0b6c619d59cff43692b8087999fe3a5" title="Whether a field is shown behind the eye button: the password, a field a template marks,...">PasswordDisplayPanel::hides()</a>) without their value.  <br /></td></tr>
 <tr class="memitem:a1ea53c7a8b5941564ac8e94ed18abe7a" id="r_a1ea53c7a8b5941564ac8e94ed18abe7a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1ea53c7a8b5941564ac8e94ed18abe7a">initToolBarButtons</a> ()</td></tr>
 <tr class="memitem:ab03270fd7d6947737a5e3d57684c8547" id="r_ab03270fd7d6947737a5e3d57684c8547"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab03270fd7d6947737a5e3d57684c8547">initStatusBar</a> ()</td></tr>
 <tr class="memdesc:ab03270fd7d6947737a5e3d57684c8547"><td class="mdescLeft">&#160;</td><td class="mdescRight">Welcome message and the permanent logo in the status bar.  <br /></td></tr>
@@ -2350,7 +2350,7 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a id="a46ed98f1afe90052e5eb3780d304e704" name="a46ed98f1afe90052e5eb3780d304e704"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46ed98f1afe90052e5eb3780d304e704">&#9670;&#160;</a></span>grepLineForDisplay</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a46ed98f1afe90052e5eb3780d304e704">&#9670;&#160;</a></span>grepLineForDisplay()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2371,7 +2371,7 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel slot">slot</span></span>  </td>
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

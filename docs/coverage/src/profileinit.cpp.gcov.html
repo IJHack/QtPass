@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 22:17:08</td>
+            <td class="headerValue">2026-12-01 22:50:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -301,7 +301,7 @@
 <span id="L228"><span class="lineNum">     228</span>              :   }</span>
 <span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           4 :   *note = tr(&quot;The secret key of the signing key %1 is not available, so no &quot;</span></span>
 <span id="L230"><span class="lineNum">     230</span>              :              &quot;recipient list was written.&quot;)</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">          12 :               .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).first());</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           8 :               .arg(GpgIdSigner::keysFromSetting(s.passSigningKey).constFirst());</span></span>
 <span id="L232"><span class="lineNum">     232</span>              :   // withGpgHome() fell back to the inherited home, as for signing.</span>
 <span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           4 :   if (!s.gpgHome.isEmpty()) {</span></span>
 <span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :     QDir home(s.gpgHome);</span></span>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 22:17:08</td>
+            <td class="headerValue">2026-12-01 22:50:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
@@ -519,8 +519,8 @@
 <span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">          30 :     const QString cacheKey = gpg + QLatin1Char('\n') +</span></span>
 <span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">          30 :                              env.value(QStringLiteral(&quot;GNUPGHOME&quot;)) +</span></span>
 <span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">          30 :                              QLatin1Char('\n') + key;</span></span>
-<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">          15 :     auto cached = m_primaryOf.constFind(cacheKey);</span></span>
-<span id="L450"><span class="lineNum">     450</span>              :     if (cached == m_primaryOf.cend()) {</span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">          15 :     auto cached = m_primaryOf.find(cacheKey);</span></span>
+<span id="L450"><span class="lineNum">     450</span>              :     if (cached == m_primaryOf.end()) {</span>
 <span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">           9 :       QString out;</span></span>
 <span id="L452"><span class="lineNum">     452</span>              :       // Blocking, once per key: no trustdb check, which a large keyring</span>
 <span id="L453"><span class="lineNum">     453</span>              :       // would make slow.</span>

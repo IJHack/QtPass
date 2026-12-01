@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 22:17:08</td>
+            <td class="headerValue">2026-12-01 22:50:01</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -346,300 +346,300 @@
 <span id="L273"><span class="lineNum">     273</span>              :   void refreshMarkedSecrets(const AppSettings &amp;s);</span>
 <span id="L274"><span class="lineNum">     274</span>              : </span>
 <span id="L275"><span class="lineNum">     275</span>              :   /**</span>
-<span id="L276"><span class="lineNum">     276</span>              :    * @brief A content search match as the results list shows it, by the</span>
-<span id="L277"><span class="lineNum">     277</span>              :    * display panel's rules: a one-time password secret never, the password</span>
-<span id="L278"><span class="lineNum">     278</span>              :    * and a hidden field (PasswordDisplayPanel::hides()) without their value.</span>
-<span id="L279"><span class="lineNum">     279</span>              :    * @param line A match from NativeGrep::matchFile().</span>
-<span id="L280"><span class="lineNum">     280</span>              :    * @param s The settings in use.</span>
-<span id="L281"><span class="lineNum">     281</span>              :    * @return The text to show.</span>
-<span id="L282"><span class="lineNum">     282</span>              :    */</span>
-<span id="L283"><span class="lineNum">     283</span>              :   [[nodiscard]] auto grepLineForDisplay(const QString &amp;line,</span>
-<span id="L284"><span class="lineNum">     284</span>              :                                         const AppSettings &amp;s) const -&gt; QString;</span>
-<span id="L285"><span class="lineNum">     285</span>              : </span>
-<span id="L286"><span class="lineNum">     286</span>              :   /**</span>
-<span id="L287"><span class="lineNum">     287</span>              :    * @brief Handle results from a completed grep search.</span>
-<span id="L288"><span class="lineNum">     288</span>              :    * @param results List of file/match pairs from the grep operation.</span>
-<span id="L289"><span class="lineNum">     289</span>              :    */</span>
-<span id="L290"><span class="lineNum">     290</span>              :   void onGrepFinished(const QList&lt;QPair&lt;QString, QStringList&gt;&gt; &amp;results);</span>
-<span id="L291"><span class="lineNum">     291</span>              : </span>
-<span id="L292"><span class="lineNum">     292</span>              :   /**</span>
-<span id="L293"><span class="lineNum">     293</span>              :    * @brief Trigger a git push operation.</span>
+<span id="L276"><span class="lineNum">     276</span>              :    * @brief Handle results from a completed grep search.</span>
+<span id="L277"><span class="lineNum">     277</span>              :    * @param results List of file/match pairs from the grep operation.</span>
+<span id="L278"><span class="lineNum">     278</span>              :    */</span>
+<span id="L279"><span class="lineNum">     279</span>              :   void onGrepFinished(const QList&lt;QPair&lt;QString, QStringList&gt;&gt; &amp;results);</span>
+<span id="L280"><span class="lineNum">     280</span>              : </span>
+<span id="L281"><span class="lineNum">     281</span>              :   /**</span>
+<span id="L282"><span class="lineNum">     282</span>              :    * @brief Trigger a git push operation.</span>
+<span id="L283"><span class="lineNum">     283</span>              :    */</span>
+<span id="L284"><span class="lineNum">     284</span>              :   void onPush();</span>
+<span id="L285"><span class="lineNum">     285</span>              :   /**</span>
+<span id="L286"><span class="lineNum">     286</span>              :    * @brief Trigger the automatic git push after a change</span>
+<span id="L287"><span class="lineNum">     287</span>              :    *        (QtPass::pushRequested()); see Pass::GitPushAutomatic().</span>
+<span id="L288"><span class="lineNum">     288</span>              :    */</span>
+<span id="L289"><span class="lineNum">     289</span>              :   void onAutoPush();</span>
+<span id="L290"><span class="lineNum">     290</span>              : </span>
+<span id="L291"><span class="lineNum">     291</span>              :   /**</span>
+<span id="L292"><span class="lineNum">     292</span>              :    * @brief Handle a click on an item in the tree view.</span>
+<span id="L293"><span class="lineNum">     293</span>              :    * @param index The model index that was clicked.</span>
 <span id="L294"><span class="lineNum">     294</span>              :    */</span>
-<span id="L295"><span class="lineNum">     295</span>              :   void onPush();</span>
-<span id="L296"><span class="lineNum">     296</span>              :   /**</span>
-<span id="L297"><span class="lineNum">     297</span>              :    * @brief Trigger the automatic git push after a change</span>
-<span id="L298"><span class="lineNum">     298</span>              :    *        (QtPass::pushRequested()); see Pass::GitPushAutomatic().</span>
-<span id="L299"><span class="lineNum">     299</span>              :    */</span>
-<span id="L300"><span class="lineNum">     300</span>              :   void onAutoPush();</span>
-<span id="L301"><span class="lineNum">     301</span>              : </span>
-<span id="L302"><span class="lineNum">     302</span>              :   /**</span>
-<span id="L303"><span class="lineNum">     303</span>              :    * @brief Handle a click on an item in the tree view.</span>
-<span id="L304"><span class="lineNum">     304</span>              :    * @param index The model index that was clicked.</span>
-<span id="L305"><span class="lineNum">     305</span>              :    */</span>
-<span id="L306"><span class="lineNum">     306</span>              :   void on_treeView_clicked(const QModelIndex &amp;index);</span>
-<span id="L307"><span class="lineNum">     307</span>              : </span>
-<span id="L308"><span class="lineNum">     308</span>              :   /**</span>
-<span id="L309"><span class="lineNum">     309</span>              :    * @brief Begin a re-encryption pass on the current path.</span>
-<span id="L310"><span class="lineNum">     310</span>              :    *</span>
-<span id="L311"><span class="lineNum">     311</span>              :    * Disables the UI, shows a cancellable progress dialog and keeps both in</span>
-<span id="L312"><span class="lineNum">     312</span>              :    * place until endReencryptPath(): while the worker runs, unrelated</span>
-<span id="L313"><span class="lineNum">     313</span>              :    * completions must not re-enable the interface (see setUiElementsEnabled).</span>
-<span id="L314"><span class="lineNum">     314</span>              :    */</span>
-<span id="L315"><span class="lineNum">     315</span>              :   void startReencryptPath();</span>
-<span id="L316"><span class="lineNum">     316</span>              : </span>
-<span id="L317"><span class="lineNum">     317</span>              :   /**</span>
-<span id="L318"><span class="lineNum">     318</span>              :    * @brief Update the re-encryption progress dialog.</span>
-<span id="L319"><span class="lineNum">     319</span>              :    * @param current Files checked so far.</span>
-<span id="L320"><span class="lineNum">     320</span>              :    * @param total Files found under the re-encrypted folder.</span>
-<span id="L321"><span class="lineNum">     321</span>              :    */</span>
-<span id="L322"><span class="lineNum">     322</span>              :   void reencryptProgress(int current, int total);</span>
-<span id="L323"><span class="lineNum">     323</span>              : </span>
-<span id="L324"><span class="lineNum">     324</span>              :   /**</span>
-<span id="L325"><span class="lineNum">     325</span>              :    * @brief Finish a re-encryption pass on the current path.</span>
+<span id="L295"><span class="lineNum">     295</span>              :   void on_treeView_clicked(const QModelIndex &amp;index);</span>
+<span id="L296"><span class="lineNum">     296</span>              : </span>
+<span id="L297"><span class="lineNum">     297</span>              :   /**</span>
+<span id="L298"><span class="lineNum">     298</span>              :    * @brief Begin a re-encryption pass on the current path.</span>
+<span id="L299"><span class="lineNum">     299</span>              :    *</span>
+<span id="L300"><span class="lineNum">     300</span>              :    * Disables the UI, shows a cancellable progress dialog and keeps both in</span>
+<span id="L301"><span class="lineNum">     301</span>              :    * place until endReencryptPath(): while the worker runs, unrelated</span>
+<span id="L302"><span class="lineNum">     302</span>              :    * completions must not re-enable the interface (see setUiElementsEnabled).</span>
+<span id="L303"><span class="lineNum">     303</span>              :    */</span>
+<span id="L304"><span class="lineNum">     304</span>              :   void startReencryptPath();</span>
+<span id="L305"><span class="lineNum">     305</span>              : </span>
+<span id="L306"><span class="lineNum">     306</span>              :   /**</span>
+<span id="L307"><span class="lineNum">     307</span>              :    * @brief Update the re-encryption progress dialog.</span>
+<span id="L308"><span class="lineNum">     308</span>              :    * @param current Files checked so far.</span>
+<span id="L309"><span class="lineNum">     309</span>              :    * @param total Files found under the re-encrypted folder.</span>
+<span id="L310"><span class="lineNum">     310</span>              :    */</span>
+<span id="L311"><span class="lineNum">     311</span>              :   void reencryptProgress(int current, int total);</span>
+<span id="L312"><span class="lineNum">     312</span>              : </span>
+<span id="L313"><span class="lineNum">     313</span>              :   /**</span>
+<span id="L314"><span class="lineNum">     314</span>              :    * @brief Finish a re-encryption pass on the current path.</span>
+<span id="L315"><span class="lineNum">     315</span>              :    */</span>
+<span id="L316"><span class="lineNum">     316</span>              :   void endReencryptPath();</span>
+<span id="L317"><span class="lineNum">     317</span>              : </span>
+<span id="L318"><span class="lineNum">     318</span>              :   /**</span>
+<span id="L319"><span class="lineNum">     319</span>              :    * @brief Ask whether entries a re-encryption left alone, being encrypted</span>
+<span id="L320"><span class="lineNum">     320</span>              :    * to other keys than their folder had, are to be re-encrypted after all</span>
+<span id="L321"><span class="lineNum">     321</span>              :    * (ImitatePass::unexpectedRecipients()). They may have been copied in</span>
+<span id="L322"><span class="lineNum">     322</span>              :    * from a folder this folder's recipients cannot read.</span>
+<span id="L323"><span class="lineNum">     323</span>              :    * @param dir The folder of the run.</span>
+<span id="L324"><span class="lineNum">     324</span>              :    * @param files The entries, absolute.</span>
+<span id="L325"><span class="lineNum">     325</span>              :    * @param details For each, who would gain it.</span>
 <span id="L326"><span class="lineNum">     326</span>              :    */</span>
-<span id="L327"><span class="lineNum">     327</span>              :   void endReencryptPath();</span>
-<span id="L328"><span class="lineNum">     328</span>              : </span>
-<span id="L329"><span class="lineNum">     329</span>              :   /**</span>
-<span id="L330"><span class="lineNum">     330</span>              :    * @brief Ask whether entries a re-encryption left alone, being encrypted</span>
-<span id="L331"><span class="lineNum">     331</span>              :    * to other keys than their folder had, are to be re-encrypted after all</span>
-<span id="L332"><span class="lineNum">     332</span>              :    * (ImitatePass::unexpectedRecipients()). They may have been copied in</span>
-<span id="L333"><span class="lineNum">     333</span>              :    * from a folder this folder's recipients cannot read.</span>
-<span id="L334"><span class="lineNum">     334</span>              :    * @param dir The folder of the run.</span>
-<span id="L335"><span class="lineNum">     335</span>              :    * @param files The entries, absolute.</span>
-<span id="L336"><span class="lineNum">     336</span>              :    * @param details For each, who would gain it.</span>
-<span id="L337"><span class="lineNum">     337</span>              :    */</span>
-<span id="L338"><span class="lineNum">     338</span>              :   void askReencryptUnexpected(const QString &amp;dir, const QStringList &amp;files,</span>
-<span id="L339"><span class="lineNum">     339</span>              :                               const QStringList &amp;details);</span>
-<span id="L340"><span class="lineNum">     340</span>              : </span>
-<span id="L341"><span class="lineNum">     341</span>              : private slots:</span>
-<span id="L342"><span class="lineNum">     342</span>              :   /**</span>
-<span id="L343"><span class="lineNum">     343</span>              :    * @brief Fill the profile box from the settings, the active profile</span>
-<span id="L344"><span class="lineNum">     344</span>              :    * selected, without switching profiles while doing so.</span>
-<span id="L345"><span class="lineNum">     345</span>              :    */</span>
-<span id="L346"><span class="lineNum">     346</span>              :   void updateProfileBox();</span>
-<span id="L347"><span class="lineNum">     347</span>              :   /**</span>
-<span id="L348"><span class="lineNum">     348</span>              :    * @brief Enable the profile box only when there is more than one profile,</span>
-<span id="L349"><span class="lineNum">     349</span>              :    * the interface is enabled and the backend is idle.</span>
-<span id="L350"><span class="lineNum">     350</span>              :    */</span>
-<span id="L351"><span class="lineNum">     351</span>              :   void updateProfileBoxEnabled();</span>
-<span id="L352"><span class="lineNum">     352</span>              :   /**</span>
-<span id="L353"><span class="lineNum">     353</span>              :    * @brief The content-search toggle changed: switch the search box between</span>
-<span id="L354"><span class="lineNum">     354</span>              :    *        name filtering and regex content search, clearing the query, the</span>
-<span id="L355"><span class="lineNum">     355</span>              :    *        tree filter and any results; leaving while a search runs cancels</span>
-<span id="L356"><span class="lineNum">     356</span>              :    *        it.</span>
-<span id="L357"><span class="lineNum">     357</span>              :    * @param checked true when content search was switched on.</span>
-<span id="L358"><span class="lineNum">     358</span>              :    */</span>
-<span id="L359"><span class="lineNum">     359</span>              :   void on_grepButton_toggled(bool checked);</span>
-<span id="L360"><span class="lineNum">     360</span>              :   /**</span>
-<span id="L361"><span class="lineNum">     361</span>              :    * @brief A content-search result was clicked: select the entry in the</span>
-<span id="L362"><span class="lineNum">     362</span>              :    *        tree, show it, and go back to the tree (clearing the results when</span>
-<span id="L363"><span class="lineNum">     363</span>              :    *        content is hidden or the panel autoclears).</span>
-<span id="L364"><span class="lineNum">     364</span>              :    * @param item The clicked entry or match line; its UserRole holds the</span>
-<span id="L365"><span class="lineNum">     365</span>              :    *        entry name.</span>
-<span id="L366"><span class="lineNum">     366</span>              :    * @param column Unused.</span>
-<span id="L367"><span class="lineNum">     367</span>              :    */</span>
-<span id="L368"><span class="lineNum">     368</span>              :   void on_grepResultsList_itemClicked(QTreeWidgetItem *item, int column);</span>
-<span id="L369"><span class="lineNum">     369</span>              :   /** @brief Toolbar/context-menu &quot;Add password&quot;: open PasswordDialog for a</span>
-<span id="L370"><span class="lineNum">     370</span>              :    *         new entry in the current folder. */</span>
-<span id="L371"><span class="lineNum">     371</span>              :   void addPassword();</span>
-<span id="L372"><span class="lineNum">     372</span>              :   /**</span>
-<span id="L373"><span class="lineNum">     373</span>              :    * @brief Toolbar/context-menu &quot;Add folder&quot;: ask for a name, create the</span>
-<span id="L374"><span class="lineNum">     374</span>              :    *        folder under the current one (refusing paths that escape the</span>
-<span id="L375"><span class="lineNum">     375</span>              :    *        store) and seed its `.gpg-id` from the parent when configured.</span>
-<span id="L376"><span class="lineNum">     376</span>              :    */</span>
-<span id="L377"><span class="lineNum">     377</span>              :   void addFolder();</span>
-<span id="L378"><span class="lineNum">     378</span>              :   /** @brief Toolbar &quot;Edit&quot; or a double-click: editPassword() on the current</span>
-<span id="L379"><span class="lineNum">     379</span>              :    *         entry. */</span>
-<span id="L380"><span class="lineNum">     380</span>              :   void onEdit();</span>
-<span id="L381"><span class="lineNum">     381</span>              :   /**</span>
-<span id="L382"><span class="lineNum">     382</span>              :    * @brief Toolbar &quot;Delete&quot; or the Delete key: confirm, then remove the</span>
-<span id="L383"><span class="lineNum">     383</span>              :    *        current entry or folder. Nothing selected is a no-op (#556); a</span>
-<span id="L384"><span class="lineNum">     384</span>              :    *        linked folder only loses its link, a folder behind a link is</span>
-<span id="L385"><span class="lineNum">     385</span>              :    *        refused.</span>
-<span id="L386"><span class="lineNum">     386</span>              :    */</span>
-<span id="L387"><span class="lineNum">     387</span>              :   void onDelete();</span>
-<span id="L388"><span class="lineNum">     388</span>              :   /**</span>
-<span id="L389"><span class="lineNum">     389</span>              :    * @brief Toolbar &quot;OTP&quot;: copy the current entry's one-time code. Uses the</span>
-<span id="L390"><span class="lineNum">     390</span>              :    *        code the panel already shows for this entry; otherwise decrypts</span>
-<span id="L391"><span class="lineNum">     391</span>              :    *        once and lets otpFromFileToClipboard() finish.</span>
+<span id="L327"><span class="lineNum">     327</span>              :   void askReencryptUnexpected(const QString &amp;dir, const QStringList &amp;files,</span>
+<span id="L328"><span class="lineNum">     328</span>              :                               const QStringList &amp;details);</span>
+<span id="L329"><span class="lineNum">     329</span>              : </span>
+<span id="L330"><span class="lineNum">     330</span>              : private slots:</span>
+<span id="L331"><span class="lineNum">     331</span>              :   /**</span>
+<span id="L332"><span class="lineNum">     332</span>              :    * @brief Fill the profile box from the settings, the active profile</span>
+<span id="L333"><span class="lineNum">     333</span>              :    * selected, without switching profiles while doing so.</span>
+<span id="L334"><span class="lineNum">     334</span>              :    */</span>
+<span id="L335"><span class="lineNum">     335</span>              :   void updateProfileBox();</span>
+<span id="L336"><span class="lineNum">     336</span>              :   /**</span>
+<span id="L337"><span class="lineNum">     337</span>              :    * @brief Enable the profile box only when there is more than one profile,</span>
+<span id="L338"><span class="lineNum">     338</span>              :    * the interface is enabled and the backend is idle.</span>
+<span id="L339"><span class="lineNum">     339</span>              :    */</span>
+<span id="L340"><span class="lineNum">     340</span>              :   void updateProfileBoxEnabled();</span>
+<span id="L341"><span class="lineNum">     341</span>              :   /**</span>
+<span id="L342"><span class="lineNum">     342</span>              :    * @brief The content-search toggle changed: switch the search box between</span>
+<span id="L343"><span class="lineNum">     343</span>              :    *        name filtering and regex content search, clearing the query, the</span>
+<span id="L344"><span class="lineNum">     344</span>              :    *        tree filter and any results; leaving while a search runs cancels</span>
+<span id="L345"><span class="lineNum">     345</span>              :    *        it.</span>
+<span id="L346"><span class="lineNum">     346</span>              :    * @param checked true when content search was switched on.</span>
+<span id="L347"><span class="lineNum">     347</span>              :    */</span>
+<span id="L348"><span class="lineNum">     348</span>              :   void on_grepButton_toggled(bool checked);</span>
+<span id="L349"><span class="lineNum">     349</span>              :   /**</span>
+<span id="L350"><span class="lineNum">     350</span>              :    * @brief A content-search result was clicked: select the entry in the</span>
+<span id="L351"><span class="lineNum">     351</span>              :    *        tree, show it, and go back to the tree (clearing the results when</span>
+<span id="L352"><span class="lineNum">     352</span>              :    *        content is hidden or the panel autoclears).</span>
+<span id="L353"><span class="lineNum">     353</span>              :    * @param item The clicked entry or match line; its UserRole holds the</span>
+<span id="L354"><span class="lineNum">     354</span>              :    *        entry name.</span>
+<span id="L355"><span class="lineNum">     355</span>              :    * @param column Unused.</span>
+<span id="L356"><span class="lineNum">     356</span>              :    */</span>
+<span id="L357"><span class="lineNum">     357</span>              :   void on_grepResultsList_itemClicked(QTreeWidgetItem *item, int column);</span>
+<span id="L358"><span class="lineNum">     358</span>              :   /** @brief Toolbar/context-menu &quot;Add password&quot;: open PasswordDialog for a</span>
+<span id="L359"><span class="lineNum">     359</span>              :    *         new entry in the current folder. */</span>
+<span id="L360"><span class="lineNum">     360</span>              :   void addPassword();</span>
+<span id="L361"><span class="lineNum">     361</span>              :   /**</span>
+<span id="L362"><span class="lineNum">     362</span>              :    * @brief Toolbar/context-menu &quot;Add folder&quot;: ask for a name, create the</span>
+<span id="L363"><span class="lineNum">     363</span>              :    *        folder under the current one (refusing paths that escape the</span>
+<span id="L364"><span class="lineNum">     364</span>              :    *        store) and seed its `.gpg-id` from the parent when configured.</span>
+<span id="L365"><span class="lineNum">     365</span>              :    */</span>
+<span id="L366"><span class="lineNum">     366</span>              :   void addFolder();</span>
+<span id="L367"><span class="lineNum">     367</span>              :   /** @brief Toolbar &quot;Edit&quot; or a double-click: editPassword() on the current</span>
+<span id="L368"><span class="lineNum">     368</span>              :    *         entry. */</span>
+<span id="L369"><span class="lineNum">     369</span>              :   void onEdit();</span>
+<span id="L370"><span class="lineNum">     370</span>              :   /**</span>
+<span id="L371"><span class="lineNum">     371</span>              :    * @brief Toolbar &quot;Delete&quot; or the Delete key: confirm, then remove the</span>
+<span id="L372"><span class="lineNum">     372</span>              :    *        current entry or folder. Nothing selected is a no-op (#556); a</span>
+<span id="L373"><span class="lineNum">     373</span>              :    *        linked folder only loses its link, a folder behind a link is</span>
+<span id="L374"><span class="lineNum">     374</span>              :    *        refused.</span>
+<span id="L375"><span class="lineNum">     375</span>              :    */</span>
+<span id="L376"><span class="lineNum">     376</span>              :   void onDelete();</span>
+<span id="L377"><span class="lineNum">     377</span>              :   /**</span>
+<span id="L378"><span class="lineNum">     378</span>              :    * @brief Toolbar &quot;OTP&quot;: copy the current entry's one-time code. Uses the</span>
+<span id="L379"><span class="lineNum">     379</span>              :    *        code the panel already shows for this entry; otherwise decrypts</span>
+<span id="L380"><span class="lineNum">     380</span>              :    *        once and lets otpFromFileToClipboard() finish.</span>
+<span id="L381"><span class="lineNum">     381</span>              :    */</span>
+<span id="L382"><span class="lineNum">     382</span>              :   void onOtp();</span>
+<span id="L383"><span class="lineNum">     383</span>              :   /**</span>
+<span id="L384"><span class="lineNum">     384</span>              :    * @brief Toolbar &quot;Update&quot;: git pull.</span>
+<span id="L385"><span class="lineNum">     385</span>              :    * @param block true to pull synchronously (before opening an edit dialog</span>
+<span id="L386"><span class="lineNum">     386</span>              :    *        with auto-pull on).</span>
+<span id="L387"><span class="lineNum">     387</span>              :    */</span>
+<span id="L388"><span class="lineNum">     388</span>              :   void onUpdate(bool block = false);</span>
+<span id="L389"><span class="lineNum">     389</span>              :   /**</span>
+<span id="L390"><span class="lineNum">     390</span>              :    * @brief Toolbar/context-menu &quot;Users&quot;: open UsersDialog for the current</span>
+<span id="L391"><span class="lineNum">     391</span>              :    *        folder, unless it lies behind a link.</span>
 <span id="L392"><span class="lineNum">     392</span>              :    */</span>
-<span id="L393"><span class="lineNum">     393</span>              :   void onOtp();</span>
+<span id="L393"><span class="lineNum">     393</span>              :   void onUsers();</span>
 <span id="L394"><span class="lineNum">     394</span>              :   /**</span>
-<span id="L395"><span class="lineNum">     395</span>              :    * @brief Toolbar &quot;Update&quot;: git pull.</span>
-<span id="L396"><span class="lineNum">     396</span>              :    * @param block true to pull synchronously (before opening an edit dialog</span>
-<span id="L397"><span class="lineNum">     397</span>              :    *        with auto-pull on).</span>
-<span id="L398"><span class="lineNum">     398</span>              :    */</span>
-<span id="L399"><span class="lineNum">     399</span>              :   void onUpdate(bool block = false);</span>
-<span id="L400"><span class="lineNum">     400</span>              :   /**</span>
-<span id="L401"><span class="lineNum">     401</span>              :    * @brief Toolbar/context-menu &quot;Users&quot;: open UsersDialog for the current</span>
-<span id="L402"><span class="lineNum">     402</span>              :    *        folder, unless it lies behind a link.</span>
-<span id="L403"><span class="lineNum">     403</span>              :    */</span>
-<span id="L404"><span class="lineNum">     404</span>              :   void onUsers();</span>
-<span id="L405"><span class="lineNum">     405</span>              :   /**</span>
-<span id="L406"><span class="lineNum">     406</span>              :    * @brief Toolbar &quot;Config&quot;: config(), ignoring its result; refused while</span>
-<span id="L407"><span class="lineNum">     407</span>              :    *        a backend still runs or waits, as a profile switch is.</span>
-<span id="L408"><span class="lineNum">     408</span>              :    */</span>
-<span id="L409"><span class="lineNum">     409</span>              :   void onConfig();</span>
-<span id="L410"><span class="lineNum">     410</span>              :   /**</span>
-<span id="L411"><span class="lineNum">     411</span>              :    * @brief Show the About box: version, project link, licence.</span>
-<span id="L412"><span class="lineNum">     412</span>              :    */</span>
-<span id="L413"><span class="lineNum">     413</span>              :   void showAbout();</span>
-<span id="L414"><span class="lineNum">     414</span>              :   /**</span>
-<span id="L415"><span class="lineNum">     415</span>              :    * @brief A double-click on a tree entry opens it for editing; folders are</span>
-<span id="L416"><span class="lineNum">     416</span>              :    *        left to the view.</span>
-<span id="L417"><span class="lineNum">     417</span>              :    * @param index The double-clicked proxy index.</span>
-<span id="L418"><span class="lineNum">     418</span>              :    */</span>
-<span id="L419"><span class="lineNum">     419</span>              :   void on_treeView_doubleClicked(const QModelIndex &amp;index);</span>
-<span id="L420"><span class="lineNum">     420</span>              :   /**</span>
-<span id="L421"><span class="lineNum">     421</span>              :    * @brief Empty the display panel and the text browser, and leave content</span>
-<span id="L422"><span class="lineNum">     422</span>              :    *        search if its results were showing.</span>
-<span id="L423"><span class="lineNum">     423</span>              :    * @param notify true to show &quot;Password and content hidden&quot; in the browser,</span>
-<span id="L424"><span class="lineNum">     424</span>              :    *        false to leave it blank.</span>
-<span id="L425"><span class="lineNum">     425</span>              :    */</span>
-<span id="L426"><span class="lineNum">     426</span>              :   void clearPanel(bool notify = true);</span>
-<span id="L427"><span class="lineNum">     427</span>              :   /**</span>
-<span id="L428"><span class="lineNum">     428</span>              :    * @brief Empty the display panel and the text browser and close the QR</span>
-<span id="L429"><span class="lineNum">     429</span>              :    *        code: the shown entry only. Runs on clearPanelTimer.</span>
-<span id="L430"><span class="lineNum">     430</span>              :    * @param notify true to show &quot;Password and content hidden&quot; in the browser,</span>
-<span id="L431"><span class="lineNum">     431</span>              :    *        false to leave it blank.</span>
+<span id="L395"><span class="lineNum">     395</span>              :    * @brief Toolbar &quot;Config&quot;: config(), ignoring its result; refused while</span>
+<span id="L396"><span class="lineNum">     396</span>              :    *        a backend still runs or waits, as a profile switch is.</span>
+<span id="L397"><span class="lineNum">     397</span>              :    */</span>
+<span id="L398"><span class="lineNum">     398</span>              :   void onConfig();</span>
+<span id="L399"><span class="lineNum">     399</span>              :   /**</span>
+<span id="L400"><span class="lineNum">     400</span>              :    * @brief Show the About box: version, project link, licence.</span>
+<span id="L401"><span class="lineNum">     401</span>              :    */</span>
+<span id="L402"><span class="lineNum">     402</span>              :   void showAbout();</span>
+<span id="L403"><span class="lineNum">     403</span>              :   /**</span>
+<span id="L404"><span class="lineNum">     404</span>              :    * @brief A double-click on a tree entry opens it for editing; folders are</span>
+<span id="L405"><span class="lineNum">     405</span>              :    *        left to the view.</span>
+<span id="L406"><span class="lineNum">     406</span>              :    * @param index The double-clicked proxy index.</span>
+<span id="L407"><span class="lineNum">     407</span>              :    */</span>
+<span id="L408"><span class="lineNum">     408</span>              :   void on_treeView_doubleClicked(const QModelIndex &amp;index);</span>
+<span id="L409"><span class="lineNum">     409</span>              :   /**</span>
+<span id="L410"><span class="lineNum">     410</span>              :    * @brief Empty the display panel and the text browser, and leave content</span>
+<span id="L411"><span class="lineNum">     411</span>              :    *        search if its results were showing.</span>
+<span id="L412"><span class="lineNum">     412</span>              :    * @param notify true to show &quot;Password and content hidden&quot; in the browser,</span>
+<span id="L413"><span class="lineNum">     413</span>              :    *        false to leave it blank.</span>
+<span id="L414"><span class="lineNum">     414</span>              :    */</span>
+<span id="L415"><span class="lineNum">     415</span>              :   void clearPanel(bool notify = true);</span>
+<span id="L416"><span class="lineNum">     416</span>              :   /**</span>
+<span id="L417"><span class="lineNum">     417</span>              :    * @brief Empty the display panel and the text browser and close the QR</span>
+<span id="L418"><span class="lineNum">     418</span>              :    *        code: the shown entry only. Runs on clearPanelTimer.</span>
+<span id="L419"><span class="lineNum">     419</span>              :    * @param notify true to show &quot;Password and content hidden&quot; in the browser,</span>
+<span id="L420"><span class="lineNum">     420</span>              :    *        false to leave it blank.</span>
+<span id="L421"><span class="lineNum">     421</span>              :    */</span>
+<span id="L422"><span class="lineNum">     422</span>              :   void clearShownEntry(bool notify);</span>
+<span id="L423"><span class="lineNum">     423</span>              :   /**</span>
+<span id="L424"><span class="lineNum">     424</span>              :    * @brief Empty the content search results and, if they were showing, put</span>
+<span id="L425"><span class="lineNum">     425</span>              :    *        the tree back and leave content search. Runs on clearResultsTimer.</span>
+<span id="L426"><span class="lineNum">     426</span>              :    */</span>
+<span id="L427"><span class="lineNum">     427</span>              :   void clearContentResults();</span>
+<span id="L428"><span class="lineNum">     428</span>              :   /**</span>
+<span id="L429"><span class="lineNum">     429</span>              :    * @brief The search box changed (name filtering only): drop the pending</span>
+<span id="L430"><span class="lineNum">     430</span>              :    *        decrypt and the panel, expand the tree and restart searchTimer.</span>
+<span id="L431"><span class="lineNum">     431</span>              :    * @param arg1 The new text.</span>
 <span id="L432"><span class="lineNum">     432</span>              :    */</span>
-<span id="L433"><span class="lineNum">     433</span>              :   void clearShownEntry(bool notify);</span>
+<span id="L433"><span class="lineNum">     433</span>              :   void on_lineEdit_textChanged(const QString &amp;arg1);</span>
 <span id="L434"><span class="lineNum">     434</span>              :   /**</span>
-<span id="L435"><span class="lineNum">     435</span>              :    * @brief Empty the content search results and, if they were showing, put</span>
-<span id="L436"><span class="lineNum">     436</span>              :    *        the tree back and leave content search. Runs on clearResultsTimer.</span>
-<span id="L437"><span class="lineNum">     437</span>              :    */</span>
-<span id="L438"><span class="lineNum">     438</span>              :   void clearContentResults();</span>
-<span id="L439"><span class="lineNum">     439</span>              :   /**</span>
-<span id="L440"><span class="lineNum">     440</span>              :    * @brief The search box changed (name filtering only): drop the pending</span>
-<span id="L441"><span class="lineNum">     441</span>              :    *        decrypt and the panel, expand the tree and restart searchTimer.</span>
-<span id="L442"><span class="lineNum">     442</span>              :    * @param arg1 The new text.</span>
-<span id="L443"><span class="lineNum">     443</span>              :    */</span>
-<span id="L444"><span class="lineNum">     444</span>              :   void on_lineEdit_textChanged(const QString &amp;arg1);</span>
-<span id="L445"><span class="lineNum">     445</span>              :   /**</span>
-<span id="L446"><span class="lineNum">     446</span>              :    * @brief Enter in the search box: in content-search mode start (or, for an</span>
-<span id="L447"><span class="lineNum">     447</span>              :    *        empty query, cancel) the grep; otherwise select and show the first</span>
-<span id="L448"><span class="lineNum">     448</span>              :    *        matching entry.</span>
-<span id="L449"><span class="lineNum">     449</span>              :    */</span>
-<span id="L450"><span class="lineNum">     450</span>              :   void on_lineEdit_returnPressed();</span>
-<span id="L451"><span class="lineNum">     451</span>              :   /**</span>
-<span id="L452"><span class="lineNum">     452</span>              :    * @brief The user picked another profile: save its store, key and Git</span>
-<span id="L453"><span class="lineNum">     453</span>              :    *        flags as the active settings, re-root the tree and clear the</span>
-<span id="L454"><span class="lineNum">     454</span>              :    *        selection. Ignored during the fresh start and reverted while an</span>
-<span id="L455"><span class="lineNum">     455</span>              :    *        operation runs.</span>
-<span id="L456"><span class="lineNum">     456</span>              :    * @param name The chosen profile name.</span>
-<span id="L457"><span class="lineNum">     457</span>              :    */</span>
-<span id="L458"><span class="lineNum">     458</span>              :   void on_profileBox_currentTextChanged(const QString &amp;name);</span>
-<span id="L459"><span class="lineNum">     459</span>              :   /**</span>
-<span id="L460"><span class="lineNum">     460</span>              :    * @brief Build and show the tree's context menu for the item under the</span>
-<span id="L461"><span class="lineNum">     461</span>              :    *        cursor: folder actions (open, add, users, rename, Share) or entry</span>
-<span id="L462"><span class="lineNum">     462</span>              :    *        actions (edit, rename), plus Delete.</span>
-<span id="L463"><span class="lineNum">     463</span>              :    * @param pos Viewport position of the right-click.</span>
-<span id="L464"><span class="lineNum">     464</span>              :    */</span>
-<span id="L465"><span class="lineNum">     465</span>              :   void showContextMenu(const QPoint &amp;pos);</span>
-<span id="L466"><span class="lineNum">     466</span>              :   /**</span>
-<span id="L467"><span class="lineNum">     467</span>              :    * @brief Make the entry a tree menu was opened on current again, for the</span>
-<span id="L468"><span class="lineNum">     468</span>              :    *        action picked from it: the current index may have moved on while</span>
-<span id="L469"><span class="lineNum">     469</span>              :    *        the menu was open.</span>
-<span id="L470"><span class="lineNum">     470</span>              :    * @param openedOn Absolute path of that entry; empty for a menu opened</span>
-<span id="L471"><span class="lineNum">     471</span>              :    *        beside the entries.</span>
-<span id="L472"><span class="lineNum">     472</span>              :    * @return false when the entry is gone or no longer listed: the action</span>
-<span id="L473"><span class="lineNum">     473</span>              :    *         must not run, and the status bar says why.</span>
-<span id="L474"><span class="lineNum">     474</span>              :    */</span>
-<span id="L475"><span class="lineNum">     475</span>              :   auto backOnMenuEntry(const QString &amp;openedOn) -&gt; bool;</span>
-<span id="L476"><span class="lineNum">     476</span>              :   /**</span>
-<span id="L477"><span class="lineNum">     477</span>              :    * @brief Add the Share submenu for the folder under the cursor: the</span>
-<span id="L478"><span class="lineNum">     478</span>              :    * entries are enabled only where a recipient list and a usable gpg or</span>
-<span id="L479"><span class="lineNum">     479</span>              :    * pass make them work.</span>
-<span id="L480"><span class="lineNum">     480</span>              :    * @param contextMenu The menu being built, which owns the submenu.</span>
-<span id="L481"><span class="lineNum">     481</span>              :    * @param s The settings the executables and the store come from.</span>
-<span id="L482"><span class="lineNum">     482</span>              :    */</span>
-<span id="L483"><span class="lineNum">     483</span>              :   void addShareMenu(QMenu &amp;contextMenu, const AppSettings &amp;s);</span>
-<span id="L484"><span class="lineNum">     484</span>              :   /**</span>
-<span id="L485"><span class="lineNum">     485</span>              :    * @brief Ask before deleting an entry or a folder, naming what goes and</span>
-<span id="L486"><span class="lineNum">     486</span>              :    * warning when the folder holds anything but entries.</span>
-<span id="L487"><span class="lineNum">     487</span>              :    * @param file Store-relative path being deleted.</span>
-<span id="L488"><span class="lineNum">     488</span>              :    * @param isDir Whether it is a folder.</span>
-<span id="L489"><span class="lineNum">     489</span>              :    * @return Whether the user said yes.</span>
-<span id="L490"><span class="lineNum">     490</span>              :    */</span>
-<span id="L491"><span class="lineNum">     491</span>              :   auto confirmDeletion(const QString &amp;file, bool isDir) -&gt; bool;</span>
-<span id="L492"><span class="lineNum">     492</span>              :   /**</span>
-<span id="L493"><span class="lineNum">     493</span>              :    * @brief Ask before removing a folder that is a link, which takes the link</span>
-<span id="L494"><span class="lineNum">     494</span>              :    * and leaves what it points to.</span>
-<span id="L495"><span class="lineNum">     495</span>              :    * @param file Store-relative path of the link.</span>
-<span id="L496"><span class="lineNum">     496</span>              :    * @return Whether the user said yes.</span>
-<span id="L497"><span class="lineNum">     497</span>              :    */</span>
-<span id="L498"><span class="lineNum">     498</span>              :   auto confirmLinkRemoval(const QString &amp;file) -&gt; bool;</span>
-<span id="L499"><span class="lineNum">     499</span>              :   /**</span>
-<span id="L500"><span class="lineNum">     500</span>              :    * @brief Show the text browser's standard context menu, reparented to the</span>
-<span id="L501"><span class="lineNum">     501</span>              :    *        window so the browser's stylesheet does not bleed into it.</span>
-<span id="L502"><span class="lineNum">     502</span>              :    * @param pos Viewport position of the right-click.</span>
+<span id="L435"><span class="lineNum">     435</span>              :    * @brief Enter in the search box: in content-search mode start (or, for an</span>
+<span id="L436"><span class="lineNum">     436</span>              :    *        empty query, cancel) the grep; otherwise select and show the first</span>
+<span id="L437"><span class="lineNum">     437</span>              :    *        matching entry.</span>
+<span id="L438"><span class="lineNum">     438</span>              :    */</span>
+<span id="L439"><span class="lineNum">     439</span>              :   void on_lineEdit_returnPressed();</span>
+<span id="L440"><span class="lineNum">     440</span>              :   /**</span>
+<span id="L441"><span class="lineNum">     441</span>              :    * @brief The user picked another profile: save its store, key and Git</span>
+<span id="L442"><span class="lineNum">     442</span>              :    *        flags as the active settings, re-root the tree and clear the</span>
+<span id="L443"><span class="lineNum">     443</span>              :    *        selection. Ignored during the fresh start and reverted while an</span>
+<span id="L444"><span class="lineNum">     444</span>              :    *        operation runs.</span>
+<span id="L445"><span class="lineNum">     445</span>              :    * @param name The chosen profile name.</span>
+<span id="L446"><span class="lineNum">     446</span>              :    */</span>
+<span id="L447"><span class="lineNum">     447</span>              :   void on_profileBox_currentTextChanged(const QString &amp;name);</span>
+<span id="L448"><span class="lineNum">     448</span>              :   /**</span>
+<span id="L449"><span class="lineNum">     449</span>              :    * @brief Build and show the tree's context menu for the item under the</span>
+<span id="L450"><span class="lineNum">     450</span>              :    *        cursor: folder actions (open, add, users, rename, Share) or entry</span>
+<span id="L451"><span class="lineNum">     451</span>              :    *        actions (edit, rename), plus Delete.</span>
+<span id="L452"><span class="lineNum">     452</span>              :    * @param pos Viewport position of the right-click.</span>
+<span id="L453"><span class="lineNum">     453</span>              :    */</span>
+<span id="L454"><span class="lineNum">     454</span>              :   void showContextMenu(const QPoint &amp;pos);</span>
+<span id="L455"><span class="lineNum">     455</span>              :   /**</span>
+<span id="L456"><span class="lineNum">     456</span>              :    * @brief Make the entry a tree menu was opened on current again, for the</span>
+<span id="L457"><span class="lineNum">     457</span>              :    *        action picked from it: the current index may have moved on while</span>
+<span id="L458"><span class="lineNum">     458</span>              :    *        the menu was open.</span>
+<span id="L459"><span class="lineNum">     459</span>              :    * @param openedOn Absolute path of that entry; empty for a menu opened</span>
+<span id="L460"><span class="lineNum">     460</span>              :    *        beside the entries.</span>
+<span id="L461"><span class="lineNum">     461</span>              :    * @return false when the entry is gone or no longer listed: the action</span>
+<span id="L462"><span class="lineNum">     462</span>              :    *         must not run, and the status bar says why.</span>
+<span id="L463"><span class="lineNum">     463</span>              :    */</span>
+<span id="L464"><span class="lineNum">     464</span>              :   auto backOnMenuEntry(const QString &amp;openedOn) -&gt; bool;</span>
+<span id="L465"><span class="lineNum">     465</span>              :   /**</span>
+<span id="L466"><span class="lineNum">     466</span>              :    * @brief Add the Share submenu for the folder under the cursor: the</span>
+<span id="L467"><span class="lineNum">     467</span>              :    * entries are enabled only where a recipient list and a usable gpg or</span>
+<span id="L468"><span class="lineNum">     468</span>              :    * pass make them work.</span>
+<span id="L469"><span class="lineNum">     469</span>              :    * @param contextMenu The menu being built, which owns the submenu.</span>
+<span id="L470"><span class="lineNum">     470</span>              :    * @param s The settings the executables and the store come from.</span>
+<span id="L471"><span class="lineNum">     471</span>              :    */</span>
+<span id="L472"><span class="lineNum">     472</span>              :   void addShareMenu(QMenu &amp;contextMenu, const AppSettings &amp;s);</span>
+<span id="L473"><span class="lineNum">     473</span>              :   /**</span>
+<span id="L474"><span class="lineNum">     474</span>              :    * @brief Ask before deleting an entry or a folder, naming what goes and</span>
+<span id="L475"><span class="lineNum">     475</span>              :    * warning when the folder holds anything but entries.</span>
+<span id="L476"><span class="lineNum">     476</span>              :    * @param file Store-relative path being deleted.</span>
+<span id="L477"><span class="lineNum">     477</span>              :    * @param isDir Whether it is a folder.</span>
+<span id="L478"><span class="lineNum">     478</span>              :    * @return Whether the user said yes.</span>
+<span id="L479"><span class="lineNum">     479</span>              :    */</span>
+<span id="L480"><span class="lineNum">     480</span>              :   auto confirmDeletion(const QString &amp;file, bool isDir) -&gt; bool;</span>
+<span id="L481"><span class="lineNum">     481</span>              :   /**</span>
+<span id="L482"><span class="lineNum">     482</span>              :    * @brief Ask before removing a folder that is a link, which takes the link</span>
+<span id="L483"><span class="lineNum">     483</span>              :    * and leaves what it points to.</span>
+<span id="L484"><span class="lineNum">     484</span>              :    * @param file Store-relative path of the link.</span>
+<span id="L485"><span class="lineNum">     485</span>              :    * @return Whether the user said yes.</span>
+<span id="L486"><span class="lineNum">     486</span>              :    */</span>
+<span id="L487"><span class="lineNum">     487</span>              :   auto confirmLinkRemoval(const QString &amp;file) -&gt; bool;</span>
+<span id="L488"><span class="lineNum">     488</span>              :   /**</span>
+<span id="L489"><span class="lineNum">     489</span>              :    * @brief Show the text browser's standard context menu, reparented to the</span>
+<span id="L490"><span class="lineNum">     490</span>              :    *        window so the browser's stylesheet does not bleed into it.</span>
+<span id="L491"><span class="lineNum">     491</span>              :    * @param pos Viewport position of the right-click.</span>
+<span id="L492"><span class="lineNum">     492</span>              :    */</span>
+<span id="L493"><span class="lineNum">     493</span>              :   void showBrowserContextMenu(const QPoint &amp;pos);</span>
+<span id="L494"><span class="lineNum">     494</span>              :   /**</span>
+<span id="L495"><span class="lineNum">     495</span>              :    * @brief The text browser's standard context menu, with &quot;Copy Link</span>
+<span id="L496"><span class="lineNum">     496</span>              :    *        Location&quot; copying through ClipboardManager.</span>
+<span id="L497"><span class="lineNum">     497</span>              :    *</span>
+<span id="L498"><span class="lineNum">     498</span>              :    * Qt's own action puts the link on the clipboard as bare text, without</span>
+<span id="L499"><span class="lineNum">     499</span>              :    * the secret hint, the autoclear, or a copied() report; the link can be</span>
+<span id="L500"><span class="lineNum">     500</span>              :    * the entry's URL with a token in it.</span>
+<span id="L501"><span class="lineNum">     501</span>              :    * @param pos Viewport position of the right-click.</span>
+<span id="L502"><span class="lineNum">     502</span>              :    * @return A new menu, parented to the window; the caller deletes it.</span>
 <span id="L503"><span class="lineNum">     503</span>              :    */</span>
-<span id="L504"><span class="lineNum">     504</span>              :   void showBrowserContextMenu(const QPoint &amp;pos);</span>
-<span id="L505"><span class="lineNum">     505</span>              :   /**</span>
-<span id="L506"><span class="lineNum">     506</span>              :    * @brief The text browser's standard context menu, with &quot;Copy Link</span>
-<span id="L507"><span class="lineNum">     507</span>              :    *        Location&quot; copying through ClipboardManager.</span>
-<span id="L508"><span class="lineNum">     508</span>              :    *</span>
-<span id="L509"><span class="lineNum">     509</span>              :    * Qt's own action puts the link on the clipboard as bare text, without</span>
-<span id="L510"><span class="lineNum">     510</span>              :    * the secret hint, the autoclear, or a copied() report; the link can be</span>
-<span id="L511"><span class="lineNum">     511</span>              :    * the entry's URL with a token in it.</span>
-<span id="L512"><span class="lineNum">     512</span>              :    * @param pos Viewport position of the right-click.</span>
-<span id="L513"><span class="lineNum">     513</span>              :    * @return A new menu, parented to the window; the caller deletes it.</span>
-<span id="L514"><span class="lineNum">     514</span>              :    */</span>
-<span id="L515"><span class="lineNum">     515</span>              :   auto browserContextMenu(const QPoint &amp;pos) -&gt; QMenu *;</span>
-<span id="L516"><span class="lineNum">     516</span>              :   /** @brief Context menu &quot;Open folder with file manager&quot; on the current</span>
-<span id="L517"><span class="lineNum">     517</span>              :    *         folder. */</span>
-<span id="L518"><span class="lineNum">     518</span>              :   void openFolder();</span>
-<span id="L519"><span class="lineNum">     519</span>              :   /**</span>
-<span id="L520"><span class="lineNum">     520</span>              :    * @brief Context menu &quot;Rename folder&quot;: ask for a new name and Move the</span>
-<span id="L521"><span class="lineNum">     521</span>              :    *        current folder, refusing a target outside the store.</span>
-<span id="L522"><span class="lineNum">     522</span>              :    */</span>
-<span id="L523"><span class="lineNum">     523</span>              :   void renameFolder();</span>
-<span id="L524"><span class="lineNum">     524</span>              :   /**</span>
-<span id="L525"><span class="lineNum">     525</span>              :    * @brief Open PasswordDialog on an existing entry, after a blocking pull</span>
-<span id="L526"><span class="lineNum">     526</span>              :    *        when auto-pull is on. Releases the panel's claim on the next</span>
-<span id="L527"><span class="lineNum">     527</span>              :    *        decrypt so the dialog's own Show does not repaint or copy.</span>
-<span id="L528"><span class="lineNum">     528</span>              :    * @param file Store-relative entry name; empty is a no-op.</span>
-<span id="L529"><span class="lineNum">     529</span>              :    */</span>
-<span id="L530"><span class="lineNum">     530</span>              :   void editPassword(const QString &amp;file);</span>
-<span id="L531"><span class="lineNum">     531</span>              :   /**</span>
-<span id="L532"><span class="lineNum">     532</span>              :    * @brief Context menu &quot;Rename password&quot;: ask for a new name and Move the</span>
-<span id="L533"><span class="lineNum">     533</span>              :    *        current entry within its folder, refusing a target outside the</span>
-<span id="L534"><span class="lineNum">     534</span>              :    *        store.</span>
-<span id="L535"><span class="lineNum">     535</span>              :    */</span>
-<span id="L536"><span class="lineNum">     536</span>              :   void renamePassword();</span>
-<span id="L537"><span class="lineNum">     537</span>              :   /**</span>
-<span id="L538"><span class="lineNum">     538</span>              :    * @brief Select-all and focus the search box once the window is visible;</span>
-<span id="L539"><span class="lineNum">     539</span>              :    *        sets m_firstShowCompleted only on success so showEvent() retries.</span>
-<span id="L540"><span class="lineNum">     540</span>              :    *        Looks the widget up by name because setWindowFlags() can rebuild</span>
-<span id="L541"><span class="lineNum">     541</span>              :    *        it under `ui-&gt;lineEdit` (Qt 6.11).</span>
-<span id="L542"><span class="lineNum">     542</span>              :    */</span>
-<span id="L543"><span class="lineNum">     543</span>              :   void focusInput();</span>
-<span id="L544"><span class="lineNum">     544</span>              :   /**</span>
-<span id="L545"><span class="lineNum">     545</span>              :    * @brief Ctrl+C on the tree: decrypt the current entry and let</span>
-<span id="L546"><span class="lineNum">     546</span>              :    *        passwordFromFileToClipboard() copy its first line. The newest</span>
-<span id="L547"><span class="lineNum">     547</span>              :    *        request wins (m_copyRequestFile). Does nothing while content</span>
-<span id="L548"><span class="lineNum">     548</span>              :    *        search results hide the tree.</span>
+<span id="L504"><span class="lineNum">     504</span>              :   auto browserContextMenu(const QPoint &amp;pos) -&gt; QMenu *;</span>
+<span id="L505"><span class="lineNum">     505</span>              :   /** @brief Context menu &quot;Open folder with file manager&quot; on the current</span>
+<span id="L506"><span class="lineNum">     506</span>              :    *         folder. */</span>
+<span id="L507"><span class="lineNum">     507</span>              :   void openFolder();</span>
+<span id="L508"><span class="lineNum">     508</span>              :   /**</span>
+<span id="L509"><span class="lineNum">     509</span>              :    * @brief Context menu &quot;Rename folder&quot;: ask for a new name and Move the</span>
+<span id="L510"><span class="lineNum">     510</span>              :    *        current folder, refusing a target outside the store.</span>
+<span id="L511"><span class="lineNum">     511</span>              :    */</span>
+<span id="L512"><span class="lineNum">     512</span>              :   void renameFolder();</span>
+<span id="L513"><span class="lineNum">     513</span>              :   /**</span>
+<span id="L514"><span class="lineNum">     514</span>              :    * @brief Open PasswordDialog on an existing entry, after a blocking pull</span>
+<span id="L515"><span class="lineNum">     515</span>              :    *        when auto-pull is on. Releases the panel's claim on the next</span>
+<span id="L516"><span class="lineNum">     516</span>              :    *        decrypt so the dialog's own Show does not repaint or copy.</span>
+<span id="L517"><span class="lineNum">     517</span>              :    * @param file Store-relative entry name; empty is a no-op.</span>
+<span id="L518"><span class="lineNum">     518</span>              :    */</span>
+<span id="L519"><span class="lineNum">     519</span>              :   void editPassword(const QString &amp;file);</span>
+<span id="L520"><span class="lineNum">     520</span>              :   /**</span>
+<span id="L521"><span class="lineNum">     521</span>              :    * @brief Context menu &quot;Rename password&quot;: ask for a new name and Move the</span>
+<span id="L522"><span class="lineNum">     522</span>              :    *        current entry within its folder, refusing a target outside the</span>
+<span id="L523"><span class="lineNum">     523</span>              :    *        store.</span>
+<span id="L524"><span class="lineNum">     524</span>              :    */</span>
+<span id="L525"><span class="lineNum">     525</span>              :   void renamePassword();</span>
+<span id="L526"><span class="lineNum">     526</span>              :   /**</span>
+<span id="L527"><span class="lineNum">     527</span>              :    * @brief Select-all and focus the search box once the window is visible;</span>
+<span id="L528"><span class="lineNum">     528</span>              :    *        sets m_firstShowCompleted only on success so showEvent() retries.</span>
+<span id="L529"><span class="lineNum">     529</span>              :    *        Looks the widget up by name because setWindowFlags() can rebuild</span>
+<span id="L530"><span class="lineNum">     530</span>              :    *        it under `ui-&gt;lineEdit` (Qt 6.11).</span>
+<span id="L531"><span class="lineNum">     531</span>              :    */</span>
+<span id="L532"><span class="lineNum">     532</span>              :   void focusInput();</span>
+<span id="L533"><span class="lineNum">     533</span>              :   /**</span>
+<span id="L534"><span class="lineNum">     534</span>              :    * @brief Ctrl+C on the tree: decrypt the current entry and let</span>
+<span id="L535"><span class="lineNum">     535</span>              :    *        passwordFromFileToClipboard() copy its first line. The newest</span>
+<span id="L536"><span class="lineNum">     536</span>              :    *        request wins (m_copyRequestFile). Does nothing while content</span>
+<span id="L537"><span class="lineNum">     537</span>              :    *        search results hide the tree.</span>
+<span id="L538"><span class="lineNum">     538</span>              :    */</span>
+<span id="L539"><span class="lineNum">     539</span>              :   void copyPasswordFromTreeview();</span>
+<span id="L540"><span class="lineNum">     540</span>              :   /**</span>
+<span id="L541"><span class="lineNum">     541</span>              :    * @brief Ctrl+C anywhere in the window: the selected text when the focus</span>
+<span id="L542"><span class="lineNum">     542</span>              :    *        is in a text view or a selectable label with a selection (the</span>
+<span id="L543"><span class="lineNum">     543</span>              :    *        shown entry, its field values, the OTP code, the process output),</span>
+<span id="L544"><span class="lineNum">     544</span>              :    *        otherwise the password (copyPasswordFromTreeview()).</span>
+<span id="L545"><span class="lineNum">     545</span>              :    *</span>
+<span id="L546"><span class="lineNum">     546</span>              :    * The shortcut is window-wide, and read-only text views and labels do not</span>
+<span id="L547"><span class="lineNum">     547</span>              :    * take Ctrl+C for themselves (line edits, the hidden password included,</span>
+<span id="L548"><span class="lineNum">     548</span>              :    * do), so a selected login or note was answered with the password.</span>
 <span id="L549"><span class="lineNum">     549</span>              :    */</span>
-<span id="L550"><span class="lineNum">     550</span>              :   void copyPasswordFromTreeview();</span>
+<span id="L550"><span class="lineNum">     550</span>              :   void copySelectionOrPassword();</span>
 <span id="L551"><span class="lineNum">     551</span>              :   /**</span>
-<span id="L552"><span class="lineNum">     552</span>              :    * @brief Ctrl+C anywhere in the window: the selected text when the focus</span>
-<span id="L553"><span class="lineNum">     553</span>              :    *        is in a text view or a selectable label with a selection (the</span>
-<span id="L554"><span class="lineNum">     554</span>              :    *        shown entry, its field values, the OTP code, the process output),</span>
-<span id="L555"><span class="lineNum">     555</span>              :    *        otherwise the password (copyPasswordFromTreeview()).</span>
-<span id="L556"><span class="lineNum">     556</span>              :    *</span>
-<span id="L557"><span class="lineNum">     557</span>              :    * The shortcut is window-wide, and read-only text views and labels do not</span>
-<span id="L558"><span class="lineNum">     558</span>              :    * take Ctrl+C for themselves (line edits, the hidden password included,</span>
-<span id="L559"><span class="lineNum">     559</span>              :    * do), so a selected login or note was answered with the password.</span>
-<span id="L560"><span class="lineNum">     560</span>              :    */</span>
-<span id="L561"><span class="lineNum">     561</span>              :   void copySelectionOrPassword();</span>
-<span id="L562"><span class="lineNum">     562</span>              :   /**</span>
-<span id="L563"><span class="lineNum">     563</span>              :    * @brief searchTimer fired: filter the tree on the typed words (matched</span>
-<span id="L564"><span class="lineNum">     564</span>              :    *        literally, in order, case-insensitively) and select the first</span>
-<span id="L565"><span class="lineNum">     565</span>              :    *        match; an empty query collapses the tree and deselects.</span>
+<span id="L552"><span class="lineNum">     552</span>              :    * @brief searchTimer fired: filter the tree on the typed words (matched</span>
+<span id="L553"><span class="lineNum">     553</span>              :    *        literally, in order, case-insensitively) and select the first</span>
+<span id="L554"><span class="lineNum">     554</span>              :    *        match; an empty query collapses the tree and deselects.</span>
+<span id="L555"><span class="lineNum">     555</span>              :    */</span>
+<span id="L556"><span class="lineNum">     556</span>              :   void onTimeoutSearch();</span>
+<span id="L557"><span class="lineNum">     557</span>              : </span>
+<span id="L558"><span class="lineNum">     558</span>              : private:</span>
+<span id="L559"><span class="lineNum">     559</span>              :   /**</span>
+<span id="L560"><span class="lineNum">     560</span>              :    * @brief A content search match as the results list shows it, by the</span>
+<span id="L561"><span class="lineNum">     561</span>              :    * display panel's rules: a one-time password secret never, the password</span>
+<span id="L562"><span class="lineNum">     562</span>              :    * and a hidden field (PasswordDisplayPanel::hides()) without their value.</span>
+<span id="L563"><span class="lineNum">     563</span>              :    * @param line A match from NativeGrep::matchFile().</span>
+<span id="L564"><span class="lineNum">     564</span>              :    * @param s The settings in use.</span>
+<span id="L565"><span class="lineNum">     565</span>              :    * @return The text to show.</span>
 <span id="L566"><span class="lineNum">     566</span>              :    */</span>
-<span id="L567"><span class="lineNum">     567</span>              :   void onTimeoutSearch();</span>
-<span id="L568"><span class="lineNum">     568</span>              : </span>
-<span id="L569"><span class="lineNum">     569</span>              : private:</span>
+<span id="L567"><span class="lineNum">     567</span>              :   [[nodiscard]] auto grepLineForDisplay(const QString &amp;line,</span>
+<span id="L568"><span class="lineNum">     568</span>              :                                         const AppSettings &amp;s) const -&gt; QString;</span>
+<span id="L569"><span class="lineNum">     569</span>              : </span>
 <span id="L570"><span class="lineNum">     570</span>              :   /**</span>
 <span id="L571"><span class="lineNum">     571</span>              :    * @brief The UI-neutral glue to the backends (output, status, clipboard,</span>
 <span id="L572"><span class="lineNum">     572</span>              :    *        QR codes); created in the constructor, deleted in the destructor.</span>

@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('sshauthsock_8c
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="class_ssh_auth_sock.html#aa5db3a45da13ec228c035d199d4dd1ff">  110</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_ssh_auth_sock.html#aa5db3a45da13ec228c035d199d4dd1ff">SshAuthSock::initialise</a>(<span class="keyword">const</span> QString &amp;<span class="keyword">override</span>) {</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>  <span class="comment">// Honour any value already in the environment — terminal launches,</span></div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>  <span class="comment">// explicit `.desktop` Exec= overrides, and parent-process exports must win.</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="keywordflow">if</span> (!qgetenv(<span class="stringliteral">&quot;SSH_AUTH_SOCK&quot;</span>).isEmpty()) {</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>  <span class="keywordflow">if</span> (!qEnvironmentVariableIsEmpty(<span class="stringliteral">&quot;SSH_AUTH_SOCK&quot;</span>)) {</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>  }</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
