@@ -110,7 +110,7 @@ auto SshAuthSock::overrideStatus(const QString &path) -> OverrideStatus {
 void SshAuthSock::initialise(const QString &override) {
   // Honour any value already in the environment — terminal launches,
   // explicit `.desktop` Exec= overrides, and parent-process exports must win.
-  if (!qgetenv("SSH_AUTH_SOCK").isEmpty()) {
+  if (!qEnvironmentVariableIsEmpty("SSH_AUTH_SOCK")) {
     return;
   }
 

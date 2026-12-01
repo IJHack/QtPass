@@ -242,7 +242,7 @@ constexpr int kReencryptMaxListedFailures = 15;
  */
 /// Stands for a recipient no key ID names: one gpg encrypted to without
 /// saying whom, or whoever left a list gpg can no longer encrypt to.
-const QString kUnknownReader = QStringLiteral("?");
+constexpr QLatin1StringView kUnknownReader("?");
 
 auto encryptArgs(QStringList leading, const QString &output,
                  const QStringList &recipients) -> QStringList {

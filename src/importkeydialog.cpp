@@ -25,29 +25,17 @@
 #include <QString>
 #include <utility>
 
-// Locale-independent: gpg's machine-readable status output via --status-fd 1.
-// See doc/DETAILS in the GnuPG source for IMPORT_OK / IMPORTED grammar.
-// Doxygen reads `Type name(args);` as a function, so these three constants
-// are hidden from it and described here instead.
-/// @cond
-// All three are anchored at the start of the line: gpg echoes the key's
-// user ID, which whoever made the key chooses, on the IMPORTED line and in
-// the human line, so "[GNUPG:] IMPORT_OK 1 <hex>" inside a user ID must not
-// pass for gpg's own status line and name the fingerprint to verify.
-// `[GNUPG:] IMPORT_OK <reason> <fingerprint>`: captures the full fingerprint
-// (40 hex, or 64 for v5/v6 keys), the preferred identifier, which ends the
-// line.
-static const QRegularExpression IMPORT_OK_RE(QStringLiteral(
-    R"(^\[GNUPG:\] IMPORT_OK \d+ ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$)"));
-// `[GNUPG:] IMPORTED <keyid> <userid>`: captures the 16-hex long key id, tried
-// after IMPORT_OK_RE.
-static const QRegularExpression IMPORTED_RE(
-    QStringLiteral(R"(^\[GNUPG:\] IMPORTED ([0-9A-Fa-f]{16})(?: |$))"));
-// Fallback for the human-readable (English-locale) `gpg: key <id>: ...
-// imported` line, last resort when no status line was seen.
-static const QRegularExpression KEY_IMPORTED_FALLBACK(QStringLiteral(
-    R"(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)"));
-/// @endcond
+namespace {
+
+/// A line break, a CRLF one included (gpg on Windows). Not
+/// Util::newLinesRegex(): a lone carriage return stays inside its line,
+/// so that one in a user ID gpg echoes cannot start a line of its own.
+auto lineBreak() -> const QRegularExpression & {
+  static const QRegularExpression regex(QStringLiteral("\\r?\\n"));
+  return regex;
+}
+
+} // namespace
 
 ImportKeyDialog::ImportKeyDialog(QString gpgExe, QWidget *parent, int timeoutMs)
     : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(std::move(gpgExe)),
@@ -292,8 +280,7 @@ auto ImportKeyDialog::runGpg(const QStringList &args, const QString &input,
 
 auto ImportKeyDialog::keysInBlock(const QString &listing) -> BlockKeys {
   BlockKeys keys;
-  const QStringList lines = listing.split(
-      QRegularExpression(QStringLiteral("\\r?\\n")), Qt::SkipEmptyParts);
+  const QStringList lines = listing.split(lineBreak(), Qt::SkipEmptyParts);
   for (const QString &line : lines) {
     if (line.startsWith(QLatin1String("pub:"))) {
       ++keys.publicKeys;
@@ -307,8 +294,26 @@ auto ImportKeyDialog::keysInBlock(const QString &listing) -> BlockKeys {
 auto ImportKeyDialog::parseGpgImportOutput(const QString &output) -> QString {
   // Line by line, a CRLF end included (gpg on Windows): the patterns are
   // anchored at both ends of the line.
-  const QStringList lines = output.split(
-      QRegularExpression(QStringLiteral("\\r?\\n")), Qt::SkipEmptyParts);
+  const QStringList lines = output.split(lineBreak(), Qt::SkipEmptyParts);
+  // Locale-independent: gpg's machine-readable status output via --status-fd 1.
+  // See doc/DETAILS in the GnuPG source for IMPORT_OK / IMPORTED grammar.
+  // All three are anchored at the start of the line: gpg echoes the key's
+  // user ID, which whoever made the key chooses, on the IMPORTED line and in
+  // the human line, so "[GNUPG:] IMPORT_OK 1 <hex>" inside a user ID must not
+  // pass for gpg's own status line and name the fingerprint to verify.
+  // `[GNUPG:] IMPORT_OK <reason> <fingerprint>`: captures the full fingerprint
+  // (40 hex, or 64 for v5/v6 keys), the preferred identifier, which ends the
+  // line.
+  static const QRegularExpression importOk(QStringLiteral(
+      R"(^\[GNUPG:\] IMPORT_OK \d+ ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})$)"));
+  // `[GNUPG:] IMPORTED <keyid> <userid>`: captures the 16-hex long key id,
+  // tried after importOk.
+  static const QRegularExpression imported(
+      QStringLiteral(R"(^\[GNUPG:\] IMPORTED ([0-9A-Fa-f]{16})(?: |$))"));
+  // Fallback for the human-readable (English-locale) `gpg: key <id>: ...
+  // imported` line, last resort when no status line was seen.
+  static const QRegularExpression humanImported(QStringLiteral(
+      R"(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)"));
   // The order here is the priority order: prefer the locale-independent
   // status lines over the English human-readable line, and within the
   // status lines prefer IMPORT_OK (full fingerprint) over IMPORTED
@@ -317,19 +322,19 @@ auto ImportKeyDialog::parseGpgImportOutput(const QString &output) -> QString {
   // output (which emits IMPORTED before IMPORT_OK) must not pick the
   // weaker identifier.
   for (const QString &line : lines) {
-    const QRegularExpressionMatch match = IMPORT_OK_RE.match(line);
+    const QRegularExpressionMatch match = importOk.match(line);
     if (match.hasMatch()) {
       return match.captured(1);
     }
   }
   for (const QString &line : lines) {
-    const QRegularExpressionMatch match = IMPORTED_RE.match(line);
+    const QRegularExpressionMatch match = imported.match(line);
     if (match.hasMatch()) {
       return match.captured(1);
     }
   }
   for (const QString &line : lines) {
-    const QRegularExpressionMatch match = KEY_IMPORTED_FALLBACK.match(line);
+    const QRegularExpressionMatch match = humanImported.match(line);
     if (match.hasMatch()) {
       return match.captured(1);
     }
