@@ -1,0 +1,5 @@
+<map id="ImitatePass::placePendingInsert" name="ImitatePass::placePendingInsert">
+<area shape="rect" id="Node000001" title="Finish the oldest pending insert after its gpg step: place the ciphertext with placeEncryptedFile(),..." alt="" coords="210,5,402,50"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="5,14,162,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,28,162,30,162,25,197,27"/>
+</map>

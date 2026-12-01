@@ -1,0 +1,21 @@
+<map id="ImitatePass::placePendingInsert" name="ImitatePass::placePendingInsert">
+<area shape="rect" id="Node000001" title="Finish the oldest pending insert after its gpg step: place the ciphertext with placeEncryptedFile(),..." alt="" coords="5,74,198,119"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a832612d1570d30b723025069fe26325c" title="Bring the ciphertext gpg wrote to output into the store as file (Util::copyFileReplacing): through a ..." alt="" coords="246,31,474,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,75,275,61,270,63,199,80"/>
+<area shape="rect" id="Node000007" href="$class_entry_record.html#ac88570e9d7fca25adb250ac0d897b8a0" title="Record entries this device has just written." alt="" coords="272,83,448,110"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="198,94,259,96,254,97,198,99"/>
+<area shape="rect" id="Node000009" href="$class_pass.html#a433f0bf99f1a4fdd8e56944ff234eb2b" title="The unfinished git operation in progress in the store, if any." alt="" coords="256,134,464,179"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="198,116,249,130,243,130,198,122"/>
+<area shape="rect" id="Node000003" href="$class_util.html#ac134662c3a71ca1cd0ec04642e9a6255" title="Copy the regular file src to the name dst through stageFileReplacing(): src is read through a handle ..." alt="" coords="522,31,692,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,42,509,44,504,45,475,47"/>
+<area shape="rect" id="Node000004" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="749,5,907,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="692,32,736,30,731,30,693,37"/>
+<area shape="rect" id="Node000005" href="$class_util.html#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (..." alt="" coords="740,57,916,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="693,52,728,59,722,59,693,57"/>
+<area shape="rect" id="Node000006" href="$class_util.html#ab0e1c40d3ccc706e0d74d246361a2640" title="Give the file at from the name to, atomically and without following anything: the operating system&#39;s ..." alt="" coords="964,57,1087,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="916,69,951,71,946,71,916,74"/>
+<area shape="rect" id="Node000008" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="526,83,688,110"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="448,94,513,96,508,97,449,99"/>
+<area shape="rect" id="Node000010" href="$class_pass.html#a5cb7bb449be8c12124b3c3be6d94e3a7" title="Run a git command in the store&#39;s repository, blocking." alt="" coords="552,143,662,170"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="465,154,539,156,534,157,465,159"/>
+</map>

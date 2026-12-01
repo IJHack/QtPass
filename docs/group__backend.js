@@ -121,6 +121,7 @@ var group__backend =
       [ "pgit", "class_imitate_pass.html#af337264de66506f7f949169654aa267d", null ],
       [ "pgpg", "class_imitate_pass.html#ad1536a8c72d90824d55e4f02a2fbd3d9", null ],
       [ "placeEncryptedFile", "class_imitate_pass.html#a832612d1570d30b723025069fe26325c", null ],
+      [ "placePendingInsert", "class_imitate_pass.html#a3bf3cf5f28c135c956e02a779696f50d", null ],
       [ "prepareBlocking", "class_imitate_pass.html#a06038deee0bbe31a75b9580e1d2990ae", null ],
       [ "previousListOf", "class_imitate_pass.html#a1102a932479245a3024b9d44b93465e7", null ],
       [ "primaryKeysOf", "class_imitate_pass.html#a16040e5942453c908bdaa892357ac08b", null ],
