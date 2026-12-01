@@ -226,6 +226,16 @@ jobs:
         # file per suite for the upload below.
         run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }} check TESTARGS="--platform offscreen -o -,txt -o qtpass.junit.xml,junitxml"
 
+      # The upload below installs Codecov's test-results-parser with pip.
+      # "Install Qt" leaves a Python 3.15 first in PATH, which has no wheel
+      # of it yet: pip then builds it from source, fails, and the upload
+      # step reports success with nothing uploaded.
+      - name: A Python with a wheel of the Codecov parser
+        if: steps.need_build.outputs.run_build == 'true' && !cancelled()
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
       - name: Upload test results to Codecov
         # Also after a failed make check: a test that fails on one platform
         # only, or only now and then, is what Test Analytics is for.
