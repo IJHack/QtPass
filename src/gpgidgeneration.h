@@ -358,6 +358,38 @@ private:
   static auto staleList(const QString &gpgIdFile, const Header &header,
                         qint64 last, const QString &recordPath, QString *error)
       -> Verdict;
+
+  /**
+   * @brief The second half of accept(), for a list whose header parsed and
+   * fits its folder: check it against what this device accepted before (the
+   * store's id, the generation and its bytes) and record it when it passes.
+   * @param gpgIdFile The `.gpg-id` the bytes came from.
+   * @param header What its header says.
+   * @param contents The signed list's bytes.
+   * @param storeRoot The configured store.
+   * @param error Receives the reason for any verdict but Accepted, if not
+   *        null.
+   * @return The verdict, as accept() returns it.
+   */
+  static auto acceptAgainstRecord(const QString &gpgIdFile,
+                                  const Header &header,
+                                  const QByteArray &contents,
+                                  const QString &storeRoot, QString *error)
+      -> Verdict;
+
+  /**
+   * @brief The refusal for a list of the generation accepted here whose
+   * bytes differ: two devices saved at once, or a swap.
+   * @param gpgIdFile The `.gpg-id` the bytes came from.
+   * @param generation Its generation.
+   * @param last The generation this device accepted before (the same).
+   * @param recordPath The record file, which the text names.
+   * @param error Receives the reason, if not null.
+   * @return Conflict.
+   */
+  static auto conflictingList(const QString &gpgIdFile, qint64 generation,
+                              qint64 last, const QString &recordPath,
+                              QString *error) -> Verdict;
 };
 
 #endif // SRC_GPGIDGENERATION_H_

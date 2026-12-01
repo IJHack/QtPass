@@ -61,6 +61,18 @@ class RealPass : public Pass {
   void reportReencryptFailure(Enums::PROCESS pid, const QString &out,
                               const QString &err);
   /**
+   * @brief Finish a `pass init`, `mv` or `cp`: hold the automatic push for
+   * a run that left entries to the previous recipients or failed after its
+   * commit, release the holds a clean init covers, report what Git did not
+   * record, then send any deferred push and hand the completion on.
+   * @param pid PASS_INIT, PASS_MOVE or PASS_COPY.
+   * @param exitCode pass's exit code.
+   * @param out pass's standard output.
+   * @param err pass's and gpg's standard error, status lines included.
+   */
+  void finishRecipientRun(Enums::PROCESS pid, int exitCode, const QString &out,
+                          const QString &err);
+  /**
    * @brief Once the last queued init, move or copy has completed, make the
    * push asked for meanwhile (GitPush()). An automatic one is dropped while
    * a re-encryption in this store is held, and the status line says why; one

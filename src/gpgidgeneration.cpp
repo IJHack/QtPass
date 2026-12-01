@@ -379,6 +379,29 @@ struct Transaction {
     entries->lists = std::move(updated);
     return true;
   }
+
+  /// Whether @p generation with @p digest is what is recorded for @p key:
+  /// the list this device accepted last for it.
+  [[nodiscard]] auto accepted(const QString &key, qint64 generation,
+                              const QString &digest) const -> bool {
+    return this->generation(key) == generation && this->digest(key) == digest;
+  }
+
+  /// Note @p key at generation 0, once: a later removal of its list is
+  /// then told apart from a folder that never had one.
+  auto noteOnce(const QString &key, QString *error) -> bool {
+    return known(key) || remember(key, 0, QString(), error);
+  }
+
+  /// Pin @p id for the store with @p key on first sight of it: nothing to
+  /// do when an id is pinned already or @p id is none.
+  auto pinOnFirstSight(const QString &key, const std::optional<QString> &id,
+                       QString *error) -> bool {
+    if (store(key) || !id) {
+      return true;
+    }
+    return pinStore(key, *id, error);
+  }
 };
 
 /// Whether @p value holds a control character (a line break, a tab, a NUL,
@@ -739,72 +762,86 @@ auto GpgIdGeneration::accept(const QString &gpgIdFile,
   if (!boundToItsFolder(gpgIdFile, *header, storeRoot, error)) {
     return Verdict::WrongFolder;
   }
+  return acceptAgainstRecord(gpgIdFile, *header, contents, storeRoot, error);
+}
+
+auto GpgIdGeneration::acceptAgainstRecord(const QString &gpgIdFile,
+                                          const Header &header,
+                                          const QByteArray &contents,
+                                          const QString &storeRoot,
+                                          QString *error) -> Verdict {
   Transaction t;
   if (!t.ok(error)) {
     return Verdict::RecordUnavailable;
   }
   const QString k = key(gpgIdFile);
   const qint64 last = t.generation(k);
-  const qint64 generation = header->generation;
+  const qint64 generation = header.generation;
   const QString bytes = digest(contents);
   // Before anything that could preselect the list's recipients (a rollback
   // is recovered through the Users dialog): a list of another store is no
   // history of this one.
   const QString storeKey = key(storeRoot);
   const std::optional<QString> pinned = t.store(storeKey);
-  if (pinned && !ofThisStore(gpgIdFile, *header, *pinned,
-                             generation == last && t.digest(k) == bytes,
-                             t.storesFile, error)) {
+  if (pinned &&
+      !ofThisStore(gpgIdFile, header, *pinned, t.accepted(k, generation, bytes),
+                   t.storesFile, error)) {
     return Verdict::WrongStore;
   }
-  // First sight of the store's id, on a list that is otherwise accepted.
-  const auto pinHere = [&]() {
-    if (pinned || !header->store) {
-      return true;
-    }
-    return t.pinStore(storeKey, *header->store, error);
-  };
   if (generation < last) {
-    return staleList(gpgIdFile, *header, last, t.path, error);
+    return staleList(gpgIdFile, header, last, t.path, error);
   }
   if (generation == 0) {
     // pass writes headerless lists on every change, so differing bytes here
     // are normal, not a conflict. Generation 0 has no freshness to keep
     // (SECURITY.md). Still noted, once, so that a removal of the list is
     // told apart from a folder that never had one (Pass::skippedGpgId()).
-    if (!t.known(k) && !t.remember(k, 0, QString(), error)) {
+    if (!t.noteOnce(k, error)) {
       return Verdict::RecordUnavailable;
     }
-    return pinHere() ? Verdict::Accepted : Verdict::RecordUnavailable;
+    // First sight of the store's id, on a list that is otherwise accepted.
+    return t.pinOnFirstSight(storeKey, header.store, error)
+               ? Verdict::Accepted
+               : Verdict::RecordUnavailable;
   }
   if (generation == last) {
     // Same generation, different bytes: two devices both made 19 from 18
     // (Git's conflict), or a swap. A record without a digest (an unrecorded
     // reservation) takes these bytes as the ones.
     const std::optional<QString> known = t.digest(k);
-    if (known && *known != bytes) {
-      if (error)
-        *error = tr("The signed recipient list %1 is generation %2, the same "
-                    "generation as a different list this device accepted "
-                    "before. Either two devices saved recipients at the same "
-                    "time (Git will have shown the conflict), or an authentic "
-                    "list of that generation was swapped in. %3")
-                     .arg(gpgIdFile)
-                     .arg(generation)
-                     .arg(wayThrough(last, t.path,
-                                     tr("checking the recipients and saving")));
-      return Verdict::Conflict;
-    }
     if (known) {
-      return pinHere() ? Verdict::Accepted : Verdict::RecordUnavailable;
+      if (*known != bytes) {
+        return conflictingList(gpgIdFile, generation, last, t.path, error);
+      }
+      return t.pinOnFirstSight(storeKey, header.store, error)
+                 ? Verdict::Accepted
+                 : Verdict::RecordUnavailable;
     }
   }
   // The pin first: a generation recorded with the pin's write failing would
   // leave the store unpinned for the next list, another store's included.
-  if (!pinHere() || !t.remember(k, generation, bytes, error)) {
+  if (!t.pinOnFirstSight(storeKey, header.store, error) ||
+      !t.remember(k, generation, bytes, error)) {
     return Verdict::RecordUnavailable;
   }
   return Verdict::Accepted;
+}
+
+auto GpgIdGeneration::conflictingList(const QString &gpgIdFile,
+                                      qint64 generation, qint64 last,
+                                      const QString &recordPath, QString *error)
+    -> Verdict {
+  if (error)
+    *error = tr("The signed recipient list %1 is generation %2, the same "
+                "generation as a different list this device accepted "
+                "before. Either two devices saved recipients at the same "
+                "time (Git will have shown the conflict), or an authentic "
+                "list of that generation was swapped in. %3")
+                 .arg(gpgIdFile)
+                 .arg(generation)
+                 .arg(wayThrough(last, recordPath,
+                                 tr("checking the recipients and saving")));
+  return Verdict::Conflict;
 }
 
 auto GpgIdGeneration::ofThisStore(const QString &gpgIdFile,
