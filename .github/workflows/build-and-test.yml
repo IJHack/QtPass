@@ -222,7 +222,24 @@ jobs:
         # this makes it write to the standard streams, where the log can see it.
         env:
           QT_FORCE_STDERR_LOGGING: ${{ runner.os == 'Windows' && '1' || '' }}
-        run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }} check TESTARGS="--platform offscreen"
+        # Two loggers: the plain report on the console, as before, and a JUnit
+        # file per suite for the upload below.
+        run: ${{ runner.os == 'Windows' && 'nmake' || 'make' }} check TESTARGS="--platform offscreen -o -,txt -o qtpass.junit.xml,junitxml"
+
+      - name: Upload test results to Codecov
+        # Also after a failed make check: a test that fails on one platform
+        # only, or only now and then, is what Test Analytics is for.
+        if: steps.need_build.outputs.run_build == 'true' && !cancelled()
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: "tests/auto/*/qtpass.junit.xml"
+          report_type: test_results
+          flags: ${{ matrix.name }}-qt${{ matrix.qt }}
+          use_pypi: true
+          # Informational, as in documentation.yml: an upload that fails
+          # must not fail a job whose tests passed.
+          fail_ci_if_error: false
 
       - name: Clipboard tests on X11
         if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
