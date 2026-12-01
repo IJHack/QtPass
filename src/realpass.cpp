@@ -754,6 +754,29 @@ auto namedChanges(const QStringList &lines) -> QString {
   }
   return named;
 }
+
+/**
+ * @brief The files of a move or copy that Git would no longer ignore where
+ *        they land, as `old > new` lines.
+ * @param moving The ignored files, where they are now.
+ * @param landed The same files, where they land.
+ * @param travelling Those of @p moving that a rule inside the folder
+ *        ignores: the rule goes with them.
+ * @param ignoredThere Those of @p landed that Git ignores there.
+ * @return The exposed files, in the order of @p moving.
+ */
+auto exposedWhereLanded(const QStringList &moving, const QStringList &landed,
+                        const QStringList &travelling,
+                        const QStringList &ignoredThere) -> QStringList {
+  QStringList exposed;
+  for (qsizetype i = 0; i < landed.size(); ++i) {
+    if (!travelling.contains(moving.at(i)) &&
+        !ignoredThere.contains(landed.at(i))) {
+      exposed << moving.at(i) + QStringLiteral(" > ") + landed.at(i);
+    }
+  }
+  return exposed;
+}
 } // namespace
 
 auto RealPass::refuseUnrecordedChanges(const QStringList &paths,
@@ -940,28 +963,17 @@ auto RealPass::refuseIgnoredThatMoves(const QString &src, const QString &dest)
   // ignores stays ignored where it lands, and decides there: deeper rules
   // win. Into a folder that is already there, a rule waiting deeper in it
   // could undo that, so only the lookup there counts.
-  QStringList travelling;
-  QStringList rules;
-  if (!QFileInfo::exists(landing) &&
-      checkIgnore(fromRepository, moving, true, &rules)) {
-    for (qsizetype i = 0; i + 3 < rules.size(); i += 4) {
-      if (rules.at(i).startsWith(from + QLatin1Char('/'))) {
-        travelling << rules.at(i + 3);
-      }
-    }
-  }
+  const QStringList travelling =
+      QFileInfo::exists(landing)
+          ? QStringList()
+          : ignoredByRulesWithin(fromRepository, from, moving);
   // A lookup that failed counts nothing as ignored: the move is refused.
   QStringList ignoredThere;
   if (!checkIgnore(toRepository, landed, false, &ignoredThere)) {
     ignoredThere.clear();
   }
-  QStringList exposed;
-  for (qsizetype i = 0; i < landed.size(); ++i) {
-    if (!travelling.contains(moving.at(i)) &&
-        !ignoredThere.contains(landed.at(i))) {
-      exposed << moving.at(i) + QStringLiteral(" > ") + landed.at(i);
-    }
-  }
+  const QStringList exposed =
+      exposedWhereLanded(moving, landed, travelling, ignoredThere);
   if (exposed.isEmpty()) {
     return false;
   }
@@ -974,6 +986,21 @@ auto RealPass::refuseIgnoredThatMoves(const QString &src, const QString &dest)
   emit critical(tr("Ignored files would be committed"), why);
   emit processErrorExit(1, why);
   return true;
+}
+
+auto RealPass::ignoredByRulesWithin(const QString &repository,
+                                    const QString &from,
+                                    const QStringList &moving) -> QStringList {
+  QStringList travelling;
+  QStringList rules;
+  if (checkIgnore(repository, moving, true, &rules)) {
+    for (qsizetype i = 0; i + 3 < rules.size(); i += 4) {
+      if (rules.at(i).startsWith(from + QLatin1Char('/'))) {
+        travelling << rules.at(i + 3);
+      }
+    }
+  }
+  return travelling;
 }
 
 auto RealPass::checkIgnore(const QString &repository, const QStringList &paths,

@@ -271,7 +271,14 @@ auto primaryFingerprintOf(const QString &output, const QString &key)
   return holders.size() == 1 ? holders.first() : QString();
 }
 
-auto blocksHolding(const QString &output, const QString &key) -> QStringList {
+namespace {
+/**
+ * @brief A key as gpg is given it, reduced to the ID or fingerprint its
+ *        colon listing shows: upper case, without a `0x` or a trailing `!`.
+ * @param key The key as configured or typed.
+ * @return The bare ID or fingerprint; empty for none.
+ */
+auto bareKey(const QString &key) -> QString {
   QString wanted = key.trimmed().toUpper();
   if (wanted.endsWith(QLatin1Char('!'))) {
     wanted.chop(1);
@@ -279,6 +286,25 @@ auto blocksHolding(const QString &output, const QString &key) -> QStringList {
   if (wanted.startsWith(QLatin1String("0X"))) {
     wanted.remove(0, 2);
   }
+  return wanted;
+}
+
+/**
+ * @brief Add the block's primary fingerprint to @p holders when the block
+ *        holds the key, once.
+ * @param holders The primaries found so far.
+ * @param primary The block's primary fingerprint; empty when none was read.
+ * @param holds Whether the block holds the key.
+ */
+void addHolder(QStringList &holders, const QString &primary, bool holds) {
+  if (holds && !primary.isEmpty() && !holders.contains(primary)) {
+    holders << primary;
+  }
+}
+} // namespace
+
+auto blocksHolding(const QString &output, const QString &key) -> QStringList {
+  const QString wanted = bareKey(key);
   if (wanted.isEmpty()) {
     return {};
   }
@@ -293,9 +319,7 @@ auto blocksHolding(const QString &output, const QString &key) -> QStringList {
     return isId && props[GPG_FIELD_KEY_ID].toUpper().endsWith(wanted);
   };
   const auto endBlock = [&] {
-    if (holds && !primary.isEmpty() && !holders.contains(primary)) {
-      holders << primary;
-    }
+    addHolder(holders, primary, holds);
     primary.clear();
     holds = false;
   };
