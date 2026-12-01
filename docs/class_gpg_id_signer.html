@@ -161,7 +161,7 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:aa88d2f58405a056d72bba32958fdd77a" id="r_aa88d2f58405a056d72bba32958fdd77a"><td class="memItemLeft">static constexpr qint64&#160;</td><td class="memItemRight"><a class="el" href="#aa88d2f58405a056d72bba32958fdd77a">kMaxSignatureBytes</a> = 4 * 1024</td></tr>
+<tr class="memitem:aa88d2f58405a056d72bba32958fdd77a" id="r_aa88d2f58405a056d72bba32958fdd77a"><td class="memItemLeft">static constexpr qint64&#160;</td><td class="memItemRight"><a class="el" href="#aa88d2f58405a056d72bba32958fdd77a">kMaxSignatureBytes</a> = qint64{4} * 1024</td></tr>
 <tr class="memdesc:aa88d2f58405a056d72bba32958fdd77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most bytes of a .gpg-id.sig <a class="el" href="#adf8bf20ff4e46bdb5b8b8b7ff8c2d858" title="Check a detached signature against the given bytes: gpg must report a VALIDSIG whose key or primary-k...">verify()</a> hands to gpg.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
@@ -882,7 +882,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">qint64 GpgIdSigner::kMaxSignatureBytes = 4 * 1024</td>
+          <td class="memname">qint64 GpgIdSigner::kMaxSignatureBytes = qint64{4} * 1024</td>
         </tr>
       </table>
   </td>

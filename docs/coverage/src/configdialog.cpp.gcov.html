@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 17:13:45</td>
+            <td class="headerValue">2026-12-01 19:51:36</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
@@ -866,7 +866,7 @@
 <span id="L793"><span class="lineNum">     793</span>              :   int currentRow = -1;</span>
 <span id="L794"><span class="lineNum">     794</span> <span class="tlaGNC">         125 :   for (auto i = profiles.cbegin(); i != profiles.cend(); ++i) {</span></span>
 <span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">          39 :     if (i.key() == currentProfile) {</span></span>
-<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">          18 :       currentRow = m_entries.size();</span></span>
+<span id="L796"><span class="lineNum">     796</span> <span class="tlaGNC">          18 :       currentRow = static_cast&lt;int&gt;(m_entries.size());</span></span>
 <span id="L797"><span class="lineNum">     797</span>              :     }</span>
 <span id="L798"><span class="lineNum">     798</span> <span class="tlaGNC">          39 :     m_entries.append({i.key(), i.value(), i.key()});</span></span>
 <span id="L799"><span class="lineNum">     799</span> <span class="tlaGNC">          39 :     ui-&gt;profileList-&gt;addItem(i.key());</span></span>
@@ -1003,7 +1003,7 @@
 <span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">           7 :   entry.profile.path = ui-&gt;storePath-&gt;text();</span></span>
 <span id="L931"><span class="lineNum">     931</span> <span class="tlaGNC">           7 :   m_entries.append(entry);</span></span>
 <span id="L932"><span class="lineNum">     932</span> <span class="tlaGNC">           7 :   ui-&gt;profileList-&gt;addItem(entry.name);</span></span>
-<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">           7 :   ui-&gt;profileList-&gt;setCurrentRow(m_entries.size() - 1);</span></span>
+<span id="L933"><span class="lineNum">     933</span> <span class="tlaGNC">           7 :   ui-&gt;profileList-&gt;setCurrentRow(static_cast&lt;int&gt;(m_entries.size()) - 1);</span></span>
 <span id="L934"><span class="lineNum">     934</span> <span class="tlaGNC">           7 :   ui-&gt;profileName-&gt;setFocus();</span></span>
 <span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">           7 :   ui-&gt;profileName-&gt;selectAll();</span></span>
 <span id="L936"><span class="lineNum">     936</span> <span class="tlaGNC">           7 :   validate();</span></span>

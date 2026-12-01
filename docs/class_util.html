@@ -231,7 +231,7 @@ Static Public Attributes</h2></td></tr>
 <tr class="memdesc:a3f6f66ae7d72dbdebda3e086c7ab6998"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest name <a class="el" href="#ad56543fef6f716ae7acb2e201cdf965e" title="A name or path from the store, as a label or list shows it: one line, at most max characters.">shownName()</a> leaves whole.  <br /></td></tr>
 <tr class="memitem:a8925bde844b953909be54f7e2f42065e" id="r_a8925bde844b953909be54f7e2f42065e"><td class="memItemLeft">static constexpr qsizetype&#160;</td><td class="memItemRight"><a class="el" href="#a8925bde844b953909be54f7e2f42065e">kMaxUnbrokenRun</a> = 10000</td></tr>
 <tr class="memdesc:a8925bde844b953909be54f7e2f42065e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest run without white space <a class="el" href="#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n...">hasLongUnbrokenRun()</a> allows.  <br /></td></tr>
-<tr class="memitem:a8ba8f3a6d040fd6ec7f2291431404f6a" id="r_a8ba8f3a6d040fd6ec7f2291431404f6a"><td class="memItemLeft">static constexpr qint64&#160;</td><td class="memItemRight"><a class="el" href="#a8ba8f3a6d040fd6ec7f2291431404f6a">kMaxGpgIdBytes</a> = 1024 * 1024</td></tr>
+<tr class="memitem:a8ba8f3a6d040fd6ec7f2291431404f6a" id="r_a8ba8f3a6d040fd6ec7f2291431404f6a"><td class="memItemLeft">static constexpr qint64&#160;</td><td class="memItemRight"><a class="el" href="#a8ba8f3a6d040fd6ec7f2291431404f6a">kMaxGpgIdBytes</a> = qint64{1024} * 1024</td></tr>
 <tr class="memdesc:a8ba8f3a6d040fd6ec7f2291431404f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most bytes of a .gpg-id <a class="el" href="class_qt_pass.html" title="Application-level glue between the pass backends and whatever shows their results: turns the backends...">QtPass</a> reads.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
@@ -2488,7 +2488,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">qint64 Util::kMaxGpgIdBytes = 1024 * 1024</td>
+          <td class="memname">qint64 Util::kMaxGpgIdBytes = qint64{1024} * 1024</td>
         </tr>
       </table>
   </td>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 17:13:45</td>
+            <td class="headerValue">2026-12-01 19:51:36</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">89.1&nbsp;%</td>
@@ -1222,7 +1222,7 @@
 <span id="L1149"><span class="lineNum">    1149</span>              :   // insert, and a co-writer could pad an entry to gigabytes. An encryption</span>
 <span id="L1150"><span class="lineNum">    1150</span>              :   // never gives the same head twice, as the session key encrypted to each</span>
 <span id="L1151"><span class="lineNum">    1151</span>              :   // recipient comes first and is fresh every time.</span>
-<span id="L1152"><span class="lineNum">    1152</span>              :   constexpr qint64 kHeadBytes = 64 * 1024;</span>
+<span id="L1152"><span class="lineNum">    1152</span>              :   constexpr qint64 kHeadBytes = qint64{64} * 1024;</span>
 <span id="L1153"><span class="lineNum">    1153</span> <span class="tlaGNC">          13 :   const QByteArray head = file.read(kHeadBytes);</span></span>
 <span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">          13 :   if (head.isEmpty() &amp;&amp; file.size() &gt; 0) {</span></span>
 <span id="L1155"><span class="lineNum">    1155</span> <span class="tlaUNC">           0 :     return {};</span></span>

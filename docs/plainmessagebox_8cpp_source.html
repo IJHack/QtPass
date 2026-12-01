@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('plainmessagebo
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span>{</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">constexpr</span> qsizetype kMaxLines = 40;</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">constexpr</span> qsizetype kMaxChars = 4000;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">constexpr</span> qsizetype kMaxDetailChars = 256 * 1024;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">constexpr</span> qsizetype kMaxDetailChars = qsizetype{256} * 1024;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">auto</span> slice(<span class="keyword">const</span> QString &amp;text, qsizetype chars, <span class="keywordtype">bool</span> fromEnd) -&gt; QString {</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="keywordflow">if</span> (chars &gt;= text.size()) {</div>

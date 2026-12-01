@@ -224,7 +224,7 @@ Static Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
-<tr class="memitem:a3f93c8c34e0ed6c0a951e0793ccaf85c" id="r_a3f93c8c34e0ed6c0a951e0793ccaf85c"><td class="memItemLeft">static constexpr qsizetype&#160;</td><td class="memItemRight"><a class="el" href="#a3f93c8c34e0ed6c0a951e0793ccaf85c">kMaxStderrBytes</a> = 64 * 1024</td></tr>
+<tr class="memitem:a3f93c8c34e0ed6c0a951e0793ccaf85c" id="r_a3f93c8c34e0ed6c0a951e0793ccaf85c"><td class="memItemLeft">static constexpr qsizetype&#160;</td><td class="memItemRight"><a class="el" href="#a3f93c8c34e0ed6c0a951e0793ccaf85c">kMaxStderrBytes</a> = qsizetype{64} * 1024</td></tr>
 <tr class="memdesc:a3f93c8c34e0ed6c0a951e0793ccaf85c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most bytes of a command's stderr kept: the first and the last half of this, with a note of how much was left out between.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-slots" class="groupheader"><a id="pri-slots" name="pri-slots"></a>
@@ -2318,7 +2318,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">qsizetype Executor::kMaxStderrBytes = 64 * 1024</td>
+          <td class="memname">qsizetype Executor::kMaxStderrBytes = qsizetype{64} * 1024</td>
         </tr>
       </table>
   </td>
