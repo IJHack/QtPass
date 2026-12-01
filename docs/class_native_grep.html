@@ -284,7 +284,7 @@ Private Attributes</h2></td></tr>
 
 <p>Ask running searches to stop without waiting for them: the walk ends at the next file and a gpg that is decrypting is terminated by its own worker thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00284">284</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00336">336</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -551,7 +551,6 @@ kMaxMatches, more entries were not searched". </p>
 </div><div class="memdoc">
 
 <p>Decrypt one .gpg file and return its trimmed lines matching <code class="param">rx</code>. </p>
-<p>Decrypt one .gpg file and return lines matching rx.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">env</td><td>Environment for gpg. </td></tr>
@@ -565,12 +564,12 @@ kMaxMatches, more entries were not searched". </p>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Matching lines, at most kMaxMatchesPerEntry and then a marker (<a class="el" href="#a5923d0185ca5c7739b00ef8159a11681" title="Whether a line in a result is the marker for &quot;more matches inthis entry&quot; rather than a match.">isMoreMarker()</a>) when there are more; empty when gpg fails, is cancelled or nothing matches. A match in the first line is marked (<a class="el" href="#a54b11323f2f692cdf24ee5fffcd9f92c" title="Whether a line in a result is a match in the entry&#39;s first line, the password: passwordMatchText() is...">isPasswordMatch()</a>), one in a line holding a one-time password secret is only a marker (<a class="el" href="#af1a96b33afcc5c919805cc284ad7722b" title="Whether a line in a result stands for a match in a line holding a one-time password secret (FileConte...">isOtpMarker()</a>), and a cut <span class="tt">name: value</span> line keeps its whole name, or shows none of its value when the name is too long to keep. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00043">43</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00176">176</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
 <div id="dynsection-9-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_aebc3ffea28a2a5a324a90562c1043641_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_aebc3ffea28a2a5a324a90562c1043641_cgraph.svg" width="372" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
@@ -679,12 +678,12 @@ kMaxMatches, more entries were not searched". </p>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>(entry name without .gpg, matching lines) per file with matches, at most kMaxMatches lines in all, an entry cut short ending in a marker (<a class="el" href="#a5923d0185ca5c7739b00ef8159a11681" title="Whether a line in a result is the marker for &quot;more matches inthis entry&quot; rather than a match.">isMoreMarker()</a>); when the walk stopped at that budget with entries left, a last result that is a marker (<a class="el" href="#aa2bfb9a0d2fcdf94150d325e58e988d7" title="Whether a result is the marker for &quot;the search stopped atkMaxMatches, more entries were not searched&quot;...">isStoppedMarker()</a>). Empty when the search is stopped. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00160">160</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00212">212</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
 <div id="dynsection-12-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_a9c2523a0d1d82bc0201c6730bfa13a10_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_a9c2523a0d1d82bc0201c6730bfa13a10_cgraph.svg" width="612" height="164"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
@@ -743,12 +742,12 @@ kMaxMatches, more entries were not searched". </p>
 </dl>
 <p>Results are emitted on the owner's thread via QMetaObject::invokeMethod. A sequence counter discards results from superseded searches; the previous search is asked to stop but not waited for, since blocking the UI thread while gpg decrypts would freeze the interface. </p>
 
-<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00214">214</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="nativegrep_8cpp_source.html#l00266">266</a> of file <a class="el" href="nativegrep_8cpp_source.html">nativegrep.cpp</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
 <div id="dynsection-14-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_a393b6a05c39649304a77151702b76ec7_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_native_grep_a393b6a05c39649304a77151702b76ec7_cgraph.svg" width="100%" height="459"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-15" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-15-summary" class="dynsummary">
