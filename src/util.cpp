@@ -24,6 +24,7 @@
 #include <QUrl>
 
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <memory>
 #include <optional>
@@ -597,7 +598,7 @@ auto Util::mkpathForStore(const QString &path) -> bool {
   // (PASSWORD_STORE_UMASK=007) gets group folders, the default owner-only.
   const int umask = Executor::childUmask() >= 0 ? Executor::childUmask() : 077;
   QFile::Permissions permissions;
-  const QFile::Permission bits[] = {
+  const std::array<QFile::Permission, 9> bits = {
       QFile::ReadOwner, QFile::WriteOwner, QFile::ExeOwner,
       QFile::ReadGroup, QFile::WriteGroup, QFile::ExeGroup,
       QFile::ReadOther, QFile::WriteOther, QFile::ExeOther};
@@ -1782,9 +1783,9 @@ auto Util::copyFileReplacing(const QString &src, const QString &dst,
   return stageFileReplacing(
       dst, replace,
       [&src, &dst, &in](QFileDevice &staged) -> QString {
-        char buf[64 * 1024];
+        std::array<char, std::size_t{64} * 1024> buf;
         for (;;) {
-          const qint64 n = in.read(buf, sizeof buf);
+          const qint64 n = in.read(buf.data(), buf.size());
           if (n < 0) {
             return QCoreApplication::translate("Util", "Cannot read %1: %2")
                 .arg(src, in.errorString());
@@ -1792,7 +1793,7 @@ auto Util::copyFileReplacing(const QString &src, const QString &dst,
           if (n == 0) {
             return {};
           }
-          if (staged.write(buf, n) != n) {
+          if (staged.write(buf.data(), n) != n) {
             return QCoreApplication::translate("Util", "Cannot write %1: %2")
                 .arg(dst, staged.errorString());
           }

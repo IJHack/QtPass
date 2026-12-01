@@ -1485,7 +1485,7 @@ auto MainWindow::firstFile(QModelIndex parentIndex) -> QModelIndex {
         return childFile;
     }
   }
-  return QModelIndex();
+  return {};
 }
 
 // Guards the input dialogs (create, move, rename) against names like

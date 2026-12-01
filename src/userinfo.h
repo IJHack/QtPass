@@ -21,7 +21,7 @@ struct UserInfo {
   /**
    * @brief Construct a UserInfo with default (invalid/disabled) state.
    */
-  UserInfo() {}
+  UserInfo() = default;
 
   /**
    * @brief Check full validity per GnuPG validity codes.

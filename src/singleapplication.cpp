@@ -26,8 +26,8 @@
 SingleApplication::SingleApplication(
     int &argc, char *argv[], // NOLINT(modernize-avoid-c-arrays)
     QString uniqueKey)
-    : QApplication(argc, argv), _isRunning(false),
-      _uniqueKey(std::move(uniqueKey)), _lock(lockPathFor(_uniqueKey)) {
+    : QApplication(argc, argv), _uniqueKey(std::move(uniqueKey)),
+      _lock(lockPathFor(_uniqueKey)) {
   // Stale only when its process is gone: a running instance holds the lock
   // for as long as it runs, far beyond any age limit.
   _lock.setStaleLockTime(0);

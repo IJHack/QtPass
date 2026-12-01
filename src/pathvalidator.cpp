@@ -85,7 +85,7 @@ auto PathValidator::isTargetSpelled(const QString &storeRoot,
   if (canonical.isEmpty() || canonical.compare(root, cs) == 0) {
     return false;
   }
-  const auto atOrUnder = [cs](const QString &p, const QString &dir) {
+  const auto atOrUnder = [](const QString &p, const QString &dir) {
     const QString prefix =
         dir.endsWith(QLatin1Char('/')) ? dir : dir + QLatin1Char('/');
     return p.compare(dir, cs) == 0 || p.startsWith(prefix, cs);

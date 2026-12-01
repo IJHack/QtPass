@@ -17,6 +17,7 @@
 #include "base32.h"
 
 #include <optional>
+#include <string_view>
 
 namespace {
 
@@ -27,15 +28,15 @@ namespace {
  * bits; the short final group is widened to 10, 20, 25 or 35 bits.
  * @{
  */
-constexpr quint64 MASK_40BIT = quint64(0xF8) << 32;
-constexpr quint64 MASK_35BIT = quint64(0x7C0000000);
-constexpr quint64 MASK_25BIT = quint64(0x1F00000);
-constexpr quint64 MASK_20BIT = quint64(0xF8000);
-constexpr quint64 MASK_10BIT = quint64(0x3E0);
+constexpr quint64 MASK_40BIT = quint64{0xF8} << 32;
+constexpr quint64 MASK_35BIT = quint64{0x7C0000000};
+constexpr quint64 MASK_25BIT = quint64{0x1F00000};
+constexpr quint64 MASK_20BIT = quint64{0xF8000};
+constexpr quint64 MASK_10BIT = quint64{0x3E0};
 /** @} */
 
 /** @brief The 32 RFC 4648 symbols, indexed by 5-bit value. */
-constexpr char kAlphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+constexpr std::string_view kAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
 /** @brief Alphabet position of '2', the first digit symbol. */
 constexpr quint8 ALPH_POS_2 = 26;
 
@@ -178,7 +179,7 @@ auto Base32::decode(const QByteArray &encodedData) -> QByteArray {
     }
 
     const int offset = (nQuantumBytes - 1) * 8;
-    quint64 mask = quint64(0xFF) << offset;
+    quint64 mask = quint64{0xFF} << offset;
     for (int n = offset; n >= 0 && o < nBytes; n -= 8) {
       out[o++] = static_cast<char>((quantum & mask) >> n);
       mask >>= 8;
