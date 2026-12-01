@@ -1065,11 +1065,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
-- A store tree menu open on a folder that is removed meanwhile (a pull, or
-  another program) now closes, also on macOS. There the tree passed the
-  selection on to the next row, and the menu stayed open: Delete or Rename
-  then acted on that entry. The menu now closes once another entry is
-  current.
+- An action picked from a store tree menu now runs on the entry the menu was
+  opened on. On macOS the tree passed the selection on to the next row when a
+  folder was removed meanwhile (a pull, or another program), and the menu
+  stayed open: Delete or Rename then acted on that entry. When the entry is
+  gone, the action does nothing and the status bar says so.
 - Switching to a profile with its own Git settings no longer changes the Git
   page. The profile's "Use Git", "Automatically push" and "Automatically
   pull" replaced the Git page's values for good, so every profile without

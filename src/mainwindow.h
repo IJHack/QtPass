@@ -465,6 +465,16 @@ private slots:
    */
   void showContextMenu(const QPoint &pos);
   /**
+   * @brief Make the entry a tree menu was opened on current again, for the
+   *        action picked from it: the current index may have moved on while
+   *        the menu was open.
+   * @param openedOn Absolute path of that entry; empty for a menu opened
+   *        beside the entries.
+   * @return false when the entry is gone or no longer listed: the action
+   *         must not run, and the status bar says why.
+   */
+  auto backOnMenuEntry(const QString &openedOn) -> bool;
+  /**
    * @brief Add the Share submenu for the folder under the cursor: the
    * entries are enabled only where a recipient list and a usable gpg or
    * pass make them work.
