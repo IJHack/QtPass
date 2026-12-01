@@ -1,4 +1,12 @@
-Checks: 'modernize-*,performance-*,bugprone-*,google-explicit-constructor,google-build-using-namespace,google-runtime-int,google-default-arguments,-modernize-use-trailing-return-type,-modernize-use-nodiscard,-bugprone-throwing-static-initialization,-bugprone-easily-swappable-parameters'
+# Off, as noise for this code base (measured in #2440 with LLVM 23: 113 of
+# 210 findings):
+# - bugprone-signed-bitwise: Qt's flag enums are signed, so combining flags
+#   with | and & is flagged at every use.
+# - bugprone-invalid-enum-default-initialization: flags every
+#   value-initialised enum (`Enum e{};`) whose zero is no named value.
+# - performance-enum-size: asks for a smaller underlying type on every small
+#   enum; the memory saved is a few bytes.
+Checks: 'modernize-*,performance-*,bugprone-*,google-explicit-constructor,google-build-using-namespace,google-runtime-int,google-default-arguments,-modernize-use-trailing-return-type,-modernize-use-nodiscard,-bugprone-throwing-static-initialization,-bugprone-easily-swappable-parameters,-bugprone-signed-bitwise,-bugprone-invalid-enum-default-initialization,-performance-enum-size'
 WarningsAsErrors: '*'
 # clang-tidy matches this with llvm::Regex (POSIX ERE), which has no
 # lookahead: the previous '^(?!.*qprogressindicator).*$' therefore matched no
