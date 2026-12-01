@@ -18,6 +18,7 @@ var hierarchy =
     [ "RealPass::InsertRecord", "struct_real_pass_1_1_insert_record.html", null ],
     [ "RnpCrypto::KeyInfo", "struct_rnp_crypto_1_1_key_info.html", null ],
     [ "RealPass::LinkCommit", "struct_real_pass_1_1_link_commit.html", null ],
+    [ "ImitatePass::ListKeys", "struct_imitate_pass_1_1_list_keys.html", null ],
     [ "NamedValue", "struct_named_value.html", null ],
     [ "PassBackendFactory", "class_pass_backend_factory.html", null ],
     [ "RealPass::PassMoveTarget", "struct_real_pass_1_1_pass_move_target.html", null ],
@@ -103,6 +104,7 @@ var hierarchy =
       [ "ProgramsWizardPage", "class_programs_wizard_page.html", null ],
       [ "StoreWizardPage", "class_store_wizard_page.html", null ]
     ] ],
+    [ "ImitatePass::ReaderChange", "struct_imitate_pass_1_1_reader_change.html", null ],
     [ "Pass::RecipientsForEditing", "struct_pass_1_1_recipients_for_editing.html", null ],
     [ "ImitatePass::ReencryptResult", "struct_imitate_pass_1_1_reencrypt_result.html", null ],
     [ "ResolvedGpgconfCommand", "struct_resolved_gpgconf_command.html", null ],
@@ -120,6 +122,7 @@ var hierarchy =
     [ "ImitatePass::UncommittedGpgId", "struct_imitate_pass_1_1_uncommitted_gpg_id.html", null ],
     [ "UserInfo", "struct_user_info.html", null ],
     [ "Util", "class_util.html", null ],
+    [ "ImitatePass::WhoReads", "struct_imitate_pass_1_1_who_reads.html", null ],
     [ "NativeGrep::Worker", "struct_native_grep_1_1_worker.html", null ],
     [ "ImitatePass::WrittenGpgId", "struct_imitate_pass_1_1_written_gpg_id.html", null ],
     [ "Executor::WslCommand", "struct_executor_1_1_wsl_command.html", null ]

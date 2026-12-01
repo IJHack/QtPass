@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 00:12:13</td>
+            <td class="headerValue">2026-12-01 00:39:22</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -167,10 +167,10 @@
 <span id="L94"><span class="lineNum">      94</span>              :     // later dialog would take its own report for an earlier one and wait for</span>
 <span id="L95"><span class="lineNum">      95</span>              :     // ever. Idle cannot fall between a dialog's insertsPending() read and its</span>
 <span id="L96"><span class="lineNum">      96</span>              :     // own report, since that insert keeps the executor busy.</span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">         138 :     m_insertsPending = 0;</span></span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         138 :     m_insertedEntries.clear();</span></span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         138 :     emit idle();</span></span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         138 :   });</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">         139 :     m_insertsPending = 0;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         139 :     m_insertedEntries.clear();</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         139 :     emit idle();</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         139 :   });</span></span>
 <span id="L101"><span class="lineNum">     101</span>              :   // Each queued process starts in the environment as the store is then:</span>
 <span id="L102"><span class="lineNum">     102</span>              :   // the Git pin is judged at that moment (dequeuing() comes just before the</span>
 <span id="L103"><span class="lineNum">     103</span>              :   // start, on this thread).</span>
@@ -1217,18 +1217,18 @@
 <span id="L1144"><span class="lineNum">    1144</span>              :   }</span>
 <span id="L1145"><span class="lineNum">    1145</span> <span class="tlaGNC">          58 : }</span></span>
 <span id="L1146"><span class="lineNum">    1146</span>              : </span>
-<span id="L1147"><span class="lineNum">    1147</span> <span class="tlaGNC">        2083 : auto Pass::withCurrentGitPin(QProcessEnvironment base) const</span></span>
+<span id="L1147"><span class="lineNum">    1147</span> <span class="tlaGNC">        2085 : auto Pass::withCurrentGitPin(QProcessEnvironment base) const</span></span>
 <span id="L1148"><span class="lineNum">    1148</span>              :     -&gt; QProcessEnvironment {</span>
-<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">        2083 :   if (m_settings.gitUseParentRepository || m_settings.passStore.isEmpty()) {</span></span>
+<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">        2085 :   if (m_settings.gitUseParentRepository || m_settings.passStore.isEmpty()) {</span></span>
 <span id="L1150"><span class="lineNum">    1150</span> <span class="tlaGNC">          17 :     return base;</span></span>
 <span id="L1151"><span class="lineNum">    1151</span>              :   }</span>
-<span id="L1152"><span class="lineNum">    1152</span> <span class="tlaGNC">        4132 :   base.remove(QStringLiteral(&quot;GIT_DIR&quot;));</span></span>
-<span id="L1153"><span class="lineNum">    1153</span> <span class="tlaGNC">        4132 :   base.remove(QStringLiteral(&quot;GIT_WORK_TREE&quot;));</span></span>
+<span id="L1152"><span class="lineNum">    1152</span> <span class="tlaGNC">        4136 :   base.remove(QStringLiteral(&quot;GIT_DIR&quot;));</span></span>
+<span id="L1153"><span class="lineNum">    1153</span> <span class="tlaGNC">        4136 :   base.remove(QStringLiteral(&quot;GIT_WORK_TREE&quot;));</span></span>
 <span id="L1154"><span class="lineNum">    1154</span>              :   for (const auto &amp;[name, value] : Util::gitStoreVariables(</span>
-<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaGNC">        6208 :            m_settings.passStore, m_settings.gitExecutable)) {</span></span>
-<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">        2076 :     base.insert(name, value);</span></span>
+<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaGNC">        6214 :            m_settings.passStore, m_settings.gitExecutable)) {</span></span>
+<span id="L1156"><span class="lineNum">    1156</span> <span class="tlaGNC">        2078 :     base.insert(name, value);</span></span>
 <span id="L1157"><span class="lineNum">    1157</span>              :   }</span>
-<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">        2066 :   return base;</span></span>
+<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">        2068 :   return base;</span></span>
 <span id="L1159"><span class="lineNum">    1159</span>              : }</span>
 <span id="L1160"><span class="lineNum">    1160</span>              : </span>
 <span id="L1161"><span class="lineNum">    1161</span> <span class="tlaGNC">        1205 : auto Pass::maxOutputArgs() -&gt; QStringList {</span></span>
@@ -1245,10 +1245,10 @@
 <span id="L1172"><span class="lineNum">    1172</span>              : #endif</span>
 <span id="L1173"><span class="lineNum">    1173</span>              : </span>
 <span id="L1174"><span class="lineNum">    1174</span>              : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaGNC">        4530 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaGNC">        4375 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1176"><span class="lineNum">    1176</span>              :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1177"><span class="lineNum">    1177</span> <span class="tlaGNC">        8106 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaGNC">        3576 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1177"><span class="lineNum">    1177</span> <span class="tlaGNC">        7878 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaGNC">        3503 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1179"><span class="lineNum">    1179</span>              : }</span>
 <span id="L1180"><span class="lineNum">    1180</span>              : </span>
 <span id="L1181"><span class="lineNum">    1181</span>              : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1262,70 +1262,70 @@
 <span id="L1189"><span class="lineNum">    1189</span>              : </span>
 <span id="L1190"><span class="lineNum">    1190</span>              : /// The folder whose list @p for_file wants: its own for a folder, its</span>
 <span id="L1191"><span class="lineNum">    1191</span>              : /// folder's for an entry.</span>
-<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaGNC">        1392 : auto gpgIdLookup(const QString &amp;for_file, const QString &amp;passStore)</span></span>
+<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaGNC">        1308 : auto gpgIdLookup(const QString &amp;for_file, const QString &amp;passStore)</span></span>
 <span id="L1193"><span class="lineNum">    1193</span>              :     -&gt; GpgIdLookup {</span>
-<span id="L1194"><span class="lineNum">    1194</span> <span class="tlaGNC">        1392 :   const QString normalizedFile = QDir::fromNativeSeparators(for_file);</span></span>
+<span id="L1194"><span class="lineNum">    1194</span> <span class="tlaGNC">        1308 :   const QString normalizedFile = QDir::fromNativeSeparators(for_file);</span></span>
 <span id="L1195"><span class="lineNum">    1195</span>              :   // Inside the store means at a path boundary: &quot;/store-other/x&quot; is not</span>
 <span id="L1196"><span class="lineNum">    1196</span>              :   // under &quot;/store&quot;, however the prefix compares.</span>
 <span id="L1197"><span class="lineNum">    1197</span>              :   const QString storeDir =</span>
-<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        1392 :       QDir::cleanPath(QDir::fromNativeSeparators(passStore));</span></span>
-<span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">        1392 :   const QString storePrefix = storeDir.endsWith(QLatin1Char('/'))</span></span>
-<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        1392 :                                   ? storeDir</span></span>
-<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        1392 :                                   : storeDir + QLatin1Char('/');</span></span>
-<span id="L1202"><span class="lineNum">    1202</span> <span class="tlaGNC">        1392 :   const QString cleanFile = QDir::cleanPath(normalizedFile);</span></span>
-<span id="L1203"><span class="lineNum">    1203</span> <span class="tlaGNC">        1392 :   const bool insideStore = isAtOrUnder(cleanFile, storeDir, storePrefix);</span></span>
+<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        1308 :       QDir::cleanPath(QDir::fromNativeSeparators(passStore));</span></span>
+<span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">        1308 :   const QString storePrefix = storeDir.endsWith(QLatin1Char('/'))</span></span>
+<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        1308 :                                   ? storeDir</span></span>
+<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        1308 :                                   : storeDir + QLatin1Char('/');</span></span>
+<span id="L1202"><span class="lineNum">    1202</span> <span class="tlaGNC">        1308 :   const QString cleanFile = QDir::cleanPath(normalizedFile);</span></span>
+<span id="L1203"><span class="lineNum">    1203</span> <span class="tlaGNC">        1308 :   const bool insideStore = isAtOrUnder(cleanFile, storeDir, storePrefix);</span></span>
 <span id="L1204"><span class="lineNum">    1204</span>              :   // A relative name is one inside the store; an absolute path outside it</span>
 <span id="L1205"><span class="lineNum">    1205</span>              :   // stays what it is and the walk stops at once.</span>
 <span id="L1206"><span class="lineNum">    1206</span>              :   const QString fullPath =</span>
 <span id="L1207"><span class="lineNum">    1207</span> <span class="tlaGNC">          21 :       insideStore || (QDir::isAbsolutePath(cleanFile) &amp;&amp;</span></span>
 <span id="L1208"><span class="lineNum">    1208</span> <span class="tlaGNC">           5 :                       !cleanFile.startsWith(QLatin1Char(':')))</span></span>
-<span id="L1209"><span class="lineNum">    1209</span> <span class="tlaGNC">        1392 :           ? cleanFile</span></span>
+<span id="L1209"><span class="lineNum">    1209</span> <span class="tlaGNC">        1308 :           ? cleanFile</span></span>
 <span id="L1210"><span class="lineNum">    1210</span> <span class="tlaGNC">          11 :           : storePrefix + cleanFile;</span></span>
 <span id="L1211"><span class="lineNum">    1211</span>              :   // A folder (trailing separator, which cleanPath() dropped, or an existing</span>
 <span id="L1212"><span class="lineNum">    1212</span>              :   // directory) wants its own list; an entry wants its folder's.</span>
 <span id="L1213"><span class="lineNum">    1213</span>              :   const bool isFolder =</span>
-<span id="L1214"><span class="lineNum">    1214</span> <span class="tlaGNC">        1392 :       normalizedFile.endsWith(QLatin1Char('/')) || QFileInfo(fullPath).isDir();</span></span>
+<span id="L1214"><span class="lineNum">    1214</span> <span class="tlaGNC">        1308 :       normalizedFile.endsWith(QLatin1Char('/')) || QFileInfo(fullPath).isDir();</span></span>
 <span id="L1215"><span class="lineNum">    1215</span>              :   // A folder that does not exist yet (an entry saved into a new folder, a</span>
 <span id="L1216"><span class="lineNum">    1216</span>              :   // move to one) starts the walk at its nearest existing ancestor in the</span>
 <span id="L1217"><span class="lineNum">    1217</span>              :   // store, as pass's set_gpg_recipients does: otherwise the walk ended at</span>
 <span id="L1218"><span class="lineNum">    1218</span>              :   // once and the store root's list was taken over the one in between.</span>
 <span id="L1219"><span class="lineNum">    1219</span>              :   const QString folder =</span>
-<span id="L1220"><span class="lineNum">    1220</span> <span class="tlaGNC">        3485 :       QDir::cleanPath(isFolder ? fullPath : QFileInfo(fullPath).absolutePath());</span></span>
+<span id="L1220"><span class="lineNum">    1220</span> <span class="tlaGNC">        3317 :       QDir::cleanPath(isFolder ? fullPath : QFileInfo(fullPath).absolutePath());</span></span>
 <span id="L1221"><span class="lineNum">    1221</span>              :   QString start = folder;</span>
-<span id="L1222"><span class="lineNum">    1222</span> <span class="tlaGNC">        1428 :   while (!QFileInfo(start).exists() &amp;&amp;</span></span>
-<span id="L1223"><span class="lineNum">    1223</span> <span class="tlaGNC">        2838 :          isAtOrUnder(QDir::cleanPath(start), storeDir, storePrefix) &amp;&amp;</span></span>
-<span id="L1224"><span class="lineNum">    1224</span> <span class="tlaGNC">        1428 :          QDir::cleanPath(start) != storeDir) {</span></span>
+<span id="L1222"><span class="lineNum">    1222</span> <span class="tlaGNC">        1344 :   while (!QFileInfo(start).exists() &amp;&amp;</span></span>
+<span id="L1223"><span class="lineNum">    1223</span> <span class="tlaGNC">        2670 :          isAtOrUnder(QDir::cleanPath(start), storeDir, storePrefix) &amp;&amp;</span></span>
+<span id="L1224"><span class="lineNum">    1224</span> <span class="tlaGNC">        1344 :          QDir::cleanPath(start) != storeDir) {</span></span>
 <span id="L1225"><span class="lineNum">    1225</span> <span class="tlaGNC">          36 :     start = QFileInfo(start).absolutePath();</span></span>
 <span id="L1226"><span class="lineNum">    1226</span>              :   }</span>
-<span id="L1227"><span class="lineNum">    1227</span> <span class="tlaGNC">        1392 :   return {QDir(start), folder, storeDir, storePrefix};</span></span>
-<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">        1392 : }</span></span>
+<span id="L1227"><span class="lineNum">    1227</span> <span class="tlaGNC">        1308 :   return {QDir(start), folder, storeDir, storePrefix};</span></span>
+<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">        1308 : }</span></span>
 <span id="L1229"><span class="lineNum">    1229</span>              : </span>
 <span id="L1230"><span class="lineNum">    1230</span>              : /// Whether @p candidate can be its folder's .gpg-id: a regular file, as</span>
 <span id="L1231"><span class="lineNum">    1231</span>              : /// pass looks for (test -f), so a folder under the name is passed over as</span>
 <span id="L1232"><span class="lineNum">    1232</span>              : /// pass passes it. A link under the name is not: whoever planted it chose</span>
 <span id="L1233"><span class="lineNum">    1233</span>              : /// the recipients elsewhere.</span>
-<span id="L1234"><span class="lineNum">    1234</span> <span class="tlaGNC">        2449 : auto isOwnGpgId(const QFileInfo &amp;candidate) -&gt; bool {</span></span>
-<span id="L1235"><span class="lineNum">    1235</span> <span class="tlaGNC">        3203 :   return candidate.isFile() &amp;&amp; !candidate.isSymLink() &amp;&amp;</span></span>
-<span id="L1236"><span class="lineNum">    1236</span> <span class="tlaGNC">         754 :          !candidate.isJunction();</span></span>
+<span id="L1234"><span class="lineNum">    1234</span> <span class="tlaGNC">        2364 : auto isOwnGpgId(const QFileInfo &amp;candidate) -&gt; bool {</span></span>
+<span id="L1235"><span class="lineNum">    1235</span> <span class="tlaGNC">        3034 :   return candidate.isFile() &amp;&amp; !candidate.isSymLink() &amp;&amp;</span></span>
+<span id="L1236"><span class="lineNum">    1236</span> <span class="tlaGNC">         670 :          !candidate.isJunction();</span></span>
 <span id="L1237"><span class="lineNum">    1237</span>              : }</span>
 <span id="L1238"><span class="lineNum">    1238</span>              : </span>
 <span id="L1239"><span class="lineNum">    1239</span>              : /// Walk up from the lookup's start to the first folder inside the store</span>
 <span id="L1240"><span class="lineNum">    1240</span>              : /// that has its own .gpg-id; nothing when none does. A link under the name</span>
 <span id="L1241"><span class="lineNum">    1241</span>              : /// is skipped, so the parent's list applies instead.</span>
-<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaGNC">         801 : auto nearestGpgId(const GpgIdLookup &amp;lookup) -&gt; std::optional&lt;QString&gt; {</span></span>
-<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaGNC">         801 :   QDir dir = lookup.start;</span></span>
-<span id="L1244"><span class="lineNum">    1244</span> <span class="tlaGNC">        4668 :   while (dir.exists() &amp;&amp; isAtOrUnder(QDir::cleanPath(dir.absolutePath()),</span></span>
-<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaGNC">        1167 :                                      lookup.storeDir, lookup.storePrefix)) {</span></span>
-<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaGNC">        1016 :     const QFileInfo candidate(dir.absoluteFilePath(&quot;.gpg-id&quot;));</span></span>
-<span id="L1247"><span class="lineNum">    1247</span> <span class="tlaGNC">        1016 :     if (isOwnGpgId(candidate)) {</span></span>
-<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaGNC">         650 :       return candidate.absoluteFilePath();</span></span>
+<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaGNC">         717 : auto nearestGpgId(const GpgIdLookup &amp;lookup) -&gt; std::optional&lt;QString&gt; {</span></span>
+<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaGNC">         717 :   QDir dir = lookup.start;</span></span>
+<span id="L1244"><span class="lineNum">    1244</span> <span class="tlaGNC">        4328 :   while (dir.exists() &amp;&amp; isAtOrUnder(QDir::cleanPath(dir.absolutePath()),</span></span>
+<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaGNC">        1082 :                                      lookup.storeDir, lookup.storePrefix)) {</span></span>
+<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaGNC">         931 :     const QFileInfo candidate(dir.absoluteFilePath(&quot;.gpg-id&quot;));</span></span>
+<span id="L1247"><span class="lineNum">    1247</span> <span class="tlaGNC">         931 :     if (isOwnGpgId(candidate)) {</span></span>
+<span id="L1248"><span class="lineNum">    1248</span> <span class="tlaGNC">         566 :       return candidate.absoluteFilePath();</span></span>
 <span id="L1249"><span class="lineNum">    1249</span>              :     }</span>
-<span id="L1250"><span class="lineNum">    1250</span> <span class="tlaGNC">         366 :     if (!dir.cdUp()) {</span></span>
+<span id="L1250"><span class="lineNum">    1250</span> <span class="tlaGNC">         365 :     if (!dir.cdUp()) {</span></span>
 <span id="L1251"><span class="lineNum">    1251</span>              :       break;</span>
 <span id="L1252"><span class="lineNum">    1252</span>              :     }</span>
-<span id="L1253"><span class="lineNum">    1253</span> <span class="tlaGNC">        1016 :   }</span></span>
+<span id="L1253"><span class="lineNum">    1253</span> <span class="tlaGNC">         931 :   }</span></span>
 <span id="L1254"><span class="lineNum">    1254</span> <span class="tlaGNC">         151 :   return std::nullopt;</span></span>
-<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaGNC">         801 : }</span></span>
+<span id="L1255"><span class="lineNum">    1255</span> <span class="tlaGNC">         717 : }</span></span>
 <span id="L1256"><span class="lineNum">    1256</span>              : </span>
 <span id="L1257"><span class="lineNum">    1257</span>              : } // namespace</span>
 <span id="L1258"><span class="lineNum">    1258</span>              : </span>
@@ -1342,8 +1342,8 @@
 <span id="L1269"><span class="lineNum">    1269</span> <span class="tlaGNC">          68 :   const QString store = scopePath(QString());</span></span>
 <span id="L1270"><span class="lineNum">    1270</span> <span class="tlaGNC">          68 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1271"><span class="lineNum">    1271</span> <span class="tlaGNC">          68 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1272"><span class="lineNum">    1272</span> <span class="tlaGNC">         181 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1273"><span class="lineNum">    1273</span> <span class="tlaGNC">         362 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1272"><span class="lineNum">    1272</span> <span class="tlaGNC">         195 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1273"><span class="lineNum">    1273</span> <span class="tlaGNC">         390 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1274"><span class="lineNum">    1274</span> <span class="tlaGNC">          68 :                      });</span></span>
 <span id="L1275"><span class="lineNum">    1275</span>              : }</span>
 <span id="L1276"><span class="lineNum">    1276</span>              : </span>
@@ -1556,11 +1556,11 @@
 <span id="L1483"><span class="lineNum">    1483</span> <span class="tlaGNC">          36 :   emit processErrorExit(1, why);</span></span>
 <span id="L1484"><span class="lineNum">    1484</span> <span class="tlaGNC">          36 : }</span></span>
 <span id="L1485"><span class="lineNum">    1485</span>              : </span>
-<span id="L1486"><span class="lineNum">    1486</span> <span class="tlaGNC">         801 : auto Pass::getGpgIdPath(const QString &amp;for_file, const QString &amp;passStore)</span></span>
+<span id="L1486"><span class="lineNum">    1486</span> <span class="tlaGNC">         717 : auto Pass::getGpgIdPath(const QString &amp;for_file, const QString &amp;passStore)</span></span>
 <span id="L1487"><span class="lineNum">    1487</span>              :     -&gt; QString {</span>
-<span id="L1488"><span class="lineNum">    1488</span> <span class="tlaGNC">        1602 :   return nearestGpgId(gpgIdLookup(for_file, passStore))</span></span>
+<span id="L1488"><span class="lineNum">    1488</span> <span class="tlaGNC">        1434 :   return nearestGpgId(gpgIdLookup(for_file, passStore))</span></span>
 <span id="L1489"><span class="lineNum">    1489</span>              :       .value_or(</span>
-<span id="L1490"><span class="lineNum">    1490</span> <span class="tlaGNC">        3204 :           QDir(QDir::fromNativeSeparators(passStore)).filePath(&quot;.gpg-id&quot;));</span></span>
+<span id="L1490"><span class="lineNum">    1490</span> <span class="tlaGNC">        2868 :           QDir(QDir::fromNativeSeparators(passStore)).filePath(&quot;.gpg-id&quot;));</span></span>
 <span id="L1491"><span class="lineNum">    1491</span>              : }</span>
 <span id="L1492"><span class="lineNum">    1492</span>              : </span>
 <span id="L1493"><span class="lineNum">    1493</span> <span class="tlaGNC">         239 : auto Pass::refuseSkippedGpgId(const QString &amp;file, bool signing,</span></span>

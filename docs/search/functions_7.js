@@ -18,6 +18,7 @@ var searchData=
   ['hides_15',['hides',['../class_password_display_panel.html#af0b6c619d59cff43692b8087999fe3a5',1,'PasswordDisplayPanel']]],
   ['hidewhennomenuisopen_16',['hideWhenNoMenuIsOpen',['../class_menu_bar_peek.html#a5b64a884de1b4b23d3ce8a04e3ccc7af',1,'MenuBarPeek']]],
   ['holdautopush_17',['holdAutoPush',['../class_pass.html#a63823c10dde60d0694b377699169a5ca',1,'Pass']]],
-  ['holdsotpconfig_18',['holdsOtpConfig',['../filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9',1,'filecontent.cpp']]],
-  ['hookotpfield_19',['hookOtpField',['../class_password_dialog.html#a0fbd5f4e410c2fadd96b44ad563fdea9',1,'PasswordDialog']]]
+  ['holdforagreement_18',['holdForAgreement',['../class_imitate_pass.html#a7ed2455a136670501e792fcad705abba',1,'ImitatePass']]],
+  ['holdsotpconfig_19',['holdsOtpConfig',['../filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9',1,'filecontent.cpp']]],
+  ['hookotpfield_20',['hookOtpField',['../class_password_dialog.html#a0fbd5f4e410c2fadd96b44ad563fdea9',1,'PasswordDialog']]]
 ];

@@ -90,13 +90,14 @@ var searchData=
   ['isstore_87',['isStore',['../class_first_run_wizard.html#a60461cf05ad3f52e132b9c3860c36848',1,'FirstRunWizard']]],
   ['issuer_88',['issuer',['../struct_totp_1_1_settings.html#a386ac12f560e143771320223c395dd9f',1,'Totp::Settings']]],
   ['istargetspelled_89',['isTargetSpelled',['../class_path_validator.html#aef01daad215a9c0ffb7b0bbaaada4fa7',1,'PathValidator']]],
-  ['isunderlink_90',['isUnderLink',['../class_util.html#a303cdce7f33f076823a0581defb52ca4',1,'Util']]],
-  ['isusegit_91',['isUseGit',['../class_qt_pass_settings.html#a4519d1aa1f11653585e546dbfde7c8b3',1,'QtPassSettings']]],
-  ['isusegrepsearch_92',['isUseGrepSearch',['../class_qt_pass_settings.html#a7a2c59796bc7da1e79ee9124a3ea29f4',1,'QtPassSettings']]],
-  ['isuseotp_93',['isUseOtp',['../class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e',1,'QtPassSettings']]],
-  ['isuserexpired_94',['isUserExpired',['../class_users_dialog.html#a248e650a6f68a40a4bd7ea10b5686106',1,'UsersDialog']]],
-  ['isvalid_95',['isValid',['../class_rnp_crypto.html#abcf881c3df59955359ec12f5cb794f1c',1,'RnpCrypto::isValid()'],['../class_totp.html#af023ce3487d15c2e290419ddd1ea0699',1,'Totp::isValid()'],['../struct_user_info.html#aa5b7b2f037ffc50ade5b78f09599d43a',1,'UserInfo::isValid()']]],
-  ['isvalidkeyid_96',['isValidKeyId',['../class_util.html#aba7296e41ef990d5d945d5ed8cd99bd5',1,'Util']]],
-  ['itemchange_97',['itemChange',['../class_users_dialog.html#a0a9df57e10de95c375523902b4bbdc5b',1,'UsersDialog']]],
-  ['itemkind_98',['ItemKind',['../struct_store_drag_item.html#a6f0117fb57988969a4954b64c60e11d4',1,'StoreDragItem']]]
+  ['istrustedentry_90',['isTrustedEntry',['../class_imitate_pass.html#acebfc6d8a71b5b6956a49c9545f80a91',1,'ImitatePass']]],
+  ['isunderlink_91',['isUnderLink',['../class_util.html#a303cdce7f33f076823a0581defb52ca4',1,'Util']]],
+  ['isusegit_92',['isUseGit',['../class_qt_pass_settings.html#a4519d1aa1f11653585e546dbfde7c8b3',1,'QtPassSettings']]],
+  ['isusegrepsearch_93',['isUseGrepSearch',['../class_qt_pass_settings.html#a7a2c59796bc7da1e79ee9124a3ea29f4',1,'QtPassSettings']]],
+  ['isuseotp_94',['isUseOtp',['../class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e',1,'QtPassSettings']]],
+  ['isuserexpired_95',['isUserExpired',['../class_users_dialog.html#a248e650a6f68a40a4bd7ea10b5686106',1,'UsersDialog']]],
+  ['isvalid_96',['isValid',['../class_rnp_crypto.html#abcf881c3df59955359ec12f5cb794f1c',1,'RnpCrypto::isValid()'],['../class_totp.html#af023ce3487d15c2e290419ddd1ea0699',1,'Totp::isValid()'],['../struct_user_info.html#aa5b7b2f037ffc50ade5b78f09599d43a',1,'UserInfo::isValid()']]],
+  ['isvalidkeyid_97',['isValidKeyId',['../class_util.html#aba7296e41ef990d5d945d5ed8cd99bd5',1,'Util']]],
+  ['itemchange_98',['itemChange',['../class_users_dialog.html#a0a9df57e10de95c375523902b4bbdc5b',1,'UsersDialog']]],
+  ['itemkind_99',['ItemKind',['../struct_store_drag_item.html#a6f0117fb57988969a4954b64c60e11d4',1,'StoreDragItem']]]
 ];

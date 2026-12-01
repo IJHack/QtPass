@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,82,33"/>
-<area shape="rect" id="Node000001" href="$class_first_run_wizard.html" title="The first start of QtPass: find GnuPG (and pass and Git), make sure there is a secret key,..." alt="" coords="130,5,249,33"/>
-<area shape="poly" id="edge33_Node000000_Node000001" title=" " alt="" coords="97,17,132,19,127,19,97,22"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,117,33"/>
+<area shape="rect" id="Node000001" href="$class_secret_text_browser.html" title="A QTextBrowser for decrypted entry text: whatever is copied out of it is marked as a secret and repor..." alt="" coords="165,5,307,33"/>
+<area shape="poly" id="edge30_Node000000_Node000001" title=" " alt="" coords="132,17,167,19,162,19,132,22"/>
 </map>
