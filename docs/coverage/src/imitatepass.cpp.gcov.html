@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 13:45:15</td>
+            <td class="headerValue">2026-12-01 15:30:25</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -2770,13 +2770,13 @@
 <span id="L2697"><span class="lineNum">    2697</span>              : </span>
 <span id="L2698"><span class="lineNum">    2698</span>              : // Only PASS_* processes reach Pass::finished, so to the interface this looks</span>
 <span id="L2699"><span class="lineNum">    2699</span>              : // the same as RealPass.</span>
-<span id="L2700"><span class="lineNum">    2700</span> <span class="tlaGNC">         285 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
+<span id="L2700"><span class="lineNum">    2700</span> <span class="tlaGNC">         286 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
 <span id="L2701"><span class="lineNum">    2701</span>              :                            const QString &amp;err) {</span>
-<span id="L2702"><span class="lineNum">    2702</span> <span class="tlaGNC">         285 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
+<span id="L2702"><span class="lineNum">    2702</span> <span class="tlaGNC">         286 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
 <span id="L2703"><span class="lineNum">    2703</span>              :   QString error = err;</span>
 <span id="L2704"><span class="lineNum">    2704</span>              :   // A move's git mv runs first in its transaction, so in order: the first</span>
 <span id="L2705"><span class="lineNum">    2705</span>              :   // pending move without an answer is this one's.</span>
-<span id="L2706"><span class="lineNum">    2706</span> <span class="tlaGNC">         285 :   if (id == GIT_MOVE) {</span></span>
+<span id="L2706"><span class="lineNum">    2706</span> <span class="tlaGNC">         286 :   if (id == GIT_MOVE) {</span></span>
 <span id="L2707"><span class="lineNum">    2707</span> <span class="tlaGNC">          17 :     for (PendingMove &amp;move : m_pendingMoves) {</span></span>
 <span id="L2708"><span class="lineNum">    2708</span> <span class="tlaGNC">          17 :       if (!move.landed) {</span></span>
 <span id="L2709"><span class="lineNum">    2709</span> <span class="tlaGNC">          17 :         move.landed = exitCode == 0;</span></span>
@@ -2784,22 +2784,22 @@
 <span id="L2711"><span class="lineNum">    2711</span>              :       }</span>
 <span id="L2712"><span class="lineNum">    2712</span>              :     }</span>
 <span id="L2713"><span class="lineNum">    2713</span>              :   }</span>
-<span id="L2714"><span class="lineNum">    2714</span> <span class="tlaGNC">         285 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
+<span id="L2714"><span class="lineNum">    2714</span> <span class="tlaGNC">         286 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
 <span id="L2715"><span class="lineNum">    2715</span>              :     // Insert()'s gpg step: place the ciphertext before the queued git steps</span>
 <span id="L2716"><span class="lineNum">    2716</span>              :     // run (the executor starts the next item only after this returns). On</span>
 <span id="L2717"><span class="lineNum">    2717</span>              :     // failure it fails like a gpg error: git steps cancelled below.</span>
 <span id="L2718"><span class="lineNum">    2718</span>              :     // No dialog here: it would spin the event loop and run git steps first.</span>
 <span id="L2719"><span class="lineNum">    2719</span> <span class="tlaGNC">         101 :     exitCode = placePendingInsert(exitCode, &amp;error);</span></span>
 <span id="L2720"><span class="lineNum">    2720</span>              :   }</span>
-<span id="L2721"><span class="lineNum">    2721</span> <span class="tlaGNC">         285 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
-<span id="L2722"><span class="lineNum">    2722</span> <span class="tlaGNC">         285 :   m_transactionOutput.append(out);</span></span>
+<span id="L2721"><span class="lineNum">    2721</span> <span class="tlaGNC">         286 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
+<span id="L2722"><span class="lineNum">    2722</span> <span class="tlaGNC">         286 :   m_transactionOutput.append(out);</span></span>
 <span id="L2723"><span class="lineNum">    2723</span>              : </span>
-<span id="L2724"><span class="lineNum">    2724</span> <span class="tlaGNC">         285 :   if (exitCode == 0) {</span></span>
+<span id="L2724"><span class="lineNum">    2724</span> <span class="tlaGNC">         286 :   if (exitCode == 0) {</span></span>
 <span id="L2725"><span class="lineNum">    2725</span> <span class="tlaGNC">         240 :     if (pid == INVALID) {</span></span>
 <span id="L2726"><span class="lineNum">    2726</span>              :       return;</span>
 <span id="L2727"><span class="lineNum">    2727</span>              :     }</span>
 <span id="L2728"><span class="lineNum">    2728</span>              :   } else {</span>
-<span id="L2729"><span class="lineNum">    2729</span> <span class="tlaGNC">          52 :     while (pid == INVALID) {</span></span>
+<span id="L2729"><span class="lineNum">    2729</span> <span class="tlaGNC">          53 :     while (pid == INVALID) {</span></span>
 <span id="L2730"><span class="lineNum">    2730</span> <span class="tlaGNC">           7 :       id = exec.cancelNext();</span></span>
 <span id="L2731"><span class="lineNum">    2731</span> <span class="tlaGNC">           7 :       if (id == -1) {</span></span>
 <span id="L2732"><span class="lineNum">    2732</span>              :         //  this is probably irrecoverable and shall not happen</span>
@@ -2809,9 +2809,9 @@
 <span id="L2736"><span class="lineNum">    2736</span> <span class="tlaGNC">           7 :       pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
 <span id="L2737"><span class="lineNum">    2737</span>              :     }</span>
 <span id="L2738"><span class="lineNum">    2738</span>              :   }</span>
-<span id="L2739"><span class="lineNum">    2739</span> <span class="tlaGNC">         233 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
-<span id="L2740"><span class="lineNum">    2740</span> <span class="tlaGNC">         233 :   m_transactionOutput.clear();</span></span>
-<span id="L2741"><span class="lineNum">    2741</span> <span class="tlaGNC">         233 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
+<span id="L2739"><span class="lineNum">    2739</span> <span class="tlaGNC">         234 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
+<span id="L2740"><span class="lineNum">    2740</span> <span class="tlaGNC">         234 :   m_transactionOutput.clear();</span></span>
+<span id="L2741"><span class="lineNum">    2741</span> <span class="tlaGNC">         234 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
 <span id="L2742"><span class="lineNum">    2742</span> <span class="tlaGNC">          17 :     reencryptMoved(m_pendingMoves.dequeue());</span></span>
 <span id="L2743"><span class="lineNum">    2743</span> <span class="tlaGNC">          17 :     startMovedReencrypts();</span></span>
 <span id="L2744"><span class="lineNum">    2744</span>              :   }</span>
