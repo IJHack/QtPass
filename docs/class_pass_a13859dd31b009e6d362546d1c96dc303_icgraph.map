@@ -1,25 +1,28 @@
 <map id="Pass::finishedAnyWithPid" name="Pass::finishedAnyWithPid">
-<area shape="rect" id="Node000001" title="A process of any kind finished successfully and its output cannot contain a secret." alt="" coords="916,63,1100,90"/>
-<area shape="rect" id="Node000002" href="$class_pass.html#a57b61261a84b79bb73b209b3511a87ff" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="675,124,868,168"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="946,95,851,125,850,120,941,96"/>
-<area shape="rect" id="Node000009" href="$class_real_pass.html#a014fcc263c7f47c2ee0163d84b7a3dd7" title="Judge a queued linked&#45;folder removal commit by what is left staged in the store it ran in: pass git e..." alt="" coords="426,5,627,33"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="941,58,867,44,743,30,628,24,627,19,743,25,868,39,946,58"/>
-<area shape="rect" id="Node000010" href="$class_real_pass.html#a0378bfc9a890a1a72037432f59a83aba" title="Report a pass init, mv or cp that exited 0 having left entries encrypted to the previous recipients: ..." alt="" coords="675,54,868,99"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="897,77,868,79,868,74,903,76"/>
-<area shape="rect" id="Node000003" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="472,119,581,146"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="657,140,582,138,582,133,662,139"/>
-<area shape="rect" id="Node000004" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="201,64,357,92"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="454,118,345,95,345,90,459,117"/>
-<area shape="rect" id="Node000005" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="210,12,348,40"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="465,113,425,95,400,74,391,64,377,55,348,43,348,38,379,50,394,60,404,70,427,90,470,113"/>
-<area shape="rect" id="Node000006" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="5,145,132,173"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="456,139,133,158,132,153,457,134"/>
-<area shape="rect" id="Node000007" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="235,235,322,262"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="484,153,428,188,404,208,379,226,324,244,322,239,377,221,401,203,424,184,479,155"/>
-<area shape="rect" id="Node000008" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="180,166,378,211"/>
-<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="454,149,379,169,378,163,459,147"/>
-<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="337,234,673,164,677,168,338,239"/>
-<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="162,173,133,171,132,165,167,172"/>
-<area shape="poly" id="edge11_Node000009_Node000005" title=" " alt="" coords="408,23,349,27,348,21,413,21"/>
-<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="657,68,426,47,349,38,348,32,426,42,662,66"/>
+<area shape="rect" id="Node000001" title="A process of any kind finished successfully and its output cannot contain a secret." alt="" coords="938,278,1122,306"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a57b61261a84b79bb73b209b3511a87ff" title="Emit the signals for a process that exited with 0; called by finished() for everything but PASS_SHOW." alt="" coords="693,209,885,254"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="954,273,881,257,882,252,959,274"/>
+<area shape="rect" id="Node000010" href="$class_real_pass.html#a014fcc263c7f47c2ee0163d84b7a3dd7" title="Judge a queued linked&#45;folder removal commit by what is left staged in the store it ran in: pass git e..." alt="" coords="688,332,890,360"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="954,309,854,335,853,329,949,310"/>
+<area shape="rect" id="Node000011" href="$class_real_pass.html#a0378bfc9a890a1a72037432f59a83aba" title="Report a pass init, mv or cp that exited 0 having left entries encrypted to the previous recipients: ..." alt="" coords="448,269,640,314"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="919,292,641,294,641,289,924,291"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#ad51174f24ecdbc14a55e4588a34b8563" title="Handle process completion." alt="" coords="490,167,599,195"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="675,209,599,195,599,190,680,208"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#aa0b75b53b2a2d62b0fbffbb5d2d7efe4" title="Handle process completion." alt="" coords="218,74,374,102"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="496,161,399,122,347,105,347,99,401,117,501,160"/>
+<area shape="rect" id="Node000005" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,278,144,306"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="472,178,413,181,341,186,266,197,193,217,164,230,136,246,93,279,90,275,133,242,161,225,191,212,265,192,341,180,413,176,477,177"/>
+<area shape="rect" id="Node000006" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,278,400,306"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="512,203,461,238,401,267,365,280,363,275,399,263,458,233,507,205"/>
+<area shape="rect" id="Node000007" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="11,70,138,98"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="472,171,191,116,131,101,129,95,192,110,476,167"/>
+<area shape="rect" id="Node000008" href="$class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9" title="Construct a Pass instance." alt="" coords="252,226,340,254"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="472,198,341,232,339,227,477,196"/>
+<area shape="rect" id="Node000009" href="$class_imitate_pass.html#a93aff4eb26ac88632f9ef5085a86f29b" title="After Init() wrote the new list but could not commit it: report Git&#39;s failure and re&#45;encrypt without ..." alt="" coords="197,5,395,50"/>
+<area shape="poly" id="edge10_Node000003_Node000009" title=" " alt="" coords="516,156,465,111,433,86,399,65,376,53,375,48,401,60,436,82,468,107,521,156"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="174,292,144,294,143,289,179,291"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="355,236,694,231,691,235,355,241"/>
+<area shape="poly" id="edge11_Node000009_Node000007" title=" " alt="" coords="189,56,134,71,131,67,192,52"/>
+<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="670,346,449,342,320,333,191,320,133,309,133,303,192,314,320,328,450,337,676,346"/>
+<area shape="poly" id="edge15_Node000011_Node000006" title=" " alt="" coords="430,292,401,294,400,289,435,291"/>
 </map>

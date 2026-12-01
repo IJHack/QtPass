@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"struct_pass_1_1_edit_readers.html#a793cefb7b24491480fa6a3dda1aae0b3":[1,0,3,1,0],
+"struct_pass_1_1_edit_readers.html#a9b15b6d28327513842a0f8ca8eefc200":[1,0,3,1,1],
+"struct_pass_1_1_edit_readers.html#ab29f9828a803b05ec201e377740c3ea2":[1,0,3,1,2],
 "struct_pass_1_1_expected_list.html":[1,0,3,3],
 "struct_pass_1_1_expected_list.html#a4316eeffae7fdf735c5daf28c4753482":[1,0,3,3,1],
 "struct_pass_1_1_expected_list.html#a4ae7fc03ec59aae6898ef92a060063a4":[1,0,3,3,0],

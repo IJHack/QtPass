@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 01:43:34</td>
+            <td class="headerValue">2026-12-01 03:59:42</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -431,9 +431,41 @@
 <span id="L358"><span class="lineNum">     358</span>              :   static auto staleList(const QString &amp;gpgIdFile, const Header &amp;header,</span>
 <span id="L359"><span class="lineNum">     359</span>              :                         qint64 last, const QString &amp;recordPath, QString *error)</span>
 <span id="L360"><span class="lineNum">     360</span>              :       -&gt; Verdict;</span>
-<span id="L361"><span class="lineNum">     361</span>              : };</span>
-<span id="L362"><span class="lineNum">     362</span>              : </span>
-<span id="L363"><span class="lineNum">     363</span>              : #endif // SRC_GPGIDGENERATION_H_</span>
+<span id="L361"><span class="lineNum">     361</span>              : </span>
+<span id="L362"><span class="lineNum">     362</span>              :   /**</span>
+<span id="L363"><span class="lineNum">     363</span>              :    * @brief The second half of accept(), for a list whose header parsed and</span>
+<span id="L364"><span class="lineNum">     364</span>              :    * fits its folder: check it against what this device accepted before (the</span>
+<span id="L365"><span class="lineNum">     365</span>              :    * store's id, the generation and its bytes) and record it when it passes.</span>
+<span id="L366"><span class="lineNum">     366</span>              :    * @param gpgIdFile The `.gpg-id` the bytes came from.</span>
+<span id="L367"><span class="lineNum">     367</span>              :    * @param header What its header says.</span>
+<span id="L368"><span class="lineNum">     368</span>              :    * @param contents The signed list's bytes.</span>
+<span id="L369"><span class="lineNum">     369</span>              :    * @param storeRoot The configured store.</span>
+<span id="L370"><span class="lineNum">     370</span>              :    * @param error Receives the reason for any verdict but Accepted, if not</span>
+<span id="L371"><span class="lineNum">     371</span>              :    *        null.</span>
+<span id="L372"><span class="lineNum">     372</span>              :    * @return The verdict, as accept() returns it.</span>
+<span id="L373"><span class="lineNum">     373</span>              :    */</span>
+<span id="L374"><span class="lineNum">     374</span>              :   static auto acceptAgainstRecord(const QString &amp;gpgIdFile,</span>
+<span id="L375"><span class="lineNum">     375</span>              :                                   const Header &amp;header,</span>
+<span id="L376"><span class="lineNum">     376</span>              :                                   const QByteArray &amp;contents,</span>
+<span id="L377"><span class="lineNum">     377</span>              :                                   const QString &amp;storeRoot, QString *error)</span>
+<span id="L378"><span class="lineNum">     378</span>              :       -&gt; Verdict;</span>
+<span id="L379"><span class="lineNum">     379</span>              : </span>
+<span id="L380"><span class="lineNum">     380</span>              :   /**</span>
+<span id="L381"><span class="lineNum">     381</span>              :    * @brief The refusal for a list of the generation accepted here whose</span>
+<span id="L382"><span class="lineNum">     382</span>              :    * bytes differ: two devices saved at once, or a swap.</span>
+<span id="L383"><span class="lineNum">     383</span>              :    * @param gpgIdFile The `.gpg-id` the bytes came from.</span>
+<span id="L384"><span class="lineNum">     384</span>              :    * @param generation Its generation.</span>
+<span id="L385"><span class="lineNum">     385</span>              :    * @param last The generation this device accepted before (the same).</span>
+<span id="L386"><span class="lineNum">     386</span>              :    * @param recordPath The record file, which the text names.</span>
+<span id="L387"><span class="lineNum">     387</span>              :    * @param error Receives the reason, if not null.</span>
+<span id="L388"><span class="lineNum">     388</span>              :    * @return Conflict.</span>
+<span id="L389"><span class="lineNum">     389</span>              :    */</span>
+<span id="L390"><span class="lineNum">     390</span>              :   static auto conflictingList(const QString &amp;gpgIdFile, qint64 generation,</span>
+<span id="L391"><span class="lineNum">     391</span>              :                               qint64 last, const QString &amp;recordPath,</span>
+<span id="L392"><span class="lineNum">     392</span>              :                               QString *error) -&gt; Verdict;</span>
+<span id="L393"><span class="lineNum">     393</span>              : };</span>
+<span id="L394"><span class="lineNum">     394</span>              : </span>
+<span id="L395"><span class="lineNum">     395</span>              : #endif // SRC_GPGIDGENERATION_H_</span>
         </pre>
               </td>
             </tr>

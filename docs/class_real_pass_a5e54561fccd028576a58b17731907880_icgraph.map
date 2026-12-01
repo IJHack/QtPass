@@ -1,6 +1,8 @@
 <map id="RealPass::reencryptFailed" name="RealPass::reencryptFailed">
-<area shape="rect" id="Node000001" title="Whether a pass init, mv or cp that exited 0 left entries as they were: pass carries on past an entry ..." alt="" coords="192,29,379,57"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="320,14,309,10,285,8,263,10,251,15,249,20,254,30,249,28,243,20,248,11,262,5,285,3,310,5,325,14"/>
-<area shape="rect" id="Node000002" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,29,144,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,43,144,46,144,41,179,43"/>
+<area shape="rect" id="Node000001" title="Whether a pass init, mv or cp that exited 0 left entries as they were: pass carries on past an entry ..." alt="" coords="448,29,635,57"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="582,14,569,10,542,8,516,10,502,15,498,20,504,30,500,28,493,20,498,11,515,5,542,3,570,5,588,14"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,29,400,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="429,43,401,46,401,41,435,43"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,29,144,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="174,43,144,46,144,41,179,43"/>
 </map>

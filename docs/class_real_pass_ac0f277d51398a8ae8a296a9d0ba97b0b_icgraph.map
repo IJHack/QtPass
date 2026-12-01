@@ -5,20 +5,23 @@
 <area shape="rect" id="Node000009" href="$class_real_pass.html#a1bc6a926665e62752e23f2f46efc2c90" title="What git has not recorded at paths: git status &#45;&#45;porcelain lines, through pass git...." alt="" coords="938,139,1098,166"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1133,139,1099,146,1098,140,1128,139"/>
 <area shape="rect" id="Node000003" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="478,5,586,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="714,73,638,48,587,34,587,29,639,43,719,74"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="714,74,638,48,587,34,587,29,639,43,719,73"/>
 <area shape="rect" id="Node000004" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="470,57,594,85"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="668,88,595,81,595,76,674,88"/>
 <area shape="rect" id="Node000005" href="$class_real_pass.html#a504c98c8acd00f248f47668297c8efe6" title="Whether a move or copy is refused for what pass would do along the way: re&#45;encrypt to an unverified l..." alt="" coords="426,109,638,154"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="668,116,639,122,639,116,674,115"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="668,116,639,122,638,116,674,115"/>
 <area shape="rect" id="Node000006" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="177,117,378,145"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="408,131,379,134,378,129,413,131"/>
-<area shape="rect" id="Node000007" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="7,91,127,118"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="159,117,128,115,127,109,164,116"/>
-<area shape="rect" id="Node000008" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="5,143,129,170"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="159,146,129,152,128,147,164,144"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="408,132,379,134,378,129,413,131"/>
+<area shape="rect" id="Node000007" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="7,92,127,120"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="159,118,128,116,127,110,164,116"/>
+<area shape="rect" id="Node000008" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="5,144,129,172"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="159,147,130,153,128,148,164,145"/>
 <area shape="poly" id="edge9_Node000009_Node000002" title=" " alt="" coords="934,135,890,127,890,122,940,135"/>
-<area shape="rect" id="Node000010" href="$class_real_pass.html#a696202ddae3220f4da5f416fdd350d74" title="After a pass insert, init, mv or cp that exited 0, say so when git did not record the entries it wrot..." alt="" coords="687,148,889,176"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="919,157,889,160,889,155,925,156"/>
-<area shape="rect" id="Node000011" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="463,177,601,205"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="674,175,602,186,602,181,669,175"/>
+<area shape="rect" id="Node000010" href="$class_real_pass.html#a696202ddae3220f4da5f416fdd350d74" title="After a pass insert, init, mv or cp that exited 0, say so when git did not record the entries it wrot..." alt="" coords="687,177,889,205"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="925,168,875,179,874,174,919,169"/>
+<area shape="rect" id="Node000011" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="208,203,346,230"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="670,198,347,216,347,210,674,196"/>
+<area shape="rect" id="Node000012" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="428,228,636,256"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="702,208,606,230,605,225,697,209"/>
+<area shape="poly" id="edge13_Node000012_Node000011" title=" " alt="" coords="410,230,347,226,347,221,415,230"/>
 </map>

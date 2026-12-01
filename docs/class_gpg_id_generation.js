@@ -12,7 +12,9 @@ var class_gpg_id_generation =
       [ "RecordUnavailable", "class_gpg_id_generation.html#aa4ec78f9896b8cbb9ea3f82151e9e8b9a390ae4f038021219bbd1af349d76b737", null ]
     ] ],
     [ "accept", "class_gpg_id_generation.html#a0cd43291d31707b298c9e86226a79387", null ],
+    [ "acceptAgainstRecord", "class_gpg_id_generation.html#a9a615ea1d6bf199acc237284e314f824", null ],
     [ "boundToItsFolder", "class_gpg_id_generation.html#a94e96377e9735f5e01b56a7703827095", null ],
+    [ "conflictingList", "class_gpg_id_generation.html#ad5ef2648ed75cd3ffc64912bddc7ca75", null ],
     [ "digest", "class_gpg_id_generation.html#a392a429416dece996856ac0eb7d2b3e1", null ],
     [ "folderOf", "class_gpg_id_generation.html#a8400be9a8caa988172707186e9f457d4", null ],
     [ "header", "class_gpg_id_generation.html#a4db52b6f2f6464a1f2fa4f0aa0c126fc", null ],

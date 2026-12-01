@@ -1,26 +1,31 @@
 <map id="GpgIdGeneration::accept" name="GpgIdGeneration::accept">
-<area shape="rect" id="Node000001" title="Decide about a verified list: its folder against where it sits, its generation against the remembered..." alt="" coords="5,203,188,231"/>
-<area shape="rect" id="Node000002" href="$class_gpg_id_generation.html#a94e96377e9735f5e01b56a7703827095" title="Whether header&#39;s folder line, if it has one, names the folder the list sits in: a pair copied elsewhe..." alt="" coords="246,5,439,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,201,156,138,193,100,234,67,258,55,254,59,237,71,196,104,160,141,110,204"/>
-<area shape="rect" id="Node000004" href="$class_gpg_id_generation.html#a4db52b6f2f6464a1f2fa4f0aa0c126fc" title="The header lines for a list." alt="" coords="514,228,699,256"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="109,201,160,153,195,129,235,111,294,93,343,87,391,93,450,111,492,131,530,159,587,217,582,216,526,163,489,136,448,115,390,98,343,92,295,98,237,115,198,133,163,158,113,204"/>
-<area shape="rect" id="Node000005" href="$class_gpg_id_generation.html#a392a429416dece996856ac0eb7d2b3e1" title="The digest of a list as the record keeps it: SHA&#45;256 of the exact bytes, hexadecimal,..." alt="" coords="253,124,432,152"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="131,200,235,162,267,155,262,158,236,168,134,205"/>
-<area shape="rect" id="Node000006" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="261,176,424,204"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="187,205,248,199,243,202,189,210"/>
-<area shape="rect" id="Node000007" href="$class_gpg_id_generation.html#a2e43ee7d9b9fe9a24572a1b2e1c9654d" title="Whether header fits the store this device knows by pinned: its store line names that id,..." alt="" coords="236,228,449,256"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="187,224,223,229,218,231,189,229"/>
-<area shape="rect" id="Node000008" href="$class_gpg_id_generation.html#aed2c33b54281cbd539752f1090ecb2e4" title="The header a .gpg&#45;id&#39;s bytes declare." alt="" coords="255,280,430,308"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="134,229,236,265,267,276,262,276,235,270,134,234"/>
-<area shape="rect" id="Node000009" href="$class_gpg_id_generation.html#aa86015bb280ffcb87fe676eed5fd3820" title="The refusal for a list older than the one accepted here: a rollback, or an unbound list that could be..." alt="" coords="245,332,440,360"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="113,229,166,273,200,297,237,317,257,327,252,327,235,322,197,301,163,277,112,234"/>
-<area shape="rect" id="Node000010" href="$class_gpg_id_generation.html#af86ff868df611b4db16a014a414f943c" title="How a holder of the signing key gets through a refusal, in words: saving the recipients writes the ne..." alt="" coords="497,358,716,386"/>
-<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="106,229,126,261,154,301,192,340,213,356,237,369,273,383,311,392,390,399,465,395,528,389,533,389,465,401,389,404,310,397,272,388,235,374,210,361,188,344,150,304,121,264,105,234"/>
-<area shape="rect" id="Node000003" href="$class_gpg_id_generation.html#a8400be9a8caa988172707186e9f457d4" title="The store&#45;relative folder of gpgIdFile, as written in and compared against the folder line: ...." alt="" coords="510,14,703,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="439,25,497,27,493,29,440,30"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="415,48,450,67,494,102,533,142,590,216,585,216,529,146,490,106,448,71,415,53"/>
-<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="449,240,502,242,496,243,450,245"/>
-<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="416,277,520,259,515,260,417,282"/>
-<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="409,329,448,317,511,290,565,265,570,263,513,295,450,322,410,335"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="440,353,484,360,479,360,440,358"/>
+<area shape="rect" id="Node000001" title="Decide about a verified list: its folder against where it sits, its generation against the remembered..." alt="" coords="5,340,188,368"/>
+<area shape="rect" id="Node000002" href="$class_gpg_id_generation.html#a9a615ea1d6bf199acc237284e314f824" title="The second half of accept(), for a list whose header parsed and fits its folder: check it against wha..." alt="" coords="236,153,467,198"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,337,305,204,306,209,120,342"/>
+<area shape="rect" id="Node000006" href="$class_gpg_id_generation.html#a4db52b6f2f6464a1f2fa4f0aa0c126fc" title="The header lines for a list." alt="" coords="810,289,994,317"/>
+<area shape="poly" id="edge15_Node000001_Node000006" title=" " alt="" coords="188,354,320,355,467,351,606,341,744,323,797,319,792,320,745,328,606,346,467,356,320,360,189,359"/>
+<area shape="rect" id="Node000010" href="$class_gpg_id_generation.html#a94e96377e9735f5e01b56a7703827095" title="Whether header&#39;s folder line, if it has one, names the folder the list sits in: a pair copied elsewhe..." alt="" coords="255,417,448,462"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="141,366,270,410,266,413,140,371"/>
+<area shape="rect" id="Node000012" href="$class_gpg_id_generation.html#aed2c33b54281cbd539752f1090ecb2e4" title="The header a .gpg&#45;id&#39;s bytes declare." alt="" coords="264,315,439,342"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="187,342,251,338,246,340,189,347"/>
+<area shape="rect" id="Node000003" href="$class_gpg_id_generation.html#ad5ef2648ed75cd3ffc64912bddc7ca75" title="The refusal for a list of the generation accepted here whose bytes differ: two devices saved at once,..." alt="" coords="515,5,744,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,150,433,96,472,68,514,43,536,37,531,40,516,48,475,72,436,100,376,154"/>
+<area shape="rect" id="Node000005" href="$class_gpg_id_generation.html#a392a429416dece996856ac0eb7d2b3e1" title="The digest of a list as the record keeps it: SHA&#45;256 of the exact bytes, hexadecimal,..." alt="" coords="540,213,719,241"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="467,194,539,209,534,210,468,199"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="391,195,450,224,516,250,587,268,660,281,797,298,791,299,659,286,586,273,514,255,447,229,391,201"/>
+<area shape="rect" id="Node000007" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="548,57,711,85"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="393,150,450,122,514,95,544,88,540,91,516,100,452,127,396,155"/>
+<area shape="rect" id="Node000008" href="$class_gpg_id_generation.html#a2e43ee7d9b9fe9a24572a1b2e1c9654d" title="Whether header fits the store this device knows by pinned: its store line names that id,..." alt="" coords="523,161,736,189"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="467,173,510,174,505,176,468,178"/>
+<area shape="rect" id="Node000009" href="$class_gpg_id_generation.html#aa86015bb280ffcb87fe676eed5fd3820" title="The refusal for a list older than the one accepted here: a rollback, or an unbound list that could be..." alt="" coords="532,109,727,137"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="467,151,539,139,534,142,469,156"/>
+<area shape="rect" id="Node000004" href="$class_gpg_id_generation.html#af86ff868df611b4db16a014a414f943c" title="How a holder of the signing key gets through a refusal, in words: saving the recipients writes the ne..." alt="" coords="792,57,1012,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="706,31,813,53,808,54,706,36"/>
+<area shape="poly" id="edge8_Node000008_Node000006" title=" " alt="" coords="708,187,745,199,816,237,874,280,868,279,813,242,743,204,708,192"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="705,106,813,88,808,89,707,111"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="715,135,746,147,788,176,827,211,884,277,879,276,823,214,785,180,743,152,715,140"/>
+<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="437,459,506,472,584,478,665,473,705,465,743,453,787,428,826,395,858,359,881,331,886,328,862,363,830,398,790,432,745,458,706,470,666,479,584,483,505,477,436,465"/>
+<area shape="rect" id="Node000011" href="$class_gpg_id_generation.html#a8400be9a8caa988172707186e9f457d4" title="The store&#45;relative folder of gpgIdFile, as written in and compared against the folder line: ...." alt="" coords="534,416,726,444"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="448,433,521,433,515,434,448,439"/>
+<area shape="poly" id="edge17_Node000012_Node000006" title=" " alt="" coords="439,322,797,307,792,309,440,327"/>
 </map>

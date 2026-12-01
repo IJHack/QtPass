@@ -1,5 +1,7 @@
 <map id="RealPass::reportReencryptFailure" name="RealPass::reportReencryptFailure">
-<area shape="rect" id="Node000001" title="Report a pass init, mv or cp that exited 0 having left entries encrypted to the previous recipients: ..." alt="" coords="192,5,384,50"/>
-<area shape="rect" id="Node000002" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,14,144,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,28,144,30,144,25,178,27"/>
+<area shape="rect" id="Node000001" title="Report a pass init, mv or cp that exited 0 having left entries encrypted to the previous recipients: ..." alt="" coords="448,5,640,50"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,14,400,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,28,401,30,401,25,435,28"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,14,144,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="174,28,144,30,144,25,179,27"/>
 </map>
