@@ -29,5 +29,5 @@ void QPushButtonAsQRCode::setTextToCopy(const QString &value) {
 }
 
 void QPushButtonAsQRCode::buttonClicked(bool /*unused*/) {
-  emit clicked(textToCopy);
+  emit textClicked(textToCopy);
 }
