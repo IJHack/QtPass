@@ -240,14 +240,14 @@ void PasswordDisplayPanel::addActionButtons(QLayout *layout,
   const QString buttonStyle = QString::fromLatin1(kButtonStyle);
   if (s.clipBoardType != Enums::CLIPBOARD_NEVER) {
     auto *copy = new QPushButtonWithClipboard(value, m_widgetParent);
-    connect(copy, &QPushButtonWithClipboard::clicked, this,
+    connect(copy, &QPushButtonWithClipboard::textClicked, this,
             &PasswordDisplayPanel::copyRequested);
     copy->setStyleSheet(buttonStyle);
     layout->addWidget(copy);
   }
   if (s.useQrencode) {
     auto *qr = new QPushButtonAsQRCode(value, m_widgetParent);
-    connect(qr, &QPushButtonAsQRCode::clicked, this,
+    connect(qr, &QPushButtonAsQRCode::textClicked, this,
             &PasswordDisplayPanel::qrRequested);
     qr->setStyleSheet(buttonStyle);
     layout->addWidget(qr);

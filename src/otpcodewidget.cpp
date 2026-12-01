@@ -44,7 +44,7 @@ OtpCodeWidget::OtpCodeWidget(Totp::Settings settings, bool withCopyButton,
   if (withCopyButton) {
     m_copyButton = new QPushButtonWithClipboard(QString(), this);
     m_copyButton->setStyleSheet(buttonStyle);
-    connect(m_copyButton, &QPushButtonWithClipboard::clicked, this,
+    connect(m_copyButton, &QPushButtonWithClipboard::textClicked, this,
             &OtpCodeWidget::copyRequested);
     layout->addWidget(m_copyButton);
   }

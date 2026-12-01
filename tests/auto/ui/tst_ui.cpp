@@ -573,14 +573,14 @@ void tst_ui::clipboardButtonSetAndGetRoundtrip() {
 
 void tst_ui::clipboardButtonClickEmitsSignal() {
   QPushButtonWithClipboard btn("test");
-  QSignalSpy spy(&btn, &QPushButtonWithClipboard::clicked);
+  QSignalSpy spy(&btn, &QPushButtonWithClipboard::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
 }
 
 void tst_ui::clipboardButtonClickSignalCarriesText() {
   QPushButtonWithClipboard btn("mytext");
-  QSignalSpy spy(&btn, &QPushButtonWithClipboard::clicked);
+  QSignalSpy spy(&btn, &QPushButtonWithClipboard::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
   QList<QVariant> args = spy.takeFirst();
@@ -590,7 +590,7 @@ void tst_ui::clipboardButtonClickSignalCarriesText() {
 void tst_ui::clipboardButtonClickAfterSetTextCarriesNewText() {
   QPushButtonWithClipboard btn("original");
   btn.setTextToCopy("changed");
-  QSignalSpy spy(&btn, &QPushButtonWithClipboard::clicked);
+  QSignalSpy spy(&btn, &QPushButtonWithClipboard::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
   QList<QVariant> args = spy.takeFirst();
@@ -630,14 +630,14 @@ void tst_ui::qrCodeButtonSetAndGetRoundtrip() {
 
 void tst_ui::qrCodeButtonClickEmitsSignal() {
   QPushButtonAsQRCode btn("somedata");
-  QSignalSpy spy(&btn, &QPushButtonAsQRCode::clicked);
+  QSignalSpy spy(&btn, &QPushButtonAsQRCode::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
 }
 
 void tst_ui::qrCodeButtonClickSignalCarriesText() {
   QPushButtonAsQRCode btn("payload");
-  QSignalSpy spy(&btn, &QPushButtonAsQRCode::clicked);
+  QSignalSpy spy(&btn, &QPushButtonAsQRCode::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
   QList<QVariant> args = spy.takeFirst();
@@ -647,7 +647,7 @@ void tst_ui::qrCodeButtonClickSignalCarriesText() {
 void tst_ui::qrCodeButtonClickAfterSetTextCarriesNewText() {
   QPushButtonAsQRCode btn("old");
   btn.setTextToCopy("new");
-  QSignalSpy spy(&btn, &QPushButtonAsQRCode::clicked);
+  QSignalSpy spy(&btn, &QPushButtonAsQRCode::textClicked);
   btn.click();
   QCOMPARE(spy.count(), 1);
   QList<QVariant> args = spy.takeFirst();
