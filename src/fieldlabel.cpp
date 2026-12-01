@@ -93,7 +93,10 @@ void FieldLabel::startEdit() {
 }
 
 auto FieldLabel::eventFilter(QObject *watched, QEvent *event) -> bool {
-  if (watched != m_editor || event->type() != QEvent::KeyPress) {
+  // The event type first: the editor also sends events from its destructor,
+  // when it is no QLineEdit any more and may not be read as one, which
+  // comparing with m_editor does.
+  if (event->type() != QEvent::KeyPress || watched != m_editor) {
     return QLabel::eventFilter(watched, event);
   }
   switch (static_cast<QKeyEvent *>(event)->key()) {

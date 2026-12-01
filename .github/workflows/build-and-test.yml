@@ -62,6 +62,11 @@ jobs:
     permissions:
       contents: read
     runs-on: ${{ matrix.os }}
+    # Read by the Sanitizers build only. UBSan reports and carries on unless
+    # told to stop; ASan and its leak check fail the test by themselves.
+    env:
+      ASAN_OPTIONS: detect_leaks=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
     strategy:
       fail-fast: false
       matrix:
@@ -81,6 +86,15 @@ jobs:
             # Also builds and tests the in-process OpenPGP spike (#2005)
             # against Ubuntu's librnp and GnuPG.
             qmake_config: CONFIG+=rnp
+            extra_packages: librnp-dev
+          # The same build with AddressSanitizer (with its leak check) and
+          # UndefinedBehaviorSanitizer: a finding in any test fails the job.
+          - name: Sanitizers
+            os: ubuntu-latest
+            qt: "6.11"
+            qmake_config: >-
+              CONFIG+=rnp CONFIG+=sanitizer CONFIG+=sanitize_address
+              CONFIG+=sanitize_undefined
             extra_packages: librnp-dev
           - name: Windows
             os: windows-latest
@@ -185,7 +199,7 @@ jobs:
         # On Windows (PowerShell) $QMAKE_CONFIG is an unset variable, so qmake
         # runs without arguments there, as before.
         run: |
-          # shellcheck disable=SC2086 # empty or one CONFIG+= argument
+          # shellcheck disable=SC2086 # empty or CONFIG+= arguments
           qmake $QMAKE_CONFIG
 
       - name: make
