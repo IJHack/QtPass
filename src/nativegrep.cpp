@@ -40,11 +40,21 @@ NativeGrep::~NativeGrep() {
 /**
  * @brief Decrypt one .gpg file and return lines matching rx.
  */
-auto NativeGrep::matchFile(const QProcessEnvironment &env,
-                           const QString &gpgExe, const QString &filePath,
-                           const QRegularExpression &rx,
-                           const std::atomic_bool *cancel,
-                           const QString &storeDir) -> QStringList {
+namespace {
+/**
+ * @brief Decrypt the entry @p filePath for a search: read without following
+ * a link, capped, and handed to gpg on stdin.
+ * @param env Environment for gpg.
+ * @param gpgExe The gpg executable.
+ * @param filePath The entry.
+ * @param cancel Stops gpg when set; may be null.
+ * @param storeDir The store, whose folders are opened without following a
+ *        link; empty to read @p filePath as it is named.
+ * @return The plaintext, or empty when it could not be read or decrypted.
+ */
+auto decryptForSearch(const QProcessEnvironment &env, const QString &gpgExe,
+                      const QString &filePath, const std::atomic_bool *cancel,
+                      const QString &storeDir) -> QString {
   // Read here, without following a link, and handed to gpg on stdin: the
   // name was listed as a regular file when the search began, and a pull
   // since may have put a link there (or on a folder on the way). gpg given
@@ -75,10 +85,102 @@ auto NativeGrep::matchFile(const QProcessEnvironment &env,
                   "--use-agent"} +
           Pass::maxOutputArgs(),
       *ciphertext, &decrypted, nullptr, cancel);
+  if (rc != 0) {
+    return {};
+  }
   // Decoded as executeBlocking() decoded it before: UTF-8, else the system
   // encoding, so an entry in a Windows code page is still searched.
-  const QString plaintext = Executor::decodeText(decrypted);
-  if (rc != 0 || plaintext.isEmpty())
+  return Executor::decodeText(decrypted);
+}
+
+/**
+ * @brief The part of a long line a result shows: up to
+ * NativeGrep::kMaxPreviewLength characters around the match, a little
+ * context before it, never half a surrogate pair at either edge.
+ * @param line The line, without its line ending.
+ * @param t @p line trimmed (a view into it).
+ * @param m The match in @p line.
+ * @return Start and end of the window in @p t.
+ */
+auto windowAround(QStringView line, QStringView t,
+                  const QRegularExpressionMatch &m)
+    -> std::pair<qsizetype, qsizetype> {
+  const qsizetype at =
+      qMax<qsizetype>(0, m.capturedStart() - (t.data() - line.data()));
+  qsizetype start = qBound<qsizetype>(0, at - NativeGrep::kMaxPreviewLength / 4,
+                                      t.size() - NativeGrep::kMaxPreviewLength);
+  qsizetype end = start + NativeGrep::kMaxPreviewLength;
+  // Never half a surrogate pair (an emoji, CJK Extension B) at either
+  // edge: the window takes the whole character.
+  if (start > 0 && t[start].isLowSurrogate())
+    --start;
+  if (end < t.size() && t[end - 1].isHighSurrogate())
+    ++end;
+  return {start, end};
+}
+
+/**
+ * @brief What the results show for a matching @p line: an OTP marker, the
+ * line, or a window of it around the match that keeps a field's name.
+ * @param line The line, without its line ending.
+ * @param t @p line trimmed (a view into it).
+ * @param m The match in @p line.
+ * @param password Whether it is the entry's first line, the password.
+ * @return The result line, marked as NativeGrep::isOtpMarker() and
+ *         NativeGrep::isPasswordMatch() read it.
+ */
+auto previewOfMatch(QStringView line, QStringView t,
+                    const QRegularExpressionMatch &m, bool password)
+    -> QString {
+  // A shared secret is never shown, as in the display panel: only that
+  // there was a match (isOtpMarker()).
+  const QString whole = t.toString();
+  if (password ? FileContent::isOtpPasswordLine(whole)
+               : FileContent::isOtpLine(whole)) {
+    return QStringLiteral("\n");
+  }
+  // Marked, so the window shows it only where the panel would
+  // (isPasswordMatch()).
+  const QString mark = password ? QStringLiteral("\n") : QString();
+  if (t.size() <= NativeGrep::kMaxPreviewLength) {
+    return mark + whole;
+  }
+  // A window of the line that holds the match, a little context before
+  // it; "…" marks what was left out on either side.
+  const auto [start, end] = windowAround(line, t, m);
+  // A field's name decides whether its value is hidden, so a window that
+  // cuts into a `name: value` line keeps the whole name in front. A name
+  // too long for that is shown cut, and then none of the value is.
+  const qsizetype colon = password ? -1 : t.indexOf(u':');
+  QString preview;
+  qsizetype from = start;
+  if (colon > 0 && start > 0) {
+    if (colon >= NativeGrep::kMaxPreviewLength / 2) {
+      return t.first(NativeGrep::kMaxPreviewLength / 2).toString() +
+             QChar(0x2026) + QStringLiteral(": ") + QChar(0x2026);
+    }
+    from = std::max(start, colon + 1);
+    preview = t.first(colon + 1).toString() + u' ';
+    if (from > colon + 1)
+      preview += QChar(0x2026);
+  } else if (start > 0) {
+    preview = QChar(0x2026);
+  }
+  preview += t.sliced(from, end - from).toString();
+  if (end < t.size())
+    preview.append(QChar(0x2026));
+  return mark + preview;
+}
+} // namespace
+
+auto NativeGrep::matchFile(const QProcessEnvironment &env,
+                           const QString &gpgExe, const QString &filePath,
+                           const QRegularExpression &rx,
+                           const std::atomic_bool *cancel,
+                           const QString &storeDir) -> QStringList {
+  const QString plaintext =
+      decryptForSearch(env, gpgExe, filePath, cancel, storeDir);
+  if (plaintext.isEmpty())
     return {};
   // Line by line over the text, never a list of every line (a compressed
   // entry can expand into tens of millions), and a bounded number taken.
@@ -99,57 +201,7 @@ auto NativeGrep::matchFile(const QProcessEnvironment &env,
       matches << QString(); // isMoreMarker(): not a match, not counted
       break;
     }
-    // A shared secret is never shown, as in the display panel: only that
-    // there was a match (isOtpMarker()).
-    const QString whole = t.toString();
-    if (password ? FileContent::isOtpPasswordLine(whole)
-                 : FileContent::isOtpLine(whole)) {
-      matches << QStringLiteral("\n");
-      continue;
-    }
-    // Marked, so the window shows it only where the panel would
-    // (isPasswordMatch()).
-    const QString mark = password ? QStringLiteral("\n") : QString();
-    if (t.size() <= kMaxPreviewLength) {
-      matches << mark + whole;
-      continue;
-    }
-    // A window of the line that holds the match, a little context before
-    // it; "…" marks what was left out on either side.
-    const qsizetype at =
-        qMax<qsizetype>(0, m.capturedStart() - (t.data() - line.data()));
-    qsizetype start = qBound<qsizetype>(0, at - kMaxPreviewLength / 4,
-                                        t.size() - kMaxPreviewLength);
-    qsizetype end = start + kMaxPreviewLength;
-    // Never half a surrogate pair (an emoji, CJK Extension B) at either
-    // edge: the window takes the whole character.
-    if (start > 0 && t[start].isLowSurrogate())
-      --start;
-    if (end < t.size() && t[end - 1].isHighSurrogate())
-      ++end;
-    // A field's name decides whether its value is hidden, so a window that
-    // cuts into a `name: value` line keeps the whole name in front. A name
-    // too long for that is shown cut, and then none of the value is.
-    const qsizetype colon = password ? -1 : t.indexOf(u':');
-    QString preview;
-    qsizetype from = start;
-    if (colon > 0 && start > 0) {
-      if (colon >= kMaxPreviewLength / 2) {
-        matches << t.first(kMaxPreviewLength / 2).toString() + QChar(0x2026) +
-                       QStringLiteral(": ") + QChar(0x2026);
-        continue;
-      }
-      from = std::max(start, colon + 1);
-      preview = t.first(colon + 1).toString() + u' ';
-      if (from > colon + 1)
-        preview += QChar(0x2026);
-    } else if (start > 0) {
-      preview = QChar(0x2026);
-    }
-    preview += t.sliced(from, end - from).toString();
-    if (end < t.size())
-      preview.append(QChar(0x2026));
-    matches << mark + preview;
+    matches << previewOfMatch(line, t, m, password);
   }
   return matches;
 }
