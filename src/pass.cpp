@@ -1053,6 +1053,45 @@ void Pass::updateEnv() {
   pinStoreGitAttributes();
 }
 
+namespace {
+/**
+ * @brief The lines of an `info/attributes` file outside the QtPass block:
+ *        the block's own lines after @p marker are dropped, and the
+ *        trailing blank lines but one.
+ * @param existing The file's text; empty when it does not exist.
+ * @param marker The line that opens the QtPass block.
+ * @return The lines to keep, each ending in a newline; empty for none.
+ */
+auto userAttributeLines(const QString &existing, const QString &marker)
+    -> QString {
+  QString preserved;
+  if (existing.isEmpty()) {
+    return preserved;
+  }
+  const QStringList lines = existing.split(QLatin1Char('\n'));
+  bool inBlock = false;
+  for (const QString &line : lines) {
+    if (line == marker) {
+      inBlock = true;
+      continue;
+    }
+    if (inBlock) {
+      if (line.startsWith(QStringLiteral("*.gpg ")) ||
+          line.startsWith(QStringLiteral(".gpg-id ")) ||
+          line.startsWith(QStringLiteral(".gpg-id.sig "))) {
+        continue;
+      }
+      inBlock = false;
+    }
+    preserved += line + QLatin1Char('\n');
+  }
+  while (preserved.endsWith(QStringLiteral("\n\n"))) {
+    preserved.chop(1);
+  }
+  return preserved;
+}
+} // namespace
+
 void Pass::pinStoreGitAttributes() {
   if (m_settings.passStore.isEmpty()) {
     return;
@@ -1111,29 +1150,7 @@ void Pass::pinStoreGitAttributes() {
   // Keep any lines the user added themselves (outside our block), then append a
   // fresh copy of our block. A previous QtPass block is dropped so an updated
   // set of lines replaces an older one.
-  QString preserved;
-  if (!existing.isEmpty()) {
-    const QStringList lines = existing.split(QLatin1Char('\n'));
-    bool inBlock = false;
-    for (const QString &line : lines) {
-      if (line == marker) {
-        inBlock = true;
-        continue;
-      }
-      if (inBlock) {
-        if (line.startsWith(QStringLiteral("*.gpg ")) ||
-            line.startsWith(QStringLiteral(".gpg-id ")) ||
-            line.startsWith(QStringLiteral(".gpg-id.sig "))) {
-          continue;
-        }
-        inBlock = false;
-      }
-      preserved += line + QLatin1Char('\n');
-    }
-    while (preserved.endsWith(QStringLiteral("\n\n"))) {
-      preserved.chop(1);
-    }
-  }
+  const QString preserved = userAttributeLines(existing, marker);
 
   QSaveFile out(attrPath);
   const QByteArray payload = (preserved + block).toUtf8();

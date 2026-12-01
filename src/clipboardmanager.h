@@ -8,6 +8,7 @@
 #ifndef SRC_CLIPBOARDMANAGER_H_
 #define SRC_CLIPBOARDMANAGER_H_
 
+#include <QClipboard>
 #include <QMimeData>
 #include <QObject>
 #include <QString>
@@ -134,6 +135,22 @@ private:
    * @param text The text that has just been copied as a secret.
    */
   void forgetIfSaved(const QString &text);
+  /**
+   * @brief Save what @p mode holds before the first secret of an autoclear
+   * window, for clear() to put back; saved as nothing when it is a secret
+   * itself (ours, @p text, or marked by another password manager).
+   * @param clip The application clipboard.
+   * @param mode The buffer about to be written.
+   * @param text The secret about to be copied.
+   */
+  void saveWhatWasThere(QClipboard *clip, QClipboard::Mode mode,
+                        const QString &text);
+  /**
+   * @brief Keep m_otherCopies below its cap before trackCopied() appends:
+   * drop the oldest text that is neither on the clipboard nor in the
+   * selection.
+   */
+  void makeRoomInOtherCopies();
   QStringList m_otherCopies; ///< trackCopied() texts, cleared with the rest
 };
 
