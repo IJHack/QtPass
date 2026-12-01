@@ -5971,7 +5971,10 @@ void tst_mainwindow::contextMenuOnAFolderOffersSharing() {
  *        more, and Add password, Add folder, Users and Rename folder would
  *        act on the store root instead (Henk's review of #2409). It waits
  *        for that close rather than timing it: a slow runner may take
- *        seconds to list the store.
+ *        seconds to list the store. On macOS the file system model may
+ *        remove the row itself and make a neighbour current: then the menu
+ *        stays open, its actions refuse (see
+ *        aTreeMenuDoesNothingOnceItsEntryIsGone()), and the wait ends there.
  */
 void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   m_window->show();
@@ -5994,6 +5997,7 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   // open after 30 s is closed here, and that fails the test.
   QPointer<QMenu> menu;
   bool forced = false;
+  bool handedOn = false;
   QElapsedTimer open;
   QTimer poll;
   poll.setInterval(20);
@@ -6004,6 +6008,13 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
         open.start();
         QDir(folder).removeRecursively();
       }
+    } else if (const QModelIndex now = tree->currentIndex();
+               now.isValid() &&
+               m_window->m_tree->fileInfo(now).absoluteFilePath() != folder) {
+      // Another entry is current: nothing will close the menu, and its
+      // actions go by the folder it was opened on.
+      handedOn = true;
+      menu->close();
     } else if (open.elapsed() > 30000) {
       forced = true;
       menu->close();
@@ -6032,6 +6043,9 @@ void tst_mainwindow::aTreeMenuClosesWhenItsFolderIsGone() {
   QVERIFY2(open.isValid(), "the menu opened");
   QVERIFY2(!forced,
            qPrintable(QStringLiteral("the menu closed by itself; ") + stalled));
+  if (handedOn) {
+    qInfo("another entry became current; the menu was left open");
+  }
 }
 
 namespace {
