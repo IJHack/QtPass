@@ -67,6 +67,11 @@ jobs:
     env:
       ASAN_OPTIONS: detect_leaks=1
       UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+      # For the compiler cache of the Linux builds, see "Restore the
+      # compiler cache". By content: the compiler's time stamp differs
+      # between runner images that hold the same compiler.
+      CCACHE_MAXSIZE: 400M
+      CCACHE_COMPILERCHECK: content
     strategy:
       fail-fast: false
       matrix:
@@ -174,7 +179,12 @@ jobs:
           echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
           sudo apt-get update
           # shellcheck disable=SC2086 # a space-separated package list
-          sudo apt-get install -y pinentry-tty pass pass-extension-otp $EXTRA_PACKAGES
+          sudo apt-get install -y pinentry-tty pass pass-extension-otp ccache $EXTRA_PACKAGES
+          # The Makefiles call g++ by name: with ccache's folder of links
+          # first in PATH, that name is ccache, which runs the compiler only
+          # for what it has not compiled before.
+          echo /usr/lib/ccache >> "$GITHUB_PATH"
+          echo "CCACHE_DIR=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
           # An X11 display for the clipboard tests below, and what Qt's xcb
           # plugin loads (libxcb-cursor0 since Qt 6.5).
           sudo apt-get install -y --no-install-recommends xvfb \
@@ -195,6 +205,17 @@ jobs:
         run: |
           brew install pass pass-otp
 
+      # Most changes touch a few files, and the build compiled all of them.
+      # The newest cache of this job is restored here; it is saved after a
+      # run on main, so a pull request starts from main's objects.
+      - name: Restore the compiler cache
+        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-${{ github.run_id }}
+          restore-keys: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-
+
       - name: qmake
         if: steps.need_build.outputs.run_build == 'true'
         env:
@@ -213,6 +234,17 @@ jobs:
         env:
           CL: ${{ runner.os == 'Windows' && '/MP' || '' }}
         run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)"' || 'make -j"$(nproc)"' }}
+
+      - name: Compiler cache statistics
+        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
+        run: ccache --show-stats
+
+      - name: Save the compiler cache
+        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-${{ github.run_id }}
 
       - name: make check
         if: steps.need_build.outputs.run_build == 'true'
