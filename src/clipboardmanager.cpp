@@ -128,23 +128,7 @@ void ClipboardManager::copyText(const QString &text) {
   // (some Wayland compositors, a copy from the tray), "before" reads as
   // nothing and autoclear clears instead: the safe way round.
   if (s.useAutoclear && s.restoreClipboard) {
-    std::optional<QString> &previous = mode == QClipboard::Selection
-                                           ? m_previousSelection
-                                           : m_previousClipboard;
-    const QString now = clip->text(mode);
-    // Taken once per window, at the first copy, whatever is there: a text
-    // of ours, or the very text being copied, is saved as nothing (restoring
-    // it would leave a secret on the clipboard for good), and a later copy
-    // in the window cannot take a snapshot instead.
-    if (!previous) {
-      // Another password manager's secret is marked as one; put back as
-      // plain text it would lose that mark (and go into clipboard history)
-      // and nobody would clear it again.
-      const bool safe = now != text && now != m_clippedText &&
-                        !m_otherCopies.contains(now) &&
-                        !markedSecret(clip->mimeData(mode));
-      previous = safe ? now : QString();
-    }
+    saveWhatWasThere(clip, mode, text);
   }
   forgetIfSaved(text);
   clip->setMimeData(buildClipboardMimeData(text), mode);
@@ -162,6 +146,26 @@ void ClipboardManager::copyText(const QString &text) {
   emit statusMessage(tr("Copied to clipboard"));
   if (s.useAutoclear) {
     m_clearTimer.start();
+  }
+}
+
+void ClipboardManager::saveWhatWasThere(QClipboard *clip, QClipboard::Mode mode,
+                                        const QString &text) {
+  std::optional<QString> &previous =
+      mode == QClipboard::Selection ? m_previousSelection : m_previousClipboard;
+  const QString now = clip->text(mode);
+  // Taken once per window, at the first copy, whatever is there: a text
+  // of ours, or the very text being copied, is saved as nothing (restoring
+  // it would leave a secret on the clipboard for good), and a later copy
+  // in the window cannot take a snapshot instead.
+  if (!previous) {
+    // Another password manager's secret is marked as one; put back as
+    // plain text it would lose that mark (and go into clipboard history)
+    // and nobody would clear it again.
+    const bool safe = now != text && now != m_clippedText &&
+                      !m_otherCopies.contains(now) &&
+                      !markedSecret(clip->mimeData(mode));
+    previous = safe ? now : QString();
   }
 }
 
@@ -184,7 +188,6 @@ void ClipboardManager::trackCopied(const QString &text) {
   forgetIfSaved(text);
   // Kept beside m_clippedText, not instead of it: replacing it would leave a
   // password copied earlier on the clipboard past its autoclear (#1607).
-  constexpr qsizetype kMaxOtherCopies = 16;
   if (text != m_clippedText && !m_otherCopies.contains(text)) {
     // A mouse selection reports itself on every change while it grows or
     // shrinks (the X11 primary selection); only where it ends counts, or a
@@ -200,22 +203,7 @@ void ClipboardManager::trackCopied(const QString &text) {
         QApplication::clipboard()->text(QClipboard::Selection) != last) {
       m_otherCopies.last() = text;
     } else {
-      if (m_otherCopies.size() >= kMaxOtherCopies) {
-        // Make room, but never by forgetting a text that is still on the
-        // clipboard or in the selection: it would then outlive autoclear.
-        // At most two are, so the oldest of the rest can always go.
-        const QString onClipboard =
-            QApplication::clipboard()->text(QClipboard::Clipboard);
-        const QString inSelection =
-            QApplication::clipboard()->text(QClipboard::Selection);
-        for (qsizetype i = 0; i < m_otherCopies.size(); ++i) {
-          if (m_otherCopies.at(i) != onClipboard &&
-              m_otherCopies.at(i) != inSelection) {
-            m_otherCopies.removeAt(i);
-            break;
-          }
-        }
-      }
+      makeRoomInOtherCopies();
       m_otherCopies.append(text);
     }
   }
@@ -224,6 +212,26 @@ void ClipboardManager::trackCopied(const QString &text) {
   // period each time. The first deadline clears everything tracked.
   if (QtPassSettings::load().useAutoclear && !m_clearTimer.isActive()) {
     m_clearTimer.start();
+  }
+}
+
+void ClipboardManager::makeRoomInOtherCopies() {
+  constexpr qsizetype kMaxOtherCopies = 16;
+  if (m_otherCopies.size() >= kMaxOtherCopies) {
+    // Make room, but never by forgetting a text that is still on the
+    // clipboard or in the selection: it would then outlive autoclear.
+    // At most two are, so the oldest of the rest can always go.
+    const QString onClipboard =
+        QApplication::clipboard()->text(QClipboard::Clipboard);
+    const QString inSelection =
+        QApplication::clipboard()->text(QClipboard::Selection);
+    for (qsizetype i = 0; i < m_otherCopies.size(); ++i) {
+      if (m_otherCopies.at(i) != onClipboard &&
+          m_otherCopies.at(i) != inSelection) {
+        m_otherCopies.removeAt(i);
+        break;
+      }
+    }
   }
 }
 
