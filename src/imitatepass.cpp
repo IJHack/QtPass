@@ -1143,6 +1143,51 @@ auto ImitatePass::getKeysFromFile(const QString &fileName) -> QStringList {
   return actualKeys;
 }
 
+namespace {
+
+/**
+ * @brief Reads a colon listing of public keys into the two maps.
+ * @param out The output of `gpg --with-colons --fixed-list-mode --list-keys`.
+ * @param primaries Gets the long ID of each key and subkey, upper case, to
+ *        the fingerprint of its primary key.
+ * @param names Gets the fingerprint of each primary key to its first user
+ *        ID, made displayable.
+ */
+void mapKeyListing(const QString &out, QHash<QString, QString> &primaries,
+                   QHash<QString, QString> &names) {
+  QString primaryFpr;
+  QStringList pendingIds;
+  bool inPrimary = false;
+  for (const QString &line : out.split(Util::newLinesRegex())) {
+    const QStringList f = line.split(QLatin1Char(':'));
+    const QString type = f.value(0);
+    if (type == QLatin1String("pub")) {
+      inPrimary = true;
+      primaryFpr.clear();
+      pendingIds = {f.value(4).toUpper()};
+    } else if (type == QLatin1String("sub")) {
+      inPrimary = false;
+      pendingIds << f.value(4).toUpper();
+    } else if (type == QLatin1String("fpr") && inPrimary &&
+               primaryFpr.isEmpty()) {
+      primaryFpr = f.value(9).toUpper();
+    } else if (type == QLatin1String("uid") && !primaryFpr.isEmpty() &&
+               !names.contains(primaryFpr)) {
+      names.insert(primaryFpr, Util::displayable(f.value(9), false));
+    }
+    if (!primaryFpr.isEmpty()) {
+      for (const QString &id : std::as_const(pendingIds)) {
+        if (!id.isEmpty()) {
+          primaries.insert(id, primaryFpr);
+        }
+      }
+      pendingIds.clear();
+    }
+  }
+}
+
+} // namespace
+
 auto ImitatePass::primaryKeysOf(const QStringList &ids,
                                 QHash<QString, QString> &primaries,
                                 QHash<QString, QString> &names)
@@ -1159,35 +1204,7 @@ auto ImitatePass::primaryKeysOf(const QStringList &ids,
                       QStringLiteral("--fixed-list-mode"),
                       QStringLiteral("--list-keys")},
                      &out, &err) == 0) {
-      QString primaryFpr;
-      QStringList pendingIds;
-      bool inPrimary = false;
-      for (const QString &line : out.split(Util::newLinesRegex())) {
-        const QStringList f = line.split(QLatin1Char(':'));
-        const QString type = f.value(0);
-        if (type == QLatin1String("pub")) {
-          inPrimary = true;
-          primaryFpr.clear();
-          pendingIds = {f.value(4).toUpper()};
-        } else if (type == QLatin1String("sub")) {
-          inPrimary = false;
-          pendingIds << f.value(4).toUpper();
-        } else if (type == QLatin1String("fpr") && inPrimary &&
-                   primaryFpr.isEmpty()) {
-          primaryFpr = f.value(9).toUpper();
-        } else if (type == QLatin1String("uid") && !primaryFpr.isEmpty() &&
-                   !names.contains(primaryFpr)) {
-          names.insert(primaryFpr, Util::displayable(f.value(9), false));
-        }
-        if (!primaryFpr.isEmpty()) {
-          for (const QString &id : std::as_const(pendingIds)) {
-            if (!id.isEmpty()) {
-              primaries.insert(id, primaryFpr);
-            }
-          }
-          pendingIds.clear();
-        }
-      }
+      mapKeyListing(out, primaries, names);
     }
   }
   // A key gpg does not know (a hidden recipient, one not imported) is no
@@ -2699,33 +2716,7 @@ void ImitatePass::finished(int id, int exitCode, const QString &out,
     // run (the executor starts the next item only after this returns). On
     // failure it fails like a gpg error: git steps cancelled below.
     // No dialog here: it would spin the event loop and run git steps first.
-    const PendingInsert pending = m_pendingInserts.dequeue();
-    // The flag answers for this insert, the one whose gpg step just ended, not
-    // for whichever Insert() was called last: with two inserts queued, a gpg
-    // failure of the second must report written=false even though the first
-    // was placed. Cleared here, before placement, and set only on success.
-    m_insertPlaced = false;
-    if (exitCode == 0) {
-      // Insert() checked the repository when the save was requested, but a
-      // pull queued before it (the asynchronous Update button) may have run
-      // and stopped in a conflict while this gpg step encrypted. Placing the
-      // entry and committing it now would land it in the unfinished operation,
-      // where `git rebase --abort` would drop it. Re-check and, if so, fail the
-      // save instead of placing it; the queued git steps are cancelled below.
-      const QString midOp = unfinishedGitOperationReason();
-      if (!midOp.isEmpty()) {
-        error = midOp;
-        exitCode = 1;
-      } else {
-        m_insertPlaced = placeEncryptedFile(pending.output, pending.file,
-                                            pending.overwrite, &error);
-        if (!m_insertPlaced) {
-          exitCode = 1;
-        } else {
-          EntryRecord::remember({pending.file});
-        }
-      }
-    }
+    exitCode = placePendingInsert(exitCode, &error);
   }
   PROCESS pid = m_transaction.transactionIsOver(static_cast<PROCESS>(id));
   m_transactionOutput.append(out);
@@ -2751,6 +2742,36 @@ void ImitatePass::finished(int id, int exitCode, const QString &out,
     reencryptMoved(m_pendingMoves.dequeue());
     startMovedReencrypts();
   }
+}
+
+auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
+  const PendingInsert pending = m_pendingInserts.dequeue();
+  // The flag answers for this insert, the one whose gpg step just ended, not
+  // for whichever Insert() was called last: with two inserts queued, a gpg
+  // failure of the second must report written=false even though the first
+  // was placed. Cleared here, before placement, and set only on success.
+  m_insertPlaced = false;
+  if (exitCode != 0) {
+    return exitCode;
+  }
+  // Insert() checked the repository when the save was requested, but a
+  // pull queued before it (the asynchronous Update button) may have run
+  // and stopped in a conflict while this gpg step encrypted. Placing the
+  // entry and committing it now would land it in the unfinished operation,
+  // where `git rebase --abort` would drop it. Re-check and, if so, fail the
+  // save instead of placing it; finished() cancels the queued git steps.
+  const QString midOp = unfinishedGitOperationReason();
+  if (!midOp.isEmpty()) {
+    *error = midOp;
+    return 1;
+  }
+  m_insertPlaced = placeEncryptedFile(pending.output, pending.file,
+                                      pending.overwrite, error);
+  if (!m_insertPlaced) {
+    return 1;
+  }
+  EntryRecord::remember({pending.file});
+  return 0;
 }
 
 auto ImitatePass::placeEncryptedFile(const QString &output, const QString &file,
