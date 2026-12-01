@@ -186,83 +186,134 @@ void handleFprRecord(const QStringList &props, UserInfo &current_user) {
   }
 }
 
+namespace {
+
+/**
+ * @brief The keys read so far from a GPG colon listing, and the key whose
+ *        records are being read.
+ */
+struct ColonListing {
+  QList<UserInfo> users; ///< The keys that are complete.
+  UserInfo current;      ///< The key being read.
+  /// The next fpr record is the key's own. Short records, uids and subkey
+  /// records end the primary key's head. A designated revoker's rvk record
+  /// sits between pub and its fpr; a keygrip's grp record follows the fpr.
+  bool expectPrimaryFingerprint{};
+  /// A subkey's fpr record follows its sub or ssb record.
+  bool expectSubkeyFingerprint{};
+  /// uidNameRank() of current.name; a name GnuPG 1 put on the pub record
+  /// itself counts as unknown.
+  int nameRank = 0;
+
+  /**
+   * @brief Keep the key being read, when there is one.
+   */
+  void keepCurrent() {
+    if (!current.key_id.isEmpty()) {
+      users.append(current);
+    }
+  }
+
+  /**
+   * @brief A record too short to read: it ends what was expected next.
+   */
+  void takeShort() {
+    expectPrimaryFingerprint = false;
+    expectSubkeyFingerprint = false;
+  }
+
+  /**
+   * @brief A pub or sec record: the key before it is complete, a new one
+   *        starts.
+   * @param props The colon-split fields of the record.
+   * @param secret Whether the record lists a secret key that is here.
+   */
+  void startKey(const QStringList &props, bool secret) {
+    keepCurrent();
+    current = UserInfo();
+    handlePubSecRecord(props, secret, current);
+    nameRank = current.name.isEmpty() ? 0 : 1;
+    expectPrimaryFingerprint = true;
+    expectSubkeyFingerprint = false;
+  }
+
+  /**
+   * @brief A uid record. It ends the primary key's head.
+   * @param props The colon-split fields of the record.
+   */
+  void takeUid(const QStringList &props) {
+    expectPrimaryFingerprint = false;
+    handleUidRecord(props, current, nameRank);
+    expectSubkeyFingerprint = false;
+  }
+
+  /**
+   * @brief A sub or ssb record. It ends the primary key's head.
+   * @param props The colon-split fields of the record.
+   */
+  void takeSubkey(const QStringList &props) {
+    expectPrimaryFingerprint = false;
+    if (!props[GPG_FIELD_KEY_ID].isEmpty()) {
+      current.subkeys.append(props[GPG_FIELD_KEY_ID]);
+    }
+    expectSubkeyFingerprint = true;
+  }
+
+  /**
+   * @brief An fpr record: the primary key's, a subkey's, or neither.
+   * @param props The colon-split fields of the record.
+   */
+  void takeFingerprint(const QStringList &props) {
+    if (expectPrimaryFingerprint) {
+      handleFprRecord(props, current);
+      expectPrimaryFingerprint = false;
+    } else if (expectSubkeyFingerprint &&
+               !props[GPG_FIELD_FINGERPRINT].isEmpty()) {
+      current.subkeys.append(props[GPG_FIELD_FINGERPRINT]);
+    }
+    expectSubkeyFingerprint = false;
+  }
+};
+
+} // namespace
+
 auto parseGpgColonOutput(const QString &output, bool secret)
     -> QList<UserInfo> {
-  QList<UserInfo> users;
-
   const QStringList lines =
       output.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
 
-  UserInfo current_user;
-  bool expectPrimaryFingerprint = false;
-  // A subkey's fpr record follows its sub or ssb record.
-  bool expectSubkeyFingerprint = false;
-  // uidNameRank() of current_user.name; a name GnuPG 1 put on the pub
-  // record itself counts as unknown.
-  int nameRank = 0;
-
+  ColonListing listing;
   for (const QString &key : lines) {
     QStringList props = key.split(':');
     if (props.size() < GPG_MIN_FIELDS) {
-      expectPrimaryFingerprint = false;
-      expectSubkeyFingerprint = false;
+      listing.takeShort();
       continue;
     }
 
     const QString &record_type = props[0];
     const GpgRecordType type = classifyRecord(record_type);
-    // Short records, uids and subkey records end the primary key's head. A
-    // designated revoker's rvk record sits between pub and its fpr; a
-    // keygrip's grp record follows the fpr.
-    if (type == GpgRecordType::Uid || type == GpgRecordType::Sub ||
-        type == GpgRecordType::Ssb) {
-      expectPrimaryFingerprint = false;
-    }
-
     switch (type) {
     case GpgRecordType::Pub:
     case GpgRecordType::Sec:
-      if (!current_user.key_id.isEmpty()) {
-        users.append(current_user);
-      }
-      current_user = UserInfo();
-      handlePubSecRecord(props, secret && (type == GpgRecordType::Sec),
-                         current_user);
-      nameRank = current_user.name.isEmpty() ? 0 : 1;
-      expectPrimaryFingerprint = true;
-      expectSubkeyFingerprint = false;
+      listing.startKey(props, secret && (type == GpgRecordType::Sec));
       break;
     case GpgRecordType::Uid:
-      handleUidRecord(props, current_user, nameRank);
-      expectSubkeyFingerprint = false;
+      listing.takeUid(props);
       break;
     case GpgRecordType::Sub:
     case GpgRecordType::Ssb:
-      if (!props[GPG_FIELD_KEY_ID].isEmpty()) {
-        current_user.subkeys.append(props[GPG_FIELD_KEY_ID]);
-      }
-      expectSubkeyFingerprint = true;
+      listing.takeSubkey(props);
       break;
     case GpgRecordType::Fpr:
-      if (expectPrimaryFingerprint) {
-        handleFprRecord(props, current_user);
-        expectPrimaryFingerprint = false;
-      } else if (expectSubkeyFingerprint &&
-                 !props[GPG_FIELD_FINGERPRINT].isEmpty()) {
-        current_user.subkeys.append(props[GPG_FIELD_FINGERPRINT]);
-      }
-      expectSubkeyFingerprint = false;
+      listing.takeFingerprint(props);
       break;
     default:
       break;
     }
   }
 
-  if (!current_user.key_id.isEmpty()) {
-    users.append(current_user);
-  }
-
-  return users;
+  listing.keepCurrent();
+  return listing.users;
 }
 
 auto primaryFingerprintOf(const QString &output, const QString &key)
