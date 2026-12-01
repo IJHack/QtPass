@@ -48,6 +48,7 @@ var class_real_pass =
     [ "refuseUnverifiedList", "class_real_pass.html#a9bab556e0fa41d6cd8d5f9564760e629", null ],
     [ "refuseUnverifiedTree", "class_real_pass.html#af496429ebd2607ddb2c7c1f6c897d3fa", null ],
     [ "Remove", "class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c", null ],
+    [ "removeLinkedFolder", "class_real_pass.html#ac9826dbef96685d896e49f71e78a4e49", null ],
     [ "reportReencryptFailure", "class_real_pass.html#a0378bfc9a890a1a72037432f59a83aba", null ],
     [ "reportUnrecorded", "class_real_pass.html#a696202ddae3220f4da5f416fdd350d74", null ],
     [ "repositoryOf", "class_real_pass.html#aa8c33f08cbdeb7d367d1bb9ca3a1435e", null ],

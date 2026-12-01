@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"class_store_model.html#a7eddcc6b50d64067e2ccf10c8ac82b8e":[1,3,7,4],
+"class_store_model.html#a8578051e478ac18e32bb50bc9cb82ee8":[1,3,7,21],
 "class_store_model.html#a8a6c01f4d7883133d69730ceb1e97a09":[1,3,7,13],
 "class_store_model.html#a8b9aceaa0b421a227661324501d09404":[1,3,7,5],
 "class_store_model.html#a90d7f788202bdb64c4722ee897a01363":[1,3,7,20],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "configdialog_8cpp_source.html":[4,0,1,5],
 "configdialog_8h.html":[4,0,1,6],
 "configdialog_8h_source.html":[4,0,1,6],
-"deselectabletreeview_8h.html":[4,0,1,7],
-"deselectabletreeview_8h_source.html":[4,0,1,7],
-"dir_5c982d53a68cdbcd421152b4020263a9.html":[4,0,0]
+"deselectabletreeview_8h.html":[4,0,1,7]
 };

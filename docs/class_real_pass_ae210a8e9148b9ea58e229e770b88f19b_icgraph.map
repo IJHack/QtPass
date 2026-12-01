@@ -1,29 +1,32 @@
 <map id="RealPass::executePass" name="RealPass::executePass">
-<area shape="rect" id="Node000001" title="Execute pass command with arguments." alt="" coords="702,213,870,241"/>
-<area shape="rect" id="Node000002" href="$class_real_pass.html#aacaf85a65fc1398c356dd44370e5e22f" title="Initialize Git repository in password store." alt="" coords="488,5,615,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="770,198,751,165,725,124,692,83,653,48,615,31,615,26,656,44,696,79,730,121,756,162,775,200"/>
-<area shape="rect" id="Node000003" href="$class_real_pass.html#ac3206e85bc586214e6cc75186cff65c3" title="Pull changes from remote." alt="" coords="486,57,616,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="763,200,717,150,686,123,653,100,617,85,617,80,656,95,690,119,720,146,768,201"/>
-<area shape="rect" id="Node000004" href="$class_real_pass.html#ae32fd82fe5e57b2c45df05bfe2991b5b" title="Push changes to remote." alt="" coords="482,109,620,137"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="749,204,705,178,653,152,619,140,618,135,655,147,708,174,754,204"/>
-<area shape="rect" id="Node000005" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="497,161,605,189"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="703,210,606,190,606,184,708,209"/>
-<area shape="rect" id="Node000006" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="489,213,613,241"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="684,228,614,230,614,225,690,227"/>
-<area shape="rect" id="Node000007" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="450,265,652,293"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="703,246,618,267,617,262,708,244"/>
-<area shape="rect" id="Node000010" href="$class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c" title="Remove an entry or folder with pass rm." alt="" coords="480,317,622,345"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="754,249,708,281,655,307,619,319,618,314,653,302,705,276,749,251"/>
-<area shape="rect" id="Node000011" href="$class_real_pass.html#aaaf6e02c8547397a5b1da80e45cebea2" title="Once the last queued init, move or copy has completed, make the push asked for meanwhile (GitPush())...." alt="" coords="448,369,654,397"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="768,252,720,308,690,335,656,359,627,371,626,366,653,354,686,331,717,304,763,255"/>
-<area shape="rect" id="Node000014" href="$class_real_pass.html#a63da21db00da709ae5aa8f7a992e16e1" title="Show decrypted password." alt="" coords="490,421,612,449"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="774,254,756,292,730,334,696,375,656,411,635,422,613,429,612,424,633,417,653,406,692,372,725,331,751,289,770,257"/>
-<area shape="rect" id="Node000008" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="236,240,356,268"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="432,268,357,262,356,257,438,267"/>
-<area shape="rect" id="Node000009" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="234,292,358,320"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="432,292,359,302,358,297,437,291"/>
-<area shape="rect" id="Node000012" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,369,400,397"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="429,383,401,386,400,381,435,383"/>
-<area shape="rect" id="Node000013" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,369,144,397"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="174,384,144,386,143,381,179,382"/>
+<area shape="rect" id="Node000001" title="Execute pass command with arguments." alt="" coords="715,240,883,268"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#aacaf85a65fc1398c356dd44370e5e22f" title="Initialize Git repository in password store." alt="" coords="494,5,621,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="785,225,768,186,743,137,709,89,666,48,644,36,622,29,621,23,647,31,669,44,713,85,747,135,773,184,790,226"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#ac3206e85bc586214e6cc75186cff65c3" title="Pull changes from remote." alt="" coords="492,57,623,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="780,226,735,163,703,129,666,100,645,90,623,83,623,77,647,85,669,96,706,125,739,160,785,227"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#ae32fd82fe5e57b2c45df05bfe2991b5b" title="Push changes to remote." alt="" coords="489,109,626,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="770,228,725,190,666,152,627,138,626,132,669,147,728,186,776,229"/>
+<area shape="rect" id="Node000005" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="504,161,612,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="749,234,667,204,612,189,612,184,668,199,754,233"/>
+<area shape="rect" id="Node000006" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="496,213,620,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="697,243,620,237,620,231,702,242"/>
+<area shape="rect" id="Node000007" href="$class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794" title="Shared implementation of Move and Copy via pass mv/pass cp." alt="" coords="457,265,658,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="697,265,659,271,658,266,702,264"/>
+<area shape="rect" id="Node000010" href="$class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c" title="Remove an entry or folder with pass rm." alt="" coords="225,343,366,370"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="755,273,668,307,588,325,507,338,368,354,367,349,506,333,587,320,667,302,750,275"/>
+<area shape="rect" id="Node000011" href="$class_real_pass.html#ac9826dbef96685d896e49f71e78a4e49" title="Remove a linked folder for Remove(): unlink it here, so that pass rm &#45;rf cannot follow it,..." alt="" coords="448,367,667,394"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="773,277,725,316,669,351,622,369,620,364,666,346,722,312,768,279"/>
+<area shape="rect" id="Node000012" href="$class_real_pass.html#aaaf6e02c8547397a5b1da80e45cebea2" title="Once the last queued init, move or copy has completed, make the push asked for meanwhile (GitPush())...." alt="" coords="454,419,661,446"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="784,279,738,346,706,380,669,408,642,421,640,416,666,404,702,376,734,343,780,282"/>
+<area shape="rect" id="Node000015" href="$class_real_pass.html#a63da21db00da709ae5aa8f7a992e16e1" title="Show decrypted password." alt="" coords="496,471,619,498"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="790,280,773,323,747,371,712,419,669,460,645,473,620,481,619,475,643,468,666,456,708,416,743,368,768,320,786,283"/>
+<area shape="rect" id="Node000008" href="$class_real_pass.html#a18b236aa64e27f35289a7c51a46abb0e" title="Copy password file or directory." alt="" coords="236,227,356,254"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="442,263,357,252,356,247,447,262"/>
+<area shape="rect" id="Node000009" href="$class_real_pass.html#acbbb510bd58cdceae53d34985453fc83" title="Move password file or directory." alt="" coords="234,279,358,306"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="439,286,359,292,357,287,444,284"/>
+<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="430,370,367,366,367,360,435,369"/>
+<area shape="rect" id="Node000013" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,419,400,446"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="436,433,401,435,400,430,442,432"/>
+<area shape="rect" id="Node000014" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,419,144,446"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="174,433,144,435,143,430,179,432"/>
 </map>

@@ -388,6 +388,7 @@ var group__ui =
       [ "usePwgen", "class_password_dialog.html#abe02aee12f78e5914cf79162df9e77e4", null ],
       [ "validateNewEntry", "class_password_dialog.html#a366c4ee406d7a0b20cb88df65d914602", null ],
       [ "validateOtpField", "class_password_dialog.html#a035a14b1473470f6af75fa0b88df7d16", null ],
+      [ "whyNotSavedAs", "class_password_dialog.html#af11e1f5cb32d4ff2f3983a7315623fc4", null ],
       [ "m_allFields", "class_password_dialog.html#a4d4d0ed37161f3f768e27ffea9267bfc", null ],
       [ "m_availableTemplates", "class_password_dialog.html#a75220d8f4a10a68f7ef6a3a8403ca886", null ],
       [ "m_contentLoaded", "class_password_dialog.html#aca8083fc7b1db34e610b59781cfa008b", null ],

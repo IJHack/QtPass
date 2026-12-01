@@ -1,0 +1,5 @@
+<map id="RealPass::removeLinkedFolder" name="RealPass::removeLinkedFolder">
+<area shape="rect" id="Node000001" title="Remove a linked folder for Remove(): unlink it here, so that pass rm &#45;rf cannot follow it,..." alt="" coords="195,5,414,33"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#a0fcac7c5005e6d1a0d09373b5476ca9c" title="Remove an entry or folder with pass rm." alt="" coords="5,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,19,147,22,147,17,182,19"/>
+</map>
