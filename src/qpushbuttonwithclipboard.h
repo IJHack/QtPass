@@ -17,7 +17,7 @@
  *
  * The button does not touch the clipboard itself. On activation it briefly
  * swaps to a "done" icon (reverted after 500 ms) and re-emits
- * `clicked(const QString&)` with the stored text; the receiver (normally
+ * `textClicked(const QString&)` with the stored text; the receiver (normally
  * `ClipboardManager` via `PasswordDisplayPanel`) performs the copy and the
  * autoclear bookkeeping.
  */
@@ -47,10 +47,11 @@ public:
 
 signals:
   /**
-   * @brief Emitted when the button is activated with the stored text.
+   * @brief Emitted when the button is activated with the stored text. Not
+   * named clicked(): that would hide QAbstractButton::clicked(bool).
    * @param text The stored text associated with this button.
    */
-  void clicked(const QString &text);
+  void textClicked(const QString &text);
 
 private slots:
   /**
@@ -60,7 +61,7 @@ private slots:
   void changeIconDefault();
   /**
    * @brief Connected to `QPushButton::clicked(bool)`; shows the pushed icon,
-   * arms the revert timer and re-emits `clicked` with the stored text.
+   * arms the revert timer and emits textClicked() with the stored text.
    * @param checked Unused; the button is not checkable.
    */
   void buttonClicked(bool checked);

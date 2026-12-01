@@ -16,7 +16,7 @@
  *
  * The button is icon-only (theme icon `qrcode`) and carries the text of the
  * field it sits next to. It does not render the QR code itself: on activation
- * it re-emits `clicked(const QString&)` with the stored text. The owning
+ * it emits `textClicked(const QString&)` with the stored text. The owning
  * PasswordDisplayPanel passes that on, and QtPass::showTextAsQRCode() opens
  * the QR dialog.
  */
@@ -47,14 +47,15 @@ public:
 signals:
   /**
    * @brief Emitted when the button is activated with the current text payload.
+   * Not named clicked(): that would hide QAbstractButton::clicked(bool).
    * @param text The stored text.
    */
-  void clicked(const QString &text);
+  void textClicked(const QString &text);
 
 private:
   /**
-   * @brief Connected to `QPushButton::clicked(bool)`; re-emits the overload
-   * carrying the stored text so receivers do not need to look it up.
+   * @brief Connected to `QPushButton::clicked(bool)`; emits textClicked()
+   * with the stored text so receivers do not need to look it up.
    * @param checked Unused; the button is not checkable.
    */
   void buttonClicked(bool checked);

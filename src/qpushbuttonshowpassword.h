@@ -36,13 +36,6 @@ public:
    */
   explicit QPushButtonShowPassword(QLineEdit *line, QWidget *parent = nullptr);
 
-signals:
-  /**
-   * @brief Emitted on button activation with the current text of the line edit.
-   * @param text Current text of the associated QLineEdit.
-   */
-  void clicked(const QString &text);
-
 private slots:
   /**
    * @brief Connected to `QPushButton::clicked(bool)`; flips the echo mode of
