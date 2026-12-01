@@ -827,6 +827,87 @@ private:
    * @return Counts and the list of files that could not be re-encrypted.
    */
   auto reencryptFiles(const QString &dir) -> ReencryptResult;
+  /// Per list: the primary keys gpg encrypts to now and before Init().
+  struct ListKeys;
+  /// What one run has learnt about who reads what.
+  struct WhoReads;
+  /// How re-encrypting one entry changes who can read it.
+  struct ReaderChange;
+  /**
+   * @brief The checks a run makes after its own pull, before it writes:
+   * no unfinished Git operation, @p dir not a link or behind one, the list
+   * Init() wrote unchanged by the pull; then the leftovers of an
+   * interrupted run, and the backup commit.
+   * @param dir Directory passed to reencryptPath().
+   * @param result Marked aborted or cancelled when the run stops.
+   * @return Whether the run goes on.
+   */
+  auto startReencryptRun(const QString &dir, ReencryptResult &result) -> bool;
+  /**
+   * @brief Whether an entry that would gain readers is taken without a
+   * question: the user moved or copied it in, or agreed to it in
+   * reencryptAlso() while its bytes and its list's keys are unchanged.
+   * @param fileName The entry.
+   * @param listNow The keys its list encrypts to now.
+   * @return Whether it is re-encrypted without asking.
+   */
+  [[nodiscard]] auto isTrustedEntry(const QString &fileName,
+                                    const QSet<QString> &listNow) const -> bool;
+  /**
+   * @brief The keys of the list at @p gpgIdPath, worked out once per run.
+   * @param gpgIdPath The `.gpg-id` the entry falls under.
+   * @param gpgId The recipients read from it.
+   * @param who The run's record; the result is kept in it.
+   * @return Its keys now and before Init() replaced it.
+   */
+  auto listKeysFor(const QString &gpgIdPath, const QStringList &gpgId,
+                   WhoReads &who) -> const ListKeys &;
+  /**
+   * @brief Who would gain an entry by re-encrypting it to its list, other
+   * than those this change added, and who was taken off and still reads
+   * it.
+   * @param fileName The entry.
+   * @param keys The recipient key IDs it is encrypted to.
+   * @param lk Its list's keys (listKeysFor()).
+   * @param who The run's record of key IDs and names.
+   * @return The change; nobody gains when gpg cannot encrypt to the list.
+   */
+  auto readerChangeOf(const QString &fileName, const QStringList &keys,
+                      const ListKeys &lk, WhoReads &who) -> ReaderChange;
+  /**
+   * @brief The names of @p fprs for a question or a failure, sorted.
+   * @param fprs Primary fingerprints, or kUnknownReader.
+   * @param names Fingerprint to name, as the run learnt them.
+   * @return The names, comma-separated.
+   */
+  static auto namedReaders(const QSet<QString> &fprs,
+                           const QHash<QString, QString> &names) -> QString;
+  /**
+   * @brief Leave an entry that would gain readers for the user: named in
+   * the question after the run, with the bytes it is named for, or
+   * reported as failed when its bytes cannot be read to hold a yes to.
+   * @param fileName The entry.
+   * @param keys The recipient key IDs it is encrypted to.
+   * @param change Who gains it and who still reads it.
+   * @param who The run's record of key IDs and names.
+   * @param result Gets the question or the failure.
+   * @return Whether its removed-reader record is kept (reported as failed).
+   */
+  auto holdForAgreement(const QString &fileName, const QStringList &keys,
+                        const ReaderChange &change, const WhoReads &who,
+                        ReencryptResult &result) -> bool;
+  /**
+   * @brief Check one entry and re-encrypt it to @p gpgId when it is not
+   * encrypted to those keys yet, unless it would gain readers no one
+   * agreed to.
+   * @param fileName The entry.
+   * @param gpgId The recipients of its folder.
+   * @param who The run's record of who reads what.
+   * @param result Gets the entry's outcome.
+   * @return false when the run was cancelled meanwhile.
+   */
+  auto reencryptEntry(const QString &fileName, const QStringList &gpgId,
+                      WhoReads &who, ReencryptResult &result) -> bool;
   /**
    * @brief Pull before a run, when the store is a Git repository and
    * automatic pulling is on.
