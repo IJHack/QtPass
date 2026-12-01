@@ -18,6 +18,7 @@
 #include <QTextStream>
 #include <algorithm>
 #include <optional>
+#include <utility>
 
 namespace {
 
@@ -179,7 +180,7 @@ auto TemplateIO::writeTemplates(const QString &storePath,
 
   QStringList sortedKeys = templates.keys();
   std::sort(sortedKeys.begin(), sortedKeys.end());
-  for (const QString &key : sortedKeys) {
+  for (const QString &key : std::as_const(sortedKeys)) {
     out << "[" << key << "]\n";
     for (const QString &field : templates.value(key)) {
       out << field << "\n";

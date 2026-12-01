@@ -499,8 +499,9 @@ struct KeyBlock {
 auto keyBlocks(const QString &listing) -> QList<KeyBlock> {
   QList<KeyBlock> blocks;
   bool expectPrimary = false;
-  for (const QString &line :
-       listing.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+  const QStringList lines =
+      listing.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
+  for (const QString &line : lines) {
     const QStringList f = line.split(QLatin1Char(':'));
     const QString type = f.value(0);
     if (type == QLatin1String("pub")) {
@@ -679,8 +680,9 @@ auto Pass::entryReaders(const QString &path) -> QStringList {
   static const QRegularExpression encTo(
       QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
   QStringList ids;
-  for (const QString &line :
-       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+  const QStringList lines =
+      status.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
+  for (const QString &line : lines) {
     const QRegularExpressionMatch match = encTo.match(line);
     if (match.hasMatch()) {
       ids << match.captured(1).toUpper();
@@ -746,8 +748,9 @@ auto Pass::encryptionReaches(const QStringList &recipients)
   static const QRegularExpression encTo(
       QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
   QStringList ids;
-  for (const QString &line :
-       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+  const QStringList lines =
+      status.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
+  for (const QString &line : lines) {
     const QRegularExpressionMatch match = encTo.match(line);
     if (match.hasMatch()) {
       ids << match.captured(1).toUpper();
@@ -1024,8 +1027,9 @@ void Pass::updateEnv() {
     setEnvVar(QStringLiteral("GIT_CEILING_DIRECTORIES"),
               qEnvironmentVariable("GIT_CEILING_DIRECTORIES"));
   } else {
-    for (const auto &[name, value] : Util::gitStoreVariables(
-             m_settings.passStore, m_settings.gitExecutable)) {
+    const auto variables =
+        Util::gitStoreVariables(m_settings.passStore, m_settings.gitExecutable);
+    for (const auto &[name, value] : variables) {
       setEnvVar(name, value);
     }
   }
@@ -1168,8 +1172,9 @@ auto Pass::withCurrentGitPin(QProcessEnvironment base) const
   }
   base.remove(QStringLiteral("GIT_DIR"));
   base.remove(QStringLiteral("GIT_WORK_TREE"));
-  for (const auto &[name, value] : Util::gitStoreVariables(
-           m_settings.passStore, m_settings.gitExecutable)) {
+  const auto variables =
+      Util::gitStoreVariables(m_settings.passStore, m_settings.gitExecutable);
+  for (const auto &[name, value] : variables) {
     base.insert(name, value);
   }
   return base;

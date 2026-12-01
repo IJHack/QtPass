@@ -1020,7 +1020,7 @@ auto ImitatePass::recoverReencryptLeftovers(const QString &dir) -> bool {
   // the one before (a modal box runs the next queued critical()), and a
   // store with thousands of them overflowed the stack.
   QStringList problems;
-  for (const QString &path : skipped) {
+  for (const QString &path : std::as_const(skipped)) {
     if (!QDir::match(leftoverNames, QFileInfo(path).fileName())) {
       continue;
     }
@@ -1132,8 +1132,9 @@ auto ImitatePass::getKeysFromFile(const QString &fileName) -> QStringList {
   static const QRegularExpression encTo(
       QStringLiteral("^\\[GNUPG:\\] ENC_TO ([0-9A-Fa-f]{16})(?: |$)"));
   QStringList actualKeys;
-  for (const QString &line :
-       status.split(Util::newLinesRegex(), Qt::SkipEmptyParts)) {
+  const QStringList lines =
+      status.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
+  for (const QString &line : lines) {
     const QRegularExpressionMatch match = encTo.match(line);
     if (match.hasMatch()) {
       actualKeys << match.captured(1).toUpper();

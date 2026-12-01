@@ -267,8 +267,9 @@ auto ConfigDialog::readSettings() -> AppSettings {
   settings.hideAllFields = ui->checkBoxHideAllFields->isChecked();
   // As written, an empty list included ("Default" puts the set back).
   settings.secretFieldNames.clear();
-  for (const QString &name :
-       ui->lineEditSecretFields->text().split(QLatin1Char(','))) {
+  const QStringList names =
+      ui->lineEditSecretFields->text().split(QLatin1Char(','));
+  for (const QString &name : names) {
     if (!name.trimmed().isEmpty()) {
       settings.secretFieldNames << name.trimmed();
     }
@@ -437,8 +438,9 @@ auto ConfigDialog::signerKeys(const QString &signingKey,
       "^(?:0X)?(?:[0-9A-F]{8}|[0-9A-F]{16}|[0-9A-F]{40}|[0-9A-F]{64})$"));
   const QString gpg = ui->gpgPath->text();
   QSet<QString> keys;
-  for (const QString &key :
-       signingKey.toUpper().split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+  const QStringList given =
+      signingKey.toUpper().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+  for (const QString &key : given) {
     keys.insert(key);
     if (gpg.isEmpty() || !complete.match(key).hasMatch()) {
       continue;

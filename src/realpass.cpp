@@ -792,8 +792,9 @@ auto RealPass::refuseUnrecordedChanges(const QStringList &paths,
   // pass commits the whole index, not only what it staged: anything staged
   // elsewhere goes along.
   for (const QString &repository : std::as_const(repositories)) {
-    for (const QString &entry :
-         statusEntries({QStringLiteral("--untracked-files=no")}, repository)) {
+    const QStringList tracked =
+        statusEntries({QStringLiteral("--untracked-files=no")}, repository);
+    for (const QString &entry : tracked) {
       if (entry.at(0) != QLatin1Char(' ') && !changes.contains(entry)) {
         changes << entry;
       }
