@@ -817,6 +817,44 @@ auto primaryOf(rnp_ffi_t ffi, rnp_key_handle_t key) -> Key {
   return Key(handle);
 }
 
+/**
+ * @brief What the Users dialog lists about a primary key.
+ * @param handle The primary key.
+ * @return Its fingerprint, key ID, user IDs, dates, state and what it can
+ *         do; a field RNP does not give stays at its default.
+ */
+auto keyInfoOf(rnp_key_handle_t handle) -> RnpCrypto::KeyInfo {
+  RnpCrypto::KeyInfo info;
+  info.fingerprint = fingerprintOf(handle);
+  char *keyId = nullptr;
+  if (rnp_key_get_keyid(handle, &keyId) == RNP_SUCCESS) {
+    info.keyId = QString::fromLatin1(keyId);
+    rnp_buffer_destroy(keyId);
+  }
+  info.userIds = liveUserIds(handle);
+  uint32_t created = 0;
+  if (rnp_key_get_creation(handle, &created) == RNP_SUCCESS) {
+    info.created = QDateTime::fromSecsSinceEpoch(created, QTimeZone::UTC);
+  }
+  uint32_t lifetime = 0;
+  if (rnp_key_get_expiration(handle, &lifetime) == RNP_SUCCESS &&
+      lifetime > 0) {
+    info.expires = info.created.addSecs(lifetime);
+  }
+  info.revoked = isRevoked(handle);
+  bool expired = false;
+  info.expired = rnp_key_is_expired(handle, &expired) == RNP_SUCCESS && expired;
+  // A secret part may be a subkey's only (gpg --export-secret-subkeys).
+  info.hasSecret = forEachSecretPart(handle, [&info](rnp_key_handle_t part) {
+                     info.secretProtected =
+                         info.secretProtected && isProtected(part);
+                     return true;
+                   }) > 0;
+  info.canEncrypt = canEncryptTo(handle);
+  info.canSign = signingKeyOf(handle) != nullptr;
+  return info;
+}
+
 } // namespace
 
 auto RnpCrypto::listKeys(bool secretOnly) const -> QList<KeyInfo> {
@@ -842,35 +880,7 @@ auto RnpCrypto::listKeys(bool secretOnly) const -> QList<KeyInfo> {
     if (rnp_key_is_primary(handle, &primary) != RNP_SUCCESS || !primary) {
       continue;
     }
-    KeyInfo info;
-    info.fingerprint = fingerprintOf(handle);
-    char *keyId = nullptr;
-    if (rnp_key_get_keyid(handle, &keyId) == RNP_SUCCESS) {
-      info.keyId = QString::fromLatin1(keyId);
-      rnp_buffer_destroy(keyId);
-    }
-    info.userIds = liveUserIds(handle);
-    uint32_t created = 0;
-    if (rnp_key_get_creation(handle, &created) == RNP_SUCCESS) {
-      info.created = QDateTime::fromSecsSinceEpoch(created, QTimeZone::UTC);
-    }
-    uint32_t lifetime = 0;
-    if (rnp_key_get_expiration(handle, &lifetime) == RNP_SUCCESS &&
-        lifetime > 0) {
-      info.expires = info.created.addSecs(lifetime);
-    }
-    info.revoked = isRevoked(handle);
-    bool expired = false;
-    info.expired =
-        rnp_key_is_expired(handle, &expired) == RNP_SUCCESS && expired;
-    // A secret part may be a subkey's only (gpg --export-secret-subkeys).
-    info.hasSecret = forEachSecretPart(handle, [&info](rnp_key_handle_t part) {
-                       info.secretProtected =
-                           info.secretProtected && isProtected(part);
-                       return true;
-                     }) > 0;
-    info.canEncrypt = canEncryptTo(handle);
-    info.canSign = signingKeyOf(handle) != nullptr;
+    const KeyInfo info = keyInfoOf(handle);
     if (!secretOnly || info.hasSecret) {
       keys << info;
     }
@@ -1043,6 +1053,33 @@ auto RnpCrypto::protectKey(const QString &fingerprint,
   return ok;
 }
 
+auto RnpCrypto::everySecretIsProtected(QString *error) const -> bool {
+  for (const KeyInfo &key : listKeys(true)) {
+    if (!key.secretProtected) {
+      setError(error, QStringLiteral("The secret key %1 is not protected "
+                                     "by a passphrase")
+                          .arg(key.fingerprint));
+      return false;
+    }
+  }
+  // A secret part whose protection RNP cannot name is not counted as
+  // here (secretIsHere()), yet it would be written: what is in it is not
+  // known, so it is refused like an unprotected one.
+  const std::optional<QString> unknown = firstSecretOfUnknownProtection(m_ffi);
+  if (!unknown) {
+    setError(error, QStringLiteral("Cannot tell how every secret key is "
+                                   "protected; nothing is written"));
+    return false;
+  }
+  if (!unknown->isEmpty()) {
+    setError(error, QStringLiteral("The secret key %1 has a protection RNP "
+                                   "cannot name")
+                        .arg(*unknown));
+    return false;
+  }
+  return true;
+}
+
 auto RnpCrypto::saveKeyring(const QString &dir, bool allowUnprotected,
                             QString *error) const -> bool {
   if (m_ffi == nullptr) {
@@ -1058,31 +1095,8 @@ auto RnpCrypto::saveKeyring(const QString &dir, bool allowUnprotected,
   }
   // Checked before anything is written: a secret key goes to disk only
   // protected by its own passphrase, unless the user said otherwise.
-  if (!allowUnprotected) {
-    for (const KeyInfo &key : listKeys(true)) {
-      if (!key.secretProtected) {
-        setError(error, QStringLiteral("The secret key %1 is not protected "
-                                       "by a passphrase")
-                            .arg(key.fingerprint));
-        return false;
-      }
-    }
-    // A secret part whose protection RNP cannot name is not counted as
-    // here (secretIsHere()), yet it would be written: what is in it is not
-    // known, so it is refused like an unprotected one.
-    const std::optional<QString> unknown =
-        firstSecretOfUnknownProtection(m_ffi);
-    if (!unknown) {
-      setError(error, QStringLiteral("Cannot tell how every secret key is "
-                                     "protected; nothing is written"));
-      return false;
-    }
-    if (!unknown->isEmpty()) {
-      setError(error, QStringLiteral("The secret key %1 has a protection RNP "
-                                     "cannot name")
-                          .arg(*unknown));
-      return false;
-    }
+  if (!allowUnprotected && !everySecretIsProtected(error)) {
+    return false;
   }
   // One file with public and secret keys, replaced whole: two files could
   // not be swapped together, and a save failing between them would leave a

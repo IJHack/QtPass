@@ -284,6 +284,16 @@ public:
 
 private:
   /**
+   * @brief Whether saveKeyring() may write the secret keys without the
+   * user's consent: each is protected by a passphrase, in a way RNP can
+   * name.
+   * @param error Set to the reason when one is not.
+   * @return false when a secret key is unprotected, has a protection RNP
+   * cannot name, or the keys cannot be walked.
+   */
+  auto everySecretIsProtected(QString *error) const -> bool;
+
+  /**
    * @brief RNP's handle holding this object's keyring; null when RNP could
    * not be initialised, and every operation then fails with an error.
    */
