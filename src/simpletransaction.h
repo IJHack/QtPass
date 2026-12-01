@@ -44,7 +44,7 @@ public:
   /**
    * @brief Construct a SimpleTransaction in its initial idle state.
    */
-  SimpleTransaction() {}
+  SimpleTransaction() = default;
   /**
    * @brief Open a transaction: the processes added until the matching
    * transactionEnd() are reported as one operation.

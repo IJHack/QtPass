@@ -153,10 +153,10 @@ protected:
   void paintEvent(QPaintEvent *event) override;
 
 private:
-  int m_angle;
-  int m_timerId;
-  int m_delay;
-  bool m_displayedWhenStopped;
+  int m_angle{0};
+  int m_timerId{-1};
+  int m_delay{40};
+  bool m_displayedWhenStopped{false};
   QColor m_color;
 };
 

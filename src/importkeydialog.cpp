@@ -23,6 +23,7 @@
 #include <QProcess>
 #include <QRegularExpression>
 #include <QString>
+#include <utility>
 
 // Locale-independent: gpg's machine-readable status output via --status-fd 1.
 // See doc/DETAILS in the GnuPG source for IMPORT_OK / IMPORTED grammar.
@@ -48,9 +49,8 @@ static const QRegularExpression KEY_IMPORTED_FALLBACK(QStringLiteral(
     R"(^gpg: key ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{16}):.*imported)"));
 /// @endcond
 
-ImportKeyDialog::ImportKeyDialog(const QString &gpgExe, QWidget *parent,
-                                 int timeoutMs)
-    : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(gpgExe),
+ImportKeyDialog::ImportKeyDialog(QString gpgExe, QWidget *parent, int timeoutMs)
+    : QDialog(parent), ui(new Ui::ImportKeyDialog), m_gpgExe(std::move(gpgExe)),
       m_timeoutMs(timeoutMs) {
   ui->setupUi(this);
   ui->importButton->setEnabled(false);

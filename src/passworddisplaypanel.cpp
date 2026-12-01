@@ -127,7 +127,7 @@ namespace {
 // Scope every rule to the widget type so the transparent background does not
 // cascade into the field's standard context menu (a child QMenu), which would
 // otherwise render transparent too.
-const char kButtonStyle[] =
+constexpr const char *kButtonStyle =
     "QPushButton { border-style: none; background: transparent; padding: 0; "
     "margin: 0; icon-size: 16px; color: inherit; }";
 

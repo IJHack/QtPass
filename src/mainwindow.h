@@ -33,7 +33,6 @@ void qt_set_sequence_auto_mnemonic(bool b);
 
 namespace Ui {
 class MainWindow;
-class Pass;
 } // namespace Ui
 
 class Pass;

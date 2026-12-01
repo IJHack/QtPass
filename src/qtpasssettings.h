@@ -42,13 +42,15 @@
  * All getters accept a default value returned when setting is not yet saved.
  */
 class QtPassSettings : public QSettings {
-private:
+public:
   /**
-   * @brief Private default constructor to enforce singleton usage and prevent
-   * direct instantiation.
+   * @brief Deleted: QtPassSettings is used through its static functions and
+   * never instantiated. Public, so that a call names the deletion rather
+   * than the access.
    */
   explicit QtPassSettings() = delete;
 
+private:
   /**
    * @brief Settings in an explicit file: the portable `qtpass.ini` next to
    * the executable, which getInstance() prefers when it exists.

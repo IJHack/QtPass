@@ -43,7 +43,7 @@ public:
    * @param parent Optional parent widget.
    * @param timeoutMs Most milliseconds gpg may take to import.
    */
-  explicit ImportKeyDialog(const QString &gpgExe, QWidget *parent = nullptr,
+  explicit ImportKeyDialog(QString gpgExe, QWidget *parent = nullptr,
                            int timeoutMs = kImportTimeoutMs);
   /** @brief Destroys the dialog and its generated UI. */
   ~ImportKeyDialog() override;

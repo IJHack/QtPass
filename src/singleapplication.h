@@ -167,7 +167,7 @@ private:
    * @brief true when another instance holds the lock and answers on the
    *        socket; this instance should forward and exit.
    */
-  bool _isRunning;
+  bool _isRunning{false};
   /** @brief Name of the local socket; also names the lock file. */
   QString _uniqueKey;
   /** @brief Held by the listening instance for as long as it runs. */
