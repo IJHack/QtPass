@@ -118,6 +118,146 @@ auto parsePositiveUInt(const QString &value, uint fallback) -> uint {
   return (ok && parsed > 0) ? parsed : fallback;
 }
 
+/// The decoded query items of an otpauth URI, in the order written.
+using QueryItems = QList<QPair<QString, QString>>;
+
+/**
+ * @brief The value of a query parameter of an otpauth URI.
+ *
+ * Parameter names are matched without regard to case, as the list of
+ * names kept by unmodelledParams() is: read exactly, `Digits=8` was neither
+ * read nor kept, and toUri() wrote the defaults in its place. The first of a
+ * name wins, as QUrlQuery::queryItemValue() has it.
+ *
+ * @param items The URI's query items.
+ * @param name The parameter's name.
+ * @return Its value, or nothing when the URI has no such parameter.
+ */
+auto firstParam(const QueryItems &items, QLatin1StringView name)
+    -> std::optional<QString> {
+  for (const QPair<QString, QString> &item : items) {
+    if (item.first.compare(name, Qt::CaseInsensitive) == 0) {
+      return item.second;
+    }
+  }
+  return std::nullopt;
+}
+
+/**
+ * @brief The query parameters of an otpauth URI that Totp does not model.
+ * @param items The URI's query items.
+ * @return Those items, as written, for toUri() to put back.
+ */
+auto unmodelledParams(const QueryItems &items) -> QueryItems {
+  // Anything we do not model is kept verbatim so toUri() can put it back;
+  // dropping it silently mutated URIs carrying e.g. `image=`.
+  static const QStringList known = {
+      QStringLiteral("secret"),    QStringLiteral("issuer"),
+      QStringLiteral("digits"),    QStringLiteral("period"),
+      QStringLiteral("algorithm"), QStringLiteral("encoder")};
+  QueryItems extra;
+  for (const QPair<QString, QString> &item : items) {
+    if (!known.contains(item.first, Qt::CaseInsensitive)) {
+      extra.append(item);
+    }
+  }
+  return extra;
+}
+
+/**
+ * @brief Read the settings an `otpauth://` URI carries.
+ * @param url The URI, already known to have the otpauth scheme.
+ * @param trimmed The text @p url was made from, for its fragment.
+ * @param settings Receives everything but the key.
+ * @param rawSecret Receives the `secret` parameter as written.
+ * @return Refusal::None, or why the URI cannot give a code.
+ */
+auto readOtpauthUri(const QUrl &url, const QString &trimmed,
+                    Totp::Settings &settings, QString &rawSecret)
+    -> Totp::Refusal {
+  // Counter-based HOTP cannot be generated from a clock; refuse rather than
+  // return a wrong code that looks right.
+  if (url.host().compare(QStringLiteral("totp"), Qt::CaseInsensitive) != 0) {
+    return url.host().compare(QStringLiteral("hotp"), Qt::CaseInsensitive) == 0
+               ? Totp::Refusal::Hotp
+               : Totp::Refusal::UnreadableUri;
+  }
+
+  const QUrlQuery query(url);
+  // FullyDecoded, because toUri() percent-encodes these again: the default
+  // PrettyDecoded leaves escapes in place and the round trip double-encodes.
+  const QueryItems items = query.queryItems(QUrl::FullyDecoded);
+  const auto param = [&items](QLatin1StringView name) {
+    return firstParam(items, name);
+  };
+  rawSecret = param(QLatin1StringView("secret")).value_or(QString());
+  settings.issuer = param(QLatin1StringView("issuer")).value_or(QString());
+  // Not part of the OTP configuration, but the user's text: kept as written,
+  // from the input itself (QUrl splits at the first '#' as well, but its
+  // view would re-encode '%' and '`' and decode escapes).
+  if (url.hasFragment()) {
+    settings.fragment = trimmed.mid(trimmed.indexOf(QLatin1Char('#')) + 1);
+  }
+  // The label is everything after the host, e.g. "/Example:alice".
+  settings.label = url.path();
+  if (settings.label.startsWith(QLatin1Char('/'))) {
+    settings.label.remove(0, 1);
+  }
+  // toUInt() returns 0 with no error signal for anything non-numeric, and the
+  // clamp below would turn that into digits=1 / step=1 — a one-character code
+  // rotating every second, which normalize() would then persist. Keep the RFC
+  // default unless the value really is a usable number.
+  settings.digits =
+      parsePositiveUInt(param(QLatin1StringView("digits")).value_or(QString()),
+                        Totp::DEFAULT_DIGITS);
+  settings.step =
+      parsePositiveUInt(param(QLatin1StringView("period")).value_or(QString()),
+                        Totp::DEFAULT_STEP);
+  // An empty value is the default, as an absent one is. An unknown hash
+  // function is refused, as HOTP is: its code cannot be made here.
+  if (const std::optional<QString> algorithm =
+          param(QLatin1StringView("algorithm"));
+      algorithm.has_value() && !algorithm->trimmed().isEmpty()) {
+    const std::optional<Totp::Algorithm> known = algorithmByName(*algorithm);
+    if (!known.has_value()) {
+      return Totp::Refusal::UnknownAlgorithm;
+    }
+    settings.algorithm = *known;
+  }
+  if (param(QLatin1StringView("encoder"))
+          .value_or(QString())
+          .compare(QStringLiteral("steam"), Qt::CaseInsensitive) == 0) {
+    settings.encoder = Totp::Encoder::Steam;
+  }
+  settings.extraParams.append(unmodelledParams(items));
+  return Totp::Refusal::None;
+}
+
+/**
+ * @brief Whether a text that is no otpauth URI is written as a base32
+ *        secret.
+ *
+ * Base32::sanitizeInput() drops what is not base32, so a URI of another
+ * scheme (a Google Authenticator export, otpauth-migration://...?data=...,
+ * steam://), zbarimg output with its "QR-Code:" prefix, or a secret with a
+ * remark in brackets would become a secret made of its leftover letters,
+ * with a confident, wrong code. Only what a secret is written with passes:
+ * letters, the digits sanitizeInput() reads (0, 1 and 8 as O, L and B),
+ * white space, "=" padding, and dashes, dots or underscores between groups
+ * (JBSW.Y3DP..., as some services show it), which it drops.
+ *
+ * @param text The trimmed text.
+ * @return true when every character may be part of a written secret.
+ */
+auto isWrittenAsSecret(const QString &text) -> bool {
+  return std::all_of(text.cbegin(), text.cend(), [](QChar c) {
+    const char16_t u = c.unicode();
+    return c.isSpace() || u == u'-' || u == u'=' || u == u'.' || u == u'_' ||
+           (u >= u'A' && u <= u'Z') || (u >= u'a' && u <= u'z') ||
+           (u >= u'0' && u <= u'8');
+  });
+}
+
 } // namespace
 
 auto Totp::parse(const QString &config, Refusal *why)
@@ -148,80 +288,9 @@ auto Totp::parse(const QString &config, Refusal *why)
   const QUrl url(trimmed);
   if (url.isValid() && url.scheme().compare(QStringLiteral("otpauth"),
                                             Qt::CaseInsensitive) == 0) {
-    // Counter-based HOTP cannot be generated from a clock; refuse rather than
-    // return a wrong code that looks right.
-    if (url.host().compare(QStringLiteral("totp"), Qt::CaseInsensitive) != 0) {
-      return refuse(
-          url.host().compare(QStringLiteral("hotp"), Qt::CaseInsensitive) == 0
-              ? Refusal::Hotp
-              : Refusal::UnreadableUri);
-    }
-
-    const QUrlQuery query(url);
-    // FullyDecoded, because toUri() percent-encodes these again: the default
-    // PrettyDecoded leaves escapes in place and the round trip double-encodes.
-    const QList<QPair<QString, QString>> items =
-        query.queryItems(QUrl::FullyDecoded);
-    // Parameter names are matched without regard to case, as the list of
-    // names kept below is: read exactly, `Digits=8` was neither read nor
-    // kept, and toUri() wrote the defaults in its place. The first of a name
-    // wins, as QUrlQuery::queryItemValue() has it.
-    const auto param =
-        [&items](QLatin1StringView name) -> std::optional<QString> {
-      for (const QPair<QString, QString> &item : items) {
-        if (item.first.compare(name, Qt::CaseInsensitive) == 0) {
-          return item.second;
-        }
-      }
-      return std::nullopt;
-    };
-    rawSecret = param(QLatin1StringView("secret")).value_or(QString());
-    settings.issuer = param(QLatin1StringView("issuer")).value_or(QString());
-    // Not part of the OTP configuration, but the user's text: kept as written,
-    // from the input itself (QUrl splits at the first '#' as well, but its
-    // view would re-encode '%' and '`' and decode escapes).
-    if (url.hasFragment()) {
-      settings.fragment = trimmed.mid(trimmed.indexOf(QLatin1Char('#')) + 1);
-    }
-    // The label is everything after the host, e.g. "/Example:alice".
-    settings.label = url.path();
-    if (settings.label.startsWith(QLatin1Char('/'))) {
-      settings.label.remove(0, 1);
-    }
-    // toUInt() returns 0 with no error signal for anything non-numeric, and the
-    // clamp below would turn that into digits=1 / step=1 — a one-character code
-    // rotating every second, which normalize() would then persist. Keep the RFC
-    // default unless the value really is a usable number.
-    settings.digits = parsePositiveUInt(
-        param(QLatin1StringView("digits")).value_or(QString()), DEFAULT_DIGITS);
-    settings.step = parsePositiveUInt(
-        param(QLatin1StringView("period")).value_or(QString()), DEFAULT_STEP);
-    // An empty value is the default, as an absent one is. An unknown hash
-    // function is refused, as HOTP is: its code cannot be made here.
-    if (const std::optional<QString> algorithm =
-            param(QLatin1StringView("algorithm"));
-        algorithm.has_value() && !algorithm->trimmed().isEmpty()) {
-      const std::optional<Algorithm> known = algorithmByName(*algorithm);
-      if (!known.has_value()) {
-        return refuse(Refusal::UnknownAlgorithm);
-      }
-      settings.algorithm = *known;
-    }
-    if (param(QLatin1StringView("encoder"))
-            .value_or(QString())
-            .compare(QStringLiteral("steam"), Qt::CaseInsensitive) == 0) {
-      settings.encoder = Encoder::Steam;
-    }
-    // Anything we do not model is kept verbatim so toUri() can put it back;
-    // dropping it silently mutated URIs carrying e.g. `image=`.
-    static const QStringList known = {
-        QStringLiteral("secret"),    QStringLiteral("issuer"),
-        QStringLiteral("digits"),    QStringLiteral("period"),
-        QStringLiteral("algorithm"), QStringLiteral("encoder")};
-    for (const QPair<QString, QString> &item : items) {
-      if (!known.contains(item.first, Qt::CaseInsensitive)) {
-        settings.extraParams.append(item);
-      }
+    const Refusal unread = readOtpauthUri(url, trimmed, settings, rawSecret);
+    if (unread != Refusal::None) {
+      return refuse(unread);
     }
   } else if (trimmed.startsWith(QStringLiteral("otpauth:"),
                                 Qt::CaseInsensitive)) {
@@ -231,23 +300,8 @@ auto Totp::parse(const QString &config, Refusal *why)
     // decodable base32 — producing a confidently wrong code. Refuse instead.
     return refuse(Refusal::UnreadableUri);
   } else {
-    // Not an otpauth URI: a bare base32 secret. Base32::sanitizeInput()
-    // drops what is not base32, so a URI of another scheme (a Google
-    // Authenticator export, otpauth-migration://...?data=..., steam://),
-    // zbarimg output with its "QR-Code:" prefix, or a secret with a remark
-    // in brackets would become a secret made of its leftover letters, with
-    // a confident, wrong code. Only what a secret is written with passes:
-    // letters, the digits sanitizeInput() reads (0, 1 and 8 as O, L and B),
-    // white space, "=" padding, and dashes, dots or underscores between
-    // groups (JBSW.Y3DP..., as some services show it), which it drops.
-    const bool written =
-        std::all_of(trimmed.cbegin(), trimmed.cend(), [](QChar c) {
-          const char16_t u = c.unicode();
-          return c.isSpace() || u == u'-' || u == u'=' || u == u'.' ||
-                 u == u'_' || (u >= u'A' && u <= u'Z') ||
-                 (u >= u'a' && u <= u'z') || (u >= u'0' && u <= u'8');
-        });
-    if (!written) {
+    // Not an otpauth URI: a bare base32 secret.
+    if (!isWrittenAsSecret(trimmed)) {
       return refuse(Refusal::NotASecret);
     }
     rawSecret = trimmed;
