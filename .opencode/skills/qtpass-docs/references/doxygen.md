@@ -18,23 +18,23 @@ merge-queue run). Before it runs, the job writes `VERSION` from `qtpass.pri` int
 
 ## Doxyfile settings that matter
 
-| Setting                  | Value                                 | Effect                                                                            |
-| ------------------------ | ------------------------------------- | --------------------------------------------------------------------------------- |
-| `INPUT`                  | `. doxygen/mainpage.md`               | The whole tree, plus the landing page                                             |
-| `FILE_PATTERNS`          | `*.h *.cpp *.dox`                     | Headers, sources and `doxygen/groups.dox` are scanned                             |
-| `USE_MDFILE_AS_MAINPAGE` | `doxygen/mainpage.md`                 | The architecture overview is the landing page                                     |
-| `EXCLUDE`                | `CHANGELOG.md`, `settingsconstants.*` | Files left out on purpose                                                         |
-| `EXCLUDE_PATTERNS`       | `*/tests/* */ui_*.h`                  | Tests and generated UI headers are not documented                                 |
-| `EXTRACT_ALL`            | `NO`                                  | `YES` would switch off the warnings below                                         |
-| `EXTRACT_PRIVATE`        | `YES`                                 | Private members are documented, and warned about, like public ones                |
-| `EXTRACT_STATIC`         | `YES`                                 | So are file-scope `static` functions and constants                                |
-| `WARN_IF_UNDOCUMENTED`   | `YES`                                 | Every symbol needs a doc block                                                    |
-| `WARN_IF_UNDOC_ENUM_VAL` | `YES`                                 | Every enum value needs one too                                                    |
-| `WARN_NO_PARAMDOC`       | `YES`                                 | Every parameter needs `@param`, non-void functions `@return`                      |
-| `WARN_AS_ERROR`          | `FAIL_ON_WARNINGS`                    | Any warning makes `doxygen` exit non-zero and fails CI                            |
-| `HTML_OUTPUT`            | `docs`                                | Output goes to `docs/` in the repository root (ignored by Git)                    |
-| `HTML_EXTRA_STYLESHEET`  | `doxygen/doxygen-awesome-css/*.css`   | Vendored [Doxygen Awesome](https://github.com/jothepro/doxygen-awesome-css) theme |
-| `GENERATE_LATEX/RTF/XML` | `NO`                                  | Only HTML is built; nothing used the other formats                                |
+| Setting                  | Value                               | Effect                                                                            |
+| ------------------------ | ----------------------------------- | --------------------------------------------------------------------------------- |
+| `INPUT`                  | `. doxygen/mainpage.md`             | The whole tree, plus the landing page                                             |
+| `FILE_PATTERNS`          | `*.h *.cpp *.dox`                   | Headers, sources and `doxygen/groups.dox` are scanned                             |
+| `USE_MDFILE_AS_MAINPAGE` | `doxygen/mainpage.md`               | The architecture overview is the landing page                                     |
+| `EXCLUDE`                | empty                               | No source file is left out                                                        |
+| `EXCLUDE_PATTERNS`       | `*/tests/* */ui_*.h`                | Tests and generated UI headers are not documented                                 |
+| `EXTRACT_ALL`            | `NO`                                | `YES` would switch off the warnings below                                         |
+| `EXTRACT_PRIVATE`        | `YES`                               | Private members are documented, and warned about, like public ones                |
+| `EXTRACT_STATIC`         | `YES`                               | So are file-scope `static` functions and constants                                |
+| `WARN_IF_UNDOCUMENTED`   | `YES`                               | Every symbol needs a doc block                                                    |
+| `WARN_IF_UNDOC_ENUM_VAL` | `YES`                               | Every enum value needs one too                                                    |
+| `WARN_NO_PARAMDOC`       | `YES`                               | Every parameter needs `@param`, non-void functions `@return`                      |
+| `WARN_AS_ERROR`          | `FAIL_ON_WARNINGS`                  | Any warning makes `doxygen` exit non-zero and fails CI                            |
+| `HTML_OUTPUT`            | `docs`                              | Output goes to `docs/` in the repository root (ignored by Git)                    |
+| `HTML_EXTRA_STYLESHEET`  | `doxygen/doxygen-awesome-css/*.css` | Vendored [Doxygen Awesome](https://github.com/jothepro/doxygen-awesome-css) theme |
+| `GENERATE_LATEX/RTF/XML` | `NO`                                | Only HTML is built; nothing used the other formats                                |
 
 ## Doc block shape
 

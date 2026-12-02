@@ -1,13 +1,11 @@
 // SPDX-FileCopyrightText: 2016 Anne Jan Brouwer
 // SPDX-License-Identifier: GPL-3.0-or-later
+/**
+ * @file
+ * @brief The text of each settings key named in SettingsConstants.
+ */
 #include "settingsconstants.h"
 
-/**
- * @brief Settings constants defining all configuration keys used by QtPass.
- *
- * This class contains static const QString members that define the keys
- * used for storing and retrieving application settings.
- */
 const QString SettingsConstants::version = "version";
 const QString SettingsConstants::groupMainwindow = "mainwindow";
 const QString SettingsConstants::geometry =
