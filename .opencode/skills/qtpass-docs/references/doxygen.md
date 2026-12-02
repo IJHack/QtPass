@@ -23,7 +23,7 @@ merge-queue run). Before it runs, the job writes `VERSION` from `qtpass.pri` int
 | `INPUT`                  | `. doxygen/mainpage.md`             | The whole tree, plus the landing page                                             |
 | `FILE_PATTERNS`          | `*.h *.cpp *.dox`                   | Headers, sources and `doxygen/groups.dox` are scanned                             |
 | `USE_MDFILE_AS_MAINPAGE` | `doxygen/mainpage.md`               | The architecture overview is the landing page                                     |
-| `EXCLUDE`                | `CHANGELOG.md`                      | Files left out on purpose                                                         |
+| `EXCLUDE`                | empty                               | No source file is left out                                                        |
 | `EXCLUDE_PATTERNS`       | `*/tests/* */ui_*.h`                | Tests and generated UI headers are not documented                                 |
 | `EXTRACT_ALL`            | `NO`                                | `YES` would switch off the warnings below                                         |
 | `EXTRACT_PRIVATE`        | `YES`                               | Private members are documented, and warned about, like public ones                |
