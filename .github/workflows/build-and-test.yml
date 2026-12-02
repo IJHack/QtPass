@@ -203,13 +203,14 @@ jobs:
         if: runner.os == 'macOS' && steps.need_build.outputs.run_build == 'true'
         # pass-otp only serves the legacy passthrough test; see the Linux step.
         run: |
-          brew install pass pass-otp
+          brew install pass pass-otp ccache
+          echo "CCACHE_DIR=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
 
       # Most changes touch a few files, and the build compiled all of them.
       # The newest cache of this job is restored here; it is saved after a
       # run on main, so a pull request starts from main's objects.
       - name: Restore the compiler cache
-        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
+        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/ccache
@@ -231,16 +232,19 @@ jobs:
         # On every core of the runner. nmake has no -j: there MSVC compiles
         # the sources of one batch rule in parallel (CL=/MP adds the option
         # to every cl call).
+        # On macOS the Makefiles call the compiler by its full path in Xcode,
+        # so a folder of links in PATH is not asked, as it is on Linux. There
+        # ccache is put in front of that path on the make line.
         env:
           CL: ${{ runner.os == 'Windows' && '/MP' || '' }}
-        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)"' || 'make -j"$(nproc)"' }}
+        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)" CC="ccache $(xcrun -f clang)" CXX="ccache $(xcrun -f clang++)"' || 'make -j"$(nproc)"' }}
 
       - name: Compiler cache statistics
-        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true'
+        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true'
         run: ccache --show-stats
 
       - name: Save the compiler cache
-        if: runner.os == 'Linux' && steps.need_build.outputs.run_build == 'true' && github.ref == 'refs/heads/main'
+        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/ccache
