@@ -64,7 +64,10 @@ public:
    * copy. Boolean, default true.
    */
   static const QString restoreClipboard;
-  /** @brief Copy to the X11 primary selection too. Boolean, default false. */
+  /**
+   * @brief Copy to the X11 primary selection instead of the clipboard, where
+   * the platform has one. Boolean, default false.
+   */
   static const QString useSelection;
   /** @brief Seconds until the clipboard is cleared. Integer, default 0. */
   static const QString autoclearSeconds;
