@@ -72,6 +72,8 @@ jobs:
       # between runner images that hold the same compiler.
       CCACHE_MAXSIZE: 400M
       CCACHE_COMPILERCHECK: content
+      # The same cap for sccache on Windows; its default is 10 GiB.
+      SCCACHE_CACHE_SIZE: 400M
     strategy:
       fail-fast: false
       matrix:
@@ -207,14 +209,37 @@ jobs:
           brew install pass pass-otp ccache make
           echo "CCACHE_DIR=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
 
+      # jom runs nmake's Makefiles on every core, and sccache is ccache for
+      # MSVC. Both come as one file from their own release pages; a download
+      # that is not the file checked here stops the job.
+      - name: Install jom and sccache (Windows)
+        if: runner.os == 'Windows' && steps.need_build.outputs.run_build == 'true'
+        shell: bash
+        env:
+          SCCACHE_URL: https://github.com/mozilla/sccache/releases/download/v0.19.0/sccache-v0.19.0-x86_64-pc-windows-msvc.zip
+          SCCACHE_SHA256: 28be8c61f6b2c89b9eb2869f6af7f78e6f992e78a8abae0ce855fcc129cbeac1
+          JOM_URL: https://download.qt.io/official_releases/jom/jom_1_1_2.zip
+          JOM_SHA256: 4136b9c5fadc8a15a3db115e037f25f5f5009c9f1290231f8aab28776d190ef2
+        run: |
+          tools="$(cygpath -u "$RUNNER_TEMP")/build-tools"
+          mkdir -p "$tools"
+          cd "$tools"
+          curl -fsSL --retry 5 -o sccache.zip "$SCCACHE_URL"
+          curl -fsSL --retry 5 -o jom.zip "$JOM_URL"
+          printf '%s  %s\n' "$SCCACHE_SHA256" sccache.zip "$JOM_SHA256" jom.zip | sha256sum -c -
+          unzip -q -j sccache.zip '*/sccache.exe'
+          unzip -q jom.zip jom.exe
+          cygpath -w "$tools" >> "$GITHUB_PATH"
+          echo "SCCACHE_DIR=$(cygpath -w "$(cygpath -u "$RUNNER_TEMP")/sccache")" >> "$GITHUB_ENV"
+
       # Most changes touch a few files, and the build compiled all of them.
       # The newest cache of this job is restored here; it is saved after a
       # run on main, so a pull request starts from main's objects.
       - name: Restore the compiler cache
-        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true'
+        if: steps.need_build.outputs.run_build == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/ccache
+          path: ${{ runner.temp }}/${{ runner.os == 'Windows' && 'sccache' || 'ccache' }}
           key: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-${{ github.run_id }}
           restore-keys: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-
 
@@ -223,32 +248,31 @@ jobs:
         env:
           QMAKE_CONFIG: ${{ matrix.qmake_config }}
         # On Windows (PowerShell) $QMAKE_CONFIG is an unset variable, so qmake
-        # runs without arguments there, as before.
+        # gets the arguments below alone there. no_batch: one source file per
+        # cl call, which is all sccache can cache; jom, not /MP, then uses
+        # the cores.
         run: |
           # shellcheck disable=SC2086 # empty or CONFIG+= arguments
-          qmake $QMAKE_CONFIG
+          qmake $QMAKE_CONFIG ${{ runner.os == 'Windows' && 'CONFIG+=no_batch "QMAKE_CC=sccache cl" "QMAKE_CXX=sccache cl"' || '' }}
 
       - name: make
         if: steps.need_build.outputs.run_build == 'true'
-        # On every core of the runner. nmake has no -j: there MSVC compiles
-        # the sources of one batch rule in parallel (CL=/MP adds the option
-        # to every cl call).
+        # On every core of the runner. nmake has no -j: jom reads the same
+        # Makefiles and has.
         # On macOS the Makefiles call the compiler by its full path in Xcode,
         # so a folder of links in PATH is not asked, as it is on Linux. There
         # ccache is put in front of that path on the make line.
-        env:
-          CL: ${{ runner.os == 'Windows' && '/MP' || '' }}
-        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)" CC="ccache $(xcrun -f clang)" CXX="ccache $(xcrun -f clang++)"' || 'make -j"$(nproc)"' }}
+        run: ${{ runner.os == 'Windows' && 'jom' || runner.os == 'macOS' && 'make -j"$(sysctl -n hw.ncpu)" CC="ccache $(xcrun -f clang)" CXX="ccache $(xcrun -f clang++)"' || 'make -j"$(nproc)"' }}
 
       - name: Compiler cache statistics
-        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true'
-        run: ccache --show-stats
+        if: steps.need_build.outputs.run_build == 'true'
+        run: ${{ runner.os == 'Windows' && 'sccache' || 'ccache' }} --show-stats
 
       - name: Save the compiler cache
-        if: runner.os != 'Windows' && steps.need_build.outputs.run_build == 'true' && github.ref == 'refs/heads/main'
+        if: steps.need_build.outputs.run_build == 'true' && github.ref == 'refs/heads/main'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/ccache
+          path: ${{ runner.temp }}/${{ runner.os == 'Windows' && 'sccache' || 'ccache' }}
           key: ccache-${{ matrix.name }}-qt${{ matrix.qt }}-${{ github.run_id }}
 
       - name: make check
