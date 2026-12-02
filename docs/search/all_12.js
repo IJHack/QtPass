@@ -117,7 +117,7 @@ var searchData=
   ['restore_114',['restore',['../namespace_window_state_store.html#a33978c57279f86bfb1a416ad199858e8',1,'WindowStateStore']]],
   ['restoreaction_115',['restoreAction',['../class_tray_icon.html#a4b668e37495a62aae4f185f8eba96192',1,'TrayIcon']]],
   ['restorebackup_116',['restoreBackup',['../class_imitate_pass.html#aa538098e4606fe394d5533c5365820ba',1,'ImitatePass']]],
-  ['restoreclipboard_117',['restoreClipboard',['../struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8',1,'AppSettings']]],
+  ['restoreclipboard_117',['restoreClipboard',['../struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8',1,'AppSettings::restoreClipboard'],['../class_settings_constants.html#a17c51e3237290e5eb24cf70583aad87a',1,'SettingsConstants::restoreClipboard']]],
   ['restorecurrent_118',['restoreCurrent',['../class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8',1,'StoreTree']]],
   ['restorecursor_119',['restoreCursor',['../struct_grep_search_controller_1_1_finish_outcome.html#ac239184fd57227541a8be6147f6616b8',1,'GrepSearchController::FinishOutcome']]],
   ['restoredialogstate_120',['restoreDialogState',['../class_users_dialog.html#a72f07ae1b408688108f0855624c789d2',1,'UsersDialog']]],

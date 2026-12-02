@@ -12,7 +12,7 @@ var searchData=
   ['needsinit_9',['needsInit',['../class_profile_init.html#a1d8b28d9c505d6419193cade236a8865',1,'ProfileInit']]],
   ['newlinesregex_10',['newLinesRegex',['../class_util.html#aced819d4368806d046f0dc24a91843f7',1,'Util']]],
   ['newpath_11',['newPath',['../struct_real_pass_1_1_pass_move_target.html#a68f9bf3e377c013711ba8553ec9f52aa',1,'RealPass::PassMoveTarget']]],
-  ['nolinewrapping_12',['noLineWrapping',['../struct_app_settings.html#a4898b5fbd42cc0b4e6959d1851656673',1,'AppSettings']]],
+  ['nolinewrapping_12',['noLineWrapping',['../struct_app_settings.html#a4898b5fbd42cc0b4e6959d1851656673',1,'AppSettings::noLineWrapping'],['../class_settings_constants.html#a15ac4ca5bfd78514373fc31aace7ff4e',1,'SettingsConstants::noLineWrapping']]],
   ['none_13',['None',['../class_totp.html#acf4966342831a437cd0db45f8f05bf01a6adf97f83acf6453d4a6a4b1070f3754',1,'Totp']]],
   ['none_14',['none',['../struct_config_dialog_1_1_profile_problems.html#a2a577212daad2548b5888b385b5ca8d0',1,'ConfigDialog::ProfileProblems']]],
   ['normalize_15',['normalize',['../class_totp.html#aaad8df6ff63cde2ee3d13c79a24abdb7',1,'Totp']]],

@@ -1,0 +1,35 @@
+<map id="src/settingsconstants.h" name="src/settingsconstants.h">
+<area shape="rect" id="Node000001" title="Names of the keys QtPass stores its settings under." alt="" coords="797,5,968,33"/>
+<area shape="rect" id="Node000002" href="$firstrunwizard_8cpp.html" title="Implements FirstRunWizard and its pages; the store is created and initialised in FirstRunWizard::init..." alt="" coords="5,157,166,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="779,36,503,84,305,123,144,159,142,153,304,118,502,78,784,35"/>
+<area shape="rect" id="Node000003" href="$qtpass_8cpp.html" title="Implements QtPass; init() holds the settings migrations run on every start&#45;up and showTextAsQRCode() ..." alt="" coords="190,157,304,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="813,40,303,159,302,153,811,34"/>
+<area shape="rect" id="Node000004" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="807,81,958,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="885,47,885,82,881,79,881,51"/>
+<area shape="rect" id="Node000015" href="$settingsconstants_8cpp.html" title="The text of each settings key named in SettingsConstants." alt="" coords="983,81,1169,109"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="932,36,1045,81,1039,80,931,41"/>
+<area shape="rect" id="Node000016" href="$settingsserializer_8cpp.html" title="Implements SettingsSerializer: one SettingsConstants key per AppSettings field, with the defaults app..." alt="" coords="1193,81,1375,109"/>
+<area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="970,34,1215,80,1209,80,970,39"/>
+<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="789,103,517,127,178,159,167,161,166,155,177,154,516,121,794,102"/>
+<area shape="poly" id="edge12_Node000004_Node000003" title=" " alt="" coords="789,104,575,128,317,159,305,161,304,156,316,154,574,122,794,104"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Program entry point: command&#45;line parsing, the single&#45;instance hand&#45; over, translations and the main ..." alt="" coords="1097,157,1215,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="947,110,1110,156,1105,156,946,116"/>
+<area shape="rect" id="Node000006" href="$clipboardmanager_8cpp.html" title="Implements ClipboardManager and the per&#45;platform clipboard hints that keep secrets out of clipboard h..." alt="" coords="1239,157,1428,184"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="974,108,1255,156,1250,156,973,114"/>
+<area shape="rect" id="Node000007" href="$configdialog_8cpp.html" title="Implements ConfigDialog: loading and reading the widgets (applySettings(), readSettings()),..." alt="" coords="1452,157,1602,184"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="974,106,1209,130,1440,154,1454,158,1449,158,1440,159,1208,135,974,112"/>
+<area shape="rect" id="Node000008" href="$keygendialog_8cpp.html" title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse..." alt="" coords="1626,157,1785,184"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="974,106,1155,122,1295,130,1436,138,1614,154,1628,158,1623,158,1613,159,1435,144,1295,136,1154,128,974,112"/>
+<area shape="rect" id="Node000009" href="$mainwindow_8cpp.html" title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),..." alt="" coords="1809,157,1962,184"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="974,106,1206,124,1387,130,1567,137,1796,154,1811,158,1806,158,1796,159,1567,142,1387,135,1205,129,974,112"/>
+<area shape="rect" id="Node000010" href="$passbackendfactory_8cpp.html" title="Implements PassBackendFactory. The backends are held through pointers and constructed on first use,..." alt="" coords="1986,157,2185,184"/>
+<area shape="poly" id="edge10_Node000004_Node000010" title=" " alt="" coords="974,106,1256,126,1476,132,1695,137,1975,154,1988,158,1983,157,1975,159,1695,143,1476,138,1256,131,974,112"/>
+<area shape="rect" id="Node000011" href="$passworddialog_8cpp.html" title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali..." alt="" coords="328,157,502,184"/>
+<area shape="poly" id="edge11_Node000004_Node000011" title=" " alt="" coords="794,110,499,159,499,153,789,110"/>
+<area shape="rect" id="Node000012" href="$qtpasssettings_8cpp.html" title="Implements QtPassSettings; getInstance() picks the portable qtpass.ini over the platform store,..." alt="" coords="525,157,691,184"/>
+<area shape="poly" id="edge13_Node000004_Node000012" title=" " alt="" coords="822,113,658,159,657,153,816,113"/>
+<area shape="rect" id="Node000013" href="$usersdialog_8cpp.html" title="Implements UsersDialog; selectRecipients() matches the .gpg&#45;id lines against the keyring and lists th..." alt="" coords="715,157,861,184"/>
+<area shape="poly" id="edge14_Node000004_Node000013" title=" " alt="" coords="856,118,806,159,804,154,851,119"/>
+<area shape="rect" id="Node000014" href="$windowstatestore_8cpp.html" title="Implements WindowStateStore on top of QWidget::saveGeometry() / restoreGeometry(); the Wayland check ..." alt="" coords="885,157,1072,184"/>
+<area shape="poly" id="edge15_Node000004_Node000014" title=" " alt="" coords="913,116,964,157,959,156,911,121"/>
+</map>

@@ -50,6 +50,7 @@ var annotated_dup =
     [ "SecretLineEdit", "class_secret_line_edit.html", "class_secret_line_edit" ],
     [ "SecretPlainTextEdit", "class_secret_plain_text_edit.html", "class_secret_plain_text_edit" ],
     [ "SecretTextBrowser", "class_secret_text_browser.html", "class_secret_text_browser" ],
+    [ "SettingsConstants", "class_settings_constants.html", "class_settings_constants" ],
     [ "SettingsSerializer", "class_settings_serializer.html", "class_settings_serializer" ],
     [ "SimpleTransaction", "class_simple_transaction.html", "class_simple_transaction" ],
     [ "SingleApplication", "class_single_application.html", "class_single_application" ],

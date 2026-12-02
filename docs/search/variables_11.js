@@ -12,7 +12,7 @@ var searchData=
   ['remainingdatadisplay_9',['remainingDataDisplay',['../class_file_content.html#ad581a32699afdbc00f52fe97e8585eef',1,'FileContent']]],
   ['remaininglines_10',['remainingLines',['../class_file_content.html#a3bcd691a41d619d5525cc594cb6939db',1,'FileContent']]],
   ['restoreaction_11',['restoreAction',['../class_tray_icon.html#a4b668e37495a62aae4f185f8eba96192',1,'TrayIcon']]],
-  ['restoreclipboard_12',['restoreClipboard',['../struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8',1,'AppSettings']]],
+  ['restoreclipboard_12',['restoreClipboard',['../struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8',1,'AppSettings::restoreClipboard'],['../class_settings_constants.html#a17c51e3237290e5eb24cf70583aad87a',1,'SettingsConstants::restoreClipboard']]],
   ['restorecursor_13',['restoreCursor',['../struct_grep_search_controller_1_1_finish_outcome.html#ac239184fd57227541a8be6147f6616b8',1,'GrepSearchController::FinishOutcome']]],
   ['revoked_14',['revoked',['../struct_rnp_crypto_1_1_key_info.html#aee7afe54a18baecbe98430898727a882',1,'RnpCrypto::KeyInfo']]],
   ['rewritten_15',['rewritten',['../struct_imitate_pass_1_1_reencrypt_result.html#ae739df1e497fdc1380a0d2b409b79a60',1,'ImitatePass::ReencryptResult']]],

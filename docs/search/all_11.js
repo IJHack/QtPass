@@ -12,7 +12,7 @@ var searchData=
   ['qpushbuttonwithclipboard_9',['QPushButtonWithClipboard',['../class_q_push_button_with_clipboard.html',1,'QPushButtonWithClipboard'],['../class_q_push_button_with_clipboard.html#a9fcd74d855d552598d1ebf4910f53666',1,'QPushButtonWithClipboard::QPushButtonWithClipboard()']]],
   ['qpushbuttonwithclipboard_2ecpp_10',['qpushbuttonwithclipboard.cpp',['../qpushbuttonwithclipboard_8cpp.html',1,'']]],
   ['qpushbuttonwithclipboard_2eh_11',['qpushbuttonwithclipboard.h',['../qpushbuttonwithclipboard_8h.html',1,'']]],
-  ['qrencodeexecutable_12',['qrencodeExecutable',['../struct_app_settings.html#a0fed2d2dfaaaa0835fa767451eff7882',1,'AppSettings']]],
+  ['qrencodeexecutable_12',['qrencodeExecutable',['../struct_app_settings.html#a0fed2d2dfaaaa0835fa767451eff7882',1,'AppSettings::qrencodeExecutable'],['../class_settings_constants.html#acd17501a9a69d4aff8092aeee37d3d33',1,'SettingsConstants::qrencodeExecutable']]],
   ['qrrequested_13',['qrRequested',['../class_password_display_panel.html#a064002137dbd9f257e05d5571f0b9ada',1,'PasswordDisplayPanel']]],
   ['qtpass_14',['QtPass',['../class_qt_pass.html',1,'QtPass'],['../class_qt_pass.html#aa74fc7422261b27a790a0ea0d875fc7b',1,'QtPass::QtPass()']]],
   ['qtpass_20developer_20documentation_15',['QtPass developer documentation',['../index.html',1,'']]],

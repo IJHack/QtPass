@@ -269,6 +269,12 @@
     <loc>https://qtpass.org/docs/secrettextbrowser_8h_source.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/settingsconstants_8cpp_source.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/settingsconstants_8h_source.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/settingsserializer_8cpp_source.html</loc>
   </url>
   <url>
@@ -603,6 +609,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/secrettextbrowser_8h.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/settingsconstants_8cpp.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/settingsconstants_8h.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/settingsserializer_8cpp.html</loc>
@@ -1158,6 +1170,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/class_secret_text_browser-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/class_settings_constants.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/class_settings_constants-members.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/class_settings_serializer.html</loc>

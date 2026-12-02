@@ -15,6 +15,6 @@ var searchData=
   ['verifyfile_12',['verifyFile',['../class_gpg_id_signer.html#aa22ae26377898dfe7fb0c780d451719f',1,'GpgIdSigner']]],
   ['verifygpgidfordir_13',['verifyGpgIdForDir',['../class_imitate_pass.html#a4b2388a7e250b886534e79c7ca131dbf',1,'ImitatePass']]],
   ['verifysignedlist_14',['verifySignedList',['../class_pass.html#aa048c50cd2e6fa95033b4c69910e04bb',1,'Pass']]],
-  ['version_15',['version',['../struct_app_settings.html#aaf6d5f6bafc91640cf07293134308634',1,'AppSettings']]],
+  ['version_15',['version',['../struct_app_settings.html#aaf6d5f6bafc91640cf07293134308634',1,'AppSettings::version'],['../class_settings_constants.html#a3de52d12e7e80ae5b7873fddff1b9f8e',1,'SettingsConstants::version']]],
   ['view_16',['view',['../class_store_tree.html#aa93e44448a60d9e87d003529b5364ce1',1,'StoreTree']]]
 ];

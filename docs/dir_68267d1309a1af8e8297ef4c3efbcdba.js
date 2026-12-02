@@ -87,6 +87,8 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "secretplaintextedit.h", "secretplaintextedit_8h.html", null ],
     [ "secrettextbrowser.cpp", "secrettextbrowser_8cpp.html", null ],
     [ "secrettextbrowser.h", "secrettextbrowser_8h.html", null ],
+    [ "settingsconstants.cpp", "settingsconstants_8cpp.html", null ],
+    [ "settingsconstants.h", "settingsconstants_8h.html", null ],
     [ "settingsserializer.cpp", "settingsserializer_8cpp.html", null ],
     [ "settingsserializer.h", "settingsserializer_8h.html", null ],
     [ "simpletransaction.cpp", "simpletransaction_8cpp.html", "simpletransaction_8cpp" ],

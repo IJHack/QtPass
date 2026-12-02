@@ -47,15 +47,15 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="2450" data-view-height="369" data-section-id="dynsection-0">
+<svg id="graph" class="graph" data-view-width="2488" data-view-height="369" data-section-id="dynsection-0">
 <g id="viewport">
 <title>src/keygendialog.cpp</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Implements KeygenDialog: form validation, splicing the passphrase into the GPG batch the way gpg itse...">
-<polygon fill="#999999" stroke="#666666" points="1808.88,-361.25 1690.12,-361.25 1690.12,-340.5 1808.88,-340.5 1808.88,-361.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1749.5" y="-347.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/keygendialog.cpp</text>
+<polygon fill="#999999" stroke="#666666" points="1882.88,-361.25 1764.12,-361.25 1764.12,-340.5 1882.88,-340.5 1882.88,-361.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1823.5" y="-347.75" font-family="Helvetica,sans-Serif" font-size="10.00">src/keygendialog.cpp</text>
 </a>
 </g>
 </g>
@@ -63,8 +63,8 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="keygendialog_8h.html" target="_top" xlink:title="Dialog that collects name, e&#45;mail and passphrase for a new GPG keypair and drives gpg &#45;&#45;gen&#45;key &#45;&#45;bat...">
-<polygon fill="white" stroke="#666666" points="267.62,-191 177.38,-191 177.38,-170.25 267.62,-170.25 267.62,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="222.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">keygendialog.h</text>
+<polygon fill="white" stroke="#666666" points="302.62,-191 212.38,-191 212.38,-170.25 302.62,-170.25 302.62,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="257.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">keygendialog.h</text>
 </a>
 </g>
 </g>
@@ -72,8 +72,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1689.91,-349.01C1534.2,-346.34 1102.44,-336.42 744.5,-304.5 554.69,-287.58 497.47,-315.87 319.5,-247.75 289.84,-236.4 260.34,-214.36 241.81,-198.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="244.18,-196.28 234.31,-192.42 239.62,-201.59 244.18,-196.28"/>
+<path fill="none" stroke="#63b8ff" d="M1763.64,-349.1C1604.18,-346.64 1155.91,-337.11 784.5,-304.5 592.91,-287.68 535.33,-315.96 355.5,-247.75 325.59,-236.41 295.78,-214.37 277.03,-198.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="279.34,-196.23 269.45,-192.42 274.8,-201.56 279.34,-196.23"/>
 </a>
 </g>
 </g>
@@ -90,8 +90,8 @@
 <g id="edge61_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
 <g id="a_edge61_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1689.86,-350.19C1466.98,-351.02 683.31,-350.51 438.5,-304.5 293.3,-277.21 140.28,-179.94 83.47,-141.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="85.46,-138.21 75.25,-135.4 81.48,-143.97 85.46,-138.21"/>
+<path fill="none" stroke="#63b8ff" d="M1763.79,-350.23C1536.93,-351.21 728.71,-351.28 476.5,-304.5 318.61,-275.21 148.01,-178.42 85.36,-140.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="87.57,-137.65 77.22,-135.41 83.92,-143.62 87.57,-137.65"/>
 </a>
 </g>
 </g>
@@ -99,8 +99,8 @@
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="configdialog_8h.html" target="_top" xlink:title="Settings dialog: every page of the configuration window and the profile table, with the validation th...">
-<polygon fill="white" stroke="#666666" points="913.62,-191 829.38,-191 829.38,-170.25 913.62,-170.25 913.62,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="871.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">configdialog.h</text>
+<polygon fill="white" stroke="#666666" points="1315.62,-191 1231.38,-191 1231.38,-170.25 1315.62,-170.25 1315.62,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="1273.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">configdialog.h</text>
 </a>
 </g>
 </g>
@@ -108,8 +108,8 @@
 <g id="edge8_Node000001_Node000009" class="edge">
 <title>Node1&#45;&gt;Node9</title>
 <g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1689.83,-344.14C1571.5,-332.04 1299.24,-300.59 1075.5,-247.75 1015.72,-233.63 948.26,-210.25 907.85,-195.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="909.21,-192.17 898.62,-191.98 906.78,-198.74 909.21,-192.17"/>
+<path fill="none" stroke="#63b8ff" d="M1791.55,-340.1C1697.76,-311.41 1423.12,-227.39 1316.5,-194.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1317.57,-191.45 1306.98,-191.87 1315.52,-198.14 1317.57,-191.45"/>
 </a>
 </g>
 </g>
@@ -117,8 +117,8 @@
 <g id="Node000026" class="node">
 <title>Node26</title>
 <g id="a_Node000026"><a xlink:href="pass_8h.html" target="_top" xlink:title="Pass, the abstract password&#45;store backend that RealPass and ImitatePass implement,...">
-<polygon fill="white" stroke="#666666" points="1653.25,-191 1605.75,-191 1605.75,-170.25 1653.25,-170.25 1653.25,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="1629.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">pass.h</text>
+<polygon fill="white" stroke="#666666" points="1697.25,-191 1649.75,-191 1649.75,-170.25 1697.25,-170.25 1697.25,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="1673.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">pass.h</text>
 </a>
 </g>
 </g>
@@ -126,8 +126,8 @@
 <g id="edge31_Node000001_Node000026" class="edge">
 <title>Node1&#45;&gt;Node26</title>
 <g id="a_edge31_Node000001_Node000026"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1704.3,-340.01C1684.21,-333.31 1662.07,-322.31 1648.5,-304.5 1625.91,-274.84 1625.15,-229.26 1627.05,-202.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1630.52,-203.21 1627.97,-192.93 1623.55,-202.56 1630.52,-203.21"/>
+<path fill="none" stroke="#63b8ff" d="M1784.28,-340.02C1763.59,-333.08 1739.12,-321.85 1722.5,-304.5 1707.91,-289.27 1689.04,-232.67 1679.54,-201.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1682.97,-201.15 1676.72,-192.59 1676.27,-203.18 1682.97,-201.15"/>
 </a>
 </g>
 </g>
@@ -135,8 +135,8 @@
 <g id="Node000038" class="node">
 <title>Node38</title>
 <g id="a_Node000038"><a xlink:href="qtpasssettings_8h.html" target="_top" xlink:title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend...">
-<polygon fill="white" stroke="#666666" points="849.62,-304.5 753.38,-304.5 753.38,-283.75 849.62,-283.75 849.62,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="801.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">qtpasssettings.h</text>
+<polygon fill="white" stroke="#666666" points="889.62,-304.5 793.38,-304.5 793.38,-283.75 889.62,-283.75 889.62,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="841.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">qtpasssettings.h</text>
 </a>
 </g>
 </g>
@@ -144,8 +144,8 @@
 <g id="edge62_Node000001_Node000038" class="edge">
 <title>Node1&#45;&gt;Node38</title>
 <g id="a_edge62_Node000001_Node000038"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1689.86,-348.26C1548.42,-344.12 1181.69,-331.47 876.5,-304.5 871.51,-304.06 866.35,-303.54 861.16,-302.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="861.69,-299.52 851.36,-301.86 860.9,-306.47 861.69,-299.52"/>
+<path fill="none" stroke="#63b8ff" d="M1763.92,-346.55C1588.75,-336.79 1076.78,-308.24 901.32,-298.46"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="901.7,-294.98 891.52,-297.91 901.31,-301.97 901.7,-294.98"/>
 </a>
 </g>
 </g>
@@ -153,17 +153,17 @@
 <g id="Node000052" class="node">
 <title>Node52</title>
 <g id="a_Node000052"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1761.75,-304.5 1657.25,-304.5 1657.25,-283.75 1761.75,-283.75 1761.75,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1709.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">ui_keygendialog.h</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1835.75,-304.5 1731.25,-304.5 1731.25,-283.75 1835.75,-283.75 1835.75,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1783.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">ui_keygendialog.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node52 -->
-<g id="edge107_Node000001_Node000052" class="edge">
+<g id="edge108_Node000001_Node000052" class="edge">
 <title>Node1&#45;&gt;Node52</title>
-<g id="a_edge107_Node000001_Node000052"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1742.35,-340.09C1737.06,-332.85 1729.69,-322.76 1723.27,-313.97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1726.21,-312.06 1717.48,-306.05 1720.56,-316.19 1726.21,-312.06"/>
+<g id="a_edge108_Node000001_Node000052"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1816.35,-340.09C1811.06,-332.85 1803.69,-322.76 1797.27,-313.97"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1800.21,-312.06 1791.48,-306.05 1794.56,-316.19 1800.21,-312.06"/>
 </a>
 </g>
 </g>
@@ -171,17 +171,17 @@
 <g id="Node000053" class="node">
 <title>Node53</title>
 <g id="a_Node000053"><a xlink:href="windowstatestore_8h.html" target="_top" xlink:title="WindowStateStore: saves and restores top&#45;level window geometry through QtPassSettings,...">
-<polygon fill="white" stroke="#666666" points="2441.5,-191 2329.5,-191 2329.5,-170.25 2441.5,-170.25 2441.5,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="2385.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">windowstatestore.h</text>
+<polygon fill="white" stroke="#666666" points="2479.5,-191 2367.5,-191 2367.5,-170.25 2479.5,-170.25 2479.5,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="2423.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">windowstatestore.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node53 -->
-<g id="edge108_Node000001_Node000053" class="edge">
+<g id="edge109_Node000001_Node000053" class="edge">
 <title>Node1&#45;&gt;Node53</title>
-<g id="a_edge108_Node000001_Node000053"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1755.01,-340.4C1764.11,-325.67 1783.78,-297.54 1808.5,-283.75 1830.72,-271.36 2170.52,-215.98 2318.02,-192.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2318.33,-195.85 2327.66,-190.81 2317.23,-188.94 2318.33,-195.85"/>
+<g id="a_edge109_Node000001_Node000053"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1829.03,-340.43C1838.16,-325.75 1857.85,-297.68 1882.5,-283.75 1885.11,-282.27 2217.32,-220.12 2359.79,-193.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2360.27,-196.99 2369.45,-191.71 2358.98,-190.11 2360.27,-196.99"/>
 </a>
 </g>
 </g>
@@ -189,17 +189,17 @@
 <g id="Node000054" class="node">
 <title>Node54</title>
 <g id="a_Node000054"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1889.62,-304.5 1817.38,-304.5 1817.38,-283.75 1889.62,-283.75 1889.62,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1853.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QCheckBox</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1963.62,-304.5 1891.38,-304.5 1891.38,-283.75 1963.62,-283.75 1963.62,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1927.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QCheckBox</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node54 -->
-<g id="edge110_Node000001_Node000054" class="edge">
+<g id="edge111_Node000001_Node000054" class="edge">
 <title>Node1&#45;&gt;Node54</title>
-<g id="a_edge110_Node000001_Node000054"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1768.09,-340.09C1783.92,-331.76 1806.9,-319.66 1825.04,-310.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1826.51,-313.29 1833.73,-305.53 1823.25,-307.09 1826.51,-313.29"/>
+<g id="a_edge111_Node000001_Node000054"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1842.09,-340.09C1857.92,-331.76 1880.9,-319.66 1899.04,-310.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1900.51,-313.29 1907.73,-305.53 1897.25,-307.09 1900.51,-313.29"/>
 </a>
 </g>
 </g>
@@ -207,17 +207,17 @@
 <g id="Node000055" class="node">
 <title>Node55</title>
 <g id="a_Node000055"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1993.38,-304.5 1907.62,-304.5 1907.62,-283.75 1993.38,-283.75 1993.38,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1950.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QMessageBox</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2067.38,-304.5 1981.62,-304.5 1981.62,-283.75 2067.38,-283.75 2067.38,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2024.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QMessageBox</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node55 -->
-<g id="edge111_Node000001_Node000055" class="edge">
+<g id="edge112_Node000001_Node000055" class="edge">
 <title>Node1&#45;&gt;Node55</title>
-<g id="a_edge111_Node000001_Node000055"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1785.43,-340.09C1818.49,-331.08 1867.7,-317.68 1903.79,-307.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1904.35,-311.32 1913.08,-305.32 1902.51,-304.57 1904.35,-311.32"/>
+<g id="a_edge112_Node000001_Node000055"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1859.43,-340.09C1892.49,-331.08 1941.7,-317.68 1977.79,-307.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1978.35,-311.32 1987.08,-305.32 1976.51,-304.57 1978.35,-311.32"/>
 </a>
 </g>
 </g>
@@ -225,17 +225,17 @@
 <g id="Node000056" class="node">
 <title>Node56</title>
 <g id="a_Node000056"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2125.62,-304.5 2011.38,-304.5 2011.38,-283.75 2125.62,-283.75 2125.62,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2068.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QRegularExpression</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2199.62,-304.5 2085.38,-304.5 2085.38,-283.75 2199.62,-283.75 2199.62,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2142.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">QRegularExpression</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node56 -->
-<g id="edge112_Node000001_Node000056" class="edge">
+<g id="edge113_Node000001_Node000056" class="edge">
 <title>Node1&#45;&gt;Node56</title>
-<g id="a_edge112_Node000001_Node000056"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1806.9,-340.02C1861.05,-330.73 1942.29,-316.79 1999.84,-306.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2000.27,-310.39 2009.53,-305.25 1999.08,-303.49 2000.27,-310.39"/>
+<g id="a_edge113_Node000001_Node000056"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1880.9,-340.02C1935.05,-330.73 2016.29,-316.79 2073.84,-306.91"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2074.27,-310.39 2083.53,-305.25 2073.08,-303.49 2074.27,-310.39"/>
 </a>
 </g>
 </g>
@@ -243,17 +243,17 @@
 <g id="Node000057" class="node">
 <title>Node57</title>
 <g id="a_Node000057"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2207.12,-304.5 2143.88,-304.5 2143.88,-283.75 2207.12,-283.75 2207.12,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2175.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">algorithm</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2281.12,-304.5 2217.88,-304.5 2217.88,-283.75 2281.12,-283.75 2281.12,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2249.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">algorithm</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node57 -->
-<g id="edge113_Node000001_Node000057" class="edge">
+<g id="edge114_Node000001_Node000057" class="edge">
 <title>Node1&#45;&gt;Node57</title>
-<g id="a_edge113_Node000001_Node000057"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1809.15,-344.85C1882.76,-338.2 2011.98,-325.09 2132.52,-304.67"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2133.03,-308.13 2142.29,-302.99 2131.84,-301.23 2133.03,-308.13"/>
+<g id="a_edge114_Node000001_Node000057"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1883.15,-344.85C1956.76,-338.2 2085.98,-325.09 2206.52,-304.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2207.03,-308.13 2216.29,-302.99 2205.84,-301.23 2207.03,-308.13"/>
 </a>
 </g>
 </g>
@@ -261,17 +261,17 @@
 <g id="Node000058" class="node">
 <title>Node58</title>
 <g id="a_Node000058"><a xlink:href="qtpasslogging_8h.html" target="_top" xlink:title="The &quot;qtpass&quot; logging category.">
-<polygon fill="white" stroke="#666666" points="2318.12,-304.5 2224.88,-304.5 2224.88,-283.75 2318.12,-283.75 2318.12,-304.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2271.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">qtpasslogging.h</text>
+<polygon fill="white" stroke="#666666" points="2392.12,-304.5 2298.88,-304.5 2298.88,-283.75 2392.12,-283.75 2392.12,-304.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2345.5" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">qtpasslogging.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node58 -->
-<g id="edge114_Node000001_Node000058" class="edge">
+<g id="edge115_Node000001_Node000058" class="edge">
 <title>Node1&#45;&gt;Node58</title>
-<g id="a_edge114_Node000001_Node000058"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1809.37,-345.44C1896.2,-338.71 2062.4,-324.68 2213.14,-304.88"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2213.48,-308.36 2222.93,-303.58 2212.56,-301.42 2213.48,-308.36"/>
+<g id="a_edge115_Node000001_Node000058"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1883.37,-345.44C1970.2,-338.71 2136.4,-324.68 2287.14,-304.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2287.48,-308.36 2296.93,-303.58 2286.56,-301.42 2287.48,-308.36"/>
 </a>
 </g>
 </g>
@@ -279,8 +279,8 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="595,-134.25 540,-134.25 540,-113.5 595,-113.5 595,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="567.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">QDialog</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="341,-134.25 286,-134.25 286,-113.5 341,-113.5 341,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="313.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">QDialog</text>
 </a>
 </g>
 </g>
@@ -288,8 +288,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M267.96,-172.41C336.34,-161.56 464.5,-141.22 528.73,-131.03"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="529.12,-134.51 538.45,-129.48 528.03,-127.6 529.12,-134.51"/>
+<path fill="none" stroke="#63b8ff" d="M267.51,-169.84C275.24,-162.28 286.13,-151.64 295.37,-142.6"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="297.79,-145.13 302.49,-135.64 292.9,-140.12 297.79,-145.13"/>
 </a>
 </g>
 </g>
@@ -306,8 +306,8 @@
 <g id="edge3_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge3_Node000002_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M215.35,-169.84C210.06,-162.6 202.69,-152.51 196.27,-143.72"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="199.21,-141.81 190.48,-135.8 193.56,-145.94 199.21,-141.81"/>
+<path fill="none" stroke="#63b8ff" d="M244.09,-169.84C233.21,-161.9 217.64,-150.53 204.88,-141.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="207.16,-138.54 197.01,-135.47 203.03,-144.19 207.16,-138.54"/>
 </a>
 </g>
 </g>
@@ -315,8 +315,8 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="324.12,-77.5 266.88,-77.5 266.88,-56.75 324.12,-56.75 324.12,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="295.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">memory</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="414.12,-77.5 356.88,-77.5 356.88,-56.75 414.12,-56.75 414.12,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="385.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">memory</text>
 </a>
 </g>
 </g>
@@ -324,8 +324,8 @@
 <g id="edge4_Node000002_Node000005" class="edge">
 <title>Node2&#45;&gt;Node5</title>
 <g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M228.72,-170.12C240.68,-151.86 267.06,-111.56 282.85,-87.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="285.71,-89.48 288.25,-79.19 279.85,-85.64 285.71,-89.48"/>
+<path fill="none" stroke="#63b8ff" d="M257.75,-169.85C258.61,-155.72 262.19,-129.55 276.5,-113.5 286.18,-102.64 318.64,-89.87 345.63,-80.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="346.6,-84.02 354.97,-77.54 344.38,-77.38 346.6,-84.02"/>
 </a>
 </g>
 </g>
@@ -333,8 +333,8 @@
 <g id="edge5_Node000002_Node000006" class="edge">
 <title>Node2&#45;&gt;Node6</title>
 <g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M193.54,-169.84C167.47,-161.03 128.94,-148 100.04,-138.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="101.51,-135.04 90.92,-135.16 99.27,-141.67 101.51,-135.04"/>
+<path fill="none" stroke="#63b8ff" d="M222.28,-169.84C190.02,-160.87 142.07,-147.54 106.74,-137.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="107.78,-134.38 97.2,-135.08 105.9,-141.13 107.78,-134.38"/>
 </a>
 </g>
 </g>
@@ -378,8 +378,8 @@
 <g id="edge26_Node000009_Node000003" class="edge">
 <title>Node9&#45;&gt;Node3</title>
 <g id="a_edge26_Node000009_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M829.18,-172.94C777.29,-164.59 686.71,-149.54 609.5,-134.25 608.51,-134.05 607.5,-133.85 606.48,-133.64"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="607.46,-130.27 596.96,-131.63 606.01,-137.12 607.46,-130.27"/>
+<path fill="none" stroke="#63b8ff" d="M1230.89,-176.27C1206.24,-174.39 1174.63,-172.05 1146.5,-170.25 840.83,-150.64 471.7,-132.46 352.57,-126.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="352.86,-123.25 342.71,-126.26 352.53,-130.24 352.86,-123.25"/>
 </a>
 </g>
 </g>
@@ -387,8 +387,8 @@
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="appsettings_8h.html" target="_top" xlink:title="AppSettings, the value object holding every flat QtPass setting.">
-<polygon fill="white" stroke="#666666" points="847.5,-134.25 765.5,-134.25 765.5,-113.5 847.5,-113.5 847.5,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="806.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">appsettings.h</text>
+<polygon fill="white" stroke="#666666" points="771.5,-134.25 689.5,-134.25 689.5,-113.5 771.5,-113.5 771.5,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="730.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">appsettings.h</text>
 </a>
 </g>
 </g>
@@ -396,8 +396,8 @@
 <g id="edge9_Node000009_Node000010" class="edge">
 <title>Node9&#45;&gt;Node10</title>
 <g id="a_edge9_Node000009_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M859.88,-169.84C850.64,-162.05 837.49,-150.97 826.55,-141.76"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="829.08,-139.32 819.18,-135.55 824.57,-144.67 829.08,-139.32"/>
+<path fill="none" stroke="#63b8ff" d="M1230.89,-175.33C1132.59,-165.42 890.19,-140.98 782.96,-130.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="783.6,-126.71 773.3,-129.19 782.9,-133.68 783.6,-126.71"/>
 </a>
 </g>
 </g>
@@ -405,8 +405,8 @@
 <g id="Node000011" class="node">
 <title>Node11</title>
 <g id="a_Node000011"><a xlink:href="enums_8h.html" target="_top" xlink:title="The Enums namespace: clipboard behaviour and the identifiers of the subprocess kinds QtPass queues.">
-<polygon fill="white" stroke="#666666" points="534.5,-77.5 476.5,-77.5 476.5,-56.75 534.5,-56.75 534.5,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="505.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">enums.h</text>
+<polygon fill="white" stroke="#666666" points="552.5,-77.5 494.5,-77.5 494.5,-56.75 552.5,-56.75 552.5,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="523.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">enums.h</text>
 </a>
 </g>
 </g>
@@ -414,8 +414,8 @@
 <g id="edge20_Node000009_Node000011" class="edge">
 <title>Node9&#45;&gt;Node11</title>
 <g id="a_edge20_Node000009_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M829.03,-170.7C791.08,-162.38 734.15,-149.07 685.5,-134.25 634.13,-118.6 576.03,-96.42 540.07,-82.15"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="541.65,-79.01 531.07,-78.55 539.05,-85.51 541.65,-79.01"/>
+<path fill="none" stroke="#63b8ff" d="M1230.92,-176.46C1096.13,-166.42 687.2,-135.87 680.5,-134.25 633.19,-122.8 581.81,-98.74 551.16,-83.02"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="553.05,-80.05 542.56,-78.54 549.81,-86.26 553.05,-80.05"/>
 </a>
 </g>
 </g>
@@ -423,8 +423,8 @@
 <g id="Node000013" class="node">
 <title>Node13</title>
 <g id="a_Node000013"><a xlink:href="passwordconfiguration_8h.html" target="_top" xlink:title="Value object for the password generator: chosen character set, its alphabets and the length.">
-<polygon fill="white" stroke="#666666" points="688.12,-77.5 552.88,-77.5 552.88,-56.75 688.12,-56.75 688.12,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="620.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">passwordconfiguration.h</text>
+<polygon fill="white" stroke="#666666" points="706.12,-77.5 570.88,-77.5 570.88,-56.75 706.12,-56.75 706.12,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="638.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">passwordconfiguration.h</text>
 </a>
 </g>
 </g>
@@ -432,8 +432,8 @@
 <g id="edge21_Node000009_Node000013" class="edge">
 <title>Node9&#45;&gt;Node13</title>
 <g id="a_edge21_Node000009_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M845.23,-169.92C821.77,-161.09 786.56,-147.47 756.5,-134.25 718.94,-117.74 676.57,-96.75 649.24,-82.9"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="651.06,-79.89 640.56,-78.47 647.88,-86.13 651.06,-79.89"/>
+<path fill="none" stroke="#63b8ff" d="M1231.16,-176.41C1160.82,-170.67 1015.63,-157.04 894.5,-134.25 818.8,-120.01 732.34,-96.02 681.76,-81.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="682.95,-77.89 672.37,-78.42 680.97,-84.61 682.95,-77.89"/>
 </a>
 </g>
 </g>
@@ -441,8 +441,8 @@
 <g id="Node000020" class="node">
 <title>Node20</title>
 <g id="a_Node000020"><a xlink:href="profile_8h.html" target="_top" xlink:title="One named password store (Profile) and the name&#45;to&#45;profile map (Profiles) the settings trade in.">
-<polygon fill="white" stroke="#666666" points="1021.38,-134.25 965.62,-134.25 965.62,-113.5 1021.38,-113.5 1021.38,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="993.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">profile.h</text>
+<polygon fill="white" stroke="#666666" points="1231.38,-134.25 1175.62,-134.25 1175.62,-113.5 1231.38,-113.5 1231.38,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1203.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">profile.h</text>
 </a>
 </g>
 </g>
@@ -450,8 +450,8 @@
 <g id="edge22_Node000009_Node000020" class="edge">
 <title>Node9&#45;&gt;Node20</title>
 <g id="a_edge22_Node000009_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M893.31,-169.84C912.31,-161.31 940.1,-148.84 961.59,-139.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="962.81,-142.49 970.5,-135.2 959.94,-136.1 962.81,-142.49"/>
+<path fill="none" stroke="#63b8ff" d="M1260.99,-169.84C1250.93,-161.97 1236.59,-150.75 1224.74,-141.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1227.13,-138.91 1217.1,-135.51 1222.82,-144.43 1227.13,-138.91"/>
 </a>
 </g>
 </g>
@@ -459,8 +459,8 @@
 <g id="Node000022" class="node">
 <title>Node22</title>
 <g id="a_Node000022"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1236.38,-77.5 1180.62,-77.5 1180.62,-56.75 1236.38,-56.75 1236.38,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1208.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">optional</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1441.38,-77.5 1385.62,-77.5 1385.62,-56.75 1441.38,-56.75 1441.38,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1413.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">optional</text>
 </a>
 </g>
 </g>
@@ -468,8 +468,8 @@
 <g id="edge30_Node000009_Node000022" class="edge">
 <title>Node9&#45;&gt;Node22</title>
 <g id="a_edge30_Node000009_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M913.32,-169.78C945.76,-161.65 991.6,-149.06 1030.5,-134.25 1050.33,-126.7 1053.85,-121.51 1073.5,-113.5 1105.3,-100.54 1142.32,-88.29 1169.55,-79.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1170.23,-83.24 1178.76,-76.95 1168.17,-76.56 1170.23,-83.24"/>
+<path fill="none" stroke="#63b8ff" d="M1278.52,-169.95C1286.18,-155.96 1301.98,-129.96 1321.5,-113.5 1337.17,-100.28 1357.35,-89.78 1374.82,-82.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1375.97,-85.53 1383.88,-78.47 1373.3,-79.06 1375.97,-85.53"/>
 </a>
 </g>
 </g>
@@ -477,8 +477,8 @@
 <g id="Node000023" class="node">
 <title>Node23</title>
 <g id="a_Node000023"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2250.62,-77.5 2202.38,-77.5 2202.38,-56.75 2250.62,-56.75 2250.62,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2226.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QHash</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2179.62,-77.5 2131.38,-77.5 2131.38,-56.75 2179.62,-56.75 2179.62,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2155.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QHash</text>
 </a>
 </g>
 </g>
@@ -486,8 +486,8 @@
 <g id="edge27_Node000009_Node000023" class="edge">
 <title>Node9&#45;&gt;Node23</title>
 <g id="a_edge27_Node000009_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M914.1,-176.07C938.74,-174.12 970.35,-171.79 998.5,-170.25 1224.53,-157.92 1793.41,-172.59 2016.5,-134.25 2080.17,-123.31 2151.29,-97.99 2192.29,-82.05"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2193.34,-85.4 2201.36,-78.48 2190.78,-78.89 2193.34,-85.4"/>
+<path fill="none" stroke="#63b8ff" d="M1315.81,-178.25C1445.21,-173.82 1834.41,-158.76 1958.5,-134.25 2017.61,-122.58 2083.44,-97.99 2122.07,-82.31"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2123.36,-85.56 2131.28,-78.52 2120.7,-79.09 2123.36,-85.56"/>
 </a>
 </g>
 </g>
@@ -495,8 +495,8 @@
 <g id="Node000024" class="node">
 <title>Node24</title>
 <g id="a_Node000024"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1969.12,-77.5 1845.88,-77.5 1845.88,-56.75 1969.12,-56.75 1969.12,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1907.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QProcessEnvironment</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1898.12,-77.5 1774.88,-77.5 1774.88,-56.75 1898.12,-56.75 1898.12,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1836.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QProcessEnvironment</text>
 </a>
 </g>
 </g>
@@ -504,8 +504,8 @@
 <g id="edge28_Node000009_Node000024" class="edge">
 <title>Node9&#45;&gt;Node24</title>
 <g id="a_edge28_Node000009_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M914.11,-176.22C938.75,-174.31 970.36,-171.98 998.5,-170.25 1161.06,-160.25 1573.73,-178.39 1730.5,-134.25 1749.02,-129.03 1750.83,-121.13 1768.5,-113.5 1798.4,-100.59 1833.25,-89.22 1860.58,-81.09"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1861.34,-84.51 1869.96,-78.34 1859.38,-77.79 1861.34,-84.51"/>
+<path fill="none" stroke="#63b8ff" d="M1316.01,-178.2C1433.78,-173.93 1758.2,-159.95 1798.5,-134.25 1814.87,-123.81 1824.95,-103.64 1830.58,-88.31"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1833.78,-89.8 1833.57,-79.2 1827.13,-87.61 1833.78,-89.8"/>
 </a>
 </g>
 </g>
@@ -513,8 +513,8 @@
 <g id="Node000025" class="node">
 <title>Node25</title>
 <g id="a_Node000025"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1231.12,-134.25 1191.88,-134.25 1191.88,-113.5 1231.12,-113.5 1231.12,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1211.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">QSet</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2159.12,-134.25 2119.88,-134.25 2119.88,-113.5 2159.12,-113.5 2159.12,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="2139.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">QSet</text>
 </a>
 </g>
 </g>
@@ -522,8 +522,8 @@
 <g id="edge29_Node000009_Node000025" class="edge">
 <title>Node9&#45;&gt;Node25</title>
 <g id="a_edge29_Node000009_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M913.87,-172.8C983.13,-161.65 1118.99,-139.77 1180.24,-129.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1180.64,-133.39 1189.96,-128.34 1179.53,-126.48 1180.64,-133.39"/>
+<path fill="none" stroke="#63b8ff" d="M1315.76,-178.29C1434.45,-174.3 1780.87,-161.07 2067.5,-134.25 2080.91,-133 2095.67,-131.15 2108.32,-129.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2108.76,-132.91 2118.18,-128.06 2107.79,-125.98 2108.76,-132.91"/>
 </a>
 </g>
 </g>
@@ -531,8 +531,8 @@
 <g id="edge10_Node000010_Node000011" class="edge">
 <title>Node10&#45;&gt;Node11</title>
 <g id="a_edge10_Node000010_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M765.33,-116.7C715.64,-109.04 629.33,-95.09 546.1,-77.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="546.9,-74.52 536.39,-75.91 545.47,-81.37 546.9,-74.52"/>
+<path fill="none" stroke="#63b8ff" d="M693.49,-113.09C657.03,-103.44 601.47,-88.75 563.88,-78.81"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="564.86,-75.44 554.3,-76.27 563.07,-82.21 564.86,-75.44"/>
 </a>
 </g>
 </g>
@@ -540,8 +540,8 @@
 <g id="edge12_Node000010_Node000013" class="edge">
 <title>Node10&#45;&gt;Node13</title>
 <g id="a_edge12_Node000010_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M773.25,-113.09C742.92,-104.16 697.9,-90.91 664.59,-81.1"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="665.81,-77.81 655.23,-78.35 663.83,-84.53 665.81,-77.81"/>
+<path fill="none" stroke="#63b8ff" d="M714.05,-113.09C700.32,-104.91 680.48,-93.11 664.58,-83.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="666.49,-80.71 656.11,-78.6 662.91,-86.72 666.49,-80.71"/>
 </a>
 </g>
 </g>
@@ -549,8 +549,8 @@
 <g id="Node000014" class="node">
 <title>Node14</title>
 <g id="a_Node000014"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1408.5,-20.75 1356.5,-20.75 1356.5,0 1408.5,0 1408.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1382.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QString</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1439.5,-20.75 1387.5,-20.75 1387.5,0 1439.5,0 1439.5,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1413.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QString</text>
 </a>
 </g>
 </g>
@@ -558,8 +558,8 @@
 <g id="edge18_Node000010_Node000014" class="edge">
 <title>Node10&#45;&gt;Node14</title>
 <g id="a_edge18_Node000010_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M811.6,-113.14C820.09,-98.06 838.68,-69.46 863.5,-56.75 947.61,-13.68 1240.17,-10.69 1344.87,-11.04"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1344.59,-14.54 1354.6,-11.09 1344.62,-7.54 1344.59,-14.54"/>
+<path fill="none" stroke="#63b8ff" d="M730.72,-113.35C731.62,-98.55 735.73,-70.33 753.5,-56.75 803.06,-18.89 1243.6,-12.61 1376.02,-11.58"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1375.66,-15.08 1385.63,-11.51 1375.61,-8.08 1375.66,-15.08"/>
 </a>
 </g>
 </g>
@@ -567,8 +567,8 @@
 <g id="Node000016" class="node">
 <title>Node16</title>
 <g id="a_Node000016"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1482.62,-77.5 1410.38,-77.5 1410.38,-56.75 1482.62,-56.75 1482.62,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1446.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QByteArray</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="834.62,-77.5 762.38,-77.5 762.38,-56.75 834.62,-56.75 834.62,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="798.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QByteArray</text>
 </a>
 </g>
 </g>
@@ -576,8 +576,8 @@
 <g id="edge15_Node000010_Node000016" class="edge">
 <title>Node10&#45;&gt;Node16</title>
 <g id="a_edge15_Node000010_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M847.91,-114.73C850.81,-114.28 853.7,-113.86 856.5,-113.5 1080.55,-84.64 1138.55,-98.18 1363.5,-77.5 1374.98,-76.44 1387.33,-75.14 1398.91,-73.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1399.13,-77.34 1408.67,-72.73 1398.34,-70.39 1399.13,-77.34"/>
+<path fill="none" stroke="#63b8ff" d="M742.66,-113.09C752.33,-105.3 766.08,-94.22 777.52,-85.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="779.68,-87.78 785.27,-78.78 775.29,-82.32 779.68,-87.78"/>
 </a>
 </g>
 </g>
@@ -585,8 +585,8 @@
 <g id="Node000017" class="node">
 <title>Node17</title>
 <g id="a_Node000017"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="754.62,-77.5 706.38,-77.5 706.38,-56.75 754.62,-56.75 754.62,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="730.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QPoint</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="338.62,-77.5 290.38,-77.5 290.38,-56.75 338.62,-56.75 338.62,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="314.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QPoint</text>
 </a>
 </g>
 </g>
@@ -594,8 +594,8 @@
 <g id="edge16_Node000010_Node000017" class="edge">
 <title>Node10&#45;&gt;Node17</title>
 <g id="a_edge16_Node000010_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M792.91,-113.09C781.89,-105.15 766.11,-93.78 753.18,-84.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="755.36,-81.72 745.2,-78.71 751.27,-87.4 755.36,-81.72"/>
+<path fill="none" stroke="#63b8ff" d="M689.07,-120.13C620.44,-115.13 478.77,-102.81 350.12,-77.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="350.88,-74.33 340.39,-75.82 349.52,-81.2 350.88,-74.33"/>
 </a>
 </g>
 </g>
@@ -603,8 +603,8 @@
 <g id="Node000018" class="node">
 <title>Node18</title>
 <g id="a_Node000018"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="816.38,-77.5 772.62,-77.5 772.62,-56.75 816.38,-56.75 816.38,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="794.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QSize</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="476.38,-77.5 432.62,-77.5 432.62,-56.75 476.38,-56.75 476.38,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="454.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QSize</text>
 </a>
 </g>
 </g>
@@ -612,8 +612,8 @@
 <g id="edge17_Node000010_Node000018" class="edge">
 <title>Node10&#45;&gt;Node18</title>
 <g id="a_edge17_Node000010_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M804.35,-113.09C802.89,-106.39 800.89,-97.26 799.07,-88.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="802.51,-88.33 796.95,-79.31 795.67,-89.82 802.51,-88.33"/>
+<path fill="none" stroke="#63b8ff" d="M689.02,-116.63C642.26,-109.27 563.78,-95.98 487.51,-77.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="488.78,-74.49 478.24,-75.54 487.14,-81.29 488.78,-74.49"/>
 </a>
 </g>
 </g>
@@ -621,8 +621,8 @@
 <g id="Node000019" class="node">
 <title>Node19</title>
 <g id="a_Node000019"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1162.12,-77.5 1092.88,-77.5 1092.88,-56.75 1162.12,-56.75 1162.12,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1127.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QStringList</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1043.12,-77.5 973.88,-77.5 973.88,-56.75 1043.12,-56.75 1043.12,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1008.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QStringList</text>
 </a>
 </g>
 </g>
@@ -630,8 +630,8 @@
 <g id="edge19_Node000010_Node000019" class="edge">
 <title>Node10&#45;&gt;Node19</title>
 <g id="a_edge19_Node000010_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M847.96,-115.04C850.85,-114.51 853.72,-113.99 856.5,-113.5 935.27,-99.52 1027.13,-84.39 1081.13,-75.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1081.58,-79.08 1090.89,-74.02 1080.46,-72.17 1081.58,-79.08"/>
+<path fill="none" stroke="#63b8ff" d="M771.82,-114.74C822.83,-104.69 909.33,-87.66 962.44,-77.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="962.94,-80.67 972.07,-75.3 961.59,-73.8 962.94,-80.67"/>
 </a>
 </g>
 </g>
@@ -639,8 +639,8 @@
 <g id="Node000012" class="node">
 <title>Node12</title>
 <g id="a_Node000012"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="540.88,-20.75 470.12,-20.75 470.12,0 540.88,0 540.88,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="505.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMetaType</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="558.88,-20.75 488.12,-20.75 488.12,0 558.88,0 558.88,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="523.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">QMetaType</text>
 </a>
 </g>
 </g>
@@ -648,8 +648,8 @@
 <g id="edge11_Node000011_Node000012" class="edge">
 <title>Node11&#45;&gt;Node12</title>
 <g id="a_edge11_Node000011_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M505.5,-56.34C505.5,-49.72 505.5,-40.72 505.5,-32.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="509,-32.59 505.5,-22.59 502,-32.59 509,-32.59"/>
+<path fill="none" stroke="#63b8ff" d="M523.5,-56.34C523.5,-49.72 523.5,-40.72 523.5,-32.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="527,-32.59 523.5,-22.59 520,-32.59 527,-32.59"/>
 </a>
 </g>
 </g>
@@ -657,8 +657,8 @@
 <g id="edge13_Node000013_Node000014" class="edge">
 <title>Node13&#45;&gt;Node14</title>
 <g id="a_edge13_Node000013_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M688.5,-57.64C691.54,-57.33 694.55,-57.03 697.5,-56.75 943.76,-33.62 1240.93,-18.17 1344.62,-13.15"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1344.68,-16.65 1354.5,-12.68 1344.34,-9.66 1344.68,-16.65"/>
+<path fill="none" stroke="#63b8ff" d="M706.49,-58.1C711.23,-57.61 715.93,-57.16 720.5,-56.75 970.01,-34.33 1271,-18.41 1375.55,-13.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1375.7,-16.71 1385.52,-12.72 1375.36,-9.72 1375.7,-16.71"/>
 </a>
 </g>
 </g>
@@ -666,8 +666,8 @@
 <g id="Node000015" class="node">
 <title>Node15</title>
 <g id="a_Node000015"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="641.25,-20.75 599.75,-20.75 599.75,0 641.25,0 641.25,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="620.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">array</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="659.25,-20.75 617.75,-20.75 617.75,0 659.25,0 659.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="638.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">array</text>
 </a>
 </g>
 </g>
@@ -675,8 +675,8 @@
 <g id="edge14_Node000013_Node000015" class="edge">
 <title>Node13&#45;&gt;Node15</title>
 <g id="a_edge14_Node000013_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M620.5,-56.34C620.5,-49.72 620.5,-40.72 620.5,-32.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="624,-32.59 620.5,-22.59 617,-32.59 624,-32.59"/>
+<path fill="none" stroke="#63b8ff" d="M638.5,-56.34C638.5,-49.72 638.5,-40.72 638.5,-32.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="642,-32.59 638.5,-22.59 635,-32.59 642,-32.59"/>
 </a>
 </g>
 </g>
@@ -684,8 +684,8 @@
 <g id="edge24_Node000020_Node000014" class="edge">
 <title>Node20&#45;&gt;Node14</title>
 <g id="a_edge24_Node000020_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1003.28,-113.12C1018.81,-98.27 1050.71,-70.31 1083.5,-56.75 1172.24,-20.05 1286.8,-12.63 1344.99,-11.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1344.73,-14.89 1354.67,-11.23 1344.62,-7.89 1344.73,-14.89"/>
+<path fill="none" stroke="#63b8ff" d="M1231.76,-116.86C1260.07,-110.06 1304.24,-97.27 1338.5,-77.5 1361.16,-64.42 1383.13,-43.82 1397.38,-29.09"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1399.84,-31.58 1404.14,-21.9 1394.74,-26.78 1399.84,-31.58"/>
 </a>
 </g>
 </g>
@@ -693,8 +693,8 @@
 <g id="Node000021" class="node">
 <title>Node21</title>
 <g id="a_Node000021"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1036.75,-77.5 992.25,-77.5 992.25,-56.75 1036.75,-56.75 1036.75,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1014.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QMap</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1329.75,-77.5 1285.25,-77.5 1285.25,-56.75 1329.75,-56.75 1329.75,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1307.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QMap</text>
 </a>
 </g>
 </g>
@@ -702,8 +702,8 @@
 <g id="edge23_Node000020_Node000021" class="edge">
 <title>Node20&#45;&gt;Node21</title>
 <g id="a_edge23_Node000020_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M997.25,-113.09C999.88,-106.24 1003.49,-96.84 1006.72,-88.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1009.92,-89.83 1010.24,-79.24 1003.39,-87.32 1009.92,-89.83"/>
+<path fill="none" stroke="#63b8ff" d="M1222.09,-113.09C1237.92,-104.76 1260.9,-92.66 1279.04,-83.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1280.51,-86.29 1287.73,-78.53 1277.25,-80.09 1280.51,-86.29"/>
 </a>
 </g>
 </g>
@@ -711,8 +711,8 @@
 <g id="edge25_Node000020_Node000022" class="edge">
 <title>Node20&#45;&gt;Node22</title>
 <g id="a_edge25_Node000020_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1021.61,-115.72C1059.35,-106.11 1126.6,-88.98 1169.3,-78.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1170.09,-81.52 1178.92,-75.66 1168.36,-74.73 1170.09,-81.52"/>
+<path fill="none" stroke="#63b8ff" d="M1231.82,-115.49C1268.56,-105.91 1332.83,-89.16 1374.26,-78.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1375.03,-81.77 1383.83,-75.86 1373.27,-75 1375.03,-81.77"/>
 </a>
 </g>
 </g>
@@ -720,8 +720,8 @@
 <g id="edge32_Node000026_Node000010" class="edge">
 <title>Node26&#45;&gt;Node10</title>
 <g id="a_edge32_Node000026_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1605.36,-179.32C1511.11,-177.9 1158.8,-170.43 859,-134.41"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="859.76,-130.97 849.41,-133.24 858.92,-137.92 859.76,-130.97"/>
+<path fill="none" stroke="#63b8ff" d="M1649.47,-178.76C1548.7,-175.03 1150.23,-159.43 823.5,-134.25 810.36,-133.24 796.2,-131.92 782.98,-130.6"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="783.48,-127.13 773.17,-129.6 782.76,-134.1 783.48,-127.13"/>
 </a>
 </g>
 </g>
@@ -729,8 +729,8 @@
 <g id="edge33_Node000026_Node000011" class="edge">
 <title>Node26&#45;&gt;Node11</title>
 <g id="a_edge33_Node000026_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1605.39,-179.04C1482.7,-175.98 926.88,-160.83 756.5,-134.25 735.67,-131 611.12,-97.15 545.66,-79.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="546.95,-75.92 536.38,-76.64 545.1,-82.67 546.95,-75.92"/>
+<path fill="none" stroke="#63b8ff" d="M1649.5,-179.29C1553.87,-177.74 1190.76,-169.71 894.5,-134.25 843.37,-128.13 831.24,-122.29 780.5,-113.5 686.82,-97.28 660.04,-97.3 564.01,-77.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="564.89,-74.5 554.39,-75.93 563.49,-81.36 564.89,-74.5"/>
 </a>
 </g>
 </g>
@@ -738,8 +738,8 @@
 <g id="edge55_Node000026_Node000014" class="edge">
 <title>Node26&#45;&gt;Node14</title>
 <g id="a_edge55_Node000026_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1628.57,-169.93C1625.71,-146.13 1614.78,-84.69 1576.5,-56.75 1529.99,-22.81 1461.94,-13.82 1420.03,-11.69"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1420.32,-8.2 1410.19,-11.31 1420.05,-15.19 1420.32,-8.2"/>
+<path fill="none" stroke="#63b8ff" d="M1677.79,-170.03C1683.29,-156.12 1690.73,-130.23 1678.5,-113.5 1647.4,-70.95 1614.84,-96.04 1565.5,-77.5 1522.79,-61.46 1474.69,-39.92 1444.25,-25.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1445.79,-22.71 1435.25,-21.67 1442.84,-29.06 1445.79,-22.71"/>
 </a>
 </g>
 </g>
@@ -747,8 +747,8 @@
 <g id="edge56_Node000026_Node000019" class="edge">
 <title>Node26&#45;&gt;Node19</title>
 <g id="a_edge56_Node000026_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1605.33,-177.98C1551.27,-173.91 1416.74,-161.68 1307.5,-134.25 1279.44,-127.2 1206.54,-99.26 1162.6,-82.03"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1164.09,-78.85 1153.5,-78.45 1161.53,-85.37 1164.09,-78.85"/>
+<path fill="none" stroke="#63b8ff" d="M1649.44,-178.65C1535.84,-173.97 1057.6,-153.2 1032.5,-134.25 1018.49,-123.67 1012.65,-104.12 1010.21,-89.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1013.7,-88.68 1009.05,-79.16 1006.75,-89.51 1013.7,-88.68"/>
 </a>
 </g>
 </g>
@@ -756,8 +756,8 @@
 <g id="edge60_Node000026_Node000022" class="edge">
 <title>Node26&#45;&gt;Node22</title>
 <g id="a_edge60_Node000026_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1605.42,-177.97C1556.93,-174.15 1444.46,-162.73 1354.5,-134.25 1334.27,-127.85 1330.77,-122.39 1311.5,-113.5 1288.45,-102.86 1262.26,-91.33 1242.06,-82.56"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1243.47,-79.36 1232.9,-78.59 1240.69,-85.78 1243.47,-79.36"/>
+<path fill="none" stroke="#63b8ff" d="M1649.44,-178.35C1594.5,-174.94 1462.08,-163.78 1430.5,-134.25 1418.19,-122.74 1414.31,-103.62 1413.29,-88.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1416.8,-89.23 1413.03,-79.33 1409.81,-89.42 1416.8,-89.23"/>
 </a>
 </g>
 </g>
@@ -765,8 +765,8 @@
 <g id="edge57_Node000026_Node000023" class="edge">
 <title>Node26&#45;&gt;Node23</title>
 <g id="a_edge57_Node000026_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.46,-178.96C1740.08,-176.34 2036.6,-165.24 2125.5,-134.25 2156.65,-123.39 2187.68,-100.89 2206.96,-85.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2209.09,-87.94 2214.51,-78.83 2204.6,-82.58 2209.09,-87.94"/>
+<path fill="none" stroke="#63b8ff" d="M1697.61,-178.5C1772.4,-174.76 1999.47,-161.39 2067.5,-134.25 2095.06,-123.26 2121.55,-101.28 2138.14,-85.68"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2140.46,-88.31 2145.2,-78.84 2135.58,-83.29 2140.46,-88.31"/>
 </a>
 </g>
 </g>
@@ -774,8 +774,8 @@
 <g id="edge52_Node000026_Node000024" class="edge">
 <title>Node26&#45;&gt;Node24</title>
 <g id="a_edge52_Node000026_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.64,-178.88C1712.38,-176.57 1860.42,-167.5 1894.5,-134.25 1906.29,-122.75 1909.04,-103.9 1909.13,-89.27"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1912.63,-89.15 1908.75,-79.29 1905.64,-89.42 1912.63,-89.15"/>
+<path fill="none" stroke="#63b8ff" d="M1697.55,-180.54C1733.05,-180.44 1798.8,-174.42 1831.5,-134.25 1841.62,-121.82 1842.21,-103.35 1840.65,-89.09"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1844.13,-88.74 1839.13,-79.39 1837.22,-89.81 1844.13,-88.74"/>
 </a>
 </g>
 </g>
@@ -783,8 +783,8 @@
 <g id="edge54_Node000026_Node000025" class="edge">
 <title>Node26&#45;&gt;Node25</title>
 <g id="a_edge54_Node000026_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1605.49,-178.06C1544.75,-173.82 1380.22,-160.63 1245.5,-134.25 1244.5,-134.05 1243.49,-133.84 1242.47,-133.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1243.53,-130.28 1232.99,-131.3 1241.86,-137.08 1243.53,-130.28"/>
+<path fill="none" stroke="#63b8ff" d="M1697.59,-178.49C1763.42,-175.08 1951.74,-163.32 2105.5,-134.25 2106.5,-134.06 2107.51,-133.86 2108.54,-133.64"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2109.13,-137.1 2118.02,-131.34 2107.48,-130.3 2109.13,-137.1"/>
 </a>
 </g>
 </g>
@@ -792,8 +792,8 @@
 <g id="Node000027" class="node">
 <title>Node27</title>
 <g id="a_Node000027"><a xlink:href="executor_8h.html" target="_top" xlink:title="Executor, the FIFO queue every gpg, git and pass child process of QtPass goes through,...">
-<polygon fill="white" stroke="#666666" points="2007.62,-134.25 1941.38,-134.25 1941.38,-113.5 2007.62,-113.5 2007.62,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1974.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">executor.h</text>
+<polygon fill="white" stroke="#666666" points="1949.62,-134.25 1883.38,-134.25 1883.38,-113.5 1949.62,-113.5 1949.62,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1916.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">executor.h</text>
 </a>
 </g>
 </g>
@@ -801,8 +801,8 @@
 <g id="edge34_Node000026_Node000027" class="edge">
 <title>Node26&#45;&gt;Node27</title>
 <g id="a_edge34_Node000026_Node000027"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.51,-176.35C1704.23,-169.35 1825.96,-152.1 1927.5,-134.25 1928.31,-134.11 1929.14,-133.96 1929.96,-133.81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1930.23,-137.32 1939.41,-132.05 1928.94,-130.44 1930.23,-137.32"/>
+<path fill="none" stroke="#63b8ff" d="M1697.69,-174.18C1738.31,-165.02 1820.82,-146.43 1872.11,-134.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1872.71,-138.33 1881.7,-132.72 1871.17,-131.5 1872.71,-138.33"/>
 </a>
 </g>
 </g>
@@ -810,8 +810,8 @@
 <g id="Node000029" class="node">
 <title>Node29</title>
 <g id="a_Node000029"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2111,-77.5 2050,-77.5 2050,-56.75 2111,-56.75 2111,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2080.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QProcess</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2040,-77.5 1979,-77.5 1979,-56.75 2040,-56.75 2040,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2009.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QProcess</text>
 </a>
 </g>
 </g>
@@ -819,8 +819,8 @@
 <g id="edge51_Node000026_Node000029" class="edge">
 <title>Node26&#45;&gt;Node29</title>
 <g id="a_edge51_Node000026_Node000029"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.64,-178.9C1727.95,-176.34 1952.07,-166.11 2016.5,-134.25 2038.12,-123.56 2056.49,-102.49 2067.93,-86.99"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2070.65,-89.21 2073.54,-79.02 2064.93,-85.18 2070.65,-89.21"/>
+<path fill="none" stroke="#63b8ff" d="M1697.67,-178.06C1758.15,-173.79 1914.34,-160.47 1958.5,-134.25 1976.96,-123.29 1991.12,-102.89 1999.79,-87.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2002.79,-89.45 2004.4,-78.98 1996.61,-86.16 2002.79,-89.45"/>
 </a>
 </g>
 </g>
@@ -828,8 +828,8 @@
 <g id="Node000030" class="node">
 <title>Node30</title>
 <g id="a_Node000030"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2184,-77.5 2129,-77.5 2129,-56.75 2184,-56.75 2184,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2156.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QQueue</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2113,-77.5 2058,-77.5 2058,-56.75 2113,-56.75 2113,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="2085.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QQueue</text>
 </a>
 </g>
 </g>
@@ -837,8 +837,8 @@
 <g id="edge53_Node000026_Node000030" class="edge">
 <title>Node26&#45;&gt;Node30</title>
 <g id="a_edge53_Node000026_Node000030"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.67,-178.32C1730.92,-173.95 1971,-158.7 2044.5,-134.25 2078.53,-122.93 2113.45,-100.2 2135.06,-84.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2137.09,-87.43 2143.04,-78.66 2132.92,-81.8 2137.09,-87.43"/>
+<path fill="none" stroke="#63b8ff" d="M1697.7,-179.55C1751.07,-178.66 1882.21,-172.41 1983.5,-134.25 2014.42,-122.6 2045.67,-100.47 2065.28,-85.04"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2067.4,-87.82 2072.99,-78.82 2063.01,-82.37 2067.4,-87.82"/>
 </a>
 </g>
 </g>
@@ -846,8 +846,8 @@
 <g id="Node000033" class="node">
 <title>Node33</title>
 <g id="a_Node000033"><a xlink:href="gpgidgeneration_8h.html" target="_top" xlink:title="Rollback detection for signed .gpg&#45;id files: the generation counter and the record of what was last s...">
-<polygon fill="white" stroke="#666666" points="1601.75,-134.25 1497.25,-134.25 1497.25,-113.5 1601.75,-113.5 1601.75,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1549.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">gpgidgeneration.h</text>
+<polygon fill="white" stroke="#666666" points="1543.75,-134.25 1439.25,-134.25 1439.25,-113.5 1543.75,-113.5 1543.75,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1491.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">gpgidgeneration.h</text>
 </a>
 </g>
 </g>
@@ -855,8 +855,8 @@
 <g id="edge43_Node000026_Node000033" class="edge">
 <title>Node26&#45;&gt;Node33</title>
 <g id="a_edge43_Node000026_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1615.2,-169.84C1603.48,-161.82 1586.66,-150.31 1572.97,-140.94"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1575.16,-138.19 1564.93,-135.43 1571.2,-143.97 1575.16,-138.19"/>
+<path fill="none" stroke="#63b8ff" d="M1649.33,-172.35C1620.15,-163.58 1570.54,-148.65 1534.71,-137.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1536.11,-134.64 1525.53,-135.11 1534.1,-141.34 1536.11,-134.64"/>
 </a>
 </g>
 </g>
@@ -864,8 +864,8 @@
 <g id="Node000034" class="node">
 <title>Node34</title>
 <g id="a_Node000034"><a xlink:href="userinfo_8h.html" target="_top" xlink:title="UserInfo, one GPG key as listed by gpg, with the selection flag the recipient dialogs use.">
-<polygon fill="white" stroke="#666666" points="1721.88,-134.25 1657.12,-134.25 1657.12,-113.5 1721.88,-113.5 1721.88,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1689.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">userinfo.h</text>
+<polygon fill="white" stroke="#666666" points="1789.88,-134.25 1725.12,-134.25 1725.12,-113.5 1789.88,-113.5 1789.88,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1757.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">userinfo.h</text>
 </a>
 </g>
 </g>
@@ -873,8 +873,8 @@
 <g id="edge47_Node000026_Node000034" class="edge">
 <title>Node26&#45;&gt;Node34</title>
 <g id="a_edge47_Node000026_Node000034"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1640.23,-169.84C1648.59,-162.21 1660.41,-151.42 1670.38,-142.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1672.72,-144.92 1677.75,-135.6 1668,-139.75 1672.72,-144.92"/>
+<path fill="none" stroke="#63b8ff" d="M1688.52,-169.84C1700.94,-161.74 1718.82,-150.08 1733.27,-140.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1734.88,-143.8 1741.34,-135.4 1731.06,-137.93 1734.88,-143.8"/>
 </a>
 </g>
 </g>
@@ -882,8 +882,8 @@
 <g id="Node000036" class="node">
 <title>Node36</title>
 <g id="a_Node000036"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1829.12,-134.25 1777.88,-134.25 1777.88,-113.5 1829.12,-113.5 1829.12,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1803.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">cassert</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1613.12,-134.25 1561.88,-134.25 1561.88,-113.5 1613.12,-113.5 1613.12,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1587.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">cassert</text>
 </a>
 </g>
 </g>
@@ -891,8 +891,8 @@
 <g id="edge58_Node000026_Node000036" class="edge">
 <title>Node26&#45;&gt;Node36</title>
 <g id="a_edge58_Node000026_Node000036"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.69,-172.01C1682.97,-162.8 1732.58,-147.19 1766.63,-136.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1767.59,-139.84 1776.08,-133.5 1765.49,-133.16 1767.59,-139.84"/>
+<path fill="none" stroke="#63b8ff" d="M1658.12,-169.84C1645.41,-161.74 1627.1,-150.08 1612.31,-140.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1614.33,-137.81 1604.02,-135.39 1610.57,-143.71 1614.33,-137.81"/>
 </a>
 </g>
 </g>
@@ -900,8 +900,8 @@
 <g id="Node000037" class="node">
 <title>Node37</title>
 <g id="a_Node000037"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1885.38,-134.25 1847.62,-134.25 1847.62,-113.5 1885.38,-113.5 1885.38,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1866.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">map</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1669.38,-134.25 1631.62,-134.25 1631.62,-113.5 1669.38,-113.5 1669.38,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1650.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">map</text>
 </a>
 </g>
 </g>
@@ -909,8 +909,8 @@
 <g id="edge59_Node000026_Node000037" class="edge">
 <title>Node26&#45;&gt;Node37</title>
 <g id="a_edge59_Node000026_Node000037"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1653.53,-175.29C1690.71,-168.41 1764.59,-153.97 1836.29,-134.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1837.13,-138.03 1845.85,-132.01 1835.28,-131.27 1837.13,-138.03"/>
+<path fill="none" stroke="#63b8ff" d="M1669.39,-169.84C1666.51,-162.99 1662.56,-153.59 1659.02,-145.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1662.26,-143.84 1655.16,-135.97 1655.81,-146.55 1662.26,-143.84"/>
 </a>
 </g>
 </g>
@@ -918,8 +918,8 @@
 <g id="edge41_Node000027_Node000022" class="edge">
 <title>Node27&#45;&gt;Node22</title>
 <g id="a_edge41_Node000027_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1941.07,-118.49C1926.75,-116.74 1909.83,-114.82 1894.5,-113.5 1610.33,-88.99 1533.02,-120.36 1247.77,-77.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1248.58,-74.13 1238.16,-76.08 1247.52,-81.05 1248.58,-74.13"/>
+<path fill="none" stroke="#63b8ff" d="M1883.11,-119.24C1793.69,-109.51 1549.13,-82.89 1453.03,-72.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1453.62,-68.97 1443.3,-71.37 1452.86,-75.93 1453.62,-68.97"/>
 </a>
 </g>
 </g>
@@ -927,8 +927,8 @@
 <g id="edge35_Node000027_Node000023" class="edge">
 <title>Node27&#45;&gt;Node23</title>
 <g id="a_edge35_Node000027_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M2008.06,-116.71C2049.08,-108.99 2120.81,-94.96 2191.22,-77.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2191.69,-81.42 2200.57,-75.65 2190.03,-74.62 2191.69,-81.42"/>
+<path fill="none" stroke="#63b8ff" d="M1949.83,-116.18C1988.53,-108.26 2054.52,-94.32 2120.09,-78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2120.72,-81.45 2129.57,-75.62 2119.02,-74.66 2120.72,-81.45"/>
 </a>
 </g>
 </g>
@@ -936,8 +936,8 @@
 <g id="edge38_Node000027_Node000024" class="edge">
 <title>Node27&#45;&gt;Node24</title>
 <g id="a_edge38_Node000027_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1962.52,-113.09C1952.99,-105.3 1939.44,-94.22 1928.17,-85.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1930.5,-82.4 1920.55,-78.79 1926.08,-87.82 1930.5,-82.4"/>
+<path fill="none" stroke="#63b8ff" d="M1902.2,-113.09C1890.48,-105.07 1873.66,-93.56 1859.97,-84.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1862.16,-81.44 1851.93,-78.68 1858.2,-87.22 1862.16,-81.44"/>
 </a>
 </g>
 </g>
@@ -945,8 +945,8 @@
 <g id="Node000028" class="node">
 <title>Node28</title>
 <g id="a_Node000028"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1828,-77.5 1773,-77.5 1773,-56.75 1828,-56.75 1828,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1800.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QObject</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1629,-77.5 1574,-77.5 1574,-56.75 1629,-56.75 1629,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1601.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QObject</text>
 </a>
 </g>
 </g>
@@ -954,8 +954,8 @@
 <g id="edge36_Node000027_Node000028" class="edge">
 <title>Node27&#45;&gt;Node28</title>
 <g id="a_edge36_Node000027_Node000028"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1943.39,-113.09C1914.31,-103.94 1870.79,-90.24 1839.42,-80.37"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1840.5,-77.04 1829.91,-77.38 1838.4,-83.72 1840.5,-77.04"/>
+<path fill="none" stroke="#63b8ff" d="M1883.09,-117.07C1824.33,-106.86 1702.83,-85.74 1640.4,-74.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1641.04,-71.44 1630.59,-73.18 1639.84,-78.34 1641.04,-71.44"/>
 </a>
 </g>
 </g>
@@ -963,8 +963,8 @@
 <g id="edge37_Node000027_Node000029" class="edge">
 <title>Node27&#45;&gt;Node29</title>
 <g id="a_edge37_Node000027_Node000029"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1993.45,-113.09C2009.58,-104.76 2033,-92.66 2051.49,-83.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2053.09,-86.22 2060.37,-78.52 2049.88,-80 2053.09,-86.22"/>
+<path fill="none" stroke="#63b8ff" d="M1933.13,-113.09C1947.01,-104.91 1967.06,-93.11 1983.13,-83.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1984.87,-86.69 1991.71,-78.6 1981.32,-80.65 1984.87,-86.69"/>
 </a>
 </g>
 </g>
@@ -972,8 +972,8 @@
 <g id="edge39_Node000027_Node000030" class="edge">
 <title>Node27&#45;&gt;Node30</title>
 <g id="a_edge39_Node000027_Node000030"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M2007.04,-113.09C2038.18,-103.72 2085.16,-89.59 2118.12,-79.67"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2118.69,-83.15 2127.26,-76.92 2116.68,-76.45 2118.69,-83.15"/>
+<path fill="none" stroke="#63b8ff" d="M1946.71,-113.09C1974.7,-104.02 2016.47,-90.49 2046.87,-80.64"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2047.64,-84.07 2056.07,-77.66 2045.48,-77.41 2047.64,-84.07"/>
 </a>
 </g>
 </g>
@@ -981,8 +981,8 @@
 <g id="Node000031" class="node">
 <title>Node31</title>
 <g id="a_Node000031"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1550.38,-77.5 1500.62,-77.5 1500.62,-56.75 1550.38,-56.75 1550.38,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1525.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">atomic</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1267.38,-77.5 1217.62,-77.5 1217.62,-56.75 1267.38,-56.75 1267.38,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1242.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">atomic</text>
 </a>
 </g>
 </g>
@@ -990,8 +990,8 @@
 <g id="edge40_Node000027_Node000031" class="edge">
 <title>Node27&#45;&gt;Node31</title>
 <g id="a_edge40_Node000027_Node000031"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1941.12,-118.8C1858.91,-108.78 1647.21,-82.97 1561.92,-72.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1562.6,-69.12 1552.25,-71.39 1561.75,-76.07 1562.6,-69.12"/>
+<path fill="none" stroke="#63b8ff" d="M1882.94,-120.11C1859.33,-118.2 1826.99,-115.61 1798.5,-113.5 1570.21,-96.56 1507.68,-115.98 1278.66,-77.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1279.56,-74.13 1269.12,-75.91 1278.39,-81.04 1279.56,-74.13"/>
 </a>
 </g>
 </g>
@@ -999,8 +999,8 @@
 <g id="Node000032" class="node">
 <title>Node32</title>
 <g id="a_Node000032"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2031.75,-77.5 1987.25,-77.5 1987.25,-56.75 2031.75,-56.75 2031.75,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="2009.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">utility</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1960.75,-77.5 1916.25,-77.5 1916.25,-56.75 1960.75,-56.75 1960.75,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1938.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">utility</text>
 </a>
 </g>
 </g>
@@ -1008,8 +1008,8 @@
 <g id="edge42_Node000027_Node000032" class="edge">
 <title>Node27&#45;&gt;Node32</title>
 <g id="a_edge42_Node000027_Node000032"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1980.76,-113.09C1985.34,-105.92 1991.7,-95.98 1997.27,-87.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2000.04,-89.41 2002.48,-79.1 1994.15,-85.64 2000.04,-89.41"/>
+<path fill="none" stroke="#63b8ff" d="M1920.43,-113.09C1923.19,-106.24 1926.96,-96.84 1930.35,-88.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1933.56,-89.82 1934.04,-79.23 1927.06,-87.21 1933.56,-89.82"/>
 </a>
 </g>
 </g>
@@ -1017,8 +1017,8 @@
 <g id="edge45_Node000033_Node000014" class="edge">
 <title>Node33&#45;&gt;Node14</title>
 <g id="a_edge45_Node000033_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1555.01,-113.22C1562.16,-99.24 1572.31,-73.26 1559.5,-56.75 1542.56,-34.92 1466.69,-21.78 1419.95,-15.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1420.61,-12.18 1410.25,-14.4 1419.73,-19.12 1420.61,-12.18"/>
+<path fill="none" stroke="#63b8ff" d="M1486.04,-113.21C1478.51,-100.1 1464.3,-76.1 1450.5,-56.75 1443.97,-47.59 1436.17,-37.87 1429.42,-29.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1432.23,-27.69 1423.09,-22.33 1426.89,-32.22 1432.23,-27.69"/>
 </a>
 </g>
 </g>
@@ -1026,8 +1026,8 @@
 <g id="edge44_Node000033_Node000016" class="edge">
 <title>Node33&#45;&gt;Node16</title>
 <g id="a_edge44_Node000033_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1531.09,-113.09C1515.41,-104.76 1492.65,-92.66 1474.69,-83.11"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1476.56,-80.14 1466.09,-78.54 1473.28,-86.32 1476.56,-80.14"/>
+<path fill="none" stroke="#63b8ff" d="M1438.85,-121.52C1330.06,-118.21 1072.49,-107.78 846.18,-77.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="846.96,-74.11 836.58,-76.23 846.02,-81.04 846.96,-74.11"/>
 </a>
 </g>
 </g>
@@ -1035,8 +1035,8 @@
 <g id="edge46_Node000033_Node000022" class="edge">
 <title>Node33&#45;&gt;Node22</title>
 <g id="a_edge46_Node000033_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1496.77,-116.63C1438.24,-109.34 1340.78,-96.13 1247.74,-77.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1248.69,-74.41 1238.2,-75.88 1247.32,-81.27 1248.69,-74.41"/>
+<path fill="none" stroke="#63b8ff" d="M1477.56,-113.09C1466.13,-105.07 1449.73,-93.56 1436.39,-84.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1438.76,-81.58 1428.56,-78.7 1434.74,-87.31 1438.76,-81.58"/>
 </a>
 </g>
 </g>
@@ -1044,8 +1044,8 @@
 <g id="edge49_Node000034_Node000014" class="edge">
 <title>Node34&#45;&gt;Node14</title>
 <g id="a_edge49_Node000034_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1701.76,-113.07C1717.44,-99.38 1740.84,-74.25 1725.5,-56.75 1705.6,-34.04 1505.35,-19.01 1420.34,-13.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1420.61,-10.12 1410.42,-12.99 1420.18,-17.11 1420.61,-10.12"/>
+<path fill="none" stroke="#63b8ff" d="M1739.91,-113.01C1707.45,-94.82 1641.18,-57.74 1638.5,-56.75 1575,-33.35 1496.73,-21.03 1451.24,-15.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1451.71,-11.91 1441.36,-14.21 1450.88,-18.87 1451.71,-11.91"/>
 </a>
 </g>
 </g>
@@ -1053,8 +1053,8 @@
 <g id="edge50_Node000034_Node000019" class="edge">
 <title>Node34&#45;&gt;Node19</title>
 <g id="a_edge50_Node000034_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1656.86,-118.73C1642.63,-117 1625.75,-115.03 1610.5,-113.5 1419.33,-94.32 1367.11,-105.52 1173.62,-77.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1174.39,-74.2 1163.99,-76.22 1173.38,-81.13 1174.39,-74.2"/>
+<path fill="none" stroke="#63b8ff" d="M1724.88,-118.55C1710.65,-116.79 1693.77,-114.84 1678.5,-113.5 1404.55,-89.39 1330.63,-113.98 1054.65,-77.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1055.36,-74.14 1044.98,-76.28 1054.43,-81.07 1055.36,-74.14"/>
 </a>
 </g>
 </g>
@@ -1062,8 +1062,8 @@
 <g id="Node000035" class="node">
 <title>Node35</title>
 <g id="a_Node000035"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1716.25,-77.5 1644.75,-77.5 1644.75,-56.75 1716.25,-56.75 1716.25,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1680.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QDateTime</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1757.25,-77.5 1685.75,-77.5 1685.75,-56.75 1757.25,-56.75 1757.25,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1721.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QDateTime</text>
 </a>
 </g>
 </g>
@@ -1071,8 +1071,8 @@
 <g id="edge48_Node000034_Node000035" class="edge">
 <title>Node34&#45;&gt;Node35</title>
 <g id="a_edge48_Node000034_Node000035"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1687.89,-113.09C1686.79,-106.39 1685.29,-97.26 1683.93,-88.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1687.42,-88.62 1682.34,-79.32 1680.51,-89.76 1687.42,-88.62"/>
+<path fill="none" stroke="#63b8ff" d="M1751.06,-113.09C1746.35,-105.92 1739.81,-95.98 1734.08,-87.26"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1737.13,-85.53 1728.71,-79.09 1731.28,-89.37 1737.13,-85.53"/>
 </a>
 </g>
 </g>
@@ -1080,8 +1080,8 @@
 <g id="edge63_Node000038_Node000010" class="edge">
 <title>Node38&#45;&gt;Node10</title>
 <g id="a_edge63_Node000038_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M797.64,-283.58C794.2,-274.53 789.42,-260.47 787.5,-247.75 782.37,-213.69 780.72,-204.02 787.5,-170.25 789.24,-161.59 792.68,-152.51 796.16,-144.78"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="799.22,-146.49 800.43,-135.97 792.92,-143.44 799.22,-146.49"/>
+<path fill="none" stroke="#63b8ff" d="M835.21,-283.6C817.52,-256.77 767.01,-180.21 743.2,-144.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="746.26,-142.4 737.83,-135.98 740.41,-146.26 746.26,-142.4"/>
 </a>
 </g>
 </g>
@@ -1089,8 +1089,8 @@
 <g id="edge64_Node000038_Node000011" class="edge">
 <title>Node38&#45;&gt;Node11</title>
 <g id="a_edge64_Node000038_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M753.25,-289.66C643.91,-281.59 385.72,-261.21 372.5,-247.75 329.72,-204.21 355.66,-153.81 401.5,-113.5 419.81,-97.4 444.72,-86.26 465.57,-79.05"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="466.5,-82.43 474.92,-76.01 464.33,-75.78 466.5,-82.43"/>
+<path fill="none" stroke="#63b8ff" d="M792.92,-290.87C725.88,-285.03 605.91,-264.28 540.5,-191 515.49,-162.98 516.67,-116.12 519.96,-89.09"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="523.39,-89.79 521.37,-79.39 516.46,-88.78 523.39,-89.79"/>
 </a>
 </g>
 </g>
@@ -1098,35 +1098,35 @@
 <g id="edge90_Node000038_Node000013" class="edge">
 <title>Node38&#45;&gt;Node13</title>
 <g id="a_edge90_Node000038_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M752.99,-291.33C649.46,-287.02 414.33,-274.35 390.5,-247.75 349.13,-201.56 378.69,-150.44 428.5,-113.5 446.89,-99.86 498.42,-88.1 543.47,-79.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="544.03,-83.42 553.27,-78.24 542.82,-76.53 544.03,-83.42"/>
+<path fill="none" stroke="#63b8ff" d="M792.88,-286.85C765.08,-280.96 731.31,-269.61 708.5,-247.75 696.43,-236.19 660.6,-133.37 645.42,-88.7"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="648.8,-87.77 642.28,-79.42 642.17,-90.02 648.8,-87.77"/>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node16 -->
-<g id="edge100_Node000038_Node000016" class="edge">
+<g id="edge101_Node000038_Node000016" class="edge">
 <title>Node38&#45;&gt;Node16</title>
-<g id="a_edge100_Node000038_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M850.1,-291.42C922.21,-287.95 1061.29,-277.65 1175.5,-247.75 1303.41,-214.26 1376.97,-244.14 1450.5,-134.25 1459.4,-120.94 1457.44,-102.55 1453.8,-88.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1457.15,-87.55 1450.84,-79.04 1450.47,-89.63 1457.15,-87.55"/>
+<g id="a_edge101_Node000038_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M839.65,-283.46C833.19,-249.63 811.49,-136.11 802.48,-88.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="805.94,-88.41 800.62,-79.24 799.06,-89.72 805.94,-88.41"/>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node17 -->
-<g id="edge102_Node000038_Node000017" class="edge">
+<g id="edge103_Node000038_Node000017" class="edge">
 <title>Node38&#45;&gt;Node17</title>
-<g id="a_edge102_Node000038_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M761.6,-283.3C699.2,-265.54 580.52,-221.56 530.5,-134.25 479.04,-44.43 497.03,-124.36 694.93,-77.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="695.67,-81.38 704.57,-75.62 694.02,-74.57 695.67,-81.38"/>
+<g id="a_edge103_Node000038_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M792.9,-289.74C693.93,-282.54 475.84,-264.93 446.5,-247.75 382.98,-210.55 393.54,-172.48 349.5,-113.5 342.9,-104.66 335.45,-94.96 329.12,-86.81"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="331.94,-84.73 323.03,-78.99 326.41,-89.03 331.94,-84.73"/>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node18 -->
-<g id="edge104_Node000038_Node000018" class="edge">
+<g id="edge105_Node000038_Node000018" class="edge">
 <title>Node38&#45;&gt;Node18</title>
-<g id="a_edge104_Node000038_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M796.16,-283.3C791.46,-274.28 784.72,-260.44 780.5,-247.75 764.24,-198.82 761.86,-185.53 756.5,-134.25 755.54,-125.08 753.35,-122.17 756.5,-113.5 760.23,-103.23 767.43,-93.66 774.56,-85.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="776.98,-88.5 781.62,-78.97 772.05,-83.53 776.98,-88.5"/>
+<g id="a_edge105_Node000038_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M793.09,-290.72C696.38,-285.43 486.63,-271.34 464.5,-247.75 423.81,-204.36 438.13,-126.1 448.13,-88.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="451.46,-89.97 450.85,-79.39 444.73,-88.04 451.46,-89.97"/>
 </a>
 </g>
 </g>
@@ -1134,26 +1134,26 @@
 <g id="edge91_Node000038_Node000020" class="edge">
 <title>Node38&#45;&gt;Node20</title>
 <g id="a_edge91_Node000038_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M799.78,-283.35C796.35,-260.41 791.3,-202.63 820.5,-170.25 821.65,-168.98 903.58,-147.86 954.26,-134.89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="954.89,-138.34 963.71,-132.47 953.16,-131.56 954.89,-138.34"/>
+<path fill="none" stroke="#63b8ff" d="M890.06,-289.64C937.52,-284.83 1010.98,-273.59 1069.5,-247.75 1122.45,-224.37 1168.3,-171.44 1190.05,-143.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1192.58,-145.75 1195.8,-135.66 1186.99,-141.54 1192.58,-145.75"/>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node22 -->
-<g id="edge106_Node000038_Node000022" class="edge">
+<g id="edge107_Node000038_Node000022" class="edge">
 <title>Node38&#45;&gt;Node22</title>
-<g id="a_edge106_Node000038_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M816.01,-283.34C848.2,-261.79 928.3,-209.07 998.5,-170.25 1059.89,-136.3 1134.23,-101.59 1175.97,-82.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1177.3,-85.9 1184.97,-78.59 1174.41,-79.52 1177.3,-85.9"/>
+<g id="a_edge107_Node000038_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M889.73,-287.61C997.39,-274.56 1253.39,-239.23 1324.5,-191 1363.22,-164.74 1391.06,-115.76 1404.47,-88.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1407.61,-89.79 1408.68,-79.25 1401.27,-86.82 1407.61,-89.79"/>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node23 -->
-<g id="edge101_Node000038_Node000023" class="edge">
+<g id="edge102_Node000038_Node000023" class="edge">
 <title>Node38&#45;&gt;Node23</title>
-<g id="a_edge101_Node000038_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M850.09,-290.96C1091.14,-280.06 2149.26,-230.1 2206.5,-191 2236.74,-170.34 2237.69,-149.98 2234.5,-113.5 2233.79,-105.44 2232.4,-96.66 2230.97,-89"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2234.41,-88.39 2229.01,-79.28 2227.55,-89.77 2234.41,-88.39"/>
+<g id="a_edge102_Node000038_Node000023"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M890.04,-291.55C1019.36,-287.14 1382.92,-273.27 1684.5,-247.75 1739.22,-243.12 2126.03,-214.84 2175.5,-191 2214.02,-172.44 2253.71,-150.62 2232.5,-113.5 2227.3,-104.41 2206.17,-92.29 2187.36,-82.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2189.15,-79.84 2178.63,-78.6 2186.08,-86.13 2189.15,-79.84"/>
 </a>
 </g>
 </g>
@@ -1161,8 +1161,8 @@
 <g id="Node000039" class="node">
 <title>Node39</title>
 <g id="a_Node000039"><a xlink:href="imitatepass_8h.html" target="_top" xlink:title="ImitatePass, the backend that does what pass does by running gpg and git itself.">
-<polygon fill="white" stroke="#666666" points="1166.88,-247.75 1084.12,-247.75 1084.12,-227 1166.88,-227 1166.88,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1125.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">imitatepass.h</text>
+<polygon fill="white" stroke="#666666" points="1060.88,-247.75 978.12,-247.75 978.12,-227 1060.88,-227 1060.88,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1019.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">imitatepass.h</text>
 </a>
 </g>
 </g>
@@ -1170,8 +1170,8 @@
 <g id="edge65_Node000038_Node000039" class="edge">
 <title>Node38&#45;&gt;Node39</title>
 <g id="a_edge65_Node000038_Node000039"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M850.01,-284.93C909.75,-274.83 1010.88,-257.74 1072.59,-247.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1072.86,-250.82 1082.14,-245.7 1071.69,-243.92 1072.86,-250.82"/>
+<path fill="none" stroke="#63b8ff" d="M873.32,-283.34C902.22,-274.45 945.05,-261.27 976.89,-251.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="977.68,-254.9 986.21,-248.62 975.62,-248.21 977.68,-254.9"/>
 </a>
 </g>
 </g>
@@ -1179,8 +1179,8 @@
 <g id="Node000048" class="node">
 <title>Node48</title>
 <g id="a_Node000048"><a xlink:href="realpass_8h.html" target="_top" xlink:title="RealPass, the backend that hands every store operation to the pass command&#45;line tool.">
-<polygon fill="white" stroke="#666666" points="1539.62,-247.75 1473.38,-247.75 1473.38,-227 1539.62,-227 1539.62,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1506.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">realpass.h</text>
+<polygon fill="white" stroke="#666666" points="1675.62,-247.75 1609.38,-247.75 1609.38,-227 1675.62,-227 1675.62,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1642.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">realpass.h</text>
 </a>
 </g>
 </g>
@@ -1188,17 +1188,17 @@
 <g id="edge92_Node000038_Node000048" class="edge">
 <title>Node38&#45;&gt;Node48</title>
 <g id="a_edge92_Node000038_Node000048"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M850.01,-292.31C958.21,-289.97 1227.55,-281.14 1461.98,-247.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1462.22,-251.41 1471.62,-246.52 1461.22,-244.48 1462.22,-251.41"/>
+<path fill="none" stroke="#63b8ff" d="M890.1,-289.8C1034.36,-279.94 1458.67,-250.94 1597.77,-241.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1597.95,-244.93 1607.69,-240.75 1597.47,-237.94 1597.95,-244.93"/>
 </a>
 </g>
 </g>
 <!-- Node49 -->
 <g id="Node000049" class="node">
 <title>Node49</title>
-<g id="a_Node000049"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1455.12,-247.75 1343.88,-247.75 1343.88,-227 1455.12,-227 1455.12,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1399.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">settingsconstants.h</text>
+<g id="a_Node000049"><a xlink:href="settingsconstants_8h.html" target="_top" xlink:title="Names of the keys QtPass stores its settings under.">
+<polygon fill="white" stroke="#666666" points="2059.12,-247.75 1947.88,-247.75 1947.88,-227 2059.12,-227 2059.12,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2003.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">settingsconstants.h</text>
 </a>
 </g>
 </g>
@@ -1206,8 +1206,8 @@
 <g id="edge99_Node000038_Node000049" class="edge">
 <title>Node38&#45;&gt;Node49</title>
 <g id="a_edge99_Node000038_Node000049"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M849.98,-289.73C943.07,-283.04 1153.22,-267.12 1329.5,-247.75 1330.51,-247.64 1331.53,-247.52 1332.56,-247.41"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1332.72,-250.91 1342.24,-246.26 1331.9,-243.96 1332.72,-250.91"/>
+<path fill="none" stroke="#63b8ff" d="M890.04,-292.69C1043.43,-290.99 1531.35,-282.96 1933.5,-247.75 1934.35,-247.68 1935.2,-247.6 1936.06,-247.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1936.29,-251.01 1945.88,-246.51 1935.57,-244.05 1936.29,-251.01"/>
 </a>
 </g>
 </g>
@@ -1215,17 +1215,17 @@
 <g id="Node000050" class="node">
 <title>Node50</title>
 <g id="a_Node000050"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="463.12,-247.75 399.88,-247.75 399.88,-227 463.12,-227 463.12,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="431.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QSettings</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="537.12,-247.75 473.88,-247.75 473.88,-227 537.12,-227 537.12,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="505.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QSettings</text>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node50 -->
-<g id="edge103_Node000038_Node000050" class="edge">
+<g id="edge104_Node000038_Node000050" class="edge">
 <title>Node38&#45;&gt;Node50</title>
-<g id="a_edge103_Node000038_Node000050"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M753.07,-287.79C690.92,-280.65 579.56,-266.86 474.37,-247.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="475.18,-244.54 464.72,-246.19 473.93,-251.42 475.18,-244.54"/>
+<g id="a_edge104_Node000038_Node000050"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M792.9,-286.22C735.2,-277.85 636.13,-262.99 551.5,-247.75 550.48,-247.57 549.45,-247.38 548.41,-247.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="549.1,-243.76 538.62,-245.31 547.78,-250.63 549.1,-243.76"/>
 </a>
 </g>
 </g>
@@ -1233,17 +1233,17 @@
 <g id="Node000051" class="node">
 <title>Node51</title>
 <g id="a_Node000051"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="539.5,-247.75 481.5,-247.75 481.5,-227 539.5,-227 539.5,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="510.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QVariant</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="775.5,-247.75 717.5,-247.75 717.5,-227 775.5,-227 775.5,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="746.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QVariant</text>
 </a>
 </g>
 </g>
 <!-- Node38&#45;&gt;Node51 -->
-<g id="edge105_Node000038_Node000051" class="edge">
+<g id="edge106_Node000038_Node000051" class="edge">
 <title>Node38&#45;&gt;Node51</title>
-<g id="a_edge105_Node000038_Node000051"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M752.94,-284.74C702.87,-275.98 622.6,-261.6 553.5,-247.75 552.52,-247.55 551.52,-247.35 550.52,-247.15"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="551.6,-243.8 541.1,-245.17 550.17,-250.65 551.6,-243.8"/>
+<g id="a_edge106_Node000038_Node000051"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M824.52,-283.34C810.2,-275.08 789.46,-263.13 772.96,-253.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="775.06,-250.8 764.65,-248.83 771.56,-256.86 775.06,-250.8"/>
 </a>
 </g>
 </g>
@@ -1251,8 +1251,8 @@
 <g id="edge88_Node000039_Node000005" class="edge">
 <title>Node39&#45;&gt;Node5</title>
 <g id="a_edge88_Node000039_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1083.85,-235.73C938.13,-233.19 456.73,-222.48 395.5,-191 351.23,-168.24 319.58,-116.25 304.83,-87.73"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="308.12,-86.49 300.53,-79.1 301.85,-89.61 308.12,-86.49"/>
+<path fill="none" stroke="#63b8ff" d="M977.65,-235.44C876.15,-232.7 619.45,-222.75 540.5,-191 481.82,-167.4 427.35,-114.16 401.4,-86.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="404.06,-83.86 394.74,-78.81 398.87,-88.56 404.06,-83.86"/>
 </a>
 </g>
 </g>
@@ -1260,8 +1260,8 @@
 <g id="edge89_Node000039_Node000022" class="edge">
 <title>Node39&#45;&gt;Node22</title>
 <g id="a_edge89_Node000039_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1125.16,-226.62C1124.85,-204.67 1126.63,-150.47 1149.5,-113.5 1156.91,-101.52 1168.72,-91.51 1179.83,-83.97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1181.42,-87.1 1188,-78.8 1177.68,-81.18 1181.42,-87.1"/>
+<path fill="none" stroke="#63b8ff" d="M1050.46,-226.55C1076.45,-218.01 1114.36,-204.87 1146.5,-191 1216.13,-160.96 1229.37,-144.67 1298.5,-113.5 1324.06,-101.97 1353.47,-90.4 1376.16,-81.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1377.16,-85.19 1385.29,-78.4 1374.7,-78.63 1377.16,-85.19"/>
 </a>
 </g>
 </g>
@@ -1269,8 +1269,8 @@
 <g id="edge85_Node000039_Node000025" class="edge">
 <title>Node39&#45;&gt;Node25</title>
 <g id="a_edge85_Node000039_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1139.17,-226.76C1150.47,-218.3 1166.42,-205.15 1177.5,-191 1188.56,-176.86 1197.64,-158.57 1203.62,-144.81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1206.72,-146.49 1207.32,-135.91 1200.25,-143.8 1206.72,-146.49"/>
+<path fill="none" stroke="#63b8ff" d="M1061.03,-234.75C1168.15,-230.33 1462.51,-216.64 1706.5,-191 1882.01,-172.56 1926.09,-167.03 2099.5,-134.25 2102.49,-133.69 2105.58,-133.05 2108.68,-132.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2109.18,-135.86 2118.16,-130.23 2107.63,-129.03 2109.18,-135.86"/>
 </a>
 </g>
 </g>
@@ -1278,8 +1278,8 @@
 <g id="edge80_Node000039_Node000026" class="edge">
 <title>Node39&#45;&gt;Node26</title>
 <g id="a_edge80_Node000039_Node000026"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.17,-231.85C1264.23,-221.3 1503.94,-195.26 1594.29,-185.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1594.46,-188.95 1604.02,-184.39 1593.7,-181.99 1594.46,-188.95"/>
+<path fill="none" stroke="#63b8ff" d="M1060.91,-232.91C1180.79,-222.87 1526.7,-193.91 1638.32,-184.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1638.39,-188.08 1648.06,-183.75 1637.8,-181.1 1638.39,-188.08"/>
 </a>
 </g>
 </g>
@@ -1287,8 +1287,8 @@
 <g id="edge84_Node000039_Node000030" class="edge">
 <title>Node39&#45;&gt;Node30</title>
 <g id="a_edge84_Node000039_Node000030"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.15,-233.49C1340.19,-221.28 1997.24,-172.75 2081.5,-134.25 2105.79,-123.15 2127.96,-101.52 2141.8,-86.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2144.08,-88.73 2147.95,-78.87 2138.77,-84.17 2144.08,-88.73"/>
+<path fill="none" stroke="#63b8ff" d="M1061.09,-236.03C1258.57,-233.96 2095.12,-220.14 2168.5,-134.25 2186.78,-112.85 2153.7,-93.45 2124.04,-81.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2125.37,-78.04 2114.78,-77.68 2122.83,-84.56 2125.37,-78.04"/>
 </a>
 </g>
 </g>
@@ -1296,8 +1296,8 @@
 <g id="edge87_Node000039_Node000031" class="edge">
 <title>Node39&#45;&gt;Node31</title>
 <g id="a_edge87_Node000039_Node000031"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1129.39,-226.6C1140.55,-198.78 1172.5,-120.74 1182.5,-113.5 1235.94,-74.84 1406.92,-89.22 1489.13,-77.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1489.58,-80.89 1498.86,-75.77 1488.42,-73.99 1489.58,-80.89"/>
+<path fill="none" stroke="#63b8ff" d="M1019.72,-226.57C1020.55,-212.41 1024.08,-186.2 1038.5,-170.25 1067.39,-138.29 1089.77,-153.11 1128.5,-134.25 1145.63,-125.91 1188.72,-100.43 1216.74,-83.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1218.24,-86.83 1225.01,-78.69 1214.64,-80.83 1218.24,-86.83"/>
 </a>
 </g>
 </g>
@@ -1305,8 +1305,8 @@
 <g id="Node000040" class="node">
 <title>Node40</title>
 <g id="a_Node000040"><a xlink:href="gpgidsigner_8h.html" target="_top" xlink:title="GpgIdSigner, which signs a store&#39;s .gpg&#45;id and verifies an existing .gpg&#45;id.sig against the configure...">
-<polygon fill="white" stroke="#666666" points="947.12,-134.25 865.88,-134.25 865.88,-113.5 947.12,-113.5 947.12,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="906.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">gpgidsigner.h</text>
+<polygon fill="white" stroke="#666666" points="985.12,-134.25 903.88,-134.25 903.88,-113.5 985.12,-113.5 985.12,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="944.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">gpgidsigner.h</text>
 </a>
 </g>
 </g>
@@ -1314,8 +1314,8 @@
 <g id="edge66_Node000039_Node000040" class="edge">
 <title>Node39&#45;&gt;Node40</title>
 <g id="a_edge66_Node000039_Node000040"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1089.62,-226.5C1063.54,-218.63 1027.84,-206.39 998.5,-191 971.8,-176.99 944.09,-156.05 926.15,-141.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="928.83,-139.17 918.89,-135.51 924.38,-144.58 928.83,-139.17"/>
+<path fill="none" stroke="#63b8ff" d="M1013.11,-226.87C1000.82,-208.61 973.72,-168.31 957.5,-144.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="960.42,-142.28 951.94,-135.93 954.61,-146.18 960.42,-142.28"/>
 </a>
 </g>
 </g>
@@ -1323,8 +1323,8 @@
 <g id="Node000042" class="node">
 <title>Node42</title>
 <g id="a_Node000042"><a xlink:href="nativegrep_8h.html" target="_top" xlink:title="NativeGrep, the content search that decrypts every entry on a worker thread instead of running pass g...">
-<polygon fill="white" stroke="#666666" points="1441.25,-134.25 1363.75,-134.25 1363.75,-113.5 1441.25,-113.5 1441.25,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="1402.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">nativegrep.h</text>
+<polygon fill="white" stroke="#666666" points="1119.25,-134.25 1041.75,-134.25 1041.75,-113.5 1119.25,-113.5 1119.25,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1080.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">nativegrep.h</text>
 </a>
 </g>
 </g>
@@ -1332,8 +1332,8 @@
 <g id="edge71_Node000039_Node000042" class="edge">
 <title>Node39&#45;&gt;Node42</title>
 <g id="a_edge71_Node000039_Node000042"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1149.6,-226.68C1198.71,-206.91 1310.55,-161.89 1367.61,-138.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1368.89,-142.18 1376.86,-135.2 1366.27,-135.68 1368.89,-142.18"/>
+<path fill="none" stroke="#63b8ff" d="M1013.54,-226.77C1006.02,-213.31 995.24,-188.45 1005.5,-170.25 1013.18,-156.62 1026.79,-146.62 1040.32,-139.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1041.66,-142.77 1049.19,-135.32 1038.66,-136.45 1041.66,-142.77"/>
 </a>
 </g>
 </g>
@@ -1341,8 +1341,8 @@
 <g id="Node000045" class="node">
 <title>Node45</title>
 <g id="a_Node000045"><a xlink:href="simpletransaction_8h.html" target="_top" xlink:title="SimpleTransaction, the bookkeeping that lets ImitatePass report several queued processes as one finis...">
-<polygon fill="white" stroke="#666666" points="516.88,-191 404.12,-191 404.12,-170.25 516.88,-170.25 516.88,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="460.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">simpletransaction.h</text>
+<polygon fill="white" stroke="#666666" points="661.88,-191 549.12,-191 549.12,-170.25 661.88,-170.25 661.88,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="605.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">simpletransaction.h</text>
 </a>
 </g>
 </g>
@@ -1350,8 +1350,8 @@
 <g id="edge81_Node000039_Node000045" class="edge">
 <title>Node39&#45;&gt;Node45</title>
 <g id="a_edge81_Node000039_Node000045"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1083.65,-232.93C971.82,-223.72 665.29,-198.49 528.25,-187.2"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="528.86,-183.74 518.61,-186.41 528.29,-190.72 528.86,-183.74"/>
+<path fill="none" stroke="#63b8ff" d="M977.91,-230.87C906.48,-221.43 759.85,-202.04 673.42,-190.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="674.03,-187.16 663.65,-189.32 673.11,-194.1 674.03,-187.16"/>
 </a>
 </g>
 </g>
@@ -1359,8 +1359,8 @@
 <g id="Node000047" class="node">
 <title>Node47</title>
 <g id="a_Node000047"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1097.25,-191 1007.75,-191 1007.75,-170.25 1097.25,-170.25 1097.25,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="1052.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">QTemporaryDir</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1137.25,-191 1047.75,-191 1047.75,-170.25 1137.25,-170.25 1137.25,-191"/>
+<text xml:space="preserve" text-anchor="middle" x="1092.5" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">QTemporaryDir</text>
 </a>
 </g>
 </g>
@@ -1368,8 +1368,8 @@
 <g id="edge86_Node000039_Node000047" class="edge">
 <title>Node39&#45;&gt;Node47</title>
 <g id="a_edge86_Node000039_Node000047"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1112.45,-226.59C1101.86,-218.65 1086.71,-207.28 1074.28,-197.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1076.75,-195.44 1066.65,-192.24 1072.55,-201.04 1076.75,-195.44"/>
+<path fill="none" stroke="#63b8ff" d="M1032.55,-226.59C1043.14,-218.65 1058.29,-207.28 1070.72,-197.96"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1072.45,-201.04 1078.35,-192.24 1068.25,-195.44 1072.45,-201.04"/>
 </a>
 </g>
 </g>
@@ -1377,8 +1377,8 @@
 <g id="edge67_Node000040_Node000014" class="edge">
 <title>Node40&#45;&gt;Node14</title>
 <g id="a_edge67_Node000040_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M914.29,-113.2C927.01,-98.2 953.78,-69.72 983.5,-56.75 1047.89,-28.66 1258.15,-16.68 1344.73,-12.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1344.74,-16.35 1354.59,-12.43 1344.44,-9.36 1344.74,-16.35"/>
+<path fill="none" stroke="#63b8ff" d="M944.31,-113.45C944.59,-98.8 947.46,-70.78 964.5,-56.75 995.99,-30.82 1273.38,-17.05 1375.76,-12.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1375.71,-16.32 1385.56,-12.42 1375.42,-9.33 1375.71,-16.32"/>
 </a>
 </g>
 </g>
@@ -1386,8 +1386,8 @@
 <g id="edge68_Node000040_Node000019" class="edge">
 <title>Node40&#45;&gt;Node19</title>
 <g id="a_edge68_Node000040_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M946.27,-113.02C984.24,-103.62 1041.44,-89.45 1081.39,-79.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1082.09,-82.98 1090.95,-77.18 1080.41,-76.19 1082.09,-82.98"/>
+<path fill="none" stroke="#63b8ff" d="M955.94,-113.09C964.95,-105.38 977.73,-94.45 988.43,-85.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="990.68,-87.97 996.01,-78.81 986.13,-82.65 990.68,-87.97"/>
 </a>
 </g>
 </g>
@@ -1395,8 +1395,8 @@
 <g id="edge70_Node000040_Node000022" class="edge">
 <title>Node40&#45;&gt;Node22</title>
 <g id="a_edge70_Node000040_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M947.42,-115.14C950.49,-114.58 953.54,-114.02 956.5,-113.5 1048.36,-97.2 1074.75,-97.38 1169.06,-77.88"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1169.72,-81.31 1178.79,-75.84 1168.29,-74.46 1169.72,-81.31"/>
+<path fill="none" stroke="#63b8ff" d="M985.35,-118.3C1056.92,-110.26 1209.63,-92.97 1338.5,-77.5 1350.13,-76.1 1362.76,-74.54 1374.29,-73.1"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1374.38,-76.61 1383.87,-71.9 1373.51,-69.67 1374.38,-76.61"/>
 </a>
 </g>
 </g>
@@ -1404,8 +1404,8 @@
 <g id="Node000041" class="node">
 <title>Node41</title>
 <g id="a_Node000041"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="936.88,-77.5 872.12,-77.5 872.12,-56.75 936.88,-56.75 936.88,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="904.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">functional</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="917.88,-77.5 853.12,-77.5 853.12,-56.75 917.88,-56.75 917.88,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="885.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">functional</text>
 </a>
 </g>
 </g>
@@ -1413,8 +1413,8 @@
 <g id="edge69_Node000040_Node000041" class="edge">
 <title>Node40&#45;&gt;Node41</title>
 <g id="a_edge69_Node000040_Node000041"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M906.14,-113.09C905.9,-106.47 905.57,-97.47 905.27,-89.27"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="908.77,-89.21 904.91,-79.34 901.78,-89.46 908.77,-89.21"/>
+<path fill="none" stroke="#63b8ff" d="M933.95,-113.09C925.73,-105.46 914.1,-94.67 904.3,-85.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="906.78,-83.09 897.07,-78.86 902.02,-88.23 906.78,-83.09"/>
 </a>
 </g>
 </g>
@@ -1422,8 +1422,8 @@
 <g id="edge79_Node000042_Node000005" class="edge">
 <title>Node42&#45;&gt;Node5</title>
 <g id="a_edge79_Node000042_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1363.55,-120.5C1330.74,-118.52 1282.56,-115.7 1240.5,-113.5 897.04,-95.56 810.99,-94.86 467.5,-77.5 422.28,-75.21 370.4,-72.35 335.54,-70.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="336.1,-66.92 325.92,-69.86 335.71,-73.91 336.1,-66.92"/>
+<path fill="none" stroke="#63b8ff" d="M1041.58,-118.25C1026.84,-116.6 1009.91,-114.83 994.5,-113.5 744.86,-92.04 676.82,-115.4 425.76,-77.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="426.35,-74.11 415.93,-76.06 425.29,-81.03 426.35,-74.11"/>
 </a>
 </g>
 </g>
@@ -1431,8 +1431,8 @@
 <g id="edge76_Node000042_Node000014" class="edge">
 <title>Node42&#45;&gt;Node14</title>
 <g id="a_edge76_Node000042_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1400.79,-113.37C1397.59,-95.52 1390.61,-56.61 1386.26,-32.34"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1389.74,-31.89 1384.53,-22.66 1382.85,-33.13 1389.74,-31.89"/>
+<path fill="none" stroke="#63b8ff" d="M1100.26,-113.15C1118.56,-104.08 1146.48,-90.11 1170.5,-77.5 1187.54,-68.56 1190.48,-63.51 1208.5,-56.75 1265,-35.56 1334.16,-22.8 1375.97,-16.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1376.38,-19.91 1385.76,-14.98 1375.36,-12.98 1376.38,-19.91"/>
 </a>
 </g>
 </g>
@@ -1440,8 +1440,8 @@
 <g id="edge77_Node000042_Node000019" class="edge">
 <title>Node42&#45;&gt;Node19</title>
 <g id="a_edge77_Node000042_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1363.63,-115.44C1319.94,-107.03 1246.58,-92.79 1173.76,-77.94"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1174.54,-74.52 1164.04,-75.95 1173.13,-81.38 1174.54,-74.52"/>
+<path fill="none" stroke="#63b8ff" d="M1067.63,-113.09C1057.29,-105.22 1042.53,-94 1030.35,-84.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1032.54,-82.01 1022.47,-78.74 1028.31,-87.58 1032.54,-82.01"/>
 </a>
 </g>
 </g>
@@ -1449,8 +1449,8 @@
 <g id="edge75_Node000042_Node000024" class="edge">
 <title>Node42&#45;&gt;Node24</title>
 <g id="a_edge75_Node000042_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1441.45,-118.58C1456.19,-116.97 1473.12,-115.13 1488.5,-113.5 1639.93,-97.44 1680.75,-95.92 1834.41,-77.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1834.65,-81.34 1844.17,-76.69 1833.83,-74.38 1834.65,-81.34"/>
+<path fill="none" stroke="#63b8ff" d="M1119.42,-118.23C1134.15,-116.57 1151.09,-114.8 1166.5,-113.5 1429.06,-91.33 1498.7,-102.92 1763.56,-77.72"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1763.57,-81.24 1773.19,-76.8 1762.9,-74.27 1763.57,-81.24"/>
 </a>
 </g>
 </g>
@@ -1458,8 +1458,8 @@
 <g id="edge73_Node000042_Node000028" class="edge">
 <title>Node42&#45;&gt;Node28</title>
 <g id="a_edge73_Node000042_Node000028"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1441.39,-117.53C1517.57,-107.05 1685.68,-83.92 1761.75,-73.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1761.79,-76.98 1771.22,-72.15 1760.83,-70.05 1761.79,-76.98"/>
+<path fill="none" stroke="#63b8ff" d="M1119.45,-118.59C1134.19,-116.98 1151.12,-115.14 1166.5,-113.5 1312.34,-97.94 1485.76,-80.03 1562.11,-72.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1562.41,-75.66 1572,-71.15 1561.69,-68.7 1562.41,-75.66"/>
 </a>
 </g>
 </g>
@@ -1467,8 +1467,8 @@
 <g id="edge78_Node000042_Node000031" class="edge">
 <title>Node42&#45;&gt;Node31</title>
 <g id="a_edge78_Node000042_Node000031"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1424.49,-113.09C1443.64,-104.56 1471.66,-92.09 1493.33,-82.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1494.61,-85.71 1502.32,-78.44 1491.76,-79.31 1494.61,-85.71"/>
+<path fill="none" stroke="#63b8ff" d="M1109.46,-113.09C1136.66,-103.9 1177.43,-90.12 1206.66,-80.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1207.46,-83.66 1215.81,-77.14 1205.22,-77.03 1207.46,-83.66"/>
 </a>
 </g>
 </g>
@@ -1476,8 +1476,8 @@
 <g id="Node000043" class="node">
 <title>Node43</title>
 <g id="a_Node000043"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1294.88,-77.5 1254.12,-77.5 1254.12,-56.75 1294.88,-56.75 1294.88,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1274.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QList</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1101.88,-77.5 1061.12,-77.5 1061.12,-56.75 1101.88,-56.75 1101.88,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1081.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QList</text>
 </a>
 </g>
 </g>
@@ -1485,8 +1485,8 @@
 <g id="edge72_Node000042_Node000043" class="edge">
 <title>Node42&#45;&gt;Node43</title>
 <g id="a_edge72_Node000042_Node000043"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1379.62,-113.09C1358.98,-104.26 1328.44,-91.2 1305.59,-81.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1307.03,-78.23 1296.46,-77.52 1304.28,-84.67 1307.03,-78.23"/>
+<path fill="none" stroke="#63b8ff" d="M1080.68,-113.09C1080.8,-106.47 1080.96,-97.47 1081.11,-89.27"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1084.61,-89.4 1081.3,-79.34 1077.61,-89.28 1084.61,-89.4"/>
 </a>
 </g>
 </g>
@@ -1494,8 +1494,8 @@
 <g id="Node000044" class="node">
 <title>Node44</title>
 <g id="a_Node000044"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="1354.25,-77.5 1312.75,-77.5 1312.75,-56.75 1354.25,-56.75 1354.25,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="1333.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QPair</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="1161.25,-77.5 1119.75,-77.5 1119.75,-56.75 1161.25,-56.75 1161.25,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="1140.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">QPair</text>
 </a>
 </g>
 </g>
@@ -1503,8 +1503,8 @@
 <g id="edge74_Node000042_Node000044" class="edge">
 <title>Node42&#45;&gt;Node44</title>
 <g id="a_edge74_Node000042_Node000044"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1390.16,-113.09C1380.25,-105.22 1366.11,-94 1354.44,-84.74"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1356.92,-82.24 1346.91,-78.77 1352.57,-87.73 1356.92,-82.24"/>
+<path fill="none" stroke="#63b8ff" d="M1091.23,-113.09C1099.59,-105.46 1111.41,-94.67 1121.38,-85.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1123.72,-88.17 1128.75,-78.85 1119,-83 1123.72,-88.17"/>
 </a>
 </g>
 </g>
@@ -1512,8 +1512,8 @@
 <g id="edge82_Node000045_Node000011" class="edge">
 <title>Node45&#45;&gt;Node11</title>
 <g id="a_edge82_Node000045_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M449.82,-170C436.66,-156.93 417.36,-132.99 428.5,-113.5 436.74,-99.08 451.55,-88.79 465.99,-81.69"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="467.26,-84.96 474.96,-77.69 464.4,-78.57 467.26,-84.96"/>
+<path fill="none" stroke="#63b8ff" d="M584.32,-169.87C569.89,-162.17 551.48,-150.08 540.5,-134.25 531.29,-120.98 527.07,-103.1 525.14,-89.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="528.63,-89.05 524.08,-79.48 521.67,-89.79 528.63,-89.05"/>
 </a>
 </g>
 </g>
@@ -1521,8 +1521,8 @@
 <g id="Node000046" class="node">
 <title>Node46</title>
 <g id="a_Node000046"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="483.5,-134.25 437.5,-134.25 437.5,-113.5 483.5,-113.5 483.5,-134.25"/>
-<text xml:space="preserve" text-anchor="middle" x="460.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">queue</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="595.5,-134.25 549.5,-134.25 549.5,-113.5 595.5,-113.5 595.5,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="572.5" y="-120.75" font-family="Helvetica,sans-Serif" font-size="10.00">queue</text>
 </a>
 </g>
 </g>
@@ -1530,8 +1530,8 @@
 <g id="edge83_Node000045_Node000046" class="edge">
 <title>Node45&#45;&gt;Node46</title>
 <g id="a_edge83_Node000045_Node000046"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M460.5,-169.84C460.5,-163.22 460.5,-154.22 460.5,-146.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="464,-146.09 460.5,-136.09 457,-146.09 464,-146.09"/>
+<path fill="none" stroke="#63b8ff" d="M599.6,-169.84C595.33,-162.75 589.42,-152.94 584.2,-144.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="587.29,-142.63 579.13,-135.87 581.29,-146.25 587.29,-142.63"/>
 </a>
 </g>
 </g>
@@ -1539,8 +1539,8 @@
 <g id="edge96_Node000048_Node000022" class="edge">
 <title>Node48&#45;&gt;Node22</title>
 <g id="a_edge96_Node000048_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1486.25,-226.51C1450.47,-208.92 1373.94,-170.55 1311.5,-134.25 1283.84,-118.17 1253.09,-98.13 1232.45,-84.35"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1234.43,-81.47 1224.17,-78.8 1230.53,-87.28 1234.43,-81.47"/>
+<path fill="none" stroke="#63b8ff" d="M1608.96,-232.5C1556.98,-224.5 1458.4,-200.9 1414.5,-134.25 1405.71,-120.9 1406.18,-102.51 1408.45,-88.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1411.8,-89.57 1410.4,-79.07 1404.95,-88.15 1411.8,-89.57"/>
 </a>
 </g>
 </g>
@@ -1548,8 +1548,8 @@
 <g id="edge95_Node000048_Node000023" class="edge">
 <title>Node48&#45;&gt;Node23</title>
 <g id="a_edge95_Node000048_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1539.84,-236.26C1669.02,-235.55 2131.94,-230.24 2183.5,-191 2215.32,-166.79 2223.69,-117.36 2225.83,-89.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2229.32,-89.5 2226.36,-79.33 2222.33,-89.13 2229.32,-89.5"/>
+<path fill="none" stroke="#63b8ff" d="M1675.97,-235.5C1772.61,-232.64 2050.58,-221.86 2135.5,-191 2177.16,-175.86 2196.93,-173.51 2217.5,-134.25 2228.05,-114.13 2206.98,-95.67 2186.6,-83.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2188.54,-80.48 2178.11,-78.63 2185.12,-86.58 2188.54,-80.48"/>
 </a>
 </g>
 </g>
@@ -1557,8 +1557,8 @@
 <g id="edge98_Node000048_Node000025" class="edge">
 <title>Node48&#45;&gt;Node25</title>
 <g id="a_edge98_Node000048_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1473.21,-228.22C1431.86,-217.93 1363.79,-200.45 1339.5,-191 1302.79,-176.72 1262.8,-154.98 1237.46,-140.37"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1239.26,-137.36 1228.86,-135.34 1235.73,-143.41 1239.26,-137.36"/>
+<path fill="none" stroke="#63b8ff" d="M1675.83,-233.29C1731.74,-227.67 1847.71,-214.19 1943.5,-191 2003.38,-176.5 2071.03,-151.74 2109.14,-136.98"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2110.08,-140.37 2118.12,-133.47 2107.53,-133.85 2110.08,-140.37"/>
 </a>
 </g>
 </g>
@@ -1566,8 +1566,8 @@
 <g id="edge94_Node000048_Node000026" class="edge">
 <title>Node48&#45;&gt;Node26</title>
 <g id="a_edge94_Node000048_Node000026"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1528.49,-226.59C1547.64,-218.06 1575.66,-205.59 1597.33,-195.94"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1598.61,-199.21 1606.32,-191.94 1595.76,-192.81 1598.61,-199.21"/>
+<path fill="none" stroke="#63b8ff" d="M1648.04,-226.59C1652.01,-219.58 1657.49,-209.91 1662.34,-201.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1665.38,-203.07 1667.26,-192.65 1659.29,-199.62 1665.38,-203.07"/>
 </a>
 </g>
 </g>
@@ -1575,8 +1575,8 @@
 <g id="edge97_Node000048_Node000030" class="edge">
 <title>Node48&#45;&gt;Node30</title>
 <g id="a_edge97_Node000048_Node000030"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1540.1,-235.31C1671.19,-231.01 2142.02,-214.01 2163.5,-191 2189.28,-163.38 2176.11,-115.29 2165.49,-88.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2168.76,-86.93 2161.67,-79.06 2162.3,-89.64 2168.76,-86.93"/>
+<path fill="none" stroke="#63b8ff" d="M1675.97,-235.84C1786.6,-233.28 2137.13,-218.54 2201.5,-134.25 2207.1,-126.92 2206.7,-121.12 2201.5,-113.5 2192.39,-100.16 2154.4,-86.93 2124.35,-78.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2125.32,-74.87 2114.75,-75.54 2123.43,-81.61 2125.32,-74.87"/>
 </a>
 </g>
 </g>
@@ -1584,17 +1584,26 @@
 <g id="edge93_Node000048_Node000042" class="edge">
 <title>Node48&#45;&gt;Node42</title>
 <g id="a_edge93_Node000048_Node000042"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1497.63,-226.87C1480.3,-208.28 1441.66,-166.86 1419.33,-142.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1422.05,-140.71 1412.67,-135.78 1416.93,-145.48 1422.05,-140.71"/>
+<path fill="none" stroke="#63b8ff" d="M1609,-230.63C1562.97,-222.59 1477.66,-207.13 1405.5,-191 1369.23,-182.89 1360.79,-178.26 1324.5,-170.25 1257.89,-155.54 1180.36,-141.67 1130.88,-133.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1131.48,-129.78 1121.03,-131.56 1130.31,-136.68 1131.48,-129.78"/>
+</a>
+</g>
+</g>
+<!-- Node49&#45;&gt;Node14 -->
+<g id="edge100_Node000049_Node000014" class="edge">
+<title>Node49&#45;&gt;Node14</title>
+<g id="a_edge100_Node000049_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M2059.41,-228.48C2148.9,-215.8 2314.46,-192.21 2315.5,-191 2338.04,-164.95 2334.24,-142.4 2315.5,-113.5 2281.86,-61.63 2248.56,-71.41 2188.5,-56.75 2046.15,-22.01 1586.51,-13.55 1451.27,-11.79"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1451.48,-8.29 1441.44,-11.67 1451.4,-15.29 1451.48,-8.29"/>
 </a>
 </g>
 </g>
 <!-- Node53&#45;&gt;Node14 -->
-<g id="edge109_Node000053_Node000014" class="edge">
+<g id="edge110_Node000053_Node000014" class="edge">
 <title>Node53&#45;&gt;Node14</title>
-<g id="a_edge109_Node000053_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M2379.32,-169.93C2363.16,-145.54 2316.89,-81.85 2259.5,-56.75 2181.9,-22.81 1578.25,-13.6 1420.25,-11.76"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1420.37,-8.27 1410.34,-11.65 1420.3,-15.27 1420.37,-8.27"/>
+<g id="a_edge110_Node000053_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M2421.38,-170.07C2415.48,-146.04 2396.39,-83.08 2353.5,-56.75 2275.65,-8.95 1616.37,-10.04 1451,-11.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1451.02,-7.58 1441.05,-11.14 1451.07,-14.58 1451.02,-7.58"/>
 </a>
 </g>
 </g>
@@ -1602,17 +1611,17 @@
 <g id="Node000059" class="node">
 <title>Node59</title>
 <g id="a_Node000059"><a xlink:title=" ">
-<polygon fill="#e0e0e0" stroke="#999999" points="2324.5,-247.75 2218.5,-247.75 2218.5,-227 2324.5,-227 2324.5,-247.75"/>
-<text xml:space="preserve" text-anchor="middle" x="2271.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QLoggingCategory</text>
+<polygon fill="#e0e0e0" stroke="#999999" points="2398.5,-247.75 2292.5,-247.75 2292.5,-227 2398.5,-227 2398.5,-247.75"/>
+<text xml:space="preserve" text-anchor="middle" x="2345.5" y="-234.25" font-family="Helvetica,sans-Serif" font-size="10.00">QLoggingCategory</text>
 </a>
 </g>
 </g>
 <!-- Node58&#45;&gt;Node59 -->
-<g id="edge115_Node000058_Node000059" class="edge">
+<g id="edge116_Node000058_Node000059" class="edge">
 <title>Node58&#45;&gt;Node59</title>
-<g id="a_edge115_Node000058_Node000059"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M2271.5,-283.34C2271.5,-276.72 2271.5,-267.72 2271.5,-259.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="2275,-259.59 2271.5,-249.59 2268,-259.59 2275,-259.59"/>
+<g id="a_edge116_Node000058_Node000059"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M2345.5,-283.34C2345.5,-276.72 2345.5,-267.72 2345.5,-259.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="2349,-259.59 2345.5,-249.59 2342,-259.59 2349,-259.59"/>
 </a>
 </g>
 </g>

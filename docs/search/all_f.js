@@ -84,10 +84,11 @@ var searchData=
   ['otpconfigof_81',['otpConfigOf',['../filecontent_8cpp.html#a0d86769788e23564914f8cff635df3da',1,'filecontent.cpp']]],
   ['otpfromfiletoclipboard_82',['otpFromFileToClipboard',['../class_main_window.html#ab7a805923a61f2441932d8d358fb040e',1,'MainWindow']]],
   ['otplineedit_83',['otpLineEdit',['../class_password_dialog.html#a546ab45626d21a2ecbe7646605857a11',1,'PasswordDialog']]],
-  ['otpuri_84',['otpUri',['../class_file_content.html#a6bf8570034e51a7d4bcee4bac22378b2',1,'FileContent']]],
-  ['output_85',['output',['../struct_imitate_pass_1_1_pending_insert.html#af5e2d28da0146d7d6a2fd8ed1bf78683',1,'ImitatePass::PendingInsert']]],
-  ['outputready_86',['outputReady',['../class_qt_pass.html#a83ed57a1825df0802c51314eccb963c6',1,'QtPass']]],
-  ['overridestatus_87',['OverrideStatus',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2',1,'SshAuthSock']]],
-  ['overridestatus_88',['overrideStatus',['../class_ssh_auth_sock.html#a5d4accd5e9b9f2461de8d3565fa336d8',1,'SshAuthSock']]],
-  ['overwrite_89',['overwrite',['../struct_imitate_pass_1_1_pending_insert.html#aabc2c7d1804c96e544e2c10d7d38856d',1,'ImitatePass::PendingInsert']]]
+  ['otpmigratedtonative_84',['otpMigratedToNative',['../class_settings_constants.html#af6b2894dddd2d3e3e2bcc3a7c54d6393',1,'SettingsConstants']]],
+  ['otpuri_85',['otpUri',['../class_file_content.html#a6bf8570034e51a7d4bcee4bac22378b2',1,'FileContent']]],
+  ['output_86',['output',['../struct_imitate_pass_1_1_pending_insert.html#af5e2d28da0146d7d6a2fd8ed1bf78683',1,'ImitatePass::PendingInsert']]],
+  ['outputready_87',['outputReady',['../class_qt_pass.html#a83ed57a1825df0802c51314eccb963c6',1,'QtPass']]],
+  ['overridestatus_88',['OverrideStatus',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2',1,'SshAuthSock']]],
+  ['overridestatus_89',['overrideStatus',['../class_ssh_auth_sock.html#a5d4accd5e9b9f2461de8d3565fa336d8',1,'SshAuthSock']]],
+  ['overwrite_90',['overwrite',['../struct_imitate_pass_1_1_pending_insert.html#aabc2c7d1804c96e544e2c10d7d38856d',1,'ImitatePass::PendingInsert']]]
 ];

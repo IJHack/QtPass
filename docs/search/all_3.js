@@ -41,7 +41,7 @@ var searchData=
   ['clipboardmanager_2ecpp_38',['clipboardmanager.cpp',['../clipboardmanager_8cpp.html',1,'']]],
   ['clipboardmanager_2eh_39',['clipboardmanager.h',['../clipboardmanager_8h.html',1,'']]],
   ['clipboardtype_40',['ClipBoardType',['../namespace_enums.html#a9c199ed74f3f57c2947f79c6ddce0cd4',1,'Enums']]],
-  ['clipboardtype_41',['clipBoardType',['../struct_app_settings.html#aa601ce5267fa1142a0a5691d5c722c35',1,'AppSettings']]],
+  ['clipboardtype_41',['clipBoardType',['../struct_app_settings.html#aa601ce5267fa1142a0a5691d5c722c35',1,'AppSettings::clipBoardType'],['../class_settings_constants.html#a59fa0305ecba68c982f12115713de9d5',1,'SettingsConstants::clipBoardType']]],
   ['closeevent_42',['closeEvent',['../class_main_window.html#a05fb9d72c044aa3bb7d187b994704e2f',1,'MainWindow']]],
   ['closeqrcode_43',['closeQRCode',['../class_qt_pass.html#aaea72043a726c32e580650d090faba1f',1,'QtPass']]],
   ['code_44',['code',['../class_otp_code_widget.html#a94487d5f3e33884162e3d43eaf22d9c2',1,'OtpCodeWidget']]],
