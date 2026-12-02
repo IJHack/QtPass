@@ -1,0 +1,125 @@
+---
+name: Coverity Scan
+
+# A second static analyser next to CodeQL, clang-tidy and clazy (#2443).
+# Coverity Scan analyses on its own servers: this job records one build with
+# cov-build and uploads the result. The findings are on
+# https://scan.coverity.com, not in GitHub.
+#
+# The free plan allows 28 builds a week for a project of this size, so the
+# upload runs weekly and by hand, never per push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+  # A change to this file records a build to prove that the job works. It
+  # uploads nothing.
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/coverity.yml"
+
+permissions: {}
+
+concurrency:
+  group: coverity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverity:
+    name: Coverity Scan
+    # The token is a repository secret: a fork and Dependabot do not get it.
+    if: >-
+      github.repository == 'IJHack/QtPass' &&
+      (github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    # Debian 13, as the static analysis job: Qt 6.8 and librnp from the
+    # distribution, and GCC 14.
+    container: debian:trixie
+    defaults:
+      run:
+        shell: bash
+    env:
+      COVERITY_PROJECT: IJHack/qtpass
+    steps:
+      # pkgconf: qmake finds librnp through pkg-config, which nothing here
+      # pulls in without the recommended packages.
+      - name: Install the tools
+        run: |
+          echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' >/etc/apt/apt.conf.d/80-retries
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git \
+            curl make g++ pkgconf qmake6 qt6-base-dev qt6-base-dev-tools \
+            qt6-svg-dev qt6-l10n-tools librnp-dev
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Coverity gives its build tool only to a project's token, and has no
+      # fixed version to pin: the download is the current release. It is
+      # unpacked outside the workspace.
+      - name: Download the Coverity build tool
+        env:
+          TOKEN: ${{ secrets.COVERITY_SCAN_TOKEN }}
+        run: |
+          test -n "$TOKEN" || { echo "::error::COVERITY_SCAN_TOKEN is not set."; exit 1; }
+          mkdir "$RUNNER_TEMP/coverity"
+          # On a refusal the answer is a short text with the reason: show it.
+          curl -sSL --retry 5 --fail-with-body \
+            --data-urlencode "token=$TOKEN" \
+            --data-urlencode "project=$COVERITY_PROJECT" \
+            -o "$RUNNER_TEMP/coverity.tgz" \
+            https://scan.coverity.com/download/linux64 ||
+            { head -c 500 "$RUNNER_TEMP/coverity.tgz"; exit 1; }
+          tar -xzf "$RUNNER_TEMP/coverity.tgz" --strip-components 1 \
+            -C "$RUNNER_TEMP/coverity"
+          rm "$RUNNER_TEMP/coverity.tgz"
+          "$RUNNER_TEMP/coverity/bin/cov-build" --ident
+
+      # The library and the application, not the tests. Out of the source
+      # tree, as the other jobs build.
+      - name: Build under cov-build
+        run: |
+          mkdir build
+          cd build
+          qmake6 -r CONFIG+=rnp ../qtpass.pro
+          "$RUNNER_TEMP/coverity/bin/cov-build" --dir cov-int \
+            make -j"$(nproc)" sub-src sub-main
+
+      # cov-build exits with 0 also when it does not know the compiler and
+      # recorded nothing. Coverity refuses a build with less than 85 % of the
+      # units, so ask for the same here.
+      - name: Check what was recorded
+        working-directory: build
+        run: |
+          summary=$(grep -E 'compilation units \([0-9]+%\)' cov-int/build-log.txt | tail -n 1)
+          echo "${summary:-cov-build recorded no compilation units.}"
+          percent=$(sed -E 's/.*\(([0-9]+)%\).*/\1/' <<<"$summary")
+          if [[ ! $percent =~ ^[0-9]+$ ]] || ((percent < 85)); then
+            echo "::error::cov-build recorded too little; see cov-int/build-log.txt."
+            tail -n 40 cov-int/build-log.txt
+            exit 1
+          fi
+
+      - name: Upload to Coverity Scan
+        if: github.event_name != 'pull_request'
+        working-directory: build
+        env:
+          TOKEN: ${{ secrets.COVERITY_SCAN_TOKEN }}
+          EMAIL: ${{ secrets.COVERITY_SCAN_EMAIL }}
+        run: |
+          test -n "$EMAIL" || { echo "::error::COVERITY_SCAN_EMAIL is not set."; exit 1; }
+          tar -czf cov-int.tgz cov-int
+          curl -sS --retry 3 --fail-with-body \
+            --form-string "token=$TOKEN" \
+            --form-string "email=$EMAIL" \
+            --form "file=@cov-int.tgz" \
+            --form-string "version=$GITHUB_SHA" \
+            --form-string "description=GitHub Actions, $GITHUB_REF_NAME" \
+            "https://scan.coverity.com/builds?project=$COVERITY_PROJECT"
