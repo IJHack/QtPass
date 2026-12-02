@@ -89,7 +89,7 @@ auto UsersDialog::loadGpgKeys() -> bool {
 
   markSecretKeys(users);
 
-  m_userList = users;
+  m_userList = std::move(users);
   return true;
 }
 

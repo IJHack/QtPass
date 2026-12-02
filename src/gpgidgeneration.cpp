@@ -23,6 +23,7 @@
 #include <QStringDecoder>
 #include <QUuid>
 #include <algorithm>
+#include <utility>
 
 const QByteArray GpgIdGeneration::kGenerationPrefix =
     QByteArrayLiteral("# QtPass-GpgId-Generation: ");
@@ -591,8 +592,8 @@ auto GpgIdGeneration::parse(const QByteArray &contents, QString *error)
   }
   Header header;
   header.generation = generation.value_or(0);
-  header.folder = folder;
-  header.store = store;
+  header.folder = std::move(folder);
+  header.store = std::move(store);
   return header;
 }
 
@@ -639,7 +640,7 @@ auto GpgIdGeneration::key(const QString &gpgIdFile) -> QString {
     }
     QString dir = QDir(existing).canonicalPath();
     if (dir.isEmpty()) {
-      dir = existing;
+      dir = std::move(existing);
     }
     canonical = QDir::cleanPath(dir + QLatin1Char('/') + rest);
   }

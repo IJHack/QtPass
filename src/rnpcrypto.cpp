@@ -22,6 +22,7 @@
 #include <optional>
 #include <rnp/rnp.h>
 #include <rnp/rnp_err.h>
+#include <utility>
 
 namespace {
 
@@ -478,7 +479,7 @@ auto locateKey(rnp_ffi_t ffi, const QString &recipient, QString *why,
   if (hex.match(fingerprint).hasMatch() &&
       (fingerprint.size() == 40 || fingerprint.size() == 64)) {
     type = "fingerprint";
-    lookup = fingerprint;
+    lookup = std::move(fingerprint);
   } else if (isHexId && keyId.size() == 16) {
     type = "keyid";
     lookup = keyId;
