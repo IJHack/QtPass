@@ -72,6 +72,8 @@ jobs:
       # between runner images that hold the same compiler.
       CCACHE_MAXSIZE: 400M
       CCACHE_COMPILERCHECK: content
+      # The same cap for sccache on Windows; its default is 10 GiB.
+      SCCACHE_CACHE_SIZE: 400M
     strategy:
       fail-fast: false
       matrix:
