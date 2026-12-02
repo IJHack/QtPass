@@ -203,7 +203,8 @@ jobs:
         if: runner.os == 'macOS' && steps.need_build.outputs.run_build == 'true'
         # pass-otp only serves the legacy passthrough test; see the Linux step.
         run: |
-          brew install pass pass-otp ccache
+          # make: Apple's is GNU make 3.81, which has no -O for make check.
+          brew install pass pass-otp ccache make
           echo "CCACHE_DIR=$RUNNER_TEMP/ccache" >> "$GITHUB_ENV"
 
       # Most changes touch a few files, and the build compiled all of them.
@@ -260,12 +261,11 @@ jobs:
           QT_FORCE_STDERR_LOGGING: ${{ runner.os == 'Windows' && '1' || '' }}
         # Two loggers: the plain report on the console, as before, and a JUnit
         # file per suite for the upload below.
-        # On Linux the suites run next to each other, one per core: each has
-        # its own settings file, GNUPGHOME and store folder. -O keeps the
-        # report of one suite together in the log. macOS stays one at a time
-        # (tst_mainwindow has failed on a loaded runner there), and nmake
-        # cannot do it.
-        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'Linux' && 'make -j"$(nproc)" -O' || 'make' }} check TESTARGS="--platform offscreen -o -,txt -o qtpass.junit.xml,junitxml"
+        # On Linux and macOS the suites run next to each other, one per core:
+        # each has its own settings file, GNUPGHOME and store folder. -O keeps
+        # the report of one suite together in the log. On macOS that takes
+        # Homebrew's gmake. nmake cannot do it.
+        run: ${{ runner.os == 'Windows' && 'nmake' || runner.os == 'macOS' && 'gmake -j"$(sysctl -n hw.ncpu)" -O' || 'make -j"$(nproc)" -O' }} check TESTARGS="--platform offscreen -o -,txt -o qtpass.junit.xml,junitxml"
 
       # The upload below installs Codecov's test-results-parser with pip.
       # "Install Qt" leaves a Python 3.15 first in PATH, which has no wheel
