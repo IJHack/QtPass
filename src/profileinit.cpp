@@ -22,6 +22,7 @@
 #include <QSet>
 #include <algorithm>
 #include <optional>
+#include <utility>
 
 namespace {
 /// @p env with the configured GPG home applied as Pass::init() applies it:
@@ -333,13 +334,13 @@ auto ProfileInit::writeGpgId(const QString &gpgIdFile,
     const std::optional<QString> store = GpgIdGeneration::storeIdFor(
         QFileInfo(gpgIdFile).absolutePath(), std::nullopt, &why);
     if (!store) {
-      *note = why;
+      *note = std::move(why);
       return false;
     }
     const std::optional<qint64> generation =
         GpgIdGeneration::reserveNext(gpgIdFile, std::nullopt, &why);
     if (!generation) {
-      *note = why;
+      *note = std::move(why);
       return false;
     }
     contents = GpgIdGeneration::withHeader(*generation, QStringLiteral("."),
@@ -347,7 +348,7 @@ auto ProfileInit::writeGpgId(const QString &gpgIdFile,
   }
   QString why;
   if (!Util::writeFileReplacing(gpgIdFile, contents, true, &why)) {
-    *note = why;
+    *note = std::move(why);
     return false;
   }
   if (written != nullptr) {

@@ -1998,7 +1998,7 @@ auto ImitatePass::readerChangeOf(const QString &fileName,
         return who.primaries.contains(id.toUpper());
       });
   if (!readersKnown) {
-    change.losing = removed;
+    change.losing = std::move(removed);
   } else {
     change.losing = readers;
     change.losing.intersect(removed);

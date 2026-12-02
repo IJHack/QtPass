@@ -878,7 +878,7 @@ void Pass::finished(int id, int exitCode, const QString &out,
       reported = m_insertedEntries.dequeue();
     }
   }
-  m_reportedInsert = reported;
+  m_reportedInsert = std::move(reported);
   const auto reportedOut = qScopeGuard([this] { m_reportedInsert.clear(); });
 
   if (exitCode != 0) {
@@ -1569,7 +1569,7 @@ auto Pass::verifySignedList(const GpgIdSigner &signer, const QString &gpgIdFile,
   if (GpgIdGeneration::accept(gpgIdFile, *contents, m_settings.passStore,
                               &reason) != GpgIdGeneration::Verdict::Accepted) {
     if (why != nullptr) {
-      *why = reason;
+      *why = std::move(reason);
     }
     return false;
   }
@@ -1626,7 +1626,7 @@ auto Pass::skippedGpgId(const QString &forFile, const QString &passStore,
       }
     }
     if (recordError != nullptr && !why.isEmpty()) {
-      *recordError = why;
+      *recordError = std::move(why);
     }
     return skipped;
   };
