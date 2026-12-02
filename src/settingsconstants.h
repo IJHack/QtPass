@@ -121,8 +121,9 @@ public:
   /** @brief Root folder of the password store. Path as text. */
   static const QString passStore;
   /**
-   * @brief Key that signs and checks the `.gpg-id` files, as pass does with
-   * PASSWORD_STORE_SIGNING_KEY. Text, empty for none.
+   * @brief Keys that sign and check the `.gpg-id` files, separated by
+   * spaces. Text. Empty means the exported PASSWORD_STORE_SIGNING_KEY, and
+   * no signing when that is empty too.
    */
   static const QString passSigningKey;
   /** @brief Path of the `pass` program. Text. */
