@@ -1369,8 +1369,80 @@ auto Util::replaceFile(const QString &from, const QString &to, bool replace)
 #endif
 }
 
-auto Util::openRegularFile(const QString &path, QFile &file) -> bool {
+namespace {
 #ifdef Q_OS_WIN
+/**
+ * @brief The attributes of an open handle when it is a file on disk.
+ * @param handle The open handle.
+ * @return The attributes; nothing for a directory, a device, anything that
+ *         is not a disk file, or when they cannot be read.
+ */
+auto diskFileAttributes(HANDLE handle) -> std::optional<DWORD> {
+  BY_HANDLE_FILE_INFORMATION info{};
+  if (!GetFileInformationByHandle(handle, &info) ||
+      (info.dwFileAttributes &
+       (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) != 0 ||
+      GetFileType(handle) != FILE_TYPE_DISK) {
+    return std::nullopt;
+  }
+  return info.dwFileAttributes;
+}
+
+/**
+ * @brief Open the file behind a reparse point that names no other file.
+ *
+ * A link, a junction or anything else that names another file is
+ * refused. Any other reparse point (the placeholder of a cloud
+ * provider such as OneDrive, whose content is not on disk yet) is
+ * opened once more through it, so its filter fetches the content, and
+ * only when that open reaches the very same file.
+ * @param handle The reparse point itself, open; left open.
+ * @param native Its native path.
+ * @return A handle on the file reached through it; INVALID_HANDLE_VALUE
+ *         when refused.
+ */
+auto openThroughReparsePoint(HANDLE handle, const std::wstring &native)
+    -> HANDLE {
+  FILE_ATTRIBUTE_TAG_INFO tag{};
+  if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &tag,
+                                    sizeof(tag)) ||
+      IsReparseTagNameSurrogate(tag.ReparseTag)) {
+    return INVALID_HANDLE_VALUE;
+  }
+  HANDLE through =
+      CreateFileW(native.c_str(), GENERIC_READ,
+                  FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                  nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (through == INVALID_HANDLE_VALUE) {
+    return INVALID_HANDLE_VALUE;
+  }
+  // The 128-bit file ID: the 64-bit index in BY_HANDLE_FILE_INFORMATION
+  // is not unique on ReFS.
+  FILE_ID_INFO firstId{};
+  FILE_ID_INFO throughId{};
+  const bool same =
+      GetFileInformationByHandleEx(handle, FileIdInfo, &firstId,
+                                   sizeof(firstId)) &&
+      GetFileInformationByHandleEx(through, FileIdInfo, &throughId,
+                                   sizeof(throughId)) &&
+      firstId.VolumeSerialNumber == throughId.VolumeSerialNumber &&
+      std::memcmp(&firstId.FileId, &throughId.FileId, sizeof(firstId.FileId)) ==
+          0 &&
+      diskFileAttributes(through).has_value();
+  if (!same) {
+    CloseHandle(through);
+    return INVALID_HANDLE_VALUE;
+  }
+  return through;
+}
+
+/**
+ * @brief Util::openRegularFile() for Windows.
+ * @param path The file, as the caller names it.
+ * @param file Receives the open file on success; untouched otherwise.
+ * @return Whether @p file is open on a regular file.
+ */
+auto openRegularFileNative(const QString &path, QFile &file) -> bool {
   // FILE_FLAG_OPEN_REPARSE_POINT opens a symbolic link or junction itself
   // rather than its target, so the handle's attributes say what the name
   // was at the moment of the open.
@@ -1384,54 +1456,15 @@ auto Util::openRegularFile(const QString &path, QFile &file) -> bool {
   if (handle == INVALID_HANDLE_VALUE) {
     return false;
   }
-  BY_HANDLE_FILE_INFORMATION info{};
-  if (!GetFileInformationByHandle(handle, &info) ||
-      (info.dwFileAttributes &
-       (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) != 0 ||
-      GetFileType(handle) != FILE_TYPE_DISK) {
+  const std::optional<DWORD> attributes = diskFileAttributes(handle);
+  if (!attributes) {
     CloseHandle(handle);
     return false;
   }
-  if ((info.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
-    // A link, a junction or anything else that names another file is
-    // refused. Any other reparse point (the placeholder of a cloud
-    // provider such as OneDrive, whose content is not on disk yet) is
-    // opened once more through it, so its filter fetches the content, and
-    // only when that open reaches the very same file.
-    FILE_ATTRIBUTE_TAG_INFO tag{};
-    if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &tag,
-                                      sizeof(tag)) ||
-        IsReparseTagNameSurrogate(tag.ReparseTag)) {
-      CloseHandle(handle);
-      return false;
-    }
-    HANDLE through =
-        CreateFileW(native.c_str(), GENERIC_READ,
-                    FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-                    nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-    // The 128-bit file ID: the 64-bit index in BY_HANDLE_FILE_INFORMATION
-    // is not unique on ReFS.
-    FILE_ID_INFO firstId{};
-    FILE_ID_INFO throughId{};
-    BY_HANDLE_FILE_INFORMATION after{};
-    const bool same =
-        through != INVALID_HANDLE_VALUE &&
-        GetFileInformationByHandleEx(handle, FileIdInfo, &firstId,
-                                     sizeof(firstId)) &&
-        GetFileInformationByHandleEx(through, FileIdInfo, &throughId,
-                                     sizeof(throughId)) &&
-        firstId.VolumeSerialNumber == throughId.VolumeSerialNumber &&
-        std::memcmp(&firstId.FileId, &throughId.FileId,
-                    sizeof(firstId.FileId)) == 0 &&
-        GetFileInformationByHandle(through, &after) &&
-        (after.dwFileAttributes &
-         (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) == 0 &&
-        GetFileType(through) == FILE_TYPE_DISK;
+  if ((*attributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
+    const HANDLE through = openThroughReparsePoint(handle, native);
     CloseHandle(handle);
-    if (!same) {
-      if (through != INVALID_HANDLE_VALUE) {
-        CloseHandle(through);
-      }
+    if (through == INVALID_HANDLE_VALUE) {
       return false;
     }
     handle = through;
@@ -1447,30 +1480,53 @@ auto Util::openRegularFile(const QString &path, QFile &file) -> bool {
     return false;
   }
   return true;
+}
 #else
-  // O_NOFOLLOW fails with ELOOP on a symbolic link; O_NONBLOCK keeps a FIFO
-  // from blocking the open until fstat() can refuse it.
-  const int fd = ::open(QFile::encodeName(path).constData(),
-                        O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
-  if (fd < 0) {
-    return false;
-  }
+/**
+ * @brief Hand an open descriptor to @p file when it is a regular file.
+ * @param fd The descriptor, opened without following a link; closed here
+ *        when refused, owned by @p file otherwise.
+ * @param file Receives the open file on success; untouched otherwise.
+ * @return Whether @p file is open on a regular file.
+ */
+auto adoptRegularFd(int fd, QFile &file) -> bool {
   struct stat st{};
   if (::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
     ::close(fd);
     return false;
   }
   // The descriptor, not the name, is what QFile opens here: the object
-  // fstat() judged is the object read. CodeQL's check-then-use pattern
-  // matcher sees an open after a check and cannot tell (its alert on this
-  // line is dismissed as a false positive; inline suppression comments are
-  // not read by the default setup).
+  // fstat() judged is the object read, so a name swapped between the check
+  // and the read cannot make it read another file (the file's contents can
+  // still change; the check is on what kind of file it is). CodeQL's
+  // check-then-use pattern matcher sees an open after a check and cannot
+  // tell (its alert on this line is dismissed as a false positive; inline
+  // suppression comments are not read by the default setup).
   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
     ::close(fd);
     return false;
   }
   return true;
+}
+
+/**
+ * @brief Util::openRegularFile() for POSIX.
+ * @param path The file, as the caller names it.
+ * @param file Receives the open file on success; untouched otherwise.
+ * @return Whether @p file is open on a regular file.
+ */
+auto openRegularFileNative(const QString &path, QFile &file) -> bool {
+  // O_NOFOLLOW fails with ELOOP on a symbolic link; O_NONBLOCK keeps a FIFO
+  // from blocking the open until fstat() can refuse it.
+  const int fd = ::open(QFile::encodeName(path).constData(),
+                        O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+  return fd >= 0 && adoptRegularFd(fd, file);
+}
 #endif
+} // namespace
+
+auto Util::openRegularFile(const QString &path, QFile &file) -> bool {
+  return openRegularFileNative(path, file);
 }
 
 namespace {
@@ -1524,18 +1580,61 @@ auto Util::readRegularFileInStore(const QString &store, const QString &path,
   return std::nullopt;
 }
 
-auto Util::readRegularFileUnder(const QString &root, const QString &path,
-                                qint64 maxBytes) -> std::optional<QByteArray> {
-  const QString cleanRoot = QDir::cleanPath(root);
-  const QString relative =
-      QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));
-  const QStringList parts = relative.split(QLatin1Char('/'));
-  if (relative.isEmpty() || isAbsoluteFsPath(relative) ||
-      parts.contains(QStringLiteral("..")) ||
-      parts.contains(QStringLiteral(".")) || parts.contains(QString())) {
-    return std::nullopt;
-  }
+namespace {
 #ifdef Q_OS_WIN
+/**
+ * @brief Open a folder of the way to a file, to hold it in place.
+ *
+ * A reparse point that names another place (a symbolic link, a
+ * junction: what the walk's isLink() leaves out) is refused, as
+ * openRegularFile() refuses one as the file. A folder with another
+ * reparse tag, such as a cloud provider's placeholder, is listed by the
+ * walk and is read through here too.
+ * @param folder The folder.
+ * @param isRoot Whether it is the root, which is followed when a link.
+ * @return The handle, open without FILE_SHARE_DELETE;
+ *         INVALID_HANDLE_VALUE when refused.
+ */
+auto holdFolder(const QString &folder, bool isRoot) -> HANDLE {
+  const std::wstring native = QDir::toNativeSeparators(folder).toStdWString();
+  // GENERIC_READ (listing the folder) is data access, so the share mode
+  // is enforced against a later open for DELETE; attribute access alone
+  // would not be.
+  HANDLE handle = CreateFileW(
+      native.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+      OPEN_EXISTING,
+      FILE_FLAG_BACKUP_SEMANTICS | (isRoot ? 0 : FILE_FLAG_OPEN_REPARSE_POINT),
+      nullptr);
+  if (handle == INVALID_HANDLE_VALUE) {
+    return INVALID_HANDLE_VALUE;
+  }
+  FILE_ATTRIBUTE_TAG_INFO info{};
+  if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &info,
+                                    sizeof(info)) ||
+      (info.FileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
+    CloseHandle(handle);
+    return INVALID_HANDLE_VALUE;
+  }
+  const bool link = (info.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 &&
+                    IsReparseTagNameSurrogate(info.ReparseTag);
+  if (!isRoot && link) {
+    CloseHandle(handle);
+    return INVALID_HANDLE_VALUE;
+  }
+  return handle;
+}
+
+/**
+ * @brief Util::readRegularFileUnder() for Windows, once the path is judged.
+ * @param cleanRoot The store root, cleaned.
+ * @param parts The names from the root down to the file.
+ * @param path The file, spelled under the root.
+ * @param maxBytes The most bytes accepted.
+ * @return The contents; nothing when a folder or the file is refused.
+ */
+auto readUnderNative(const QString &cleanRoot, const QStringList &parts,
+                     const QString &path, qint64 maxBytes)
+    -> std::optional<QByteArray> {
   // No openat() here: each folder from the root down is opened by name and
   // held open, without FILE_SHARE_DELETE, until the file is read. A folder
   // held that way cannot be renamed, removed or replaced by a junction
@@ -1553,42 +1652,29 @@ auto Util::readRegularFileUnder(const QString &root, const QString &path,
     if (!isRoot) {
       folder += QLatin1Char('/') + parts.at(i - 1);
     }
-    const std::wstring native = QDir::toNativeSeparators(folder).toStdWString();
-    // GENERIC_READ (listing the folder) is data access, so the share mode
-    // is enforced against a later open for DELETE; attribute access alone
-    // would not be.
-    HANDLE handle =
-        CreateFileW(native.c_str(), GENERIC_READ,
-                    FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,
-                    FILE_FLAG_BACKUP_SEMANTICS |
-                        (isRoot ? 0 : FILE_FLAG_OPEN_REPARSE_POINT),
-                    nullptr);
+    const HANDLE handle = holdFolder(folder, isRoot);
     if (handle == INVALID_HANDLE_VALUE) {
       return std::nullopt;
     }
     held.push_back(handle);
-    // A reparse point that names another place (a symbolic link, a
-    // junction: what the walk's isLink() leaves out) is refused, as
-    // openRegularFile() refuses one as the file. A folder with another
-    // reparse tag, such as a cloud provider's placeholder, is listed by the
-    // walk and is read through here too.
-    FILE_ATTRIBUTE_TAG_INFO info{};
-    if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &info,
-                                      sizeof(info)) ||
-        (info.FileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
-      return std::nullopt;
-    }
-    const bool link =
-        (info.FileAttributes & FILE_ATTRIBUTE_REPARSE_POINT) != 0 &&
-        IsReparseTagNameSurrogate(info.ReparseTag);
-    if (!isRoot && link) {
-      return std::nullopt;
-    }
   }
   // openRegularFile() refuses a link or junction as the file itself, and
   // reads any other reparse point (a cloud placeholder) through.
-  return readRegularFile(path, maxBytes);
+  return Util::readRegularFile(path, maxBytes);
+}
 #else
+/**
+ * @brief Util::readRegularFileUnder() for POSIX, once the path is judged.
+ * @param cleanRoot The store root, cleaned.
+ * @param parts The names from the root down to the file.
+ * @param path The file, spelled under the root; the walk goes by @p parts.
+ * @param maxBytes The most bytes accepted.
+ * @return The contents; nothing when a folder or the file is refused.
+ */
+auto readUnderNative(const QString &cleanRoot, const QStringList &parts,
+                     const QString &path, qint64 maxBytes)
+    -> std::optional<QByteArray> {
+  Q_UNUSED(path)
   // The root by name, followed if it is a link (the user's setup); below it
   // nothing is.
   int dir = ::open(QFile::encodeName(cleanRoot).constData(),
@@ -1609,26 +1695,27 @@ auto Util::readRegularFileUnder(const QString &root, const QString &path,
   const int fd = ::openat(dir, QFile::encodeName(parts.constLast()).constData(),
                           O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
   ::close(dir);
-  if (fd < 0) {
-    return std::nullopt;
-  }
-  struct stat st{};
-  if (::fstat(fd, &st) != 0 || !S_ISREG(st.st_mode)) {
-    ::close(fd);
-    return std::nullopt;
-  }
-  // As in openRegularFile(): QFile takes the descriptor fstat() judged, not
-  // the name, so a name swapped between the check and the read cannot make
-  // it read another file (the file's contents can still change; the check
-  // is on what kind of file it is). CodeQL flags the open anyway; that alert
-  // is dismissed as a false positive.
   QFile file;
-  if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {
-    ::close(fd);
+  if (fd < 0 || !adoptRegularFd(fd, file)) {
     return std::nullopt;
   }
   return readOpenFile(file, maxBytes);
+}
 #endif
+} // namespace
+
+auto Util::readRegularFileUnder(const QString &root, const QString &path,
+                                qint64 maxBytes) -> std::optional<QByteArray> {
+  const QString cleanRoot = QDir::cleanPath(root);
+  const QString relative =
+      QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));
+  const QStringList parts = relative.split(QLatin1Char('/'));
+  if (relative.isEmpty() || isAbsoluteFsPath(relative) ||
+      parts.contains(QStringLiteral("..")) ||
+      parts.contains(QStringLiteral(".")) || parts.contains(QString())) {
+    return std::nullopt;
+  }
+  return readUnderNative(cleanRoot, parts, path, maxBytes);
 }
 
 auto Util::syncToDisk(QFileDevice &file) -> bool {
