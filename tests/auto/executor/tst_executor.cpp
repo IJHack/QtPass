@@ -5,6 +5,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QProcessEnvironment>
+#include <QRegularExpression>
 #include <QScopedPointer>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -728,6 +729,10 @@ void tst_executor::destroyedWhileRunningEmitsNothing() {
   QTemporaryDir dir;
   QVERIFY(dir.isValid());
   const QString marker = QDir(dir.path()).filePath(QStringLiteral("next-ran"));
+  // The executor ends its command itself; ~QProcess would warn that it
+  // found one still running.
+  QTest::failOnWarning(
+      QRegularExpression(QStringLiteral("QProcess: Destroyed while process")));
   auto *exec = new Executor;
   int heard = 0;
   QObject receiver;

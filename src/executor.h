@@ -265,12 +265,13 @@ public:
    */
   explicit Executor(QObject *parent = nullptr);
   /**
-   * @brief Stop listening to the running process before it goes.
+   * @brief Stop listening to the running process, then end it.
    *
-   * ~QProcess kills a command still running (a gpg decrypting at quit) and
-   * emits finished(). Delivered, that ran onProcessFinished() and the owner's
+   * Ending a command still running (a gpg decrypting at quit) emits
+   * finished(). Delivered, that ran onProcessFinished() and the owner's
    * slots on an object half destroyed: Pass::finished() read members that
-   * were already gone.
+   * were already gone. The command is killed here and not left to
+   * ~QProcess, which does the same but warns that it had to.
    */
   ~Executor() override;
 

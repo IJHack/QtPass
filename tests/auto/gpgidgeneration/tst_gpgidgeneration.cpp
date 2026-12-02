@@ -10,6 +10,9 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QtTest>
+
+#include <filesystem>
+#include <system_error>
 #ifndef Q_OS_WIN
 #include <unistd.h>
 #endif
@@ -612,6 +615,15 @@ void tst_gpgidgeneration::folderLineIsTheBytesSigned() {
            GpgIdGeneration::Verdict::WrongFolder);
   // In a folder really named that way, the same list is accepted.
   const QString named = bom + QStringLiteral("finance");
+  // Qt drops a leading byte order mark from each name it lists, so
+  // QTemporaryDir looks for "finance" in there, cannot remove the folder
+  // and leaves the directory behind. Removed here by its real name.
+  const auto removeNamed = qScopeGuard([&store, &named] {
+    std::error_code ignored;
+    std::filesystem::remove_all(
+        std::filesystem::path(QDir(store).filePath(named).toStdU16String()),
+        ignored);
+  });
   if (QDir(store).mkpath(named)) {
     const QString there =
         QDir(QDir(store).filePath(named)).filePath(QStringLiteral(".gpg-id"));
