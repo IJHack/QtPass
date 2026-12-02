@@ -2372,6 +2372,10 @@ void tst_usersdialog::unusableRecipientsAreShownAndCanBeRemoved() {
   QVERIFY(!s.gpgExecutable.isEmpty());
   s.passStore = store.path() + QLatin1Char('/');
   RecordingPass pass(s);
+  // A badged row is coloured and renamed while the list is filled. The
+  // dialog must not take that for a change to a row it cannot place.
+  QTest::failOnWarning(
+      QRegularExpression(QStringLiteral("UsersDialog::itemChange")));
   UsersDialog dialog(&pass, s, s.passStore);
   auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
   auto *unusable = dialog.findChild<QCheckBox *>(QStringLiteral("checkBox"));
