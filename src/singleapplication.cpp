@@ -163,7 +163,12 @@ void SingleApplication::receiveMessage() {
             });
     connect(localSocket, &QLocalSocket::disconnected, this,
             [this, localSocket, buffer]() {
-              buffer->append(localSocket->readAll());
+              // Nothing is left when the peer was dropped for sending too
+              // much, and Qt warns about a read from the socket abort()
+              // has closed.
+              if (localSocket->bytesAvailable() > 0) {
+                buffer->append(localSocket->readAll());
+              }
               if (!buffer->isEmpty()) {
                 emit messageAvailable(QString::fromUtf8(buffer->constData()));
               }

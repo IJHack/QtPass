@@ -168,7 +168,15 @@ auto Executor::CappedOutput::take() -> QByteArray {
   return all;
 }
 
-Executor::~Executor() { m_process.blockSignals(true); }
+Executor::~Executor() {
+  m_process.blockSignals(true);
+  // What ~QProcess does for a command still running, without its warning
+  // that nobody ended the process: ending it here is meant.
+  if (m_process.state() != QProcess::NotRunning) {
+    m_process.kill();
+    m_process.waitForFinished();
+  }
+}
 
 void Executor::detachFromTerminal(QProcess &process) {
 #if defined(Q_OS_UNIX) && QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)

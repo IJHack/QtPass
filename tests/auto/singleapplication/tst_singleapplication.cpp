@@ -9,6 +9,7 @@
 #include <QLockFile>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QRegularExpression>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTextStream>
@@ -513,6 +514,8 @@ void tst_singleapplication::silentPeerIsIgnoredAndReleased() {
  */
 void tst_singleapplication::oversizedPayloadIsDroppedAndPeerDisconnected() {
   ensurePrimary();
+  // The server must not read from the socket it has just closed.
+  QTest::failOnWarning(QRegularExpression(QStringLiteral("device not open")));
   QSignalSpy spy(app(), &SingleApplication::messageAvailable);
   QLocalSocket client;
   QVERIFY(connectClient(client));
