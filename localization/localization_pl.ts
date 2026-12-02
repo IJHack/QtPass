@@ -2986,7 +2986,7 @@ Czy mimo to chcesz go zatrzymać?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 nie jest już na liście.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2115"/>
