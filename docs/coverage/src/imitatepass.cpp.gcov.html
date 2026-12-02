@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 01:37:41</td>
+            <td class="headerValue">2026-12-02 09:40:02</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -2071,7 +2071,7 @@
 <span id="L1998"><span class="lineNum">    1998</span> <span class="tlaGNC">          54 :         return who.primaries.contains(id.toUpper());</span></span>
 <span id="L1999"><span class="lineNum">    1999</span>              :       });</span>
 <span id="L2000"><span class="lineNum">    2000</span> <span class="tlaGNC">          46 :   if (!readersKnown) {</span></span>
-<span id="L2001"><span class="lineNum">    2001</span>              :     change.losing = removed;</span>
+<span id="L2001"><span class="lineNum">    2001</span>              :     change.losing = std::move(removed);</span>
 <span id="L2002"><span class="lineNum">    2002</span>              :   } else {</span>
 <span id="L2003"><span class="lineNum">    2003</span>              :     change.losing = readers;</span>
 <span id="L2004"><span class="lineNum">    2004</span> <span class="tlaGNC">          44 :     change.losing.intersect(removed);</span></span>

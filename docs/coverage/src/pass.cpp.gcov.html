@@ -43,12 +43,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">96.2&nbsp;%</td>
-            <td class="headerCovTableEntry">895</td>
-            <td class="headerCovTableEntry">861</td>
+            <td class="headerCovTableEntry">892</td>
+            <td class="headerCovTableEntry">858</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 01:37:41</td>
+            <td class="headerValue">2026-12-02 09:40:02</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -167,10 +167,10 @@
 <span id="L94"><span class="lineNum">      94</span>              :     // later dialog would take its own report for an earlier one and wait for</span>
 <span id="L95"><span class="lineNum">      95</span>              :     // ever. Idle cannot fall between a dialog's insertsPending() read and its</span>
 <span id="L96"><span class="lineNum">      96</span>              :     // own report, since that insert keeps the executor busy.</span>
-<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">         139 :     m_insertsPending = 0;</span></span>
-<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         139 :     m_insertedEntries.clear();</span></span>
-<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         139 :     emit idle();</span></span>
-<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         139 :   });</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">         138 :     m_insertsPending = 0;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         138 :     m_insertedEntries.clear();</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         138 :     emit idle();</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">         138 :   });</span></span>
 <span id="L101"><span class="lineNum">     101</span>              :   // Each queued process starts in the environment as the store is then:</span>
 <span id="L102"><span class="lineNum">     102</span>              :   // the Git pin is judged at that moment (dequeuing() comes just before the</span>
 <span id="L103"><span class="lineNum">     103</span>              :   // start, on this thread).</span>
@@ -951,7 +951,7 @@
 <span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">         124 :       reported = m_insertedEntries.dequeue();</span></span>
 <span id="L879"><span class="lineNum">     879</span>              :     }</span>
 <span id="L880"><span class="lineNum">     880</span>              :   }</span>
-<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">         332 :   m_reportedInsert = reported;</span></span>
+<span id="L881"><span class="lineNum">     881</span>              :   m_reportedInsert = std::move(reported);</span>
 <span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">         332 :   const auto reportedOut = qScopeGuard([this] { m_reportedInsert.clear(); });</span></span>
 <span id="L883"><span class="lineNum">     883</span>              : </span>
 <span id="L884"><span class="lineNum">     884</span> <span class="tlaGNC">         332 :   if (exitCode != 0) {</span></span>
@@ -1268,10 +1268,10 @@
 <span id="L1195"><span class="lineNum">    1195</span>              : #endif</span>
 <span id="L1196"><span class="lineNum">    1196</span>              : </span>
 <span id="L1197"><span class="lineNum">    1197</span>              : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        4357 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        4373 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1199"><span class="lineNum">    1199</span>              :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        7839 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        3482 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        7871 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        3498 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1202"><span class="lineNum">    1202</span>              : }</span>
 <span id="L1203"><span class="lineNum">    1203</span>              : </span>
 <span id="L1204"><span class="lineNum">    1204</span>              : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1365,8 +1365,8 @@
 <span id="L1292"><span class="lineNum">    1292</span> <span class="tlaGNC">          68 :   const QString store = scopePath(QString());</span></span>
 <span id="L1293"><span class="lineNum">    1293</span> <span class="tlaGNC">          68 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1294"><span class="lineNum">    1294</span> <span class="tlaGNC">          68 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaGNC">         168 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1296"><span class="lineNum">    1296</span> <span class="tlaGNC">         336 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaGNC">         184 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1296"><span class="lineNum">    1296</span> <span class="tlaGNC">         368 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1297"><span class="lineNum">    1297</span> <span class="tlaGNC">          68 :                      });</span></span>
 <span id="L1298"><span class="lineNum">    1298</span>              : }</span>
 <span id="L1299"><span class="lineNum">    1299</span>              : </span>
@@ -1642,7 +1642,7 @@
 <span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">          59 :   if (GpgIdGeneration::accept(gpgIdFile, *contents, m_settings.passStore,</span></span>
 <span id="L1570"><span class="lineNum">    1570</span>              :                               &amp;reason) != GpgIdGeneration::Verdict::Accepted) {</span>
 <span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">          19 :     if (why != nullptr) {</span></span>
-<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">          14 :       *why = reason;</span></span>
+<span id="L1572"><span class="lineNum">    1572</span>              :       *why = std::move(reason);</span>
 <span id="L1573"><span class="lineNum">    1573</span>              :     }</span>
 <span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">          19 :     return false;</span></span>
 <span id="L1575"><span class="lineNum">    1575</span>              :   }</span>
@@ -1699,7 +1699,7 @@
 <span id="L1626"><span class="lineNum">    1626</span>              :       }</span>
 <span id="L1627"><span class="lineNum">    1627</span>              :     }</span>
 <span id="L1628"><span class="lineNum">    1628</span> <span class="tlaGNC">         287 :     if (recordError != nullptr &amp;&amp; !why.isEmpty()) {</span></span>
-<span id="L1629"><span class="lineNum">    1629</span> <span class="tlaGNC">           1 :       *recordError = why;</span></span>
+<span id="L1629"><span class="lineNum">    1629</span>              :       *recordError = std::move(why);</span>
 <span id="L1630"><span class="lineNum">    1630</span>              :     }</span>
 <span id="L1631"><span class="lineNum">    1631</span> <span class="tlaGNC">         287 :     return skipped;</span></span>
 <span id="L1632"><span class="lineNum">    1632</span> <span class="tlaGNC">         287 :   };</span></span>
