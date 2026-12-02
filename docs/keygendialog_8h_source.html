@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('keygendialog_8
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QScopedPointer&gt;</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;qprogressindicator.h&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="qprogressindicator_8h.html">qprogressindicator.h</a>&quot;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span>Ui {</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">class </span>KeygenDialog;</div>
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('keygendialog_8
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="class_keygen_dialog.html#ab9717d1d85f52af420ee5158d433b8f7">  192</a></span>  <a class="code hl_class" href="class_pass.html">Pass</a> *<a class="code hl_variable" href="class_keygen_dialog.html#ab9717d1d85f52af420ee5158d433b8f7">m_pass</a>;</div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="class_keygen_dialog.html#adb6748c6f81244e2983a7eadf508a79a">  195</a></span>  QMetaObject::Connection <a class="code hl_variable" href="class_keygen_dialog.html#adb6748c6f81244e2983a7eadf508a79a">m_finished</a>;</div>
 <div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="class_keygen_dialog.html#a8b682fe8ddfd68fecfab7de107ec25cd">  198</a></span>  QMetaObject::Connection <a class="code hl_variable" href="class_keygen_dialog.html#a8b682fe8ddfd68fecfab7de107ec25cd">m_failed</a>;</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="class_keygen_dialog.html#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">  201</a></span>  std::unique_ptr&lt;QProgressIndicator&gt; <a class="code hl_variable" href="class_keygen_dialog.html#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">m_progressIndicator</a>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="class_keygen_dialog.html#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">  201</a></span>  std::unique_ptr&lt;<a class="code hl_class" href="class_q_progress_indicator.html">QProgressIndicator</a>&gt; <a class="code hl_variable" href="class_keygen_dialog.html#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">m_progressIndicator</a>;</div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>};</div>
 </div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
@@ -202,6 +202,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('keygendialog_8
 <div class="ttc" id="aclass_keygen_dialog_html_af674d915b30db393f7dd6c0824ef363d"><div class="ttname"><a href="class_keygen_dialog.html#af674d915b30db393f7dd6c0824ef363d">KeygenDialog::on_passphrase2_textChanged</a></div><div class="ttdeci">void on_passphrase2_textChanged(const QString &amp;arg1)</div><div class="ttdoc">Confirmation field edited: same as on_passphrase1_textChanged().</div><div class="ttdef"><b>Definition</b> <a href="keygendialog_8cpp_source.html#l00072">keygendialog.cpp:72</a></div></div>
 <div class="ttc" id="aclass_keygen_dialog_html_afcdfc182f4c3dad57c74e7604131ec83"><div class="ttname"><a href="class_keygen_dialog.html#afcdfc182f4c3dad57c74e7604131ec83">KeygenDialog::isBatchValue</a></div><div class="ttdeci">static auto isBatchValue(const QString &amp;value) -&gt; bool</div><div class="ttdoc">Whether value can go into a GPG batch line as one value.</div><div class="ttdef"><b>Definition</b> <a href="keygendialog_8cpp_source.html#l00182">keygendialog.cpp:182</a></div></div>
 <div class="ttc" id="aclass_pass_html"><div class="ttname"><a href="class_pass.html">Pass</a></div><div class="ttdoc">Abstract base class for password store operations.</div><div class="ttdef"><b>Definition</b> <a href="pass_8h_source.html#l00077">pass.h:77</a></div></div>
+<div class="ttc" id="aclass_q_progress_indicator_html"><div class="ttname"><a href="class_q_progress_indicator.html">QProgressIndicator</a></div><div class="ttdoc">Indeterminate progress indicator: twelve fading capsules that turn while the application is busy.</div><div class="ttdef"><b>Definition</b> <a href="qprogressindicator_8h_source.html#l00027">qprogressindicator.h:27</a></div></div>
+<div class="ttc" id="aqprogressindicator_8h_html"><div class="ttname"><a href="qprogressindicator_8h.html">qprogressindicator.h</a></div><div class="ttdoc">Spinner widget that shows the application is busy.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

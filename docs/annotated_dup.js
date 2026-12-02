@@ -38,6 +38,7 @@ var annotated_dup =
     [ "Profile", "struct_profile.html", "struct_profile" ],
     [ "ProfileInit", "class_profile_init.html", "class_profile_init" ],
     [ "ProgramsWizardPage", "class_programs_wizard_page.html", "class_programs_wizard_page" ],
+    [ "QProgressIndicator", "class_q_progress_indicator.html", "class_q_progress_indicator" ],
     [ "QPushButtonAsQRCode", "class_q_push_button_as_q_r_code.html", "class_q_push_button_as_q_r_code" ],
     [ "QPushButtonShowPassword", "class_q_push_button_show_password.html", "class_q_push_button_show_password" ],
     [ "QPushButtonWithClipboard", "class_q_push_button_with_clipboard.html", "class_q_push_button_with_clipboard" ],

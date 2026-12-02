@@ -194,7 +194,7 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:adb6748c6f81244e2983a7eadf508a79a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connection to <a class="el" href="class_pass.html#a296dba6b2dc144cdd95af8da86d2170a" title="GenerateGPGKeys() succeeded; the new key pair is in the keyring.">Pass::finishedGenerateGPGKeys</a>, live only during an attempt.  <br /></td></tr>
 <tr class="memitem:a8b682fe8ddfd68fecfab7de107ec25cd" id="r_a8b682fe8ddfd68fecfab7de107ec25cd"><td class="memItemLeft">QMetaObject::Connection&#160;</td><td class="memItemRight"><a class="el" href="#a8b682fe8ddfd68fecfab7de107ec25cd">m_failed</a></td></tr>
 <tr class="memdesc:a8b682fe8ddfd68fecfab7de107ec25cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connection to <a class="el" href="class_pass.html#ae2ce1c54d65a0d00db42a0ffc139c393" title="Emitted when GPG key generation fails, alongside the generic processErrorExit(); lets the keygen dial...">Pass::generateGPGKeysFailed</a>, live only during an attempt.  <br /></td></tr>
-<tr class="memitem:a1d32ce07e0d9fbdc89d2caea7a4f8e8d" id="r_a1d32ce07e0d9fbdc89d2caea7a4f8e8d"><td class="memItemLeft">std::unique_ptr&lt; QProgressIndicator &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">m_progressIndicator</a></td></tr>
+<tr class="memitem:a1d32ce07e0d9fbdc89d2caea7a4f8e8d" id="r_a1d32ce07e0d9fbdc89d2caea7a4f8e8d"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_q_progress_indicator.html">QProgressIndicator</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1d32ce07e0d9fbdc89d2caea7a4f8e8d">m_progressIndicator</a></td></tr>
 <tr class="memdesc:a1d32ce07e0d9fbdc89d2caea7a4f8e8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spinner shown while gpg works; created lazily on the first attempt, reused (hidden) across retries.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -1109,7 +1109,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::unique_ptr&lt;QProgressIndicator&gt; KeygenDialog::m_progressIndicator</td>
+          <td class="memname">std::unique_ptr&lt;<a class="el" href="class_q_progress_indicator.html">QProgressIndicator</a>&gt; KeygenDialog::m_progressIndicator</td>
         </tr>
       </table>
   </td>

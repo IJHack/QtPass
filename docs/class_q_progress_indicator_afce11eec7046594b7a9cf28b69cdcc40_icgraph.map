@@ -1,0 +1,8 @@
+<map id="QProgressIndicator::color" name="QProgressIndicator::color">
+<area shape="rect" id="Node000001" title="Colour set with setColor()." alt="" coords="198,40,342,85"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="299,24,289,21,270,19,252,21,241,25,237,31,238,41,233,38,232,30,238,21,251,15,270,13,290,16,304,25"/>
+<area shape="rect" id="Node000002" href="$class_q_progress_indicator.html#a19a75488da50c1f6cd2eda473a310bf3" title="Draw the twelve capsules, the newest opaque and the rest fading." alt="" coords="5,5,150,50"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="180,47,150,43,150,38,185,46"/>
+<area shape="rect" id="Node000003" href="$class_q_progress_indicator.html#a62161c81afb5ce019e9a7a55c69e3654" title="Set the colour the indicator is drawn in." alt="" coords="5,75,150,119"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="180,79,150,87,149,81,185,77"/>
+</map>

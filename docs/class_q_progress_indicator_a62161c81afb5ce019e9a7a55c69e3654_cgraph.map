@@ -1,0 +1,6 @@
+<map id="QProgressIndicator::setColor" name="QProgressIndicator::setColor">
+<area shape="rect" id="Node000001" title="Set the colour the indicator is drawn in." alt="" coords="5,29,150,74"/>
+<area shape="rect" id="Node000002" href="$class_q_progress_indicator.html#afce11eec7046594b7a9cf28b69cdcc40" title="Colour set with setColor()." alt="" coords="198,29,342,74"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="150,49,185,51,180,52,150,54"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="233,27,232,19,238,10,251,5,270,3,290,5,304,14,299,13,289,10,270,8,252,10,241,15,237,21,237,30"/>
+</map>

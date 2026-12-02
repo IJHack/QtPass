@@ -63,6 +63,8 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "profile.h", "profile_8h.html", "profile_8h" ],
     [ "profileinit.cpp", "profileinit_8cpp.html", null ],
     [ "profileinit.h", "profileinit_8h.html", null ],
+    [ "qprogressindicator.cpp", "qprogressindicator_8cpp.html", null ],
+    [ "qprogressindicator.h", "qprogressindicator_8h.html", null ],
     [ "qpushbuttonasqrcode.cpp", "qpushbuttonasqrcode_8cpp.html", null ],
     [ "qpushbuttonasqrcode.h", "qpushbuttonasqrcode_8h.html", null ],
     [ "qpushbuttonshowpassword.cpp", "qpushbuttonshowpassword_8cpp.html", null ],

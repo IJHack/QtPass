@@ -93,7 +93,8 @@ var hierarchy =
       [ "DeselectableTreeView", "class_deselectable_tree_view.html", null ]
     ] ],
     [ "QWidget", null, [
-      [ "OtpCodeWidget", "class_otp_code_widget.html", null ]
+      [ "OtpCodeWidget", "class_otp_code_widget.html", null ],
+      [ "QProgressIndicator", "class_q_progress_indicator.html", null ]
     ] ],
     [ "QWizard", null, [
       [ "FirstRunWizard", "class_first_run_wizard.html", null ]

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-01 23:08:53</td>
+            <td class="headerValue">2026-12-02 00:46:32</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
@@ -248,9 +248,9 @@
 <span id="L175"><span class="lineNum">     175</span>              : </span>
 <span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">         206 : void MainWindow::connectBackends() {</span></span>
 <span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">         206 :   connect(m_qtPass, &amp;QtPass::outputReady, this,</span></span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         251 :           [this](const QString &amp;html) { flashText(html, false, true); });</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">         250 :           [this](const QString &amp;html) { flashText(html, false, true); });</span></span>
 <span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         206 :   connect(m_qtPass, &amp;QtPass::operationFinished, this,</span></span>
-<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         276 :           [this]() { setUiElementsEnabled(true); });</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         275 :           [this]() { setUiElementsEnabled(true); });</span></span>
 <span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">         206 :   connect(m_qtPass, &amp;QtPass::statusMessage, this,</span></span>
 <span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">         206 :           &amp;MainWindow::showStatusMessage);</span></span>
 <span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">         206 :   connect(m_qtPass, &amp;QtPass::pushRequested, this, &amp;MainWindow::onAutoPush);</span></span>
@@ -497,14 +497,14 @@
 <span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">          82 :   m_firstShowCompleted = true;</span></span>
 <span id="L425"><span class="lineNum">     425</span>              : }</span>
 <span id="L426"><span class="lineNum">     426</span>              : </span>
-<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">        9588 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">        9588 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">        9589 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">        9589 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L430"><span class="lineNum">     430</span>              :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L431"><span class="lineNum">     431</span>              :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L433"><span class="lineNum">     433</span>              :   }</span>
-<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">        9588 :   return QMainWindow::event(event);</span></span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">        9589 :   return QMainWindow::event(event);</span></span>
 <span id="L435"><span class="lineNum">     435</span>              : }</span>
 <span id="L436"><span class="lineNum">     436</span>              : </span>
 <span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">         276 : void MainWindow::changeEvent(QEvent *event) {</span></span>
@@ -889,12 +889,12 @@
 <span id="L816"><span class="lineNum">     816</span>              :   }</span>
 <span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">          78 : }</span></span>
 <span id="L818"><span class="lineNum">     818</span>              : </span>
-<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC">          43 : void MainWindow::passShowHandler(const QString &amp;p_output, const QString &amp;file) {</span></span>
+<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC">          44 : void MainWindow::passShowHandler(const QString &amp;p_output, const QString &amp;file) {</span></span>
 <span id="L820"><span class="lineNum">     820</span>              :   // Only the entry we most recently asked to show may repaint the panel; a</span>
 <span id="L821"><span class="lineNum">     821</span>              :   // slower decrypt of an entry the user has since left is dropped, and so is</span>
 <span id="L822"><span class="lineNum">     822</span>              :   // one that arrives after the selection was cleared (deselect, a profile</span>
 <span id="L823"><span class="lineNum">     823</span>              :   // switch): nothing is asked to be shown then.</span>
-<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">          43 :   if (!file.isEmpty() &amp;&amp; file != m_shownFile) {</span></span>
+<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">          44 :   if (!file.isEmpty() &amp;&amp; file != m_shownFile) {</span></span>
 <span id="L825"><span class="lineNum">     825</span>              :     // A newer show is pending and releases the interface when it lands;</span>
 <span id="L826"><span class="lineNum">     826</span>              :     // with none (the selection was cleared) nothing else would until the</span>
 <span id="L827"><span class="lineNum">     827</span>              :     // watchdog. setUiElementsEnabled() keeps a re-encryption's lock.</span>
@@ -903,62 +903,62 @@
 <span id="L830"><span class="lineNum">     830</span>              :     }</span>
 <span id="L831"><span class="lineNum">     831</span> <span class="tlaGNC">          11 :     return;</span></span>
 <span id="L832"><span class="lineNum">     832</span>              :   }</span>
-<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">          32 :   const AppSettings s = QtPassSettings::load();</span></span>
-<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">          32 :   refreshMarkedSecrets(s);</span></span>
+<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">          33 :   const AppSettings s = QtPassSettings::load();</span></span>
+<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">          33 :   refreshMarkedSecrets(s);</span></span>
 <span id="L835"><span class="lineNum">     835</span>              :   QStringList templ =</span>
-<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">          32 :       s.useTemplate ? TemplateIO::fieldsIn(s.passTemplate) : QStringList();</span></span>
-<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">          32 :   bool allFields = s.useTemplate &amp;&amp; s.templateAllFields;</span></span>
+<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">          33 :       s.useTemplate ? TemplateIO::fieldsIn(s.passTemplate) : QStringList();</span></span>
+<span id="L837"><span class="lineNum">     837</span> <span class="tlaGNC">          33 :   bool allFields = s.useTemplate &amp;&amp; s.templateAllFields;</span></span>
 <span id="L838"><span class="lineNum">     838</span>              :   // A secret the panel hides is a field even when the template doesn't list</span>
 <span id="L839"><span class="lineNum">     839</span>              :   // it: left in the text below the fields, it would show in plain view.</span>
 <span id="L840"><span class="lineNum">     840</span>              :   FileContent fileContent = FileContent::parse(</span>
-<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">          32 :       p_output, templ, allFields, [this, &amp;s](const QString &amp;name) {</span></span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">          33 :       p_output, templ, allFields, [this, &amp;s](const QString &amp;name) {</span></span>
 <span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">          19 :         return m_displayPanel-&gt;isSecret(name, s);</span></span>
-<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">          32 :       });</span></span>
+<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">          33 :       });</span></span>
 <span id="L844"><span class="lineNum">     844</span>              :   QString output = p_output;</span>
 <span id="L845"><span class="lineNum">     845</span>              :   // Display variant: empty when the password line is itself an otpauth URI, so</span>
 <span id="L846"><span class="lineNum">     846</span>              :   // the shared secret is neither rendered nor copied to the clipboard.</span>
-<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">          32 :   QString password = fileContent.getPasswordForDisplay();</span></span>
+<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">          33 :   QString password = fileContent.getPasswordForDisplay();</span></span>
 <span id="L848"><span class="lineNum">     848</span>              : </span>
 <span id="L849"><span class="lineNum">     849</span>              :   // Skipped for an OTP request: the user asked for a code, and two</span>
 <span id="L850"><span class="lineNum">     850</span>              :   // OleSetClipboard calls in one turn can leave the Windows clipboard empty.</span>
-<span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC">          32 :   if (m_otpRequestFile.isEmpty() || m_otpRequestFile != file) {</span></span>
-<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">          30 :     m_qtPass-&gt;clipboard().copyIfAlways(password, p_output);</span></span>
+<span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC">          33 :   if (m_otpRequestFile.isEmpty() || m_otpRequestFile != file) {</span></span>
+<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">          31 :     m_qtPass-&gt;clipboard().copyIfAlways(password, p_output);</span></span>
 <span id="L853"><span class="lineNum">     853</span>              :   }</span>
 <span id="L854"><span class="lineNum">     854</span>              : </span>
-<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">          32 :   m_displayPanel-&gt;clear();</span></span>
-<span id="L856"><span class="lineNum">     856</span> <span class="tlaGNC">          32 :   m_panelEntry.clear();</span></span>
+<span id="L855"><span class="lineNum">     855</span> <span class="tlaGNC">          33 :   m_displayPanel-&gt;clear();</span></span>
+<span id="L856"><span class="lineNum">     856</span> <span class="tlaGNC">          33 :   m_panelEntry.clear();</span></span>
 <span id="L857"><span class="lineNum">     857</span>              : </span>
-<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC">          32 :   if (s.hideContent) {</span></span>
+<span id="L858"><span class="lineNum">     858</span> <span class="tlaGNC">          33 :   if (s.hideContent) {</span></span>
 <span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">           4 :     output = &quot;***&quot; + tr(&quot;Content hidden&quot;) + &quot;***&quot;;</span></span>
-<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">          30 :   } else if (s.displayAsIs) {</span></span>
+<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">          31 :   } else if (s.displayAsIs) {</span></span>
 <span id="L861"><span class="lineNum">     861</span>              :     // As it is, but not a block per line of millions.</span>
 <span id="L862"><span class="lineNum">     862</span> <span class="tlaGNC">           4 :     output = FileContent::boundedForDisplay(p_output);</span></span>
 <span id="L863"><span class="lineNum">     863</span>              :   } else {</span>
-<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">          28 :     m_panelEntry = file;</span></span>
-<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">          56 :     m_displayPanel-&gt;displayFields(password, fileContent.getNamedValues(), s,</span></span>
-<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC">          28 :                                   s.useOtp ? fileContent.getOtpUri()</span></span>
+<span id="L864"><span class="lineNum">     864</span> <span class="tlaGNC">          29 :     m_panelEntry = file;</span></span>
+<span id="L865"><span class="lineNum">     865</span> <span class="tlaGNC">          58 :     m_displayPanel-&gt;displayFields(password, fileContent.getNamedValues(), s,</span></span>
+<span id="L866"><span class="lineNum">     866</span> <span class="tlaGNC">          29 :                                   s.useOtp ? fileContent.getOtpUri()</span></span>
 <span id="L867"><span class="lineNum">     867</span>              :                                            : QString());</span>
-<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">          56 :     output = fileContent.getRemainingDataForDisplay();</span></span>
+<span id="L868"><span class="lineNum">     868</span> <span class="tlaGNC">          58 :     output = fileContent.getRemainingDataForDisplay();</span></span>
 <span id="L869"><span class="lineNum">     869</span>              :   }</span>
 <span id="L870"><span class="lineNum">     870</span>              : </span>
-<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">          32 :   if (s.useAutoclearPanel) {</span></span>
+<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">          33 :   if (s.useAutoclearPanel) {</span></span>
 <span id="L872"><span class="lineNum">     872</span> <span class="tlaGNC">           3 :     clearPanelTimer.start();</span></span>
 <span id="L873"><span class="lineNum">     873</span>              :   }</span>
 <span id="L874"><span class="lineNum">     874</span>              : </span>
 <span id="L875"><span class="lineNum">     875</span>              :   // Shown as it is, the text holds the password and every secret field: no</span>
 <span id="L876"><span class="lineNum">     876</span>              :   // links in it, or a click on a URL-shaped one handed it to the browser.</span>
-<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">          64 :   flashText(QtPass::formatOutput(output, QString(), QString(),</span></span>
-<span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">          32 :                                  !s.displayAsIs || s.hideContent),</span></span>
+<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">          66 :   flashText(QtPass::formatOutput(output, QString(), QString(),</span></span>
+<span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">          33 :                                  !s.displayAsIs || s.hideContent),</span></span>
 <span id="L879"><span class="lineNum">     879</span>              :             false, true);</span>
-<span id="L880"><span class="lineNum">     880</span> <span class="tlaGNC">          32 :   setUiElementsEnabled(true);</span></span>
-<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">          64 : }</span></span>
+<span id="L880"><span class="lineNum">     880</span> <span class="tlaGNC">          33 :   setUiElementsEnabled(true);</span></span>
+<span id="L881"><span class="lineNum">     881</span> <span class="tlaGNC">          66 : }</span></span>
 <span id="L882"><span class="lineNum">     882</span>              : </span>
-<span id="L883"><span class="lineNum">     883</span> <span class="tlaGNC">          32 : void MainWindow::otpFromFileToClipboard(const QString &amp;p_output,</span></span>
+<span id="L883"><span class="lineNum">     883</span> <span class="tlaGNC">          33 : void MainWindow::otpFromFileToClipboard(const QString &amp;p_output,</span></span>
 <span id="L884"><span class="lineNum">     884</span>              :                                         const QString &amp;file) {</span>
 <span id="L885"><span class="lineNum">     885</span>              :   // Permanently connected: only the decrypt of the entry onOtp() asked for</span>
 <span id="L886"><span class="lineNum">     886</span>              :   // is ours, everything else belongs to a tree click or a Ctrl+C.</span>
-<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">          32 :   if (m_otpRequestFile.isEmpty() || file != m_otpRequestFile) {</span></span>
-<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">          28 :     return;</span></span>
+<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">          33 :   if (m_otpRequestFile.isEmpty() || file != m_otpRequestFile) {</span></span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">          29 :     return;</span></span>
 <span id="L889"><span class="lineNum">     889</span>              :   }</span>
 <span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">           6 :   m_otpRequestFile.clear();</span></span>
 <span id="L891"><span class="lineNum">     891</span>              : </span>
@@ -1250,13 +1250,13 @@
 <span id="L1177"><span class="lineNum">    1177</span>              :   }</span>
 <span id="L1178"><span class="lineNum">    1178</span> <span class="tlaGNC">          35 : }</span></span>
 <span id="L1179"><span class="lineNum">    1179</span>              : </span>
-<span id="L1180"><span class="lineNum">    1180</span> <span class="tlaGNC">          42 : void MainWindow::refreshMarkedSecrets(const AppSettings &amp;s) {</span></span>
-<span id="L1181"><span class="lineNum">    1181</span> <span class="tlaGNC">          42 :   if (s.hidePassword) {</span></span>
+<span id="L1180"><span class="lineNum">    1180</span> <span class="tlaGNC">          43 : void MainWindow::refreshMarkedSecrets(const AppSettings &amp;s) {</span></span>
+<span id="L1181"><span class="lineNum">    1181</span> <span class="tlaGNC">          43 :   if (s.hidePassword) {</span></span>
 <span id="L1182"><span class="lineNum">    1182</span> <span class="tlaGNC">           4 :     m_displayPanel-&gt;setMarkedSecrets(</span></span>
 <span id="L1183"><span class="lineNum">    1183</span> <span class="tlaGNC">           8 :         TemplateIO::secretFieldsIn(s.passTemplate) +</span></span>
 <span id="L1184"><span class="lineNum">    1184</span> <span class="tlaGNC">          12 :         TemplateIO::readSecretFields(s.passStore));</span></span>
 <span id="L1185"><span class="lineNum">    1185</span>              :   }</span>
-<span id="L1186"><span class="lineNum">    1186</span> <span class="tlaGNC">          42 : }</span></span>
+<span id="L1186"><span class="lineNum">    1186</span> <span class="tlaGNC">          43 : }</span></span>
 <span id="L1187"><span class="lineNum">    1187</span>              : </span>
 <span id="L1188"><span class="lineNum">    1188</span> <span class="tlaGNC">          43 : auto MainWindow::grepLineForDisplay(const QString &amp;line,</span></span>
 <span id="L1189"><span class="lineNum">    1189</span>              :                                     const AppSettings &amp;s) const -&gt; QString {</span>
@@ -1720,22 +1720,22 @@
 <span id="L1647"><span class="lineNum">    1647</span> <span class="tlaGNC">           6 :   QtPassSettings::getPass()-&gt;Remove(file, isDir);</span></span>
 <span id="L1648"><span class="lineNum">    1648</span>              : }</span>
 <span id="L1649"><span class="lineNum">    1649</span>              : </span>
-<span id="L1650"><span class="lineNum">    1650</span> <span class="tlaGNC">         103 : void MainWindow::cancelOtpRequest() {</span></span>
-<span id="L1651"><span class="lineNum">    1651</span> <span class="tlaGNC">         103 :   m_otpRequestFile.clear();</span></span>
-<span id="L1652"><span class="lineNum">    1652</span> <span class="tlaGNC">         103 :   m_copyRequestFile.clear();</span></span>
-<span id="L1653"><span class="lineNum">    1653</span> <span class="tlaGNC">         103 : }</span></span>
+<span id="L1650"><span class="lineNum">    1650</span> <span class="tlaGNC">         102 : void MainWindow::cancelOtpRequest() {</span></span>
+<span id="L1651"><span class="lineNum">    1651</span> <span class="tlaGNC">         102 :   m_otpRequestFile.clear();</span></span>
+<span id="L1652"><span class="lineNum">    1652</span> <span class="tlaGNC">         102 :   m_copyRequestFile.clear();</span></span>
+<span id="L1653"><span class="lineNum">    1653</span> <span class="tlaGNC">         102 : }</span></span>
 <span id="L1654"><span class="lineNum">    1654</span>              : </span>
-<span id="L1655"><span class="lineNum">    1655</span> <span class="tlaGNC">          38 : void MainWindow::onOperationError() {</span></span>
-<span id="L1656"><span class="lineNum">    1656</span> <span class="tlaGNC">          38 :   cancelOtpRequest();</span></span>
+<span id="L1655"><span class="lineNum">    1655</span> <span class="tlaGNC">          37 : void MainWindow::onOperationError() {</span></span>
+<span id="L1656"><span class="lineNum">    1656</span> <span class="tlaGNC">          37 :   cancelOtpRequest();</span></span>
 <span id="L1657"><span class="lineNum">    1657</span>              :   // executeWrapperStarted() emptied the panel and the browser when the</span>
 <span id="L1658"><span class="lineNum">    1658</span>              :   // operation started (a refusal says so too); what is left to forget is</span>
 <span id="L1659"><span class="lineNum">    1659</span>              :   // which entry the panel was about to show.</span>
-<span id="L1660"><span class="lineNum">    1660</span> <span class="tlaGNC">          38 :   m_shownFile.clear();</span></span>
+<span id="L1660"><span class="lineNum">    1660</span> <span class="tlaGNC">          37 :   m_shownFile.clear();</span></span>
 <span id="L1661"><span class="lineNum">    1661</span>              :   // A save's refresh waiting for its push is dropped: it would clear the</span>
 <span id="L1662"><span class="lineNum">    1662</span>              :   // push's error (or whatever failed before it) from the browser.</span>
-<span id="L1663"><span class="lineNum">    1663</span> <span class="tlaGNC">          38 :   m_refreshAfterPush.clear();</span></span>
+<span id="L1663"><span class="lineNum">    1663</span> <span class="tlaGNC">          37 :   m_refreshAfterPush.clear();</span></span>
 <span id="L1664"><span class="lineNum">    1664</span>              :   m_refreshAfterPushOwner = nullptr;</span>
-<span id="L1665"><span class="lineNum">    1665</span> <span class="tlaGNC">          38 : }</span></span>
+<span id="L1665"><span class="lineNum">    1665</span> <span class="tlaGNC">          37 : }</span></span>
 <span id="L1666"><span class="lineNum">    1666</span>              : </span>
 <span id="L1667"><span class="lineNum">    1667</span>              : // Derives the code in-process from one decrypt, so it works with either</span>
 <span id="L1668"><span class="lineNum">    1668</span>              : // backend on every platform; otpFromFileToClipboard() finishes the job.</span>
@@ -1926,8 +1926,8 @@
 <span id="L1853"><span class="lineNum">    1853</span>              :   }</span>
 <span id="L1854"><span class="lineNum">    1854</span> <span class="tlaGNC">           4 : }</span></span>
 <span id="L1855"><span class="lineNum">    1855</span>              : </span>
-<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">        8766 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
-<span id="L1857"><span class="lineNum">    1857</span> <span class="tlaGNC">        8766 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
+<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">        8774 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
+<span id="L1857"><span class="lineNum">    1857</span> <span class="tlaGNC">        8774 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
 <span id="L1858"><span class="lineNum">    1858</span>              :       event-&gt;type() == QEvent::PaletteChange) {</span>
 <span id="L1859"><span class="lineNum">    1859</span>              :     // Breeze gives these bars a &quot;header&quot; palette and, after a runtime</span>
 <span id="L1860"><span class="lineNum">    1860</span>              :     // light/dark switch, stamps the previous theme's colours back from a</span>
@@ -1935,7 +1935,7 @@
 <span id="L1862"><span class="lineNum">    1862</span>              :     // re-enter the style while it is still applying its palette.</span>
 <span id="L1863"><span class="lineNum">    1863</span> <span class="tlaGNC">          36 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L1864"><span class="lineNum">    1864</span>              :   }</span>
-<span id="L1865"><span class="lineNum">    1865</span> <span class="tlaGNC">        8766 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
+<span id="L1865"><span class="lineNum">    1865</span> <span class="tlaGNC">        8774 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
 <span id="L1866"><span class="lineNum">    1866</span> <span class="tlaGNC">           5 :     auto *key = dynamic_cast&lt;QKeyEvent *&gt;(event);</span></span>
 <span id="L1867"><span class="lineNum">    1867</span> <span class="tlaGNC">           5 :     if (key != nullptr &amp;&amp; key-&gt;key() == Qt::Key_Down) {</span></span>
 <span id="L1868"><span class="lineNum">    1868</span>              :       // Into whichever list is in sight: the tree, or content search results.</span>
@@ -1957,7 +1957,7 @@
 <span id="L1884"><span class="lineNum">    1884</span> <span class="tlaGNC">           3 :       return true;</span></span>
 <span id="L1885"><span class="lineNum">    1885</span>              :     }</span>
 <span id="L1886"><span class="lineNum">    1886</span>              :   }</span>
-<span id="L1887"><span class="lineNum">    1887</span> <span class="tlaGNC">        8763 :   return QObject::eventFilter(obj, event);</span></span>
+<span id="L1887"><span class="lineNum">    1887</span> <span class="tlaGNC">        8771 :   return QObject::eventFilter(obj, event);</span></span>
 <span id="L1888"><span class="lineNum">    1888</span>              : }</span>
 <span id="L1889"><span class="lineNum">    1889</span>              : </span>
 <span id="L1890"><span class="lineNum">    1890</span>              : // Only once the application palette changed (see m_themeSwitched): a bar</span>
@@ -2344,10 +2344,10 @@
 <span id="L2271"><span class="lineNum">    2271</span>              :   }</span>
 <span id="L2272"><span class="lineNum">    2272</span> <span class="tlaGNC">           9 : }</span></span>
 <span id="L2273"><span class="lineNum">    2273</span>              : </span>
-<span id="L2274"><span class="lineNum">    2274</span> <span class="tlaGNC">          33 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
+<span id="L2274"><span class="lineNum">    2274</span> <span class="tlaGNC">          34 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
 <span id="L2275"><span class="lineNum">    2275</span>              :                                              const QString &amp;file) {</span>
-<span id="L2276"><span class="lineNum">    2276</span> <span class="tlaGNC">          33 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
-<span id="L2277"><span class="lineNum">    2277</span> <span class="tlaGNC">          28 :     return;</span></span>
+<span id="L2276"><span class="lineNum">    2276</span> <span class="tlaGNC">          34 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
+<span id="L2277"><span class="lineNum">    2277</span> <span class="tlaGNC">          29 :     return;</span></span>
 <span id="L2278"><span class="lineNum">    2278</span>              :   }</span>
 <span id="L2279"><span class="lineNum">    2279</span> <span class="tlaGNC">           8 :   m_copyRequestFile.clear();</span></span>
 <span id="L2280"><span class="lineNum">    2280</span>              :   // The first line, without a list of every line (an entry can expand into</span>
