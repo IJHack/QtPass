@@ -76,6 +76,9 @@ jobs:
       # Qt Designer's on_<object>_<signal>() slots, the convention this code
       # base uses; range-loop-detach flags every range-for over a short
       # temporary, which has nobody to share with and so copies nothing.
+      # A finding carries clazy's own [-Wclazy-<check>] tag. The search is for
+      # that tag and not for "warning:", which clang also prints for a GCC
+      # flag in the compile commands that it does not know (#2460).
       - name: clazy
         if: matrix.tool == 'clazy'
         working-directory: build
@@ -85,7 +88,7 @@ jobs:
               -checks=level0,level1,no-connect-by-name,no-range-loop-detach \
               --header-filter="^${GITHUB_WORKSPACE}/src/[a-z0-9_]+\.h$" \
               2>&1 | tee clazy.log
-          if grep -q 'warning:' clazy.log; then
+          if grep -qF '[-Wclazy-' clazy.log; then
             echo "::error::clazy reported findings; see the log above."
             exit 1
           fi
