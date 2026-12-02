@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2011 Morgan Leborgne
 // SPDX-FileCopyrightText: 2015 Anne Jan Brouwer
 // SPDX-License-Identifier: MIT
+/**
+ * @file
+ * @brief Implements QProgressIndicator: the animation timer and the painting.
+ */
 #include "qprogressindicator.h"
 #include <QPainter>
 
-/**
- * @brief QProgressIndicator::QProgressIndicator constructor.
- * @param parent widget the indicator is placed in.
- */
 QProgressIndicator::QProgressIndicator(QWidget *parent) : QWidget(parent) {
   setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
   setFocusPolicy(Qt::NoFocus);
@@ -61,31 +61,16 @@ void QProgressIndicator::setColor(const QColor &color) {
   update();
 }
 
-/**
- * @brief QProgressIndicator::sizeHint default minimum size.
- * @return QSize(20, 20)
- */
 auto QProgressIndicator::sizeHint() const -> QSize { return {20, 20}; }
 
-/**
- * @brief QProgressIndicator::heightForWidth square ratio.
- * @param w requested width
- * @return w returned height
- */
 auto QProgressIndicator::heightForWidth(int w) const -> int { return w; }
 
-/**
- * @brief QProgressIndicator::timerEvent do the actual animation.
- */
 void QProgressIndicator::timerEvent(QTimerEvent * /*event*/) {
   m_angle = (m_angle + 30) % 360;
 
   update();
 }
 
-/**
- * @brief QProgressIndicator::paintEvent draw the spinner.
- */
 void QProgressIndicator::paintEvent(QPaintEvent * /*event*/) {
   if (!m_displayedWhenStopped && !isAnimated()) {
     return;
