@@ -1,16 +1,12 @@
 <map id="ImitatePass::isTrustedEntry" name="ImitatePass::isTrustedEntry">
-<area shape="rect" id="Node000001" title="Whether an entry that would gain readers is taken without a question: the user moved or copied it in,..." alt="" coords="5,31,203,58"/>
-<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a8c757d0ad98e9808fca7b78bb82bf2b3" title="SHA&#45;256 of an entry&#39;s bytes, read as a regular file without following a link." alt="" coords="251,31,423,58"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,42,237,44,232,45,203,47"/>
-<area shape="rect" id="Node000003" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="471,31,671,58"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,42,458,44,452,45,423,47"/>
+<area shape="rect" id="Node000001" title="Whether an entry that would gain readers is taken without a question: the user moved or copied it in,..." alt="" coords="5,5,203,33"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#a8c757d0ad98e9808fca7b78bb82bf2b3" title="SHA&#45;256 of an entry&#39;s bytes, read as a regular file without following a link." alt="" coords="251,5,423,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,17,237,19,232,19,203,22"/>
+<area shape="rect" id="Node000003" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="471,5,671,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="423,17,458,19,452,19,423,22"/>
 <area shape="rect" id="Node000004" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="961,5,1124,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="672,36,948,24,942,25,672,42"/>
-<area shape="rect" id="Node000005" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="719,56,913,84"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="672,52,706,58,701,58,672,58"/>
-<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="880,53,960,37,965,37,881,58"/>
-<area shape="rect" id="Node000006" href="$class_util.html#a8e427903937505b5e19ebbea7050494e" title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes." alt="" coords="965,57,1120,85"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="913,68,952,71,947,71,913,73"/>
-<area shape="rect" id="Node000007" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="1172,57,1329,85"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1120,69,1159,71,1154,71,1120,74"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="672,17,948,19,942,19,672,22"/>
+<area shape="rect" id="Node000005" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="719,31,913,58"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="672,27,706,33,701,33,672,32"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="913,31,943,30,948,30,913,36"/>
 </map>

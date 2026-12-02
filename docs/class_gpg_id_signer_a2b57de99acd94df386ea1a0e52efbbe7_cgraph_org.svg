@@ -117,9 +117,9 @@
 </g>
 </g>
 <!-- Node1&#45;&gt;Node27 -->
-<g id="edge35_Node000001_Node000027" class="edge">
+<g id="edge34_Node000001_Node000027" class="edge">
 <title>Node1&#45;&gt;Node27</title>
-<g id="a_edge35_Node000001_Node000027"><a xlink:title=" ">
+<g id="a_edge34_Node000001_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M60.71,-213.02C75.49,-195.75 106.45,-161.35 137.5,-137.75 148.72,-129.23 162,-121.3 173.92,-114.85"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="175.39,-118.03 182.61,-110.28 172.13,-111.83 175.39,-118.03"/>
 </a>
@@ -258,8 +258,8 @@
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" target="_top" xlink:title="Make process start its child without a controlling terminal.">
-<polygon fill="white" stroke="#666666" points="1407.5,-123.12 1243.75,-123.12 1243.75,-102.38 1407.5,-102.38 1407.5,-123.12"/>
-<text xml:space="preserve" text-anchor="middle" x="1325.62" y="-109.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::detachFromTerminal</text>
+<polygon fill="white" stroke="#666666" points="1407.5,-84.12 1243.75,-84.12 1243.75,-63.38 1407.5,-63.38 1407.5,-84.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1325.62" y="-70.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::detachFromTerminal</text>
 </a>
 </g>
 </g>
@@ -267,8 +267,8 @@
 <g id="edge9_Node000009_Node000010" class="edge">
 <title>Node9&#45;&gt;Node10</title>
 <g id="a_edge9_Node000009_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1203.24,-113.41C1212.48,-113.36 1222.18,-113.31 1231.9,-113.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1231.81,-116.76 1241.79,-113.2 1231.77,-109.76 1231.81,-116.76"/>
+<path fill="none" stroke="#63b8ff" d="M1191.33,-102.93C1213.78,-98.01 1240.54,-92.16 1264.17,-86.98"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1264.63,-90.46 1273.65,-84.91 1263.14,-83.63 1264.63,-90.46"/>
 </a>
 </g>
 </g>
@@ -294,8 +294,8 @@
 <g id="Node000012" class="node">
 <title>Node12</title>
 <g id="a_Node000012"><a xlink:href="class_executor.html#a96a40ee14be47ac090dea92e621d7be7" target="_top" xlink:title="The one rule for turning a configured executable into what runs.">
-<polygon fill="white" stroke="#666666" points="1402.25,-84.12 1249,-84.12 1249,-63.38 1402.25,-63.38 1402.25,-84.12"/>
-<text xml:space="preserve" text-anchor="middle" x="1325.62" y="-70.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::resolveExecutable</text>
+<polygon fill="white" stroke="#666666" points="1402.25,-123.12 1249,-123.12 1249,-102.38 1402.25,-102.38 1402.25,-123.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1325.62" y="-109.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::resolveExecutable</text>
 </a>
 </g>
 </g>
@@ -303,8 +303,8 @@
 <g id="edge11_Node000009_Node000012" class="edge">
 <title>Node9&#45;&gt;Node12</title>
 <g id="a_edge11_Node000009_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1191.33,-102.93C1213.78,-98.01 1240.54,-92.16 1264.17,-86.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1264.63,-90.46 1273.65,-84.91 1263.14,-83.63 1264.63,-90.46"/>
+<path fill="none" stroke="#63b8ff" d="M1203.24,-113.41C1214.2,-113.35 1225.82,-113.29 1237.34,-113.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1237.32,-116.73 1247.3,-113.17 1237.28,-109.73 1237.32,-116.73"/>
 </a>
 </g>
 </g>
@@ -345,18 +345,18 @@
 </g>
 </g>
 <!-- Node16&#45;&gt;Node14 -->
-<g id="edge32_Node000016_Node000014" class="edge">
+<g id="edge31_Node000016_Node000014" class="edge">
 <title>Node16&#45;&gt;Node14</title>
-<g id="a_edge32_Node000016_Node000014"><a xlink:title=" ">
+<g id="a_edge31_Node000016_Node000014"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M218.87,-258.5C236.32,-276.23 274.07,-311.09 314,-325.75 389.33,-353.4 483.11,-353.9 542.81,-350.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="543.02,-353.89 552.77,-349.74 542.57,-346.9 543.02,-353.89"/>
 </a>
 </g>
 </g>
 <!-- Node16&#45;&gt;Node15 -->
-<g id="edge33_Node000016_Node000015" class="edge">
+<g id="edge32_Node000016_Node000015" class="edge">
 <title>Node16&#45;&gt;Node15</title>
-<g id="a_edge33_Node000016_Node000015"><a xlink:title=" ">
+<g id="a_edge32_Node000016_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M244.52,-236.94C255.92,-232.44 268.13,-226.44 278,-218.75 299.03,-202.36 291.63,-185.26 314,-170.75 316.71,-168.99 319.56,-167.39 322.5,-165.92"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="323.63,-169.25 331.42,-162.06 320.85,-162.82 323.63,-169.25"/>
 </a>
@@ -426,9 +426,9 @@
 </g>
 </g>
 <!-- Node16&#45;&gt;Node26 -->
-<g id="edge34_Node000016_Node000026" class="edge">
+<g id="edge33_Node000016_Node000026" class="edge">
 <title>Node16&#45;&gt;Node26</title>
-<g id="a_edge34_Node000016_Node000026"><a xlink:title=" ">
+<g id="a_edge33_Node000016_Node000026"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M235.71,-236.98C256.79,-228.81 286.97,-217.67 314,-209.75 321.86,-207.45 330.17,-205.25 338.43,-203.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="339.23,-206.63 348.14,-200.9 337.6,-199.82 339.23,-206.63"/>
 </a>
@@ -465,8 +465,8 @@
 <g id="Node000021" class="node">
 <title>Node21</title>
 <g id="a_Node000021"><a xlink:href="class_util.html#a8e427903937505b5e19ebbea7050494e" target="_top" xlink:title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes.">
-<polygon fill="white" stroke="#666666" points="1024.5,-266.12 908.75,-266.12 908.75,-245.38 1024.5,-245.38 1024.5,-266.12"/>
-<text xml:space="preserve" text-anchor="middle" x="966.62" y="-252.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::readRegularFile</text>
+<polygon fill="white" stroke="#666666" points="661,-277.12 545.25,-277.12 545.25,-256.38 661,-256.38 661,-277.12"/>
+<text xml:space="preserve" text-anchor="middle" x="603.12" y="-263.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::readRegularFile</text>
 </a>
 </g>
 </g>
@@ -474,8 +474,8 @@
 <g id="edge25_Node000020_Node000021" class="edge">
 <title>Node20&#45;&gt;Node21</title>
 <g id="a_edge25_Node000020_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M468.19,-239.61C487.37,-242.44 508.49,-245.14 528,-246.75 658.15,-257.49 810.77,-257.87 897.04,-256.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="897.04,-260.45 907,-256.84 896.96,-253.46 897.04,-260.45"/>
+<path fill="none" stroke="#63b8ff" d="M460.51,-239.59C483.52,-244 510.3,-249.14 534.35,-253.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="533.57,-257.17 544.05,-255.61 534.89,-250.29 533.57,-257.17"/>
 </a>
 </g>
 </g>
@@ -501,8 +501,8 @@
 <g id="Node000022" class="node">
 <title>Node22</title>
 <g id="a_Node000022"><a xlink:href="class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" target="_top" xlink:title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob...">
-<polygon fill="white" stroke="#666666" points="1199.88,-266.12 1081.88,-266.12 1081.88,-245.38 1199.88,-245.38 1199.88,-266.12"/>
-<text xml:space="preserve" text-anchor="middle" x="1140.88" y="-252.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::openRegularFile</text>
+<polygon fill="white" stroke="#666666" points="845.75,-277.12 727.75,-277.12 727.75,-256.38 845.75,-256.38 845.75,-277.12"/>
+<text xml:space="preserve" text-anchor="middle" x="786.75" y="-263.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::openRegularFile</text>
 </a>
 </g>
 </g>
@@ -510,8 +510,8 @@
 <g id="edge26_Node000021_Node000022" class="edge">
 <title>Node21&#45;&gt;Node22</title>
 <g id="a_edge26_Node000021_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1024.98,-255.75C1039.49,-255.75 1055.22,-255.75 1070.26,-255.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1070.08,-259.25 1080.08,-255.75 1070.08,-252.25 1070.08,-259.25"/>
+<path fill="none" stroke="#63b8ff" d="M661.09,-266.75C678.5,-266.75 697.84,-266.75 716,-266.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="715.91,-270.25 725.91,-266.75 715.91,-263.25 715.91,-270.25"/>
 </a>
 </g>
 </g>
@@ -519,8 +519,8 @@
 <g id="Node000024" class="node">
 <title>Node24</title>
 <g id="a_Node000024"><a xlink:href="class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" target="_top" xlink:title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w...">
-<polygon fill="white" stroke="#666666" points="1027.88,-218.12 905.38,-218.12 905.38,-197.38 1027.88,-197.38 1027.88,-218.12"/>
-<text xml:space="preserve" text-anchor="middle" x="966.62" y="-204.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::isAbsoluteFsPath</text>
+<polygon fill="white" stroke="#666666" points="1027.88,-219.12 905.38,-219.12 905.38,-198.38 1027.88,-198.38 1027.88,-219.12"/>
+<text xml:space="preserve" text-anchor="middle" x="966.62" y="-205.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::isAbsoluteFsPath</text>
 </a>
 </g>
 </g>
@@ -528,8 +528,8 @@
 <g id="edge28_Node000023_Node000024" class="edge">
 <title>Node23&#45;&gt;Node24</title>
 <g id="a_edge28_Node000023_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M656.27,-216.92C674.52,-213.62 695.21,-210.42 714.25,-208.75 774.55,-203.47 843.3,-203.61 893.64,-204.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="893.45,-208.35 903.54,-205.13 893.64,-201.36 893.45,-208.35"/>
+<path fill="none" stroke="#63b8ff" d="M678.59,-223.84C741.63,-220.52 831.43,-215.8 893.73,-212.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="893.72,-216.03 903.52,-212.01 893.35,-209.04 893.72,-216.03"/>
 </a>
 </g>
 </g>
@@ -537,8 +537,8 @@
 <g id="Node000025" class="node">
 <title>Node25</title>
 <g id="a_Node000025"><a xlink:href="class_util.html#ab22e866d6db73831a0414056d34f6027" target="_top" xlink:title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it.">
-<polygon fill="white" stroke="#666666" points="859.25,-238.12 714.25,-238.12 714.25,-217.38 859.25,-217.38 859.25,-238.12"/>
-<text xml:space="preserve" text-anchor="middle" x="786.75" y="-224.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::readRegularFileUnder</text>
+<polygon fill="white" stroke="#666666" points="859.25,-200.12 714.25,-200.12 714.25,-179.38 859.25,-179.38 859.25,-200.12"/>
+<text xml:space="preserve" text-anchor="middle" x="786.75" y="-186.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::readRegularFileUnder</text>
 </a>
 </g>
 </g>
@@ -546,17 +546,8 @@
 <g id="edge29_Node000023_Node000025" class="edge">
 <title>Node23&#45;&gt;Node25</title>
 <g id="a_edge29_Node000023_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M678.52,-227.75C686.45,-227.75 694.54,-227.75 702.56,-227.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="702.3,-231.25 712.3,-227.75 702.3,-224.25 702.3,-231.25"/>
-</a>
-</g>
-</g>
-<!-- Node25&#45;&gt;Node21 -->
-<g id="edge31_Node000025_Node000021" class="edge">
-<title>Node25&#45;&gt;Node21</title>
-<g id="a_edge31_Node000025_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M856.78,-238.62C870.13,-240.72 884.11,-242.92 897.43,-245.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="896.53,-248.42 906.95,-246.51 897.61,-241.5 896.53,-248.42"/>
+<path fill="none" stroke="#63b8ff" d="M655.69,-216.96C676.58,-212.59 700.92,-207.5 722.84,-202.91"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="723.51,-206.35 732.58,-200.87 722.07,-199.5 723.51,-206.35"/>
 </a>
 </g>
 </g>
@@ -564,8 +555,8 @@
 <g id="edge30_Node000025_Node000024" class="edge">
 <title>Node25&#45;&gt;Node24</title>
 <g id="a_edge30_Node000025_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M859.59,-219.67C870.87,-218.4 882.53,-217.09 893.81,-215.82"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="893.88,-219.34 903.43,-214.74 893.1,-212.38 893.88,-219.34"/>
+<path fill="none" stroke="#63b8ff" d="M859.59,-197.42C870.87,-198.63 882.53,-199.87 893.81,-201.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="893.12,-204.52 903.43,-202.11 893.86,-197.56 893.12,-204.52"/>
 </a>
 </g>
 </g>
@@ -579,9 +570,9 @@
 </g>
 </g>
 <!-- Node27&#45;&gt;Node28 -->
-<g id="edge36_Node000027_Node000028" class="edge">
+<g id="edge35_Node000027_Node000028" class="edge">
 <title>Node27&#45;&gt;Node28</title>
-<g id="a_edge36_Node000027_Node000028"><a xlink:title=" ">
+<g id="a_edge35_Node000027_Node000028"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M272.83,-90.79C289.68,-88.7 308.03,-86.42 325.47,-84.25"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="325.78,-87.74 335.27,-83.04 324.91,-80.8 325.78,-87.74"/>
 </a>
@@ -597,9 +588,9 @@
 </g>
 </g>
 <!-- Node28&#45;&gt;Node29 -->
-<g id="edge37_Node000028_Node000029" class="edge">
+<g id="edge36_Node000028_Node000029" class="edge">
 <title>Node28&#45;&gt;Node29</title>
-<g id="a_edge37_Node000028_Node000029"><a xlink:title=" ">
+<g id="a_edge36_Node000028_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M469.15,-74.75C493.77,-74.75 521.56,-74.75 545.35,-74.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="545.17,-78.25 555.17,-74.75 545.17,-71.25 545.17,-78.25"/>
 </a>

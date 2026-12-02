@@ -42,18 +42,18 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">94.5&nbsp;%</td>
-            <td class="headerCovTableEntry">690</td>
-            <td class="headerCovTableEntry">652</td>
+            <td class="headerCovTableEntryHi">94.9&nbsp;%</td>
+            <td class="headerCovTableEntry">688</td>
+            <td class="headerCovTableEntry">653</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 20:40:23</td>
+            <td class="headerValue">2026-12-02 21:52:17</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">79</td>
-            <td class="headerCovTableEntry">79</td>
+            <td class="headerCovTableEntry">82</td>
+            <td class="headerCovTableEntry">82</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -175,8 +175,8 @@
 <span id="L102"><span class="lineNum">     102</span>              :   return path;</span>
 <span id="L103"><span class="lineNum">     103</span>              : }</span>
 <span id="L104"><span class="lineNum">     104</span>              : </span>
-<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">      143190 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">      143190 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">      145925 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">      145925 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
 <span id="L107"><span class="lineNum">     107</span>              : }</span>
 <span id="L108"><span class="lineNum">     108</span>              : </span>
 <span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">        1421 : auto Util::joinPath(const QString &amp;dir, const QString &amp;name) -&gt; QString {</span></span>
@@ -828,9 +828,9 @@
 <span id="L755"><span class="lineNum">     755</span> <span class="tlaGNC">         220 :   return QFile(executable).exists();</span></span>
 <span id="L756"><span class="lineNum">     756</span>              : }</span>
 <span id="L757"><span class="lineNum">     757</span>              : </span>
-<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">      141207 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
-<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">      141214 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
-<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">      141207 :   return expr;</span></span>
+<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">      144104 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">      144111 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
+<span id="L760"><span class="lineNum">     760</span> <span class="tlaGNC">      144104 :   return expr;</span></span>
 <span id="L761"><span class="lineNum">     761</span>              : }</span>
 <span id="L762"><span class="lineNum">     762</span>              : </span>
 <span id="L763"><span class="lineNum">     763</span>              : // Stops at whitespace, quotes and brackets so a URL on its own line keeps no</span>
@@ -1031,30 +1031,30 @@
 <span id="L958"><span class="lineNum">     958</span> <span class="tlaGNC">         158 :   return html;</span></span>
 <span id="L959"><span class="lineNum">     959</span> <span class="tlaGNC">         158 : }</span></span>
 <span id="L960"><span class="lineNum">     960</span>              : </span>
-<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">     5345539 : auto Util::isOtherBlockBreak(QChar c) -&gt; bool {</span></span>
-<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">     5345539 :   const char16_t u = c.unicode();</span></span>
-<span id="L963"><span class="lineNum">     963</span> <span class="tlaGNC">     5345539 :   return u == u'\r' || u == 0x2029 || u == 0xFDD0 || u == 0xFDD1;</span></span>
+<span id="L961"><span class="lineNum">     961</span> <span class="tlaGNC">     5345553 : auto Util::isOtherBlockBreak(QChar c) -&gt; bool {</span></span>
+<span id="L962"><span class="lineNum">     962</span> <span class="tlaGNC">     5345553 :   const char16_t u = c.unicode();</span></span>
+<span id="L963"><span class="lineNum">     963</span> <span class="tlaGNC">     5345553 :   return u == u'\r' || u == 0x2029 || u == 0xFDD0 || u == 0xFDD1;</span></span>
 <span id="L964"><span class="lineNum">     964</span>              : }</span>
 <span id="L965"><span class="lineNum">     965</span>              : </span>
 <span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">         228 : auto Util::withoutOtherBlockBreaks(QString text) -&gt; QString {</span></span>
-<span id="L967"><span class="lineNum">     967</span> <span class="tlaGNC">      564423 :   for (QChar &amp;c : text) {</span></span>
-<span id="L968"><span class="lineNum">     968</span> <span class="tlaGNC">      564195 :     if (isOtherBlockBreak(c)) {</span></span>
+<span id="L967"><span class="lineNum">     967</span> <span class="tlaGNC">      564457 :   for (QChar &amp;c : text) {</span></span>
+<span id="L968"><span class="lineNum">     968</span> <span class="tlaGNC">      564229 :     if (isOtherBlockBreak(c)) {</span></span>
 <span id="L969"><span class="lineNum">     969</span> <span class="tlaGNC">        8002 :       c = QLatin1Char(' ');</span></span>
 <span id="L970"><span class="lineNum">     970</span>              :     }</span>
 <span id="L971"><span class="lineNum">     971</span>              :   }</span>
 <span id="L972"><span class="lineNum">     972</span> <span class="tlaGNC">         228 :   return text;</span></span>
 <span id="L973"><span class="lineNum">     973</span>              : }</span>
 <span id="L974"><span class="lineNum">     974</span>              : </span>
-<span id="L975"><span class="lineNum">     975</span> <span class="tlaGNC">         540 : auto Util::hasLongUnbrokenRun(QStringView text) -&gt; bool {</span></span>
+<span id="L975"><span class="lineNum">     975</span> <span class="tlaGNC">         539 : auto Util::hasLongUnbrokenRun(QStringView text) -&gt; bool {</span></span>
 <span id="L976"><span class="lineNum">     976</span>              :   qsizetype run = 0;</span>
-<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">    11196858 :   for (const QChar c : text) {</span></span>
+<span id="L977"><span class="lineNum">     977</span> <span class="tlaGNC">    11196891 :   for (const QChar c : text) {</span></span>
 <span id="L978"><span class="lineNum">     978</span>              :     // A no-break space (U+00A0, U+2007, U+202F) is white space to</span>
 <span id="L979"><span class="lineNum">     979</span>              :     // isSpace(), but Qt does not wrap at it.</span>
 <span id="L980"><span class="lineNum">     980</span>              :     const char16_t u = c.unicode();</span>
 <span id="L981"><span class="lineNum">     981</span>              :     const bool breaks =</span>
-<span id="L982"><span class="lineNum">     982</span> <span class="tlaGNC">    11196331 :         c.isSpace() &amp;&amp; u != 0x00A0 &amp;&amp; u != 0x2007 &amp;&amp; u != 0x202F;</span></span>
-<span id="L983"><span class="lineNum">     983</span> <span class="tlaGNC">    11126969 :     run = breaks ? 0 : run + 1;</span></span>
-<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">    11196331 :     if (run &gt; kMaxUnbrokenRun) {</span></span>
+<span id="L982"><span class="lineNum">     982</span> <span class="tlaGNC">    11196365 :         c.isSpace() &amp;&amp; u != 0x00A0 &amp;&amp; u != 0x2007 &amp;&amp; u != 0x202F;</span></span>
+<span id="L983"><span class="lineNum">     983</span> <span class="tlaGNC">    11126997 :     run = breaks ? 0 : run + 1;</span></span>
+<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">    11196365 :     if (run &gt; kMaxUnbrokenRun) {</span></span>
 <span id="L985"><span class="lineNum">     985</span>              :       return true;</span>
 <span id="L986"><span class="lineNum">     986</span>              :     }</span>
 <span id="L987"><span class="lineNum">     987</span>              :   }</span>
@@ -1103,14 +1103,14 @@
 <span id="L1030"><span class="lineNum">    1030</span>              :   // Text before this index is in bounded already, or dropped.</span>
 <span id="L1031"><span class="lineNum">    1031</span>              :   qsizetype from = 0;</span>
 <span id="L1032"><span class="lineNum">    1032</span>              :   qsizetype run = 0;</span>
-<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">    20772415 :   for (qsizetype i = 0; i &lt; text.size(); ++i) {</span></span>
+<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">    20772449 :   for (qsizetype i = 0; i &lt; text.size(); ++i) {</span></span>
 <span id="L1034"><span class="lineNum">    1034</span>              :     const QChar ch = text.at(i);</span>
-<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">    20753330 :     if (!ch.isSpace() || ch == QLatin1Char('\t') || ch == QLatin1Char('\n')) {</span></span>
+<span id="L1035"><span class="lineNum">    1035</span> <span class="tlaGNC">    20753364 :     if (!ch.isSpace() || ch == QLatin1Char('\t') || ch == QLatin1Char('\n')) {</span></span>
 <span id="L1036"><span class="lineNum">    1036</span>              :       run = 0;</span>
-<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">    20599282 :       continue;</span></span>
+<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">    20599311 :       continue;</span></span>
 <span id="L1038"><span class="lineNum">    1038</span>              :     }</span>
-<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaGNC">      154048 :     if (++run &lt;= kMaxSpaceRun) {</span></span>
-<span id="L1040"><span class="lineNum">    1040</span> <span class="tlaGNC">       18511 :       continue;</span></span>
+<span id="L1039"><span class="lineNum">    1039</span> <span class="tlaGNC">      154053 :     if (++run &lt;= kMaxSpaceRun) {</span></span>
+<span id="L1040"><span class="lineNum">    1040</span> <span class="tlaGNC">       18516 :       continue;</span></span>
 <span id="L1041"><span class="lineNum">    1041</span>              :     }</span>
 <span id="L1042"><span class="lineNum">    1042</span> <span class="tlaGNC">      135537 :     if (run == kMaxSpaceRun + 1) {</span></span>
 <span id="L1043"><span class="lineNum">    1043</span> <span class="tlaGNC">           6 :       bounded += QStringView(text).sliced(from, i - from);</span></span>
@@ -1198,8 +1198,8 @@
 <span id="L1125"><span class="lineNum">    1125</span> <span class="tlaGNC">         798 : }</span></span>
 <span id="L1126"><span class="lineNum">    1126</span>              : </span>
 <span id="L1127"><span class="lineNum">    1127</span>              : /// A symlink or an NTFS junction: never entered, never listed.</span>
-<span id="L1128"><span class="lineNum">    1128</span> <span class="tlaGNC">      156124 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
-<span id="L1129"><span class="lineNum">    1129</span> <span class="tlaGNC">      156124 :   return entry.isSymLink() || entry.isJunction();</span></span>
+<span id="L1128"><span class="lineNum">    1128</span> <span class="tlaGNC">      158869 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
+<span id="L1129"><span class="lineNum">    1129</span> <span class="tlaGNC">      158869 :   return entry.isSymLink() || entry.isJunction();</span></span>
 <span id="L1130"><span class="lineNum">    1130</span>              : }</span>
 <span id="L1131"><span class="lineNum">    1131</span>              : </span>
 <span id="L1132"><span class="lineNum">    1132</span>              : /// Hidden by attribute, or by the dot convention on every platform: Qt 6.11</span>
@@ -1282,11 +1282,11 @@
 <span id="L1209"><span class="lineNum">    1209</span>              : #endif</span>
 <span id="L1210"><span class="lineNum">    1210</span>              : }</span>
 <span id="L1211"><span class="lineNum">    1211</span>              : </span>
-<span id="L1212"><span class="lineNum">    1212</span> <span class="tlaGNC">      143272 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L1213"><span class="lineNum">    1213</span> <span class="tlaGNC">      286544 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
+<span id="L1212"><span class="lineNum">    1212</span> <span class="tlaGNC">      146017 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L1213"><span class="lineNum">    1213</span> <span class="tlaGNC">      292034 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
 <span id="L1214"><span class="lineNum">    1214</span>              : }</span>
 <span id="L1215"><span class="lineNum">    1215</span>              : </span>
-<span id="L1216"><span class="lineNum">    1216</span> <span class="tlaGNC">      139116 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
+<span id="L1216"><span class="lineNum">    1216</span> <span class="tlaGNC">      141791 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
 <span id="L1217"><span class="lineNum">    1217</span>              :                        bool includeSelf) -&gt; bool {</span>
 <span id="L1218"><span class="lineNum">    1218</span>              :   // &quot;C:/Store&quot; and &quot;c:/store&quot; are one directory on Windows; a path spelled</span>
 <span id="L1219"><span class="lineNum">    1219</span>              :   // the other way must not skip the walk (as in Pass::getGpgIdPath).</span>
@@ -1295,24 +1295,24 @@
 <span id="L1222"><span class="lineNum">    1222</span>              : #else</span>
 <span id="L1223"><span class="lineNum">    1223</span>              :   constexpr auto cs = Qt::CaseSensitive;</span>
 <span id="L1224"><span class="lineNum">    1224</span>              : #endif</span>
-<span id="L1225"><span class="lineNum">    1225</span> <span class="tlaGNC">      139116 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
+<span id="L1225"><span class="lineNum">    1225</span> <span class="tlaGNC">      141791 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
 <span id="L1226"><span class="lineNum">    1226</span>              :   // A root of &quot;/&quot; or &quot;C:/&quot; already ends in the separator.</span>
 <span id="L1227"><span class="lineNum">    1227</span>              :   const QString prefix =</span>
-<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">      139116 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
+<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">      141791 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
 <span id="L1229"><span class="lineNum">    1229</span>              :   const auto isRoot = [&amp;](const QString &amp;p) {</span>
-<span id="L1230"><span class="lineNum">    1230</span> <span class="tlaGNC">      142314 :     return p.compare(root, cs) == 0;</span></span>
+<span id="L1230"><span class="lineNum">    1230</span> <span class="tlaGNC">      145028 :     return p.compare(root, cs) == 0;</span></span>
 <span id="L1231"><span class="lineNum">    1231</span>              :   };</span>
-<span id="L1232"><span class="lineNum">    1232</span> <span class="tlaGNC">      139116 :   QString current = QDir::cleanPath(path);</span></span>
-<span id="L1233"><span class="lineNum">    1233</span> <span class="tlaGNC">      139116 :   if (!current.startsWith(prefix, cs)) {</span></span>
+<span id="L1232"><span class="lineNum">    1232</span> <span class="tlaGNC">      141791 :   QString current = QDir::cleanPath(path);</span></span>
+<span id="L1233"><span class="lineNum">    1233</span> <span class="tlaGNC">      141791 :   if (!current.startsWith(prefix, cs)) {</span></span>
 <span id="L1234"><span class="lineNum">    1234</span>              :     // Not under the store as named: only the entry itself can be judged.</span>
 <span id="L1235"><span class="lineNum">    1235</span> <span class="tlaGNC">         568 :     return includeSelf &amp;&amp; !isRoot(current) &amp;&amp; isLinkedFolder(current);</span></span>
 <span id="L1236"><span class="lineNum">    1236</span>              :   }</span>
-<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaGNC">      138832 :   if (!includeSelf) {</span></span>
-<span id="L1238"><span class="lineNum">    1238</span> <span class="tlaGNC">      275658 :     current = QFileInfo(current).path();</span></span>
+<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaGNC">      141507 :   if (!includeSelf) {</span></span>
+<span id="L1238"><span class="lineNum">    1238</span> <span class="tlaGNC">      281008 :     current = QFileInfo(current).path();</span></span>
 <span id="L1239"><span class="lineNum">    1239</span>              :   }</span>
-<span id="L1240"><span class="lineNum">    1240</span> <span class="tlaGNC">      142030 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
-<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaGNC">        6396 :        current = QFileInfo(current).path()) {</span></span>
-<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaGNC">        3251 :     if (isLinkedFolder(current)) {</span></span>
+<span id="L1240"><span class="lineNum">    1240</span> <span class="tlaGNC">      144744 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
+<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaGNC">        6474 :        current = QFileInfo(current).path()) {</span></span>
+<span id="L1242"><span class="lineNum">    1242</span> <span class="tlaGNC">        3290 :     if (isLinkedFolder(current)) {</span></span>
 <span id="L1243"><span class="lineNum">    1243</span>              :       return true;</span>
 <span id="L1244"><span class="lineNum">    1244</span>              :     }</span>
 <span id="L1245"><span class="lineNum">    1245</span>              :   }</span>
@@ -1442,556 +1442,643 @@
 <span id="L1369"><span class="lineNum">    1369</span>              : #endif</span>
 <span id="L1370"><span class="lineNum">    1370</span>              : }</span>
 <span id="L1371"><span class="lineNum">    1371</span>              : </span>
-<span id="L1372"><span class="lineNum">    1372</span> <span class="tlaGNC">         635 : auto Util::openRegularFile(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1372"><span class="lineNum">    1372</span>              : namespace {</span>
 <span id="L1373"><span class="lineNum">    1373</span>              : #ifdef Q_OS_WIN</span>
-<span id="L1374"><span class="lineNum">    1374</span>              :   // FILE_FLAG_OPEN_REPARSE_POINT opens a symbolic link or junction itself</span>
-<span id="L1375"><span class="lineNum">    1375</span>              :   // rather than its target, so the handle's attributes say what the name</span>
-<span id="L1376"><span class="lineNum">    1376</span>              :   // was at the moment of the open.</span>
-<span id="L1377"><span class="lineNum">    1377</span>              :   const std::wstring native =</span>
-<span id="L1378"><span class="lineNum">    1378</span>              :       QDir::toNativeSeparators(QFileInfo(path).absoluteFilePath())</span>
-<span id="L1379"><span class="lineNum">    1379</span>              :           .toStdWString();</span>
-<span id="L1380"><span class="lineNum">    1380</span>              :   HANDLE handle = CreateFileW(</span>
-<span id="L1381"><span class="lineNum">    1381</span>              :       native.c_str(), GENERIC_READ,</span>
-<span id="L1382"><span class="lineNum">    1382</span>              :       FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,</span>
-<span id="L1383"><span class="lineNum">    1383</span>              :       OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);</span>
-<span id="L1384"><span class="lineNum">    1384</span>              :   if (handle == INVALID_HANDLE_VALUE) {</span>
-<span id="L1385"><span class="lineNum">    1385</span>              :     return false;</span>
-<span id="L1386"><span class="lineNum">    1386</span>              :   }</span>
-<span id="L1387"><span class="lineNum">    1387</span>              :   BY_HANDLE_FILE_INFORMATION info{};</span>
-<span id="L1388"><span class="lineNum">    1388</span>              :   if (!GetFileInformationByHandle(handle, &amp;info) ||</span>
-<span id="L1389"><span class="lineNum">    1389</span>              :       (info.dwFileAttributes &amp;</span>
-<span id="L1390"><span class="lineNum">    1390</span>              :        (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) != 0 ||</span>
-<span id="L1391"><span class="lineNum">    1391</span>              :       GetFileType(handle) != FILE_TYPE_DISK) {</span>
-<span id="L1392"><span class="lineNum">    1392</span>              :     CloseHandle(handle);</span>
-<span id="L1393"><span class="lineNum">    1393</span>              :     return false;</span>
-<span id="L1394"><span class="lineNum">    1394</span>              :   }</span>
-<span id="L1395"><span class="lineNum">    1395</span>              :   if ((info.dwFileAttributes &amp; FILE_ATTRIBUTE_REPARSE_POINT) != 0) {</span>
-<span id="L1396"><span class="lineNum">    1396</span>              :     // A link, a junction or anything else that names another file is</span>
-<span id="L1397"><span class="lineNum">    1397</span>              :     // refused. Any other reparse point (the placeholder of a cloud</span>
-<span id="L1398"><span class="lineNum">    1398</span>              :     // provider such as OneDrive, whose content is not on disk yet) is</span>
-<span id="L1399"><span class="lineNum">    1399</span>              :     // opened once more through it, so its filter fetches the content, and</span>
-<span id="L1400"><span class="lineNum">    1400</span>              :     // only when that open reaches the very same file.</span>
-<span id="L1401"><span class="lineNum">    1401</span>              :     FILE_ATTRIBUTE_TAG_INFO tag{};</span>
-<span id="L1402"><span class="lineNum">    1402</span>              :     if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &amp;tag,</span>
-<span id="L1403"><span class="lineNum">    1403</span>              :                                       sizeof(tag)) ||</span>
-<span id="L1404"><span class="lineNum">    1404</span>              :         IsReparseTagNameSurrogate(tag.ReparseTag)) {</span>
-<span id="L1405"><span class="lineNum">    1405</span>              :       CloseHandle(handle);</span>
-<span id="L1406"><span class="lineNum">    1406</span>              :       return false;</span>
-<span id="L1407"><span class="lineNum">    1407</span>              :     }</span>
-<span id="L1408"><span class="lineNum">    1408</span>              :     HANDLE through =</span>
-<span id="L1409"><span class="lineNum">    1409</span>              :         CreateFileW(native.c_str(), GENERIC_READ,</span>
-<span id="L1410"><span class="lineNum">    1410</span>              :                     FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,</span>
-<span id="L1411"><span class="lineNum">    1411</span>              :                     nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);</span>
-<span id="L1412"><span class="lineNum">    1412</span>              :     // The 128-bit file ID: the 64-bit index in BY_HANDLE_FILE_INFORMATION</span>
-<span id="L1413"><span class="lineNum">    1413</span>              :     // is not unique on ReFS.</span>
-<span id="L1414"><span class="lineNum">    1414</span>              :     FILE_ID_INFO firstId{};</span>
-<span id="L1415"><span class="lineNum">    1415</span>              :     FILE_ID_INFO throughId{};</span>
-<span id="L1416"><span class="lineNum">    1416</span>              :     BY_HANDLE_FILE_INFORMATION after{};</span>
-<span id="L1417"><span class="lineNum">    1417</span>              :     const bool same =</span>
-<span id="L1418"><span class="lineNum">    1418</span>              :         through != INVALID_HANDLE_VALUE &amp;&amp;</span>
-<span id="L1419"><span class="lineNum">    1419</span>              :         GetFileInformationByHandleEx(handle, FileIdInfo, &amp;firstId,</span>
-<span id="L1420"><span class="lineNum">    1420</span>              :                                      sizeof(firstId)) &amp;&amp;</span>
-<span id="L1421"><span class="lineNum">    1421</span>              :         GetFileInformationByHandleEx(through, FileIdInfo, &amp;throughId,</span>
-<span id="L1422"><span class="lineNum">    1422</span>              :                                      sizeof(throughId)) &amp;&amp;</span>
-<span id="L1423"><span class="lineNum">    1423</span>              :         firstId.VolumeSerialNumber == throughId.VolumeSerialNumber &amp;&amp;</span>
-<span id="L1424"><span class="lineNum">    1424</span>              :         std::memcmp(&amp;firstId.FileId, &amp;throughId.FileId,</span>
-<span id="L1425"><span class="lineNum">    1425</span>              :                     sizeof(firstId.FileId)) == 0 &amp;&amp;</span>
-<span id="L1426"><span class="lineNum">    1426</span>              :         GetFileInformationByHandle(through, &amp;after) &amp;&amp;</span>
-<span id="L1427"><span class="lineNum">    1427</span>              :         (after.dwFileAttributes &amp;</span>
-<span id="L1428"><span class="lineNum">    1428</span>              :          (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) == 0 &amp;&amp;</span>
-<span id="L1429"><span class="lineNum">    1429</span>              :         GetFileType(through) == FILE_TYPE_DISK;</span>
-<span id="L1430"><span class="lineNum">    1430</span>              :     CloseHandle(handle);</span>
-<span id="L1431"><span class="lineNum">    1431</span>              :     if (!same) {</span>
-<span id="L1432"><span class="lineNum">    1432</span>              :       if (through != INVALID_HANDLE_VALUE) {</span>
-<span id="L1433"><span class="lineNum">    1433</span>              :         CloseHandle(through);</span>
-<span id="L1434"><span class="lineNum">    1434</span>              :       }</span>
-<span id="L1435"><span class="lineNum">    1435</span>              :       return false;</span>
-<span id="L1436"><span class="lineNum">    1436</span>              :     }</span>
-<span id="L1437"><span class="lineNum">    1437</span>              :     handle = through;</span>
-<span id="L1438"><span class="lineNum">    1438</span>              :   }</span>
-<span id="L1439"><span class="lineNum">    1439</span>              :   const int fd = _open_osfhandle(reinterpret_cast&lt;intptr_t&gt;(handle),</span>
-<span id="L1440"><span class="lineNum">    1440</span>              :                                  _O_RDONLY | _O_BINARY);</span>
-<span id="L1441"><span class="lineNum">    1441</span>              :   if (fd &lt; 0) {</span>
-<span id="L1442"><span class="lineNum">    1442</span>              :     CloseHandle(handle);</span>
-<span id="L1443"><span class="lineNum">    1443</span>              :     return false;</span>
-<span id="L1444"><span class="lineNum">    1444</span>              :   }</span>
-<span id="L1445"><span class="lineNum">    1445</span>              :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span>
-<span id="L1446"><span class="lineNum">    1446</span>              :     _close(fd);</span>
-<span id="L1447"><span class="lineNum">    1447</span>              :     return false;</span>
-<span id="L1448"><span class="lineNum">    1448</span>              :   }</span>
-<span id="L1449"><span class="lineNum">    1449</span>              :   return true;</span>
-<span id="L1450"><span class="lineNum">    1450</span>              : #else</span>
-<span id="L1451"><span class="lineNum">    1451</span>              :   // O_NOFOLLOW fails with ELOOP on a symbolic link; O_NONBLOCK keeps a FIFO</span>
-<span id="L1452"><span class="lineNum">    1452</span>              :   // from blocking the open until fstat() can refuse it.</span>
-<span id="L1453"><span class="lineNum">    1453</span> <span class="tlaGNC">         635 :   const int fd = ::open(QFile::encodeName(path).constData(),</span></span>
-<span id="L1454"><span class="lineNum">    1454</span>              :                         O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
-<span id="L1455"><span class="lineNum">    1455</span> <span class="tlaGNC">         635 :   if (fd &lt; 0) {</span></span>
-<span id="L1456"><span class="lineNum">    1456</span>              :     return false;</span>
-<span id="L1457"><span class="lineNum">    1457</span>              :   }</span>
-<span id="L1458"><span class="lineNum">    1458</span> <span class="tlaGNC">         590 :   struct stat st{};</span></span>
-<span id="L1459"><span class="lineNum">    1459</span> <span class="tlaGNC">         590 :   if (::fstat(fd, &amp;st) != 0 || !S_ISREG(st.st_mode)) {</span></span>
-<span id="L1460"><span class="lineNum">    1460</span> <span class="tlaGNC">           7 :     ::close(fd);</span></span>
-<span id="L1461"><span class="lineNum">    1461</span> <span class="tlaGNC">           7 :     return false;</span></span>
-<span id="L1462"><span class="lineNum">    1462</span>              :   }</span>
-<span id="L1463"><span class="lineNum">    1463</span>              :   // The descriptor, not the name, is what QFile opens here: the object</span>
-<span id="L1464"><span class="lineNum">    1464</span>              :   // fstat() judged is the object read. CodeQL's check-then-use pattern</span>
-<span id="L1465"><span class="lineNum">    1465</span>              :   // matcher sees an open after a check and cannot tell (its alert on this</span>
-<span id="L1466"><span class="lineNum">    1466</span>              :   // line is dismissed as a false positive; inline suppression comments are</span>
-<span id="L1467"><span class="lineNum">    1467</span>              :   // not read by the default setup).</span>
-<span id="L1468"><span class="lineNum">    1468</span> <span class="tlaGNC">         583 :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span></span>
-<span id="L1469"><span class="lineNum">    1469</span> <span class="tlaUNC">           0 :     ::close(fd);</span></span>
-<span id="L1470"><span class="lineNum">    1470</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L1374"><span class="lineNum">    1374</span>              : /**</span>
+<span id="L1375"><span class="lineNum">    1375</span>              :  * @brief The attributes of an open handle when it is a file on disk.</span>
+<span id="L1376"><span class="lineNum">    1376</span>              :  * @param handle The open handle.</span>
+<span id="L1377"><span class="lineNum">    1377</span>              :  * @return The attributes; nothing for a directory, a device, anything that</span>
+<span id="L1378"><span class="lineNum">    1378</span>              :  *         is not a disk file, or when they cannot be read.</span>
+<span id="L1379"><span class="lineNum">    1379</span>              :  */</span>
+<span id="L1380"><span class="lineNum">    1380</span>              : auto diskFileAttributes(HANDLE handle) -&gt; std::optional&lt;DWORD&gt; {</span>
+<span id="L1381"><span class="lineNum">    1381</span>              :   BY_HANDLE_FILE_INFORMATION info{};</span>
+<span id="L1382"><span class="lineNum">    1382</span>              :   if (!GetFileInformationByHandle(handle, &amp;info) ||</span>
+<span id="L1383"><span class="lineNum">    1383</span>              :       (info.dwFileAttributes &amp;</span>
+<span id="L1384"><span class="lineNum">    1384</span>              :        (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_DEVICE)) != 0 ||</span>
+<span id="L1385"><span class="lineNum">    1385</span>              :       GetFileType(handle) != FILE_TYPE_DISK) {</span>
+<span id="L1386"><span class="lineNum">    1386</span>              :     return std::nullopt;</span>
+<span id="L1387"><span class="lineNum">    1387</span>              :   }</span>
+<span id="L1388"><span class="lineNum">    1388</span>              :   return info.dwFileAttributes;</span>
+<span id="L1389"><span class="lineNum">    1389</span>              : }</span>
+<span id="L1390"><span class="lineNum">    1390</span>              : </span>
+<span id="L1391"><span class="lineNum">    1391</span>              : /**</span>
+<span id="L1392"><span class="lineNum">    1392</span>              :  * @brief Open the file behind a reparse point that names no other file.</span>
+<span id="L1393"><span class="lineNum">    1393</span>              :  *</span>
+<span id="L1394"><span class="lineNum">    1394</span>              :  * A link, a junction or anything else that names another file is</span>
+<span id="L1395"><span class="lineNum">    1395</span>              :  * refused. Any other reparse point (the placeholder of a cloud</span>
+<span id="L1396"><span class="lineNum">    1396</span>              :  * provider such as OneDrive, whose content is not on disk yet) is</span>
+<span id="L1397"><span class="lineNum">    1397</span>              :  * opened once more through it, so its filter fetches the content, and</span>
+<span id="L1398"><span class="lineNum">    1398</span>              :  * only when that open reaches the very same file.</span>
+<span id="L1399"><span class="lineNum">    1399</span>              :  * @param handle The reparse point itself, open; left open.</span>
+<span id="L1400"><span class="lineNum">    1400</span>              :  * @param native Its native path.</span>
+<span id="L1401"><span class="lineNum">    1401</span>              :  * @return A handle on the file reached through it; INVALID_HANDLE_VALUE</span>
+<span id="L1402"><span class="lineNum">    1402</span>              :  *         when refused.</span>
+<span id="L1403"><span class="lineNum">    1403</span>              :  */</span>
+<span id="L1404"><span class="lineNum">    1404</span>              : auto openThroughReparsePoint(HANDLE handle, const std::wstring &amp;native)</span>
+<span id="L1405"><span class="lineNum">    1405</span>              :     -&gt; HANDLE {</span>
+<span id="L1406"><span class="lineNum">    1406</span>              :   FILE_ATTRIBUTE_TAG_INFO tag{};</span>
+<span id="L1407"><span class="lineNum">    1407</span>              :   if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &amp;tag,</span>
+<span id="L1408"><span class="lineNum">    1408</span>              :                                     sizeof(tag)) ||</span>
+<span id="L1409"><span class="lineNum">    1409</span>              :       IsReparseTagNameSurrogate(tag.ReparseTag)) {</span>
+<span id="L1410"><span class="lineNum">    1410</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1411"><span class="lineNum">    1411</span>              :   }</span>
+<span id="L1412"><span class="lineNum">    1412</span>              :   HANDLE through =</span>
+<span id="L1413"><span class="lineNum">    1413</span>              :       CreateFileW(native.c_str(), GENERIC_READ,</span>
+<span id="L1414"><span class="lineNum">    1414</span>              :                   FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,</span>
+<span id="L1415"><span class="lineNum">    1415</span>              :                   nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);</span>
+<span id="L1416"><span class="lineNum">    1416</span>              :   if (through == INVALID_HANDLE_VALUE) {</span>
+<span id="L1417"><span class="lineNum">    1417</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1418"><span class="lineNum">    1418</span>              :   }</span>
+<span id="L1419"><span class="lineNum">    1419</span>              :   // The 128-bit file ID: the 64-bit index in BY_HANDLE_FILE_INFORMATION</span>
+<span id="L1420"><span class="lineNum">    1420</span>              :   // is not unique on ReFS.</span>
+<span id="L1421"><span class="lineNum">    1421</span>              :   FILE_ID_INFO firstId{};</span>
+<span id="L1422"><span class="lineNum">    1422</span>              :   FILE_ID_INFO throughId{};</span>
+<span id="L1423"><span class="lineNum">    1423</span>              :   const bool same =</span>
+<span id="L1424"><span class="lineNum">    1424</span>              :       GetFileInformationByHandleEx(handle, FileIdInfo, &amp;firstId,</span>
+<span id="L1425"><span class="lineNum">    1425</span>              :                                    sizeof(firstId)) &amp;&amp;</span>
+<span id="L1426"><span class="lineNum">    1426</span>              :       GetFileInformationByHandleEx(through, FileIdInfo, &amp;throughId,</span>
+<span id="L1427"><span class="lineNum">    1427</span>              :                                    sizeof(throughId)) &amp;&amp;</span>
+<span id="L1428"><span class="lineNum">    1428</span>              :       firstId.VolumeSerialNumber == throughId.VolumeSerialNumber &amp;&amp;</span>
+<span id="L1429"><span class="lineNum">    1429</span>              :       std::memcmp(&amp;firstId.FileId, &amp;throughId.FileId, sizeof(firstId.FileId)) ==</span>
+<span id="L1430"><span class="lineNum">    1430</span>              :           0 &amp;&amp;</span>
+<span id="L1431"><span class="lineNum">    1431</span>              :       diskFileAttributes(through).has_value();</span>
+<span id="L1432"><span class="lineNum">    1432</span>              :   if (!same) {</span>
+<span id="L1433"><span class="lineNum">    1433</span>              :     CloseHandle(through);</span>
+<span id="L1434"><span class="lineNum">    1434</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1435"><span class="lineNum">    1435</span>              :   }</span>
+<span id="L1436"><span class="lineNum">    1436</span>              :   return through;</span>
+<span id="L1437"><span class="lineNum">    1437</span>              : }</span>
+<span id="L1438"><span class="lineNum">    1438</span>              : </span>
+<span id="L1439"><span class="lineNum">    1439</span>              : /**</span>
+<span id="L1440"><span class="lineNum">    1440</span>              :  * @brief Util::openRegularFile() for Windows.</span>
+<span id="L1441"><span class="lineNum">    1441</span>              :  * @param path The file, as the caller names it.</span>
+<span id="L1442"><span class="lineNum">    1442</span>              :  * @param file Receives the open file on success; untouched otherwise.</span>
+<span id="L1443"><span class="lineNum">    1443</span>              :  * @return Whether @p file is open on a regular file.</span>
+<span id="L1444"><span class="lineNum">    1444</span>              :  */</span>
+<span id="L1445"><span class="lineNum">    1445</span>              : auto openRegularFileNative(const QString &amp;path, QFile &amp;file) -&gt; bool {</span>
+<span id="L1446"><span class="lineNum">    1446</span>              :   // FILE_FLAG_OPEN_REPARSE_POINT opens a symbolic link or junction itself</span>
+<span id="L1447"><span class="lineNum">    1447</span>              :   // rather than its target, so the handle's attributes say what the name</span>
+<span id="L1448"><span class="lineNum">    1448</span>              :   // was at the moment of the open.</span>
+<span id="L1449"><span class="lineNum">    1449</span>              :   const std::wstring native =</span>
+<span id="L1450"><span class="lineNum">    1450</span>              :       QDir::toNativeSeparators(QFileInfo(path).absoluteFilePath())</span>
+<span id="L1451"><span class="lineNum">    1451</span>              :           .toStdWString();</span>
+<span id="L1452"><span class="lineNum">    1452</span>              :   HANDLE handle = CreateFileW(</span>
+<span id="L1453"><span class="lineNum">    1453</span>              :       native.c_str(), GENERIC_READ,</span>
+<span id="L1454"><span class="lineNum">    1454</span>              :       FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,</span>
+<span id="L1455"><span class="lineNum">    1455</span>              :       OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr);</span>
+<span id="L1456"><span class="lineNum">    1456</span>              :   if (handle == INVALID_HANDLE_VALUE) {</span>
+<span id="L1457"><span class="lineNum">    1457</span>              :     return false;</span>
+<span id="L1458"><span class="lineNum">    1458</span>              :   }</span>
+<span id="L1459"><span class="lineNum">    1459</span>              :   const std::optional&lt;DWORD&gt; attributes = diskFileAttributes(handle);</span>
+<span id="L1460"><span class="lineNum">    1460</span>              :   if (!attributes) {</span>
+<span id="L1461"><span class="lineNum">    1461</span>              :     CloseHandle(handle);</span>
+<span id="L1462"><span class="lineNum">    1462</span>              :     return false;</span>
+<span id="L1463"><span class="lineNum">    1463</span>              :   }</span>
+<span id="L1464"><span class="lineNum">    1464</span>              :   if ((*attributes &amp; FILE_ATTRIBUTE_REPARSE_POINT) != 0) {</span>
+<span id="L1465"><span class="lineNum">    1465</span>              :     const HANDLE through = openThroughReparsePoint(handle, native);</span>
+<span id="L1466"><span class="lineNum">    1466</span>              :     CloseHandle(handle);</span>
+<span id="L1467"><span class="lineNum">    1467</span>              :     if (through == INVALID_HANDLE_VALUE) {</span>
+<span id="L1468"><span class="lineNum">    1468</span>              :       return false;</span>
+<span id="L1469"><span class="lineNum">    1469</span>              :     }</span>
+<span id="L1470"><span class="lineNum">    1470</span>              :     handle = through;</span>
 <span id="L1471"><span class="lineNum">    1471</span>              :   }</span>
-<span id="L1472"><span class="lineNum">    1472</span>              :   return true;</span>
-<span id="L1473"><span class="lineNum">    1473</span>              : #endif</span>
-<span id="L1474"><span class="lineNum">    1474</span>              : }</span>
-<span id="L1475"><span class="lineNum">    1475</span>              : </span>
-<span id="L1476"><span class="lineNum">    1476</span>              : namespace {</span>
-<span id="L1477"><span class="lineNum">    1477</span>              : /**</span>
-<span id="L1478"><span class="lineNum">    1478</span>              :  * @brief Read an open regular file whole when it holds at most @p maxBytes.</span>
-<span id="L1479"><span class="lineNum">    1479</span>              :  * @param file Open on a regular file.</span>
-<span id="L1480"><span class="lineNum">    1480</span>              :  * @param maxBytes The most bytes accepted.</span>
-<span id="L1481"><span class="lineNum">    1481</span>              :  * @return The contents; nothing when larger or unreadable.</span>
-<span id="L1482"><span class="lineNum">    1482</span>              :  */</span>
-<span id="L1483"><span class="lineNum">    1483</span> <span class="tlaGNC">        1225 : auto readOpenFile(QFile &amp;file, qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span></span>
-<span id="L1484"><span class="lineNum">    1484</span>              :   // A regular file's size is reliable, also when sparse: refuse a large one</span>
-<span id="L1485"><span class="lineNum">    1485</span>              :   // before reading anything. One byte past the limit still guards a file</span>
-<span id="L1486"><span class="lineNum">    1486</span>              :   // that grows meanwhile.</span>
-<span id="L1487"><span class="lineNum">    1487</span> <span class="tlaGNC">        1225 :   if (file.size() &gt; maxBytes) {</span></span>
-<span id="L1488"><span class="lineNum">    1488</span> <span class="tlaGNC">           8 :     return std::nullopt;</span></span>
-<span id="L1489"><span class="lineNum">    1489</span>              :   }</span>
-<span id="L1490"><span class="lineNum">    1490</span> <span class="tlaGNC">        1217 :   QByteArray bytes = file.read(maxBytes + 1);</span></span>
-<span id="L1491"><span class="lineNum">    1491</span> <span class="tlaGNC">        1217 :   if (bytes.size() &gt; maxBytes || file.error() != QFileDevice::NoError) {</span></span>
-<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
-<span id="L1493"><span class="lineNum">    1493</span>              :   }</span>
-<span id="L1494"><span class="lineNum">    1494</span>              :   return bytes;</span>
-<span id="L1495"><span class="lineNum">    1495</span>              : }</span>
-<span id="L1496"><span class="lineNum">    1496</span>              : } // namespace</span>
-<span id="L1497"><span class="lineNum">    1497</span>              : </span>
-<span id="L1498"><span class="lineNum">    1498</span> <span class="tlaGNC">          80 : auto Util::readRegularFile(const QString &amp;path, qint64 maxBytes)</span></span>
-<span id="L1499"><span class="lineNum">    1499</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
-<span id="L1500"><span class="lineNum">    1500</span> <span class="tlaGNC">          80 :   QFile file;</span></span>
-<span id="L1501"><span class="lineNum">    1501</span> <span class="tlaGNC">          80 :   if (!openRegularFile(path, file)) {</span></span>
-<span id="L1502"><span class="lineNum">    1502</span> <span class="tlaGNC">          10 :     return std::nullopt;</span></span>
-<span id="L1503"><span class="lineNum">    1503</span>              :   }</span>
-<span id="L1504"><span class="lineNum">    1504</span> <span class="tlaGNC">          70 :   return readOpenFile(file, maxBytes);</span></span>
-<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaGNC">          80 : }</span></span>
-<span id="L1506"><span class="lineNum">    1506</span>              : </span>
-<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaGNC">         837 : auto Util::readRegularFileInStore(const QString &amp;store, const QString &amp;path,</span></span>
-<span id="L1508"><span class="lineNum">    1508</span>              :                                   qint64 maxBytes)</span>
-<span id="L1509"><span class="lineNum">    1509</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
-<span id="L1510"><span class="lineNum">    1510</span> <span class="tlaGNC">         841 :   const auto under = [&amp;path](const QString &amp;root) {</span></span>
-<span id="L1511"><span class="lineNum">    1511</span> <span class="tlaGNC">        1682 :     const QString relative = QDir(root).relativeFilePath(QDir::cleanPath(path));</span></span>
-<span id="L1512"><span class="lineNum">    1512</span> <span class="tlaGNC">         841 :     return !root.isEmpty() &amp;&amp; !isAbsoluteFsPath(relative) &amp;&amp;</span></span>
-<span id="L1513"><span class="lineNum">    1513</span> <span class="tlaGNC">        2523 :            relative != QStringLiteral(&quot;..&quot;) &amp;&amp;</span></span>
-<span id="L1514"><span class="lineNum">    1514</span> <span class="tlaGNC">        2523 :            !relative.startsWith(QStringLiteral(&quot;../&quot;));</span></span>
-<span id="L1515"><span class="lineNum">    1515</span> <span class="tlaGNC">         837 :   };</span></span>
-<span id="L1516"><span class="lineNum">    1516</span> <span class="tlaGNC">         837 :   const QString root = QDir::cleanPath(store);</span></span>
-<span id="L1517"><span class="lineNum">    1517</span> <span class="tlaGNC">         837 :   if (under(root)) {</span></span>
-<span id="L1518"><span class="lineNum">    1518</span> <span class="tlaGNC">         833 :     return readRegularFileUnder(root, path, maxBytes);</span></span>
-<span id="L1519"><span class="lineNum">    1519</span>              :   }</span>
-<span id="L1520"><span class="lineNum">    1520</span> <span class="tlaGNC">           4 :   const QString canonical = QFileInfo(root).canonicalFilePath();</span></span>
-<span id="L1521"><span class="lineNum">    1521</span> <span class="tlaGNC">           4 :   if (under(canonical)) {</span></span>
-<span id="L1522"><span class="lineNum">    1522</span> <span class="tlaGNC">           2 :     return readRegularFileUnder(canonical, path, maxBytes);</span></span>
-<span id="L1523"><span class="lineNum">    1523</span>              :   }</span>
-<span id="L1524"><span class="lineNum">    1524</span> <span class="tlaGNC">           2 :   return std::nullopt;</span></span>
-<span id="L1525"><span class="lineNum">    1525</span>              : }</span>
-<span id="L1526"><span class="lineNum">    1526</span>              : </span>
-<span id="L1527"><span class="lineNum">    1527</span> <span class="tlaGNC">        1276 : auto Util::readRegularFileUnder(const QString &amp;root, const QString &amp;path,</span></span>
-<span id="L1528"><span class="lineNum">    1528</span>              :                                 qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span>
-<span id="L1529"><span class="lineNum">    1529</span> <span class="tlaGNC">        1276 :   const QString cleanRoot = QDir::cleanPath(root);</span></span>
-<span id="L1530"><span class="lineNum">    1530</span>              :   const QString relative =</span>
-<span id="L1531"><span class="lineNum">    1531</span> <span class="tlaGNC">        2552 :       QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));</span></span>
-<span id="L1532"><span class="lineNum">    1532</span> <span class="tlaGNC">        1276 :   const QStringList parts = relative.split(QLatin1Char('/'));</span></span>
-<span id="L1533"><span class="lineNum">    1533</span> <span class="tlaGNC">        2552 :   if (relative.isEmpty() || isAbsoluteFsPath(relative) ||</span></span>
-<span id="L1534"><span class="lineNum">    1534</span> <span class="tlaGNC">        2550 :       parts.contains(QStringLiteral(&quot;..&quot;)) ||</span></span>
-<span id="L1535"><span class="lineNum">    1535</span> <span class="tlaGNC">        5099 :       parts.contains(QStringLiteral(&quot;.&quot;)) || parts.contains(QString())) {</span></span>
-<span id="L1536"><span class="lineNum">    1536</span> <span class="tlaGNC">           3 :     return std::nullopt;</span></span>
-<span id="L1537"><span class="lineNum">    1537</span>              :   }</span>
-<span id="L1538"><span class="lineNum">    1538</span>              : #ifdef Q_OS_WIN</span>
-<span id="L1539"><span class="lineNum">    1539</span>              :   // No openat() here: each folder from the root down is opened by name and</span>
-<span id="L1540"><span class="lineNum">    1540</span>              :   // held open, without FILE_SHARE_DELETE, until the file is read. A folder</span>
-<span id="L1541"><span class="lineNum">    1541</span>              :   // held that way cannot be renamed, removed or replaced by a junction</span>
-<span id="L1542"><span class="lineNum">    1542</span>              :   // meanwhile, so the file is opened through exactly the folders judged.</span>
-<span id="L1543"><span class="lineNum">    1543</span>              :   // The root itself is followed (a linked store is the user's setup).</span>
-<span id="L1544"><span class="lineNum">    1544</span>              :   std::vector&lt;HANDLE&gt; held;</span>
-<span id="L1545"><span class="lineNum">    1545</span>              :   const auto release = qScopeGuard([&amp;held] {</span>
-<span id="L1546"><span class="lineNum">    1546</span>              :     for (HANDLE handle : held) {</span>
-<span id="L1547"><span class="lineNum">    1547</span>              :       CloseHandle(handle);</span>
-<span id="L1548"><span class="lineNum">    1548</span>              :     }</span>
-<span id="L1549"><span class="lineNum">    1549</span>              :   });</span>
-<span id="L1550"><span class="lineNum">    1550</span>              :   QString folder = cleanRoot;</span>
-<span id="L1551"><span class="lineNum">    1551</span>              :   for (qsizetype i = 0; i &lt; parts.size(); ++i) {</span>
-<span id="L1552"><span class="lineNum">    1552</span>              :     const bool isRoot = i == 0;</span>
-<span id="L1553"><span class="lineNum">    1553</span>              :     if (!isRoot) {</span>
-<span id="L1554"><span class="lineNum">    1554</span>              :       folder += QLatin1Char('/') + parts.at(i - 1);</span>
-<span id="L1555"><span class="lineNum">    1555</span>              :     }</span>
-<span id="L1556"><span class="lineNum">    1556</span>              :     const std::wstring native = QDir::toNativeSeparators(folder).toStdWString();</span>
-<span id="L1557"><span class="lineNum">    1557</span>              :     // GENERIC_READ (listing the folder) is data access, so the share mode</span>
-<span id="L1558"><span class="lineNum">    1558</span>              :     // is enforced against a later open for DELETE; attribute access alone</span>
-<span id="L1559"><span class="lineNum">    1559</span>              :     // would not be.</span>
-<span id="L1560"><span class="lineNum">    1560</span>              :     HANDLE handle =</span>
-<span id="L1561"><span class="lineNum">    1561</span>              :         CreateFileW(native.c_str(), GENERIC_READ,</span>
-<span id="L1562"><span class="lineNum">    1562</span>              :                     FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_EXISTING,</span>
-<span id="L1563"><span class="lineNum">    1563</span>              :                     FILE_FLAG_BACKUP_SEMANTICS |</span>
-<span id="L1564"><span class="lineNum">    1564</span>              :                         (isRoot ? 0 : FILE_FLAG_OPEN_REPARSE_POINT),</span>
-<span id="L1565"><span class="lineNum">    1565</span>              :                     nullptr);</span>
-<span id="L1566"><span class="lineNum">    1566</span>              :     if (handle == INVALID_HANDLE_VALUE) {</span>
-<span id="L1567"><span class="lineNum">    1567</span>              :       return std::nullopt;</span>
-<span id="L1568"><span class="lineNum">    1568</span>              :     }</span>
-<span id="L1569"><span class="lineNum">    1569</span>              :     held.push_back(handle);</span>
-<span id="L1570"><span class="lineNum">    1570</span>              :     // A reparse point that names another place (a symbolic link, a</span>
-<span id="L1571"><span class="lineNum">    1571</span>              :     // junction: what the walk's isLink() leaves out) is refused, as</span>
-<span id="L1572"><span class="lineNum">    1572</span>              :     // openRegularFile() refuses one as the file. A folder with another</span>
-<span id="L1573"><span class="lineNum">    1573</span>              :     // reparse tag, such as a cloud provider's placeholder, is listed by the</span>
-<span id="L1574"><span class="lineNum">    1574</span>              :     // walk and is read through here too.</span>
-<span id="L1575"><span class="lineNum">    1575</span>              :     FILE_ATTRIBUTE_TAG_INFO info{};</span>
-<span id="L1576"><span class="lineNum">    1576</span>              :     if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &amp;info,</span>
-<span id="L1577"><span class="lineNum">    1577</span>              :                                       sizeof(info)) ||</span>
-<span id="L1578"><span class="lineNum">    1578</span>              :         (info.FileAttributes &amp; FILE_ATTRIBUTE_DIRECTORY) == 0) {</span>
-<span id="L1579"><span class="lineNum">    1579</span>              :       return std::nullopt;</span>
-<span id="L1580"><span class="lineNum">    1580</span>              :     }</span>
-<span id="L1581"><span class="lineNum">    1581</span>              :     const bool link =</span>
-<span id="L1582"><span class="lineNum">    1582</span>              :         (info.FileAttributes &amp; FILE_ATTRIBUTE_REPARSE_POINT) != 0 &amp;&amp;</span>
-<span id="L1583"><span class="lineNum">    1583</span>              :         IsReparseTagNameSurrogate(info.ReparseTag);</span>
-<span id="L1584"><span class="lineNum">    1584</span>              :     if (!isRoot &amp;&amp; link) {</span>
-<span id="L1585"><span class="lineNum">    1585</span>              :       return std::nullopt;</span>
-<span id="L1586"><span class="lineNum">    1586</span>              :     }</span>
-<span id="L1587"><span class="lineNum">    1587</span>              :   }</span>
-<span id="L1588"><span class="lineNum">    1588</span>              :   // openRegularFile() refuses a link or junction as the file itself, and</span>
-<span id="L1589"><span class="lineNum">    1589</span>              :   // reads any other reparse point (a cloud placeholder) through.</span>
-<span id="L1590"><span class="lineNum">    1590</span>              :   return readRegularFile(path, maxBytes);</span>
-<span id="L1591"><span class="lineNum">    1591</span>              : #else</span>
-<span id="L1592"><span class="lineNum">    1592</span>              :   // The root by name, followed if it is a link (the user's setup); below it</span>
-<span id="L1593"><span class="lineNum">    1593</span>              :   // nothing is.</span>
-<span id="L1594"><span class="lineNum">    1594</span> <span class="tlaGNC">        1273 :   int dir = ::open(QFile::encodeName(cleanRoot).constData(),</span></span>
-<span id="L1595"><span class="lineNum">    1595</span>              :                    O_RDONLY | O_DIRECTORY | O_CLOEXEC);</span>
-<span id="L1596"><span class="lineNum">    1596</span> <span class="tlaGNC">        1273 :   if (dir &lt; 0) {</span></span>
-<span id="L1597"><span class="lineNum">    1597</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
-<span id="L1598"><span class="lineNum">    1598</span>              :   }</span>
-<span id="L1599"><span class="lineNum">    1599</span> <span class="tlaGNC">        1476 :   for (qsizetype i = 0; i + 1 &lt; parts.size(); ++i) {</span></span>
-<span id="L1600"><span class="lineNum">    1600</span> <span class="tlaGNC">         212 :     const int next = ::openat(dir, QFile::encodeName(parts.at(i)).constData(),</span></span>
-<span id="L1601"><span class="lineNum">    1601</span>              :                               O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);</span>
-<span id="L1602"><span class="lineNum">    1602</span> <span class="tlaGNC">         212 :     ::close(dir);</span></span>
-<span id="L1603"><span class="lineNum">    1603</span> <span class="tlaGNC">         212 :     if (next &lt; 0) {</span></span>
-<span id="L1604"><span class="lineNum">    1604</span> <span class="tlaGNC">           9 :       return std::nullopt;</span></span>
-<span id="L1605"><span class="lineNum">    1605</span>              :     }</span>
-<span id="L1606"><span class="lineNum">    1606</span>              :     dir = next;</span>
-<span id="L1607"><span class="lineNum">    1607</span>              :   }</span>
-<span id="L1608"><span class="lineNum">    1608</span>              :   // As openRegularFile(): no link, no FIFO left blocking the open.</span>
-<span id="L1609"><span class="lineNum">    1609</span> <span class="tlaUNC">           0 :   const int fd = ::openat(dir, QFile::encodeName(parts.constLast()).constData(),</span></span>
-<span id="L1610"><span class="lineNum">    1610</span>              :                           O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
-<span id="L1611"><span class="lineNum">    1611</span> <span class="tlaGNC">        1264 :   ::close(dir);</span></span>
-<span id="L1612"><span class="lineNum">    1612</span> <span class="tlaGNC">        1264 :   if (fd &lt; 0) {</span></span>
-<span id="L1613"><span class="lineNum">    1613</span> <span class="tlaGNC">         107 :     return std::nullopt;</span></span>
-<span id="L1614"><span class="lineNum">    1614</span>              :   }</span>
-<span id="L1615"><span class="lineNum">    1615</span> <span class="tlaGNC">        1157 :   struct stat st{};</span></span>
-<span id="L1616"><span class="lineNum">    1616</span> <span class="tlaGNC">        1157 :   if (::fstat(fd, &amp;st) != 0 || !S_ISREG(st.st_mode)) {</span></span>
-<span id="L1617"><span class="lineNum">    1617</span> <span class="tlaGNC">           2 :     ::close(fd);</span></span>
-<span id="L1618"><span class="lineNum">    1618</span> <span class="tlaGNC">           2 :     return std::nullopt;</span></span>
-<span id="L1619"><span class="lineNum">    1619</span>              :   }</span>
-<span id="L1620"><span class="lineNum">    1620</span>              :   // As in openRegularFile(): QFile takes the descriptor fstat() judged, not</span>
-<span id="L1621"><span class="lineNum">    1621</span>              :   // the name, so a name swapped between the check and the read cannot make</span>
-<span id="L1622"><span class="lineNum">    1622</span>              :   // it read another file (the file's contents can still change; the check</span>
-<span id="L1623"><span class="lineNum">    1623</span>              :   // is on what kind of file it is). CodeQL flags the open anyway; that alert</span>
-<span id="L1624"><span class="lineNum">    1624</span>              :   // is dismissed as a false positive.</span>
-<span id="L1625"><span class="lineNum">    1625</span> <span class="tlaGNC">        1155 :   QFile file;</span></span>
-<span id="L1626"><span class="lineNum">    1626</span> <span class="tlaGNC">        1155 :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span></span>
-<span id="L1627"><span class="lineNum">    1627</span> <span class="tlaUNC">           0 :     ::close(fd);</span></span>
-<span id="L1628"><span class="lineNum">    1628</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
-<span id="L1629"><span class="lineNum">    1629</span>              :   }</span>
-<span id="L1630"><span class="lineNum">    1630</span> <span class="tlaGNC">        1155 :   return readOpenFile(file, maxBytes);</span></span>
-<span id="L1631"><span class="lineNum">    1631</span>              : #endif</span>
-<span id="L1632"><span class="lineNum">    1632</span> <span class="tlaGNC">        1155 : }</span></span>
-<span id="L1633"><span class="lineNum">    1633</span>              : </span>
-<span id="L1634"><span class="lineNum">    1634</span> <span class="tlaGNC">         302 : auto Util::syncToDisk(QFileDevice &amp;file) -&gt; bool {</span></span>
-<span id="L1635"><span class="lineNum">    1635</span> <span class="tlaGNC">         302 :   if (!file.flush()) {</span></span>
-<span id="L1636"><span class="lineNum">    1636</span>              :     return false;</span>
-<span id="L1637"><span class="lineNum">    1637</span>              :   }</span>
-<span id="L1638"><span class="lineNum">    1638</span>              : #ifdef Q_OS_WIN</span>
-<span id="L1639"><span class="lineNum">    1639</span>              :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
-<span id="L1640"><span class="lineNum">    1640</span>              :   return handle != INVALID_HANDLE_VALUE &amp;&amp; FlushFileBuffers(handle) != 0;</span>
-<span id="L1641"><span class="lineNum">    1641</span>              : #else</span>
-<span id="L1642"><span class="lineNum">    1642</span> <span class="tlaGNC">         302 :   return ::fsync(file.handle()) == 0;</span></span>
-<span id="L1643"><span class="lineNum">    1643</span>              : #endif</span>
-<span id="L1644"><span class="lineNum">    1644</span>              : }</span>
-<span id="L1645"><span class="lineNum">    1645</span>              : </span>
-<span id="L1646"><span class="lineNum">    1646</span>              : namespace {</span>
-<span id="L1647"><span class="lineNum">    1647</span>              : </span>
-<span id="L1648"><span class="lineNum">    1648</span>              : /**</span>
-<span id="L1649"><span class="lineNum">    1649</span>              :  * @brief What tells one file object from another on its filesystem: device</span>
-<span id="L1650"><span class="lineNum">    1650</span>              :  * and inode on POSIX, volume serial and file index on Windows.</span>
-<span id="L1651"><span class="lineNum">    1651</span>              :  */</span>
-<span id="L1652"><span class="lineNum">    1652</span>              : struct FileIdentity {</span>
-<span id="L1653"><span class="lineNum">    1653</span>              :   quint64 volume = 0;</span>
-<span id="L1654"><span class="lineNum">    1654</span>              :   quint64 index = 0;</span>
-<span id="L1655"><span class="lineNum">    1655</span>              :   bool known = false;</span>
-<span id="L1656"><span class="lineNum">    1656</span>              : };</span>
-<span id="L1657"><span class="lineNum">    1657</span>              : </span>
-<span id="L1658"><span class="lineNum">    1658</span> <span class="tlaGNC">         291 : auto operator==(const FileIdentity &amp;a, const FileIdentity &amp;b) -&gt; bool {</span></span>
-<span id="L1659"><span class="lineNum">    1659</span> <span class="tlaGNC">         291 :   return a.known &amp;&amp; b.known &amp;&amp; a.volume == b.volume &amp;&amp; a.index == b.index;</span></span>
-<span id="L1660"><span class="lineNum">    1660</span>              : }</span>
-<span id="L1661"><span class="lineNum">    1661</span>              : </span>
-<span id="L1662"><span class="lineNum">    1662</span>              : /// The identity of the object @p file is open on, or an unknown one.</span>
-<span id="L1663"><span class="lineNum">    1663</span> <span class="tlaGNC">         593 : auto identityOf(const QFileDevice &amp;file) -&gt; FileIdentity {</span></span>
-<span id="L1664"><span class="lineNum">    1664</span>              : #ifdef Q_OS_WIN</span>
-<span id="L1665"><span class="lineNum">    1665</span>              :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
-<span id="L1666"><span class="lineNum">    1666</span>              :   BY_HANDLE_FILE_INFORMATION info;</span>
-<span id="L1667"><span class="lineNum">    1667</span>              :   if (handle == INVALID_HANDLE_VALUE ||</span>
-<span id="L1668"><span class="lineNum">    1668</span>              :       GetFileInformationByHandle(handle, &amp;info) == 0) {</span>
-<span id="L1669"><span class="lineNum">    1669</span>              :     return {};</span>
-<span id="L1670"><span class="lineNum">    1670</span>              :   }</span>
-<span id="L1671"><span class="lineNum">    1671</span>              :   // On FAT/exFAT the file ID is the directory entry's offset, which a rename</span>
-<span id="L1672"><span class="lineNum">    1672</span>              :   // can move. They have no hard links either (the swap this catches needs</span>
-<span id="L1673"><span class="lineNum">    1673</span>              :   // one), so the identity is left unknown there.</span>
-<span id="L1674"><span class="lineNum">    1674</span>              :   DWORD flags = 0;</span>
-<span id="L1675"><span class="lineNum">    1675</span>              :   if (GetVolumeInformationByHandleW(handle, nullptr, 0, nullptr, nullptr,</span>
-<span id="L1676"><span class="lineNum">    1676</span>              :                                     &amp;flags, nullptr, 0) == 0 ||</span>
-<span id="L1677"><span class="lineNum">    1677</span>              :       (flags &amp; FILE_SUPPORTS_HARD_LINKS) == 0) {</span>
-<span id="L1678"><span class="lineNum">    1678</span>              :     return {};</span>
-<span id="L1679"><span class="lineNum">    1679</span>              :   }</span>
-<span id="L1680"><span class="lineNum">    1680</span>              :   return {info.dwVolumeSerialNumber,</span>
-<span id="L1681"><span class="lineNum">    1681</span>              :           (static_cast&lt;quint64&gt;(info.nFileIndexHigh) &lt;&lt; 32) |</span>
-<span id="L1682"><span class="lineNum">    1682</span>              :               info.nFileIndexLow,</span>
-<span id="L1683"><span class="lineNum">    1683</span>              :           true};</span>
-<span id="L1684"><span class="lineNum">    1684</span>              : #else</span>
-<span id="L1685"><span class="lineNum">    1685</span> <span class="tlaGNC">         593 :   struct stat st{};</span></span>
-<span id="L1686"><span class="lineNum">    1686</span> <span class="tlaGNC">         593 :   if (::fstat(file.handle(), &amp;st) != 0) {</span></span>
-<span id="L1687"><span class="lineNum">    1687</span> <span class="tlaUNC">           0 :     return {};</span></span>
-<span id="L1688"><span class="lineNum">    1688</span>              :   }</span>
-<span id="L1689"><span class="lineNum">    1689</span> <span class="tlaGNC">         593 :   return {static_cast&lt;quint64&gt;(st.st_dev), static_cast&lt;quint64&gt;(st.st_ino),</span></span>
-<span id="L1690"><span class="lineNum">    1690</span> <span class="tlaGNC">         593 :           true};</span></span>
-<span id="L1691"><span class="lineNum">    1691</span>              : #endif</span>
-<span id="L1692"><span class="lineNum">    1692</span>              : }</span>
-<span id="L1693"><span class="lineNum">    1693</span>              : </span>
-<span id="L1694"><span class="lineNum">    1694</span>              : /// Put @p text in @p error when there is one; false, for `return fail(...)`.</span>
-<span id="L1695"><span class="lineNum">    1695</span>              : auto fail(QString *error, const QString &amp;text) -&gt; bool {</span>
-<span id="L1696"><span class="lineNum">    1696</span> <span class="tlaGNC">          22 :   if (error != nullptr) {</span></span>
-<span id="L1697"><span class="lineNum">    1697</span> <span class="tlaGNC">          22 :     *error = text;</span></span>
-<span id="L1698"><span class="lineNum">    1698</span>              :   }</span>
-<span id="L1699"><span class="lineNum">    1699</span>              :   return false;</span>
-<span id="L1700"><span class="lineNum">    1700</span>              : }</span>
-<span id="L1701"><span class="lineNum">    1701</span>              : </span>
-<span id="L1702"><span class="lineNum">    1702</span>              : /// A filled, synced temporary next to its destination.</span>
-<span id="L1703"><span class="lineNum">    1703</span> <span class="tlaGNC">         302 : struct Staged {</span></span>
-<span id="L1704"><span class="lineNum">    1704</span>              :   QString path;</span>
-<span id="L1705"><span class="lineNum">    1705</span>              :   FileIdentity identity;</span>
-<span id="L1706"><span class="lineNum">    1706</span>              :   /// POSIX: a descriptor kept open on the temporary until the identity</span>
-<span id="L1707"><span class="lineNum">    1707</span>              :   /// check, so the inode, and with it the number, stays the temporary's.</span>
-<span id="L1708"><span class="lineNum">    1708</span>              :   std::shared_ptr&lt;void&gt; pin;</span>
-<span id="L1709"><span class="lineNum">    1709</span>              : };</span>
-<span id="L1710"><span class="lineNum">    1710</span>              : </span>
-<span id="L1711"><span class="lineNum">    1711</span>              : /**</span>
-<span id="L1712"><span class="lineNum">    1712</span>              :  * @brief Create the temporary next to @p path (opaque name, exclusive,</span>
-<span id="L1713"><span class="lineNum">    1713</span>              :  * owner-only), fill it through its handle and sync it. The QTemporaryFile</span>
-<span id="L1714"><span class="lineNum">    1714</span>              :  * goes out of scope before the caller renames: it keeps its handle open for</span>
-<span id="L1715"><span class="lineNum">    1715</span>              :  * as long as it lives, and Windows does not rename an open file.</span>
-<span id="L1716"><span class="lineNum">    1716</span>              :  */</span>
-<span id="L1717"><span class="lineNum">    1717</span> <span class="tlaGNC">         310 : auto stageNextTo(const QString &amp;path, const Util::Filler &amp;fill, QString *why)</span></span>
-<span id="L1718"><span class="lineNum">    1718</span>              :     -&gt; std::optional&lt;Staged&gt; {</span>
-<span id="L1719"><span class="lineNum">    1719</span> <span class="tlaGNC">         310 :   Staged staged;</span></span>
-<span id="L1720"><span class="lineNum">    1720</span>              :   {</span>
-<span id="L1721"><span class="lineNum">    1721</span> <span class="tlaGNC">         620 :     QTemporaryFile file(QFileInfo(path).path() +</span></span>
-<span id="L1722"><span class="lineNum">    1722</span> <span class="tlaGNC">         620 :                         QStringLiteral(&quot;/.qtpass-XXXXXX.tmp&quot;));</span></span>
-<span id="L1723"><span class="lineNum">    1723</span> <span class="tlaGNC">         310 :     file.setAutoRemove(false);</span></span>
-<span id="L1724"><span class="lineNum">    1724</span> <span class="tlaGNC">         310 :     if (!file.open()) {</span></span>
-<span id="L1725"><span class="lineNum">    1725</span> <span class="tlaGNC">           8 :       *why = QCoreApplication::translate(</span></span>
-<span id="L1726"><span class="lineNum">    1726</span>              :                  &quot;Util&quot;, &quot;Cannot create a temporary file next to %1: %2&quot;)</span>
-<span id="L1727"><span class="lineNum">    1727</span> <span class="tlaGNC">          16 :                  .arg(path, file.errorString());</span></span>
-<span id="L1728"><span class="lineNum">    1728</span> <span class="tlaGNC">           8 :       return std::nullopt;</span></span>
-<span id="L1729"><span class="lineNum">    1729</span>              :     }</span>
-<span id="L1730"><span class="lineNum">    1730</span> <span class="tlaGNC">         302 :     staged.path = file.fileName();</span></span>
-<span id="L1731"><span class="lineNum">    1731</span>              :     // Owner-only: a .gpg-id names the keys a store is encrypted to, an</span>
-<span id="L1732"><span class="lineNum">    1732</span>              :     // entry is an entry. QTemporaryFile creates 0600 already; say so for</span>
-<span id="L1733"><span class="lineNum">    1733</span>              :     // platforms where it may not.</span>
-<span id="L1734"><span class="lineNum">    1734</span> <span class="tlaGNC">         302 :     file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
-<span id="L1735"><span class="lineNum">    1735</span> <span class="tlaGNC">         604 :     *why = fill(file);</span></span>
-<span id="L1736"><span class="lineNum">    1736</span> <span class="tlaGNC">         302 :     if (why-&gt;isEmpty() &amp;&amp; !Util::syncToDisk(file)) {</span></span>
-<span id="L1737"><span class="lineNum">    1737</span> <span class="tlaUNC">           0 :       *why = QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
-<span id="L1738"><span class="lineNum">    1738</span> <span class="tlaUNC">           0 :                  .arg(path, file.errorString());</span></span>
-<span id="L1739"><span class="lineNum">    1739</span>              :     }</span>
-<span id="L1740"><span class="lineNum">    1740</span> <span class="tlaGNC">         302 :     staged.identity = identityOf(file);</span></span>
-<span id="L1741"><span class="lineNum">    1741</span>              : #ifndef Q_OS_WIN</span>
-<span id="L1742"><span class="lineNum">    1742</span>              :     // Closed and unlinked by a co-writer before the rename, the temporary's</span>
-<span id="L1743"><span class="lineNum">    1743</span>              :     // inode number would be free, and ext4 hands it to the next file made:</span>
-<span id="L1744"><span class="lineNum">    1744</span>              :     // the very file swapped in would then pass the check below. Windows</span>
-<span id="L1745"><span class="lineNum">    1745</span>              :     // cannot rename an open file, and NTFS does not reuse a file index so.</span>
-<span id="L1746"><span class="lineNum">    1746</span> <span class="tlaGNC">         302 :     if (const int fd = ::dup(file.handle()); fd &gt;= 0) {</span></span>
-<span id="L1747"><span class="lineNum">    1747</span>              :       staged.pin =</span>
-<span id="L1748"><span class="lineNum">    1748</span> <span class="tlaGNC">         906 :           std::shared_ptr&lt;void&gt;(nullptr, [fd](void *) { ::close(fd); });</span></span>
-<span id="L1749"><span class="lineNum">    1749</span>              :     }</span>
-<span id="L1750"><span class="lineNum">    1750</span>              : #endif</span>
-<span id="L1751"><span class="lineNum">    1751</span> <span class="tlaGNC">         310 :   }</span></span>
-<span id="L1752"><span class="lineNum">    1752</span> <span class="tlaGNC">         302 :   if (!why-&gt;isEmpty()) {</span></span>
-<span id="L1753"><span class="lineNum">    1753</span> <span class="tlaUNC">           0 :     QFile::remove(staged.path);</span></span>
-<span id="L1754"><span class="lineNum">    1754</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
-<span id="L1755"><span class="lineNum">    1755</span>              :   }</span>
-<span id="L1756"><span class="lineNum">    1756</span> <span class="tlaGNC">         302 :   return staged;</span></span>
-<span id="L1757"><span class="lineNum">    1757</span> <span class="tlaGNC">         310 : }</span></span>
-<span id="L1758"><span class="lineNum">    1758</span>              : </span>
-<span id="L1759"><span class="lineNum">    1759</span>              : /// Why replaceFile() could not put the temporary under @p path.</span>
-<span id="L1760"><span class="lineNum">    1760</span> <span class="tlaGNC">           9 : auto placementError(const QString &amp;path, bool replace) -&gt; QString {</span></span>
-<span id="L1761"><span class="lineNum">    1761</span> <span class="tlaGNC">           9 :   if (replace) {</span></span>
-<span id="L1762"><span class="lineNum">    1762</span> <span class="tlaGNC">           4 :     return QCoreApplication::translate(&quot;Util&quot;, &quot;Failed to replace %1.&quot;)</span></span>
-<span id="L1763"><span class="lineNum">    1763</span> <span class="tlaGNC">           2 :         .arg(path);</span></span>
-<span id="L1764"><span class="lineNum">    1764</span>              :   }</span>
-<span id="L1765"><span class="lineNum">    1765</span> <span class="tlaGNC">           7 :   const QFileInfo taken(path);</span></span>
-<span id="L1766"><span class="lineNum">    1766</span> <span class="tlaGNC">           8 :   return taken.exists() || taken.isSymLink()</span></span>
-<span id="L1767"><span class="lineNum">    1767</span> <span class="tlaGNC">           7 :              ? QCoreApplication::translate(&quot;Util&quot;, &quot;%1 already exists.&quot;)</span></span>
-<span id="L1768"><span class="lineNum">    1768</span>              :                    .arg(path)</span>
-<span id="L1769"><span class="lineNum">    1769</span> <span class="tlaGNC">           1 :              : QCoreApplication::translate(&quot;Util&quot;, &quot;Failed to write %1.&quot;)</span></span>
-<span id="L1770"><span class="lineNum">    1770</span> <span class="tlaGNC">           8 :                    .arg(path);</span></span>
-<span id="L1771"><span class="lineNum">    1771</span> <span class="tlaGNC">           7 : }</span></span>
-<span id="L1772"><span class="lineNum">    1772</span>              : </span>
-<span id="L1773"><span class="lineNum">    1773</span>              : /**</span>
-<span id="L1774"><span class="lineNum">    1774</span>              :  * @brief Whether what is under @p path is the file that was filled: not a</span>
-<span id="L1775"><span class="lineNum">    1775</span>              :  * link, and not another file (a hard link to something of the user's, say)</span>
-<span id="L1776"><span class="lineNum">    1776</span>              :  * swapped in under the temporary's name. Opened without following, compared</span>
-<span id="L1777"><span class="lineNum">    1777</span>              :  * by identity; only two known identities can prove a swap, otherwise every</span>
-<span id="L1778"><span class="lineNum">    1778</span>              :  * write on such a store would be reported as tampering.</span>
-<span id="L1779"><span class="lineNum">    1779</span>              :  */</span>
-<span id="L1780"><span class="lineNum">    1780</span> <span class="tlaGNC">         293 : auto isTheFileWritten(const QString &amp;path, const FileIdentity &amp;written)</span></span>
-<span id="L1781"><span class="lineNum">    1781</span>              :     -&gt; bool {</span>
-<span id="L1782"><span class="lineNum">    1782</span> <span class="tlaGNC">         293 :   QFile placed;</span></span>
-<span id="L1783"><span class="lineNum">    1783</span> <span class="tlaGNC">         293 :   if (!Util::openRegularFile(path, placed)) {</span></span>
-<span id="L1784"><span class="lineNum">    1784</span>              :     return false;</span>
+<span id="L1472"><span class="lineNum">    1472</span>              :   const int fd = _open_osfhandle(reinterpret_cast&lt;intptr_t&gt;(handle),</span>
+<span id="L1473"><span class="lineNum">    1473</span>              :                                  _O_RDONLY | _O_BINARY);</span>
+<span id="L1474"><span class="lineNum">    1474</span>              :   if (fd &lt; 0) {</span>
+<span id="L1475"><span class="lineNum">    1475</span>              :     CloseHandle(handle);</span>
+<span id="L1476"><span class="lineNum">    1476</span>              :     return false;</span>
+<span id="L1477"><span class="lineNum">    1477</span>              :   }</span>
+<span id="L1478"><span class="lineNum">    1478</span>              :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span>
+<span id="L1479"><span class="lineNum">    1479</span>              :     _close(fd);</span>
+<span id="L1480"><span class="lineNum">    1480</span>              :     return false;</span>
+<span id="L1481"><span class="lineNum">    1481</span>              :   }</span>
+<span id="L1482"><span class="lineNum">    1482</span>              :   return true;</span>
+<span id="L1483"><span class="lineNum">    1483</span>              : }</span>
+<span id="L1484"><span class="lineNum">    1484</span>              : #else</span>
+<span id="L1485"><span class="lineNum">    1485</span>              : /**</span>
+<span id="L1486"><span class="lineNum">    1486</span>              :  * @brief Hand an open descriptor to @p file when it is a regular file.</span>
+<span id="L1487"><span class="lineNum">    1487</span>              :  * @param fd The descriptor, opened without following a link; closed here</span>
+<span id="L1488"><span class="lineNum">    1488</span>              :  *        when refused, owned by @p file otherwise.</span>
+<span id="L1489"><span class="lineNum">    1489</span>              :  * @param file Receives the open file on success; untouched otherwise.</span>
+<span id="L1490"><span class="lineNum">    1490</span>              :  * @return Whether @p file is open on a regular file.</span>
+<span id="L1491"><span class="lineNum">    1491</span>              :  */</span>
+<span id="L1492"><span class="lineNum">    1492</span> <span class="tlaGNC">        1747 : auto adoptRegularFd(int fd, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1493"><span class="lineNum">    1493</span> <span class="tlaGNC">        1747 :   struct stat st{};</span></span>
+<span id="L1494"><span class="lineNum">    1494</span> <span class="tlaGNC">        1747 :   if (::fstat(fd, &amp;st) != 0 || !S_ISREG(st.st_mode)) {</span></span>
+<span id="L1495"><span class="lineNum">    1495</span> <span class="tlaGNC">           9 :     ::close(fd);</span></span>
+<span id="L1496"><span class="lineNum">    1496</span> <span class="tlaGNC">           9 :     return false;</span></span>
+<span id="L1497"><span class="lineNum">    1497</span>              :   }</span>
+<span id="L1498"><span class="lineNum">    1498</span>              :   // The descriptor, not the name, is what QFile opens here: the object</span>
+<span id="L1499"><span class="lineNum">    1499</span>              :   // fstat() judged is the object read, so a name swapped between the check</span>
+<span id="L1500"><span class="lineNum">    1500</span>              :   // and the read cannot make it read another file (the file's contents can</span>
+<span id="L1501"><span class="lineNum">    1501</span>              :   // still change; the check is on what kind of file it is). CodeQL's</span>
+<span id="L1502"><span class="lineNum">    1502</span>              :   // check-then-use pattern matcher sees an open after a check and cannot</span>
+<span id="L1503"><span class="lineNum">    1503</span>              :   // tell (its alert on this line is dismissed as a false positive; inline</span>
+<span id="L1504"><span class="lineNum">    1504</span>              :   // suppression comments are not read by the default setup).</span>
+<span id="L1505"><span class="lineNum">    1505</span> <span class="tlaGNC">        1738 :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span></span>
+<span id="L1506"><span class="lineNum">    1506</span> <span class="tlaUNC">           0 :     ::close(fd);</span></span>
+<span id="L1507"><span class="lineNum">    1507</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L1508"><span class="lineNum">    1508</span>              :   }</span>
+<span id="L1509"><span class="lineNum">    1509</span>              :   return true;</span>
+<span id="L1510"><span class="lineNum">    1510</span>              : }</span>
+<span id="L1511"><span class="lineNum">    1511</span>              : </span>
+<span id="L1512"><span class="lineNum">    1512</span>              : /**</span>
+<span id="L1513"><span class="lineNum">    1513</span>              :  * @brief Util::openRegularFile() for POSIX.</span>
+<span id="L1514"><span class="lineNum">    1514</span>              :  * @param path The file, as the caller names it.</span>
+<span id="L1515"><span class="lineNum">    1515</span>              :  * @param file Receives the open file on success; untouched otherwise.</span>
+<span id="L1516"><span class="lineNum">    1516</span>              :  * @return Whether @p file is open on a regular file.</span>
+<span id="L1517"><span class="lineNum">    1517</span>              :  */</span>
+<span id="L1518"><span class="lineNum">    1518</span> <span class="tlaGNC">         635 : auto openRegularFileNative(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1519"><span class="lineNum">    1519</span>              :   // O_NOFOLLOW fails with ELOOP on a symbolic link; O_NONBLOCK keeps a FIFO</span>
+<span id="L1520"><span class="lineNum">    1520</span>              :   // from blocking the open until fstat() can refuse it.</span>
+<span id="L1521"><span class="lineNum">    1521</span> <span class="tlaGNC">         635 :   const int fd = ::open(QFile::encodeName(path).constData(),</span></span>
+<span id="L1522"><span class="lineNum">    1522</span>              :                         O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
+<span id="L1523"><span class="lineNum">    1523</span> <span class="tlaGNC">         687 :   return fd &gt;= 0 &amp;&amp; adoptRegularFd(fd, file);</span></span>
+<span id="L1524"><span class="lineNum">    1524</span>              : }</span>
+<span id="L1525"><span class="lineNum">    1525</span>              : #endif</span>
+<span id="L1526"><span class="lineNum">    1526</span>              : } // namespace</span>
+<span id="L1527"><span class="lineNum">    1527</span>              : </span>
+<span id="L1528"><span class="lineNum">    1528</span> <span class="tlaGNC">         635 : auto Util::openRegularFile(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1529"><span class="lineNum">    1529</span> <span class="tlaGNC">         635 :   return openRegularFileNative(path, file);</span></span>
+<span id="L1530"><span class="lineNum">    1530</span>              : }</span>
+<span id="L1531"><span class="lineNum">    1531</span>              : </span>
+<span id="L1532"><span class="lineNum">    1532</span>              : namespace {</span>
+<span id="L1533"><span class="lineNum">    1533</span>              : /**</span>
+<span id="L1534"><span class="lineNum">    1534</span>              :  * @brief Read an open regular file whole when it holds at most @p maxBytes.</span>
+<span id="L1535"><span class="lineNum">    1535</span>              :  * @param file Open on a regular file.</span>
+<span id="L1536"><span class="lineNum">    1536</span>              :  * @param maxBytes The most bytes accepted.</span>
+<span id="L1537"><span class="lineNum">    1537</span>              :  * @return The contents; nothing when larger or unreadable.</span>
+<span id="L1538"><span class="lineNum">    1538</span>              :  */</span>
+<span id="L1539"><span class="lineNum">    1539</span> <span class="tlaGNC">        1225 : auto readOpenFile(QFile &amp;file, qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span></span>
+<span id="L1540"><span class="lineNum">    1540</span>              :   // A regular file's size is reliable, also when sparse: refuse a large one</span>
+<span id="L1541"><span class="lineNum">    1541</span>              :   // before reading anything. One byte past the limit still guards a file</span>
+<span id="L1542"><span class="lineNum">    1542</span>              :   // that grows meanwhile.</span>
+<span id="L1543"><span class="lineNum">    1543</span> <span class="tlaGNC">        1225 :   if (file.size() &gt; maxBytes) {</span></span>
+<span id="L1544"><span class="lineNum">    1544</span> <span class="tlaGNC">           8 :     return std::nullopt;</span></span>
+<span id="L1545"><span class="lineNum">    1545</span>              :   }</span>
+<span id="L1546"><span class="lineNum">    1546</span> <span class="tlaGNC">        1217 :   QByteArray bytes = file.read(maxBytes + 1);</span></span>
+<span id="L1547"><span class="lineNum">    1547</span> <span class="tlaGNC">        1217 :   if (bytes.size() &gt; maxBytes || file.error() != QFileDevice::NoError) {</span></span>
+<span id="L1548"><span class="lineNum">    1548</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
+<span id="L1549"><span class="lineNum">    1549</span>              :   }</span>
+<span id="L1550"><span class="lineNum">    1550</span>              :   return bytes;</span>
+<span id="L1551"><span class="lineNum">    1551</span>              : }</span>
+<span id="L1552"><span class="lineNum">    1552</span>              : } // namespace</span>
+<span id="L1553"><span class="lineNum">    1553</span>              : </span>
+<span id="L1554"><span class="lineNum">    1554</span> <span class="tlaGNC">          80 : auto Util::readRegularFile(const QString &amp;path, qint64 maxBytes)</span></span>
+<span id="L1555"><span class="lineNum">    1555</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
+<span id="L1556"><span class="lineNum">    1556</span> <span class="tlaGNC">          80 :   QFile file;</span></span>
+<span id="L1557"><span class="lineNum">    1557</span> <span class="tlaGNC">          80 :   if (!openRegularFile(path, file)) {</span></span>
+<span id="L1558"><span class="lineNum">    1558</span> <span class="tlaGNC">          10 :     return std::nullopt;</span></span>
+<span id="L1559"><span class="lineNum">    1559</span>              :   }</span>
+<span id="L1560"><span class="lineNum">    1560</span> <span class="tlaGNC">          70 :   return readOpenFile(file, maxBytes);</span></span>
+<span id="L1561"><span class="lineNum">    1561</span> <span class="tlaGNC">          80 : }</span></span>
+<span id="L1562"><span class="lineNum">    1562</span>              : </span>
+<span id="L1563"><span class="lineNum">    1563</span> <span class="tlaGNC">         837 : auto Util::readRegularFileInStore(const QString &amp;store, const QString &amp;path,</span></span>
+<span id="L1564"><span class="lineNum">    1564</span>              :                                   qint64 maxBytes)</span>
+<span id="L1565"><span class="lineNum">    1565</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
+<span id="L1566"><span class="lineNum">    1566</span> <span class="tlaGNC">         841 :   const auto under = [&amp;path](const QString &amp;root) {</span></span>
+<span id="L1567"><span class="lineNum">    1567</span> <span class="tlaGNC">        1682 :     const QString relative = QDir(root).relativeFilePath(QDir::cleanPath(path));</span></span>
+<span id="L1568"><span class="lineNum">    1568</span> <span class="tlaGNC">         841 :     return !root.isEmpty() &amp;&amp; !isAbsoluteFsPath(relative) &amp;&amp;</span></span>
+<span id="L1569"><span class="lineNum">    1569</span> <span class="tlaGNC">        2523 :            relative != QStringLiteral(&quot;..&quot;) &amp;&amp;</span></span>
+<span id="L1570"><span class="lineNum">    1570</span> <span class="tlaGNC">        2523 :            !relative.startsWith(QStringLiteral(&quot;../&quot;));</span></span>
+<span id="L1571"><span class="lineNum">    1571</span> <span class="tlaGNC">         837 :   };</span></span>
+<span id="L1572"><span class="lineNum">    1572</span> <span class="tlaGNC">         837 :   const QString root = QDir::cleanPath(store);</span></span>
+<span id="L1573"><span class="lineNum">    1573</span> <span class="tlaGNC">         837 :   if (under(root)) {</span></span>
+<span id="L1574"><span class="lineNum">    1574</span> <span class="tlaGNC">         833 :     return readRegularFileUnder(root, path, maxBytes);</span></span>
+<span id="L1575"><span class="lineNum">    1575</span>              :   }</span>
+<span id="L1576"><span class="lineNum">    1576</span> <span class="tlaGNC">           4 :   const QString canonical = QFileInfo(root).canonicalFilePath();</span></span>
+<span id="L1577"><span class="lineNum">    1577</span> <span class="tlaGNC">           4 :   if (under(canonical)) {</span></span>
+<span id="L1578"><span class="lineNum">    1578</span> <span class="tlaGNC">           2 :     return readRegularFileUnder(canonical, path, maxBytes);</span></span>
+<span id="L1579"><span class="lineNum">    1579</span>              :   }</span>
+<span id="L1580"><span class="lineNum">    1580</span> <span class="tlaGNC">           2 :   return std::nullopt;</span></span>
+<span id="L1581"><span class="lineNum">    1581</span>              : }</span>
+<span id="L1582"><span class="lineNum">    1582</span>              : </span>
+<span id="L1583"><span class="lineNum">    1583</span>              : namespace {</span>
+<span id="L1584"><span class="lineNum">    1584</span>              : #ifdef Q_OS_WIN</span>
+<span id="L1585"><span class="lineNum">    1585</span>              : /**</span>
+<span id="L1586"><span class="lineNum">    1586</span>              :  * @brief Open a folder of the way to a file, to hold it in place.</span>
+<span id="L1587"><span class="lineNum">    1587</span>              :  *</span>
+<span id="L1588"><span class="lineNum">    1588</span>              :  * A reparse point that names another place (a symbolic link, a</span>
+<span id="L1589"><span class="lineNum">    1589</span>              :  * junction: what the walk's isLink() leaves out) is refused, as</span>
+<span id="L1590"><span class="lineNum">    1590</span>              :  * openRegularFile() refuses one as the file. A folder with another</span>
+<span id="L1591"><span class="lineNum">    1591</span>              :  * reparse tag, such as a cloud provider's placeholder, is listed by the</span>
+<span id="L1592"><span class="lineNum">    1592</span>              :  * walk and is read through here too.</span>
+<span id="L1593"><span class="lineNum">    1593</span>              :  * @param folder The folder.</span>
+<span id="L1594"><span class="lineNum">    1594</span>              :  * @param isRoot Whether it is the root, which is followed when a link.</span>
+<span id="L1595"><span class="lineNum">    1595</span>              :  * @return The handle, open without FILE_SHARE_DELETE;</span>
+<span id="L1596"><span class="lineNum">    1596</span>              :  *         INVALID_HANDLE_VALUE when refused.</span>
+<span id="L1597"><span class="lineNum">    1597</span>              :  */</span>
+<span id="L1598"><span class="lineNum">    1598</span>              : auto holdFolder(const QString &amp;folder, bool isRoot) -&gt; HANDLE {</span>
+<span id="L1599"><span class="lineNum">    1599</span>              :   const std::wstring native = QDir::toNativeSeparators(folder).toStdWString();</span>
+<span id="L1600"><span class="lineNum">    1600</span>              :   // GENERIC_READ (listing the folder) is data access, so the share mode</span>
+<span id="L1601"><span class="lineNum">    1601</span>              :   // is enforced against a later open for DELETE; attribute access alone</span>
+<span id="L1602"><span class="lineNum">    1602</span>              :   // would not be.</span>
+<span id="L1603"><span class="lineNum">    1603</span>              :   HANDLE handle = CreateFileW(</span>
+<span id="L1604"><span class="lineNum">    1604</span>              :       native.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,</span>
+<span id="L1605"><span class="lineNum">    1605</span>              :       OPEN_EXISTING,</span>
+<span id="L1606"><span class="lineNum">    1606</span>              :       FILE_FLAG_BACKUP_SEMANTICS | (isRoot ? 0 : FILE_FLAG_OPEN_REPARSE_POINT),</span>
+<span id="L1607"><span class="lineNum">    1607</span>              :       nullptr);</span>
+<span id="L1608"><span class="lineNum">    1608</span>              :   if (handle == INVALID_HANDLE_VALUE) {</span>
+<span id="L1609"><span class="lineNum">    1609</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1610"><span class="lineNum">    1610</span>              :   }</span>
+<span id="L1611"><span class="lineNum">    1611</span>              :   FILE_ATTRIBUTE_TAG_INFO info{};</span>
+<span id="L1612"><span class="lineNum">    1612</span>              :   if (!GetFileInformationByHandleEx(handle, FileAttributeTagInfo, &amp;info,</span>
+<span id="L1613"><span class="lineNum">    1613</span>              :                                     sizeof(info)) ||</span>
+<span id="L1614"><span class="lineNum">    1614</span>              :       (info.FileAttributes &amp; FILE_ATTRIBUTE_DIRECTORY) == 0) {</span>
+<span id="L1615"><span class="lineNum">    1615</span>              :     CloseHandle(handle);</span>
+<span id="L1616"><span class="lineNum">    1616</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1617"><span class="lineNum">    1617</span>              :   }</span>
+<span id="L1618"><span class="lineNum">    1618</span>              :   const bool link = (info.FileAttributes &amp; FILE_ATTRIBUTE_REPARSE_POINT) != 0 &amp;&amp;</span>
+<span id="L1619"><span class="lineNum">    1619</span>              :                     IsReparseTagNameSurrogate(info.ReparseTag);</span>
+<span id="L1620"><span class="lineNum">    1620</span>              :   if (!isRoot &amp;&amp; link) {</span>
+<span id="L1621"><span class="lineNum">    1621</span>              :     CloseHandle(handle);</span>
+<span id="L1622"><span class="lineNum">    1622</span>              :     return INVALID_HANDLE_VALUE;</span>
+<span id="L1623"><span class="lineNum">    1623</span>              :   }</span>
+<span id="L1624"><span class="lineNum">    1624</span>              :   return handle;</span>
+<span id="L1625"><span class="lineNum">    1625</span>              : }</span>
+<span id="L1626"><span class="lineNum">    1626</span>              : </span>
+<span id="L1627"><span class="lineNum">    1627</span>              : /**</span>
+<span id="L1628"><span class="lineNum">    1628</span>              :  * @brief Util::readRegularFileUnder() for Windows, once the path is judged.</span>
+<span id="L1629"><span class="lineNum">    1629</span>              :  * @param cleanRoot The store root, cleaned.</span>
+<span id="L1630"><span class="lineNum">    1630</span>              :  * @param parts The names from the root down to the file.</span>
+<span id="L1631"><span class="lineNum">    1631</span>              :  * @param path The file, spelled under the root.</span>
+<span id="L1632"><span class="lineNum">    1632</span>              :  * @param maxBytes The most bytes accepted.</span>
+<span id="L1633"><span class="lineNum">    1633</span>              :  * @return The contents; nothing when a folder or the file is refused.</span>
+<span id="L1634"><span class="lineNum">    1634</span>              :  */</span>
+<span id="L1635"><span class="lineNum">    1635</span>              : auto readUnderNative(const QString &amp;cleanRoot, const QStringList &amp;parts,</span>
+<span id="L1636"><span class="lineNum">    1636</span>              :                      const QString &amp;path, qint64 maxBytes)</span>
+<span id="L1637"><span class="lineNum">    1637</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
+<span id="L1638"><span class="lineNum">    1638</span>              :   // No openat() here: each folder from the root down is opened by name and</span>
+<span id="L1639"><span class="lineNum">    1639</span>              :   // held open, without FILE_SHARE_DELETE, until the file is read. A folder</span>
+<span id="L1640"><span class="lineNum">    1640</span>              :   // held that way cannot be renamed, removed or replaced by a junction</span>
+<span id="L1641"><span class="lineNum">    1641</span>              :   // meanwhile, so the file is opened through exactly the folders judged.</span>
+<span id="L1642"><span class="lineNum">    1642</span>              :   // The root itself is followed (a linked store is the user's setup).</span>
+<span id="L1643"><span class="lineNum">    1643</span>              :   std::vector&lt;HANDLE&gt; held;</span>
+<span id="L1644"><span class="lineNum">    1644</span>              :   const auto release = qScopeGuard([&amp;held] {</span>
+<span id="L1645"><span class="lineNum">    1645</span>              :     for (HANDLE handle : held) {</span>
+<span id="L1646"><span class="lineNum">    1646</span>              :       CloseHandle(handle);</span>
+<span id="L1647"><span class="lineNum">    1647</span>              :     }</span>
+<span id="L1648"><span class="lineNum">    1648</span>              :   });</span>
+<span id="L1649"><span class="lineNum">    1649</span>              :   QString folder = cleanRoot;</span>
+<span id="L1650"><span class="lineNum">    1650</span>              :   for (qsizetype i = 0; i &lt; parts.size(); ++i) {</span>
+<span id="L1651"><span class="lineNum">    1651</span>              :     const bool isRoot = i == 0;</span>
+<span id="L1652"><span class="lineNum">    1652</span>              :     if (!isRoot) {</span>
+<span id="L1653"><span class="lineNum">    1653</span>              :       folder += QLatin1Char('/') + parts.at(i - 1);</span>
+<span id="L1654"><span class="lineNum">    1654</span>              :     }</span>
+<span id="L1655"><span class="lineNum">    1655</span>              :     const HANDLE handle = holdFolder(folder, isRoot);</span>
+<span id="L1656"><span class="lineNum">    1656</span>              :     if (handle == INVALID_HANDLE_VALUE) {</span>
+<span id="L1657"><span class="lineNum">    1657</span>              :       return std::nullopt;</span>
+<span id="L1658"><span class="lineNum">    1658</span>              :     }</span>
+<span id="L1659"><span class="lineNum">    1659</span>              :     held.push_back(handle);</span>
+<span id="L1660"><span class="lineNum">    1660</span>              :   }</span>
+<span id="L1661"><span class="lineNum">    1661</span>              :   // openRegularFile() refuses a link or junction as the file itself, and</span>
+<span id="L1662"><span class="lineNum">    1662</span>              :   // reads any other reparse point (a cloud placeholder) through.</span>
+<span id="L1663"><span class="lineNum">    1663</span>              :   return Util::readRegularFile(path, maxBytes);</span>
+<span id="L1664"><span class="lineNum">    1664</span>              : }</span>
+<span id="L1665"><span class="lineNum">    1665</span>              : #else</span>
+<span id="L1666"><span class="lineNum">    1666</span>              : /**</span>
+<span id="L1667"><span class="lineNum">    1667</span>              :  * @brief Util::readRegularFileUnder() for POSIX, once the path is judged.</span>
+<span id="L1668"><span class="lineNum">    1668</span>              :  * @param cleanRoot The store root, cleaned.</span>
+<span id="L1669"><span class="lineNum">    1669</span>              :  * @param parts The names from the root down to the file.</span>
+<span id="L1670"><span class="lineNum">    1670</span>              :  * @param path The file, spelled under the root; the walk goes by @p parts.</span>
+<span id="L1671"><span class="lineNum">    1671</span>              :  * @param maxBytes The most bytes accepted.</span>
+<span id="L1672"><span class="lineNum">    1672</span>              :  * @return The contents; nothing when a folder or the file is refused.</span>
+<span id="L1673"><span class="lineNum">    1673</span>              :  */</span>
+<span id="L1674"><span class="lineNum">    1674</span> <span class="tlaGNC">        1273 : auto readUnderNative(const QString &amp;cleanRoot, const QStringList &amp;parts,</span></span>
+<span id="L1675"><span class="lineNum">    1675</span>              :                      const QString &amp;path, qint64 maxBytes)</span>
+<span id="L1676"><span class="lineNum">    1676</span>              :     -&gt; std::optional&lt;QByteArray&gt; {</span>
+<span id="L1677"><span class="lineNum">    1677</span>              :   Q_UNUSED(path)</span>
+<span id="L1678"><span class="lineNum">    1678</span>              :   // The root by name, followed if it is a link (the user's setup); below it</span>
+<span id="L1679"><span class="lineNum">    1679</span>              :   // nothing is.</span>
+<span id="L1680"><span class="lineNum">    1680</span> <span class="tlaGNC">        1273 :   int dir = ::open(QFile::encodeName(cleanRoot).constData(),</span></span>
+<span id="L1681"><span class="lineNum">    1681</span>              :                    O_RDONLY | O_DIRECTORY | O_CLOEXEC);</span>
+<span id="L1682"><span class="lineNum">    1682</span> <span class="tlaGNC">        1273 :   if (dir &lt; 0) {</span></span>
+<span id="L1683"><span class="lineNum">    1683</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
+<span id="L1684"><span class="lineNum">    1684</span>              :   }</span>
+<span id="L1685"><span class="lineNum">    1685</span> <span class="tlaGNC">        1476 :   for (qsizetype i = 0; i + 1 &lt; parts.size(); ++i) {</span></span>
+<span id="L1686"><span class="lineNum">    1686</span> <span class="tlaGNC">         212 :     const int next = ::openat(dir, QFile::encodeName(parts.at(i)).constData(),</span></span>
+<span id="L1687"><span class="lineNum">    1687</span>              :                               O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);</span>
+<span id="L1688"><span class="lineNum">    1688</span> <span class="tlaGNC">         212 :     ::close(dir);</span></span>
+<span id="L1689"><span class="lineNum">    1689</span> <span class="tlaGNC">         212 :     if (next &lt; 0) {</span></span>
+<span id="L1690"><span class="lineNum">    1690</span> <span class="tlaGNC">           9 :       return std::nullopt;</span></span>
+<span id="L1691"><span class="lineNum">    1691</span>              :     }</span>
+<span id="L1692"><span class="lineNum">    1692</span>              :     dir = next;</span>
+<span id="L1693"><span class="lineNum">    1693</span>              :   }</span>
+<span id="L1694"><span class="lineNum">    1694</span>              :   // As openRegularFile(): no link, no FIFO left blocking the open.</span>
+<span id="L1695"><span class="lineNum">    1695</span> <span class="tlaGNC">        1264 :   const int fd = ::openat(dir, QFile::encodeName(parts.constLast()).constData(),</span></span>
+<span id="L1696"><span class="lineNum">    1696</span>              :                           O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
+<span id="L1697"><span class="lineNum">    1697</span> <span class="tlaGNC">        1264 :   ::close(dir);</span></span>
+<span id="L1698"><span class="lineNum">    1698</span> <span class="tlaGNC">        1264 :   QFile file;</span></span>
+<span id="L1699"><span class="lineNum">    1699</span> <span class="tlaGNC">        1264 :   if (fd &lt; 0 || !adoptRegularFd(fd, file)) {</span></span>
+<span id="L1700"><span class="lineNum">    1700</span> <span class="tlaGNC">         109 :     return std::nullopt;</span></span>
+<span id="L1701"><span class="lineNum">    1701</span>              :   }</span>
+<span id="L1702"><span class="lineNum">    1702</span> <span class="tlaGNC">        1155 :   return readOpenFile(file, maxBytes);</span></span>
+<span id="L1703"><span class="lineNum">    1703</span> <span class="tlaGNC">        1264 : }</span></span>
+<span id="L1704"><span class="lineNum">    1704</span>              : #endif</span>
+<span id="L1705"><span class="lineNum">    1705</span>              : } // namespace</span>
+<span id="L1706"><span class="lineNum">    1706</span>              : </span>
+<span id="L1707"><span class="lineNum">    1707</span> <span class="tlaGNC">        1276 : auto Util::readRegularFileUnder(const QString &amp;root, const QString &amp;path,</span></span>
+<span id="L1708"><span class="lineNum">    1708</span>              :                                 qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span>
+<span id="L1709"><span class="lineNum">    1709</span> <span class="tlaGNC">        1276 :   const QString cleanRoot = QDir::cleanPath(root);</span></span>
+<span id="L1710"><span class="lineNum">    1710</span>              :   const QString relative =</span>
+<span id="L1711"><span class="lineNum">    1711</span> <span class="tlaGNC">        2552 :       QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));</span></span>
+<span id="L1712"><span class="lineNum">    1712</span> <span class="tlaGNC">        1276 :   const QStringList parts = relative.split(QLatin1Char('/'));</span></span>
+<span id="L1713"><span class="lineNum">    1713</span> <span class="tlaGNC">        2552 :   if (relative.isEmpty() || isAbsoluteFsPath(relative) ||</span></span>
+<span id="L1714"><span class="lineNum">    1714</span> <span class="tlaGNC">        2550 :       parts.contains(QStringLiteral(&quot;..&quot;)) ||</span></span>
+<span id="L1715"><span class="lineNum">    1715</span> <span class="tlaGNC">        5099 :       parts.contains(QStringLiteral(&quot;.&quot;)) || parts.contains(QString())) {</span></span>
+<span id="L1716"><span class="lineNum">    1716</span> <span class="tlaGNC">           3 :     return std::nullopt;</span></span>
+<span id="L1717"><span class="lineNum">    1717</span>              :   }</span>
+<span id="L1718"><span class="lineNum">    1718</span> <span class="tlaGNC">        1273 :   return readUnderNative(cleanRoot, parts, path, maxBytes);</span></span>
+<span id="L1719"><span class="lineNum">    1719</span>              : }</span>
+<span id="L1720"><span class="lineNum">    1720</span>              : </span>
+<span id="L1721"><span class="lineNum">    1721</span> <span class="tlaGNC">         302 : auto Util::syncToDisk(QFileDevice &amp;file) -&gt; bool {</span></span>
+<span id="L1722"><span class="lineNum">    1722</span> <span class="tlaGNC">         302 :   if (!file.flush()) {</span></span>
+<span id="L1723"><span class="lineNum">    1723</span>              :     return false;</span>
+<span id="L1724"><span class="lineNum">    1724</span>              :   }</span>
+<span id="L1725"><span class="lineNum">    1725</span>              : #ifdef Q_OS_WIN</span>
+<span id="L1726"><span class="lineNum">    1726</span>              :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
+<span id="L1727"><span class="lineNum">    1727</span>              :   return handle != INVALID_HANDLE_VALUE &amp;&amp; FlushFileBuffers(handle) != 0;</span>
+<span id="L1728"><span class="lineNum">    1728</span>              : #else</span>
+<span id="L1729"><span class="lineNum">    1729</span> <span class="tlaGNC">         302 :   return ::fsync(file.handle()) == 0;</span></span>
+<span id="L1730"><span class="lineNum">    1730</span>              : #endif</span>
+<span id="L1731"><span class="lineNum">    1731</span>              : }</span>
+<span id="L1732"><span class="lineNum">    1732</span>              : </span>
+<span id="L1733"><span class="lineNum">    1733</span>              : namespace {</span>
+<span id="L1734"><span class="lineNum">    1734</span>              : </span>
+<span id="L1735"><span class="lineNum">    1735</span>              : /**</span>
+<span id="L1736"><span class="lineNum">    1736</span>              :  * @brief What tells one file object from another on its filesystem: device</span>
+<span id="L1737"><span class="lineNum">    1737</span>              :  * and inode on POSIX, volume serial and file index on Windows.</span>
+<span id="L1738"><span class="lineNum">    1738</span>              :  */</span>
+<span id="L1739"><span class="lineNum">    1739</span>              : struct FileIdentity {</span>
+<span id="L1740"><span class="lineNum">    1740</span>              :   quint64 volume = 0;</span>
+<span id="L1741"><span class="lineNum">    1741</span>              :   quint64 index = 0;</span>
+<span id="L1742"><span class="lineNum">    1742</span>              :   bool known = false;</span>
+<span id="L1743"><span class="lineNum">    1743</span>              : };</span>
+<span id="L1744"><span class="lineNum">    1744</span>              : </span>
+<span id="L1745"><span class="lineNum">    1745</span> <span class="tlaGNC">         291 : auto operator==(const FileIdentity &amp;a, const FileIdentity &amp;b) -&gt; bool {</span></span>
+<span id="L1746"><span class="lineNum">    1746</span> <span class="tlaGNC">         291 :   return a.known &amp;&amp; b.known &amp;&amp; a.volume == b.volume &amp;&amp; a.index == b.index;</span></span>
+<span id="L1747"><span class="lineNum">    1747</span>              : }</span>
+<span id="L1748"><span class="lineNum">    1748</span>              : </span>
+<span id="L1749"><span class="lineNum">    1749</span>              : /// The identity of the object @p file is open on, or an unknown one.</span>
+<span id="L1750"><span class="lineNum">    1750</span> <span class="tlaGNC">         593 : auto identityOf(const QFileDevice &amp;file) -&gt; FileIdentity {</span></span>
+<span id="L1751"><span class="lineNum">    1751</span>              : #ifdef Q_OS_WIN</span>
+<span id="L1752"><span class="lineNum">    1752</span>              :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
+<span id="L1753"><span class="lineNum">    1753</span>              :   BY_HANDLE_FILE_INFORMATION info;</span>
+<span id="L1754"><span class="lineNum">    1754</span>              :   if (handle == INVALID_HANDLE_VALUE ||</span>
+<span id="L1755"><span class="lineNum">    1755</span>              :       GetFileInformationByHandle(handle, &amp;info) == 0) {</span>
+<span id="L1756"><span class="lineNum">    1756</span>              :     return {};</span>
+<span id="L1757"><span class="lineNum">    1757</span>              :   }</span>
+<span id="L1758"><span class="lineNum">    1758</span>              :   // On FAT/exFAT the file ID is the directory entry's offset, which a rename</span>
+<span id="L1759"><span class="lineNum">    1759</span>              :   // can move. They have no hard links either (the swap this catches needs</span>
+<span id="L1760"><span class="lineNum">    1760</span>              :   // one), so the identity is left unknown there.</span>
+<span id="L1761"><span class="lineNum">    1761</span>              :   DWORD flags = 0;</span>
+<span id="L1762"><span class="lineNum">    1762</span>              :   if (GetVolumeInformationByHandleW(handle, nullptr, 0, nullptr, nullptr,</span>
+<span id="L1763"><span class="lineNum">    1763</span>              :                                     &amp;flags, nullptr, 0) == 0 ||</span>
+<span id="L1764"><span class="lineNum">    1764</span>              :       (flags &amp; FILE_SUPPORTS_HARD_LINKS) == 0) {</span>
+<span id="L1765"><span class="lineNum">    1765</span>              :     return {};</span>
+<span id="L1766"><span class="lineNum">    1766</span>              :   }</span>
+<span id="L1767"><span class="lineNum">    1767</span>              :   return {info.dwVolumeSerialNumber,</span>
+<span id="L1768"><span class="lineNum">    1768</span>              :           (static_cast&lt;quint64&gt;(info.nFileIndexHigh) &lt;&lt; 32) |</span>
+<span id="L1769"><span class="lineNum">    1769</span>              :               info.nFileIndexLow,</span>
+<span id="L1770"><span class="lineNum">    1770</span>              :           true};</span>
+<span id="L1771"><span class="lineNum">    1771</span>              : #else</span>
+<span id="L1772"><span class="lineNum">    1772</span> <span class="tlaGNC">         593 :   struct stat st{};</span></span>
+<span id="L1773"><span class="lineNum">    1773</span> <span class="tlaGNC">         593 :   if (::fstat(file.handle(), &amp;st) != 0) {</span></span>
+<span id="L1774"><span class="lineNum">    1774</span> <span class="tlaUNC">           0 :     return {};</span></span>
+<span id="L1775"><span class="lineNum">    1775</span>              :   }</span>
+<span id="L1776"><span class="lineNum">    1776</span> <span class="tlaGNC">         593 :   return {static_cast&lt;quint64&gt;(st.st_dev), static_cast&lt;quint64&gt;(st.st_ino),</span></span>
+<span id="L1777"><span class="lineNum">    1777</span> <span class="tlaGNC">         593 :           true};</span></span>
+<span id="L1778"><span class="lineNum">    1778</span>              : #endif</span>
+<span id="L1779"><span class="lineNum">    1779</span>              : }</span>
+<span id="L1780"><span class="lineNum">    1780</span>              : </span>
+<span id="L1781"><span class="lineNum">    1781</span>              : /// Put @p text in @p error when there is one; false, for `return fail(...)`.</span>
+<span id="L1782"><span class="lineNum">    1782</span>              : auto fail(QString *error, const QString &amp;text) -&gt; bool {</span>
+<span id="L1783"><span class="lineNum">    1783</span> <span class="tlaGNC">          22 :   if (error != nullptr) {</span></span>
+<span id="L1784"><span class="lineNum">    1784</span> <span class="tlaGNC">          22 :     *error = text;</span></span>
 <span id="L1785"><span class="lineNum">    1785</span>              :   }</span>
-<span id="L1786"><span class="lineNum">    1786</span> <span class="tlaGNC">         291 :   const FileIdentity there = identityOf(placed);</span></span>
-<span id="L1787"><span class="lineNum">    1787</span> <span class="tlaGNC">         291 :   if (!written.known || !there.known) {</span></span>
-<span id="L1788"><span class="lineNum">    1788</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Cannot tell whether&quot; &lt;&lt; path</span></span>
-<span id="L1789"><span class="lineNum">    1789</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is the file that was written here&quot;;</span></span>
-<span id="L1790"><span class="lineNum">    1790</span> <span class="tlaUNC">           0 :     return true;</span></span>
-<span id="L1791"><span class="lineNum">    1791</span>              :   }</span>
-<span id="L1792"><span class="lineNum">    1792</span> <span class="tlaGNC">         291 :   return there == written;</span></span>
-<span id="L1793"><span class="lineNum">    1793</span> <span class="tlaGNC">         293 : }</span></span>
-<span id="L1794"><span class="lineNum">    1794</span>              : </span>
-<span id="L1795"><span class="lineNum">    1795</span>              : } // namespace</span>
-<span id="L1796"><span class="lineNum">    1796</span>              : </span>
-<span id="L1797"><span class="lineNum">    1797</span> <span class="tlaGNC">         310 : auto Util::stageFileReplacing(const QString &amp;path, bool replace,</span></span>
-<span id="L1798"><span class="lineNum">    1798</span>              :                               const Filler &amp;fill, QString *error) -&gt; bool {</span>
-<span id="L1799"><span class="lineNum">    1799</span> <span class="tlaGNC">         310 :   QString why;</span></span>
-<span id="L1800"><span class="lineNum">    1800</span> <span class="tlaGNC">         310 :   const std::optional&lt;Staged&gt; staged = stageNextTo(path, fill, &amp;why);</span></span>
-<span id="L1801"><span class="lineNum">    1801</span> <span class="tlaGNC">         310 :   if (!staged) {</span></span>
-<span id="L1802"><span class="lineNum">    1802</span>              :     return fail(error, why);</span>
-<span id="L1803"><span class="lineNum">    1803</span>              :   }</span>
-<span id="L1804"><span class="lineNum">    1804</span> <span class="tlaGNC">         302 :   if (s_beforePlacingForTests) {</span></span>
-<span id="L1805"><span class="lineNum">    1805</span> <span class="tlaGNC">           1 :     s_beforePlacingForTests(staged-&gt;path);</span></span>
-<span id="L1806"><span class="lineNum">    1806</span>              :   }</span>
-<span id="L1807"><span class="lineNum">    1807</span> <span class="tlaGNC">         302 :   if (!replaceFile(staged-&gt;path, path, replace)) {</span></span>
-<span id="L1808"><span class="lineNum">    1808</span> <span class="tlaGNC">           9 :     QFile::remove(staged-&gt;path);</span></span>
-<span id="L1809"><span class="lineNum">    1809</span> <span class="tlaGNC">          18 :     return fail(error, placementError(path, replace));</span></span>
-<span id="L1810"><span class="lineNum">    1810</span>              :   }</span>
-<span id="L1811"><span class="lineNum">    1811</span>              :   // A mismatch is reported and left: removing by name could take another</span>
-<span id="L1812"><span class="lineNum">    1812</span>              :   // writer's file.</span>
-<span id="L1813"><span class="lineNum">    1813</span> <span class="tlaGNC">         293 :   if (!isTheFileWritten(path, staged-&gt;identity)) {</span></span>
-<span id="L1814"><span class="lineNum">    1814</span>              :     return fail(</span>
-<span id="L1815"><span class="lineNum">    1815</span>              :         error,</span>
-<span id="L1816"><span class="lineNum">    1816</span> <span class="tlaGNC">           5 :         QCoreApplication::translate(</span></span>
-<span id="L1817"><span class="lineNum">    1817</span>              :             &quot;Util&quot;, &quot;%1 was swapped for another file while it was written.&quot;)</span>
-<span id="L1818"><span class="lineNum">    1818</span> <span class="tlaGNC">          10 :             .arg(path));</span></span>
-<span id="L1819"><span class="lineNum">    1819</span>              :   }</span>
-<span id="L1820"><span class="lineNum">    1820</span>              :   return true;</span>
-<span id="L1821"><span class="lineNum">    1821</span>              : }</span>
-<span id="L1822"><span class="lineNum">    1822</span>              : </span>
-<span id="L1823"><span class="lineNum">    1823</span> <span class="tlaGNC">         119 : auto Util::writeFileReplacing(const QString &amp;path, const QByteArray &amp;bytes,</span></span>
-<span id="L1824"><span class="lineNum">    1824</span>              :                               bool replace, QString *error) -&gt; bool {</span>
-<span id="L1825"><span class="lineNum">    1825</span> <span class="tlaGNC">         119 :   return stageFileReplacing(</span></span>
-<span id="L1826"><span class="lineNum">    1826</span>              :       path, replace,</span>
-<span id="L1827"><span class="lineNum">    1827</span> <span class="tlaGNC">         236 :       [&amp;path, &amp;bytes](QFileDevice &amp;staged) -&gt; QString {</span></span>
-<span id="L1828"><span class="lineNum">    1828</span> <span class="tlaGNC">         117 :         if (staged.write(bytes) != bytes.size()) {</span></span>
-<span id="L1829"><span class="lineNum">    1829</span> <span class="tlaUNC">           0 :           return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
-<span id="L1830"><span class="lineNum">    1830</span> <span class="tlaUNC">           0 :               .arg(path, staged.errorString());</span></span>
-<span id="L1831"><span class="lineNum">    1831</span>              :         }</span>
-<span id="L1832"><span class="lineNum">    1832</span> <span class="tlaGNC">         117 :         return {};</span></span>
-<span id="L1833"><span class="lineNum">    1833</span>              :       },</span>
-<span id="L1834"><span class="lineNum">    1834</span> <span class="tlaGNC">         119 :       error);</span></span>
-<span id="L1835"><span class="lineNum">    1835</span>              : }</span>
-<span id="L1836"><span class="lineNum">    1836</span>              : </span>
-<span id="L1837"><span class="lineNum">    1837</span> <span class="tlaGNC">         190 : auto Util::copyFileReplacing(const QString &amp;src, const QString &amp;dst,</span></span>
-<span id="L1838"><span class="lineNum">    1838</span>              :                              bool replace, QString *error) -&gt; bool {</span>
-<span id="L1839"><span class="lineNum">    1839</span> <span class="tlaGNC">         190 :   QFile in;</span></span>
-<span id="L1840"><span class="lineNum">    1840</span> <span class="tlaGNC">         190 :   if (!openRegularFile(src, in)) {</span></span>
-<span id="L1841"><span class="lineNum">    1841</span> <span class="tlaGNC">           4 :     if (error)</span></span>
-<span id="L1842"><span class="lineNum">    1842</span> <span class="tlaGNC">           8 :       *error = QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot read %1.&quot;).arg(src);</span></span>
-<span id="L1843"><span class="lineNum">    1843</span> <span class="tlaGNC">           4 :     return false;</span></span>
-<span id="L1844"><span class="lineNum">    1844</span>              :   }</span>
-<span id="L1845"><span class="lineNum">    1845</span> <span class="tlaGNC">         186 :   return stageFileReplacing(</span></span>
-<span id="L1846"><span class="lineNum">    1846</span>              :       dst, replace,</span>
-<span id="L1847"><span class="lineNum">    1847</span> <span class="tlaGNC">         552 :       [&amp;src, &amp;dst, &amp;in](QFileDevice &amp;staged) -&gt; QString {</span></span>
-<span id="L1848"><span class="lineNum">    1848</span>              :         std::array&lt;char, std::size_t{64} * 1024&gt; buf;</span>
-<span id="L1849"><span class="lineNum">    1849</span>              :         for (;;) {</span>
-<span id="L1850"><span class="lineNum">    1850</span> <span class="tlaGNC">         372 :           const qint64 n = in.read(buf.data(), buf.size());</span></span>
-<span id="L1851"><span class="lineNum">    1851</span> <span class="tlaGNC">         372 :           if (n &lt; 0) {</span></span>
-<span id="L1852"><span class="lineNum">    1852</span> <span class="tlaUNC">           0 :             return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot read %1: %2&quot;)</span></span>
-<span id="L1853"><span class="lineNum">    1853</span> <span class="tlaUNC">           0 :                 .arg(src, in.errorString());</span></span>
-<span id="L1854"><span class="lineNum">    1854</span>              :           }</span>
-<span id="L1855"><span class="lineNum">    1855</span> <span class="tlaGNC">         372 :           if (n == 0) {</span></span>
-<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">         180 :             return {};</span></span>
-<span id="L1857"><span class="lineNum">    1857</span>              :           }</span>
-<span id="L1858"><span class="lineNum">    1858</span> <span class="tlaGNC">         192 :           if (staged.write(buf.data(), n) != n) {</span></span>
-<span id="L1859"><span class="lineNum">    1859</span> <span class="tlaUNC">           0 :             return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
-<span id="L1860"><span class="lineNum">    1860</span> <span class="tlaUNC">           0 :                 .arg(dst, staged.errorString());</span></span>
-<span id="L1861"><span class="lineNum">    1861</span>              :           }</span>
-<span id="L1862"><span class="lineNum">    1862</span>              :         }</span>
-<span id="L1863"><span class="lineNum">    1863</span>              :       },</span>
-<span id="L1864"><span class="lineNum">    1864</span>              :       error);</span>
-<span id="L1865"><span class="lineNum">    1865</span> <span class="tlaGNC">         190 : }</span></span>
-<span id="L1866"><span class="lineNum">    1866</span>              : </span>
-<span id="L1867"><span class="lineNum">    1867</span>              : namespace {</span>
-<span id="L1868"><span class="lineNum">    1868</span>              : </span>
-<span id="L1869"><span class="lineNum">    1869</span>              : /// Remove one directory entry that is not a real directory: a link goes as</span>
-<span id="L1870"><span class="lineNum">    1870</span>              : /// the entry itself, never its target (a junction or a directory symlink on</span>
-<span id="L1871"><span class="lineNum">    1871</span>              : /// Windows is a directory entry and goes with rmdir); a read-only file gets</span>
-<span id="L1872"><span class="lineNum">    1872</span>              : /// write access and one more try, as QDir::removeRecursively() does.</span>
-<span id="L1873"><span class="lineNum">    1873</span> <span class="tlaGNC">          14 : auto removeEntry(const QFileInfo &amp;entry) -&gt; bool {</span></span>
-<span id="L1874"><span class="lineNum">    1874</span> <span class="tlaGNC">          14 :   const QString path = entry.filePath();</span></span>
-<span id="L1875"><span class="lineNum">    1875</span> <span class="tlaGNC">          14 :   if (isLink(entry)) {</span></span>
-<span id="L1876"><span class="lineNum">    1876</span> <span class="tlaGNC">           6 :     if (QFile::remove(path) || QDir().rmdir(path)) {</span></span>
-<span id="L1877"><span class="lineNum">    1877</span>              :       return true;</span>
-<span id="L1878"><span class="lineNum">    1878</span>              :     }</span>
-<span id="L1879"><span class="lineNum">    1879</span> <span class="tlaGNC">           2 :     qCWarning(lcQtPass) &lt;&lt; &quot;Could not remove link&quot; &lt;&lt; path;</span></span>
-<span id="L1880"><span class="lineNum">    1880</span> <span class="tlaGNC">           1 :     return false;</span></span>
-<span id="L1881"><span class="lineNum">    1881</span>              :   }</span>
-<span id="L1882"><span class="lineNum">    1882</span> <span class="tlaGNC">           9 :   if (QFile::remove(path)) {</span></span>
-<span id="L1883"><span class="lineNum">    1883</span>              :     return true;</span>
-<span id="L1884"><span class="lineNum">    1884</span>              :   }</span>
-<span id="L1885"><span class="lineNum">    1885</span> <span class="tlaGNC">           2 :   const QFile::Permissions perms = QFile::permissions(path);</span></span>
-<span id="L1886"><span class="lineNum">    1886</span> <span class="tlaGNC">           1 :   if (!perms.testFlag(QFile::WriteUser) &amp;&amp;</span></span>
-<span id="L1887"><span class="lineNum">    1887</span> <span class="tlaGNC">           3 :       QFile::setPermissions(path, perms | QFile::WriteUser) &amp;&amp;</span></span>
-<span id="L1888"><span class="lineNum">    1888</span> <span class="tlaGNC">           1 :       QFile::remove(path)) {</span></span>
-<span id="L1889"><span class="lineNum">    1889</span>              :     return true;</span>
+<span id="L1786"><span class="lineNum">    1786</span>              :   return false;</span>
+<span id="L1787"><span class="lineNum">    1787</span>              : }</span>
+<span id="L1788"><span class="lineNum">    1788</span>              : </span>
+<span id="L1789"><span class="lineNum">    1789</span>              : /// A filled, synced temporary next to its destination.</span>
+<span id="L1790"><span class="lineNum">    1790</span> <span class="tlaGNC">         302 : struct Staged {</span></span>
+<span id="L1791"><span class="lineNum">    1791</span>              :   QString path;</span>
+<span id="L1792"><span class="lineNum">    1792</span>              :   FileIdentity identity;</span>
+<span id="L1793"><span class="lineNum">    1793</span>              :   /// POSIX: a descriptor kept open on the temporary until the identity</span>
+<span id="L1794"><span class="lineNum">    1794</span>              :   /// check, so the inode, and with it the number, stays the temporary's.</span>
+<span id="L1795"><span class="lineNum">    1795</span>              :   std::shared_ptr&lt;void&gt; pin;</span>
+<span id="L1796"><span class="lineNum">    1796</span>              : };</span>
+<span id="L1797"><span class="lineNum">    1797</span>              : </span>
+<span id="L1798"><span class="lineNum">    1798</span>              : /**</span>
+<span id="L1799"><span class="lineNum">    1799</span>              :  * @brief Create the temporary next to @p path (opaque name, exclusive,</span>
+<span id="L1800"><span class="lineNum">    1800</span>              :  * owner-only), fill it through its handle and sync it. The QTemporaryFile</span>
+<span id="L1801"><span class="lineNum">    1801</span>              :  * goes out of scope before the caller renames: it keeps its handle open for</span>
+<span id="L1802"><span class="lineNum">    1802</span>              :  * as long as it lives, and Windows does not rename an open file.</span>
+<span id="L1803"><span class="lineNum">    1803</span>              :  */</span>
+<span id="L1804"><span class="lineNum">    1804</span> <span class="tlaGNC">         310 : auto stageNextTo(const QString &amp;path, const Util::Filler &amp;fill, QString *why)</span></span>
+<span id="L1805"><span class="lineNum">    1805</span>              :     -&gt; std::optional&lt;Staged&gt; {</span>
+<span id="L1806"><span class="lineNum">    1806</span> <span class="tlaGNC">         310 :   Staged staged;</span></span>
+<span id="L1807"><span class="lineNum">    1807</span>              :   {</span>
+<span id="L1808"><span class="lineNum">    1808</span> <span class="tlaGNC">         620 :     QTemporaryFile file(QFileInfo(path).path() +</span></span>
+<span id="L1809"><span class="lineNum">    1809</span> <span class="tlaGNC">         620 :                         QStringLiteral(&quot;/.qtpass-XXXXXX.tmp&quot;));</span></span>
+<span id="L1810"><span class="lineNum">    1810</span> <span class="tlaGNC">         310 :     file.setAutoRemove(false);</span></span>
+<span id="L1811"><span class="lineNum">    1811</span> <span class="tlaGNC">         310 :     if (!file.open()) {</span></span>
+<span id="L1812"><span class="lineNum">    1812</span> <span class="tlaGNC">           8 :       *why = QCoreApplication::translate(</span></span>
+<span id="L1813"><span class="lineNum">    1813</span>              :                  &quot;Util&quot;, &quot;Cannot create a temporary file next to %1: %2&quot;)</span>
+<span id="L1814"><span class="lineNum">    1814</span> <span class="tlaGNC">          16 :                  .arg(path, file.errorString());</span></span>
+<span id="L1815"><span class="lineNum">    1815</span> <span class="tlaGNC">           8 :       return std::nullopt;</span></span>
+<span id="L1816"><span class="lineNum">    1816</span>              :     }</span>
+<span id="L1817"><span class="lineNum">    1817</span> <span class="tlaGNC">         302 :     staged.path = file.fileName();</span></span>
+<span id="L1818"><span class="lineNum">    1818</span>              :     // Owner-only: a .gpg-id names the keys a store is encrypted to, an</span>
+<span id="L1819"><span class="lineNum">    1819</span>              :     // entry is an entry. QTemporaryFile creates 0600 already; say so for</span>
+<span id="L1820"><span class="lineNum">    1820</span>              :     // platforms where it may not.</span>
+<span id="L1821"><span class="lineNum">    1821</span> <span class="tlaGNC">         302 :     file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
+<span id="L1822"><span class="lineNum">    1822</span> <span class="tlaGNC">         604 :     *why = fill(file);</span></span>
+<span id="L1823"><span class="lineNum">    1823</span> <span class="tlaGNC">         302 :     if (why-&gt;isEmpty() &amp;&amp; !Util::syncToDisk(file)) {</span></span>
+<span id="L1824"><span class="lineNum">    1824</span> <span class="tlaUNC">           0 :       *why = QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
+<span id="L1825"><span class="lineNum">    1825</span> <span class="tlaUNC">           0 :                  .arg(path, file.errorString());</span></span>
+<span id="L1826"><span class="lineNum">    1826</span>              :     }</span>
+<span id="L1827"><span class="lineNum">    1827</span> <span class="tlaGNC">         302 :     staged.identity = identityOf(file);</span></span>
+<span id="L1828"><span class="lineNum">    1828</span>              : #ifndef Q_OS_WIN</span>
+<span id="L1829"><span class="lineNum">    1829</span>              :     // Closed and unlinked by a co-writer before the rename, the temporary's</span>
+<span id="L1830"><span class="lineNum">    1830</span>              :     // inode number would be free, and ext4 hands it to the next file made:</span>
+<span id="L1831"><span class="lineNum">    1831</span>              :     // the very file swapped in would then pass the check below. Windows</span>
+<span id="L1832"><span class="lineNum">    1832</span>              :     // cannot rename an open file, and NTFS does not reuse a file index so.</span>
+<span id="L1833"><span class="lineNum">    1833</span> <span class="tlaGNC">         302 :     if (const int fd = ::dup(file.handle()); fd &gt;= 0) {</span></span>
+<span id="L1834"><span class="lineNum">    1834</span>              :       staged.pin =</span>
+<span id="L1835"><span class="lineNum">    1835</span> <span class="tlaGNC">         906 :           std::shared_ptr&lt;void&gt;(nullptr, [fd](void *) { ::close(fd); });</span></span>
+<span id="L1836"><span class="lineNum">    1836</span>              :     }</span>
+<span id="L1837"><span class="lineNum">    1837</span>              : #endif</span>
+<span id="L1838"><span class="lineNum">    1838</span> <span class="tlaGNC">         310 :   }</span></span>
+<span id="L1839"><span class="lineNum">    1839</span> <span class="tlaGNC">         302 :   if (!why-&gt;isEmpty()) {</span></span>
+<span id="L1840"><span class="lineNum">    1840</span> <span class="tlaUNC">           0 :     QFile::remove(staged.path);</span></span>
+<span id="L1841"><span class="lineNum">    1841</span> <span class="tlaUNC">           0 :     return std::nullopt;</span></span>
+<span id="L1842"><span class="lineNum">    1842</span>              :   }</span>
+<span id="L1843"><span class="lineNum">    1843</span> <span class="tlaGNC">         302 :   return staged;</span></span>
+<span id="L1844"><span class="lineNum">    1844</span> <span class="tlaGNC">         310 : }</span></span>
+<span id="L1845"><span class="lineNum">    1845</span>              : </span>
+<span id="L1846"><span class="lineNum">    1846</span>              : /// Why replaceFile() could not put the temporary under @p path.</span>
+<span id="L1847"><span class="lineNum">    1847</span> <span class="tlaGNC">           9 : auto placementError(const QString &amp;path, bool replace) -&gt; QString {</span></span>
+<span id="L1848"><span class="lineNum">    1848</span> <span class="tlaGNC">           9 :   if (replace) {</span></span>
+<span id="L1849"><span class="lineNum">    1849</span> <span class="tlaGNC">           4 :     return QCoreApplication::translate(&quot;Util&quot;, &quot;Failed to replace %1.&quot;)</span></span>
+<span id="L1850"><span class="lineNum">    1850</span> <span class="tlaGNC">           2 :         .arg(path);</span></span>
+<span id="L1851"><span class="lineNum">    1851</span>              :   }</span>
+<span id="L1852"><span class="lineNum">    1852</span> <span class="tlaGNC">           7 :   const QFileInfo taken(path);</span></span>
+<span id="L1853"><span class="lineNum">    1853</span> <span class="tlaGNC">           8 :   return taken.exists() || taken.isSymLink()</span></span>
+<span id="L1854"><span class="lineNum">    1854</span> <span class="tlaGNC">           7 :              ? QCoreApplication::translate(&quot;Util&quot;, &quot;%1 already exists.&quot;)</span></span>
+<span id="L1855"><span class="lineNum">    1855</span>              :                    .arg(path)</span>
+<span id="L1856"><span class="lineNum">    1856</span> <span class="tlaGNC">           1 :              : QCoreApplication::translate(&quot;Util&quot;, &quot;Failed to write %1.&quot;)</span></span>
+<span id="L1857"><span class="lineNum">    1857</span> <span class="tlaGNC">           8 :                    .arg(path);</span></span>
+<span id="L1858"><span class="lineNum">    1858</span> <span class="tlaGNC">           7 : }</span></span>
+<span id="L1859"><span class="lineNum">    1859</span>              : </span>
+<span id="L1860"><span class="lineNum">    1860</span>              : /**</span>
+<span id="L1861"><span class="lineNum">    1861</span>              :  * @brief Whether what is under @p path is the file that was filled: not a</span>
+<span id="L1862"><span class="lineNum">    1862</span>              :  * link, and not another file (a hard link to something of the user's, say)</span>
+<span id="L1863"><span class="lineNum">    1863</span>              :  * swapped in under the temporary's name. Opened without following, compared</span>
+<span id="L1864"><span class="lineNum">    1864</span>              :  * by identity; only two known identities can prove a swap, otherwise every</span>
+<span id="L1865"><span class="lineNum">    1865</span>              :  * write on such a store would be reported as tampering.</span>
+<span id="L1866"><span class="lineNum">    1866</span>              :  */</span>
+<span id="L1867"><span class="lineNum">    1867</span> <span class="tlaGNC">         293 : auto isTheFileWritten(const QString &amp;path, const FileIdentity &amp;written)</span></span>
+<span id="L1868"><span class="lineNum">    1868</span>              :     -&gt; bool {</span>
+<span id="L1869"><span class="lineNum">    1869</span> <span class="tlaGNC">         293 :   QFile placed;</span></span>
+<span id="L1870"><span class="lineNum">    1870</span> <span class="tlaGNC">         293 :   if (!Util::openRegularFile(path, placed)) {</span></span>
+<span id="L1871"><span class="lineNum">    1871</span>              :     return false;</span>
+<span id="L1872"><span class="lineNum">    1872</span>              :   }</span>
+<span id="L1873"><span class="lineNum">    1873</span> <span class="tlaGNC">         291 :   const FileIdentity there = identityOf(placed);</span></span>
+<span id="L1874"><span class="lineNum">    1874</span> <span class="tlaGNC">         291 :   if (!written.known || !there.known) {</span></span>
+<span id="L1875"><span class="lineNum">    1875</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Cannot tell whether&quot; &lt;&lt; path</span></span>
+<span id="L1876"><span class="lineNum">    1876</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is the file that was written here&quot;;</span></span>
+<span id="L1877"><span class="lineNum">    1877</span> <span class="tlaUNC">           0 :     return true;</span></span>
+<span id="L1878"><span class="lineNum">    1878</span>              :   }</span>
+<span id="L1879"><span class="lineNum">    1879</span> <span class="tlaGNC">         291 :   return there == written;</span></span>
+<span id="L1880"><span class="lineNum">    1880</span> <span class="tlaGNC">         293 : }</span></span>
+<span id="L1881"><span class="lineNum">    1881</span>              : </span>
+<span id="L1882"><span class="lineNum">    1882</span>              : } // namespace</span>
+<span id="L1883"><span class="lineNum">    1883</span>              : </span>
+<span id="L1884"><span class="lineNum">    1884</span> <span class="tlaGNC">         310 : auto Util::stageFileReplacing(const QString &amp;path, bool replace,</span></span>
+<span id="L1885"><span class="lineNum">    1885</span>              :                               const Filler &amp;fill, QString *error) -&gt; bool {</span>
+<span id="L1886"><span class="lineNum">    1886</span> <span class="tlaGNC">         310 :   QString why;</span></span>
+<span id="L1887"><span class="lineNum">    1887</span> <span class="tlaGNC">         310 :   const std::optional&lt;Staged&gt; staged = stageNextTo(path, fill, &amp;why);</span></span>
+<span id="L1888"><span class="lineNum">    1888</span> <span class="tlaGNC">         310 :   if (!staged) {</span></span>
+<span id="L1889"><span class="lineNum">    1889</span>              :     return fail(error, why);</span>
 <span id="L1890"><span class="lineNum">    1890</span>              :   }</span>
-<span id="L1891"><span class="lineNum">    1891</span> <span class="tlaGNC">           4 :   qCWarning(lcQtPass) &lt;&lt; &quot;Could not remove&quot; &lt;&lt; path;</span></span>
-<span id="L1892"><span class="lineNum">    1892</span> <span class="tlaGNC">           2 :   return false;</span></span>
-<span id="L1893"><span class="lineNum">    1893</span>              : }</span>
-<span id="L1894"><span class="lineNum">    1894</span>              : </span>
-<span id="L1895"><span class="lineNum">    1895</span>              : } // namespace</span>
-<span id="L1896"><span class="lineNum">    1896</span>              : </span>
-<span id="L1897"><span class="lineNum">    1897</span> <span class="tlaGNC">          23 : auto Util::removeTree(const QString &amp;dir) -&gt; bool {</span></span>
-<span id="L1898"><span class="lineNum">    1898</span>              :   // A trailing separator makes lstat follow a link (&quot;link/&quot; is the target</span>
-<span id="L1899"><span class="lineNum">    1899</span>              :   // directory); the link itself is what this is about.</span>
-<span id="L1900"><span class="lineNum">    1900</span> <span class="tlaGNC">          23 :   const QString path = QDir::cleanPath(dir);</span></span>
-<span id="L1901"><span class="lineNum">    1901</span> <span class="tlaGNC">          23 :   const QFileInfo top(path);</span></span>
-<span id="L1902"><span class="lineNum">    1902</span> <span class="tlaGNC">          23 :   if (isLink(top)) {</span></span>
-<span id="L1903"><span class="lineNum">    1903</span>              :     // rm -rf on a link removes the link.</span>
-<span id="L1904"><span class="lineNum">    1904</span> <span class="tlaGNC">          16 :     return QFile::remove(path) || QDir().rmdir(path);</span></span>
-<span id="L1905"><span class="lineNum">    1905</span>              :   }</span>
-<span id="L1906"><span class="lineNum">    1906</span> <span class="tlaGNC">           9 :   if (!top.isDir()) {</span></span>
-<span id="L1907"><span class="lineNum">    1907</span>              :     return false;</span>
-<span id="L1908"><span class="lineNum">    1908</span>              :   }</span>
-<span id="L1909"><span class="lineNum">    1909</span>              :   bool ok = true;</span>
-<span id="L1910"><span class="lineNum">    1910</span>              :   const QFileInfoList entries =</span>
-<span id="L1911"><span class="lineNum">    1911</span> <span class="tlaGNC">          16 :       QDir(path).entryInfoList(QDir::Dirs | QDir::Files | QDir::Hidden |</span></span>
-<span id="L1912"><span class="lineNum">    1912</span>              :                                    QDir::System | QDir::NoDotAndDotDot,</span>
-<span id="L1913"><span class="lineNum">    1913</span> <span class="tlaGNC">           8 :                                QDir::Name);</span></span>
-<span id="L1914"><span class="lineNum">    1914</span> <span class="tlaGNC">          24 :   for (const QFileInfo &amp;entry : entries) {</span></span>
-<span id="L1915"><span class="lineNum">    1915</span> <span class="tlaGNC">          22 :     const bool removed = entry.isDir() &amp;&amp; !isLink(entry)</span></span>
-<span id="L1916"><span class="lineNum">    1916</span> <span class="tlaGNC">          18 :                              ? removeTree(entry.filePath())</span></span>
-<span id="L1917"><span class="lineNum">    1917</span> <span class="tlaGNC">          14 :                              : removeEntry(entry);</span></span>
-<span id="L1918"><span class="lineNum">    1918</span> <span class="tlaGNC">          16 :     ok = removed &amp;&amp; ok;</span></span>
-<span id="L1919"><span class="lineNum">    1919</span>              :   }</span>
-<span id="L1920"><span class="lineNum">    1920</span> <span class="tlaGNC">          13 :   return ok &amp;&amp; QDir().rmdir(path);</span></span>
-<span id="L1921"><span class="lineNum">    1921</span> <span class="tlaGNC">          23 : }</span></span>
+<span id="L1891"><span class="lineNum">    1891</span> <span class="tlaGNC">         302 :   if (s_beforePlacingForTests) {</span></span>
+<span id="L1892"><span class="lineNum">    1892</span> <span class="tlaGNC">           1 :     s_beforePlacingForTests(staged-&gt;path);</span></span>
+<span id="L1893"><span class="lineNum">    1893</span>              :   }</span>
+<span id="L1894"><span class="lineNum">    1894</span> <span class="tlaGNC">         302 :   if (!replaceFile(staged-&gt;path, path, replace)) {</span></span>
+<span id="L1895"><span class="lineNum">    1895</span> <span class="tlaGNC">           9 :     QFile::remove(staged-&gt;path);</span></span>
+<span id="L1896"><span class="lineNum">    1896</span> <span class="tlaGNC">          18 :     return fail(error, placementError(path, replace));</span></span>
+<span id="L1897"><span class="lineNum">    1897</span>              :   }</span>
+<span id="L1898"><span class="lineNum">    1898</span>              :   // A mismatch is reported and left: removing by name could take another</span>
+<span id="L1899"><span class="lineNum">    1899</span>              :   // writer's file.</span>
+<span id="L1900"><span class="lineNum">    1900</span> <span class="tlaGNC">         293 :   if (!isTheFileWritten(path, staged-&gt;identity)) {</span></span>
+<span id="L1901"><span class="lineNum">    1901</span>              :     return fail(</span>
+<span id="L1902"><span class="lineNum">    1902</span>              :         error,</span>
+<span id="L1903"><span class="lineNum">    1903</span> <span class="tlaGNC">           5 :         QCoreApplication::translate(</span></span>
+<span id="L1904"><span class="lineNum">    1904</span>              :             &quot;Util&quot;, &quot;%1 was swapped for another file while it was written.&quot;)</span>
+<span id="L1905"><span class="lineNum">    1905</span> <span class="tlaGNC">          10 :             .arg(path));</span></span>
+<span id="L1906"><span class="lineNum">    1906</span>              :   }</span>
+<span id="L1907"><span class="lineNum">    1907</span>              :   return true;</span>
+<span id="L1908"><span class="lineNum">    1908</span>              : }</span>
+<span id="L1909"><span class="lineNum">    1909</span>              : </span>
+<span id="L1910"><span class="lineNum">    1910</span> <span class="tlaGNC">         119 : auto Util::writeFileReplacing(const QString &amp;path, const QByteArray &amp;bytes,</span></span>
+<span id="L1911"><span class="lineNum">    1911</span>              :                               bool replace, QString *error) -&gt; bool {</span>
+<span id="L1912"><span class="lineNum">    1912</span> <span class="tlaGNC">         119 :   return stageFileReplacing(</span></span>
+<span id="L1913"><span class="lineNum">    1913</span>              :       path, replace,</span>
+<span id="L1914"><span class="lineNum">    1914</span> <span class="tlaGNC">         236 :       [&amp;path, &amp;bytes](QFileDevice &amp;staged) -&gt; QString {</span></span>
+<span id="L1915"><span class="lineNum">    1915</span> <span class="tlaGNC">         117 :         if (staged.write(bytes) != bytes.size()) {</span></span>
+<span id="L1916"><span class="lineNum">    1916</span> <span class="tlaUNC">           0 :           return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
+<span id="L1917"><span class="lineNum">    1917</span> <span class="tlaUNC">           0 :               .arg(path, staged.errorString());</span></span>
+<span id="L1918"><span class="lineNum">    1918</span>              :         }</span>
+<span id="L1919"><span class="lineNum">    1919</span> <span class="tlaGNC">         117 :         return {};</span></span>
+<span id="L1920"><span class="lineNum">    1920</span>              :       },</span>
+<span id="L1921"><span class="lineNum">    1921</span> <span class="tlaGNC">         119 :       error);</span></span>
+<span id="L1922"><span class="lineNum">    1922</span>              : }</span>
+<span id="L1923"><span class="lineNum">    1923</span>              : </span>
+<span id="L1924"><span class="lineNum">    1924</span> <span class="tlaGNC">         190 : auto Util::copyFileReplacing(const QString &amp;src, const QString &amp;dst,</span></span>
+<span id="L1925"><span class="lineNum">    1925</span>              :                              bool replace, QString *error) -&gt; bool {</span>
+<span id="L1926"><span class="lineNum">    1926</span> <span class="tlaGNC">         190 :   QFile in;</span></span>
+<span id="L1927"><span class="lineNum">    1927</span> <span class="tlaGNC">         190 :   if (!openRegularFile(src, in)) {</span></span>
+<span id="L1928"><span class="lineNum">    1928</span> <span class="tlaGNC">           4 :     if (error)</span></span>
+<span id="L1929"><span class="lineNum">    1929</span> <span class="tlaGNC">           8 :       *error = QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot read %1.&quot;).arg(src);</span></span>
+<span id="L1930"><span class="lineNum">    1930</span> <span class="tlaGNC">           4 :     return false;</span></span>
+<span id="L1931"><span class="lineNum">    1931</span>              :   }</span>
+<span id="L1932"><span class="lineNum">    1932</span> <span class="tlaGNC">         186 :   return stageFileReplacing(</span></span>
+<span id="L1933"><span class="lineNum">    1933</span>              :       dst, replace,</span>
+<span id="L1934"><span class="lineNum">    1934</span> <span class="tlaGNC">         552 :       [&amp;src, &amp;dst, &amp;in](QFileDevice &amp;staged) -&gt; QString {</span></span>
+<span id="L1935"><span class="lineNum">    1935</span>              :         std::array&lt;char, std::size_t{64} * 1024&gt; buf;</span>
+<span id="L1936"><span class="lineNum">    1936</span>              :         for (;;) {</span>
+<span id="L1937"><span class="lineNum">    1937</span> <span class="tlaGNC">         372 :           const qint64 n = in.read(buf.data(), buf.size());</span></span>
+<span id="L1938"><span class="lineNum">    1938</span> <span class="tlaGNC">         372 :           if (n &lt; 0) {</span></span>
+<span id="L1939"><span class="lineNum">    1939</span> <span class="tlaUNC">           0 :             return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot read %1: %2&quot;)</span></span>
+<span id="L1940"><span class="lineNum">    1940</span> <span class="tlaUNC">           0 :                 .arg(src, in.errorString());</span></span>
+<span id="L1941"><span class="lineNum">    1941</span>              :           }</span>
+<span id="L1942"><span class="lineNum">    1942</span> <span class="tlaGNC">         372 :           if (n == 0) {</span></span>
+<span id="L1943"><span class="lineNum">    1943</span> <span class="tlaGNC">         180 :             return {};</span></span>
+<span id="L1944"><span class="lineNum">    1944</span>              :           }</span>
+<span id="L1945"><span class="lineNum">    1945</span> <span class="tlaGNC">         192 :           if (staged.write(buf.data(), n) != n) {</span></span>
+<span id="L1946"><span class="lineNum">    1946</span> <span class="tlaUNC">           0 :             return QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
+<span id="L1947"><span class="lineNum">    1947</span> <span class="tlaUNC">           0 :                 .arg(dst, staged.errorString());</span></span>
+<span id="L1948"><span class="lineNum">    1948</span>              :           }</span>
+<span id="L1949"><span class="lineNum">    1949</span>              :         }</span>
+<span id="L1950"><span class="lineNum">    1950</span>              :       },</span>
+<span id="L1951"><span class="lineNum">    1951</span>              :       error);</span>
+<span id="L1952"><span class="lineNum">    1952</span> <span class="tlaGNC">         190 : }</span></span>
+<span id="L1953"><span class="lineNum">    1953</span>              : </span>
+<span id="L1954"><span class="lineNum">    1954</span>              : namespace {</span>
+<span id="L1955"><span class="lineNum">    1955</span>              : </span>
+<span id="L1956"><span class="lineNum">    1956</span>              : /// Remove one directory entry that is not a real directory: a link goes as</span>
+<span id="L1957"><span class="lineNum">    1957</span>              : /// the entry itself, never its target (a junction or a directory symlink on</span>
+<span id="L1958"><span class="lineNum">    1958</span>              : /// Windows is a directory entry and goes with rmdir); a read-only file gets</span>
+<span id="L1959"><span class="lineNum">    1959</span>              : /// write access and one more try, as QDir::removeRecursively() does.</span>
+<span id="L1960"><span class="lineNum">    1960</span> <span class="tlaGNC">          14 : auto removeEntry(const QFileInfo &amp;entry) -&gt; bool {</span></span>
+<span id="L1961"><span class="lineNum">    1961</span> <span class="tlaGNC">          14 :   const QString path = entry.filePath();</span></span>
+<span id="L1962"><span class="lineNum">    1962</span> <span class="tlaGNC">          14 :   if (isLink(entry)) {</span></span>
+<span id="L1963"><span class="lineNum">    1963</span> <span class="tlaGNC">           6 :     if (QFile::remove(path) || QDir().rmdir(path)) {</span></span>
+<span id="L1964"><span class="lineNum">    1964</span>              :       return true;</span>
+<span id="L1965"><span class="lineNum">    1965</span>              :     }</span>
+<span id="L1966"><span class="lineNum">    1966</span> <span class="tlaGNC">           2 :     qCWarning(lcQtPass) &lt;&lt; &quot;Could not remove link&quot; &lt;&lt; path;</span></span>
+<span id="L1967"><span class="lineNum">    1967</span> <span class="tlaGNC">           1 :     return false;</span></span>
+<span id="L1968"><span class="lineNum">    1968</span>              :   }</span>
+<span id="L1969"><span class="lineNum">    1969</span> <span class="tlaGNC">           9 :   if (QFile::remove(path)) {</span></span>
+<span id="L1970"><span class="lineNum">    1970</span>              :     return true;</span>
+<span id="L1971"><span class="lineNum">    1971</span>              :   }</span>
+<span id="L1972"><span class="lineNum">    1972</span> <span class="tlaGNC">           2 :   const QFile::Permissions perms = QFile::permissions(path);</span></span>
+<span id="L1973"><span class="lineNum">    1973</span> <span class="tlaGNC">           1 :   if (!perms.testFlag(QFile::WriteUser) &amp;&amp;</span></span>
+<span id="L1974"><span class="lineNum">    1974</span> <span class="tlaGNC">           3 :       QFile::setPermissions(path, perms | QFile::WriteUser) &amp;&amp;</span></span>
+<span id="L1975"><span class="lineNum">    1975</span> <span class="tlaGNC">           1 :       QFile::remove(path)) {</span></span>
+<span id="L1976"><span class="lineNum">    1976</span>              :     return true;</span>
+<span id="L1977"><span class="lineNum">    1977</span>              :   }</span>
+<span id="L1978"><span class="lineNum">    1978</span> <span class="tlaGNC">           4 :   qCWarning(lcQtPass) &lt;&lt; &quot;Could not remove&quot; &lt;&lt; path;</span></span>
+<span id="L1979"><span class="lineNum">    1979</span> <span class="tlaGNC">           2 :   return false;</span></span>
+<span id="L1980"><span class="lineNum">    1980</span>              : }</span>
+<span id="L1981"><span class="lineNum">    1981</span>              : </span>
+<span id="L1982"><span class="lineNum">    1982</span>              : } // namespace</span>
+<span id="L1983"><span class="lineNum">    1983</span>              : </span>
+<span id="L1984"><span class="lineNum">    1984</span> <span class="tlaGNC">          23 : auto Util::removeTree(const QString &amp;dir) -&gt; bool {</span></span>
+<span id="L1985"><span class="lineNum">    1985</span>              :   // A trailing separator makes lstat follow a link (&quot;link/&quot; is the target</span>
+<span id="L1986"><span class="lineNum">    1986</span>              :   // directory); the link itself is what this is about.</span>
+<span id="L1987"><span class="lineNum">    1987</span> <span class="tlaGNC">          23 :   const QString path = QDir::cleanPath(dir);</span></span>
+<span id="L1988"><span class="lineNum">    1988</span> <span class="tlaGNC">          23 :   const QFileInfo top(path);</span></span>
+<span id="L1989"><span class="lineNum">    1989</span> <span class="tlaGNC">          23 :   if (isLink(top)) {</span></span>
+<span id="L1990"><span class="lineNum">    1990</span>              :     // rm -rf on a link removes the link.</span>
+<span id="L1991"><span class="lineNum">    1991</span> <span class="tlaGNC">          16 :     return QFile::remove(path) || QDir().rmdir(path);</span></span>
+<span id="L1992"><span class="lineNum">    1992</span>              :   }</span>
+<span id="L1993"><span class="lineNum">    1993</span> <span class="tlaGNC">           9 :   if (!top.isDir()) {</span></span>
+<span id="L1994"><span class="lineNum">    1994</span>              :     return false;</span>
+<span id="L1995"><span class="lineNum">    1995</span>              :   }</span>
+<span id="L1996"><span class="lineNum">    1996</span>              :   bool ok = true;</span>
+<span id="L1997"><span class="lineNum">    1997</span>              :   const QFileInfoList entries =</span>
+<span id="L1998"><span class="lineNum">    1998</span> <span class="tlaGNC">          16 :       QDir(path).entryInfoList(QDir::Dirs | QDir::Files | QDir::Hidden |</span></span>
+<span id="L1999"><span class="lineNum">    1999</span>              :                                    QDir::System | QDir::NoDotAndDotDot,</span>
+<span id="L2000"><span class="lineNum">    2000</span> <span class="tlaGNC">           8 :                                QDir::Name);</span></span>
+<span id="L2001"><span class="lineNum">    2001</span> <span class="tlaGNC">          24 :   for (const QFileInfo &amp;entry : entries) {</span></span>
+<span id="L2002"><span class="lineNum">    2002</span> <span class="tlaGNC">          22 :     const bool removed = entry.isDir() &amp;&amp; !isLink(entry)</span></span>
+<span id="L2003"><span class="lineNum">    2003</span> <span class="tlaGNC">          18 :                              ? removeTree(entry.filePath())</span></span>
+<span id="L2004"><span class="lineNum">    2004</span> <span class="tlaGNC">          14 :                              : removeEntry(entry);</span></span>
+<span id="L2005"><span class="lineNum">    2005</span> <span class="tlaGNC">          16 :     ok = removed &amp;&amp; ok;</span></span>
+<span id="L2006"><span class="lineNum">    2006</span>              :   }</span>
+<span id="L2007"><span class="lineNum">    2007</span> <span class="tlaGNC">          13 :   return ok &amp;&amp; QDir().rmdir(path);</span></span>
+<span id="L2008"><span class="lineNum">    2008</span> <span class="tlaGNC">          23 : }</span></span>
         </pre>
               </td>
             </tr>

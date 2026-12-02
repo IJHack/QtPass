@@ -6,13 +6,9 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="186,53,221,58,216,59,187,58"/>
 <area shape="rect" id="Node000003" href="$class_util.html#aba7296e41ef990d5d945d5ed8cd99bd5" title="Check whether a .gpg&#45;id token may be passed to gpg as a key selector. Accepts any non&#45;empty token tha..." alt="" coords="513,5,644,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="415,17,500,19,495,20,416,22"/>
-<area shape="rect" id="Node000005" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="723,56,887,84"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="434,68,710,70,705,71,435,74"/>
+<area shape="rect" id="Node000005" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="723,81,887,109"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="435,74,710,90,705,91,434,79"/>
 <area shape="rect" id="Node000006" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="482,107,675,134"/>
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="406,83,494,103,489,103,406,88"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="643,103,722,88,728,87,644,109"/>
-<area shape="rect" id="Node000007" href="$class_util.html#a8e427903937505b5e19ebbea7050494e" title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes." alt="" coords="728,108,882,136"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="675,118,715,121,710,121,676,124"/>
-<area shape="rect" id="Node000008" href="$class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612" title="Open path for reading as the regular file it is, not as what a link under that name points to: the ob..." alt="" coords="935,108,1092,136"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="882,119,922,122,916,122,882,124"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="675,107,705,106,711,106,676,112"/>
 </map>
