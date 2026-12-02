@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryMed">86.2&nbsp;%</td>
-            <td class="headerCovTableEntry">116</td>
+            <td class="headerCovTableEntryMed">85.5&nbsp;%</td>
+            <td class="headerCovTableEntry">117</td>
             <td class="headerCovTableEntry">100</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 10:45:18</td>
+            <td class="headerValue">2026-12-02 11:24:54</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">93.3&nbsp;%</td>
@@ -235,126 +235,131 @@
 <span id="L162"><span class="lineNum">     162</span>              :               }</span>
 <span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           9 :             });</span></span>
 <span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">          10 :     connect(localSocket, &amp;QLocalSocket::disconnected, this,</span></span>
-<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          30 :             [this, localSocket, buffer]() {</span></span>
-<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          20 :               buffer-&gt;append(localSocket-&gt;readAll());</span></span>
-<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          10 :               if (!buffer-&gt;isEmpty()) {</span></span>
-<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">          12 :                 emit messageAvailable(QString::fromUtf8(buffer-&gt;constData()));</span></span>
-<span id="L169"><span class="lineNum">     169</span>              :               }</span>
-<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          10 :               localSocket-&gt;deleteLater();</span></span>
-<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          10 :             });</span></span>
-<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          10 :   }</span></span>
-<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          10 : }</span></span>
-<span id="L174"><span class="lineNum">     174</span>              : </span>
-<span id="L175"><span class="lineNum">     175</span>              : // public functions.</span>
-<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          28 : auto SingleApplication::isRunning() -&gt; bool { return _isRunning; }</span></span>
-<span id="L177"><span class="lineNum">     177</span>              : </span>
-<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           6 : auto SingleApplication::sendMessage(const QString &amp;message) -&gt; bool {</span></span>
-<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           6 :   if (!_isRunning) {</span></span>
-<span id="L180"><span class="lineNum">     180</span>              :     return false;</span>
-<span id="L181"><span class="lineNum">     181</span>              :   }</span>
-<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           5 :   if (forwardMessage(message)) {</span></span>
-<span id="L183"><span class="lineNum">     183</span>              :     return true;</span>
-<span id="L184"><span class="lineNum">     184</span>              :   }</span>
-<span id="L185"><span class="lineNum">     185</span>              :   // The peer vanished between the probe in the constructor and now. Take its</span>
-<span id="L186"><span class="lineNum">     186</span>              :   // lock and its place, so the window main() opens next is the reachable</span>
-<span id="L187"><span class="lineNum">     187</span>              :   // instance; if it still holds the lock, it may be restarting its server.</span>
-<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           2 :   _isRunning = false;</span></span>
-<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           2 :   claimOrFollow();</span></span>
-<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           2 :   return false;</span></span>
-<span id="L191"><span class="lineNum">     191</span>              : }</span>
-<span id="L192"><span class="lineNum">     192</span>              : </span>
-<span id="L193"><span class="lineNum">     193</span>              : // private functions.</span>
-<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">          10 : void SingleApplication::claimOrFollow() {</span></span>
-<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          10 :   const bool leftOver = QFileInfo::exists(_lock.fileName());</span></span>
-<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          10 :   if (_lock.tryLock(0)) {</span></span>
-<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           4 :     if (leftOver) {</span></span>
-<span id="L198"><span class="lineNum">     198</span>              :       // A crash leaves the lock file behind; its process is gone.</span>
-<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">           2 :       qCDebug(lcQtPass) &lt;&lt; &quot;Stale single instance lock, taking over.&quot;;</span></span>
-<span id="L200"><span class="lineNum">     200</span>              :     }</span>
-<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">           4 :     becomePrimary();</span></span>
-<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           4 :     return;</span></span>
-<span id="L203"><span class="lineNum">     203</span>              :   }</span>
-<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           6 :   if (_lock.error() != QLockFile::LockFailedError) {</span></span>
-<span id="L205"><span class="lineNum">     205</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: cannot take&quot; &lt;&lt; _lock.fileName()</span></span>
-<span id="L206"><span class="lineNum">     206</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;; running without IPC.&quot;;</span></span>
-<span id="L207"><span class="lineNum">     207</span> <span class="tlaUNC">           0 :     return;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          20 :             [this, localSocket, buffer]() {</span></span>
+<span id="L166"><span class="lineNum">     166</span>              :               // Nothing is left when the peer was dropped for sending too</span>
+<span id="L167"><span class="lineNum">     167</span>              :               // much, and Qt warns about a read from the socket abort()</span>
+<span id="L168"><span class="lineNum">     168</span>              :               // has closed.</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          10 :               if (localSocket-&gt;bytesAvailable() &gt; 0) {</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">           0 :                 buffer-&gt;append(localSocket-&gt;readAll());</span></span>
+<span id="L171"><span class="lineNum">     171</span>              :               }</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          10 :               if (!buffer-&gt;isEmpty()) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          12 :                 emit messageAvailable(QString::fromUtf8(buffer-&gt;constData()));</span></span>
+<span id="L174"><span class="lineNum">     174</span>              :               }</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">          10 :               localSocket-&gt;deleteLater();</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          10 :             });</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          10 :   }</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L179"><span class="lineNum">     179</span>              : </span>
+<span id="L180"><span class="lineNum">     180</span>              : // public functions.</span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          28 : auto SingleApplication::isRunning() -&gt; bool { return _isRunning; }</span></span>
+<span id="L182"><span class="lineNum">     182</span>              : </span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           6 : auto SingleApplication::sendMessage(const QString &amp;message) -&gt; bool {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           6 :   if (!_isRunning) {</span></span>
+<span id="L185"><span class="lineNum">     185</span>              :     return false;</span>
+<span id="L186"><span class="lineNum">     186</span>              :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           5 :   if (forwardMessage(message)) {</span></span>
+<span id="L188"><span class="lineNum">     188</span>              :     return true;</span>
+<span id="L189"><span class="lineNum">     189</span>              :   }</span>
+<span id="L190"><span class="lineNum">     190</span>              :   // The peer vanished between the probe in the constructor and now. Take its</span>
+<span id="L191"><span class="lineNum">     191</span>              :   // lock and its place, so the window main() opens next is the reachable</span>
+<span id="L192"><span class="lineNum">     192</span>              :   // instance; if it still holds the lock, it may be restarting its server.</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">           2 :   _isRunning = false;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           2 :   claimOrFollow();</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">           2 :   return false;</span></span>
+<span id="L196"><span class="lineNum">     196</span>              : }</span>
+<span id="L197"><span class="lineNum">     197</span>              : </span>
+<span id="L198"><span class="lineNum">     198</span>              : // private functions.</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          10 : void SingleApplication::claimOrFollow() {</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          10 :   const bool leftOver = QFileInfo::exists(_lock.fileName());</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          10 :   if (_lock.tryLock(0)) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           4 :     if (leftOver) {</span></span>
+<span id="L203"><span class="lineNum">     203</span>              :       // A crash leaves the lock file behind; its process is gone.</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           2 :       qCDebug(lcQtPass) &lt;&lt; &quot;Stale single instance lock, taking over.&quot;;</span></span>
+<span id="L205"><span class="lineNum">     205</span>              :     }</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">           4 :     becomePrimary();</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           4 :     return;</span></span>
 <span id="L208"><span class="lineNum">     208</span>              :   }</span>
-<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">          11 :   qCDebug(lcQtPass) &lt;&lt; &quot;Single instance lock held, probing its server.&quot;;</span></span>
-<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           6 :   waitForPeer();</span></span>
-<span id="L211"><span class="lineNum">     211</span>              : }</span>
-<span id="L212"><span class="lineNum">     212</span>              : </span>
-<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           4 : void SingleApplication::becomePrimary() {</span></span>
-<span id="L214"><span class="lineNum">     214</span>              :   // A socket file left behind by a crashed instance would make listen() fail</span>
-<span id="L215"><span class="lineNum">     215</span>              :   // (address in use) and silently disable IPC for good, so clear it first:</span>
-<span id="L216"><span class="lineNum">     216</span>              :   // this instance holds the lock, so no live instance listens on it.</span>
-<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">           4 :   QLocalServer::removeServer(_uniqueKey);</span></span>
-<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           4 :   localServer.reset(new QLocalServer(this));</span></span>
-<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           4 :   localServer-&gt;setSocketOptions(QLocalServer::UserAccessOption);</span></span>
-<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">           4 :   connect(localServer.data(), &amp;QLocalServer::newConnection, this,</span></span>
-<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           8 :           &amp;SingleApplication::receiveMessage);</span></span>
-<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           4 :   if (!localServer-&gt;listen(_uniqueKey)) {</span></span>
-<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           2 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: cannot listen on&quot; &lt;&lt; _uniqueKey</span></span>
-<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           2 :                         &lt;&lt; &quot;:&quot; &lt;&lt; localServer-&gt;errorString();</span></span>
-<span id="L225"><span class="lineNum">     225</span>              :     // Holding the lock without a server would make every later launch wait</span>
-<span id="L226"><span class="lineNum">     226</span>              :     // for a server that never comes: no instance could take over while this</span>
-<span id="L227"><span class="lineNum">     227</span>              :     // one lives. Release it and run without IPC.</span>
-<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1 :     localServer.reset();</span></span>
-<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1 :     _lock.unlock();</span></span>
-<span id="L230"><span class="lineNum">     230</span>              :   }</span>
-<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           4 : }</span></span>
-<span id="L232"><span class="lineNum">     232</span>              : </span>
-<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           6 : void SingleApplication::waitForPeer() {</span></span>
-<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">          11 :   for (int attempt = 0; attempt &lt; takeoverProbes; ++attempt) {</span></span>
-<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">          10 :     if (peerIsListening()) {</span></span>
-<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           5 :       _isRunning = true;</span></span>
-<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           5 :       return;</span></span>
-<span id="L238"><span class="lineNum">     238</span>              :     }</span>
-<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           5 :     QThread::msleep(takeoverProbeIntervalMs);</span></span>
-<span id="L240"><span class="lineNum">     240</span>              :   }</span>
-<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           2 :   qCDebug(lcQtPass) &lt;&lt; &quot;Unable to create single instance.&quot;;</span></span>
-<span id="L242"><span class="lineNum">     242</span>              : }</span>
-<span id="L243"><span class="lineNum">     243</span>              : </span>
-<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           5 : auto SingleApplication::forwardMessage(const QString &amp;message) -&gt; bool {</span></span>
-<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">           5 :   QLocalSocket localSocket(this);</span></span>
-<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           5 :   localSocket.connectToServer(_uniqueKey, QIODevice::WriteOnly);</span></span>
-<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           5 :   if (!localSocket.waitForConnected(timeout)) {</span></span>
-<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">           4 :     qCDebug(lcQtPass) &lt;&lt; localSocket.errorString().toLatin1();</span></span>
-<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           2 :     return false;</span></span>
-<span id="L250"><span class="lineNum">     250</span>              :   }</span>
-<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           3 :   if (!serverRunsAsThisUser(localSocket)) {</span></span>
-<span id="L252"><span class="lineNum">     252</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: the server on&quot; &lt;&lt; _uniqueKey</span></span>
-<span id="L253"><span class="lineNum">     253</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is not this user's; not forwarding.&quot;;</span></span>
-<span id="L254"><span class="lineNum">     254</span> <span class="tlaUNC">           0 :     localSocket.abort();</span></span>
-<span id="L255"><span class="lineNum">     255</span>              :     return false;</span>
-<span id="L256"><span class="lineNum">     256</span>              :   }</span>
-<span id="L257"><span class="lineNum">     257</span>              :   QByteArray payload = message.toUtf8();</span>
-<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           3 :   if (payload.isEmpty()) {</span></span>
-<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           2 :     payload = QByteArray(1, '\0');</span></span>
-<span id="L260"><span class="lineNum">     260</span>              :   }</span>
-<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           3 :   localSocket.write(payload);</span></span>
-<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           3 :   if (!localSocket.waitForBytesWritten(timeout)) {</span></span>
-<span id="L263"><span class="lineNum">     263</span> <span class="tlaUNC">           0 :     qCDebug(lcQtPass) &lt;&lt; localSocket.errorString().toLatin1();</span></span>
-<span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           6 :   if (_lock.error() != QLockFile::LockFailedError) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: cannot take&quot; &lt;&lt; _lock.fileName()</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;; running without IPC.&quot;;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaUNC">           0 :     return;</span></span>
+<span id="L213"><span class="lineNum">     213</span>              :   }</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          11 :   qCDebug(lcQtPass) &lt;&lt; &quot;Single instance lock held, probing its server.&quot;;</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           6 :   waitForPeer();</span></span>
+<span id="L216"><span class="lineNum">     216</span>              : }</span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           4 : void SingleApplication::becomePrimary() {</span></span>
+<span id="L219"><span class="lineNum">     219</span>              :   // A socket file left behind by a crashed instance would make listen() fail</span>
+<span id="L220"><span class="lineNum">     220</span>              :   // (address in use) and silently disable IPC for good, so clear it first:</span>
+<span id="L221"><span class="lineNum">     221</span>              :   // this instance holds the lock, so no live instance listens on it.</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           4 :   QLocalServer::removeServer(_uniqueKey);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           4 :   localServer.reset(new QLocalServer(this));</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           4 :   localServer-&gt;setSocketOptions(QLocalServer::UserAccessOption);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           4 :   connect(localServer.data(), &amp;QLocalServer::newConnection, this,</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">           8 :           &amp;SingleApplication::receiveMessage);</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           4 :   if (!localServer-&gt;listen(_uniqueKey)) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           2 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: cannot listen on&quot; &lt;&lt; _uniqueKey</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           2 :                         &lt;&lt; &quot;:&quot; &lt;&lt; localServer-&gt;errorString();</span></span>
+<span id="L230"><span class="lineNum">     230</span>              :     // Holding the lock without a server would make every later launch wait</span>
+<span id="L231"><span class="lineNum">     231</span>              :     // for a server that never comes: no instance could take over while this</span>
+<span id="L232"><span class="lineNum">     232</span>              :     // one lives. Release it and run without IPC.</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1 :     localServer.reset();</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1 :     _lock.unlock();</span></span>
+<span id="L235"><span class="lineNum">     235</span>              :   }</span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           4 : }</span></span>
+<span id="L237"><span class="lineNum">     237</span>              : </span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           6 : void SingleApplication::waitForPeer() {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          11 :   for (int attempt = 0; attempt &lt; takeoverProbes; ++attempt) {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">          10 :     if (peerIsListening()) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           5 :       _isRunning = true;</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           5 :       return;</span></span>
+<span id="L243"><span class="lineNum">     243</span>              :     }</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           5 :     QThread::msleep(takeoverProbeIntervalMs);</span></span>
+<span id="L245"><span class="lineNum">     245</span>              :   }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           2 :   qCDebug(lcQtPass) &lt;&lt; &quot;Unable to create single instance.&quot;;</span></span>
+<span id="L247"><span class="lineNum">     247</span>              : }</span>
+<span id="L248"><span class="lineNum">     248</span>              : </span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           5 : auto SingleApplication::forwardMessage(const QString &amp;message) -&gt; bool {</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           5 :   QLocalSocket localSocket(this);</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           5 :   localSocket.connectToServer(_uniqueKey, QIODevice::WriteOnly);</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           5 :   if (!localSocket.waitForConnected(timeout)) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           4 :     qCDebug(lcQtPass) &lt;&lt; localSocket.errorString().toLatin1();</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           2 :     return false;</span></span>
+<span id="L255"><span class="lineNum">     255</span>              :   }</span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           3 :   if (!serverRunsAsThisUser(localSocket)) {</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: the server on&quot; &lt;&lt; _uniqueKey</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is not this user's; not forwarding.&quot;;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaUNC">           0 :     localSocket.abort();</span></span>
+<span id="L260"><span class="lineNum">     260</span>              :     return false;</span>
+<span id="L261"><span class="lineNum">     261</span>              :   }</span>
+<span id="L262"><span class="lineNum">     262</span>              :   QByteArray payload = message.toUtf8();</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           3 :   if (payload.isEmpty()) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           2 :     payload = QByteArray(1, '\0');</span></span>
 <span id="L265"><span class="lineNum">     265</span>              :   }</span>
-<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           3 :   localSocket.disconnectFromServer();</span></span>
-<span id="L267"><span class="lineNum">     267</span>              :   return true;</span>
-<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           5 : }</span></span>
-<span id="L269"><span class="lineNum">     269</span>              : </span>
-<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          10 : auto SingleApplication::peerIsListening() -&gt; bool {</span></span>
-<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          10 :   QLocalSocket probe;</span></span>
-<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          10 :   probe.connectToServer(_uniqueKey, QIODevice::WriteOnly);</span></span>
-<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          10 :   if (!probe.waitForConnected(timeout)) {</span></span>
-<span id="L274"><span class="lineNum">     274</span>              :     return false;</span>
-<span id="L275"><span class="lineNum">     275</span>              :   }</span>
-<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           5 :   if (!serverRunsAsThisUser(probe)) {</span></span>
-<span id="L277"><span class="lineNum">     277</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: the server on&quot; &lt;&lt; _uniqueKey</span></span>
-<span id="L278"><span class="lineNum">     278</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is not this user's.&quot;;</span></span>
-<span id="L279"><span class="lineNum">     279</span> <span class="tlaUNC">           0 :     probe.abort();</span></span>
-<span id="L280"><span class="lineNum">     280</span>              :     return false;</span>
-<span id="L281"><span class="lineNum">     281</span>              :   }</span>
-<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           5 :   probe.disconnectFromServer();</span></span>
-<span id="L283"><span class="lineNum">     283</span>              :   return true;</span>
-<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">          10 : }</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           3 :   localSocket.write(payload);</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           3 :   if (!localSocket.waitForBytesWritten(timeout)) {</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaUNC">           0 :     qCDebug(lcQtPass) &lt;&lt; localSocket.errorString().toLatin1();</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaUNC">           0 :     return false;</span></span>
+<span id="L270"><span class="lineNum">     270</span>              :   }</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           3 :   localSocket.disconnectFromServer();</span></span>
+<span id="L272"><span class="lineNum">     272</span>              :   return true;</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">           5 : }</span></span>
+<span id="L274"><span class="lineNum">     274</span>              : </span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">          10 : auto SingleApplication::peerIsListening() -&gt; bool {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          10 :   QLocalSocket probe;</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">          10 :   probe.connectToServer(_uniqueKey, QIODevice::WriteOnly);</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">          10 :   if (!probe.waitForConnected(timeout)) {</span></span>
+<span id="L279"><span class="lineNum">     279</span>              :     return false;</span>
+<span id="L280"><span class="lineNum">     280</span>              :   }</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           5 :   if (!serverRunsAsThisUser(probe)) {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;SingleApplication: the server on&quot; &lt;&lt; _uniqueKey</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC">           0 :                         &lt;&lt; &quot;is not this user's.&quot;;</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaUNC">           0 :     probe.abort();</span></span>
+<span id="L285"><span class="lineNum">     285</span>              :     return false;</span>
+<span id="L286"><span class="lineNum">     286</span>              :   }</span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           5 :   probe.disconnectFromServer();</span></span>
+<span id="L288"><span class="lineNum">     288</span>              :   return true;</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">          10 : }</span></span>
         </pre>
               </td>
             </tr>

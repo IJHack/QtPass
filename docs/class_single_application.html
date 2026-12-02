@@ -277,7 +277,7 @@ Static Private Attributes</h2></td></tr>
 <p>Listen on the key; this instance holds the lock. </p>
 <p>A socket file left by a crashed instance is removed first. When listen() fails the lock is released and this instance runs without IPC. </p>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00213">213</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00218">218</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -319,7 +319,7 @@ Static Private Attributes</h2></td></tr>
 <p>Take the lock and listen, or become the lock holder's secondary. </p>
 <p>A free lock, or one left by a crashed instance, is taken and this instance listens (<a class="el" href="#a6bf78ae9ee5bbbb21e68e5f14d3ca543" title="Listen on the key; this instance holds the lock.">becomePrimary()</a>). A lock held by a live instance makes this one wait for that instance's socket (<a class="el" href="#ae73f889828d9a64c1423bcb9fe3e81f6" title="Become the secondary of the live instance that holds the lock.">waitForPeer()</a>). A lock that cannot be taken at all leaves this instance without IPC. </p>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00194">194</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00199">199</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -367,7 +367,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the peer accepted the whole payload. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00244">244</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00249">249</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -401,7 +401,7 @@ Static Private Attributes</h2></td></tr>
 <p>Query whether another instance is already running. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if another instance with the same key is running. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00176">176</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00181">181</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
@@ -524,7 +524,7 @@ Static Private Attributes</h2></td></tr>
 <p>Probe whether an instance is actually accepting connections. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if a connection to the unique key succeeded. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00270">270</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00275">275</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -701,7 +701,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the message was successfully delivered. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00178">178</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00183">183</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-20" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-20-summary" class="dynsummary">
 </div>
@@ -785,7 +785,7 @@ Static Private Attributes</h2></td></tr>
 <p>Become the secondary of the live instance that holds the lock. </p>
 <p>It may still be starting, so it is probed a few times (see takeoverProbes); if it never answers, <a class="el" href="#a9408850aec7bca2e43e386f35ed780f4" title="Query whether another instance is already running.">isRunning()</a> stays false and the caller runs without IPC rather than not at all. </p>
 
-<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00233">233</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="singleapplication_8cpp_source.html#l00238">238</a> of file <a class="el" href="singleapplication_8cpp_source.html">singleapplication.cpp</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
