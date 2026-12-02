@@ -396,28 +396,18 @@ void Util::setBeforePlacingForTests(std::function<void(const QString &)> hook) {
 #ifdef Q_OS_UNIX
 namespace {
 /**
- * @brief Whether git's `safe.directory` trusts the repository at @p root,
- * as git's ownership check would judge it in place of ownership.
- *
- * Read as git reads it: only from system, global and command-line
- * configuration (a repository cannot vouch for itself), in order. `*`
- * trusts every repository, an empty value forgets the entries before it,
- * a path ending in a slash and `*` trusts what lies below it, and any other
- * absolute path trusts that one folder, compared after resolving links.
- * Relative entries (including git's ".") and paths that do not exist trust
- * nothing.
- * @param root The store's canonical path.
+ * @brief What git's protected configuration holds for `safe.directory`.
  * @param git The git executable; "git" from PATH when empty.
- * @return True when an entry names @p root; false when none does or git
+ * @return The entries, one "scope<TAB>value" per line; nothing when git
  *         cannot be asked.
  */
-auto isSafeDirectory(const QString &root, const QString &git) -> bool {
+auto safeDirectoryEntries(const QString &git) -> std::optional<QString> {
   // Outside any repository, as git reads its protected config: no
   // repository's own config, and no includeIf "gitdir:" or "onbranch:"
   // that matches (a GIT_DIR, even one that cannot exist, would be matched
   // against them, and one that cannot exist makes git config fail). From
   // "/", which a user cannot make a repository; a local scope is dropped
-  // below in any case.
+  // by the caller in any case.
   QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
   env.remove(QStringLiteral("GIT_DIR"));
   env.remove(QStringLiteral("GIT_WORK_TREE"));
@@ -439,10 +429,61 @@ auto isSafeDirectory(const QString &root, const QString &git) -> bool {
            QStringLiteral("--type=path"), QStringLiteral("--get-all"),
            QStringLiteral("safe.directory")},
           QString(), &out, nullptr, nullptr, kQueryTimeoutMs) != 0) {
+    return std::nullopt;
+  }
+  return out;
+}
+
+/**
+ * @brief Whether one `safe.directory` path names the repository at @p root.
+ * @param value The entry: neither empty nor `*`.
+ * @param root The store's canonical path.
+ * @return True when @p value is an absolute path that is @p root, or ends
+ *         in a slash and `*` and holds @p root below it.
+ */
+auto safeDirectoryNames(const QString &value, const QString &root) -> bool {
+  if (!QDir::isAbsolutePath(value)) {
+    return false;
+  }
+  if (value.endsWith(QLatin1String("/*"))) {
+    const QString base = value.chopped(2);
+    QString prefix = QFileInfo(base.isEmpty() ? QStringLiteral("/") : base)
+                         .canonicalFilePath();
+    if (prefix.isEmpty()) {
+      return false;
+    }
+    if (!prefix.endsWith(QLatin1Char('/'))) {
+      prefix += QLatin1Char('/');
+    }
+    return root.startsWith(prefix);
+  }
+  const QString named = QFileInfo(value).canonicalFilePath();
+  return !named.isEmpty() && named == root;
+}
+
+/**
+ * @brief Whether git's `safe.directory` trusts the repository at @p root,
+ * as git's ownership check would judge it in place of ownership.
+ *
+ * Read as git reads it: only from system, global and command-line
+ * configuration (a repository cannot vouch for itself), in order. `*`
+ * trusts every repository, an empty value forgets the entries before it,
+ * a path ending in a slash and `*` trusts what lies below it, and any other
+ * absolute path trusts that one folder, compared after resolving links.
+ * Relative entries (including git's ".") and paths that do not exist trust
+ * nothing.
+ * @param root The store's canonical path.
+ * @param git The git executable; "git" from PATH when empty.
+ * @return True when an entry names @p root; false when none does or git
+ *         cannot be asked.
+ */
+auto isSafeDirectory(const QString &root, const QString &git) -> bool {
+  const std::optional<QString> out = safeDirectoryEntries(git);
+  if (!out) {
     return false;
   }
   bool safe = false;
-  const QStringList lines = out.split(QLatin1Char('\n'));
+  const QStringList lines = out->split(QLatin1Char('\n'));
   for (const QString &line : lines) {
     const qsizetype tab = line.indexOf(QLatin1Char('\t'));
     if (tab < 0) {
@@ -456,24 +497,9 @@ auto isSafeDirectory(const QString &root, const QString &git) -> bool {
     const QString value = line.mid(tab + 1);
     if (value.isEmpty()) {
       safe = false;
-    } else if (value == QLatin1String("*")) {
-      safe = true;
-    } else if (!QDir::isAbsolutePath(value)) {
-      continue;
-    } else if (value.endsWith(QLatin1String("/*"))) {
-      const QString base = value.chopped(2);
-      QString prefix = QFileInfo(base.isEmpty() ? QStringLiteral("/") : base)
-                           .canonicalFilePath();
-      if (prefix.isEmpty()) {
-        continue;
-      }
-      if (!prefix.endsWith(QLatin1Char('/'))) {
-        prefix += QLatin1Char('/');
-      }
-      safe = safe || root.startsWith(prefix);
     } else {
-      const QString named = QFileInfo(value).canonicalFilePath();
-      safe = safe || (!named.isEmpty() && named == root);
+      safe = safe || value == QLatin1String("*") ||
+             safeDirectoryNames(value, root);
     }
   }
   return safe;
@@ -745,28 +771,34 @@ auto Util::protocolRegex() -> const QRegularExpression & {
 
 namespace {
 /**
- * @brief The length of a URL's authority, found as QUrl finds it.
- *
- * QUrl takes the text before the first ':' that comes before any '/', '?'
- * or '#' as the scheme when it is one (a letter, then letters, digits,
- * '+', '-' or '.'); the rest starts there, or at the start otherwise. An
- * authority follows a "//" at that point and runs to the first '/', '?'
- * or '#'. So "//host" has one too, and a "://" later in the text does not
- * start it.
- * @param url The candidate URL.
- * @return The authority's length, or -1 when there is none.
+ * @brief Whether @p c ends the scheme or the authority of a URL.
+ * @param c The character.
+ * @return True for '/', '?' and '#'.
  */
-auto authorityLength(const QString &url) -> qsizetype {
-  const auto endsPart = [](QChar c) {
-    return c == QLatin1Char('/') || c == QLatin1Char('?') ||
-           c == QLatin1Char('#');
-  };
-  const auto isAsciiLetter = [](QChar c) {
-    return (c >= QLatin1Char('a') && c <= QLatin1Char('z')) ||
-           (c >= QLatin1Char('A') && c <= QLatin1Char('Z'));
-  };
+auto endsUrlPart(QChar c) -> bool {
+  return c == QLatin1Char('/') || c == QLatin1Char('?') ||
+         c == QLatin1Char('#');
+}
+
+/**
+ * @brief Whether @p c is an ASCII letter.
+ * @param c The character.
+ * @return True for a-z and A-Z.
+ */
+auto isAsciiLetter(QChar c) -> bool {
+  return (c >= QLatin1Char('a') && c <= QLatin1Char('z')) ||
+         (c >= QLatin1Char('A') && c <= QLatin1Char('Z'));
+}
+
+/**
+ * @brief Where the part after a URL's scheme starts, as QUrl finds it.
+ * @param url The candidate URL.
+ * @return The index after the scheme's ':'; 0 when the text before the
+ *         first ':' is no scheme, or no ':' comes before a '/', '?' or '#'.
+ */
+auto afterScheme(const QString &url) -> qsizetype {
   qsizetype colon = -1;
-  for (qsizetype i = 0; i < url.size() && !endsPart(url.at(i)); ++i) {
+  for (qsizetype i = 0; i < url.size() && !endsUrlPart(url.at(i)); ++i) {
     if (url.at(i) == QLatin1Char(':')) {
       colon = i;
       break;
@@ -779,12 +811,28 @@ auto authorityLength(const QString &url) -> qsizetype {
         isAsciiLetter(c) || (c >= QLatin1Char('0') && c <= QLatin1Char('9')) ||
         c == QLatin1Char('+') || c == QLatin1Char('-') || c == QLatin1Char('.');
   }
-  const qsizetype hier = scheme ? colon + 1 : 0;
+  return scheme ? colon + 1 : 0;
+}
+
+/**
+ * @brief The length of a URL's authority, found as QUrl finds it.
+ *
+ * QUrl takes the text before the first ':' that comes before any '/', '?'
+ * or '#' as the scheme when it is one (a letter, then letters, digits,
+ * '+', '-' or '.'); the rest starts there, or at the start otherwise. An
+ * authority follows a "//" at that point and runs to the first '/', '?'
+ * or '#'. So "//host" has one too, and a "://" later in the text does not
+ * start it.
+ * @param url The candidate URL.
+ * @return The authority's length, or -1 when there is none.
+ */
+auto authorityLength(const QString &url) -> qsizetype {
+  const qsizetype hier = afterScheme(url);
   if (url.mid(hier, 2) != QLatin1String("//")) {
     return -1;
   }
   qsizetype end = hier + 2;
-  while (end < url.size() && !endsPart(url.at(end))) {
+  while (end < url.size() && !endsUrlPart(url.at(end))) {
     ++end;
   }
   return end - (hier + 2);
@@ -831,6 +879,21 @@ auto Util::isLaunchableWebUrl(const QString &value) -> bool {
   return true;
 }
 
+namespace {
+/**
+ * @brief Whether a character would hide or reorder the text around it.
+ * @param u The UTF-16 code unit.
+ * @return True for C0 controls other than tab, DEL and the C1 controls, the
+ *         line and paragraph separators, and the bidirectional overrides
+ *         and isolates.
+ */
+auto isDeceptiveChar(char16_t u) -> bool {
+  return (u < 0x20 && u != u'\t') || (u >= 0x7f && u <= 0x9f) || u == 0x2028 ||
+         u == 0x2029 || (u >= 0x202a && u <= 0x202e) ||
+         (u >= 0x2066 && u <= 0x2069);
+}
+} // namespace
+
 auto Util::displayable(const QString &text, bool lineBreaks) -> QString {
   QString shown = text;
   for (qsizetype i = 0; i < shown.size(); ++i) {
@@ -840,9 +903,7 @@ auto Util::displayable(const QString &text, bool lineBreaks) -> QString {
     const bool lineEnd =
         lineBreaks && (u == u'\n' || (u == u'\r' && i + 1 < shown.size() &&
                                       shown.at(i + 1) == u'\n'));
-    if ((u < 0x20 && u != u'\t' && !lineEnd) || (u >= 0x7f && u <= 0x9f) ||
-        u == 0x2028 || u == 0x2029 || (u >= 0x202a && u <= 0x202e) ||
-        (u >= 0x2066 && u <= 0x2069)) {
+    if (!lineEnd && isDeceptiveChar(u)) {
       shown[i] = QChar(QChar::ReplacementCharacter);
     }
   }
