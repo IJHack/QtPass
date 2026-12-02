@@ -1,162 +1,142 @@
 // SPDX-FileCopyrightText: 2011 Morgan Leborgne
 // SPDX-FileCopyrightText: 2015 Anne Jan Brouwer
 // SPDX-License-Identifier: MIT
-
+/**
+ * @file
+ * @brief Spinner widget that shows the application is busy.
+ */
 #ifndef SRC_QPROGRESSINDICATOR_H_
 #define SRC_QPROGRESSINDICATOR_H_
 
 #include <QColor>
 #include <QWidget>
 
-/*!
- * QProgressIndicator provides a simple indeterminate progress indicator widget
- * that spins to show the application is busy.
+/**
+ * @class QProgressIndicator
+ * @ingroup ui
+ * @brief Indeterminate progress indicator: twelve fading capsules that turn
+ * while the application is busy.
  *
- * @sa QProgressBar
- */
-
-/*!
- * Returns the delay between animation steps.
+ * The widget is square and by default hidden while it does not animate. It
+ * draws in the palette's window text colour unless setColor() gave it a valid
+ * colour of its own, so it follows a light or dark theme.
  *
- * @return The number of milliseconds between animation steps. The default value
- * is 40.
- * @sa setAnimationDelay
- */
-
-/*!
- * Indicates whether the indicator is currently animating.
- *
- * @return `true` if the indicator is animating, `false` otherwise.
- * @sa startAnimation stopAnimation
- */
-
-/*!
- * Indicates whether the indicator remains visible when not animating.
- *
- * @return `true` if the indicator shows itself when stopped, `false` otherwise.
- * The default is `false`.
- * @sa setDisplayedWhenStopped
- */
-
-/*!
- * Returns the current drawing color used by the indicator.
- *
- * @return Reference to the indicator's QColor.
- * @sa setColor
- */
-
-/*!
- * Starts the spin animation.
- *
- * @sa stopAnimation isAnimated
- */
-
-/*!
- * Stops the spin animation.
- *
- * @sa startAnimation isAnimated
- */
-
-/*!
- * Sets the delay between animation steps.
- *
- * @param delay Delay in milliseconds. Values larger than 40 slow the animation;
- * values smaller than 40 speed it up.
- * @sa animationDelay
- */
-
-/*!
- * Sets whether the indicator remains visible when not animating.
- *
- * @param state Set to `true` to keep the indicator visible when stopped; set to
- * `false` to hide it when stopped.
- * @sa isDisplayedWhenStopped
- */
-
-/*!
- * Sets the drawing color for the indicator.
- *
- * @param color The new color to use for rendering the indicator.
- * @sa color
+ * Written by Morgan Leborgne (MIT licence) and maintained here since 2015.
  */
 class QProgressIndicator : public QWidget {
   Q_OBJECT
 
 public:
+  /**
+   * @brief Create a stopped indicator with a fixed size policy that never
+   * takes keyboard focus.
+   * @param parent Widget the indicator is placed in.
+   */
   explicit QProgressIndicator(QWidget *parent = nullptr);
 
-  /*! Returns the delay between animation steps.
-      \return The number of milliseconds between animation steps. By default,
-     the animation delay is set to 40 milliseconds.
-      \sa setAnimationDelay
+  /**
+   * @brief Delay between animation steps.
+   * @return Milliseconds between two steps; 40 by default.
+   * @sa setAnimationDelay
    */
   [[nodiscard]] auto animationDelay() const -> int { return m_delay; }
 
-  /*! Returns a Boolean value indicating whether the component is currently
-     animated.
-      \return Animation state.
-      \sa startAnimation stopAnimation
+  /**
+   * @brief Whether the indicator is animating.
+   * @return true while the animation timer runs.
+   * @sa startAnimation stopAnimation
    */
   [[nodiscard]] auto isAnimated() const -> bool;
 
-  /*! Returns a Boolean value indicating whether the receiver shows itself even
-     when it is not animating.
-      \return Return true if the progress indicator shows itself even when it is
-     not animating. By default, it returns false.
-      \sa setDisplayedWhenStopped
+  /**
+   * @brief Whether the indicator stays visible while it does not animate.
+   * @return true if it is drawn when stopped; false by default.
+   * @sa setDisplayedWhenStopped
    */
   [[nodiscard]] auto isDisplayedWhenStopped() const -> bool;
 
-  /*! Returns the color of the component.
-      \sa setColor
+  /**
+   * @brief Colour set with setColor().
+   * @return The colour; invalid while the palette colour is in use.
+   * @sa setColor
    */
   [[nodiscard]] auto color() const -> const QColor & { return m_color; }
 
+  /**
+   * @brief Preferred size of the indicator.
+   * @return 20 by 20 pixels.
+   */
   [[nodiscard]] auto sizeHint() const -> QSize override;
+
+  /**
+   * @brief Keep the indicator square.
+   * @param w Width on offer.
+   * @return The same value as the height.
+   */
   [[nodiscard]] auto heightForWidth(int w) const -> int override;
 
 public slots:
-  /*! Starts the spin animation.
-      \sa stopAnimation isAnimated
+  /**
+   * @brief Start the spin animation from its first position.
+   * @sa stopAnimation isAnimated
    */
   void startAnimation();
 
-  /*! Stops the spin animation.
-      \sa startAnimation isAnimated
+  /**
+   * @brief Stop the spin animation.
+   * @sa startAnimation isAnimated
    */
   void stopAnimation();
 
-  /*! Sets the delay between animation steps.
-      Setting the \a delay to a value larger than 40 slows the animation, while
-     setting the \a delay to a smaller value speeds it up.
-      \param delay The delay, in milliseconds.
-      \sa animationDelay
+  /**
+   * @brief Set the delay between animation steps.
+   *
+   * A value above 40 slows the animation, a smaller one speeds it up. A
+   * running animation goes on with the new delay.
+   *
+   * @param delay Delay in milliseconds.
+   * @sa animationDelay
    */
   void setAnimationDelay(int delay);
 
-  /*! Sets whether the component hides itself when it is not animating.
-     \param state The animation state. Set false to hide the progress indicator
-     when it is not animating; otherwise true.
-     \sa isDisplayedWhenStopped
+  /**
+   * @brief Set whether the indicator stays visible while it does not animate.
+   * @param state true to keep it drawn when stopped, false to hide it.
+   * @sa isDisplayedWhenStopped
    */
   void setDisplayedWhenStopped(bool state);
 
-  /*! Sets the color of the component to the given color.
-         \param color The new color to use. Pass an invalid QColor to reset to
-     the palette fallback color.
-         \sa color
-      */
+  /**
+   * @brief Set the colour the indicator is drawn in.
+   * @param color The colour to use. An invalid QColor goes back to the
+   * palette's window text colour.
+   * @sa color
+   */
   void setColor(const QColor &color);
 
 protected:
+  /**
+   * @brief Turn the indicator one step (30 degrees) and repaint.
+   * @param event Timer event; not used.
+   */
   void timerEvent(QTimerEvent *event) override;
+
+  /**
+   * @brief Draw the twelve capsules, the newest opaque and the rest fading.
+   * @param event Paint event; not used.
+   */
   void paintEvent(QPaintEvent *event) override;
 
 private:
+  /** @brief Rotation of the first capsule, in degrees. */
   int m_angle{0};
+  /** @brief Id of the animation timer, or -1 while stopped. */
   int m_timerId{-1};
+  /** @brief Milliseconds between two animation steps. */
   int m_delay{40};
+  /** @brief Whether the indicator is drawn while it does not animate. */
   bool m_displayedWhenStopped{false};
+  /** @brief Colour from setColor(); invalid means the palette colour. */
   QColor m_color;
 };
 

@@ -1073,9 +1073,7 @@ RECURSIVE              = YES
 
 EXCLUDE                = CHANGELOG.md \
                          src/settingsconstants.h \
-                         src/settingsconstants.cpp \
-                         src/qprogressindicator.h \
-                         src/qprogressindicator.cpp
+                         src/settingsconstants.cpp
 
 # The EXCLUDE_SYMLINKS tag can be used to select whether or not files or
 # directories that are symbolic links (a Unix file system feature) are excluded
