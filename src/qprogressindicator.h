@@ -17,9 +17,10 @@
  * @brief Indeterminate progress indicator: twelve fading capsules that turn
  * while the application is busy.
  *
- * The widget is square and by default hidden while it does not animate. It
- * draws in the palette's window text colour unless setColor() gave it a valid
- * colour of its own, so it follows a light or dark theme.
+ * The widget is square. By default it draws nothing while it does not
+ * animate, but it stays shown and keeps its place in the layout. It draws in
+ * the palette's window text colour unless setColor() gave it a valid colour
+ * of its own, so it follows a light or dark theme.
  *
  * Written by Morgan Leborgne (MIT licence) and maintained here since 2015.
  */
@@ -49,7 +50,7 @@ public:
   [[nodiscard]] auto isAnimated() const -> bool;
 
   /**
-   * @brief Whether the indicator stays visible while it does not animate.
+   * @brief Whether the indicator is drawn while it does not animate.
    * @return true if it is drawn when stopped; false by default.
    * @sa setDisplayedWhenStopped
    */
@@ -100,8 +101,8 @@ public slots:
   void setAnimationDelay(int delay);
 
   /**
-   * @brief Set whether the indicator stays visible while it does not animate.
-   * @param state true to keep it drawn when stopped, false to hide it.
+   * @brief Set whether the indicator is drawn while it does not animate.
+   * @param state true to draw it when stopped, false to draw nothing then.
    * @sa isDisplayedWhenStopped
    */
   void setDisplayedWhenStopped(bool state);
