@@ -712,7 +712,10 @@ void UsersDialog::populateList(const QString &filter) {
       continue;
     }
 
-    auto *item = new QListWidgetItem(buildUserText(user), ui->listWidget);
+    // Built outside the list and added whole: an item made with the list as
+    // its parent is in it at once, and each setter below then reports a
+    // change for a row that has no user index yet.
+    auto *item = new QListWidgetItem(buildUserText(user));
     applyUserStyling(item, user);
     item->setCheckState(user.enabled ? Qt::Checked : Qt::Unchecked);
     item->setData(Qt::UserRole, QVariant::fromValue(i));
