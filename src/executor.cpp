@@ -168,13 +168,23 @@ auto Executor::CappedOutput::take() -> QByteArray {
   return all;
 }
 
+namespace {
+/**
+ * @brief How long ~Executor waits for a killed command to be gone, in
+ *        milliseconds.
+ */
+constexpr int killWaitMs = 5000;
+} // namespace
+
 Executor::~Executor() {
   m_process.blockSignals(true);
   // What ~QProcess does for a command still running, without its warning
-  // that nobody ended the process: ending it here is meant.
+  // that nobody ended the process: ending it here is meant. The wait is
+  // short: a process that outlives its kill is left to ~QProcess, which
+  // waits its own 30 seconds and then does warn.
   if (m_process.state() != QProcess::NotRunning) {
     m_process.kill();
-    m_process.waitForFinished();
+    m_process.waitForFinished(killWaitMs);
   }
 }
 
