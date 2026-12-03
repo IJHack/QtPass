@@ -494,7 +494,7 @@ void UsersDialog::searchKeyring(const QStringList &recipients) {
     std::copy_if(recipients.cbegin(), recipients.cend(),
                  std::back_inserter(readable), judgedLocally);
     if (!readable.isEmpty() && readable.size() < recipients.size()) {
-      resolved = m_pass->listKeys(readable);
+      resolved = m_pass->listKeys(std::move(readable));
     }
   }
 

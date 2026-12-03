@@ -181,10 +181,11 @@ Executor::~Executor() {
   // What ~QProcess does for a command still running, without its warning
   // that nobody ended the process: ending it here is meant. The wait is
   // short: a process that outlives its kill is left to ~QProcess, which
-  // waits its own 30 seconds and then does warn.
+  // waits its own 30 seconds and then does warn. So the result of the wait
+  // changes nothing here.
   if (m_process.state() != QProcess::NotRunning) {
     m_process.kill();
-    m_process.waitForFinished(killWaitMs);
+    static_cast<void>(m_process.waitForFinished(killWaitMs));
   }
 }
 

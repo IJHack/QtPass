@@ -874,7 +874,7 @@ void MainWindow::passShowHandler(const QString &p_output, const QString &file) {
 
   // Shown as it is, the text holds the password and every secret field: no
   // links in it, or a click on a URL-shaped one handed it to the browser.
-  flashText(QtPass::formatOutput(output, QString(), QString(),
+  flashText(QtPass::formatOutput(std::move(output), QString(), QString(),
                                  !s.displayAsIs || s.hideContent),
             false, true);
   setUiElementsEnabled(true);
@@ -2176,7 +2176,7 @@ void MainWindow::renameFolder() {
           })) {
     return;
   }
-  QtPassSettings::getPass()->Move(srcDir, std::move(destDir), false);
+  QtPassSettings::getPass()->Move(std::move(srcDir), std::move(destDir), false);
 }
 
 void MainWindow::editPassword(const QString &file) {
@@ -2221,7 +2221,7 @@ void MainWindow::renamePassword() {
           })) {
     return;
   }
-  QtPassSettings::getPass()->Move(file, newFile, false);
+  QtPassSettings::getPass()->Move(std::move(file), std::move(newFile), false);
 }
 
 void MainWindow::copySelectionOrPassword() {

@@ -806,7 +806,7 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
       return;
     }
   }
-  m_writtenGpgId = WrittenGpgId{gpgIdFile, written};
+  m_writtenGpgId = WrittenGpgId{gpgIdFile, std::move(written)};
   keepPreviousList(gpgIdFile, previous);
   reencryptPath(path);
   if (!m_reencryptActive) {
@@ -1248,7 +1248,7 @@ auto ImitatePass::keysEncryptedTo(const QStringList &recipients,
     leading << QStringLiteral("--no-auto-key-locate");
   }
   if (execBlockingRaw(m_settings.gpgExecutable,
-                      encryptArgs(leading, pgpg(probe), recipients),
+                      encryptArgs(std::move(leading), pgpg(probe), recipients),
                       QByteArrayLiteral("probe"), nullptr) != 0) {
     return std::nullopt;
   }
@@ -1666,7 +1666,7 @@ void ImitatePass::startReencryptWorker(const QString &dir) {
   // The worker's own copy: env is the owning thread's to change meanwhile.
   updateEnv();
   m_reencryptEnv = storeEnvironment();
-  QThread *thread = QThread::create([this, self, dir]() {
+  QThread *thread = QThread::create([this, self = std::move(self), dir]() {
     ReencryptResult result = reencryptFiles(dir);
     QMetaObject::invokeMethod(
         self,
