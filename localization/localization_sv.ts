@@ -3838,6 +3838,7 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
         <translation>pass krypterar om varje post här, och dessa skulle bli läsbara av någon på deras mottagarlista som inte kan läsa dem nu:
+
 %1
 
 En post som kopierats in från en annan mapp kan hamna här på det här sättet. Vill du fortsätta ändå?</translation>
