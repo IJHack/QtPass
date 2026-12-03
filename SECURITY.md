@@ -154,9 +154,8 @@ How QtPass chooses, gets and follows them:
   `REUSE.toml`). The GitHub Actions the workflows use are pinned and listed
   in `.github/workflows/`.
 - **Following:** Dependabot proposes updates of the GitHub Actions every
-  week (`.github/dependabot.yml`). A daily job opens an issue, labelled
-  `dependencies`, for each new release of Qt, GnuPG (and its libraries) or
-  Git, and for each new CVE that names them or `pass`. A vulnerability in a
+  week (`.github/dependabot.yml`), and a weekly job reports new Qt and GnuPG
+  releases and security advisories to the maintainers. A vulnerability in a
   dependency that affects QtPass is handled like one in QtPass itself (see
   above).
 
