@@ -5,9 +5,9 @@
 
 import importlib.util
 import unittest
-from unittest import mock
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 _PATH = Path(__file__).with_name("deps_watch.py")
 _SPEC = importlib.util.spec_from_file_location("deps_watch", _PATH)

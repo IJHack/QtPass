@@ -310,28 +310,35 @@ def check_cves(state: dict, now: datetime, hours=None) -> list:
         ids = recent_cve_ids(fetch_json(DELTALOG), cve_window(state, now, hours))
     except CVE_ERRORS as error:
         return [f"ERROR cves: {error}"]
-    ids |= set(state.get("cves_retry", []))
+    todo = sorted(ids | set(state.get("cves_retry", [])))
     with ThreadPoolExecutor(4) as pool:  # more draws HTTP 429 from GitHub
-        results = list(pool.map(check_cve, sorted(ids)))
-    lines = []
+        results = list(pool.map(check_cve, todo))
     seen = state.setdefault("cves", {})
-    retry = []
-    for cve_id, (found, error) in zip(sorted(ids), results):
-        if error:
-            lines.append(error)
-            retry.append(cve_id)
+    lines = []
+    state["cves_retry"] = []
+    for cve_id, (found, problem) in zip(todo, results):
+        if problem:
+            lines.append(problem)
+            state["cves_retry"].append(cve_id)
         elif found and cve_id not in seen:
-            _, name, title = found
-            link = "https://www.cve.org/CVERecord?id=" + cve_id
-            lines.append(f"NEW cve {cve_id} [{name}] {title} {link}")
+            lines.append(new_cve_line(*found))
             seen[cve_id] = now.isoformat(timespec="seconds")
-    state["cves_retry"] = retry
     state["cves_checked"] = now.isoformat(timespec="seconds")
-    # Past the delta log's span an id cannot come back through it.
+    forget_old(seen, now)
+    return lines
+
+
+def new_cve_line(cve_id: str, name: str, title: str) -> str:
+    """The report line for a new watched CVE."""
+    link = "https://www.cve.org/CVERecord?id=" + cve_id
+    return f"NEW cve {cve_id} [{name}] {title} {link}"
+
+
+def forget_old(seen: dict, now: datetime) -> None:
+    """Drop ids seen before the delta log's span: they cannot come back."""
     for cve_id, when in list(seen.items()):
         if parse_time(when) < now - DELTALOG_SPAN - OVERLAP:
             del seen[cve_id]
-    return lines
 
 
 def main() -> int:
