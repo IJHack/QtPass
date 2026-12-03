@@ -422,7 +422,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Profiili nimi ei tohi sisaldada märke / ega \</translation>
+        <translation>Profiili nimi ei tohi sisaldada märke / ega \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -650,7 +650,7 @@ e-posti aadress</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Selle käsu jaoks pole käivitatavat faili määratud</translation>
+        <translation>Selle käsu jaoks pole käivitatavat faili määratud</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -660,7 +660,7 @@ e-posti aadress</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 peatati</translation>
+        <translation>%1 peatati</translation>
     </message>
 </context>
 <context>
@@ -709,7 +709,7 @@ e-posti aadress</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 on nimeviit, seega võtit sinna ei salvestatud. Vali teine nimi.</translation>
+        <translation>%1 on nimeviit, seega võtit sinna ei salvestatud. Vali teine nimi.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -778,28 +778,28 @@ Sa ei saa kasutajate loendit muuta!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Lingi kaudu kustutamisest keelduti</translation>
+        <translation>Lingi kaudu kustutamisest keelduti</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ asub nimeviida all, seega pole see hoidlas ja seda ei kustutatud.</translation>
+        <translation>„%1“ asub nimeviida all, seega pole see hoidlas ja seda ei kustutatud.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Kustutamine ebaõnnestus</translation>
+        <translation>Kustutamine ebaõnnestus</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Kõike kaustast %1 ei õnnestunud eemaldada. Mida sai eemaldada, on eemaldatud; kontrolli, mis sinna alles jäi.</translation>
+        <translation>Kõike kaustast %1 ei õnnestunud eemaldada. Mida sai eemaldada, on eemaldatud; kontrolli, mis sinna alles jäi.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">%1 eemaldamine ebaõnnestus: %2</translation>
+        <translation>%1 eemaldamine ebaõnnestus: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -821,7 +821,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Allkirjastamise võtmele %1 vastab rohkem kui üks võti: %2. gpg võib allkirja hinnata ükskõik millise neist järgi, seega ühtegi allkirjastatud saajate loendit ei aktsepteerita. Võti, mis sisaldab kellegi teise allkirjastamise võtit alamvõtmena, on teadlikult selliseks tehtud: vaata see üle ja kustuta, kui sa seda ei oodanud.</translation>
+        <translation>Allkirjastamise võtmele %1 vastab rohkem kui üks võti: %2. gpg võib allkirja hinnata ükskõik millise neist järgi, seega ühtegi allkirjastatud saajate loendit ei aktsepteerita. Võti, mis sisaldab kellegi teise allkirjastamise võtit alamvõtmena, on teadlikult selliseks tehtud: vaata see üle ja kustuta, kui sa seda ei oodanud.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -859,7 +859,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">igaüks loendist: pole võimalik öelda, kes võib seda kirjet lugeda</translation>
+        <translation>igaüks loendist: pole võimalik öelda, kes võib seda kirjet lugeda</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -885,7 +885,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Git käivitatavat faili pole määratud, git jäetakse vahele</translation>
+        <translation>Git käivitatavat faili pole määratud, git jäetakse vahele</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -896,7 +896,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Uuesti krüptimine jättis %n kirje muutmata: see saaks uusi lugejaid. Ei lükata (push).</numerusform>
             <numerusform>Uuesti krüptimine jättis %n kirjet muutmata: need saaksid uusi lugejaid. Ei lükata (push).</numerusform>
         </translation>
@@ -914,12 +914,12 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Teisaldamine ebaõnnestus</translation>
+        <translation>Teisaldamine ebaõnnestus</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">%1 teisaldamine asukohta %2 ebaõnnestus.</translation>
+        <translation>%1 teisaldamine asukohta %2 ebaõnnestus.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -1003,7 +1003,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg ei suutnud seda võtit puhtalt lugeda, seega midagi ei imporditud:
+        <translation>gpg ei suutnud seda võtit puhtalt lugeda, seega midagi ei imporditud:
 %1</translation>
     </message>
     <message>
@@ -1145,22 +1145,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Vigane sisend</translation>
+        <translation>Vigane sisend</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Nimi ja salafraas ei tohi sisaldada reavahetusi.</translation>
+        <translation>Nimi ja salafraas ei tohi sisaldada reavahetusi.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Nimi või salafraas sisaldab poolikut märki, näiteks katkist emojit. Sisesta see uuesti.</translation>
+        <translation>Nimi või salafraas sisaldab poolikut märki, näiteks katkist emojit. Sisesta see uuesti.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Salafraas ei tohi alata ega lõppeda tühiku või tabeldusmärgiga.</translation>
+        <translation>Salafraas ei tohi alata ega lõppeda tühiku või tabeldusmärgiga.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1619,12 +1619,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">dekrüptimine</translation>
+        <translation>dekrüptimine</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">käsu käivitamine</translation>
+        <translation>käsu käivitamine</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1635,41 +1635,41 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Peata toiming (%1), mis veel käib</translation>
+        <translation>Peata toiming (%1), mis veel käib</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Peata</translation>
+        <translation>Peata</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Peata veel kestev gpg, git või pass käivitus</translation>
+        <translation>Peata veel kestev gpg, git või pass käivitus</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Kas peatada toiming (%1)?</translation>
+        <translation>Kas peatada toiming (%1)?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Toiming (%1) pole veel lõppenud. Peatamine võib jätta muudatuse pooleli: osa kirjeid uuesti krüptitud ja osa mitte või Giti samm katkenud, mille järel Git võib keelduda töötamast, kuni .git/index.lock on eemaldatud.
+        <translation>Toiming (%1) pole veel lõppenud. Peatamine võib jätta muudatuse pooleli: osa kirjeid uuesti krüptitud ja osa mitte või Giti samm katkenud, mille järel Git võib keelduda töötamast, kuni .git/index.lock on eemaldatud.
 
 Kas peatada siiski?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Toiming (%1) peatati enne lõppu; hoidla võib olla osaliselt muudetud.</translation>
+        <translation>Toiming (%1) peatati enne lõppu; hoidla võib olla osaliselt muudetud.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Toiming (%1) peatati.</translation>
+        <translation>Toiming (%1) peatati.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="464"/>
@@ -1780,7 +1780,7 @@ Kas peatada siiski?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... ja veel %n</numerusform>
             <numerusform>... ja veel %n</numerusform>
         </translation>
@@ -1788,7 +1788,7 @@ Kas peatada siiski?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Kas anda neile kirjetele uued lugejad?</translation>
+        <translation>Kas anda neile kirjetele uued lugejad?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1797,7 +1797,7 @@ Kas peatada siiski?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Uuesti krüptimine teeks need kirjed loetavaks kellelegi kausta saajate loendist, kes neid praegu lugeda ei saa:
+        <translation>Uuesti krüptimine teeks need kirjed loetavaks kellelegi kausta saajate loendist, kes neid praegu lugeda ei saa:
 
 %1
 
@@ -1934,12 +1934,12 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Määratud GPG kodukausta %1 pole olemas, kasutatakse vaikimisi võtmerõngast</translation>
+        <translation>Määratud GPG kodukausta %1 pole olemas, kasutatakse vaikimisi võtmerõngast</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Määratud GPG kodukausta %1 pole olemas, kasutatakse keskkonnast GNUPGHOME %2</translation>
+        <translation>Määratud GPG kodukausta %1 pole olemas, kasutatakse keskkonnast GNUPGHOME %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1969,27 +1969,27 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Saaja võti vastab mitmele võtmele</translation>
+        <translation>Saaja võti vastab mitmele võtmele</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Saajate võtmeid ei saa kontrollida</translation>
+        <translation>Saajate võtmeid ei saa kontrollida</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg ei suutnud võtmerõngast loetleda, seega ei saa QtPass kindlaks teha, kas iga võtme ID ja sõrmejälg saajate loendis tähistab täpselt ühte võtit. Midagi ei krüptitud.</translation>
+        <translation>gpg ei suutnud võtmerõngast loetleda, seega ei saa QtPass kindlaks teha, kas iga võtme ID ja sõrmejälg saajate loendis tähistab täpselt ühte võtit. Midagi ei krüptitud.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 vastab rohkem kui ühele võtmele: %2</translation>
+        <translation>%1 vastab rohkem kui ühele võtmele: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg võib krüptida ükskõik millisele neist, seega sellele loendile ei krüptita midagi. Võti, mis sisaldab kellegi teise võtit alamvõtmena, on teadlikult selliseks tehtud: vaata see üle ja kustuta, kui sa seda ei oodanud.</translation>
+        <translation>gpg võib krüptida ükskõik millisele neist, seega sellele loendile ei krüptita midagi. Võti, mis sisaldab kellegi teise võtit alamvõtmena, on teadlikult selliseks tehtud: vaata see üle ja kustuta, kui sa seda ei oodanud.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -2018,37 +2018,37 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">see algab baidijärjestuse märgiga (BOM)</translation>
+        <translation>see algab baidijärjestuse märgiga (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">see sisaldab NUL-baiti</translation>
+        <translation>see sisaldab NUL-baiti</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">sellel on Windowsi realõpud (reavahetusmärk CR)</translation>
+        <translation>sellel on Windowsi realõpud (reavahetusmärk CR)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">see pole kehtiv UTF-8</translation>
+        <translation>see pole kehtiv UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">real %1 on tühimärke peale tühikute ja tabeldusmärkide</translation>
+        <translation>real %1 on tühimärke peale tühikute ja tabeldusmärkide</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">rida %1 algab sidekriipsuga</translation>
+        <translation>rida %1 algab sidekriipsuga</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">selle viimasel real pole realõppu</translation>
+        <translation>selle viimasel real pole realõppu</translation>
     </message>
 </context>
 <context>
@@ -2056,7 +2056,7 @@ Kas jätkame?</translation>
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... ja veel %n</numerusform>
             <numerusform>... ja veel %n</numerusform>
         </translation>
@@ -2064,7 +2064,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Kas anda neile kirjetele uued lugejad?</translation>
+        <translation>Kas anda neile kirjetele uued lugejad?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -2073,7 +2073,7 @@ Kas jätkame?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass krüptib siin iga kirje uuesti ja need muutuksid loetavaks kellelegi nende saajate loendist, kes neid praegu lugeda ei saa:
+        <translation>pass krüptib siin iga kirje uuesti ja need muutuksid loetavaks kellelegi nende saajate loendist, kes neid praegu lugeda ei saa:
 
 %1
 
@@ -2131,41 +2131,41 @@ Teisest kaustast siia kopeeritud kirje võib just nii siia sattuda. Kas jätkata
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Dekrüptimine…</translation>
+        <translation>Dekrüptimine…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Salvestamine käib veel</translation>
+        <translation>Salvestamine käib veel</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Kirjet alles salvestatakse. Kas sulgeda dialoog siiski? Kui salvestamine seejärel ebaõnnestub, läheb sisestatu kaotsi.</translation>
+        <translation>Kirjet alles salvestatakse. Kas sulgeda dialoog siiski? Kui salvestamine seejärel ebaõnnestub, läheb sisestatu kaotsi.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Kas anda sellele kirjele uued lugejad?</translation>
+        <translation>Kas anda sellele kirjele uued lugejad?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Salvestamine krüptib %1 uuesti selle kausta saajatele ja nende hulgas on nüüd keegi, kes seda lugeda ei saa: %2.
+        <translation>Salvestamine krüptib %1 uuesti selle kausta saajatele ja nende hulgas on nüüd keegi, kes seda lugeda ei saa: %2.
 
 Kui sa ei muutnud, kes võib seda kausta lugeda, võidi selle saajate loendit muuta või see eemaldada või kaust ümber nimetada või teisaldada. Kas salvestada siiski?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Salvestamine…</translation>
+        <translation>Salvestamine…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Ei salvestatud: %1</translation>
+        <translation>Ei salvestatud: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2330,79 +2330,79 @@ Kui sa ei muutnud, kes võib seda kausta lugeda, võidi selle saajate loendit mu
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Andmete laadimine gitist (git pull) ebaõnnestus: %1</translation>
+        <translation>Andmete laadimine gitist (git pull) ebaõnnestus: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">pass loeb selle kirje saajate loendit teisiti. Midagi ei salvestatud.</translation>
+        <translation>pass loeb selle kirje saajate loendit teisiti. Midagi ei salvestatud.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">see pole tavaline fail suurusega kuni 64 KiB</translation>
+        <translation>see pole tavaline fail suurusega kuni 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Saajate loendit loetakse teisiti</translation>
+        <translation>Saajate loendit loetakse teisiti</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass loeb faili %1 teisiti kui QtPass (%2), seega võiks see krüptida saajatele, keda dialoog „Kasutajad“ ei näita, või käivitada gpg loendist pärit valikuga. Midagi ei krüptitud. Kontrolli selle kausta saajaid dialoogis „Kasutajad“ ja vajuta OK, et loend uuesti kirjutada.</translation>
+        <translation>pass loeb faili %1 teisiti kui QtPass (%2), seega võiks see krüptida saajatele, keda dialoog „Kasutajad“ ei näita, või käivitada gpg loendist pärit valikuga. Midagi ei krüptitud. Kontrolli selle kausta saajaid dialoogis „Kasutajad“ ja vajuta OK, et loend uuesti kirjutada.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Lingi kustutamisest keelduti</translation>
+        <translation>Lingi kustutamisest keelduti</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">„%1“ on nimeviit, mitte hoidla kaust, seega seda ei kustutatud. Kui sa seda soovisid, eemalda link väljaspool QtPassi.</translation>
+        <translation>„%1“ on nimeviit, mitte hoidla kaust, seega seda ei kustutatud. Kui sa seda soovisid, eemalda link väljaspool QtPassi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Lingi kaudu kustutamisest keelduti</translation>
+        <translation>Lingi kaudu kustutamisest keelduti</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ asub nimeviida all, seega pole see hoidlas ja seda ei kustutatud.</translation>
+        <translation>„%1“ asub nimeviida all, seega pole see hoidlas ja seda ei kustutatud.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Lingi kaudu teisaldamisest või kopeerimisest keelduti</translation>
+        <translation>Lingi kaudu teisaldamisest või kopeerimisest keelduti</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Allikas või sihtkoht asub väljaspool hoidlat või nimeviida taga, mis osutab sellest välja, seega toimingut ei tehtud.</translation>
+        <translation>Allikas või sihtkoht asub väljaspool hoidlat või nimeviida taga, mis osutab sellest välja, seega toimingut ei tehtud.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Ei teisaldatud</translation>
+        <translation>Ei teisaldatud</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Ei kopeeritud</translation>
+        <translation>Ei kopeeritud</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 on juba olemas ja pass asendaks selle. Midagi ei muudetud; nimeta esmalt üks neist ümber.</translation>
+        <translation>%1 on juba olemas ja pass asendaks selle. Midagi ei muudetud; nimeta esmalt üks neist ümber.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 on nimeviit. Seda sisaldava kausta kopeerimine kopeeriks mõnes süsteemis hoidlasse selle, millele viit osutab. Midagi ei kopeeritud; eemalda esmalt link.</translation>
+        <translation>%1 on nimeviit. Seda sisaldava kausta kopeerimine kopeeriks mõnes süsteemis hoidlasse selle, millele viit osutab. Midagi ei kopeeritud; eemalda esmalt link.</translation>
     </message>
 </context>
 <context>
@@ -2540,12 +2540,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Vastab rohkem kui ühele võtmele; jäeti nii, nagu kirjutatud</translation>
+        <translation>Vastab rohkem kui ühele võtmele; jäeti nii, nagu kirjutatud</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Täpset vastet pole; jäeti nii, nagu kirjutatud</translation>
+        <translation>Täpset vastet pole; jäeti nii, nagu kirjutatud</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
