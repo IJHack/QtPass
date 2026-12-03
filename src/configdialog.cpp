@@ -150,6 +150,8 @@ ConfigDialog::ConfigDialog(QWidget *parent)
           [this] { updatePassGitWarning(); });
   connect(ui->pwgenPath, &QLineEdit::textChanged, this,
           &ConfigDialog::updatePwgenCheckbox);
+  connect(ui->gitPath, &QLineEdit::textChanged, this,
+          &ConfigDialog::updateGitCheckbox);
   setProfiles(QtPassSettings::getProfiles(), QtPassSettings::getProfile());
 
   ui->label->setText(ui->label->text() + VERSION);
@@ -331,9 +333,24 @@ ConfigDialog::~ConfigDialog() = default;
 
 void ConfigDialog::setGitPath(const QString &path) {
   ui->gitPath->setText(path);
-  ui->checkBoxUseGit->setEnabled(!path.isEmpty());
-  if (path.isEmpty()) {
+  // setText() is silent when the text did not change.
+  updateGitCheckbox();
+}
+
+// Every way to a git path ends here: loading the settings, Autodetect, the
+// file dialog and typing in the field.
+void ConfigDialog::updateGitCheckbox() {
+  const bool hasGit = !ui->gitPath->text().isEmpty();
+  if (!hasGit && ui->checkBoxUseGit->isChecked()) {
+    // Replacing the path by hand passes through an empty field. Git going
+    // off for good there would stop the commits without a word.
+    m_gitOnBeforeEmptyPath = true;
     useGit(false);
+  }
+  ui->checkBoxUseGit->setEnabled(hasGit);
+  if (hasGit && m_gitOnBeforeEmptyPath) {
+    m_gitOnBeforeEmptyPath = false;
+    useGit(true);
   }
 }
 
@@ -652,7 +669,7 @@ void ConfigDialog::on_autodetectButton_clicked() {
   }
   QString git = Util::findBinaryInPath("git");
   if (!git.isEmpty()) {
-    ui->gitPath->setText(git);
+    setGitPath(git);
   }
   QString pwgen = Util::findBinaryInPath("pwgen");
   if (!pwgen.isEmpty()) {
@@ -712,14 +729,9 @@ auto ConfigDialog::selectFolder() -> QString {
 
 void ConfigDialog::on_toolButtonGit_clicked() {
   QString git = selectExecutable();
-  bool state = !git.isEmpty();
-  if (state) {
-    ui->gitPath->setText(git);
-  } else {
-    useGit(false);
+  if (!git.isEmpty()) {
+    setGitPath(git);
   }
-
-  ui->checkBoxUseGit->setEnabled(state);
 }
 
 void ConfigDialog::on_toolButtonGpg_clicked() {
@@ -1009,6 +1021,11 @@ void ConfigDialog::on_checkBoxUseTrayIcon_clicked() {
 }
 
 void ConfigDialog::useGit(bool useGit) {
+  // Without a git path the checkbox is disabled; ticked as well, it could
+  // not be unticked.
+  if (ui->gitPath->text().isEmpty()) {
+    useGit = false;
+  }
   ui->checkBoxUseGit->setChecked(useGit);
   on_checkBoxUseGit_clicked();
 }
