@@ -5,9 +5,9 @@
 
 import importlib.util
 import unittest
+import unittest.mock
 from datetime import datetime, timezone
 from pathlib import Path
-from unittest import mock
 
 _PATH = Path(__file__).with_name("deps_watch.py")
 _SPEC = importlib.util.spec_from_file_location("deps_watch", _PATH)
@@ -160,7 +160,7 @@ class CheckCvesTest(unittest.TestCase):
 
     def run_check(self, state, failing=()):
         """check_cves at NOW with a fake fetch."""
-        with mock.patch.object(deps_watch, "fetch_json", fake_fetch(failing)):
+        with unittest.mock.patch.object(deps_watch, "fetch_json", fake_fetch(failing)):
             return deps_watch.check_cves(state, NOW)
 
     def test_reports_a_watched_cve_once(self):
