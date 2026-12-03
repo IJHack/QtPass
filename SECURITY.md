@@ -4,11 +4,11 @@
 
 QtPass has two supported lines.
 
-| Version | Supported          | What it gets                                                                   |
-| ------- | ------------------ | ------------------------------------------------------------------------------ |
-| 2.0.x   | :white_check_mark: | Features and fixes (release candidates until 2.0.0 is out)                     |
-| 1.8.x   | :white_check_mark: | Security fixes until the end of June 2028, and bug fixes that are easy to port |
-| < 1.8   | :x:                | Nothing; update to 1.8.x                                                       |
+| Version | Supported          | What it gets                                                                  |
+| ------- | ------------------ | ----------------------------------------------------------------------------- |
+| 2.0.x   | :white_check_mark: | Features and fixes (release candidates until 2.0.0 is out)                    |
+| 1.8.x   | :white_check_mark: | Security fixes until the end of June 2028, and bugfixes that are easy to port |
+| < 1.8   | :x:                | Nothing; update to 1.8.x                                                      |
 
 QtPass 2.0 needs Qt 6.8 or newer. The 1.8 line is the last one that builds
 with Qt 5.15, so it is the QtPass for systems without Qt 6.8, such as Debian
