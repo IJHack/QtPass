@@ -29,6 +29,61 @@
 #endif
 
 namespace {
+/**
+ * @brief Runs the real git in @p dir.
+ * @param dir The working directory.
+ * @param args git's arguments.
+ * @return Whether git ran and exited 0.
+ */
+auto runGit(const QString &dir, const QStringList &args) -> bool {
+  QProcess git;
+  git.setWorkingDirectory(dir);
+  git.start(QStringLiteral("git"), args);
+  return git.waitForFinished(30000) &&
+         git.exitStatus() == QProcess::NormalExit && git.exitCode() == 0;
+}
+
+/**
+ * @brief Writes @p data to @p path, creating its folders.
+ * @param path The file to write.
+ * @param data Its contents.
+ * @return Whether it was written.
+ */
+auto writeFile(const QString &path, const QByteArray &data = "x\n") -> bool {
+  QFile f(path);
+  return QDir().mkpath(QFileInfo(path).path()) &&
+         f.open(QIODevice::WriteOnly) && f.write(data) == data.size();
+}
+
+/**
+ * @brief Makes @p dir a Git repository with an identity and no signing, so
+ *        commits work whatever the user's own configuration.
+ * @param dir The folder.
+ * @return Whether every git call succeeded.
+ */
+auto initRepository(const QString &dir) -> bool {
+  return QDir().mkpath(dir) &&
+         runGit(dir, {QStringLiteral("init"), QStringLiteral("-q")}) &&
+         runGit(dir, {QStringLiteral("config"), QStringLiteral("user.name"),
+                      QStringLiteral("t")}) &&
+         runGit(dir, {QStringLiteral("config"), QStringLiteral("user.email"),
+                      QStringLiteral("t@example.org")}) &&
+         runGit(dir,
+                {QStringLiteral("config"), QStringLiteral("commit.gpgsign"),
+                 QStringLiteral("false")});
+}
+
+/**
+ * @brief Stages and commits everything in @p dir.
+ * @param dir A repository.
+ * @return Whether both git calls succeeded.
+ */
+auto commitAll(const QString &dir) -> bool {
+  return runGit(dir, {QStringLiteral("add"), QStringLiteral("-A")}) &&
+         runGit(dir, {QStringLiteral("commit"), QStringLiteral("-q"),
+                      QStringLiteral("-m"), QStringLiteral("setup")});
+}
+
 /// A RealPass whose executor the test can reach, to drop a queued command.
 class ExposedRealPass : public RealPass {
 public:
@@ -93,6 +148,11 @@ private slots:
   void initRefusesAChildListHeldByTwoKeys();
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
   void theProbeHandsAddressesAsTheBackendEncrypts();
+  void moveIsRefusedOverChangesGitHasNotRecorded();
+  void unrecordedChangesNameTheGitignoreOfTheirOwnRepository();
+  void insertSaysWhenGitIgnoresTheNewEntry();
+  void moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand();
+  void initWithGitIsRefusedOverUnrecordedChangesAndReportsIgnoredEntries();
 
 private:
   struct Call {
@@ -103,6 +163,8 @@ private:
   };
   auto waitForCall() -> Call;
   auto makePass() -> RealPass *;
+  auto makeGitStore(const QString &root, AppSettings *settings, QString *log)
+      -> bool;
 
   QTemporaryDir m_dir;
   QString m_store;
@@ -152,6 +214,51 @@ auto tst_realpass::makePass() -> RealPass * {
   pass->init(m_settings);
   pass->updateEnv();
   return pass;
+}
+
+/**
+ * @brief A store at @p root that is a real Git repository, and a stand-in
+ *        pass for it: `pass git` runs the real git in the store, as pass
+ *        does; every other call is appended to @p log, and an insert also
+ *        writes the entry and commits it as pass would (an ignored one
+ *        stays uncommitted).
+ */
+auto tst_realpass::makeGitStore(const QString &root, AppSettings *settings,
+                                QString *log) -> bool {
+  const QString store = QDir(root).filePath(QStringLiteral("store"));
+  *log = QDir(root).filePath(QStringLiteral("pass.log"));
+  const QString script = QDir(root).filePath(QStringLiteral("pass"));
+  QFile f(script);
+  if (!initRepository(store) ||
+      !f.open(QIODevice::WriteOnly | QIODevice::Text)) {
+    return false;
+  }
+  f.write(
+      QStringLiteral("#!/bin/sh\n"
+                     "cd \"$PASSWORD_STORE_DIR\" || exit 1\n"
+                     "if [ \"$1\" = git ]; then shift; exec git \"$@\"; fi\n"
+                     "printf '%s\\n' \"$*\" >> '%1'\n"
+                     "if [ \"$1\" = insert ]; then\n"
+                     "  for a in \"$@\"; do name=$a; done\n"
+                     "  cat > \"$name.gpg\"\n"
+                     "  git add -- \"$name.gpg\" 2>/dev/null &&\n"
+                     "    git commit -q -m \"Add $name\" 2>/dev/null\n"
+                     "  exit 0\n"
+                     "fi\n"
+                     "cat > /dev/null\n"
+                     "exit 0\n")
+          .arg(*log)
+          .toUtf8());
+  f.close();
+  if (!f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                        QFile::ExeOwner)) {
+    return false;
+  }
+  *settings = m_settings;
+  settings->passExecutable = script;
+  settings->passStore = store + QLatin1Char('/');
+  settings->useGit = true;
+  return true;
 }
 
 // QTRY_* macros return from a void function; this variant returns a value.
@@ -3048,6 +3155,291 @@ void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
   RealPass pass;
   pass.init(settings);
   QCOMPARE(probedAs(pass), QStringLiteral("bob@example.com"));
+#endif
+}
+
+/**
+ * @brief pass commits and pushes whatever lies in the folder it moves, and
+ *        the whole index besides: a move is refused while Git has not
+ *        recorded changes there (untracked files) or anywhere staged (a
+ *        modification, a rename). Changes only in the work tree elsewhere do
+ *        not go along and are not named; a rename's old name is not taken
+ *        for a change of its own; past ten lines the rest are counted; and
+ *        the files a file manager writes by itself get the .gitignore lines
+ *        that keep them out.
+ */
+void tst_realpass::moveIsRefusedOverChangesGitHasNotRecorded() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  for (const char *name :
+       {"team/a.gpg", "other.gpg", "gone.gpg", "loose.gpg"}) {
+    QVERIFY(writeFile(store + QString::fromLatin1(name)));
+  }
+  QVERIFY(commitAll(store));
+  // Untracked in the folder that moves: two a file manager writes, and
+  // eleven more.
+  QVERIFY(writeFile(store + QStringLiteral("team/.DS_Store")));
+  QVERIFY(writeFile(store + QStringLiteral("team/Thumbs.db")));
+  for (int i = 0; i < 11; ++i) {
+    QVERIFY(writeFile(
+        store + QStringLiteral("team/note%1.txt").arg(i, 2, 10, QChar('0'))));
+  }
+  // Staged elsewhere: a modification and a rename. Only in the work tree:
+  // a modification that a commit leaves behind.
+  QVERIFY(writeFile(store + QStringLiteral("other.gpg"), "changed\n"));
+  QVERIFY(runGit(store, {QStringLiteral("add"), QStringLiteral("other.gpg")}));
+  QVERIFY(runGit(store, {QStringLiteral("mv"), QStringLiteral("gone.gpg"),
+                         QStringLiteral("renamed.gpg")}));
+  QVERIFY(writeFile(store + QStringLiteral("loose.gpg"), "changed\n"));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
+            false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(errorSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  const QString why = criticalSpy.first().at(1).toString();
+  for (const QString &named :
+       {QStringLiteral("?? team/.DS_Store"),
+        QStringLiteral("?? team/Thumbs.db"), QStringLiteral("and 5 more"),
+        QStringLiteral(".gitignore:\n.DS_Store\nThumbs.db")}) {
+    QVERIFY2(why.contains(named),
+             qPrintable(named + QStringLiteral(" in: ") + why));
+  }
+  // The staged lines come after the folder's thirteen, among the counted
+  // ones; neither the work-tree change nor the rename's old name is one.
+  QVERIFY2(!why.contains(QStringLiteral("loose.gpg")), qPrintable(why));
+  QVERIFY2(!why.contains(QStringLiteral("gone.gpg")), qPrintable(why));
+  QVERIFY2(!QFile::exists(log), "pass must not run");
+
+  // Recorded, the folder moves; the work-tree change elsewhere does not
+  // stop it.
+  QVERIFY(runGit(store, {QStringLiteral("add"), QStringLiteral("team"),
+                         QStringLiteral("other.gpg")}));
+  QVERIFY(runGit(store, {QStringLiteral("commit"), QStringLiteral("-q"),
+                         QStringLiteral("-m"), QStringLiteral("record")}));
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
+            false);
+  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 5000);
+  QCOMPARE(criticalSpy.count(), 1);
+#endif
+}
+
+/**
+ * @brief A folder may hold a Git repository of its own, which pass commits
+ *        in and the store's status does not look into: its changes are
+ *        asked of that repository, named from the store, and the lines
+ *        that keep a file manager's files out go into that repository's
+ *        own .gitignore.
+ */
+void tst_realpass::unrecordedChangesNameTheGitignoreOfTheirOwnRepository() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  QVERIFY(writeFile(store + QStringLiteral(".gitignore"), "team/sub/\n"));
+  QVERIFY(writeFile(store + QStringLiteral("team/a.gpg")));
+  QVERIFY(commitAll(store));
+  const QString sub = store + QStringLiteral("team/sub");
+  QVERIFY(initRepository(sub));
+  QVERIFY(writeFile(sub + QStringLiteral("/inner/x.gpg")));
+  QVERIFY(commitAll(sub));
+  QVERIFY(writeFile(sub + QStringLiteral("/inner/.directory")));
+  QVERIFY(writeFile(sub + QStringLiteral("/inner/desktop.ini")));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  pass.Move(sub + QStringLiteral("/inner"), sub + QStringLiteral("/moved"),
+            false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  const QString why = criticalSpy.first().at(1).toString();
+  for (const QString &named :
+       {QStringLiteral("?? team/sub/inner/.directory"),
+        QStringLiteral("?? team/sub/inner/desktop.ini"),
+        QStringLiteral("team/sub/.gitignore:\ndesktop.ini\n.directory")}) {
+    QVERIFY2(why.contains(named),
+             qPrintable(named + QStringLiteral(" in: ") + why));
+  }
+  QVERIFY2(!QFile::exists(log), "pass must not run");
+#endif
+}
+
+/**
+ * @brief pass saves an entry that Git ignores but cannot commit it: the
+ *        insert says so (it is not pushed, and a pull may overwrite it),
+ *        while an entry Git committed is not reported.
+ */
+void tst_realpass::insertSaysWhenGitIgnoresTheNewEntry() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  QVERIFY(writeFile(store + QStringLiteral(".gitignore"), "secret.gpg\n"));
+  QVERIFY(commitAll(store));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy insertedSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("plain"), QStringLiteral("v"), false);
+  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 1, 5000);
+  QCOMPARE(criticalSpy.count(), 0);
+  QVERIFY(QFile::exists(store + QStringLiteral("plain.gpg")));
+
+  pass.Insert(QStringLiteral("secret"), QStringLiteral("v"), false);
+  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 2, 5000);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Saved, not committed"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("!! secret.gpg")),
+           qPrintable(criticalSpy.first().at(1).toString()));
+#endif
+}
+
+/**
+ * @brief A rule that ignores a file in a folder by its place does not
+ *        follow the folder when it moves, and pass would commit and push
+ *        the file where it lands: refused, naming old and new place. Not
+ *        refused are the files pass writes itself (entries, lists), files a
+ *        rule inside the folder ignores (it goes along), and files Git also
+ *        ignores where they land.
+ */
+void tst_realpass::moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  QVERIFY(writeFile(store + QStringLiteral(".gitignore"),
+                    "team/cache.txt\nteam/old.gpg\nkept/cache.txt\n"));
+  QVERIFY(writeFile(store + QStringLiteral("team/a.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("team2/a.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("team2/.gitignore"), "*.log\n"));
+  QVERIFY(commitAll(store));
+  QVERIFY(writeFile(store + QStringLiteral("team/cache.txt")));
+  QVERIFY(writeFile(store + QStringLiteral("team/old.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("team2/debug.log")));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
+            false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(errorSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Ignored files would be committed"));
+  const QString why = criticalSpy.first().at(1).toString();
+  QVERIFY2(why.contains(QStringLiteral("team/cache.txt > moved/cache.txt")),
+           qPrintable(why));
+  QVERIFY2(!why.contains(QStringLiteral("old.gpg")), qPrintable(why));
+  QVERIFY2(!QFile::exists(log), "pass must not run");
+
+  // Ignored where it lands too: moved.
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("kept"),
+            false);
+  // The rule inside team2 goes along with it: moved.
+  pass.Move(store + QStringLiteral("team2"), store + QStringLiteral("moved2"),
+            false);
+  const auto calls = [&log] {
+    QFile f(log);
+    return f.open(QIODevice::ReadOnly | QIODevice::Text)
+               ? QString::fromUtf8(f.readAll())
+               : QString();
+  };
+  QTRY_COMPARE_WITH_TIMEOUT(calls(),
+                            QStringLiteral("mv -- team/ kept\n"
+                                           "mv -- team2/ moved2\n"),
+                            5000);
+  QCOMPARE(criticalSpy.count(), 1);
+#endif
+}
+
+/**
+ * @brief pass init commits and pushes what lies in the folder it writes the
+ *        list for: refused while Git has not recorded a file there. Once it
+ *        has, pass runs; an entry there that Git ignores is re-encrypted
+ *        but not committed, and the finished init says so. Files Git
+ *        ignores do not stop the init.
+ */
+void tst_realpass::
+    initWithGitIsRefusedOverUnrecordedChangesAndReportsIgnoredEntries() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  QVERIFY(writeFile(store + QStringLiteral(".gitignore"), "team/stale.gpg\n"));
+  QVERIFY(writeFile(store + QStringLiteral("team/a.gpg")));
+  QVERIFY(commitAll(store));
+  QVERIFY(writeFile(store + QStringLiteral("team/stale.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("team/notes.txt")));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy initSpy(&pass, &Pass::finishedInit);
+  pass.Init(QStringLiteral("team"), {});
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  const QString why = criticalSpy.first().at(1).toString();
+  QVERIFY2(why.contains(QStringLiteral("?? team/notes.txt")), qPrintable(why));
+  QVERIFY2(!why.contains(QStringLiteral("stale.gpg")), qPrintable(why));
+  QVERIFY2(!QFile::exists(log), "pass must not run");
+
+  QVERIFY(commitAll(store));
+  pass.Init(QStringLiteral("team"), {});
+  QTRY_COMPARE_WITH_TIMEOUT(initSpy.count(), 1, 5000);
+  QCOMPARE(criticalSpy.count(), 2);
+  QCOMPARE(criticalSpy.last().at(0).toString(),
+           QStringLiteral("Saved, not committed"));
+  QVERIFY2(criticalSpy.last().at(1).toString().contains(
+               QStringLiteral("!! team/stale.gpg")),
+           qPrintable(criticalSpy.last().at(1).toString()));
+  QFile f(log);
+  QVERIFY(f.open(QIODevice::ReadOnly | QIODevice::Text));
+  QCOMPARE(QString::fromUtf8(f.readAll()),
+           QStringLiteral("init --path=team\n"));
 #endif
 }
 
