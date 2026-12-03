@@ -54,9 +54,11 @@ problems to <help@qtpass.org>.
   files you change with `clang-format --style=file -i <file>...`.
 - **Static analysis:** [`.clang-tidy`](.clang-tidy) lists the clang-tidy
   checks, and the Static analysis workflow runs clang-tidy and clazy on
-  `src/` with warnings as errors. CodeQL runs on every pull request.
-- **Compiler warnings:** the build uses `-Wall -Wextra`; a pull request
-  adds no new warnings.
+  `src/` with warnings as errors. CodeQL runs on every pull request to
+  `main` or `1.8`.
+- **Compiler warnings:** with GCC and Clang the build uses `-Wall -Wextra`
+  (qmake's default `warn_on`, as the generated Makefiles show); a pull
+  request adds no new warnings.
 - **Documentation:** every class, function and member in `src/` has a
   Doxygen comment; the Documentation workflow fails on a missing one.
   Helpers in an anonymous namespace are not checked (the `Doxyfile` does
