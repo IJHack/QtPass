@@ -42,6 +42,7 @@ jobs:
             docs:
               - "Doxyfile"
               - "doxygen/**"
+              - ".github/workflows/documentation.yml"
 
   docs:
     name: Build, with code coverage
@@ -188,6 +189,20 @@ jobs:
         if: steps.need_docs.outputs.run_docs == 'true'
         run: |
           make lcov TESTARGS="--platform offscreen -o qtpass.junit.xml,junitxml"
+
+      # Both Codecov uploads below install Codecov's CLI with pip, and with it
+      # test-results-parser. "Install Qt" leaves a Python 3.15 first in PATH,
+      # which has no wheel of it yet: pip then builds it from source, fails,
+      # and the upload steps report success with nothing uploaded. As in
+      # build-and-test.yml.
+      - name: A Python with a wheel of the Codecov parser
+        if: steps.need_docs.outputs.run_docs == 'true' && !cancelled()
+        # Informational, as the uploads are: a Python that cannot be installed
+        # must not fail a job whose tests passed, nor skip the steps below.
+        continue-on-error: true
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
 
       - name: Upload coverage to Codecov
         if: steps.need_docs.outputs.run_docs == 'true' && !cancelled()
