@@ -51,17 +51,22 @@ How QtPass applies the principles of Saltzer and Schroeder:
   that more than one key holds, or a list QtPass cannot read leads to
   nothing being encrypted, not to a fallback. A link inside the store is
   neither an entry nor a folder.
-- **Complete mediation:** a signed `.gpg-id` is verified over the exact bytes
-  QtPass then encrypts to; files are read through the handle that was
-  checked (`O_NOFOLLOW`, then `fstat` on that descriptor), not by name
-  again.
+- **Complete mediation:** with the native backend, a signed `.gpg-id` is
+  verified over the exact bytes QtPass then encrypts to (with the `pass`
+  backend, `pass` reads the list again and checks only the signature);
+  files are read through the handle that was checked (`O_NOFOLLOW`, then
+  `fstat` on that descriptor), not by name again.
 - **Least privilege:** QtPass runs as the user and needs no other rights.
-  `gpg` never opens a path in the store for output; QtPass places the result
-  itself.
+  With the native backend, `gpg` never opens a path in the store for
+  output; QtPass places the result itself. The `pass` backend runs
+  `pass insert`, which writes the entry's path directly.
 - **Separation of privilege:** changing whom a signed store encrypts to needs
   both write access to the store and the signing key.
 - **Psychological acceptability:** before re-encryption would give an entry
   to someone who cannot read it now, QtPass asks, and names the entries.
+  The limits are in SECURITY.md: who can read an entry is judged by the
+  recipient IDs it carries, which a writer can forge, and with the `pass`
+  backend QtPass asks once for the whole run.
 
 ## Common weaknesses countered
 
@@ -73,26 +78,29 @@ How QtPass applies the principles of Saltzer and Schroeder:
   the store go folder by folder without following links (`openat` with
   `O_NOFOLLOW`; on Windows each folder is held open).
 - **Race conditions between check and use (CWE-367):** files are checked and
-  read through one open handle, written to a temporary file next to the
-  target and renamed into place, and compared by device and inode
-  afterwards.
+  read through one open handle; with the native backend, entries and
+  recipient lists are written to a temporary file next to the target,
+  renamed into place, and compared by device and inode afterwards.
 - **Memory safety (CWE-119, CWE-416):** the test suite runs under
   AddressSanitizer and UndefinedBehaviorSanitizer in CI, and the parsers for
   entries, `.gpg-id` files, gpg's colon output and TOTP data are fuzzed.
 - **Resource exhaustion (CWE-400):** files are read only up to a size limit,
   the output of other programs is capped, and a command that does not finish
   can be stopped.
-- **Untrusted search path and Git hooks (CWE-426, CWE-427):** Git is kept
-  from repositories above the store and, on Unix, from a `.git` that neither
-  the user owns nor `safe.directory` trusts.
+- **Untrusted search path (CWE-426, CWE-427):** Git is kept from
+  repositories above the store and, on Unix, from a `.git` that neither the
+  user owns nor `safe.directory` trusts. This does not make Git hooks safe:
+  Git runs the hooks of a `.git` the user owns with the user's rights, so a
+  store's `.git` received from elsewhere is to be treated as a script, as
+  SECURITY.md warns.
 - **Deceptive text (CWE-451):** control characters and bidirectional
   overrides in displayed text are replaced.
 
 ## How this is checked
 
 - **Tests:** the Qt Test suites in `tests/auto/` run on Linux, macOS and
-  Windows for every pull request that changes code, including tests for the
-  refusals listed in SECURITY.md.
+  Windows for every pull request to `main` or `1.8` that changes code,
+  including tests for the refusals listed in SECURITY.md.
 - **Sanitizers:** one CI job builds and tests with ASan and UBSan; a finding
   fails it.
 - **Fuzzing:** `tests/fuzz/` has libFuzzer targets for the parsers above,
