@@ -992,7 +992,7 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imesimamishwa</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1062,7 +1062,7 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ni kiungo ishara, kwa hivyo funguo haikuhifadhiwa hapo. Chagua jina lingine.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1336,7 +1336,7 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo ya kusaini %1 inashikiliwa na funguo zaidi ya moja: %2. gpg inaweza kuthibitisha sahihi kwa yoyote kati yake, kwa hivyo hakuna orodha ya wapokeaji iliyosainiwa inayokubaliwa. Funguo inayoshikilia funguo ya kusaini ya mtu mwingine kama funguo ndogo ilitengenezwa kufanya hivyo kwa makusudi: ichunguze, na uifute kama hukuitarajia.</translation>
     </message>
 </context>
 <context>
@@ -1643,7 +1643,7 @@ Hutaweza kubadilisha orodha ya watumiaji!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inasimba fiche tena %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1671,7 +1671,7 @@ Hutaweza kubadilisha orodha ya watumiaji!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull ilisimama kabla hifadhi haijasasishwa sawa na remote yake, na huenda imeacha ndani yake faili za commit zilizovutwa. Kagua hifadhi kwa git kabla ya kusimba fiche tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1752,75 +1752,75 @@ Hutaweza kubadilisha orodha ya watumiaji!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">yeyote kwenye orodha: wapokeaji wa ingizo hawawezi kujulikana</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si faili ya kawaida, kwa hivyo wapokeaji hawakubadilishwa. Iondoe njiani, kisha hifadhi wapokeaji tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mabaki ya usimbaji fiche tena wa awali</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Kitu %n kilichobaki kutoka usimbaji fiche tena wa awali kinahitaji kuangaliwa kabla uendeshaji haujaanza:</numerusform>
+            <numerusform>Vitu %n vilivyobaki kutoka usimbaji fiche tena wa awali vinahitaji kuangaliwa kabla uendeshaji haujaanza:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si faili ya kawaida tena, au ni kubwa mno, na haikusimbwa fiche tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si faili ya kawaida tena, au iko nyuma ya kiungo, na haikusimbwa fiche tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mpokeaji ambaye gpg haimtaji</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 haikusimbwa fiche tena: ingesomeka na %2, na haiwezi kusomwa ili kuuliza kuhusu hilo (ni kubwa mno, au si faili ya kawaida).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">wapokeaji wake hawawezi kujulikana (vitambulisho vya funguo vilivyofichwa); ingesomeka na %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ingesomeka na %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">huenda bado inasomeka na mtu aliyeondolewa kwenye orodha</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bado inasomeka na %1, aliyeondolewa</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haisukumi: ingizo lililoachwa kama lilivyo bado linasomeka na mpokeaji aliyeondolewa</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hakuna cha kusimba fiche tena: maingizo hayo hayakutajwa na uendeshaji wa mwisho</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1867,12 +1867,12 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uhamishaji haukuanzishwa</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bado inahamishwa au kusimbwa fiche tena. Ihamishe tena hilo likishakamilika.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2035,32 +2035,32 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ubao wa kunakili</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Maandishi haya yana funguo ya faragha. QtPass huleta funguo za umma pekee, kwa hivyo hakuna kilicholetwa. Leta funguo ya umma: gpg --armor --export huiandika.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg haikupata funguo yoyote katika maandishi haya, kwa hivyo hakuna kilicholetwa.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Maandishi haya yana funguo %n. QtPass huleta funguo moja kwa wakati na kuitaja, ili uweze kukagua alama yake ya vidole: hakuna kilicholetwa. Leta kila funguo peke yake.</numerusform>
+            <numerusform>Maandishi haya yana funguo %n. QtPass huleta funguo moja kwa wakati na kuitaja, ili uweze kukagua alama yake ya vidole: hakuna kilicholetwa. Leta kila funguo peke yake.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg haikumaliza kuleta ndani ya sekunde %n na ilisimamishwa. Sehemu ya funguo huenda tayari iko kwenye pete yako ya funguo: ikague kwa gpg --list-keys kabla ya kuitumia.</numerusform>
+            <numerusform>gpg haikumaliza kuleta ndani ya sekunde %n na ilisimamishwa. Sehemu ya funguo huenda tayari iko kwenye pete yako ya funguo: ikague kwa gpg --list-keys kabla ya kuitumia.</numerusform>
         </translation>
     </message>
     <message>
@@ -2078,7 +2078,7 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 haijapangwa kama funguo ya ASCII-armored: ina mstari wenye herufi zaidi ya %2 au mistari zaidi ya %3.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2122,7 +2122,8 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG iliripoti tatizo wakati wa kuorodhesha funguo za siri:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2207,7 +2208,7 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jina au nenosiri lina nusu ya herufi, kama emoji iliyovunjika. Liandike tena.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2773,75 +2774,77 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">usimbuaji</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">amri</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Simamisha %1, ambayo bado inaendelea</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Simamisha</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Simamisha uendeshaji wa gpg, git au pass ambao bado unaendelea</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Simamisha %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 haijamaliza. Kuisimamisha kunaweza kuacha mabadiliko yake nusu: baadhi ya maingizo yamesimbwa fiche tena na mengine hayajasimbwa, au hatua ya Git imekatizwa, na baada ya hapo Git inaweza kukataa kuendesha hadi .git/index.lock iondolewe.
+
+Isimamishe hata hivyo?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imesimamishwa kabla ya kumaliza; hifadhi inaweza kuwa imebadilika kwa sehemu.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imesimamishwa.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mipangilio haikufunguliwa</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Amri ya gpg, Git au pass bado inaendelea au inasubiri. Fungua mipangilio tena itakapokamilika. Isipokamilika, jibu au ghairi ombi la PIN au nenosiri inalosubiri, au anzisha upya QtPass. Kuanzisha upya husahau folda zipi bado zinahitaji kusimbwa fiche tena: simba fiche tena kila folda ambayo usimbaji wake fiche tena haukukamilika, au uliyohamishia maingizo, kabla chochote hakijasukumwa.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">imefichwa</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Siri ya nenosiri la mara moja: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nenosiri: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2909,7 +2912,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 haimo tena kwenye orodha.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -2949,20 +2952,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Simba fiche tena haya pia?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Ingizo %n hapa lingesomeka na watu walio kwenye orodha ya folda hii ambao hawawezi kulisoma sasa, na ambao hukuwaongeza sasa hivi, kwa hivyo liliachwa kama lilivyo. Mtu anayeweza kusoma folda hii huenda amelinakili kutoka folda asiyoweza kuisoma.</numerusform>
+            <numerusform>Maingizo %n hapa yangesomeka na watu walio kwenye orodha ya folda hii ambao hawawezi kuyasoma sasa, na ambao hukuwaongeza sasa hivi, kwa hivyo yaliachwa kama yalivyo. Mtu anayeweza kusoma folda hii huenda ameyanakili kutoka folda asiyoweza kuisoma.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yasimbe fiche tena kwa wapokeaji wa folda hii? Usipofanya hivyo, yatabaki yakisomeka tu na wale ambao yamesimbwa fiche kwao sasa.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -2981,7 +2984,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo yako haiwezi kuhamishwa peke yake:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3185,27 +3190,27 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo ya mpokeaji inashikiliwa mara mbili</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haiwezi kukagua funguo za wapokeaji</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg haikuweza kuorodhesha pete ya funguo, kwa hivyo QtPass haiwezi kujua kama kila kitambulisho cha funguo na alama ya kidole kwenye orodha ya wapokeaji kinataja funguo moja. Hakuna kilichosimbwa fiche.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 inashikiliwa na funguo zaidi ya moja: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg inaweza kusimba fiche kwa yoyote kati yake, kwa hivyo hakuna kinachosimbwa fiche kwa orodha hii. Funguo inayoshikilia funguo ya mtu mwingine kama funguo ndogo ilitengenezwa kufanya hivyo kwa makusudi: ichunguze, na uifute kama hukuitarajia.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3265,31 +3270,31 @@ Endelea?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick au revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3310,7 +3315,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orodha ya wapokeaji ya folda hii ilibadilika baada ya kidirisha cha watumiaji kuisoma, kwa mfano kupitia sasisho kutoka Git. Hakuna kilichoandikwa. Fungua kidirisha tena ili kuona orodha mpya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3321,7 +3326,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Operesheni nyingine bado inaendelea. Subiri hadi ikamilike, kisha hifadhi wapokeaji tena.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3347,7 +3352,7 @@ Endelea?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass inasoma %1 tofauti na kidirisha hiki (%2), kwa hivyo inaweza kusimba fiche kwa wapokeaji wasioonyeshwa hapa. QtPass haitasimba fiche nayo kupitia pass: kagua wapokeaji, kisha OK inaandika orodha upya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3367,44 +3372,44 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">inaanza na alama ya mpangilio wa baiti</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ina baiti ya NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ina miisho ya mstari ya Windows (carriage return)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">si UTF-8 halali</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mstari %1 una nafasi tupu zisizo nafasi wala vichupo</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mstari %1 unaanza na kistari</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mstari wake wa mwisho hauna mwisho wa mstari</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git pull haikukamilika ndani ya sekunde %n; inahariri ingizo jinsi lilivyo hapa.</numerusform>
+            <numerusform>Git pull haikukamilika ndani ya sekunde %n; inahariri ingizo jinsi lilivyo hapa.</numerusform>
         </translation>
     </message>
     <message>
@@ -3521,19 +3526,23 @@ Endelea?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 haijawahi kuhifadhiwa kutoka kifaa hiki, na folda yake inachukua wapokeaji wake kutoka folda iliyo juu yake. Kuhifadhi kunaisimba fiche kwa: %2.
+
+Ikiwa hukutarajia folda hii hapa, huenda imebadilishwa jina au kuhamishwa, na orodha yake yenyewe ya wapokeaji kuondolewa. Hifadhi hata hivyo?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kuhifadhi kunasimba fiche tena %1 kwa wapokeaji wa folda yake, na hao sasa wanajumuisha mtu ambaye hawezi kuisoma: %2.
+
+Ikiwa hukubadilisha nani anaweza kusoma folda hii, huenda orodha yake ya wapokeaji imebadilishwa au folda imehamishwa. Hifadhi hata hivyo?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lipe ingizo hili wasomaji wapya?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3594,7 +3603,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Njia ya folda imefupishwa hapo juu; shikilia kielekezi juu yake ili uisome yote kabla ya kuhifadhi.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3610,8 +3619,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Ingizo hili lina mstari wa herufi %n, mrefu mno kuhariri hapa.</numerusform>
+            <numerusform>Ingizo hili lina mstari wa herufi %n, mrefu mno kuhariri hapa.</numerusform>
         </translation>
     </message>
     <message>
@@ -3656,7 +3665,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yape maingizo haya wasomaji wapya?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3665,7 +3674,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass husimba fiche tena kila ingizo hapa, na haya yangesomeka na mtu aliye kwenye orodha yao ya wapokeaji ambaye hawezi kuyasoma sasa:
+
+%1
+
+Ingizo lililonakiliwa kutoka folda nyingine linaweza kuishia hapa kwa njia hii. Endelea hata hivyo?</translation>
     </message>
 </context>
 <context>
@@ -3700,7 +3713,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo ya siri ya funguo ya kusaini %1 haipatikani, kwa hivyo hakuna orodha ya wapokeaji iliyoandikwa.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3723,12 +3736,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ni hazina ya Git ndani ya hifadhi. Iondoe nje ya hifadhi, kisha jaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si faili ya kawaida, na Git inaweza kuisubiri milele. Iondoe au uifanye faili ya kawaida, kisha jaribu tena.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3748,7 +3761,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 haikukamilika ndani ya dakika %2 katika %3, na ilisimamishwa.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4016,56 +4029,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orodha ya wapokeaji ni kiungo</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ni kiungo. pass ingesimba fiche kwa wapokeaji walio katika faili kinachoelekeza, wakati QtPass inaonyesha orodha ya folda iliyo juu yake, kwa hivyo hakuna kilichosimbwa fiche. Badilisha kiungo kwa nakala ya orodha, au kiondoe.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orodha ya wapokeaji haiwezi kusomwa</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si faili ya kawaida ya hadi %2, kwa hivyo QtPass haiwezi kuonyesha pass ingesimba fiche kwa nani. Hakuna kilichosimbwa fiche. Kagua wapokeaji katika Watumiaji kwa folda hiyo na ubonyeze OK ili kuandika orodha upya.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orodha ya wapokeaji inasomeka tofauti</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass inasoma %1 tofauti na kidirisha cha Watumiaji (%2), kwa hivyo inaweza kusimba fiche kwa wapokeaji ambao kidirisha hakiwaonyeshi. Hakuna kilichosimbwa fiche. Kagua wapokeaji katika Watumiaji kwa folda hiyo na ubonyeze OK ili kuandika orodha upya.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Si faili ya nenosiri</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imepewa jina kama nenosiri lakini si faili ya kawaida (kwa mfano bomba lenye jina). pass ingeisubiri milele, kwa hivyo hakuna kilichobadilishwa. Iondoe, kisha jaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jina lina kivunja mstari</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; lina kivunja mstari. pass ingesoma orodha ya wapokeaji ya folda nyingine kwa ajili yake, kwa hivyo hakuna kilichobadilishwa. Lihamishe au libadilishe jina kwanza.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4077,8 +4090,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>na %n zaidi</numerusform>
+            <numerusform>na %n zaidi</numerusform>
         </translation>
     </message>
     <message>
@@ -4088,19 +4101,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Folda ina mabadiliko ambayo Git haijarekodi, na pass ingeyafanyia commit na kuyasukuma pamoja na hili:
+
+%1
+
+Yafanyie commit, yaondoe au yapuuze kwa Git kwanza, kisha jaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mfumo huandika %1 wenyewe, katika folda zinazofunguliwa na kidhibiti faili (Finder kwenye macOS, Explorer kwenye Windows, Dolphin kwenye KDE). Git huziacha faili hizo katika kila folda mara kila .gitignore katika hifadhi iliyo hapa chini inapokuwa na mistari yake, ikiwa imefanyiwa commit:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mabadiliko ambayo Git haijarekodi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4112,23 +4131,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Badiliko liko kwenye hifadhi, lakini Git haikulirekodi, kwa hivyo halijasukumwa, na pull inaweza kulifuta kwa kuandika juu yake (&quot;!!&quot; inaonyesha faili ambayo Git inaipuuza):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ina jina ambalo QtPass haiwezi kusoma, kwa hivyo haiwezi kujua kama kunakili folda kungenakili kitu kutoka nje ya hifadhi. Hakuna kilichonakiliwa.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ni kiungo ishara au junction. Kunakili folda inayokishikilia kungeweza, kwenye baadhi ya mifumo, kunakili kile kinachoelekeza kwenye hifadhi. Hakuna kilichonakiliwa; ondoa kiungo kwanza.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haijanakiliwa</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4137,12 +4158,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git inapuuza faili hizi tu pale zilipo sasa, na pass ingezifanyia commit na kuzisukuma pale zinapofikia:
+
+%1
+
+Zihamishe nje ya folda, au ifanye Git izipuuze huko pia, kisha jaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Faili zilizopuuzwa zingefanyiwa commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4182,12 +4207,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 tayari ipo, na pass ingeibadilisha. Hakuna kilichobadilishwa; badilisha jina la mojawapo kwanza.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haijahamishwa</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4440,32 +4465,32 @@ Maingizo ya [SI SAHIHI] na [IMEISHA MUDA] hayawezi kusimbwa fiche kwayo; maingiz
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inalingana na funguo zaidi ya moja; imehifadhiwa kama ilivyoandikwa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo hazikuweza kukaguliwa; zimehifadhiwa kama zilivyoandikwa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Inashikiliwa na funguo zaidi ya moja; imehifadhiwa kama ilivyoandikwa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haijakaguliwa; imehifadhiwa kama ilivyoandikwa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Funguo haikupatikana kwenye pete ya funguo, au haitumiki</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haikutafutwa kwenye pete ya funguo</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4480,7 +4505,7 @@ Maingizo ya [SI SAHIHI] na [IMEISHA MUDA] hayawezi kusimbwa fiche kwayo; maingiz
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Orodha ya wapokeaji ya folda hii ilibadilika wakati kidirisha hiki kilikuwa wazi, kwa mfano kupitia sasisho kutoka Git. OK ingeandika orodha ya zamani tena. Funga kidirisha hiki na ukifungue tena ili kuona orodha mpya.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

@@ -1040,7 +1040,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 a fost oprit</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 este o legătură simbolică, deci cheia nu a fost salvată acolo. Alegeți alt nume.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1385,7 +1385,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheia de semnare %1 corespunde mai multor chei: %2. gpg poate judeca o semnătură după oricare dintre ele, deci nu se acceptă nicio listă de destinatari semnată. O cheie care conține ca subcheie cheia de semnare a altcuiva a fost făcută intenționat așa: examinați-o și ștergeți-o dacă nu vă așteptați la ea.</translation>
     </message>
 </context>
 <context>
@@ -1579,7 +1579,7 @@ Nu veți putea decripta nicio parolă nou adăugată!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu este un fișier obișnuit, deci destinatarii nu au fost schimbați. Mutați-l din cale, apoi salvați din nou destinatarii.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1697,7 +1697,7 @@ Nu veți putea decripta nicio parolă nou adăugată!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Se recriptează %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1725,7 +1725,7 @@ Nu veți putea decripta nicio parolă nou adăugată!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull-ul s-a oprit înainte ca depozitul să fie la zi cu depozitul său la distanță și poate să fi lăsat în el fișiere din commit-urile aduse. Verificați depozitul cu git înainte de recriptare.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1809,71 +1809,71 @@ Nu veți putea decripta nicio parolă nou adăugată!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">oricine de pe listă: nu se poate spune cine sunt destinatarii intrării</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rămășițe ale unei recriptări anterioare</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n rămășiță a unei recriptări anterioare trebuie verificată înainte ca rularea să poată începe:</numerusform>
+            <numerusform>%n rămășițe ale unei recriptări anterioare trebuie verificate înainte ca rularea să poată începe:</numerusform>
+            <numerusform>%n de rămășițe ale unei recriptări anterioare trebuie verificate înainte ca rularea să poată începe:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu mai este un fișier obișnuit, sau este prea mare, și nu a fost recriptat.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu mai este un fișier obișnuit, sau se află în spatele unei legături, și nu a fost recriptat.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">un destinatar pe care gpg nu îl identifică</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu a fost recriptat: ar deveni lizibil pentru %2 și nu poate fi citit pentru a vă întreba (prea mare sau nu este un fișier obișnuit).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nu se poate spune cine sunt destinatarii săi (ID-uri de chei ascunse); ar deveni lizibilă pentru %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ar deveni lizibilă pentru %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">poate fi încă lizibilă pentru cineva scos de pe listă</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">încă lizibilă pentru %1, care nu mai este pe listă</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nu se face push: o intrare lăsată neschimbată este încă lizibilă pentru un destinatar eliminat</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nimic de recriptat: acele intrări nu au fost indicate de ultima rulare</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1920,12 +1920,12 @@ Recriptarea nu s-a încheiat, așa că unele sau toate intrările sunt încă cr
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mutarea nu a început</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 este încă în curs de mutare sau recriptare. Mutați-l din nou după ce s-a terminat.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2089,34 +2089,34 @@ Recriptarea nu s-a încheiat, așa că unele sau toate intrările sunt încă cr
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Clipboardul</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Acest text conține o cheie privată. QtPass importă doar chei publice, deci nu s-a importat nimic. Importați cheia publică: gpg --armor --export o scrie.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg nu a găsit nicio cheie în acest text, deci nu s-a importat nimic.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Acest text conține %n cheie. QtPass importă câte o cheie și îi afișează numele, ca să îi puteți verifica amprenta: nu s-a importat nimic. Importați fiecare cheie separat.</numerusform>
+            <numerusform>Acest text conține %n chei. QtPass importă câte o cheie și îi afișează numele, ca să îi puteți verifica amprenta: nu s-a importat nimic. Importați fiecare cheie separat.</numerusform>
+            <numerusform>Acest text conține %n de chei. QtPass importă câte o cheie și îi afișează numele, ca să îi puteți verifica amprenta: nu s-a importat nimic. Importați fiecare cheie separat.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg nu a terminat importul în %n secundă și a fost oprit. O parte din cheie poate fi deja în brelocul dvs.: verificați cu gpg --list-keys înainte de a o folosi.</numerusform>
+            <numerusform>gpg nu a terminat importul în %n secunde și a fost oprit. O parte din cheie poate fi deja în brelocul dvs.: verificați cu gpg --list-keys înainte de a o folosi.</numerusform>
+            <numerusform>gpg nu a terminat importul în %n de secunde și a fost oprit. O parte din cheie poate fi deja în brelocul dvs.: verificați cu gpg --list-keys înainte de a o folosi.</numerusform>
         </translation>
     </message>
     <message>
@@ -2134,7 +2134,7 @@ Recriptarea nu s-a încheiat, așa că unele sau toate intrările sunt încă cr
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu are forma unei chei ASCII-armored: are un rând de peste %2 caractere sau peste %3 rânduri.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2178,7 +2178,8 @@ Recriptarea nu s-a încheiat, așa că unele sau toate intrările sunt încă cr
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG a raportat o problemă la listarea cheilor secrete:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2295,7 +2296,7 @@ data-expirării: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Numele sau parola conține o jumătate de caracter, de exemplu un emoji deteriorat. Tastați-l din nou.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -3010,75 +3011,77 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">o decriptare</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">o comandă</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opriți %1, care încă rulează</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oprește</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opriți rularea gpg, git sau pass care este încă în desfășurare</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Opriți %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu s-a terminat. Oprirea poate lăsa modificarea făcută pe jumătate: unele intrări recriptate și altele nu, sau un pas Git întrerupt, după care Git poate refuza să ruleze până când .git/index.lock este eliminat.
+
+Opriți oricum?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ați oprit %1 înainte de final; depozitul poate fi modificat parțial.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ați oprit %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Setările nu au fost deschise</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O comandă gpg, Git sau pass încă rulează sau așteaptă. Deschideți din nou setările după ce s-a terminat. Dacă nu se termină, răspundeți la cererea de PIN sau parolă pe care o așteaptă sau anulați-o, ori reporniți QtPass. O repornire uită ce foldere mai trebuie recriptate: recriptați orice folder a cărui recriptare nu s-a terminat sau în care ați mutat intrări, înainte să se facă push la ceva.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ascuns</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Secretul parolei de unică folosință: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parolă: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3143,7 +3146,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu mai este în listă.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3214,21 +3217,21 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le recriptați și pe acestea?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n intrare de aici ar deveni lizibilă pentru persoane de pe lista acestui folder care acum nu o pot citi și pe care nu tocmai le-ați adăugat, deci a fost lăsată neschimbată. Cineva care poate citi acest folder poate să o fi copiat dintr-un folder pe care nu îl poate citi.</numerusform>
+            <numerusform>%n intrări de aici ar deveni lizibile pentru persoane de pe lista acestui folder care acum nu le pot citi și pe care nu tocmai le-ați adăugat, deci au fost lăsate neschimbate. Cineva care poate citi acest folder poate să le fi copiat dintr-un folder pe care nu îl poate citi.</numerusform>
+            <numerusform>%n de intrări de aici ar deveni lizibile pentru persoane de pe lista acestui folder care acum nu le pot citi și pe care nu tocmai le-ați adăugat, deci au fost lăsate neschimbate. Cineva care poate citi acest folder poate să le fi copiat dintr-un folder pe care nu îl poate citi.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le recriptați pentru destinatarii acestui folder? Dacă nu, rămân lizibile doar pentru cei pentru care sunt criptate acum.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3247,7 +3250,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheia dvs. nu poate fi exportată singură:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3429,27 +3434,27 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O cheie de destinatar corespunde mai multor chei</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheile destinatarilor nu pot fi verificate</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg nu a putut lista brelocul, deci QtPass nu poate stabili dacă fiecare ID de cheie și fiecare amprentă din lista de destinatari desemnează o singură cheie. Nu s-a criptat nimic.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 corespunde mai multor chei: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg poate cripta pentru oricare dintre ele, deci nu se criptează nimic pentru această listă. O cheie care conține ca subcheie cheia altcuiva a fost făcută intenționat așa: examinați-o și ștergeți-o dacă nu vă așteptați la ea.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3509,31 +3514,31 @@ Continuați?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick sau revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3554,7 +3559,7 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lista de destinatari a acestui folder s-a schimbat după ce dialogul utilizatori a citit-o, de exemplu printr-o actualizare din Git. Nu s-a scris nimic. Deschideți din nou dialogul pentru a vedea lista nouă.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3565,7 +3570,7 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O altă operațiune încă rulează. Așteptați să se termine, apoi salvați din nou destinatarii.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3591,7 +3596,7 @@ Continuați?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass citește %1 diferit față de acest dialog (%2), deci ar putea cripta pentru destinatari care nu sunt afișați aici. QtPass nu va cripta cu ea prin pass: verificați destinatarii, apoi OK scrie lista din nou.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3611,45 +3616,45 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">începe cu un marcaj de ordine a octeților</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">conține un octet NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">are sfârșituri de rând Windows (un retur de car)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nu este UTF-8 valid</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rândul %1 conține spații albe altele decât spații și taburi</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rândul %1 începe cu o liniuță</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ultimul său rând nu are sfârșit de rând</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git pull nu s-a terminat în %n secundă; intrarea se editează așa cum este aici.</numerusform>
+            <numerusform>Git pull nu s-a terminat în %n secunde; intrarea se editează așa cum este aici.</numerusform>
+            <numerusform>Git pull nu s-a terminat în %n de secunde; intrarea se editează așa cum este aici.</numerusform>
         </translation>
     </message>
     <message>
@@ -3766,19 +3771,23 @@ Continuați?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu a mai fost salvat de pe acest dispozitiv și folderul său își ia destinatarii de la un folder de deasupra. Salvarea îl criptează pentru: %2.
+
+Dacă nu vă așteptați la acest folder aici, poate a fost redenumit sau mutat, iar propria sa listă de destinatari eliminată. Salvați oricum?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salvarea recriptează %1 pentru destinatarii folderului său, iar aceștia includ acum pe cineva care nu o poate citi: %2.
+
+Dacă nu ați schimbat cine poate citi acest folder, lista sa de destinatari poate să fi fost modificată ori folderul mutat. Salvați oricum?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Îi dați acestei intrări cititori noi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3839,7 +3848,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Calea folderului este scurtată mai sus; țineți cursorul deasupra ei pentru a o citi întreagă înainte de a salva.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3855,9 +3864,9 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Această intrare are un rând de %n caracter, prea lung pentru a fi editat aici.</numerusform>
+            <numerusform>Această intrare are un rând de %n caractere, prea lung pentru a fi editat aici.</numerusform>
+            <numerusform>Această intrare are un rând de %n de caractere, prea lung pentru a fi editat aici.</numerusform>
         </translation>
     </message>
     <message>
@@ -3904,7 +3913,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le dați acestor intrări cititori noi?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3913,7 +3922,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass recriptează fiecare intrare de aici, iar acestea ar deveni lizibile pentru cineva de pe lista lor de destinatari care acum nu le poate citi:
+
+%1
+
+O intrare copiată din alt folder poate ajunge aici în acest fel. Continuați oricum?</translation>
     </message>
 </context>
 <context>
@@ -3948,7 +3961,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheia secretă a cheii de semnare %1 nu este disponibilă, deci nu s-a scris nicio listă de destinatari.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3972,12 +3985,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 este un depozit Git în interiorul depozitului de parole. Mutați-l în afara depozitului de parole, apoi încercați din nou.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu este un fișier obișnuit și Git ar putea aștepta după el la nesfârșit. Eliminați-l sau faceți-l un fișier obișnuit, apoi încercați din nou.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3997,7 +4010,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 nu s-a terminat în %2 minute în %3 și a fost oprit.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4265,56 +4278,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lista de destinatari este o legătură</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 este o legătură. pass ar cripta pentru destinatarii din fișierul spre care indică, în timp ce QtPass arată lista unui folder de deasupra, deci nu s-a criptat nimic. Înlocuiți legătura cu o copie a listei sau eliminați-o.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lista de destinatari nu poate fi citită</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nu este un fișier obișnuit de cel mult %2, deci QtPass nu poate arăta pentru cine ar cripta pass. Nu s-a criptat nimic. Verificați destinatarii pentru acel folder în Utilizatori și apăsați OK pentru a scrie lista din nou.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lista de destinatari este citită diferit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass citește %1 diferit față de dialogul Utilizatori (%2), deci ar putea cripta pentru destinatari pe care dialogul nu îi arată. Nu s-a criptat nimic. Verificați destinatarii pentru acel folder în Utilizatori și apăsați OK pentru a scrie lista din nou.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nu este un fișier de parolă</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 are nume de parolă, dar nu este un fișier obișnuit (de exemplu un pipe cu nume). pass ar aștepta după el la nesfârșit, deci nu s-a schimbat nimic. Eliminați-l, apoi încercați din nou.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Numele conține un salt de rând</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">„%1” conține un salt de rând. pass ar citi pentru el lista de destinatari a altui folder, deci nu s-a schimbat nimic. Mai întâi mutați-l sau redenumiți-l.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4326,9 +4339,9 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>și încă %n</numerusform>
+            <numerusform>și încă %n</numerusform>
+            <numerusform>și încă %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4338,19 +4351,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Folderul conține modificări pe care Git nu le-a înregistrat, iar pass le-ar face commit și push împreună cu aceasta:
+
+%1
+
+Faceți-le commit, eliminați-le sau ignorați-le mai întâi cu Git, apoi încercați din nou.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sistemul scrie singur %1, în folderele pe care le deschide un manager de fișiere (Finder pe macOS, Explorer pe Windows, Dolphin pe KDE). Git lasă în pace astfel de fișiere în fiecare folder odată ce fiecare .gitignore din depozit conține rândurile de mai jos, cu commit:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modificări pe care Git nu le-a înregistrat</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4362,23 +4381,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modificarea este în depozit, dar Git nu a înregistrat-o, deci nu se face push pentru ea, iar un pull o poate suprascrie („!!” marchează un fișier pe care Git îl ignoră):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 conține un nume pe care QtPass nu îl poate citi, deci nu poate stabili dacă copierea folderului ar copia ceva din afara depozitului. Nu s-a copiat nimic.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 este o legătură simbolică sau o joncțiune. Copierea folderului care o conține ar copia, pe unele sisteme, ținta ei în depozit. Nu s-a copiat nimic; eliminați mai întâi legătura.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Necopiat</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4387,12 +4408,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git ignoră aceste fișiere doar acolo unde sunt acum, iar pass le-ar face commit și push acolo unde ajung:
+
+%1
+
+Mutați-le din folder sau faceți ca Git să le ignore și acolo, apoi încercați din nou.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">S-ar face commit la fișiere ignorate</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4432,12 +4457,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 există deja și pass l-ar înlocui. Nu s-a schimbat nimic; redenumiți mai întâi unul dintre ele.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nemutat</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4729,32 +4754,32 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Corespunde mai multor chei; păstrat așa cum a fost scris</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheile nu au putut fi verificate; păstrat așa cum a fost scris</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Corespunde mai multor chei; păstrat așa cum a fost scris</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neverificat; păstrat așa cum a fost scris</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cheia nu a fost găsită în breloc sau nu poate fi folosită</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nu a fost căutat în breloc</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4769,7 +4794,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lista de destinatari a acestui folder s-a schimbat cât timp acest dialog a fost deschis, de exemplu printr-o actualizare din Git. OK ar fi scris înapoi lista veche. Închideți acest dialog și deschideți-l din nou pentru a vedea lista nouă.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

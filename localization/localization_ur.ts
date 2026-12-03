@@ -996,7 +996,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 روک دیا گیا</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1066,7 +1066,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ایک علامتی لنک ہے، اس لیے کلید وہاں محفوظ نہیں کی گئی۔ کوئی اور نام منتخب کریں۔</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1340,7 +1340,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">دستخطی کلید %1 ایک سے زیادہ کلیدوں میں موجود ہے: %2۔ gpg ان میں سے کسی سے بھی دستخط کو پرکھ سکتا ہے، اس لیے کوئی دستخط شدہ وصول کنندگان کی فہرست قبول نہیں کی جاتی۔ جو کلید کسی اور کی دستخطی کلید کو ذیلی کلید کے طور پر رکھتی ہے وہ جان بوجھ کر ایسی بنائی گئی ہے: اسے دیکھیں، اور اگر آپ کو اس کی توقع نہیں تھی تو اسے حذف کریں۔</translation>
     </message>
 </context>
 <context>
@@ -1647,7 +1647,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کو دوبارہ خفیہ کیا جا رہا ہے</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1675,7 +1675,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پل اس سے پہلے رک گیا کہ اسٹور اپنے ریموٹ کے ساتھ تازہ ہو جاتا، اور ہو سکتا ہے کھینچے گئے کمٹس کی فائلیں اس میں چھوڑ گیا ہو۔ دوبارہ خفیہ کرنے سے پہلے git سے اسٹور کی جانچ کریں۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1756,75 +1756,75 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">فہرست میں کوئی بھی: اندراج کے وصول کنندگان نہیں بتائے جا سکتے</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 عام فائل نہیں ہے، اس لیے وصول کنندگان تبدیل نہیں کیے گئے۔ اسے راستے سے ہٹا دیں، پھر وصول کنندگان کو دوبارہ محفوظ کریں۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پچھلی دوبارہ خفیہ کاری کی باقیات</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>پچھلی دوبارہ خفیہ کاری کی %n باقیات کو عمل شروع ہونے سے پہلے دیکھنے کی ضرورت ہے:</numerusform>
+            <numerusform>پچھلی دوبارہ خفیہ کاری کی %n باقیات کو عمل شروع ہونے سے پہلے دیکھنے کی ضرورت ہے:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 اب عام فائل نہیں ہے، یا بہت بڑی ہے، اور دوبارہ خفیہ نہیں کی گئی۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 اب عام فائل نہیں ہے، یا کسی لنک کے پیچھے ہے، اور دوبارہ خفیہ نہیں کی گئی۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایسا وصول کنندہ جس کا نام gpg نہیں بتاتا</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 دوبارہ خفیہ نہیں کیا گیا: یہ %2 کے لیے قابل مطالعہ ہو جاتا، اور اس کے بارے میں پوچھنے کے لیے اسے پڑھا نہیں جا سکتا (بہت بڑا، یا عام فائل نہیں)۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس کے وصول کنندگان نہیں بتائے جا سکتے (پوشیدہ کلید آئی ڈیز)؛ یہ %1 کے لیے قابل مطالعہ ہو جاتا</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کے لیے قابل مطالعہ ہو جاتا</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ہو سکتا ہے فہرست سے نکالا گیا کوئی شخص اب بھی اسے پڑھ سکے</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اب بھی %1 کے لیے قابل مطالعہ، جسے ہٹا دیا گیا تھا</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ریموٹ پر نہیں بھیجا جا رہا: جیسا تھا ویسا چھوڑا گیا ایک اندراج اب بھی ہٹائے گئے وصول کنندہ کے لیے قابل مطالعہ ہے</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">دوبارہ خفیہ کرنے کو کچھ نہیں: پچھلے عمل نے ان اندراجات کا نام نہیں لیا تھا</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1871,12 +1871,12 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">منتقلی شروع نہیں ہوئی</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ابھی منتقل یا دوبارہ خفیہ ہو رہا ہے۔ یہ مکمل ہونے کے بعد اسے دوبارہ منتقل کریں۔</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2039,32 +2039,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کلپ بورڈ</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس متن میں نجی کلید ہے۔ QtPass صرف عوامی کلیدیں درآمد کرتا ہے، اس لیے کچھ درآمد نہیں کیا گیا۔ عوامی کلید درآمد کریں: gpg --armor --export اسے لکھتا ہے۔</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg کو اس متن میں کوئی کلید نہیں ملی، اس لیے کچھ درآمد نہیں کیا گیا۔</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>اس متن میں %n کلید ہے۔ QtPass ایک وقت میں ایک کلید درآمد کرتا ہے اور اس کا نام دکھاتا ہے، تاکہ آپ اس کا فنگر پرنٹ چیک کر سکیں: کچھ درآمد نہیں کیا گیا۔ ہر کلید الگ سے درآمد کریں۔</numerusform>
+            <numerusform>اس متن میں %n کلیدیں ہیں۔ QtPass ایک وقت میں ایک کلید درآمد کرتا ہے اور اس کا نام دکھاتا ہے، تاکہ آپ اس کا فنگر پرنٹ چیک کر سکیں: کچھ درآمد نہیں کیا گیا۔ ہر کلید الگ سے درآمد کریں۔</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg نے %n سیکنڈ کے اندر درآمد مکمل نہیں کی اور اسے روک دیا گیا۔ ہو سکتا ہے کلید کا کچھ حصہ پہلے ہی آپ کی کی رنگ میں ہو: استعمال کرنے سے پہلے gpg --list-keys سے اسے چیک کریں۔</numerusform>
+            <numerusform>gpg نے %n سیکنڈ کے اندر درآمد مکمل نہیں کی اور اسے روک دیا گیا۔ ہو سکتا ہے کلید کا کچھ حصہ پہلے ہی آپ کی کی رنگ میں ہو: استعمال کرنے سے پہلے gpg --list-keys سے اسے چیک کریں۔</numerusform>
         </translation>
     </message>
     <message>
@@ -2082,7 +2082,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کی ترتیب ASCII-armored کلید جیسی نہیں ہے: اس میں %2 سے زیادہ حروف کی کوئی سطر یا %3 سے زیادہ سطریں ہیں۔</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2126,7 +2126,8 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">خفیہ کلیدوں کی فہرست بناتے وقت GnuPG نے ایک مسئلہ بتایا:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2211,7 +2212,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">نام یا پاس فریز میں آدھا حرف ہے، جیسے ٹوٹا ہوا ایموجی۔ اسے دوبارہ ٹائپ کریں۔</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2777,75 +2778,77 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ڈیکرپشن کا عمل</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کمانڈ</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 روکیں، جو ابھی چل رہا ہے</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">روکیں</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ابھی جاری gpg، git یا pass کا عمل روکیں</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 روکیں؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ابھی مکمل نہیں ہوا۔ اسے روکنے سے اس کی تبدیلی ادھوری رہ سکتی ہے: کچھ اندراجات دوبارہ خفیہ ہو گئے اور کچھ نہیں، یا Git کا کوئی مرحلہ کٹ گیا، جس کے بعد Git اس وقت تک چلنے سے انکار کر سکتا ہے جب تک .git/index.lock ہٹا نہ دیا جائے۔
+
+پھر بھی روکیں؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 مکمل ہونے سے پہلے روک دیا گیا؛ ہو سکتا ہے اسٹور جزوی طور پر تبدیل ہو گیا ہو۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 روک دیا گیا۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">سیٹنگز نہیں کھولی گئیں</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک gpg، Git یا pass کمانڈ ابھی چل رہی ہے یا انتظار کر رہی ہے۔ اس کے مکمل ہونے کے بعد سیٹنگز دوبارہ کھولیں۔ اگر یہ مکمل نہ ہو تو جس PIN یا پاس ورڈ کے اشارے کا یہ انتظار کر رہی ہے اس کا جواب دیں یا اسے منسوخ کریں، یا QtPass دوبارہ شروع کریں۔ دوبارہ شروع کرنے سے یہ بھول جاتا ہے کہ کن فولڈرز کو ابھی دوبارہ خفیہ کرنا باقی ہے: کچھ بھی ریموٹ پر بھیجنے سے پہلے ہر وہ فولڈر دوبارہ خفیہ کریں جس کی دوبارہ خفیہ کاری مکمل نہیں ہوئی، یا جس میں آپ نے اندراجات منتقل کیے۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پوشیدہ</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ون ٹائم پاس ورڈ کا راز: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پاس ورڈ: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2913,7 +2916,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 اب فہرست میں نہیں ہے۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -2953,20 +2956,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">انہیں بھی دوبارہ خفیہ کریں؟</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>یہاں %n اندراج اس فولڈر کی فہرست میں موجود ایسے لوگوں کے لیے قابل مطالعہ ہو جاتا جو اسے ابھی نہیں پڑھ سکتے، اور جنہیں آپ نے ابھی شامل نہیں کیا، اس لیے اسے ویسا ہی چھوڑ دیا گیا۔ ہو سکتا ہے اس فولڈر کو پڑھ سکنے والے کسی شخص نے اسے کسی ایسے فولڈر سے یہاں کاپی کیا ہو جسے وہ نہیں پڑھ سکتا۔</numerusform>
+            <numerusform>یہاں %n اندراجات اس فولڈر کی فہرست میں موجود ایسے لوگوں کے لیے قابل مطالعہ ہو جاتے جو انہیں ابھی نہیں پڑھ سکتے، اور جنہیں آپ نے ابھی شامل نہیں کیا، اس لیے انہیں ویسا ہی چھوڑ دیا گیا۔ ہو سکتا ہے اس فولڈر کو پڑھ سکنے والے کسی شخص نے انہیں کسی ایسے فولڈر سے یہاں کاپی کیا ہو جسے وہ نہیں پڑھ سکتا۔</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">انہیں اس فولڈر کے وصول کنندگان کے لیے دوبارہ خفیہ کریں؟ اگر نہیں، تو یہ صرف انہی کے لیے قابل مطالعہ رہیں گے جن کے لیے یہ ابھی خفیہ ہیں۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -2985,7 +2988,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">آپ کی کلید اکیلے برآمد نہیں کی جا سکتی:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3189,27 +3194,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک وصول کنندہ کلید دو بار موجود ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">وصول کنندگان کی کلیدیں چیک نہیں کی جا سکتیں</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg کی رنگ کی فہرست نہیں بنا سکا، اس لیے QtPass یہ نہیں بتا سکتا کہ وصول کنندگان کی فہرست میں ہر کلید آئی ڈی اور فنگر پرنٹ صرف ایک کلید کی نشاندہی کرتا ہے یا نہیں۔ کچھ بھی خفیہ نہیں کیا گیا۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ایک سے زیادہ کلیدوں میں موجود ہے: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg ان میں سے کسی کے لیے بھی خفیہ کر سکتا ہے، اس لیے اس فہرست کے لیے کچھ خفیہ نہیں کیا جاتا۔ جو کلید کسی اور کی کلید کو ذیلی کلید کے طور پر رکھتی ہے وہ جان بوجھ کر ایسی بنائی گئی ہے: اسے دیکھیں، اور اگر آپ کو اس کی توقع نہیں تھی تو اسے حذف کریں۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3269,31 +3274,31 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick یا revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3314,7 +3319,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">صارفین کے ڈائیلاگ کے پڑھنے کے بعد اس فولڈر کی وصول کنندگان کی فہرست بدل گئی، مثلاً Git سے کسی اپ ڈیٹ کے ذریعے۔ کچھ نہیں لکھا گیا۔ نئی فہرست دیکھنے کے لیے ڈائیلاگ دوبارہ کھولیں۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3325,7 +3330,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک اور عمل ابھی چل رہا ہے۔ اس کے مکمل ہونے تک انتظار کریں، پھر وصول کنندگان کو دوبارہ محفوظ کریں۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3351,7 +3356,7 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 کو اس ڈائیلاگ سے مختلف پڑھتا ہے (%2)، اس لیے یہ ایسے وصول کنندگان کے لیے خفیہ کر سکتا ہے جو یہاں نہیں دکھائے گئے۔ QtPass اس کے ساتھ pass کے ذریعے خفیہ نہیں کرے گا: وصول کنندگان چیک کریں، پھر OK فہرست کو نئے سرے سے لکھتا ہے۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3371,44 +3376,44 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">یہ بائٹ آرڈر مارک سے شروع ہوتی ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس میں NUL بائٹ ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس میں Windows کے لائن اختتام (کیریج ریٹرن) ہیں</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">یہ درست UTF-8 نہیں ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">لائن %1 میں اسپیس اور ٹیب کے علاوہ خالی جگہ ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">لائن %1 ڈیش سے شروع ہوتی ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس کی آخری لائن کا کوئی لائن اختتام نہیں</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git پل %n سیکنڈ کے اندر مکمل نہیں ہوا؛ اندراج کو یہاں موجود حالت میں ترمیم کیا جا رہا ہے۔</numerusform>
+            <numerusform>Git پل %n سیکنڈ کے اندر مکمل نہیں ہوا؛ اندراج کو یہاں موجود حالت میں ترمیم کیا جا رہا ہے۔</numerusform>
         </translation>
     </message>
     <message>
@@ -3525,19 +3530,23 @@ Continue?</source>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 اس آلے سے پہلے کبھی محفوظ نہیں کیا گیا، اور اس کا فولڈر اپنے وصول کنندگان اپنے اوپر کے کسی فولڈر سے لیتا ہے۔ محفوظ کرنا اسے ان کے لیے خفیہ کرتا ہے: %2۔
+
+اگر آپ کو یہاں یہ فولڈر متوقع نہیں تھا تو ہو سکتا ہے اس کا نام بدلا گیا ہو یا اسے منتقل کیا گیا ہو، اور اس کی اپنی وصول کنندگان کی فہرست ہٹا دی گئی ہو۔ پھر بھی محفوظ کریں؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">محفوظ کرنا %1 کو اس کے فولڈر کے وصول کنندگان کے لیے دوبارہ خفیہ کرتا ہے، اور اب ان میں کوئی ایسا شامل ہے جو اسے نہیں پڑھ سکتا: %2۔
+
+اگر آپ نے یہ تبدیل نہیں کیا کہ اس فولڈر کو کون پڑھ سکتا ہے، تو ہو سکتا ہے اس کی وصول کنندگان کی فہرست بدلی گئی ہو یا فولڈر منتقل کیا گیا ہو۔ پھر بھی محفوظ کریں؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اس اندراج کو نئے قارئین دیں؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3598,7 +3607,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">فولڈر کا راستہ اوپر مختصر کیا گیا ہے؛ محفوظ کرنے سے پہلے پورا پڑھنے کے لیے پوائنٹر کو اس پر رکھیں۔</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3614,8 +3623,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>اس اندراج میں %n حرف کی ایک سطر ہے، جو یہاں ترمیم کے لیے بہت لمبی ہے۔</numerusform>
+            <numerusform>اس اندراج میں %n حروف کی ایک سطر ہے، جو یہاں ترمیم کے لیے بہت لمبی ہے۔</numerusform>
         </translation>
     </message>
     <message>
@@ -3660,7 +3669,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ان اندراجات کو نئے قارئین دیں؟</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3669,7 +3678,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass یہاں ہر اندراج کو دوبارہ خفیہ کرتا ہے، اور یہ ان کی وصول کنندگان کی فہرست میں موجود کسی ایسے شخص کے لیے قابل مطالعہ ہو جائیں گے جو انہیں ابھی نہیں پڑھ سکتا:
+
+%1
+
+کسی دوسرے فولڈر سے کاپی کیا گیا اندراج اس طرح یہاں آ سکتا ہے۔ پھر بھی جاری رکھیں؟</translation>
     </message>
 </context>
 <context>
@@ -3704,7 +3717,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">دستخطی کلید %1 کی خفیہ کلید دستیاب نہیں ہے، اس لیے کوئی وصول کنندگان کی فہرست نہیں لکھی گئی۔</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3727,12 +3740,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 اسٹور کے اندر ایک Git ریپازٹری ہے۔ اسے اسٹور سے باہر منتقل کریں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 عام فائل نہیں ہے، اور Git ہمیشہ کے لیے اس کا انتظار کر سکتا ہے۔ اسے ہٹا دیں یا عام فائل بنا دیں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3752,7 +3765,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1، %3 میں %2 منٹ کے اندر مکمل نہیں ہوا، اور اسے روک دیا گیا۔</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4020,56 +4033,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">وصول کنندگان کی فہرست ایک لنک ہے</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ایک لنک ہے۔ pass اس فائل کے وصول کنندگان کے لیے خفیہ کرتا جس کی طرف یہ اشارہ کرتا ہے، جبکہ QtPass اس سے اوپر کے کسی فولڈر کی فہرست دکھاتا ہے، اس لیے کچھ خفیہ نہیں کیا گیا۔ لنک کو فہرست کی ایک کاپی سے بدل دیں، یا اسے ہٹا دیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">وصول کنندگان کی فہرست پڑھی نہیں جا سکتی</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 زیادہ سے زیادہ %2 کی عام فائل نہیں ہے، اس لیے QtPass یہ نہیں دکھا سکتا کہ pass کس کے لیے خفیہ کرے گا۔ کچھ خفیہ نہیں کیا گیا۔ اس فولڈر کے لیے صارفین میں وصول کنندگان چیک کریں اور فہرست کو نئے سرے سے لکھنے کے لیے OK دبائیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">وصول کنندگان کی فہرست مختلف پڑھی جاتی ہے</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 کو صارفین کے ڈائیلاگ سے مختلف پڑھتا ہے (%2)، اس لیے یہ ایسے وصول کنندگان کے لیے خفیہ کر سکتا ہے جنہیں ڈائیلاگ نہیں دکھاتا۔ کچھ خفیہ نہیں کیا گیا۔ اس فولڈر کے لیے صارفین میں وصول کنندگان چیک کریں اور فہرست کو نئے سرے سے لکھنے کے لیے OK دبائیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پاس ورڈ فائل نہیں</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کا نام پاس ورڈ جیسا ہے لیکن یہ عام فائل نہیں ہے (مثلاً نامزد پائپ)۔ pass ہمیشہ اس کا انتظار کرتا رہتا، اس لیے کچھ تبدیل نہیں کیا گیا۔ اسے ہٹا دیں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">نام میں سطر کا وقفہ ہے</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; میں سطر کا وقفہ ہے۔ pass اس کے لیے کسی دوسرے فولڈر کی وصول کنندگان کی فہرست پڑھتا، اس لیے کچھ تبدیل نہیں کیا گیا۔ پہلے اسے منتقل کریں یا اس کا نام بدلیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4081,8 +4094,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>اور %n مزید</numerusform>
+            <numerusform>اور %n مزید</numerusform>
         </translation>
     </message>
     <message>
@@ -4092,19 +4105,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">فولڈر میں ایسی تبدیلیاں ہیں جو Git نے درج نہیں کیں، اور pass انہیں اس تبدیلی کے ساتھ کمٹ کر کے ریموٹ پر بھیج دیتا:
+
+%1
+
+پہلے Git سے انہیں کمٹ کریں، ہٹائیں یا نظر انداز کریں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">سسٹم خود ہی %1 ان فولڈرز میں لکھتا ہے جنہیں کوئی فائل مینیجر کھولتا ہے (macOS پر Finder، Windows پر Explorer، KDE پر Dolphin)۔ جب نیچے دیے گئے اسٹور کے ہر .gitignore میں اس کی سطریں ہوں اور وہ کمٹ ہو، تو Git ہر فولڈر میں ایسی فائلوں کو نظر انداز کرتا ہے:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">تبدیلیاں جو Git نے درج نہیں کیں</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4116,23 +4135,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">تبدیلی اسٹور میں ہے، لیکن Git نے اسے درج نہیں کیا، اس لیے یہ ریموٹ پر نہیں بھیجی گئی، اور کوئی پل اسے اوور رائٹ کر سکتا ہے (&quot;!!&quot; اس فائل کو ظاہر کرتا ہے جسے Git نظر انداز کرتا ہے):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 میں ایک ایسا نام ہے جسے QtPass پڑھ نہیں سکتا، اس لیے یہ نہیں بتا سکتا کہ فولڈر کاپی کرنے سے اسٹور کے باہر سے کچھ کاپی ہو گا یا نہیں۔ کچھ بھی کاپی نہیں کیا گیا۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ایک علامتی لنک یا جنکشن ہے۔ اسے رکھنے والے فولڈر کو کاپی کرنے سے، کچھ سسٹمز پر، وہ چیز اسٹور میں کاپی ہو سکتی ہے جس کی طرف یہ اشارہ کرتا ہے۔ کچھ بھی کاپی نہیں کیا گیا؛ پہلے لنک کو ہٹا دیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کاپی نہیں ہوا</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4141,12 +4162,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git ان فائلوں کو صرف وہیں نظر انداز کرتا ہے جہاں وہ اب ہیں، اور pass انہیں وہاں کمٹ کر کے ریموٹ پر بھیج دیتا جہاں وہ پہنچتیں:
+
+%1
+
+انہیں فولڈر سے باہر منتقل کریں، یا Git سے وہاں بھی انہیں نظر انداز کروائیں، پھر دوبارہ کوشش کریں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">نظر انداز کی گئی فائلیں کمٹ ہو جاتیں</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4186,12 +4211,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 پہلے سے موجود ہے، اور pass اسے بدل دیتا۔ کچھ بھی تبدیل نہیں کیا گیا؛ پہلے ان میں سے ایک کا نام بدلیں۔</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">منتقل نہیں ہوا</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4444,32 +4469,32 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک سے زیادہ کلیدوں سے ملتا ہے؛ جیسا لکھا تھا ویسا رکھا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کلیدیں چیک نہیں کی جا سکیں؛ جیسا لکھا تھا ویسا رکھا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک سے زیادہ کلیدوں میں موجود؛ جیسا لکھا تھا ویسا رکھا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">چیک نہیں کیا گیا؛ جیسا لکھا تھا ویسا رکھا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کلید کی رنگ میں نہیں ملی، یا قابل استعمال نہیں</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">کی رنگ میں تلاش نہیں کیا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4484,7 +4509,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">یہ ڈائیلاگ کھلا رہنے کے دوران اس فولڈر کی وصول کنندگان کی فہرست بدل گئی، مثلاً Git سے کسی اپ ڈیٹ کے ذریعے۔ OK پرانی فہرست کو واپس لکھ دیتا۔ نئی فہرست دیکھنے کے لیے یہ ڈائیلاگ بند کر کے دوبارہ کھولیں۔</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

@@ -1036,7 +1036,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 le lett állítva</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1106,7 +1106,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 szimbolikus link, ezért a kulcs nem lett oda mentve. Válasszon másik nevet.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1379,7 +1379,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 aláírókulcsra több kulcs is illeszkedik: %2. A gpg bármelyikük alapján megítélhet egy aláírást, ezért egyetlen aláírt címzettlista sem fogadható el. Az a kulcs, amely más aláírókulcsát alkulcsként tartalmazza, szándékosan készült így: nézze meg, és törölje, ha nem számított rá.</translation>
     </message>
 </context>
 <context>
@@ -1579,7 +1579,7 @@ Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 nem szabályos fájl, ezért a címzettek nem változtak. Tegye el az útból, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1697,7 +1697,7 @@ Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Újratitkosítás: %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1710"/>
@@ -1719,7 +1719,7 @@ Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lehúzás (pull) leállt, mielőtt a tároló naprakész lett volna a távoli adattárához képest, és a lehúzott commitok fájljai közül néhány benne maradhatott. Újratitkosítás előtt ellenőrizze a tárolót a git segítségével.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1797,69 +1797,69 @@ Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bárki a listán: a bejegyzés címzettjei nem állapíthatók meg</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egy korábbi újratitkosítás maradványai</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Egy korábbi újratitkosítás %n maradványát át kell nézni, mielőtt a futtatás elindulhat:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 már nem szabályos fájl, vagy túl nagy, ezért nem lett újratitkosítva.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 már nem szabályos fájl, vagy egy link mögött található, ezért nem lett újratitkosítva.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">egy címzett, akit a gpg nem nevez meg</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 nem lett újratitkosítva: olvashatóvá válna a következő számára: %2, és nem olvasható be ahhoz, hogy rákérdezzünk (túl nagy, vagy nem szabályos fájl).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">a címzettjei nem állapíthatók meg (rejtett kulcsazonosítók); olvashatóvá válna a következő számára: %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">olvashatóvá válna a következő számára: %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">még olvashatja valaki, akit eltávolítottak a listáról</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">még olvashatja %1, akit eltávolítottak</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs feltöltés: egy változatlanul hagyott bejegyzést még olvashat egy eltávolított címzett</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs mit újratitkosítani: az utolsó futtatás nem nevezte meg ezeket a bejegyzéseket</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1906,12 +1906,12 @@ Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés 
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az áthelyezés nem indult el</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 áthelyezése vagy újratitkosítása még folyamatban van. Helyezze át újra, ha ez befejeződött.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2073,30 +2073,30 @@ Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés 
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A vágólap</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ez a szöveg titkos kulcsot tartalmaz. A QtPass csak nyilvános kulcsokat importál, ezért semmi sem lett importálva. Importálja a nyilvános kulcsot: a gpg --armor --export kiírja.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gpg nem talált kulcsot ebben a szövegben, ezért semmi sem lett importálva.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Ez a szöveg %n kulcsot tartalmaz. A QtPass egyszerre egy kulcsot importál és megnevezi, hogy ellenőrizhesse az ujjlenyomatát: semmi sem lett importálva. Importálja a kulcsokat egyenként.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>A gpg nem fejezte be az importálást %n másodpercen belül, ezért leállították. A kulcs egy része már a kulcstartójában lehet: használat előtt ellenőrizze a gpg --list-keys paranccsal.</numerusform>
         </translation>
     </message>
     <message>
@@ -2114,7 +2114,7 @@ Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés 
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 nem ASCII-armored kulcs formájú: van benne %2 karakternél hosszabb sor, vagy %3 sornál több.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2158,7 +2158,8 @@ Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés 
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A GnuPG hibát jelzett a titkos kulcsok listázása közben:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2275,7 +2276,7 @@ Lejárat-dátum: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A név vagy a jelszó egy fél karaktert tartalmaz, például egy sérült emojit. Írja be újra.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2867,75 +2868,77 @@ Lejárat-dátum: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">visszafejtés</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">parancsfuttatás</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A még futó művelet (%1) leállítása</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leállítás</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A még futó gpg-, git- vagy pass-futtatás leállítása</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leállítja a műveletet (%1)?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A művelet (%1) még nem fejeződött be. A leállítás félkészen hagyhatja a változtatást: egyes bejegyzések újratitkosítva, mások nem, vagy egy megszakított Git-lépés, amely után a Git megtagadhatja a futást, amíg el nem távolítják a .git/index.lock fájlt.
+
+Mégis leállítja?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A művelet (%1) befejezés előtt leállítva; a tároló részben módosulhatott.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A művelet (%1) leállítva.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A beállítások nem nyíltak meg</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egy gpg-, Git- vagy pass-parancs még fut vagy várakozik. Nyissa meg újra a beállításokat, amikor befejeződött. Ha nem fejeződik be, válaszoljon a PIN- vagy jelszókérésre, amelyre vár, vagy szakítsa meg, esetleg indítsa újra a QtPass-t. Az újraindítás elfelejti, mely mappákat kell még újratitkosítani: mielőtt bármi feltöltésre kerül, titkosítson újra minden mappát, amelynek az újratitkosítása nem fejeződött be, vagy amelybe bejegyzéseket helyezett át.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rejtett</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyszeri jelszó titka: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jelszó: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3001,7 +3004,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 már nincs a listán.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3070,19 +3073,19 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ezeket is újratitkosítja?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Az itteni %n bejegyzést olvashatnák a mappa listáján szereplő olyan személyek, akik most nem tudják olvasni, és akiket nem az imént adott hozzá, ezért ezek változatlanul maradtak. Valaki, aki olvashatja ezt a mappát, átmásolhatta őket ide egy olyan mappából, amelyet nem tud olvasni.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Újratitkosítja őket a mappa címzettjei számára? Ha nem, csak azok olvashatják őket, akiknek most titkosítva vannak.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3101,7 +3104,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Az Ön kulcsa nem exportálható önmagában:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3289,27 +3294,27 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egy címzettkulcsra több kulcs is illeszkedik</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A címzettkulcsok nem ellenőrizhetők</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gpg nem tudta listázni a kulcstartót, így a QtPass nem tudja megállapítani, hogy a címzettlistában minden kulcsazonosító és ujjlenyomat pontosan egy kulcsot jelöl-e. Semmi sem lett titkosítva.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 értékre több kulcs is illeszkedik: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A gpg bármelyikük számára titkosíthat, ezért erre a listára semmi sem lesz titkosítva. Az a kulcs, amely más kulcsát alkulcsként tartalmazza, szándékosan készült így: nézze meg, és törölje, ha nem számított rá.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3369,31 +3374,31 @@ Folytatja?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick vagy revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3414,7 +3419,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A mappa címzettlistája megváltozott, miután a felhasználók párbeszédablak beolvasta, például egy Gitből érkezett frissítés miatt. Semmi sem lett kiírva. Nyissa meg újra a párbeszédablakot az új lista megtekintéséhez.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3425,7 +3430,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egy másik művelet még fut. Várja meg, amíg befejeződik, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3451,7 +3456,7 @@ Folytatja?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A pass másként olvassa a(z) %1 fájlt, mint ez a párbeszédablak (%2), ezért itt nem látható címzetteknek is titkosíthat. A QtPass nem titkosít vele a pass-on keresztül: ellenőrizze a címzetteket, majd az OK újraírja a listát.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3471,43 +3476,43 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bájtsorrendjelzővel (BOM) kezdődik</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">NUL bájtot tartalmaz</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Windows-sorvégeket tartalmaz (kocsivissza karaktert)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nem érvényes UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">a(z) %1. sor a szóközön és a tabulátoron kívül más térközt is tartalmaz</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">a(z) %1. sor kötőjellel kezdődik</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">az utolsó sorának nincs sorvége</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>A Git pull nem fejeződött be %n másodpercen belül; a bejegyzés az itteni állapotában szerkeszthető.</numerusform>
         </translation>
     </message>
     <message>
@@ -3624,19 +3629,23 @@ Folytatja?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 még nem volt mentve erről az eszközről, és a mappája egy fölötte lévő mappától veszi a címzettjeit. Mentéskor ezeknek lesz titkosítva: %2.
+
+Ha nem számított itt erre a mappára, lehet, hogy átnevezték vagy áthelyezték, és eltávolították a saját címzettlistáját. Mégis menti?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mentéskor a(z) %1 újra lesz titkosítva a mappája címzettjei számára, akik között most van valaki, aki nem tudja olvasni: %2.
+
+Ha nem változtatta meg, ki olvashatja ezt a mappát, lehet, hogy a címzettlistáját megváltoztatták, vagy a mappát áthelyezték. Mégis menti?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új olvasókat kapjon ez a bejegyzés?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3697,7 +3706,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A mappa elérési útja fent le van rövidítve; mentés előtt tartsa fölötte a mutatót, hogy teljes egészében elolvashassa.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3713,7 +3722,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Ebben a bejegyzésben van egy %n karakteres sor, amely túl hosszú ahhoz, hogy itt szerkeszthető legyen.</numerusform>
         </translation>
     </message>
     <message>
@@ -3756,7 +3765,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Új olvasókat kapjanak ezek a bejegyzések?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3765,7 +3774,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A pass itt minden bejegyzést újratitkosít, és ezeket olvashatná valaki a címzettlistájukról, aki most nem tudja olvasni őket:
+
+%1
+
+Egy másik mappából átmásolt bejegyzés így kerülhet ide. Mégis folytatja?</translation>
     </message>
 </context>
 <context>
@@ -3800,7 +3813,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 aláírókulcs titkos kulcsa nem érhető el, ezért nem lett címzettlista kiírva.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3822,12 +3835,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 egy Git-adattár a tárolón belül. Helyezze át a tárolón kívülre, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 nem szabályos fájl, és a Git örökké várhatna rá. Távolítsa el, vagy tegye szabályos fájllá, majd próbálja újra.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3847,7 +3860,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A git %1 nem fejeződött be %2 percen belül itt: %3, ezért leállították.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4115,56 +4128,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A címzettlista egy link</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 egy link. A pass a hivatkozott fájlban lévő címzetteknek titkosítana, míg a QtPass egy fölötte lévő mappa listáját mutatja, ezért semmi sem lett titkosítva. Cserélje le a linket a lista másolatára, vagy távolítsa el.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A címzettlista nem olvasható</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 nem legfeljebb %2 méretű szabályos fájl, ezért a QtPass nem tudja megmutatni, kinek titkosítana a pass. Semmi sem lett titkosítva. Ellenőrizze a mappa címzettjeit a Felhasználók ablakban, és nyomja meg az OK gombot a lista újraírásához.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A címzettlista másként olvasható</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A pass másként olvassa a(z) %1 fájlt, mint a Felhasználók párbeszédablak (%2), ezért olyan címzetteknek is titkosíthatna, akiket a párbeszédablak nem mutat. Semmi sem lett titkosítva. Ellenőrizze a mappa címzettjeit a Felhasználók ablakban, és nyomja meg az OK gombot a lista újraírásához.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem jelszófájl</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 neve jelszónak tűnik, de nem szabályos fájl (például nevesített cső). A pass örökké várna rá, ezért semmi sem változott. Távolítsa el, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A név sortörést tartalmaz</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) „%1” sortörést tartalmaz. A pass egy másik mappa címzettlistáját olvasná be hozzá, ezért semmi sem változott. Előbb helyezze át vagy nevezze át.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4176,7 +4189,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>és még %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4186,19 +4199,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A mappában olyan változások vannak, amelyeket a Git nem rögzített, és a pass ezekkel együtt commitolná és feltöltené őket:
+
+%1
+
+Előbb commitolja, távolítsa el vagy hagyja figyelmen kívül őket a Gittel, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A rendszer magától írja a(z) %1 fájlt azokba a mappákba, amelyeket egy fájlkezelő megnyit (Finder macOS-en, Explorer Windowson, Dolphin KDE-n). A Git minden mappában békén hagyja az ilyen fájlokat, ha az alábbi tárolóban minden .gitignore tartalmazza a sorait, és commitolva van:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A Git által nem rögzített változások</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4210,23 +4229,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A változás a tárolóban van, de a Git nem rögzítette, ezért nincs feltöltve, és egy lehúzás (pull) felülírhatja („!!” jelöli a Git által figyelmen kívül hagyott fájlt):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 olyan nevet tartalmaz, amelyet a QtPass nem tud beolvasni, így nem tudja megállapítani, hogy a mappa másolása másolna-e valamit a tárolón kívülről. Semmi sem lett másolva.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 szimbolikus link vagy junction. Az ezt tartalmazó mappa másolása egyes rendszereken a tárolóba másolná azt, amire mutat. Semmi sem lett másolva; előbb távolítsa el a linket.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs másolva</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4235,12 +4256,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A Git csak ott hagyja figyelmen kívül ezeket a fájlokat, ahol most vannak, a pass pedig commitolná és feltöltené őket oda, ahová kerülnek:
+
+%1
+
+Helyezze át őket a mappán kívülre, vagy állítsa be, hogy a Git ott is figyelmen kívül hagyja őket, majd próbálja újra.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Figyelmen kívül hagyott fájlok kerülnének commitba</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4280,12 +4305,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A(z) %1 már létezik, és a pass felülírná. Semmi sem változott; előbb nevezze át valamelyiket.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs áthelyezve</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4539,32 +4564,32 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Több kulcsra is illeszkedik; a beírt formában megtartva</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kulcsok nem ellenőrizhetők; a beírt formában megtartva</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Több kulcsra is illeszkedik; a beírt formában megtartva</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nincs ellenőrizve; a beírt formában megtartva</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A kulcs nem található a kulcstartóban, vagy nem használható</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nem lett megkeresve a kulcstartóban</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4579,7 +4604,7 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A mappa címzettlistája megváltozott, amíg ez a párbeszédablak nyitva volt, például egy Gitből érkezett frissítés miatt. Az OK visszaírta volna a régi listát. Zárja be ezt a párbeszédablakot, és nyissa meg újra az új lista megtekintéséhez.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

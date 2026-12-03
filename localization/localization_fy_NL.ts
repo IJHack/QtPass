@@ -1040,7 +1040,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is stoppe</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is in symboalyske keppeling, dus de kaai is dêr net bewarre. Kies in oare namme.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1384,7 +1384,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De ûndertekeningskaai %1 komt yn mear as ien kaai foar: %2. gpg kin in hantekening oan elk dêrfan toetse, dus gjin inkelde ûndertekene ûntfangerslist wurdt akseptearre. In kaai dy&apos;t de ûndertekeningskaai fan in oar as subkaai befettet, is dêr bewust sa foar makke: besjoch dy kaai en wiskje him as jo him net ferwachte.</translation>
     </message>
 </context>
 <context>
@@ -1578,7 +1578,7 @@ Jo sille gjin nij tafoege wachtwurden ûntsiferje kinne!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is gjin gewoan bestân, dus de ûntfangers binne net feroare. Set it oan &apos;e kant en bewarje de ûntfangers dêrnei opnij.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1696,7 +1696,7 @@ Jo sille gjin nij tafoege wachtwurden ûntsiferje kinne!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 opnij fersiferje</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1724,7 +1724,7 @@ Jo sille gjin nij tafoege wachtwurden ûntsiferje kinne!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De pull is stoppe foardat de opslach by wie mei syn remote en hat miskien bestannen fan de ophelle commits yn efterlitten. Kontrolearje de opslach mei git foardat jo opnij fersiferje.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1805,70 +1805,70 @@ Jo sille gjin nij tafoege wachtwurden ûntsiferje kinne!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">elkenien op &apos;e list: de ûntfangers fan &apos;e ynfier binne net te bepalen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oerbliuwsels fan in eardere opnij fersifering</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n oerbliuwsel fan in eardere opnij fersifering moat besjoen wurde foardat de run begjinne kin:</numerusform>
+            <numerusform>%n oerbliuwsels fan in eardere opnij fersifering moatte besjoen wurde foardat de run begjinne kin:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is gjin gewoan bestân mear of is te grut en is net opnij fersifere.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is gjin gewoan bestân mear of leit efter in keppeling en is net opnij fersifere.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">in ûntfanger dy&apos;t gpg net neamt</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is net opnij fersifere: it soe lêsber wurde foar %2 en it kin net lêzen wurde om dernei te freegjen (te grut of gjin gewoan bestân).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">de ûntfangers binne net te bepalen (ferburgen kaai-ID&apos;s); it soe lêsber wurde foar %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">soe lêsber wurde foar %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">miskien noch lêsber foar ien dy&apos;t fan &apos;e list helle is</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">noch lêsber foar %1, dy&apos;t fuortsmiten is</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der wurdt net pusht: in ynfier dy&apos;t bleaun is sa&apos;t er wie, is noch lêsber foar in fuortsmiten ûntfanger</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Neat opnij te fersiferjen: dy ynfieren binne net neamd troch de lêste run</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1915,12 +1915,12 @@ De opnij fersifering is net foltôge, dus guon of alle yngongen binne noch fersi
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ferpleatsen net begûn</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 wurdt noch ferpleatst of opnij fersifere. Ferpleats it opnij sadree&apos;t dat klear is.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2083,32 +2083,32 @@ De opnij fersifering is net foltôge, dus guon of alle yngongen binne noch fersi
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">It klamboerd</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dizze tekst befettet in privee kaai. QtPass ymportearret allinnich publike kaaien, dus der is neat ymportearre. Ymportearje de publike kaai: gpg --armor --export skriuwt dy.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg hat gjin kaai yn dizze tekst fûn, dus der is neat ymportearre.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Dizze tekst befettet %n kaai. QtPass ymportearret ien kaai tagelyk en neamt dy, sadat jo de fingerôfdruk kontrolearje kinne: der is neat ymportearre. Ymportearje elke kaai apart.</numerusform>
+            <numerusform>Dizze tekst befettet %n kaaien. QtPass ymportearret ien kaai tagelyk en neamt dy, sadat jo de fingerôfdruk kontrolearje kinne: der is neat ymportearre. Ymportearje elke kaai apart.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg hie de ymport net binnen %n sekonde klear en is stoppe. In part fan &apos;e kaai stiet miskien al yn jo kaairing: kontrolearje dy mei gpg --list-keys foardat jo him brûke.</numerusform>
+            <numerusform>gpg hie de ymport net binnen %n sekonden klear en is stoppe. In part fan &apos;e kaai stiet miskien al yn jo kaairing: kontrolearje dy mei gpg --list-keys foardat jo him brûke.</numerusform>
         </translation>
     </message>
     <message>
@@ -2126,7 +2126,7 @@ De opnij fersifering is net foltôge, dus guon of alle yngongen binne noch fersi
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is net opmakke as in ASCII-armored kaai: it hat in rigel fan mear as %2 tekens of mear as %3 rigels.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2170,7 +2170,8 @@ De opnij fersifering is net foltôge, dus guon of alle yngongen binne noch fersi
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG melde in probleem by it oplisten fan &apos;e geheime kaaien:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2319,7 +2320,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De namme of de wachtwurdfrase befettet in heal teken, lykas in brutsen emoji. Typ it opnij.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2930,12 +2931,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ynstellings net iepene</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der rint of wachtet noch in gpg-, Git- of pass-opdracht. Iepenje de ynstellings opnij sadree&apos;t dy klear is. As dy net klear komt, beäntwurdzje of annulearje dan de fraach om in PIN of wachtwurd dêr&apos;t dy op wachtet, of start QtPass opnij. Nei in werstart wit QtPass net mear hokker mappen noch opnij fersifere wurde moatte: fersiferje elke map opnij dêr&apos;t de opnij fersifering net fan klear kaam of dêr&apos;t jo ynfieren nei ferpleatst hawwe, foardat der wat pusht wurdt.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1121"/>
@@ -3013,50 +3014,52 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ûntsifering</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">opdracht</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stopje de %1 dy&apos;t noch rint</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stopje</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stopje de gpg-, git- of pass-opdracht dy&apos;t noch rint</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De %1 stopje?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De %1 is noch net klear. Stopje kin de wiziging heal ôf litte: guon ynfieren opnij fersifere en oaren net, of in ôfbrutsen Git-stap, wêrnei&apos;t Git miskien wegeret te wurkjen oant .git/index.lock fuortsmiten is.
+
+Dochs stopje?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De %1 is stoppe foardat er klear wie; de opslach kin foar in part feroare wêze.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De %1 is stoppe.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1157"/>
@@ -3066,17 +3069,17 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ferburgen</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Geheim foar ienmalich wachtwurd: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wachtwurd: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3164,7 +3167,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 stiet net mear yn &apos;e list.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3229,20 +3232,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dizze ek opnij fersiferje?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ynfier hjir soe lêsber wurde foar minsken op &apos;e list fan dizze map dy&apos;t him no net lêze kinne en dy&apos;t jo net krekt tafoege hawwe, dus er is litten sa&apos;t er wie. Ien dy&apos;t dizze map lêze kin, hat him miskien hjirhinne kopiearre út in map dy&apos;t dy persoan net lêze kin.</numerusform>
+            <numerusform>%n ynfieren hjir soene lêsber wurde foar minsken op &apos;e list fan dizze map dy&apos;t se no net lêze kinne en dy&apos;t jo net krekt tafoege hawwe, dus se binne litten sa&apos;t se wiene. Ien dy&apos;t dizze map lêze kin, hat se miskien hjirhinne kopiearre út in map dy&apos;t dy persoan net lêze kin.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Se opnij fersiferje foar de ûntfangers fan dizze map? As dat net sa is, bliuwe se allinnich lêsber foar wa&apos;t se no foar fersifere binne.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3261,7 +3264,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jo kaai kin net apart eksportearre wurde:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3454,27 +3459,27 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">In ûntfangerskaai komt oerien mei mear as ien kaai</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kin de ûntfangerskaaien net kontrolearje</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg koe de kaairing net opliste, dus QtPass kin net neigean oft elke kaai-ID en fingerôfdruk yn &apos;e ûntfangerslist krekt ien kaai oanwiist. Der is neat fersifere.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 komt yn mear as ien kaai foar: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg kin nei elk dêrfan fersiferje, dus der wurdt neat nei dizze list fersifere. In kaai dy&apos;t de kaai fan in oar as subkaai befettet, is dêr bewust sa foar makke: besjoch dy kaai en wiskje him as jo him net ferwachte.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3534,31 +3539,31 @@ Trochgean?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick of revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3579,7 +3584,7 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De ûntfangerslist fan dizze map is feroare neidat it finster Brûkers him lêzen hie, bygelyks troch in fernijing út Git. Der is neat skreaun. Iepenje it finster opnij om de nije list te sjen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3590,7 +3595,7 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Der rint noch in oare hanneling. Wachtsje oant dy klear is en bewarje de ûntfangers dêrnei opnij.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3616,7 +3621,7 @@ Trochgean?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass lêst %1 oars as dit finster (%2), dus it kin fersiferje foar ûntfangers dy&apos;t hjir net te sjen binne. QtPass fersiferet der net mei fia pass: kontrolearje de ûntfangers, dêrnei skriuwt OK de list opnij.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3636,44 +3641,44 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dy begjint mei in byte-order mark (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dy befettet in NUL-byte</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dy hat Windows-rigeleinen (in carriage return)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dy is gjin jildige UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rigel %1 befettet oare wite romte as spaasjes en tabs</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rigel %1 begjint mei in streekje</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">de lêste rigel hat gjin rigelein</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git pull wie net binnen %n sekonde klear; de ynfier wurdt bewurke sa&apos;t er hjir stiet.</numerusform>
+            <numerusform>Git pull wie net binnen %n sekonden klear; de ynfier wurdt bewurke sa&apos;t er hjir stiet.</numerusform>
         </translation>
     </message>
     <message>
@@ -3790,19 +3795,23 @@ Trochgean?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is net earder fan dit apparaat út bewarre en syn map nimt de ûntfangers oer fan in map der boppe. By it bewarjen wurdt it fersifere foar: %2.
+
+As jo dizze map hjir net ferwachten, is er miskien omneamd of ferpleatst en is syn eigen ûntfangerslist fuortsmiten. Dochs bewarje?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">By it bewarjen wurdt %1 opnij fersifere foar de ûntfangers fan syn map en dêr heart no ien by dy&apos;t it net lêze kin: %2.
+
+As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist miskien feroare of de map ferpleatst. Dochs bewarje?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dizze ynfier nije lêzers jaan?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3863,7 +3872,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">It paad fan &apos;e map is hjirboppe ynkoarte; hâld de mûsoanwizer derboppe om it hielendal te lêzen foardat jo bewarje.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3879,8 +3888,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Dizze ynfier hat in rigel fan %n teken, te lang om hjir te bewurkjen.</numerusform>
+            <numerusform>Dizze ynfier hat in rigel fan %n tekens, te lang om hjir te bewurkjen.</numerusform>
         </translation>
     </message>
     <message>
@@ -3925,7 +3934,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dizze ynfieren nije lêzers jaan?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3934,7 +3943,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass fersiferet hjir elke ynfier opnij en dizze soene lêsber wurde foar ien op har ûntfangerslist dy&apos;t se no net lêze kin:
+
+%1
+
+In ynfier dy&apos;t út in oare map kopiearre is, kin sa hjir telâne komme. Dochs trochgean?</translation>
     </message>
 </context>
 <context>
@@ -3969,7 +3982,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De geheime kaai fan &apos;e ûndertekeningskaai %1 is net beskikber, dus der is gjin ûntfangerslist skreaun.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3992,12 +4005,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is in Git-repository binnen de opslach. Ferpleats it út &apos;e opslach en besykje it opnij.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is gjin gewoan bestân en Git soe der ivich op wachtsje kinne. Smyt it fuort of meitsje der in gewoan bestân fan en besykje it opnij.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -4017,7 +4030,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 wie net binnen %2 minuten klear yn %3 en is stoppe.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4285,56 +4298,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ûntfangerslist is in keppeling</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is in keppeling. pass soe fersiferje foar de ûntfangers yn it bestân dêr&apos;t dy nei wiist, wylst QtPass de list fan in map der boppe sjen lit, dus der is neat fersifere. Ferfang de keppeling troch in kopy fan &apos;e list of smyt him fuort.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ûntfangerslist kin net lêzen wurde</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is gjin gewoan bestân fan heechstens %2, dus QtPass kin net sjen litte foar wa&apos;t pass fersiferje soe. Der is neat fersifere. Kontrolearje de ûntfangers yn Brûkers foar dy map en klik op OK om de list opnij te skriuwen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ûntfangerslist wurdt oars lêzen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass lêst %1 oars as it finster Brûkers (%2), dus it soe fersiferje kinne foar ûntfangers dy&apos;t it finster net sjen lit. Der is neat fersifere. Kontrolearje de ûntfangers yn Brûkers foar dy map en klik op OK om de list opnij te skriuwen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gjin wachtwurdbestân</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hat de namme fan in wachtwurd mar is gjin gewoan bestân (bygelyks in named pipe). pass soe der ivich op wachtsje, dus der is neat feroare. Smyt it fuort en besykje it opnij.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Namme befettet in rigelein</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; befettet in rigelein. pass soe der de ûntfangerslist fan in oare map foar lêze, dus der is neat feroare. Ferpleats of omneam it earst.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4346,8 +4359,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>en noch %n</numerusform>
+            <numerusform>en noch %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4357,19 +4370,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De map befettet wizigings dy&apos;t Git net fêstlein hat en pass soe dy tegearre mei dizze wiziging committe en pushe:
+
+%1
+
+Commit, smyt fuort of negearje se earst mei Git en besykje it dêrnei opnij.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">It systeem skriuwt %1 sels yn mappen dy&apos;t in bestânbehearder iepenet (Finder op macOS, Explorer op Windows, Dolphin op KDE). Git lit sokke bestannen yn elke map mei rêst sadree&apos;t elke .gitignore yn &apos;e opslach hjirûnder de rigels dêrfan befettet en commit is:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Wizigings dy&apos;t Git net fêstlein hat</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4381,23 +4400,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De wiziging stiet yn &apos;e opslach, mar Git hat dy net fêstlein, dus dy wurdt net pusht en in pull kin dy oerskriuwe (&quot;!!&quot; markearret in bestân dat Git negearret):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 befettet in namme dy&apos;t QtPass net lêze kin, dus it kin net neigean oft it kopiearjen fan &apos;e map eat fan bûten de opslach meikopiearje soe. Der is neat kopiearre.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is in symboalyske keppeling of junction. It kopiearjen fan &apos;e map dêr&apos;t dy yn stiet, soe op guon systemen dat wêr&apos;t dy nei wiist yn &apos;e opslach kopiearje. Der is neat kopiearre; smyt earst de keppeling fuort.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Net kopiearre</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4406,12 +4427,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git negearret dizze bestannen allinnich op it plak dêr&apos;t se no steane en pass soe se committe en pushe op it plak dêr&apos;t se telâne komme:
+
+%1
+
+Ferpleats se út &apos;e map of lit Git se dêr ek negearje en besykje it dêrnei opnij.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Negearre bestannen soene commit wurde</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4451,12 +4476,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bestiet al en pass soe it ferfange. Der is neat feroare; neam earst ien fan beide om.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Net ferpleatst</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4745,32 +4770,32 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Komt oerien mei mear as ien kaai; bewarre lykas skreaun</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaaien koene net kontrolearre wurde; hâlden sa&apos;t skreaun</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Heart by mear as ien kaai; hâlden sa&apos;t skreaun</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Net kontrolearre; hâlden sa&apos;t skreaun</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaai net fûn yn kaairing of net brûkber</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Net opsocht yn kaairing</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4785,7 +4810,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De ûntfangerslist fan dizze map is feroare wylst dit finster iepen wie, bygelyks troch in fernijing út Git. OK soe de âlde list weromskreaun hawwe. Slút dit finster en iepenje it opnij om de nije list te sjen.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

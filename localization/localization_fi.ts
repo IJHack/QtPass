@@ -1040,7 +1040,7 @@ sähköposti</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 pysäytettiin</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ sähköposti</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on symbolinen linkki, joten avainta ei tallennettu sinne. Valitse toinen nimi.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1384,7 +1384,7 @@ sähköposti</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Allekirjoitusavaimeen %1 täsmää useampi kuin yksi avain: %2. gpg voi arvioida allekirjoituksen minkä tahansa niistä mukaan, joten mitään allekirjoitettua vastaanottajaluetteloa ei hyväksytä. Avain, joka sisältää jonkun toisen allekirjoitusavaimen aliavaimena, on tehty tarkoituksella sellaiseksi: tarkastele sitä ja poista se, jos et odottanut sitä.</translation>
     </message>
 </context>
 <context>
@@ -1578,7 +1578,7 @@ Et voi purkaa salausta uusista lisätyistä salasanoista!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole tavallinen tiedosto, joten vastaanottajia ei muutettu. Siirrä se pois tieltä ja tallenna vastaanottajat sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1696,7 +1696,7 @@ Et voi purkaa salausta uusista lisätyistä salasanoista!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salataan uudelleen: %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1724,7 +1724,7 @@ Et voi purkaa salausta uusista lisätyistä salasanoista!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Haku (pull) pysähtyi ennen kuin varasto oli ajan tasalla etävarastonsa kanssa, ja se on voinut jättää varastoon haettujen committien tiedostoja. Tarkista varasto gitillä ennen uudelleensalausta.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1805,70 +1805,70 @@ Et voi purkaa salausta uusista lisätyistä salasanoista!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kuka tahansa luettelossa: merkinnän vastaanottajia ei voi selvittää</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Aiemman uudelleensalauksen jäänteet</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n aiemman uudelleensalauksen jäänne on tarkistettava ennen kuin ajo voi alkaa:</numerusform>
+            <numerusform>%n aiemman uudelleensalauksen jäännettä on tarkistettava ennen kuin ajo voi alkaa:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole enää tavallinen tiedosto tai on liian suuri, eikä sitä salattu uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole enää tavallinen tiedosto tai on linkin takana, eikä sitä salattu uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">vastaanottaja, jota gpg ei nimeä</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kohdetta %1 ei salattu uudelleen: se tulisi luettavaksi käyttäjälle %2, eikä sitä voi lukea, jotta asiasta voitaisiin kysyä (liian suuri tai ei tavallinen tiedosto).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sen vastaanottajia ei voi selvittää (piilotetut avaintunnisteet); se tulisi luettavaksi käyttäjälle %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tulisi luettavaksi käyttäjälle %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">voi yhä olla luettavissa jollekulle, joka poistettiin luettelosta</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">yhä luettavissa käyttäjälle %1, joka poistettiin</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei lähetetä (push): ennalleen jätetty merkintä on yhä poistetun vastaanottajan luettavissa</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei mitään salattavaa uudelleen: edellinen ajo ei nimennyt näitä merkintöjä</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1915,12 +1915,12 @@ Uudelleensalaus ei valmistunut, joten osa merkinnöistä tai kaikki merkinnät o
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Siirtoa ei aloitettu</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kohdetta %1 siirretään tai salataan yhä uudelleen. Siirrä se uudelleen, kun se on valmis.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2083,32 +2083,32 @@ Uudelleensalaus ei valmistunut, joten osa merkinnöistä tai kaikki merkinnät o
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Leikepöytä</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tämä teksti sisältää yksityisen avaimen. QtPass tuo vain julkisia avaimia, joten mitään ei tuotu. Tuo julkinen avain: gpg --armor --export tulostaa sen.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg ei löytänyt tästä tekstistä avainta, joten mitään ei tuotu.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Tämä teksti sisältää %n avaimen. QtPass tuo yhden avaimen kerrallaan ja nimeää sen, jotta voit tarkistaa sen sormenjäljen: mitään ei tuotu. Tuo jokainen avain erikseen.</numerusform>
+            <numerusform>Tämä teksti sisältää %n avainta. QtPass tuo yhden avaimen kerrallaan ja nimeää sen, jotta voit tarkistaa sen sormenjäljen: mitään ei tuotu. Tuo jokainen avain erikseen.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg ei saanut tuontia valmiiksi %n sekunnissa, ja se pysäytettiin. Osa avaimesta voi jo olla avainnipussasi: tarkista se komennolla gpg --list-keys ennen kuin käytät sitä.</numerusform>
+            <numerusform>gpg ei saanut tuontia valmiiksi %n sekunnissa, ja se pysäytettiin. Osa avaimesta voi jo olla avainnipussasi: tarkista se komennolla gpg --list-keys ennen kuin käytät sitä.</numerusform>
         </translation>
     </message>
     <message>
@@ -2126,7 +2126,7 @@ Uudelleensalaus ei valmistunut, joten osa merkinnöistä tai kaikki merkinnät o
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole muotoiltu kuten ASCII-armored-avain: siinä on yli %2 merkin rivi tai yli %3 riviä.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2170,7 +2170,8 @@ Uudelleensalaus ei valmistunut, joten osa merkinnöistä tai kaikki merkinnät o
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG ilmoitti ongelmasta salaisia avaimia lueteltaessa:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2287,7 +2288,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nimi tai salasana sisältää puolikkaan merkin, kuten rikkinäisen emojin. Kirjoita se uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -3000,75 +3001,77 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">salauksen purku</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">komennon suoritus</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pysäytä yhä käynnissä oleva toiminto (%1)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pysäytä</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pysäytä yhä käynnissä oleva gpg-, git- tai pass-ajo</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pysäytetäänkö toiminto (%1)?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toiminto (%1) ei ole valmis. Pysäyttäminen voi jättää muutoksen puolitiehen: osa merkinnöistä salattu uudelleen ja osa ei, tai Git-vaihe katkennut, minkä jälkeen Git voi kieltäytyä toimimasta, kunnes .git/index.lock on poistettu.
+
+Pysäytetäänkö silti?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toiminto (%1) pysäytettiin ennen kuin se valmistui; säilö voi olla osittain muuttunut.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toiminto (%1) pysäytettiin.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Asetuksia ei avattu</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg-, Git- tai pass-komento on yhä käynnissä tai odottaa. Avaa asetukset uudelleen, kun se on valmis. Jos se ei valmistu, vastaa PIN-koodin tai salasanan kehotteeseen, jota se odottaa, tai peruuta se, tai käynnistä QtPass uudelleen. Uudelleenkäynnistys unohtaa, mitkä kansiot on vielä salattava uudelleen: ennen kuin mitään lähetetään, salaa uudelleen jokainen kansio, jonka uudelleensalaus ei valmistunut tai johon siirsit merkintöjä.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">piilotettu</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kertakäyttösalasanan salaisuus: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salasana: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3131,7 +3134,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole enää luettelossa.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3201,20 +3204,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salataanko nämäkin uudelleen?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n merkintä täällä tulisi luettavaksi tämän kansion luettelossa oleville, jotka eivät nyt voi lukea sitä ja joita et juuri lisännyt, joten se jätettiin ennalleen. Joku, joka voi lukea tätä kansiota, on ehkä kopioinut sen tänne kansiosta, jota hän ei voi lukea.</numerusform>
+            <numerusform>%n merkintää täällä tulisi luettaviksi tämän kansion luettelossa oleville, jotka eivät nyt voi lukea niitä ja joita et juuri lisännyt, joten ne jätettiin ennalleen. Joku, joka voi lukea tätä kansiota, on ehkä kopioinut ne tänne kansiosta, jota hän ei voi lukea.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Salataanko ne uudelleen tämän kansion vastaanottajille? Jos ei, ne pysyvät luettavissa vain niille, joille ne on nyt salattu.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3233,7 +3236,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Avaintasi ei voi viedä erikseen:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3415,27 +3420,27 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajan avain täsmää useampaan kuin yhteen avaimeen</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajien avaimia ei voi tarkistaa</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg ei pystynyt listaamaan avainrengasta, joten QtPass ei voi päätellä, viittaako jokainen vastaanottajaluettelon avaintunniste ja sormenjälki täsmälleen yhteen avaimeen. Mitään ei salattu.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 täsmää useampaan kuin yhteen avaimeen: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg voi salata mille tahansa niistä, joten tälle luettelolle ei salata mitään. Avain, joka sisältää jonkun toisen avaimen aliavaimena, on tehty tarkoituksella sellaiseksi: tarkastele sitä ja poista se, jos et odottanut sitä.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3495,31 +3500,31 @@ Jatketaanko?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick tai revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3540,7 +3545,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tämän kansion vastaanottajaluettelo muuttui sen jälkeen, kun käyttäjäikkuna luki sen, esimerkiksi Gitistä tulleen päivityksen vuoksi. Mitään ei kirjoitettu. Avaa ikkuna uudelleen nähdäksesi uuden luettelon.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3551,7 +3556,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toinen toiminto on yhä käynnissä. Odota, kunnes se on valmis, ja tallenna vastaanottajat sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3577,7 +3582,7 @@ Jatketaanko?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass lukee tiedoston %1 eri tavalla kuin tämä ikkuna (%2), joten se voi salata vastaanottajille, joita ei näytetä tässä. QtPass ei salaa sillä passin kautta: tarkista vastaanottajat, jolloin OK kirjoittaa luettelon uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3597,44 +3602,44 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">se alkaa tavujärjestysmerkillä (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">se sisältää NUL-tavun</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">siinä on Windowsin rivinvaihdot (rivinalkumerkki)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">se ei ole kelvollista UTF-8:aa</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rivillä %1 on muita tyhjämerkkejä kuin välilyöntejä ja sarkaimia</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rivi %1 alkaa yhdysmerkillä</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">sen viimeinen rivi ei pääty rivinvaihtoon</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git pull ei valmistunut %n sekunnissa; merkintää muokataan sellaisena kuin se on täällä.</numerusform>
+            <numerusform>Git pull ei valmistunut %n sekunnissa; merkintää muokataan sellaisena kuin se on täällä.</numerusform>
         </translation>
     </message>
     <message>
@@ -3751,19 +3756,23 @@ Jatketaanko?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kohdetta %1 ei ole aiemmin tallennettu tältä laitteelta, ja sen kansio saa vastaanottajansa yläpuolella olevasta kansiosta. Tallennus salaa sen vastaanottajille: %2.
+
+Jos et odottanut tätä kansiota tänne, se on ehkä nimetty uudelleen tai siirretty ja sen oma vastaanottajaluettelo poistettu. Tallennetaanko silti?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tallennus salaa kohteen %1 uudelleen sen kansion vastaanottajille, ja heihin kuuluu nyt joku, joka ei voi lukea sitä: %2.
+
+Jos et muuttanut sitä, kuka saa lukea tätä kansiota, sen vastaanottajaluetteloa on ehkä muutettu tai kansio siirretty. Tallennetaanko silti?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Annetaanko tälle merkinnälle uusia lukijoita?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3824,7 +3833,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kansion polku on lyhennetty yllä; pidä osoitinta sen päällä lukeaksesi sen kokonaan ennen tallennusta.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3840,8 +3849,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Tässä merkinnässä on %n merkin pituinen rivi, liian pitkä muokattavaksi täällä.</numerusform>
+            <numerusform>Tässä merkinnässä on %n merkin pituinen rivi, liian pitkä muokattavaksi täällä.</numerusform>
         </translation>
     </message>
     <message>
@@ -3886,7 +3895,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Annetaanko näille merkinnöille uusia lukijoita?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3895,7 +3904,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass salaa uudelleen jokaisen täällä olevan merkinnän, ja nämä tulisivat luettaviksi jollekulle niiden vastaanottajaluettelossa, joka ei voi lukea niitä nyt:
+
+%1
+
+Toisesta kansiosta kopioitu merkintä voi päätyä tänne juuri näin. Jatketaanko silti?</translation>
     </message>
 </context>
 <context>
@@ -3930,7 +3943,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Allekirjoitusavaimen %1 salaista avainta ei ole saatavilla, joten vastaanottajaluetteloa ei kirjoitettu.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3953,12 +3966,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on Git-tietovarasto salasanavaraston sisällä. Siirrä se pois varastosta ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole tavallinen tiedosto, ja Git voisi jäädä odottamaan sitä loputtomiin. Poista se tai tee siitä tavallinen tiedosto ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3978,7 +3991,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 ei valmistunut %2 minuutissa kohteessa %3, ja se pysäytettiin.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4246,56 +4259,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajaluettelo on linkki</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on linkki. pass salaisi sen kohdetiedoston vastaanottajille, kun taas QtPass näyttää yläpuolella olevan kansion luettelon, joten mitään ei salattu. Korvaa linkki luettelon kopiolla tai poista se.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajaluetteloa ei voi lukea</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole tavallinen tiedosto, jonka koko on enintään %2, joten QtPass ei voi näyttää, kenelle pass salaisi. Mitään ei salattu. Tarkista kansion vastaanottajat Käyttäjät-ikkunassa ja paina OK, jotta luettelo kirjoitetaan uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajaluettelo luetaan eri tavalla</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass lukee tiedoston %1 eri tavalla kuin Käyttäjät-ikkuna (%2), joten se voisi salata vastaanottajille, joita ikkuna ei näytä. Mitään ei salattu. Tarkista kansion vastaanottajat Käyttäjät-ikkunassa ja paina OK, jotta luettelo kirjoitetaan uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei salasanatiedosto</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on nimetty kuin salasana, mutta se ei ole tavallinen tiedosto (esimerkiksi nimetty putki). pass odottaisi sitä ikuisesti, joten mitään ei muutettu. Poista se ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nimessä on rivinvaihto</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">”%1” sisältää rivinvaihdon. pass lukisi sille toisen kansion vastaanottajaluettelon, joten mitään ei muutettu. Siirrä tai nimeä se ensin uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4307,8 +4320,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ja %n muu</numerusform>
+            <numerusform>ja %n muuta</numerusform>
         </translation>
     </message>
     <message>
@@ -4318,19 +4331,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kansiossa on muutoksia, joita Git ei ole tallentanut, ja pass committaisi ja lähettäisi ne tämän muutoksen mukana:
+
+%1
+
+Committaa, poista tai ohita ne ensin Gitillä ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Järjestelmä kirjoittaa %1 itse kansioihin, jotka tiedostonhallinta avaa (Finder macOS:ssä, Explorer Windowsissa, Dolphin KDE:ssä). Git jättää tällaiset tiedostot rauhaan jokaisessa kansiossa, kun jokainen alla olevan varaston .gitignore sisältää rivinsä ja on commitattu:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Muutokset, joita Git ei ole tallentanut</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4342,23 +4361,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Muutos on varastossa, mutta Git ei tallentanut sitä, joten sitä ei ole lähetetty, ja haku (pull) voi korvata sen (”!!” merkitsee tiedostoa, jonka Git ohittaa):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 sisältää nimen, jota QtPass ei voi lukea, joten se ei voi päätellä, kopioisiko kansion kopiointi jotain varaston ulkopuolelta. Mitään ei kopioitu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on symbolinen linkki tai liitospiste. Sen sisältävän kansion kopiointi kopioisi joissakin järjestelmissä varastoon sen, mihin se osoittaa. Mitään ei kopioitu; poista linkki ensin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei kopioitu</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4367,12 +4388,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git ohittaa nämä tiedostot vain siellä, missä ne nyt ovat, ja pass committaisi ja lähettäisi ne sinne, minne ne päätyvät:
+
+%1
+
+Siirrä ne pois kansiosta tai määritä Git ohittamaan ne myös siellä ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ohitettuja tiedostoja commitattaisiin</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4412,12 +4437,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 on jo olemassa, ja pass korvaisi sen. Mitään ei muutettu; nimeä toinen niistä ensin uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei siirretty</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4706,32 +4731,32 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Täsmää useampaan kuin yhteen avaimeen; säilytetty kirjoitetussa muodossa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Avaimia ei voitu tarkistaa; säilytetty kirjoitetussa muodossa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Täsmää useampaan kuin yhteen avaimeen; säilytetty kirjoitetussa muodossa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei tarkistettu; säilytetty kirjoitetussa muodossa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Avainta ei löytynyt avainnipusta, tai se ei ole käytettävissä</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ei haettu avainnipusta</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4746,7 +4771,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tämän kansion vastaanottajaluettelo muuttui, kun tämä ikkuna oli auki, esimerkiksi Gitistä tulleen päivityksen vuoksi. OK olisi kirjoittanut vanhan luettelon takaisin. Sulje tämä ikkuna ja avaa se uudelleen nähdäksesi uuden luettelon.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

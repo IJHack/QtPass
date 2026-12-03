@@ -996,7 +996,7 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Process %1 tika apturēts</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1066,7 +1066,7 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ir simboliskā saite, tāpēc atslēga tur netika saglabāta. Izvēlieties citu nosaukumu.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1341,7 +1341,7 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parakstīšanas atslēga %1 atbilst vairāk nekā vienai atslēgai: %2. gpg var vērtēt parakstu pēc jebkuras no tām, tāpēc netiek pieņemts neviens parakstīts saņēmēju saraksts. Atslēga, kurā kāda cita parakstīšanas atslēga ir kā apakšatslēga, ir apzināti tā izveidota: apskatiet to un izdzēsiet, ja to negaidījāt.</translation>
     </message>
 </context>
 <context>
@@ -1648,7 +1648,7 @@ Jūs nevarēsiet mainīt lietotāju sarakstu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pāršifrē %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1676,7 +1676,7 @@ Jūs nevarēsiet mainīt lietotāju sarakstu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saņemšana (pull) apstājās, pirms glabātuve bija sinhronizēta ar savu attālo repozitāriju, un tajā var būt palikuši saņemto komitu faili. Pirms pāršifrēšanas pārbaudiet glabātuvi ar git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1760,76 +1760,76 @@ Jūs nevarēsiet mainīt lietotāju sarakstu!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">jebkurš no saraksta: ieraksta saņēmējus nevar noteikt</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nav parasts fails, tāpēc saņēmēji netika mainīti. Pārvietojiet to citur un pēc tam vēlreiz saglabājiet saņēmējus.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Iepriekšējas pāršifrēšanas atlikumi</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n iepriekšējas pāršifrēšanas atlikums ir jāpārskata, pirms darbību var sākt:</numerusform>
+            <numerusform>%n iepriekšējas pāršifrēšanas atlikumi ir jāpārskata, pirms darbību var sākt:</numerusform>
+            <numerusform>%n iepriekšējas pāršifrēšanas atlikumu ir jāpārskata, pirms darbību var sākt:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 vairs nav parasts fails vai ir pārāk liels, tāpēc netika pāršifrēts.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 vairs nav parasts fails vai atrodas aiz saites, tāpēc netika pāršifrēts.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">saņēmējs, kuru gpg nenosauc</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 netika pāršifrēts: tas kļūtu lasāms %2, bet to nevar nolasīt, lai par to pajautātu (pārāk liels vai nav parasts fails).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tā saņēmējus nevar noteikt (slēpti atslēgu ID); tas kļūtu lasāms %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">kļūtu lasāms %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">joprojām var būt lasāms kādam, kas izņemts no saraksta</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">joprojām lasāms %1, kurš tika izņemts</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Netiek nosūtīts: nemainīts atstāts ieraksts joprojām ir lasāms izņemtam saņēmējam</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav ko pāršifrēt: pēdējā izpilde šos ierakstus nenosauca</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1876,12 +1876,12 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pārvietošana nav sākta</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 joprojām tiek pārvietots vai pāršifrēts. Pārvietojiet to vēlreiz, kad tas būs pabeigts.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2045,34 +2045,34 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Starpliktuve</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šis teksts satur privāto atslēgu. QtPass importē tikai publiskās atslēgas, tāpēc nekas netika importēts. Importējiet publisko atslēgu: to izvada gpg --armor --export.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg šajā tekstā neatrada nevienu atslēgu, tāpēc nekas netika importēts.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Šis teksts satur %n atslēgu. QtPass importē pa vienai atslēgai un to nosauc, lai jūs varētu pārbaudīt tās pirkstu nospiedumu: nekas netika importēts. Importējiet katru atslēgu atsevišķi.</numerusform>
+            <numerusform>Šis teksts satur %n atslēgas. QtPass importē pa vienai atslēgai un to nosauc, lai jūs varētu pārbaudīt tās pirkstu nospiedumu: nekas netika importēts. Importējiet katru atslēgu atsevišķi.</numerusform>
+            <numerusform>Šis teksts satur %n atslēgu. QtPass importē pa vienai atslēgai un to nosauc, lai jūs varētu pārbaudīt tās pirkstu nospiedumu: nekas netika importēts. Importējiet katru atslēgu atsevišķi.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg nepabeidza importēšanu %n sekundes laikā un tika apturēts. Daļa atslēgas jau var būt jūsu atslēgu saišķī: pirms lietošanas pārbaudiet to ar gpg --list-keys.</numerusform>
+            <numerusform>gpg nepabeidza importēšanu %n sekunžu laikā un tika apturēts. Daļa atslēgas jau var būt jūsu atslēgu saišķī: pirms lietošanas pārbaudiet to ar gpg --list-keys.</numerusform>
+            <numerusform>gpg nepabeidza importēšanu %n sekunžu laikā un tika apturēts. Daļa atslēgas jau var būt jūsu atslēgu saišķī: pirms lietošanas pārbaudiet to ar gpg --list-keys.</numerusform>
         </translation>
     </message>
     <message>
@@ -2090,7 +2090,7 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nav noformēts kā ASCII bruņota atslēga: tajā ir rinda, kas garāka par %2 rakstzīmēm, vai vairāk nekā %3 rindas.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2134,7 +2134,8 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG ziņoja par problēmu, uzskaitot slepenās atslēgas:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2219,7 +2220,7 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vārdā vai parolē ir puse rakstzīmes, piemēram, bojāta emocijzīme. Ievadiet to vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2775,75 +2776,77 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">atšifrēšana</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">komandas izpilde</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apturēt vēl notiekošo darbību (%1)</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apturēt</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apturēt vēl notiekošo gpg, git vai pass izpildi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Apturēt darbību (%1)?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Darbība (%1) vēl nav pabeigta. Apturēšana var atstāt izmaiņas pusratā: daži ieraksti atkārtoti šifrēti, citi nē, vai pārtraukts Git solis, pēc kura Git var atteikties darboties, līdz tiek noņemts .git/index.lock.
+
+Tomēr apturēt?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Darbība (%1) tika apturēta pirms tās beigām; glabātuve var būt daļēji mainīta.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Darbība (%1) apturēta.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Iestatījumi netika atvērti</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg, Git vai pass komanda joprojām darbojas vai gaida. Atveriet iestatījumus vēlreiz, kad tā būs pabeigta. Ja tā nebeidzas, atbildiet uz PIN vai paroles uzvedni, ko tā gaida, vai atceliet to, vai restartējiet QtPass. Restartējot tiek aizmirsts, kuras mapes vēl jāpāršifrē: pirms kaut kas tiek nosūtīts, pāršifrējiet katru mapi, kuras pāršifrēšana netika pabeigta vai uz kuru pārvietojāt ierakstus.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">paslēpts</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vienreizējās paroles noslēpums: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parole: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2913,7 +2916,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 vairs nav sarakstā.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -2954,21 +2957,21 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pāršifrēt arī šos?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ieraksts šeit kļūtu lasāms cilvēkiem no šīs mapes saraksta, kuri to pašlaik nevar lasīt un kurus jūs tikko nepievienojāt, tāpēc tas atstāts nemainīts. Kāds, kurš var lasīt šo mapi, varētu būt to iekopējis šeit no mapes, kuru pats nevar lasīt.</numerusform>
+            <numerusform>%n ieraksti šeit kļūtu lasāmi cilvēkiem no šīs mapes saraksta, kuri tos pašlaik nevar lasīt un kurus jūs tikko nepievienojāt, tāpēc tie atstāti nemainīti. Kāds, kurš var lasīt šo mapi, varētu būt tos iekopējis šeit no mapes, kuru pats nevar lasīt.</numerusform>
+            <numerusform>%n ierakstu šeit kļūtu lasāmi cilvēkiem no šīs mapes saraksta, kuri tos pašlaik nevar lasīt un kurus jūs tikko nepievienojāt, tāpēc tie atstāti nemainīti. Kāds, kurš var lasīt šo mapi, varētu būt tos iekopējis šeit no mapes, kuru pats nevar lasīt.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pāršifrēt tos šīs mapes saņēmējiem? Ja nē, tie paliek lasāmi tikai tiem, kam tie šifrēti pašlaik.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -2987,7 +2990,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jūsu atslēgu nevar eksportēt atsevišķi:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3191,27 +3196,27 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saņēmēja atslēga atbilst vairāk nekā vienai atslēgai</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nevar pārbaudīt saņēmēju atslēgas</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg nespēja uzskaitīt atslēgu saišķi, tāpēc QtPass nevar noteikt, vai katrs atslēgas ID un pirkstu nospiedums saņēmēju sarakstā norāda tieši vienu atslēgu. Nekas netika šifrēts.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 atbilst vairāk nekā vienai atslēgai: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg var šifrēt jebkurai no tām, tāpēc šim sarakstam nekas netiek šifrēts. Atslēga, kurā kāda cita atslēga ir kā apakšatslēga, ir apzināti tā izveidota: apskatiet to un izdzēsiet, ja to negaidījāt.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3271,31 +3276,31 @@ Turpināt?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick vai revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3316,7 +3321,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šīs mapes saņēmēju saraksts mainījās pēc tam, kad lietotāju dialogs to nolasīja, piemēram, atjauninājuma no Git dēļ. Nekas netika ierakstīts. Atveriet dialogu vēlreiz, lai redzētu jauno sarakstu.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3327,7 +3332,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Joprojām darbojas cita darbība. Uzgaidiet, līdz tā beidzas, un pēc tam vēlreiz saglabājiet saņēmējus.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3353,7 +3358,7 @@ Turpināt?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass nolasa %1 citādi nekā šis dialogs (%2), tāpēc tas var šifrēt saņēmējiem, kas šeit nav parādīti. QtPass ar to caur pass nešifrēs: pārbaudiet saņēmējus, un tad OK ierakstīs sarakstu no jauna.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3373,45 +3378,45 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tas sākas ar baitu secības zīmi (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tajā ir NUL baits</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tajā ir Windows rindu beigas (kursora atgriezes rakstzīme)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tas nav derīgs UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. rindā ir atstarpes rakstzīmes, kas nav atstarpes vai tabulācijas</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. rinda sākas ar domuzīmi</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tā pēdējai rindai nav rindas beigu</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git saņemšana netika pabeigta %n sekundes laikā; ieraksts tiek rediģēts tāds, kāds tas ir šeit.</numerusform>
+            <numerusform>Git saņemšana netika pabeigta %n sekunžu laikā; ieraksts tiek rediģēts tāds, kāds tas ir šeit.</numerusform>
+            <numerusform>Git saņemšana netika pabeigta %n sekunžu laikā; ieraksts tiek rediģēts tāds, kāds tas ir šeit.</numerusform>
         </translation>
     </message>
     <message>
@@ -3528,19 +3533,23 @@ Turpināt?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 vēl nav saglabāts no šīs ierīces, un tā mape saņēmējus pārņem no augstākas mapes. Saglabājot tas tiks šifrēts šiem saņēmējiem: %2.
+
+Ja negaidījāt šeit šo mapi, tā var būt pārdēvēta vai pārvietota un tās pašas saņēmēju saraksts noņemts. Tomēr saglabāt?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saglabājot %1 tiek pāršifrēts tā mapes saņēmējiem, un starp tiem tagad ir kāds, kurš to nevar lasīt: %2.
+
+Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts var būt mainīts vai mape pārvietota. Tomēr saglabāt?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piešķirt šim ierakstam jaunus lasītājus?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3601,7 +3610,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mapes ceļš augstāk ir saīsināts; pirms saglabāšanas turiet virs tā rādītāju, lai izlasītu to pilnībā.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3617,9 +3626,9 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Šim ierakstam ir rinda ar %n rakstzīmi — pārāk gara, lai to rediģētu šeit.</numerusform>
+            <numerusform>Šim ierakstam ir rinda ar %n rakstzīmēm — pārāk gara, lai to rediģētu šeit.</numerusform>
+            <numerusform>Šim ierakstam ir rinda ar %n rakstzīmēm — pārāk gara, lai to rediģētu šeit.</numerusform>
         </translation>
     </message>
     <message>
@@ -3666,7 +3675,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Piešķirt šiem ierakstiem jaunus lasītājus?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3675,7 +3684,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass atkārtoti šifrē katru šeit esošo ierakstu, un šie kļūtu lasāmi kādam no to saņēmēju saraksta, kurš tos pašlaik nevar lasīt:
+
+%1
+
+Ieraksts, kas iekopēts no citas mapes, šeit var nonākt tieši tā. Tomēr turpināt?</translation>
     </message>
 </context>
 <context>
@@ -3710,7 +3723,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parakstīšanas atslēgas %1 slepenā atslēga nav pieejama, tāpēc saņēmēju saraksts netika ierakstīts.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3734,12 +3747,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ir Git repozitārijs glabātuves iekšpusē. Pārvietojiet to ārpus glabātuves un pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nav parasts fails, un Git varētu to gaidīt bezgalīgi. Noņemiet to vai padariet par parastu failu un pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3759,7 +3772,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 netika pabeigts %2 minūšu laikā mapē %3 un tika apturēts.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4027,56 +4040,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saņēmēju saraksts ir saite</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ir saite. pass šifrētu saņēmējiem no faila, uz kuru tā norāda, bet QtPass rāda augstākas mapes sarakstu, tāpēc nekas netika šifrēts. Aizstājiet saiti ar saraksta kopiju vai noņemiet to.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saņēmēju sarakstu nevar nolasīt</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nav parasts fails, kas nepārsniedz %2, tāpēc QtPass nevar parādīt, kam pass šifrētu. Nekas netika šifrēts. Pārbaudiet šīs mapes saņēmējus logā “Lietotāji” un nospiediet OK, lai sarakstu ierakstītu no jauna.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saņēmēju saraksts tiek nolasīts citādi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass nolasa %1 citādi nekā dialogs “Lietotāji” (%2), tāpēc tas varētu šifrēt saņēmējiem, kurus dialogs nerāda. Nekas netika šifrēts. Pārbaudiet šīs mapes saņēmējus logā “Lietotāji” un nospiediet OK, lai sarakstu ierakstītu no jauna.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav paroles fails</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ir nosaukts kā parole, bet nav parasts fails (piemēram, nosaukta caurule). pass to gaidītu mūžīgi, tāpēc nekas netika mainīts. Noņemiet to un pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nosaukumā ir rindas pārtraukums</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">“%1” satur rindas pārtraukumu. pass tam nolasītu citas mapes saņēmēju sarakstu, tāpēc nekas netika mainīts. Vispirms pārvietojiet vai pārdēvējiet to.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4088,9 +4101,9 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>un vēl %n</numerusform>
+            <numerusform>un vēl %n</numerusform>
+            <numerusform>un vēl %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4100,19 +4113,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mapē ir izmaiņas, ko Git nav reģistrējis, un pass tās iekomitētu un nosūtītu kopā ar šo:
+
+%1
+
+Vispirms ar Git tās iekomitējiet, noņemiet vai ignorējiet un pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sistēma pati raksta %1 mapēs, kuras atver failu pārvaldnieks (Finder sistēmā macOS, Explorer sistēmā Windows, Dolphin vidē KDE). Git šādus failus neaiztiek nevienā mapē, tiklīdz katrs .gitignore zemāk norādītajā glabātuvē satur savas rindas un ir iekomitēts:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmaiņas, ko Git nav reģistrējis</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4124,23 +4143,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Izmaiņa ir glabātuvē, bet Git to nereģistrēja, tāpēc tā nav nosūtīta, un saņemšana (pull) to var pārrakstīt (“!!” apzīmē failu, ko Git ignorē):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 satur nosaukumu, ko QtPass nevar nolasīt, tāpēc nevar noteikt, vai mapes kopēšana nenokopētu kaut ko no ārpuses glabātuves. Nekas netika nokopēts.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ir simboliska saite vai savienojuma punkts. Kopējot mapi, kurā tā atrodas, dažās sistēmās glabātuvē tiktu nokopēts tas, uz ko tā norāda. Nekas netika nokopēts; vispirms noņemiet saiti.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav nokopēts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4149,12 +4170,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git ignorē šos failus tikai tur, kur tie ir tagad, bet pass tos iekomitētu un nosūtītu tur, kur tie nonāks:
+
+%1
+
+Pārvietojiet tos ārā no mapes vai lieciet Git tos ignorēt arī tur un pēc tam mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tiktu iekomitēti ignorēti faili</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4194,12 +4219,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 jau eksistē, un pass to aizstātu. Nekas netika mainīts; vispirms pārdēvējiet vienu no tiem.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav pārvietots</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4455,32 +4480,32 @@ Parastajiem ierakstiem ir uzticama šifrēšanas atslēga; atlasiet tos, lai ļa
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atbilst vairāk nekā vienai atslēgai; saglabāts, kā rakstīts</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atslēgas nevarēja pārbaudīt; saglabāts, kā rakstīts</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atbilst vairāk nekā vienai atslēgai; saglabāts, kā rakstīts</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav pārbaudīts; saglabāts, kā rakstīts</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atslēga nav atrasta atslēgu saišķī vai nav lietojama</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nav meklēts atslēgu saišķī</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4495,7 +4520,7 @@ Parastajiem ierakstiem ir uzticama šifrēšanas atslēga; atlasiet tos, lai ļa
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šīs mapes saņēmēju saraksts mainījās, kamēr šis dialogs bija atvērts, piemēram, atjauninājuma no Git dēļ. OK būtu ierakstījis atpakaļ veco sarakstu. Aizveriet šo dialogu un atveriet to vēlreiz, lai redzētu jauno sarakstu.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

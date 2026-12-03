@@ -996,7 +996,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 dihentikan</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1066,7 +1066,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 adalah tautan simbolik, jadi kunci tidak disimpan di sana. Pilih nama lain.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1339,7 +1339,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci penandatangan %1 cocok dengan lebih dari satu kunci: %2. gpg dapat menilai tanda tangan dengan salah satu dari kunci itu, jadi tidak ada daftar penerima bertanda tangan yang diterima. Kunci yang memuat kunci penandatangan milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
     </message>
 </context>
 <context>
@@ -1646,7 +1646,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mengenkripsi ulang %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1674,7 +1674,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull berhenti sebelum penyimpanan selaras dengan remote-nya, dan mungkin meninggalkan berkas dari commit yang ditarik di dalamnya. Periksa penyimpanan dengan git sebelum mengenkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1752,74 +1752,74 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">siapa pun dalam daftar: penerima entri tidak dapat diketahui</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukan berkas biasa, jadi penerima tidak diubah. Pindahkan berkas itu ke tempat lain, lalu simpan penerima lagi.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sisa dari enkripsi ulang sebelumnya</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n sisa dari enkripsi ulang sebelumnya perlu diperiksa sebelum proses dapat dimulai:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukan lagi berkas biasa, atau terlalu besar, dan tidak dienkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukan lagi berkas biasa, atau berada di balik tautan, dan tidak dienkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">penerima yang tidak disebutkan oleh gpg</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 tidak dienkripsi ulang: entri ini akan dapat dibaca oleh %2, dan tidak dapat dibaca untuk menanyakannya kepada Anda (terlalu besar, atau bukan berkas biasa).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">penerimanya tidak dapat diketahui (ID kunci tersembunyi); akan dapat dibaca oleh %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">akan dapat dibaca oleh %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mungkin masih dapat dibaca oleh seseorang yang dikeluarkan dari daftar</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">masih dapat dibaca oleh %1, yang telah dihapus</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak melakukan push: entri yang dibiarkan apa adanya masih dapat dibaca oleh penerima yang dihapus</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak ada yang perlu dienkripsi ulang: entri tersebut tidak disebut oleh proses terakhir</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1866,12 +1866,12 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pemindahan tidak dimulai</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 masih sedang dipindahkan atau dienkripsi ulang. Pindahkan lagi setelah proses itu selesai.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2033,30 +2033,30 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Papan klip</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Teks ini memuat kunci privat. QtPass hanya mengimpor kunci publik, jadi tidak ada yang diimpor. Impor kunci publiknya: gpg --armor --export akan menuliskannya.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg tidak menemukan kunci dalam teks ini, jadi tidak ada yang diimpor.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Teks ini memuat %n kunci. QtPass mengimpor satu kunci setiap kali dan menyebutkan namanya, agar Anda dapat memeriksa sidik jarinya: tidak ada yang diimpor. Impor setiap kunci secara terpisah.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>gpg tidak menyelesaikan impor dalam %n detik dan dihentikan. Sebagian kunci mungkin sudah ada di keyring Anda: periksa dengan gpg --list-keys sebelum menggunakannya.</numerusform>
         </translation>
     </message>
     <message>
@@ -2074,7 +2074,7 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 tidak tersusun seperti kunci ASCII-armored: ada baris yang lebih dari %2 karakter atau lebih dari %3 baris.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2118,7 +2118,8 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG melaporkan masalah saat menampilkan daftar kunci rahasia:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2203,7 +2204,7 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nama atau frasa sandi berisi setengah karakter, misalnya emoji yang rusak. Ketik ulang.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2755,75 +2756,77 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">proses dekripsi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">perintah</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hentikan %1 yang masih berjalan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hentikan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hentikan proses gpg, git, atau pass yang masih berjalan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hentikan %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 belum selesai. Menghentikannya dapat membuat perubahannya setengah jadi: sebagian entri sudah dienkripsi ulang dan yang lain belum, atau langkah Git terputus, setelah itu Git mungkin menolak berjalan sampai .git/index.lock dihapus.
+
+Tetap hentikan?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 dihentikan sebelum selesai; penyimpanan kata sandi mungkin sudah berubah sebagian.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 dihentikan.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pengaturan tidak dibuka</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Perintah gpg, Git, atau pass masih berjalan atau menunggu. Buka pengaturan lagi setelah perintah itu selesai. Jika tidak kunjung selesai, jawab atau batalkan permintaan PIN atau kata sandi yang ditunggunya, atau mulai ulang QtPass. Memulai ulang akan melupakan folder mana yang masih perlu dienkripsi ulang: enkripsi ulang setiap folder yang enkripsi ulangnya belum selesai, atau yang menjadi tujuan pemindahan entri, sebelum apa pun di-push.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">disembunyikan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rahasia kata sandi sekali pakai: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kata sandi: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2889,7 +2892,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 tidak lagi ada dalam daftar.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -2928,19 +2931,19 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Enkripsi ulang juga entri ini?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>%n entri di sini akan dapat dibaca oleh orang dalam daftar folder ini yang saat ini tidak dapat membacanya, dan yang tidak baru saja Anda tambahkan, jadi entri tersebut dibiarkan apa adanya. Seseorang yang dapat membaca folder ini mungkin telah menyalinnya dari folder yang tidak dapat mereka baca.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Enkripsi ulang entri tersebut untuk penerima folder ini? Jika tidak, entri tersebut tetap hanya dapat dibaca oleh siapa pun yang saat ini menjadi tujuan enkripsinya.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -2959,7 +2962,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci Anda tidak dapat diekspor secara terpisah:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3163,27 +3168,27 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci penerima cocok dengan lebih dari satu kunci</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak dapat memeriksa kunci penerima</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg tidak dapat menampilkan daftar keyring, jadi QtPass tidak dapat memastikan apakah setiap ID kunci dan sidik jari dalam daftar penerima hanya menunjuk satu kunci. Tidak ada yang dienkripsi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 cocok dengan lebih dari satu kunci: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg dapat mengenkripsi ke salah satu dari kunci itu, jadi tidak ada yang dienkripsi ke daftar ini. Kunci yang memuat kunci milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3243,31 +3248,31 @@ Lanjutkan?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick atau revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3288,7 +3293,7 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima folder ini berubah setelah dialog Pengguna membacanya, misalnya karena pembaruan dari Git. Tidak ada yang ditulis. Buka dialog lagi untuk melihat daftar yang baru.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3299,7 +3304,7 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Operasi lain masih berjalan. Tunggu hingga selesai, lalu simpan penerima lagi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3325,7 +3330,7 @@ Lanjutkan?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass membaca %1 secara berbeda dari dialog ini (%2), jadi pass mungkin mengenkripsi ke penerima yang tidak ditampilkan di sini. QtPass tidak akan mengenkripsi dengannya melalui pass: periksa penerima, lalu OK akan menulis ulang daftarnya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3345,43 +3350,43 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">diawali dengan byte-order mark</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">berisi byte NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">memiliki akhir baris Windows (carriage return)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bukan UTF-8 yang valid</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">baris %1 berisi spasi putih selain spasi dan tab</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">baris %1 diawali dengan tanda hubung</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">baris terakhirnya tidak memiliki akhir baris</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Git pull tidak selesai dalam %n detik; mengedit entri sebagaimana adanya di sini.</numerusform>
         </translation>
     </message>
     <message>
@@ -3498,19 +3503,23 @@ Lanjutkan?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 belum pernah disimpan dari perangkat ini, dan foldernya mengambil penerima dari folder di atasnya. Menyimpan akan mengenkripsinya ke: %2.
+
+Jika Anda tidak menyangka folder ini ada di sini, folder ini mungkin telah diganti nama atau dipindahkan, dan daftar penerimanya sendiri telah dihapus. Tetap simpan?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Menyimpan akan mengenkripsi ulang %1 ke penerima foldernya, dan kini itu mencakup seseorang yang tidak dapat membacanya: %2.
+
+Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya mungkin telah diubah atau folder telah dipindahkan. Tetap simpan?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beri entri ini pembaca baru?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3571,7 +3580,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Jalur folder di atas dipersingkat; arahkan penunjuk ke atasnya untuk membacanya secara utuh sebelum menyimpan.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3587,7 +3596,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Entri ini memiliki baris sepanjang %n karakter, terlalu panjang untuk diedit di sini.</numerusform>
         </translation>
     </message>
     <message>
@@ -3630,7 +3639,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Beri entri-entri ini pembaca baru?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3639,7 +3648,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass mengenkripsi ulang setiap entri di sini, dan entri ini akan dapat dibaca oleh seseorang dalam daftar penerimanya yang saat ini tidak dapat membacanya:
+
+%1
+
+Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Tetap lanjutkan?</translation>
     </message>
 </context>
 <context>
@@ -3674,7 +3687,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci rahasia dari kunci penandatangan %1 tidak tersedia, jadi tidak ada daftar penerima yang ditulis.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3696,12 +3709,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 adalah repositori Git di dalam penyimpanan. Pindahkan keluar dari penyimpanan, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukan berkas biasa, dan Git bisa menunggunya selamanya. Hapus atau jadikan berkas biasa, lalu coba lagi.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3721,7 +3734,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 tidak selesai dalam %2 menit di %3, dan dihentikan.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -3989,56 +4002,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima adalah tautan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 adalah tautan. pass akan mengenkripsi ke penerima dalam berkas yang ditunjuknya, sementara QtPass menampilkan daftar dari folder di atasnya, jadi tidak ada yang dienkripsi. Ganti tautan dengan salinan daftar, atau hapus tautan itu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima tidak dapat dibaca</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukan berkas biasa berukuran paling besar %2, jadi QtPass tidak dapat menampilkan kepada siapa pass akan mengenkripsi. Tidak ada yang dienkripsi. Periksa penerima di Pengguna untuk folder itu dan tekan OK untuk menulis ulang daftarnya.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima dibaca secara berbeda</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass membaca %1 secara berbeda dari dialog Pengguna (%2), jadi pass bisa mengenkripsi ke penerima yang tidak ditampilkan dialog. Tidak ada yang dienkripsi. Periksa penerima di Pengguna untuk folder itu dan tekan OK untuk menulis ulang daftarnya.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bukan berkas kata sandi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 dinamai seperti kata sandi tetapi bukan berkas biasa (misalnya named pipe). pass akan menunggunya selamanya, jadi tidak ada yang diubah. Hapus, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nama memuat pemisah baris</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; memuat pemisah baris. pass akan membaca daftar penerima folder lain untuknya, jadi tidak ada yang diubah. Pindahkan atau ganti namanya terlebih dahulu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4050,7 +4063,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>dan %n lainnya</numerusform>
         </translation>
     </message>
     <message>
@@ -4060,19 +4073,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Folder ini memuat perubahan yang belum dicatat Git, dan pass akan melakukan commit dan push atas perubahan itu bersama perubahan ini:
+
+%1
+
+Commit, hapus, atau abaikan perubahan itu dengan Git terlebih dahulu, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sistem menulis %1 sendiri di folder yang dibuka pengelola berkas (Finder di macOS, Explorer di Windows, Dolphin di KDE). Git mengabaikan berkas semacam itu di setiap folder setelah setiap .gitignore di penyimpanan berikut memuat baris-barisnya dan sudah di-commit:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Perubahan yang belum dicatat Git</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4084,23 +4103,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Perubahan sudah ada di penyimpanan, tetapi Git tidak mencatatnya, jadi perubahan itu tidak di-push, dan pull dapat menimpanya (&quot;!!&quot; menandai berkas yang diabaikan Git):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 memuat nama yang tidak dapat dibaca QtPass, jadi QtPass tidak dapat memastikan apakah menyalin folder akan menyalin sesuatu dari luar penyimpanan. Tidak ada yang disalin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 adalah tautan simbolik atau junction. Menyalin folder yang memuatnya akan, pada beberapa sistem, menyalin apa yang ditunjuknya ke dalam penyimpanan. Tidak ada yang disalin; hapus tautan itu terlebih dahulu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak disalin</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4109,12 +4130,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git hanya mengabaikan berkas ini di lokasinya sekarang, dan pass akan melakukan commit dan push atas berkas itu di lokasi tujuannya:
+
+%1
+
+Pindahkan berkas itu keluar dari folder, atau buat Git juga mengabaikannya di sana, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Berkas yang diabaikan akan di-commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4154,12 +4179,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 sudah ada, dan pass akan menimpanya. Tidak ada yang diubah; ganti nama salah satunya terlebih dahulu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak dipindahkan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4409,32 +4434,32 @@ Enkripsi tidak dapat dilakukan ke entri [TIDAK VALID] dan [KEDALUWARSA]; entri [
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cocok dengan lebih dari satu kunci; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci tidak dapat diperiksa; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dimiliki oleh lebih dari satu kunci; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak diperiksa; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci tidak ditemukan di keyring, atau tidak dapat digunakan</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tidak dicari di keyring</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4449,7 +4474,7 @@ Enkripsi tidak dapat dilakukan ke entri [TIDAK VALID] dan [KEDALUWARSA]; entri [
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima folder ini berubah saat dialog ini terbuka, misalnya karena pembaruan dari Git. OK akan menulis kembali daftar lama. Tutup dialog ini dan buka lagi untuk melihat daftar yang baru.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

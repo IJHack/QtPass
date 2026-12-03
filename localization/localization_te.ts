@@ -996,7 +996,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఆపివేయబడింది</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1066,7 +1066,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఒక సింబాలిక్ లింక్, కాబట్టి కీ అక్కడ సేవ్ చేయబడలేదు. వేరే పేరును ఎంచుకోండి.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1340,7 +1340,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">సంతకం కీ %1 ఒకటి కంటే ఎక్కువ కీలలో ఉంది: %2. gpg వీటిలో దేని ఆధారంగానైనా సంతకాన్ని నిర్ధారించవచ్చు, కాబట్టి సంతకం చేసిన గ్రహీతల జాబితా ఏదీ ఆమోదించబడదు. వేరొకరి సంతకం కీని సబ్‌కీగా కలిగి ఉన్న కీ ఉద్దేశపూర్వకంగా అలా తయారు చేయబడింది: దాన్ని పరిశీలించండి, మీరు దాన్ని ఊహించకపోతే తొలగించండి.</translation>
     </message>
 </context>
 <context>
@@ -1647,7 +1647,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ను రీ-ఎన్క్రిప్ట్ చేస్తోంది</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1675,7 +1675,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">స్టోర్ దాని రిమోట్‌తో తాజాగా అయ్యేలోపే పుల్ ఆగిపోయింది, మరియు పుల్ చేసిన కమిట్‌ల ఫైళ్లను దానిలో వదిలి ఉండవచ్చు. రీ-ఎన్క్రిప్ట్ చేసే ముందు స్టోర్‌ను git తో తనిఖీ చేయండి.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1756,75 +1756,75 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">జాబితాలోని ఎవరైనా: ఎంట్రీ గ్రహీతలు ఎవరో చెప్పలేము</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 సాధారణ ఫైల్ కాదు, కాబట్టి గ్రహీతలు మార్చబడలేదు. దాన్ని అడ్డు లేకుండా వేరే చోటికి తరలించి, ఆపై గ్రహీతలను మళ్లీ సేవ్ చేయండి.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">మునుపటి రీ-ఎన్క్రిప్షన్ నుండి మిగిలినవి</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>మునుపటి రీ-ఎన్క్రిప్షన్ నుండి మిగిలిన %n అంశాన్ని రన్ ప్రారంభమయ్యే ముందు పరిశీలించాలి:</numerusform>
+            <numerusform>మునుపటి రీ-ఎన్క్రిప్షన్ నుండి మిగిలిన %n అంశాలను రన్ ప్రారంభమయ్యే ముందు పరిశీలించాలి:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇకపై సాధారణ ఫైల్ కాదు, లేదా చాలా పెద్దది, కాబట్టి రీ-ఎన్క్రిప్ట్ చేయబడలేదు.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇకపై సాధారణ ఫైల్ కాదు, లేదా ఒక లింక్ వెనుక ఉంది, కాబట్టి రీ-ఎన్క్రిప్ట్ చేయబడలేదు.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg పేరు చెప్పని ఒక గ్రహీత</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 రీ-ఎన్క్రిప్ట్ చేయబడలేదు: అది %2 కు చదవగలిగేలా అవుతుంది, మరియు దాని గురించి అడగడానికి దాన్ని చదవలేము (చాలా పెద్దది, లేదా సాధారణ ఫైల్ కాదు).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">దాని గ్రహీతలు ఎవరో చెప్పలేము (దాచిన కీ ఐడిలు); అది %1 కు చదవగలిగేలా అవుతుంది</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 కు చదవగలిగేలా అవుతుంది</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">జాబితా నుండి తీసివేసిన ఎవరైనా ఇంకా చదవగలిగే అవకాశం ఉంది</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">తీసివేయబడిన %1 ఇంకా చదవగలరు</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">పుష్ చేయడం లేదు: ఉన్నట్లే వదిలేసిన ఒక ఎంట్రీని తీసివేసిన గ్రహీత ఇంకా చదవగలరు</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">రీ-ఎన్క్రిప్ట్ చేయడానికి ఏమీ లేదు: ఆ ఎంట్రీలను చివరి రన్ పేర్కొనలేదు</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1871,12 +1871,12 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">తరలింపు ప్రారంభించబడలేదు</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇంకా తరలించబడుతోంది లేదా రీ-ఎన్క్రిప్ట్ చేయబడుతోంది. అది పూర్తయిన తర్వాత దాన్ని మళ్లీ తరలించండి.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2039,32 +2039,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">క్లిప్‌బోర్డ్</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఈ టెక్స్ట్‌లో ఒక ప్రైవేట్ కీ ఉంది. QtPass పబ్లిక్ కీలను మాత్రమే దిగుమతి చేస్తుంది, కాబట్టి ఏదీ దిగుమతి చేయబడలేదు. పబ్లిక్ కీని దిగుమతి చేయండి: gpg --armor --export దాన్ని రాస్తుంది.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg కు ఈ టెక్స్ట్‌లో ఏ కీ కనిపించలేదు, కాబట్టి ఏదీ దిగుమతి చేయబడలేదు.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ఈ టెక్స్ట్‌లో %n కీలు ఉన్నాయి. మీరు దాని ఫింగర్‌ప్రింట్‌ను తనిఖీ చేయగలిగేలా QtPass ఒకసారికి ఒక కీని దిగుమతి చేసి దాని పేరు చూపుతుంది: ఏదీ దిగుమతి చేయబడలేదు. ప్రతి కీని విడిగా దిగుమతి చేయండి.</numerusform>
+            <numerusform>ఈ టెక్స్ట్‌లో %n కీలు ఉన్నాయి. మీరు దాని ఫింగర్‌ప్రింట్‌ను తనిఖీ చేయగలిగేలా QtPass ఒకసారికి ఒక కీని దిగుమతి చేసి దాని పేరు చూపుతుంది: ఏదీ దిగుమతి చేయబడలేదు. ప్రతి కీని విడిగా దిగుమతి చేయండి.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg %n సెకనులో దిగుమతిని పూర్తి చేయలేదు మరియు ఆపివేయబడింది. కీలో కొంత భాగం ఇప్పటికే మీ కీరింగ్‌లో ఉండవచ్చు: దాన్ని ఉపయోగించే ముందు gpg --list-keys తో తనిఖీ చేయండి.</numerusform>
+            <numerusform>gpg %n సెకన్లలో దిగుమతిని పూర్తి చేయలేదు మరియు ఆపివేయబడింది. కీలో కొంత భాగం ఇప్పటికే మీ కీరింగ్‌లో ఉండవచ్చు: దాన్ని ఉపయోగించే ముందు gpg --list-keys తో తనిఖీ చేయండి.</numerusform>
         </translation>
     </message>
     <message>
@@ -2082,7 +2082,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ASCII ఆర్మర్డ్ కీ లాగా అమర్చబడలేదు: దానిలో %2 కంటే ఎక్కువ అక్షరాల లైన్ ఉంది లేదా %3 కంటే ఎక్కువ లైన్లు ఉన్నాయి.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2126,7 +2126,8 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">రహస్య కీలను జాబితా చేస్తున్నప్పుడు GnuPG ఒక సమస్యను నివేదించింది:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2211,7 +2212,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">పేరులో లేదా పాస్‌ఫ్రేజ్‌లో ఒక అక్షరంలో సగం ఉంది, విరిగిన ఎమోజీ లాగా. దాన్ని మళ్లీ టైప్ చేయండి.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2782,75 +2783,77 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒక డీక్రిప్షన్</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒక కమాండ్</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఇంకా నడుస్తున్న %1 ను ఆపు</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఆపు</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఇంకా కొనసాగుతున్న gpg, git లేదా pass రన్‌ను ఆపు</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ను ఆపాలా?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇంకా పూర్తి కాలేదు. దాన్ని ఆపితే దాని మార్పు సగంలో ఆగిపోవచ్చు: కొన్ని ఎంట్రీలు రీ-ఎన్క్రిప్ట్ అయి మరికొన్ని కాకుండా, లేదా ఒక Git దశ మధ్యలో తెగిపోయి, ఆ తర్వాత .git/index.lock తీసివేసే వరకు Git నడవడానికి నిరాకరించవచ్చు.
+
+అయినా ఆపాలా?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 పూర్తి కాకముందే ఆపివేయబడింది; స్టోర్ పాక్షికంగా మారి ఉండవచ్చు.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఆపివేయబడింది.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">సెట్టింగులు తెరవబడలేదు</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒక gpg, Git లేదా pass కమాండ్ ఇంకా నడుస్తోంది లేదా వేచి ఉంది. అది పూర్తయిన తర్వాత సెట్టింగులను మళ్లీ తెరవండి. అది పూర్తి కాకపోతే, అది వేచి ఉన్న PIN లేదా పాస్‌వర్డ్ ప్రాంప్ట్‌కు జవాబివ్వండి లేదా రద్దు చేయండి, లేదా QtPass ను పునఃప్రారంభించండి. పునఃప్రారంభిస్తే ఏ ఫోల్డర్‌లను ఇంకా రీ-ఎన్క్రిప్ట్ చేయాలో మరచిపోతుంది: ఏదైనా పుష్ చేయబడే ముందు, రీ-ఎన్క్రిప్షన్ పూర్తికాని లేదా మీరు ఎంట్రీలను తరలించిన ప్రతి ఫోల్డర్‌ను రీ-ఎన్క్రిప్ట్ చేయండి.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">దాచబడింది</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">వన్-టైమ్ పాస్‌వర్డ్ రహస్యం: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">పాస్‌వర్డ్: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2918,7 +2921,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇకపై జాబితాలో లేదు.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2115"/>
@@ -2953,20 +2956,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">వీటిని కూడా రీ-ఎన్క్రిప్ట్ చేయాలా?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ఇక్కడి %n ఎంట్రీ ఈ ఫోల్డర్ జాబితాలో ఉన్న, ఇప్పుడు దాన్ని చదవలేని, మీరు ఇప్పుడే జోడించని వ్యక్తులకు చదవగలిగేలా అవుతుంది, కాబట్టి అది ఉన్నట్లే వదిలేయబడింది. ఈ ఫోల్డర్‌ను చదవగలిగే ఎవరైనా తాము చదవలేని ఫోల్డర్ నుండి దాన్ని ఇక్కడికి కాపీ చేసి ఉండవచ్చు.</numerusform>
+            <numerusform>ఇక్కడి %n ఎంట్రీలు ఈ ఫోల్డర్ జాబితాలో ఉన్న, ఇప్పుడు వాటిని చదవలేని, మీరు ఇప్పుడే జోడించని వ్యక్తులకు చదవగలిగేలా అవుతాయి, కాబట్టి అవి ఉన్నట్లే వదిలేయబడ్డాయి. ఈ ఫోల్డర్‌ను చదవగలిగే ఎవరైనా తాము చదవలేని ఫోల్డర్ నుండి వాటిని ఇక్కడికి కాపీ చేసి ఉండవచ్చు.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">వీటిని ఈ ఫోల్డర్ గ్రహీతల కోసం రీ-ఎన్క్రిప్ట్ చేయాలా? లేకపోతే, అవి ఇప్పుడు ఎవరికి ఎన్క్రిప్ట్ చేయబడి ఉన్నాయో వారు మాత్రమే చదవగలరు.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -2985,7 +2988,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">మీ కీని విడిగా ఎగుమతి చేయలేము:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3189,27 +3194,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒక గ్రహీత కీ రెండుసార్లు ఉంది</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">గ్రహీతల కీలను తనిఖీ చేయలేము</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg కీరింగ్‌ను జాబితా చేయలేకపోయింది, కాబట్టి గ్రహీతల జాబితాలోని ప్రతి కీ ఐడి మరియు ఫింగర్‌ప్రింట్ ఒకే కీని సూచిస్తుందో లేదో QtPass చెప్పలేదు. ఏదీ ఎన్క్రిప్ట్ చేయబడలేదు.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఒకటి కంటే ఎక్కువ కీలలో ఉంది: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg వీటిలో దేనికైనా ఎన్క్రిప్ట్ చేయవచ్చు, కాబట్టి ఈ జాబితాకు ఏదీ ఎన్క్రిప్ట్ చేయబడదు. వేరొకరి కీని సబ్‌కీగా కలిగి ఉన్న కీ ఉద్దేశపూర్వకంగా అలా తయారు చేయబడింది: దాన్ని పరిశీలించండి, మీరు దాన్ని ఊహించకపోతే తొలగించండి.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3269,31 +3274,31 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick లేదా revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3314,7 +3319,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">వినియోగదారుల డైలాగ్ చదివిన తర్వాత ఈ ఫోల్డర్ గ్రహీతల జాబితా మారింది, ఉదాహరణకు Git నుండి వచ్చిన నవీకరణ ద్వారా. ఏదీ రాయబడలేదు. కొత్త జాబితాను చూడటానికి డైలాగ్‌ను మళ్లీ తెరవండి.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3325,7 +3330,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">మరొక ఆపరేషన్ ఇంకా నడుస్తోంది. అది పూర్తయ్యే వరకు వేచి ఉండి, ఆపై గ్రహీతలను మళ్లీ సేవ్ చేయండి.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3351,7 +3356,7 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 ను ఈ డైలాగ్ కంటే వేరేగా చదువుతుంది (%2), కాబట్టి అది ఇక్కడ చూపని గ్రహీతలకు ఎన్క్రిప్ట్ చేయవచ్చు. QtPass దీనితో pass ద్వారా ఎన్క్రిప్ట్ చేయదు: గ్రహీతలను తనిఖీ చేయండి, ఆపై OK జాబితాను కొత్తగా రాస్తుంది.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3371,44 +3376,44 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">అది బైట్-ఆర్డర్ మార్క్‌తో మొదలవుతుంది</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">దానిలో NUL బైట్ ఉంది</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">దానిలో Windows లైన్ ముగింపులు (క్యారేజ్ రిటర్న్) ఉన్నాయి</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">అది చెల్లుబాటు అయ్యే UTF-8 కాదు</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">లైన్ %1 లో స్పేస్‌లు మరియు ట్యాబ్‌లు కాకుండా ఇతర ఖాళీలు ఉన్నాయి</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">లైన్ %1 డ్యాష్‌తో మొదలవుతుంది</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">దాని చివరి లైన్‌కు లైన్ ముగింపు లేదు</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git పుల్ %n సెకనులో పూర్తి కాలేదు; ఎంట్రీని ఇక్కడ ఉన్నట్లుగానే సవరిస్తోంది.</numerusform>
+            <numerusform>Git పుల్ %n సెకన్లలో పూర్తి కాలేదు; ఎంట్రీని ఇక్కడ ఉన్నట్లుగానే సవరిస్తోంది.</numerusform>
         </translation>
     </message>
     <message>
@@ -3525,19 +3530,23 @@ Continue?</source>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇంతకు ముందు ఈ పరికరం నుండి సేవ్ చేయబడలేదు, మరియు దాని ఫోల్డర్ తన గ్రహీతలను పై ఫోల్డర్ నుండి తీసుకుంటుంది. సేవ్ చేస్తే అది వీరికి ఎన్క్రిప్ట్ అవుతుంది: %2.
+
+ఈ ఫోల్డర్ ఇక్కడ ఉంటుందని మీరు ఊహించకపోతే, దాని పేరు మార్చబడి ఉండవచ్చు లేదా తరలించబడి ఉండవచ్చు, మరియు దాని సొంత గ్రహీతల జాబితా తీసివేయబడి ఉండవచ్చు. అయినా సేవ్ చేయాలా?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">సేవ్ చేయడం %1 ను దాని ఫోల్డర్ గ్రహీతలకు రీ-ఎన్క్రిప్ట్ చేస్తుంది, మరియు వారిలో ఇప్పుడు దాన్ని చదవలేని ఒకరు ఉన్నారు: %2.
+
+ఈ ఫోల్డర్‌ను ఎవరు చదవగలరో మీరు మార్చకపోతే, దాని గ్రహీతల జాబితా మార్చబడి ఉండవచ్చు లేదా ఫోల్డర్ తరలించబడి ఉండవచ్చు. అయినా సేవ్ చేయాలా?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఈ ఎంట్రీకి కొత్త పాఠకులను ఇవ్వాలా?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3598,7 +3607,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఫోల్డర్ మార్గం పైన కుదించబడింది; సేవ్ చేసే ముందు దాన్ని పూర్తిగా చదవడానికి పాయింటర్‌ను దానిపై ఉంచండి.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3614,8 +3623,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ఈ ఎంట్రీలో %n అక్షరం గల లైన్ ఉంది, ఇక్కడ సవరించడానికి చాలా పొడవుగా ఉంది.</numerusform>
+            <numerusform>ఈ ఎంట్రీలో %n అక్షరాల లైన్ ఉంది, ఇక్కడ సవరించడానికి చాలా పొడవుగా ఉంది.</numerusform>
         </translation>
     </message>
     <message>
@@ -3660,7 +3669,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఈ ఎంట్రీలకు కొత్త పాఠకులను ఇవ్వాలా?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3669,7 +3678,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass ఇక్కడ ప్రతి ఎంట్రీని రీ-ఎన్క్రిప్ట్ చేస్తుంది, మరియు ఇవి వాటి గ్రహీతల జాబితాలో ఉన్న, ఇప్పుడు వాటిని చదవలేని ఎవరికైనా చదవగలిగేలా అవుతాయి:
+
+%1
+
+వేరే ఫోల్డర్ నుండి కాపీ చేసిన ఎంట్రీ ఈ విధంగా ఇక్కడికి చేరవచ్చు. అయినా కొనసాగించాలా?</translation>
     </message>
 </context>
 <context>
@@ -3704,7 +3717,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">సంతకం కీ %1 యొక్క రహస్య కీ అందుబాటులో లేదు, కాబట్టి గ్రహీతల జాబితా ఏదీ రాయబడలేదు.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3727,12 +3740,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 స్టోర్ లోపల ఉన్న ఒక Git రిపోజిటరీ. దాన్ని స్టోర్ బయటికి తరలించి, మళ్లీ ప్రయత్నించండి.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 సాధారణ ఫైల్ కాదు, మరియు Git దాని కోసం శాశ్వతంగా వేచి ఉండవచ్చు. దాన్ని తీసివేయండి లేదా సాధారణ ఫైల్‌గా చేయండి, ఆపై మళ్లీ ప్రయత్నించండి.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3752,7 +3765,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1 %3 లో %2 నిమిషాలలో పూర్తి కాలేదు, మరియు ఆపివేయబడింది.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4020,56 +4033,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">గ్రహీతల జాబితా ఒక లింక్</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఒక లింక్. pass అది సూచించే ఫైల్‌లోని గ్రహీతలకు ఎన్క్రిప్ట్ చేస్తుంది, అయితే QtPass పై ఫోల్డర్ జాబితాను చూపుతుంది, కాబట్టి ఏదీ ఎన్క్రిప్ట్ చేయబడలేదు. లింక్‌ను జాబితా కాపీతో భర్తీ చేయండి, లేదా దాన్ని తీసివేయండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">గ్రహీతల జాబితాను చదవలేము</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 గరిష్ఠంగా %2 ఉన్న సాధారణ ఫైల్ కాదు, కాబట్టి pass ఎవరికి ఎన్క్రిప్ట్ చేస్తుందో QtPass చూపలేదు. ఏదీ ఎన్క్రిప్ట్ చేయబడలేదు. ఆ ఫోల్డర్ కోసం &quot;వినియోగదారులు&quot; లో గ్రహీతలను తనిఖీ చేసి, జాబితాను కొత్తగా రాయడానికి OK నొక్కండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">గ్రహీతల జాబితా వేరేగా చదవబడుతుంది</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 ను వినియోగదారుల డైలాగ్ కంటే వేరేగా చదువుతుంది (%2), కాబట్టి అది డైలాగ్ చూపని గ్రహీతలకు ఎన్క్రిప్ట్ చేయవచ్చు. ఏదీ ఎన్క్రిప్ట్ చేయబడలేదు. ఆ ఫోల్డర్ కోసం &quot;వినియోగదారులు&quot; లో గ్రహీతలను తనిఖీ చేసి, జాబితాను కొత్తగా రాయడానికి OK నొక్కండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">పాస్‌వర్డ్ ఫైల్ కాదు</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 పాస్‌వర్డ్ లాగా పేరు పెట్టబడింది కానీ సాధారణ ఫైల్ కాదు (ఉదాహరణకు ఒక నేమ్డ్ పైప్). pass దాని కోసం ఎప్పటికీ వేచి ఉంటుంది, కాబట్టి ఏదీ మార్చబడలేదు. దాన్ని తీసివేసి, మళ్లీ ప్రయత్నించండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">పేరులో లైన్ బ్రేక్ ఉంది</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; లో లైన్ బ్రేక్ ఉంది. pass దాని కోసం వేరే ఫోల్డర్ గ్రహీతల జాబితాను చదువుతుంది, కాబట్టి ఏదీ మార్చబడలేదు. ముందుగా దాన్ని తరలించండి లేదా పేరు మార్చండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4081,8 +4094,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>మరియు మరో %n</numerusform>
+            <numerusform>మరియు మరో %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4092,19 +4105,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఫోల్డర్‌లో Git నమోదు చేయని మార్పులు ఉన్నాయి, మరియు pass వాటిని దీనితో పాటు కమిట్ చేసి పుష్ చేస్తుంది:
+
+%1
+
+ముందుగా వాటిని Git తో కమిట్ చేయండి, తీసివేయండి లేదా విస్మరించండి, ఆపై మళ్లీ ప్రయత్నించండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఫైల్ మేనేజర్ తెరిచే ఫోల్డర్‌లలో సిస్టమ్ %1 ను దానంతట అదే రాస్తుంది (macOS లో Finder, Windows లో Explorer, KDE లో Dolphin). దిగువ ఉన్న స్టోర్‌లోని ప్రతి .gitignore లో దాని లైన్లు ఉండి, అవి కమిట్ అయిన తర్వాత, Git ప్రతి ఫోల్డర్‌లో అటువంటి ఫైళ్లను పట్టించుకోదు:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git నమోదు చేయని మార్పులు</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4116,23 +4135,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">మార్పు స్టోర్‌లో ఉంది, కానీ Git దాన్ని నమోదు చేయలేదు, కాబట్టి అది పుష్ చేయబడలేదు, మరియు ఒక పుల్ దాన్ని ఓవర్‌రైట్ చేయవచ్చు (&quot;!!&quot; Git విస్మరించే ఫైల్‌ను సూచిస్తుంది):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 లో QtPass చదవలేని ఒక పేరు ఉంది, కాబట్టి ఫోల్డర్‌ను కాపీ చేయడం స్టోర్ బయటి నుండి ఏదైనా కాపీ చేస్తుందో లేదో అది చెప్పలేదు. ఏదీ కాపీ చేయబడలేదు.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఒక సింబాలిక్ లింక్ లేదా జంక్షన్. దాన్ని కలిగి ఉన్న ఫోల్డర్‌ను కాపీ చేయడం, కొన్ని సిస్టమ్‌లలో, అది సూచించే దాన్ని స్టోర్‌లోకి కాపీ చేస్తుంది. ఏదీ కాపీ చేయబడలేదు; ముందుగా లింక్‌ను తీసివేయండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">కాపీ చేయబడలేదు</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4141,12 +4162,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git ఈ ఫైళ్లను అవి ఇప్పుడు ఉన్న చోట మాత్రమే విస్మరిస్తుంది, మరియు pass వాటిని అవి చేరే చోట కమిట్ చేసి పుష్ చేస్తుంది:
+
+%1
+
+వాటిని ఫోల్డర్ బయటికి తరలించండి, లేదా అక్కడ కూడా వాటిని విస్మరించేలా Git ను సెట్ చేయండి, ఆపై మళ్లీ ప్రయత్నించండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">విస్మరించిన ఫైళ్లు కమిట్ చేయబడతాయి</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4186,12 +4211,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ఇప్పటికే ఉంది, మరియు pass దాన్ని భర్తీ చేస్తుంది. ఏదీ మార్చబడలేదు; ముందుగా వాటిలో ఒకదాని పేరు మార్చండి.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">తరలించబడలేదు</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4444,32 +4469,32 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒకటి కంటే ఎక్కువ కీలతో సరిపోలుతుంది; వ్రాసినట్లే ఉంచబడింది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">కీలను తనిఖీ చేయలేకపోయింది; రాసినట్లే ఉంచబడింది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఒకటి కంటే ఎక్కువ కీలలో ఉంది; రాసినట్లే ఉంచబడింది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">తనిఖీ చేయబడలేదు; రాసినట్లే ఉంచబడింది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">కీ కీరింగ్‌లో కనబడలేదు, లేదా ఉపయోగించలేనిది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">కీరింగ్‌లో వెతకబడలేదు</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4484,7 +4509,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ఈ డైలాగ్ తెరిచి ఉన్నప్పుడు ఈ ఫోల్డర్ గ్రహీతల జాబితా మారింది, ఉదాహరణకు Git నుండి వచ్చిన నవీకరణ ద్వారా. OK పాత జాబితాను తిరిగి రాసి ఉండేది. కొత్త జాబితాను చూడటానికి ఈ డైలాగ్‌ను మూసివేసి మళ్లీ తెరవండి.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

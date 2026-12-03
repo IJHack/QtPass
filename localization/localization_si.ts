@@ -703,7 +703,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="370"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පැතිකඩ නමක / හෝ \ අඩංගු විය නොහැක</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="372"/>
@@ -1040,7 +1040,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 නවත්වන ලදී</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සංකේතාත්මක සබැඳියකි, එබැවින් යතුර එහි සුරැකුණේ නැත. වෙනත් නමක් තෝරන්න.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1384,7 +1384,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">අත්සන් කිරීමේ යතුර %1 යතුරු එකකට වඩා වැඩි ගණනක ඇත: %2. gpg ඒවායින් ඕනෑම එකකින් අත්සනක් විනිශ්චය කළ හැකි බැවින්, අත්සන් කළ කිසිදු ලබන්නන් ලැයිස්තුවක් පිළිගනු නොලැබේ. වෙනත් කෙනෙකුගේ අත්සන් කිරීමේ යතුර උප යතුරක් ලෙස දරන යතුරක් හිතාමතාම එසේ සාදා ඇත: එය පරීක්ෂා කර, ඔබ එය බලාපොරොත්තු නොවූයේ නම් එය මකන්න.</translation>
     </message>
 </context>
 <context>
@@ -1451,12 +1451,12 @@ e-mail</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="479"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සම්පූර්ණයෙන් ඉවත් කළ නොහැකි විය. ඉවත් කළ හැකි දේ ඉවත් කර ඇත; එහි ඉතිරි වී ඇති දේ පරීක්ෂා කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="488"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ඉවත් කළ නොහැකි විය: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="512"/>
@@ -1578,7 +1578,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සාමාන්‍ය ගොනුවක් නොවේ, එබැවින් ලබන්නන් වෙනස් කළේ නැත. එය පසෙකට ගෙන ගොස්, ඉන්පසු ලබන්නන් නැවත සුරකින්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1696,7 +1696,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 නැවත සංකේතනය කරමින්</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1724,7 +1724,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ගබඩාව එහි දුරස්ථය සමඟ යාවත්කාලීන වීමට පෙර පුල් කිරීම නැවතුණු අතර, පුල් කළ කොමිට්වල ගොනු එහි ඉතිරි කර තිබිය හැක. නැවත සංකේතනය කිරීමට පෙර ගබඩාව git මඟින් පරීක්ෂා කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1734,7 +1734,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1769"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 කියවිය නොහැකි විය: එහි ඇතුළත් කිරීම් නැවත සංකේතනය කළේ නැත</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1773"/>
@@ -1767,12 +1767,12 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1891"/>
         <source>Recipients changed by the pull</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පුල් කිරීමෙන් ලබන්නන් වෙනස් විය</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1892"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ඔබ ලබන්නන් සුරැකීමෙන් පසු පුල් කිරීම %1 හි ලබන්නන් වෙනස් කළ බැවින් කිසිවක් නැවත සංකේතනය කළේ නැත: එහි ඇතුළත් කිරීම් තවමත් පෙර ලබන්නන්ට සංකේතනය කර තිබිය හැකි අතර, ඔබ මේ දැන් ඉවත් කළ අයට තවමත් ඒවා කියවිය හැකි විය හැක. එම ෆෝල්ඩරය සඳහා පරිශීලකයින් සංවාදය නැවත විවෘත කර, ලබන්නන් පරීක්ෂා කර, සුරකින්න.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1056"/>
@@ -1800,75 +1800,75 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/imitatepass.cpp" line="191"/>
         <location filename="../src/imitatepass.cpp" line="2279"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">තල්ලු නොකරයි: මෙම ගබඩාවේ පෙර නැවත සංකේතනයක් අවසන් නොවීය</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලැයිස්තුවේ ඕනෑම අයෙක්: ඇතුළත් කිරීමේ ලබන්නන් කවුරුදැයි කිව නොහැක</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පෙර නැවත සංකේතනයකින් ඉතිරි වූ දේ</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>ධාවනය ආරම්භ වීමට පෙර පෙර නැවත සංකේතනයකින් ඉතිරි වූ දේ %n ක් පරීක්ෂා කළ යුතුය:</numerusform>
+            <numerusform>ධාවනය ආරම්භ වීමට පෙර පෙර නැවත සංකේතනයකින් ඉතිරි වූ දේ %n ක් පරීක්ෂා කළ යුතුය:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 තවදුරටත් සාමාන්‍ය ගොනුවක් නොවේ, නැතහොත් ඉතා විශාලය, එබැවින් නැවත සංකේතනය කළේ නැත.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 තවදුරටත් සාමාන්‍ය ගොනුවක් නොවේ, නැතහොත් සබැඳියක් පිටුපස ඇත, එබැවින් නැවත සංකේතනය කළේ නැත.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg නම් නොකරන ලබන්නෙක්</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 නැවත සංකේතනය කළේ නැත: එය %2 හට කියවිය හැකි වනු ඇති අතර, ඒ ගැන විමසීමට එය කියවිය නොහැක (ඉතා විශාලය, නැතහොත් සාමාන්‍ය ගොනුවක් නොවේ).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එහි ලබන්නන් කවුරුදැයි කිව නොහැක (සැඟවුණු යතුරු හැඳුනුම්); එය %1 හට කියවිය හැකි වනු ඇත</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 හට කියවිය හැකි වනු ඇත</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලැයිස්තුවෙන් ඉවත් කළ අයෙකුට තවමත් කියවිය හැකි විය හැක</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ඉවත් කළ %1 හට තවමත් කියවිය හැක</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">තල්ලු නොකරයි: තිබූ ලෙසම තැබූ ඇතුළත් කිරීමක් ඉවත් කළ ලබන්නෙකුට තවමත් කියවිය හැක</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">නැවත සංකේතනය කිරීමට කිසිවක් නැත: එම ඇතුළත් කිරීම් අවසාන ධාවනය මඟින් නම් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1905,22 +1905,22 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/imitatepass.cpp" line="2512"/>
         <source>Move failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ගෙන යාම අසාර්ථක විය</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2513"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, %2 වෙත ගෙන යා නොහැකි විය.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ගෙන යාම ආරම්භ නොවීය</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 තවමත් ගෙන යමින් හෝ නැවත සංකේතනය කරමින් පවතී. එය අවසන් වූ පසු නැවත ගෙන යන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2083,32 +2083,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පසුරු පුවරුව</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම පෙළෙහි පුද්ගලික යතුරක් ඇත. QtPass පොදු යතුරු පමණක් ආයාත කරයි, එබැවින් කිසිවක් ආයාත කළේ නැත. පොදු යතුර ආයාත කරන්න: gpg --armor --export එය ලියයි.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg හට මෙම පෙළෙහි කිසිදු යතුරක් හමු නොවීය, එබැවින් කිසිවක් ආයාත කළේ නැත.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>මෙම පෙළෙහි යතුරු %n ක් ඇත. ඔබට එහි ඇඟිලි සලකුණ පරීක්ෂා කළ හැකි වන පරිදි QtPass වරකට එක් යතුරක් ආයාත කර එය නම් කරයි: කිසිවක් ආයාත කළේ නැත. එක් එක් යතුර වෙන වෙනම ආයාත කරන්න.</numerusform>
+            <numerusform>මෙම පෙළෙහි යතුරු %n ක් ඇත. ඔබට එහි ඇඟිලි සලකුණ පරීක්ෂා කළ හැකි වන පරිදි QtPass වරකට එක් යතුරක් ආයාත කර එය නම් කරයි: කිසිවක් ආයාත කළේ නැත. එක් එක් යතුර වෙන වෙනම ආයාත කරන්න.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>gpg තත්පර %n ක් තුළ ආයාත කිරීම අවසන් නොකළ බැවින් නවත්වන ලදී. යතුරේ කොටසක් දැනටමත් ඔබගේ යතුරු මුද්දේ තිබිය හැක: එය භාවිතා කිරීමට පෙර gpg --list-keys මඟින් පරීක්ෂා කරන්න.</numerusform>
+            <numerusform>gpg තත්පර %n ක් තුළ ආයාත කිරීම අවසන් නොකළ බැවින් නවත්වන ලදී. යතුරේ කොටසක් දැනටමත් ඔබගේ යතුරු මුද්දේ තිබිය හැක: එය භාවිතා කිරීමට පෙර gpg --list-keys මඟින් පරීක්ෂා කරන්න.</numerusform>
         </translation>
     </message>
     <message>
@@ -2126,7 +2126,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ASCII ආවරණය කළ යතුරක් ලෙස සකසා නැත: එහි අක්ෂර %2 කට වඩා දිගු පේළියක් හෝ පේළි %3 කට වඩා ඇත.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2170,7 +2170,8 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">රහස් යතුරු ලැයිස්තුගත කිරීමේදී GnuPG ගැටලුවක් වාර්තා කළේය:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2255,12 +2256,12 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">නමෙහි හෝ මුරවදනෙහි අකුරක අඩක් ඇත, කැඩුණු ඉමොජියක් වැනි. එය නැවත ටයිප් කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මුරවදන හිස්තැනකින් හෝ ටැබයකින් ආරම්භ හෝ අවසන් විය නොහැක.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="260"/>
@@ -2963,75 +2964,77 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">විකේතනයක්</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">විධානයක්</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">තවමත් ක්‍රියාත්මක වන %1 නවත්වන්න</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">නවත්වන්න</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">තවමත් ක්‍රියාත්මක වන gpg, git හෝ pass ධාවනය නවත්වන්න</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 නවත්වන්නද?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 තවම අවසන් වී නැත. එය නැවැත්වීමෙන් එහි වෙනස අඩක් පමණක් සිදු වී තිබිය හැක: සමහර ඇතුළත් කිරීම් නැවත සංකේතනය වී අනෙක්වා නොවී, හෝ Git පියවරක් අතරමඟ කැපී, ඉන්පසු .git/index.lock ඉවත් කරන තුරු Git ධාවනය වීම ප්‍රතික්ෂේප කළ හැක.
+
+කෙසේ වුවත් නවත්වන්නද?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 අවසන් වීමට පෙර නවත්වන ලදී; ගබඩාව අර්ධ වශයෙන් වෙනස් වී තිබිය හැක.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 නවත්වන ලදී.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">සැකසුම් විවෘත නොකළේය</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg, Git හෝ pass විධානයක් තවමත් ක්‍රියාත්මක වෙමින් හෝ රැඳී සිටිමින් පවතී. එය අවසන් වූ පසු සැකසුම් නැවත විවෘත කරන්න. එය අවසන් නොවන්නේ නම්, එය බලා සිටින PIN හෝ මුරපද විමසුමට පිළිතුරු දෙන්න හෝ එය අවලංගු කරන්න, නැතහොත් QtPass නැවත ආරම්භ කරන්න. නැවත ආරම්භ කිරීමෙන් තවමත් නැවත සංකේතනය කළ යුතු ෆෝල්ඩර මොනවාදැයි අමතක වේ: කිසිවක් තල්ලු කිරීමට පෙර, නැවත සංකේතනය අවසන් නොවූ හෝ ඔබ ඇතුළත් කිරීම් ගෙන ගිය සෑම ෆෝල්ඩරයක්ම නැවත සංකේතනය කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">සඟවා ඇත</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එක්-වර මුරපද රහස: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මුරපදය: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3060,15 +3063,15 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1594"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 කියවිය නොහැකි විය, එබැවින් එහි ඇති දේ නොදනී.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="1604"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>එහි ඇති ෆෝල්ඩර %n ක් කියවිය නොහැකි විය, එබැවින් එහි ඇති දේ නොදනී.</numerusform>
+            <numerusform>එහි ඇති ෆෝල්ඩර %n ක් කියවිය නොහැකි විය, එබැවින් ඒවායේ ඇති දේ නොදනී.</numerusform>
         </translation>
     </message>
     <message>
@@ -3094,7 +3097,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 තවදුරටත් ලැයිස්තුවේ නැත.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3164,20 +3167,20 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මේවාත් නැවත සංකේතනය කරන්නද?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>මෙහි ඇති ඇතුළත් කිරීම් %n ක් මෙම ෆෝල්ඩරයේ ලැයිස්තුවේ සිටින, දැන් එය කියවිය නොහැකි සහ ඔබ මේ දැන් එක් නොකළ අයට කියවිය හැකි වනු ඇත, එබැවින් එය තිබූ ලෙසම තබන ලදී. මෙම ෆෝල්ඩරය කියවිය හැකි අයෙකු තමාට කියවිය නොහැකි ෆෝල්ඩරයකින් එය මෙහි පිටපත් කර තිබිය හැක.</numerusform>
+            <numerusform>මෙහි ඇති ඇතුළත් කිරීම් %n ක් මෙම ෆෝල්ඩරයේ ලැයිස්තුවේ සිටින, දැන් ඒවා කියවිය නොහැකි සහ ඔබ මේ දැන් එක් නොකළ අයට කියවිය හැකි වනු ඇත, එබැවින් ඒවා තිබූ ලෙසම තබන ලදී. මෙම ෆෝල්ඩරය කියවිය හැකි අයෙකු තමාට කියවිය නොහැකි ෆෝල්ඩරයකින් ඒවා මෙහි පිටපත් කර තිබිය හැක.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ඒවා මෙම ෆෝල්ඩරයේ ලබන්නන් සඳහා නැවත සංකේතනය කරන්නද? නැතිනම්, ඒවා දැනට සංකේතනය කර ඇති අයට පමණක් කියවිය හැකිව පවතී.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3196,7 +3199,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ඔබගේ යතුර තනිව නිර්යාත කළ නොහැක:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3379,27 +3384,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් දෙවරක් ඇත</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන්ගේ යතුරු පරීක්ෂා කළ නොහැක</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg හට යතුරු මුද්ද ලැයිස්තුගත කළ නොහැකි විය, එබැවින් ලබන්නන් ලැයිස්තුවේ ඇති සෑම යතුරු හැඳුනුම්පතක්ම සහ ඇඟිලි සලකුණක්ම එක් යතුරක් පමණක් නම් කරන්නේද යන්න QtPass හට කිව නොහැක. කිසිවක් සංකේතනය කළේ නැත.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 යතුරු එකකට වඩා වැඩි ගණනක ඇත: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg ඒවායින් ඕනෑම එකකට සංකේතනය කළ හැකි බැවින්, මෙම ලැයිස්තුවට කිසිවක් සංකේතනය නොකෙරේ. වෙනත් කෙනෙකුගේ යතුර උප යතුරක් ලෙස දරන යතුරක් හිතාමතාම එසේ සාදා ඇත: එය පරීක්ෂා කර, ඔබ එය බලාපොරොත්තු නොවූයේ නම් එය මකන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3459,31 +3464,31 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick හෝ revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3504,7 +3509,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පරිශීලකයින් සංවාදය කියවූ පසු මෙම ෆෝල්ඩරයේ ලබන්නන් ලැයිස්තුව වෙනස් විය, උදාහරණයක් ලෙස Git වෙතින් ලැබුණු යාවත්කාලීනයක් හරහා. කිසිවක් ලියා නැත. නව ලැයිස්තුව බැලීමට සංවාදය නැවත විවෘත කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3515,7 +3520,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">වෙනත් මෙහෙයුමක් තවමත් ක්‍රියාත්මක වේ. එය අවසන් වන තුරු රැඳී සිට, ඉන්පසු ලබන්නන් නැවත සුරකින්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3541,7 +3546,7 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 මෙම සංවාදයට වඩා වෙනස් ලෙස කියවයි (%2), එබැවින් එය මෙහි නොපෙන්වන ලබන්නන්ට සංකේතනය කළ හැක. QtPass මෙය සමඟ pass හරහා සංකේතනය නොකරයි: ලබන්නන් පරීක්ෂා කරන්න, ඉන්පසු OK ලැයිස්තුව අලුතින් ලියයි.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3561,44 +3566,44 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එය බයිට අනුපිළිවෙළ ලකුණකින් ආරම්භ වේ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එහි NUL බයිටයක් ඇත</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එහි Windows පේළි අවසාන (කැරේජ් රිටර්න්) ඇත</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එය වලංගු UTF-8 නොවේ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පේළිය %1 හි හිස්තැන් සහ ටැබ් හැර වෙනත් හිස් අක්ෂර ඇත</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පේළිය %1 ඉරකින් ආරම්භ වේ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එහි අවසාන පේළියට පේළි අවසානයක් නැත</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Git පුල් කිරීම තත්පර %n ක් තුළ අවසන් නොවීය; ඇතුළත් කිරීම මෙහි ඇති ආකාරයෙන්ම සංස්කරණය කරමින්.</numerusform>
+            <numerusform>Git පුල් කිරීම තත්පර %n ක් තුළ අවසන් නොවීය; ඇතුළත් කිරීම මෙහි ඇති ආකාරයෙන්ම සංස්කරණය කරමින්.</numerusform>
         </translation>
     </message>
     <message>
@@ -3715,19 +3720,23 @@ Continue?</source>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 මීට පෙර මෙම උපාංගයෙන් සුරැකී නැති අතර, එහි ෆෝල්ඩරය එහි ලබන්නන් ඉහළින් ඇති ෆෝල්ඩරයකින් ලබා ගනී. සුරැකීමෙන් එය මොවුන්ට සංකේතනය වේ: %2.
+
+මෙම ෆෝල්ඩරය මෙහි ඇතැයි ඔබ බලාපොරොත්තු නොවූයේ නම්, එය නැවත නම් කර හෝ ගෙන ගොස්, එහිම ලබන්නන් ලැයිස්තුව ඉවත් කර තිබිය හැක. කෙසේ වුවත් සුරකින්නද?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">සුරැකීමෙන් %1 එහි ෆෝල්ඩරයේ ලබන්නන්ට නැවත සංකේතනය වන අතර, ඔවුන් අතර දැන් එය කියවිය නොහැකි අයෙක් සිටී: %2.
+
+මෙම ෆෝල්ඩරය කියවිය හැක්කේ කාටදැයි ඔබ වෙනස් නොකළේ නම්, එහි ලබන්නන් ලැයිස්තුව වෙනස් කර හෝ ෆෝල්ඩරය ගෙන ගොස් තිබිය හැක. කෙසේ වුවත් සුරකින්නද?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම ඇතුළත් කිරීමට නව කියවන්නන් දෙන්නද?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3788,7 +3797,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ෆෝල්ඩරයේ මාර්ගය ඉහත කෙටි කර ඇත; සුරැකීමට පෙර එය සම්පූර්ණයෙන් කියවීමට දර්ශකය එය මත තබා ගන්න.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3804,8 +3813,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>මෙම ඇතුළත් කිරීමේ අක්ෂර %n ක පේළියක් ඇත, මෙහි සංස්කරණය කිරීමට ඉතා දිගය.</numerusform>
+            <numerusform>මෙම ඇතුළත් කිරීමේ අක්ෂර %n ක පේළියක් ඇත, මෙහි සංස්කරණය කිරීමට ඉතා දිගය.</numerusform>
         </translation>
     </message>
     <message>
@@ -3826,7 +3835,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="1000"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම ඇතුළත් කිරීමේ QtPass හට නොවෙනස්ව සුරැකිය නොහැකි බයිට ඇත, එබැවින් එය මෙහි සංස්කරණය කළ නොහැක.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1026"/>
@@ -3850,7 +3859,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම ඇතුළත් කිරීම්වලට නව කියවන්නන් දෙන්නද?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3859,7 +3868,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass මෙහි සෑම ඇතුළත් කිරීමක්ම නැවත සංකේතනය කරයි, සහ මේවා දැන් ඒවා කියවිය නොහැකි, ඒවායේ ලබන්නන් ලැයිස්තුවේ සිටින අයෙකුට කියවිය හැකි වේ:
+
+%1
+
+වෙනත් ෆෝල්ඩරයකින් පිටපත් කළ ඇතුළත් කිරීමක් මේ ආකාරයෙන් මෙහි පැමිණිය හැක. කෙසේ වුවත් ඉදිරියට යන්නද?</translation>
     </message>
 </context>
 <context>
@@ -3894,7 +3907,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">අත්සන් කිරීමේ යතුර %1 හි රහස් යතුර නොමැත, එබැවින් ලබන්නන් ලැයිස්තුවක් ලියා නැත.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3917,12 +3930,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ගබඩාව තුළ ඇති Git රිපොසිටරියකි. එය ගබඩාවෙන් පිටතට ගෙන ගොස්, නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සාමාන්‍ය ගොනුවක් නොවන අතර, Git එය මත සදහටම රැඳී සිටිය හැක. එය ඉවත් කරන්න හෝ සාමාන්‍ය ගොනුවක් කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3942,7 +3955,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1, %3 හි මිනිත්තු %2 ක් තුළ අවසන් නොවූ අතර, නවත්වන ලදී.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4162,7 +4175,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/qtpass.cpp" line="175"/>
         <source>Not pushing automatically: the last re-encryption did not finish. Re-encrypt again, or push by hand.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ස්වයංක්‍රීයව තල්ලු නොකරයි: අවසන් නැවත සංකේතනය අවසන් නොවීය. නැවත සංකේතනය කරන්න, නැතහොත් අතින් තල්ලු කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/qtpass.cpp" line="196"/>
@@ -4195,7 +4208,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="100"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">තල්ලු නොකරයි: මෙම ගබඩාවේ පෙර නැවත සංකේතනයක් අවසන් නොවීය</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="548"/>
@@ -4205,74 +4218,74 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="507"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන් ලැයිස්තු පරීක්ෂා කළ නොහැක</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන් ලැයිස්තුව සබැඳියකි</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සබැඳියකි. pass එය යොමු කරන ගොනුවේ ඇති ලබන්නන්ට සංකේතනය කරන අතර, QtPass ඉහළින් ඇති ෆෝල්ඩරයක ලැයිස්තුව පෙන්වයි, එබැවින් කිසිවක් සංකේතනය කළේ නැත. සබැඳිය ලැයිස්තුවේ පිටපතකින් ප්‍රතිස්ථාපනය කරන්න, නැතහොත් එය ඉවත් කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන් ලැයිස්තුව කියවිය නොහැක</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 උපරිම %2 ක සාමාන්‍ය ගොනුවක් නොවේ, එබැවින් pass සංකේතනය කරන්නේ කාටදැයි QtPass හට පෙන්විය නොහැක. කිසිවක් සංකේතනය කළේ නැත. එම ෆෝල්ඩරය සඳහා පරිශීලකයින් තුළ ලබන්නන් පරීක්ෂා කර, ලැයිස්තුව අලුතින් ලිවීමට OK ඔබන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන් ලැයිස්තුව වෙනස් ලෙස කියවේ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 පරිශීලකයින් සංවාදයට වඩා වෙනස් ලෙස කියවයි (%2), එබැවින් එය සංවාදය නොපෙන්වන ලබන්නන්ට සංකේතනය කළ හැක. කිසිවක් සංකේතනය කළේ නැත. එම ෆෝල්ඩරය සඳහා පරිශීලකයින් තුළ ලබන්නන් පරීක්ෂා කර, ලැයිස්තුව අලුතින් ලිවීමට OK ඔබන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මුරපද ගොනුවක් නොවේ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 මුරපදයක් ලෙස නම් කර ඇති නමුත් සාමාන්‍ය ගොනුවක් නොවේ (උදාහරණයක් ලෙස නම් කළ පයිප්පයක්). pass එය මත සදහටම රැඳී සිටිනු ඇත, එබැවින් කිසිවක් වෙනස් කළේ නැත. එය ඉවත් කර, නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">නමෙහි පේළි බිඳීමක් ඇත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; හි පේළි බිඳීමක් ඇත. pass ඒ සඳහා වෙනත් ෆෝල්ඩරයක ලබන්නන් ලැයිස්තුව කියවනු ඇත, එබැවින් කිසිවක් වෙනස් කළේ නැත. පළමුව එය ගෙන යන්න හෝ නැවත නම් කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 හි නම වලංගු UTF-8 නොවන ගොනුවක් හෝ ෆෝල්ඩරයක් ඇත. එම නම පිටුපස ඇත්තේ කුමක්දැයි QtPass හට දැකිය නොහැකි අතර pass එය නැවත සංකේතනය කරනු ඇත, එබැවින් කිසිවක් වෙනස් කළේ නැත. එය නැවත නම් කර, නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>සහ තවත් %n ක්</numerusform>
+            <numerusform>සහ තවත් %n ක්</numerusform>
         </translation>
     </message>
     <message>
@@ -4282,19 +4295,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ෆෝල්ඩරයේ Git වාර්තා නොකළ වෙනස්කම් ඇති අතර, pass ඒවා මෙය සමඟම කොමිට් කර තල්ලු කරනු ඇත:
+
+%1
+
+පළමුව ඒවා Git මඟින් කොමිට් කරන්න, ඉවත් කරන්න හෝ නොසලකා හරින්න, ඉන්පසු නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ගොනු කළමනාකරුවෙකු විවෘත කරන ෆෝල්ඩරවල පද්ධතිය %1 ස්වයංක්‍රීයව ලියයි (macOS හි Finder, Windows හි Explorer, KDE හි Dolphin). පහත ගබඩාවේ ඇති සෑම .gitignore එකකම එහි පේළි ඇතුළත් කර කොමිට් කළ පසු, Git සෑම ෆෝල්ඩරයකම එවැනි ගොනු නොසලකා හරියි:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git වාර්තා නොකළ වෙනස්කම්</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4306,23 +4325,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">වෙනස ගබඩාවේ ඇත, නමුත් Git එය වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමකින් එය උඩින් ලිවිය හැක (&quot;!!&quot; මඟින් Git නොසලකා හරින ගොනුවක් සලකුණු කරයි):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 හි QtPass හට කියවිය නොහැකි නමක් ඇත, එබැවින් ෆෝල්ඩරය පිටපත් කිරීමෙන් ගබඩාවෙන් පිටත සිට යමක් පිටපත් වේදැයි එයට කිව නොහැක. කිසිවක් පිටපත් කළේ නැත.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 සංකේතාත්මක සබැඳියක් හෝ සන්ධියකි. එය අඩංගු ෆෝල්ඩරය පිටපත් කිරීමෙන්, සමහර පද්ධතිවල, එය යොමු කරන දේ ගබඩාවට පිටපත් වේ. කිසිවක් පිටපත් කළේ නැත; පළමුව සබැඳිය ඉවත් කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පිටපත් කළේ නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4331,12 +4352,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git මෙම ගොනු නොසලකා හරින්නේ ඒවා දැන් ඇති තැන්වල පමණි, සහ pass ඒවා ඒවා යන තැන කොමිට් කර තල්ලු කරනු ඇත:
+
+%1
+
+ඒවා ෆෝල්ඩරයෙන් පිටතට ගෙන යන්න, නැතහොත් එහිදීත් ඒවා නොසලකා හරින ලෙස Git සකසන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">නොසලකා හරින ලද ගොනු කොමිට් කෙරෙනු ඇත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4362,7 +4387,7 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1361"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ලබන්නන් වෙනස් කරන ලදී, නමුත් සමහර ඇතුළත් කිරීම් ඔවුන් සඳහා නැවත සංකේතනය කළ නොහැකි විය: ඒවා තවමත් පෙර ලබන්නන්ට සංකේතනය කර ඇති අතර, ඔවුන්ට තවමත් ඒවා කියවිය හැක. Git සමඟ වෙනස දේශීයව කොමිට් කර ඇති නමුත් තල්ලු කර නැත: නැවත සංකේතනයක් සාර්ථක වන තුරු QtPass මෙම ගබඩාව ස්වයංක්‍රීයව තල්ලු නොකරයි, අතින් කරන තල්ලු කිරීමක් එය යවයි.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1399"/>
@@ -4372,12 +4397,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 දැනටමත් පවතී, සහ pass එය ප්‍රතිස්ථාපනය කරනු ඇත. කිසිවක් වෙනස් කළේ නැත; පළමුව ඒවායින් එකක් නැවත නම් කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ගෙන ගියේ නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4481,37 +4506,37 @@ git config --global user.email you@example.org
         <location filename="../src/totp.cpp" line="333"/>
         <source>The OTP configuration is too long.</source>
         <extracomment>OTP is a one-time password (a two-factor code).</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">OTP වින්‍යාසය ඉතා දිගය.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="337"/>
         <source>This is a counter-based (HOTP) configuration. QtPass makes time-based (TOTP) codes only.</source>
         <extracomment>Keep HOTP and TOTP as written: they are the names of the two kinds.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙය ගණක-පාදක (HOTP) වින්‍යාසයකි. QtPass කාල-පාදක (TOTP) කේත පමණක් සාදයි.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="342"/>
         <source>The algorithm in this otpauth:// link is not supported. QtPass supports SHA1, SHA256 and SHA512.</source>
         <extracomment>Keep otpauth://, SHA1, SHA256 and SHA512 as written.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම otpauth:// සබැඳියේ ඇල්ගොරිතමයට සහාය නොදක්වයි. QtPass SHA1, SHA256 සහ SHA512 සඳහා සහාය දක්වයි.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="347"/>
         <source>This otpauth:// link cannot be read.</source>
         <extracomment>Keep otpauth:// as written: it is the name of the link format.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම otpauth:// සබැඳිය කියවිය නොහැක.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="351"/>
         <source>This is not a TOTP secret or an otpauth://totp/ link.</source>
         <extracomment>Keep TOTP and otpauth://totp/ as written.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙය TOTP රහසක් හෝ otpauth://totp/ සබැඳියක් නොවේ.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="355"/>
         <source>The secret is missing or is not valid base32.</source>
         <extracomment>The secret is the shared key of the one-time password; keep base32.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">රහස අතුරුදහන් වී ඇත, නැතහොත් වලංගු base32 නොවේ.</translation>
     </message>
 </context>
 <context>
@@ -4636,8 +4661,8 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <source>%n folder(s) below this one have their own recipients, which saving here does not change: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;. Shown when changing the recipients of a folder that has folders with their own list below it.</extracomment>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>මෙයට පහළින් ඇති ෆෝල්ඩර %n කට තමන්ගේම ලබන්නන් ඇත, මෙහි සුරැකීමෙන් ඔවුන් වෙනස් නොවේ: %1</numerusform>
+            <numerusform>මෙයට පහළින් ඇති ෆෝල්ඩර %n කට තමන්ගේම ලබන්නන් ඇත, මෙහි සුරැකීමෙන් ඔවුන් වෙනස් නොවේ: %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -4645,39 +4670,39 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <source>%n folder(s) below this one could not be read, so whether they have their own recipients is unknown: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;, that QtPass could not read: no permission, or a name in them that is not valid UTF-8.</extracomment>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>මෙයට පහළින් ඇති ෆෝල්ඩර %n ක් කියවිය නොහැකි විය, එබැවින් ඒවාට තමන්ගේම ලබන්නන් සිටීදැයි නොදනී: %1</numerusform>
+            <numerusform>මෙයට පහළින් ඇති ෆෝල්ඩර %n ක් කියවිය නොහැකි විය, එබැවින් ඒවාට තමන්ගේම ලබන්නන් සිටීදැයි නොදනී: %1</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">යතුරු එකකට වඩා ගැළපේ; ලියූ ලෙසම තබා ඇත</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">යතුරු පරීක්ෂා කළ නොහැකි විය; ලියා ඇති ලෙසම තබා ඇත</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">යතුරු එකකට වඩා වැඩි ගණනක ඇත; ලියා ඇති ලෙසම තබා ඇත</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">පරීක්ෂා නොකළේය; ලියා ඇති ලෙසම තබා ඇත</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">යතුර යතුරු මුද්දේ හමු නොවීය, නැතහොත් භාවිතා කළ නොහැක</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">යතුරු මුද්දේ සොයා නොබැලුවේය</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4692,7 +4717,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">මෙම සංවාදය විවෘතව තිබියදී මෙම ෆෝල්ඩරයේ ලබන්නන් ලැයිස්තුව වෙනස් විය, උදාහරණයක් ලෙස Git වෙතින් ලැබුණු යාවත්කාලීනයක් හරහා. OK මඟින් පැරණි ලැයිස්තුව නැවත ලියනු ලැබීමට තිබුණි. නව ලැයිස්තුව බැලීමට මෙම සංවාදය වසා නැවත විවෘත කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>
