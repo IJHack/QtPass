@@ -48,13 +48,14 @@ jobs:
       COVERITY_PROJECT: IJHack/qtpass
     steps:
       # pkgconf: qmake finds librnp through pkg-config, which nothing here
-      # pulls in without the recommended packages.
+      # pulls in without the recommended packages. file: cov-build stops
+      # without it.
       - name: Install the tools
         run: |
           echo 'Acquire::Retries "5"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' >/etc/apt/apt.conf.d/80-retries
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates git \
-            curl make g++ pkgconf qmake6 qt6-base-dev qt6-base-dev-tools \
+            curl file make g++ pkgconf qmake6 qt6-base-dev qt6-base-dev-tools \
             qt6-svg-dev qt6-l10n-tools librnp-dev
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
