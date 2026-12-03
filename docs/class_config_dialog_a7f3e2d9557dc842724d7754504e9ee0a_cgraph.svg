@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="690" data-view-height="146" data-section-id="dynsection-88">
+<svg id="graph" class="graph" data-view-width="861" data-view-height="146" data-section-id="dynsection-90">
 <g id="viewport">
 <title>ConfigDialog::usePass</title>
 <!-- Node1 -->
@@ -60,9 +60,9 @@
 </g>
 </g>
 <!-- Node1&#45;&gt;Node1 -->
-<g id="edge9_Node000001_Node000001" class="edge">
+<g id="edge10_Node000001_Node000001" class="edge">
 <title>Node1&#45;&gt;Node1</title>
-<g id="a_edge9_Node000001_Node000001"><a xlink:title=" ">
+<g id="a_edge10_Node000001_Node000001"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M34.03,-79.52C22.99,-88.18 32.19,-97.12 61.62,-97.12 77.72,-97.12 87.77,-94.45 91.76,-90.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="95.2,-89.96 89.56,-81 88.38,-91.53 95.2,-89.96"/>
 </a>
@@ -91,9 +91,9 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" target="_top" xlink:title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository...">
-<polygon fill="white" stroke="#666666" points="491.25,-137.5 342.5,-137.5 342.5,-104 491.25,-104 491.25,-137.5"/>
-<text xml:space="preserve" text-anchor="start" x="350.5" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_checkBox</text>
-<text xml:space="preserve" text-anchor="middle" x="416.88" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">UseGit_clicked</text>
+<polygon fill="white" stroke="#666666" points="492,-137.5 343.25,-137.5 343.25,-104 492,-104 492,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="351.25" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_checkBox</text>
+<text xml:space="preserve" text-anchor="middle" x="417.62" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">UseGit_clicked</text>
 </a>
 </g>
 </g>
@@ -101,18 +101,18 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M294.23,-85.99C310.44,-90.63 328.12,-95.68 344.85,-100.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="343.66,-103.76 354.23,-103.14 345.58,-97.03 343.66,-103.76"/>
+<path fill="none" stroke="#63b8ff" d="M294.47,-85.99C310.75,-90.63 328.51,-95.68 345.31,-100.46"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="344.16,-103.77 354.73,-103.14 346.07,-97.04 344.16,-103.77"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="class_config_dialog.html#a60f6395954c6e70c33ad3c6c42260e73" target="_top" xlink:title="Enable pwgen&#39;s flags or the character&#45;set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">
-<polygon fill="white" stroke="#666666" points="491.25,-85.5 342.5,-85.5 342.5,-52 491.25,-52 491.25,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="350.5" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_checkBox</text>
-<text xml:space="preserve" text-anchor="middle" x="416.88" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsePwgen_clicked</text>
+<g id="a_Node000004"><a xlink:href="class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="487.5,-85.5 347.75,-85.5 347.75,-52 487.5,-52 487.5,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="355.75" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::updatePass</text>
+<text xml:space="preserve" text-anchor="middle" x="417.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">GitWarning</text>
 </a>
 </g>
 </g>
@@ -120,36 +120,36 @@
 <g id="edge3_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge3_Node000002_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M306.85,-68.75C314.78,-68.75 322.91,-68.75 330.96,-68.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="330.77,-72.25 340.77,-68.75 330.77,-65.25 330.77,-72.25"/>
+<path fill="none" stroke="#63b8ff" d="M306.89,-68.75C316.47,-68.75 326.32,-68.75 336.01,-68.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="335.78,-72.25 345.78,-68.75 335.78,-65.25 335.78,-72.25"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="486.75,-33.5 347,-33.5 347,0 486.75,0 486.75,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="355" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::updatePass</text>
-<text xml:space="preserve" text-anchor="middle" x="416.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">GitWarning</text>
+<g id="a_Node000006"><a xlink:href="class_config_dialog.html#a7a2fce74ee907c67e8cdbf05e35e22b5" target="_top" xlink:title="Make &quot;use pwgen&quot; follow the pwgen path field: enabled with a path in native mode, unticked and disabl...">
+<polygon fill="white" stroke="#666666" points="492.75,-33.5 342.5,-33.5 342.5,0 492.75,0 492.75,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="350.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::updatePwgen</text>
+<text xml:space="preserve" text-anchor="middle" x="417.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Checkbox</text>
 </a>
 </g>
 </g>
 <!-- Node2&#45;&gt;Node6 -->
-<g id="edge7_Node000002_Node000006" class="edge">
+<g id="edge5_Node000002_Node000006" class="edge">
 <title>Node2&#45;&gt;Node6</title>
-<g id="a_edge7_Node000002_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M294.23,-51.51C310.44,-46.87 328.12,-41.82 344.85,-37.04"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="345.58,-40.47 354.23,-34.36 343.66,-33.74 345.58,-40.47"/>
+<g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M294.47,-51.51C310.75,-46.87 328.51,-41.82 345.31,-37.04"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="346.07,-40.46 354.73,-34.36 344.16,-33.73 346.07,-40.46"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995" target="_top" xlink:title="Enable or disable pwgen&#45;based password generation.">
-<polygon fill="white" stroke="#666666" points="671.5,-79.12 537.75,-79.12 537.75,-58.38 671.5,-58.38 671.5,-79.12"/>
-<text xml:space="preserve" text-anchor="middle" x="604.62" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::usePwgen</text>
+<g id="a_Node000005"><a xlink:href="class_util.html#a158b1927cee3cffacaec8d583fbf72ad" target="_top" xlink:title="The repository above store that pass itself would commit to, if any.">
+<polygon fill="white" stroke="#666666" points="683.5,-79.12 528.75,-79.12 528.75,-58.38 683.5,-58.38 683.5,-79.12"/>
+<text xml:space="preserve" text-anchor="middle" x="606.12" y="-65.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::repositoryPassClimbsTo</text>
 </a>
 </g>
 </g>
@@ -157,44 +157,63 @@
 <g id="edge4_Node000004_Node000005" class="edge">
 <title>Node4&#45;&gt;Node5</title>
 <g id="a_edge4_Node000004_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M491.56,-62.13C502.87,-61.97 514.59,-61.96 525.99,-62.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="525.7,-65.58 535.75,-62.23 525.8,-58.58 525.7,-65.58"/>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node4 -->
-<g id="edge5_Node000005_Node000004" class="edge">
-<title>Node5&#45;&gt;Node4</title>
-<g id="a_edge5_Node000005_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M537.26,-75.25C526.15,-75.46 514.49,-75.54 502.98,-75.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="503.1,-71.98 493.07,-75.38 503.03,-78.98 503.1,-71.98"/>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node5 -->
-<g id="edge6_Node000005_Node000005" class="edge">
-<title>Node5&#45;&gt;Node5</title>
-<g id="a_edge6_Node000005_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M574.37,-79.52C562.27,-88.18 572.36,-97.12 604.62,-97.12 622.27,-97.12 633.28,-94.45 637.66,-90.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="641.08,-89.84 635.25,-80.99 634.29,-91.54 641.08,-89.84"/>
+<path fill="none" stroke="#63b8ff" d="M487.81,-68.75C497.34,-68.75 507.24,-68.75 517.06,-68.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="517.01,-72.25 527.01,-68.75 517.01,-65.25 517.01,-72.25"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_util.html#a158b1927cee3cffacaec8d583fbf72ad" target="_top" xlink:title="The repository above store that pass itself would commit to, if any.">
-<polygon fill="white" stroke="#666666" points="682,-27.12 527.25,-27.12 527.25,-6.38 682,-6.38 682,-27.12"/>
-<text xml:space="preserve" text-anchor="middle" x="604.62" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">Util::repositoryPassClimbsTo</text>
+<g id="a_Node000007"><a xlink:href="class_config_dialog.html#a60f6395954c6e70c33ad3c6c42260e73" target="_top" xlink:title="Enable pwgen&#39;s flags or the character&#45;set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">
+<polygon fill="white" stroke="#666666" points="680.5,-33.5 531.75,-33.5 531.75,0 680.5,0 680.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="539.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_checkBox</text>
+<text xml:space="preserve" text-anchor="middle" x="606.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsePwgen_clicked</text>
 </a>
 </g>
 </g>
 <!-- Node6&#45;&gt;Node7 -->
-<g id="edge8_Node000006_Node000007" class="edge">
+<g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
-<g id="a_edge8_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M487.04,-16.75C496.38,-16.75 506.07,-16.75 515.68,-16.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="515.4,-20.25 525.4,-16.75 515.4,-13.25 515.4,-20.25"/>
+<g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M493.14,-16.75C501.98,-16.75 511.07,-16.75 520.04,-16.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="519.82,-20.25 529.82,-16.75 519.82,-13.25 519.82,-20.25"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995" target="_top" xlink:title="Enable or disable pwgen&#45;based password generation.">
+<polygon fill="white" stroke="#666666" points="853.25,-27.12 719.5,-27.12 719.5,-6.38 853.25,-6.38 853.25,-27.12"/>
+<text xml:space="preserve" text-anchor="middle" x="786.38" y="-13.62" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::usePwgen</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node8 -->
+<g id="edge7_Node000007_Node000008" class="edge">
+<title>Node7&#45;&gt;Node8</title>
+<g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M680.91,-10.09C689.7,-9.99 698.7,-9.97 707.54,-10.05"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="707.5,-13.55 717.54,-10.18 707.59,-6.55 707.5,-13.55"/>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node7 -->
+<g id="edge8_Node000008_Node000007" class="edge">
+<title>Node8&#45;&gt;Node7</title>
+<g id="a_edge8_Node000008_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M719.05,-23.3C710.31,-23.46 701.26,-23.52 692.26,-23.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="692.45,-20 682.43,-23.42 692.4,-27 692.45,-20"/>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node8 -->
+<g id="edge9_Node000008_Node000008" class="edge">
+<title>Node8&#45;&gt;Node8</title>
+<g id="a_edge9_Node000008_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M757.33,-27.52C745.71,-36.18 755.39,-45.12 786.38,-45.12 803.32,-45.12 813.89,-42.45 818.09,-38.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="821.52,-37.89 815.77,-28.99 814.72,-39.54 821.52,-37.89"/>
 </a>
 </g>
 </g>

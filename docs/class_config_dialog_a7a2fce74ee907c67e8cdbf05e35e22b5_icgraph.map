@@ -1,0 +1,26 @@
+<map id="ConfigDialog::updatePwgenCheckbox" name="ConfigDialog::updatePwgenCheckbox">
+<area shape="rect" id="Node000001" title="Make &quot;use pwgen&quot; follow the pwgen path field: enabled with a path in native mode, unticked and disabl..." alt="" coords="1006,44,1206,88"/>
+<area shape="rect" id="Node000002" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,92,201,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="988,44,841,25,655,10,554,8,451,12,349,21,249,39,215,50,181,64,128,94,125,90,179,59,213,45,248,34,348,16,451,6,554,3,655,5,841,20,993,43"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#a93a014267e13ce2a518d6ff125bcb172" title="Enable the group box of the chosen backend and, in pass mode, disable the password&#45;generation control..." alt="" coords="761,138,958,183"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="1034,94,920,140,919,135,1029,95"/>
+<area shape="rect" id="Node000009" href="$class_config_dialog.html#a3d42b658f6b8436e9f6ca17059703c0a" title="Set the path to the pwgen executable." alt="" coords="506,52,709,80"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="988,67,710,69,709,63,993,65"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="144,78,131,73,103,71,77,73,63,78,59,83,66,91,60,92,54,83,59,74,76,68,103,66,132,68,149,76"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#a2650ddbdc272cc7effb0541261a921f3" title="Native (gpg/git) backend chosen: enable its group box, disable pass&#39;s." alt="" coords="502,173,713,218"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="743,177,714,183,713,178,748,176"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#a4ed1aadd50231d08811bb5c5b0bcc0f2" title="pass backend chosen: enable its group box, disable the native one." alt="" coords="502,104,713,148"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="743,145,714,143,714,138,748,145"/>
+<area shape="rect" id="Node000006" href="$class_config_dialog.html#a7f3e2d9557dc842724d7754504e9ee0a" title="Tick the pass or the native radio button and enable the matching group box." alt="" coords="526,266,690,293"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="799,190,714,232,640,267,639,262,712,228,794,191"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="649,250,636,247,608,244,581,246,567,251,563,256,570,266,565,264,558,257,563,247,580,241,608,239,637,241,655,251"/>
+<area shape="rect" id="Node000007" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="251,187,452,215"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="543,261,399,218,400,213,548,260"/>
+<area shape="rect" id="Node000008" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="249,118,454,163"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="550,259,500,232,485,217,476,204,467,191,452,178,432,166,433,161,456,173,471,187,481,201,489,214,504,228,555,259"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="267,182,248,178,183,150,130,123,130,118,185,145,250,173,272,182"/>
+<area shape="poly" id="edge12_Node000009_Node000007" title=" " alt="" coords="510,86,504,93,487,113,481,134,473,156,456,177,436,189,434,184,452,173,469,154,475,133,482,110,500,89,505,89"/>
+<area shape="poly" id="edge13_Node000009_Node000008" title=" " alt="" coords="526,85,503,94,421,120,419,115,501,89,532,83"/>
+<area shape="rect" id="Node000010" href="$class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog keeps the field and the c..." alt="" coords="250,49,453,94"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="488,69,454,72,453,67,493,68"/>
+</map>

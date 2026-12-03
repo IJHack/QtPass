@@ -1,8 +1,12 @@
 <map id="ConfigDialog::setPwgenPath" name="ConfigDialog::setPwgenPath">
-<area shape="rect" id="Node000001" title="Set the path to the pwgen executable." alt="" coords="498,29,701,57"/>
-<area shape="rect" id="Node000002" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="249,29,450,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,43,451,46,450,41,485,43"/>
+<area shape="rect" id="Node000001" title="Set the path to the pwgen executable." alt="" coords="502,89,705,117"/>
+<area shape="rect" id="Node000002" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="251,29,452,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="525,86,413,60,413,55,530,85"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="249,81,454,126"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="484,103,455,106,454,101,489,103"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog keeps the field and the c..." alt="" coords="250,150,453,195"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="539,121,436,152,435,147,533,122"/>
 <area shape="rect" id="Node000003" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,29,201,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,43,201,46,201,41,236,43"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="144,14,131,10,103,8,77,10,63,15,60,20,66,29,61,29,54,20,60,11,76,5,103,3,132,5,149,14"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="232,44,202,46,200,41,237,42"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="144,15,131,10,103,8,77,10,63,15,59,20,66,28,60,29,54,20,59,11,76,5,103,3,132,5,149,13"/>
 </map>

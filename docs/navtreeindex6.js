@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b":[1,2,10,15],
 "class_users_dialog.html#aa1630582c14afcef9ad80398752762a4":[1,2,10,4],
 "class_users_dialog.html#aa6d656c586c0469fe10e5a7055255c07":[1,2,10,35],
 "class_users_dialog.html#aa9efcd78d2b82147dd8667ced397353a":[1,2,10,39],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "importkeydialog_8cpp.html":[4,0,1,31],
 "importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6":[4,0,1,31,0],
 "importkeydialog_8cpp_source.html":[4,0,1,31],
-"importkeydialog_8h.html":[4,0,1,32],
-"importkeydialog_8h_source.html":[4,0,1,32]
+"importkeydialog_8h.html":[4,0,1,32]
 };

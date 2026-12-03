@@ -88,7 +88,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" target="_top" xlink:title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog unticks and disables it.">
+<g id="a_Node000005"><a xlink:href="class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" target="_top" xlink:title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog keeps the field and the c...">
 <polygon fill="white" stroke="#666666" points="152.5,-33.5 0,-33.5 0,0 152.5,0 152.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">ConfigDialog::on_toolButton</text>
 <text xml:space="preserve" text-anchor="middle" x="76.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pwgen_clicked</text>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 17:18:58</td>
+            <td class="headerValue">2026-12-03 22:46:25</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -117,7 +117,7 @@
 <span id="L35"><span class="lineNum">      35</span>                 :             :  * autoclear options, and exposes methods to read and update those settings.</span>
 <span id="L36"><span class="lineNum">      36</span>                 :             :  */</span>
 <span id="L37"><span class="lineNum">      37</span>                 :             : class ConfigDialog : public QDialog {</span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">         557 :   Q_OBJECT</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">         572 :   Q_OBJECT</span></span>
 <span id="L39"><span class="lineNum">      39</span>                 :             : </span>
 <span id="L40"><span class="lineNum">      40</span>                 :             : public:</span>
 <span id="L41"><span class="lineNum">      41</span>                 :             :   /**</span>
@@ -237,7 +237,7 @@
 <span id="L155"><span class="lineNum">     155</span>                 :             :   void on_pushButtonGenerateKey_clicked();</span>
 <span id="L156"><span class="lineNum">     156</span>                 :             :   /**</span>
 <span id="L157"><span class="lineNum">     157</span>                 :             :    * @brief Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a</span>
-<span id="L158"><span class="lineNum">     158</span>                 :             :    * cancelled dialog unticks and disables it.</span>
+<span id="L158"><span class="lineNum">     158</span>                 :             :    * cancelled dialog keeps the field and the checkbox.</span>
 <span id="L159"><span class="lineNum">     159</span>                 :             :    */</span>
 <span id="L160"><span class="lineNum">     160</span>                 :             :   void on_toolButtonPwgen_clicked();</span>
 <span id="L161"><span class="lineNum">     161</span>                 :             :   /// Pick the pass executable in a file dialog; cancel keeps the field.</span>
@@ -456,128 +456,134 @@
 <span id="L371"><span class="lineNum">     371</span>                 :             :    */</span>
 <span id="L372"><span class="lineNum">     372</span>                 :             :   void setGroupBoxState();</span>
 <span id="L373"><span class="lineNum">     373</span>                 :             :   /**</span>
-<span id="L374"><span class="lineNum">     374</span>                 :             :    * @brief Ask for an existing file in a read-only file dialog.</span>
-<span id="L375"><span class="lineNum">     375</span>                 :             :    * @return The chosen file, empty when cancelled.</span>
-<span id="L376"><span class="lineNum">     376</span>                 :             :    */</span>
-<span id="L377"><span class="lineNum">     377</span>                 :             :   auto selectExecutable() -&gt; QString;</span>
-<span id="L378"><span class="lineNum">     378</span>                 :             :   /**</span>
-<span id="L379"><span class="lineNum">     379</span>                 :             :    * @brief Ask for a directory in a directories-only file dialog.</span>
-<span id="L380"><span class="lineNum">     380</span>                 :             :    * @return The chosen folder, empty when cancelled.</span>
-<span id="L381"><span class="lineNum">     381</span>                 :             :    */</span>
-<span id="L382"><span class="lineNum">     382</span>                 :             :   auto selectFolder() -&gt; QString;</span>
-<span id="L383"><span class="lineNum">     383</span>                 :             :   /**</span>
-<span id="L384"><span class="lineNum">     384</span>                 :             :    * @brief QMessageBox::critical with a single OK button. Once a workaround</span>
-<span id="L385"><span class="lineNum">     385</span>                 :             :    * for crashes in Qt 5.4.1 before QApplication::exec(); no caller today.</span>
-<span id="L386"><span class="lineNum">     386</span>                 :             :    * @param title The box's title.</span>
-<span id="L387"><span class="lineNum">     387</span>                 :             :    * @param text The message.</span>
-<span id="L388"><span class="lineNum">     388</span>                 :             :    */</span>
-<span id="L389"><span class="lineNum">     389</span>                 :             :   void criticalMessage(const QString &amp;title, const QString &amp;text);</span>
-<span id="L390"><span class="lineNum">     390</span>                 :             : </span>
-<span id="L391"><span class="lineNum">     391</span>                 :             :   /**</span>
-<span id="L392"><span class="lineNum">     392</span>                 :             :    * @brief Whether qrencode can run: @p configuredPath when it is an</span>
-<span id="L393"><span class="lineNum">     393</span>                 :             :    * executable file, else a `qrencode` on Util's PATH, which is then saved</span>
-<span id="L394"><span class="lineNum">     394</span>                 :             :    * as the qrencode executable. Always false on Windows.</span>
-<span id="L395"><span class="lineNum">     395</span>                 :             :    * @param configuredPath The saved qrencode executable, possibly empty.</span>
-<span id="L396"><span class="lineNum">     396</span>                 :             :    * @return true when QR codes can be shown.</span>
-<span id="L397"><span class="lineNum">     397</span>                 :             :    */</span>
-<span id="L398"><span class="lineNum">     398</span>                 :             :   auto isQrencodeAvailable(const QString &amp;configuredPath) -&gt; bool;</span>
-<span id="L399"><span class="lineNum">     399</span>                 :             :   /**</span>
-<span id="L400"><span class="lineNum">     400</span>                 :             :    * @brief Check every profile (problemsOf(), sharingTheKey()), mark the</span>
-<span id="L401"><span class="lineNum">     401</span>                 :             :    * rows and the form, enable OK only when no profile has a problem, and</span>
-<span id="L402"><span class="lineNum">     402</span>                 :             :    * refresh the pass Git warning.</span>
+<span id="L374"><span class="lineNum">     374</span>                 :             :    * @brief Make &quot;use pwgen&quot; follow the pwgen path field: enabled with a path</span>
+<span id="L375"><span class="lineNum">     375</span>                 :             :    * in native mode, unticked and disabled without one, then let</span>
+<span id="L376"><span class="lineNum">     376</span>                 :             :    * on_checkBoxUsePwgen_clicked() set the generator controls.</span>
+<span id="L377"><span class="lineNum">     377</span>                 :             :    */</span>
+<span id="L378"><span class="lineNum">     378</span>                 :             :   void updatePwgenCheckbox();</span>
+<span id="L379"><span class="lineNum">     379</span>                 :             :   /**</span>
+<span id="L380"><span class="lineNum">     380</span>                 :             :    * @brief Ask for an existing file in a read-only file dialog.</span>
+<span id="L381"><span class="lineNum">     381</span>                 :             :    * @return The chosen file, empty when cancelled.</span>
+<span id="L382"><span class="lineNum">     382</span>                 :             :    */</span>
+<span id="L383"><span class="lineNum">     383</span>                 :             :   auto selectExecutable() -&gt; QString;</span>
+<span id="L384"><span class="lineNum">     384</span>                 :             :   /**</span>
+<span id="L385"><span class="lineNum">     385</span>                 :             :    * @brief Ask for a directory in a directories-only file dialog.</span>
+<span id="L386"><span class="lineNum">     386</span>                 :             :    * @return The chosen folder, empty when cancelled.</span>
+<span id="L387"><span class="lineNum">     387</span>                 :             :    */</span>
+<span id="L388"><span class="lineNum">     388</span>                 :             :   auto selectFolder() -&gt; QString;</span>
+<span id="L389"><span class="lineNum">     389</span>                 :             :   /**</span>
+<span id="L390"><span class="lineNum">     390</span>                 :             :    * @brief QMessageBox::critical with a single OK button. Once a workaround</span>
+<span id="L391"><span class="lineNum">     391</span>                 :             :    * for crashes in Qt 5.4.1 before QApplication::exec(); no caller today.</span>
+<span id="L392"><span class="lineNum">     392</span>                 :             :    * @param title The box's title.</span>
+<span id="L393"><span class="lineNum">     393</span>                 :             :    * @param text The message.</span>
+<span id="L394"><span class="lineNum">     394</span>                 :             :    */</span>
+<span id="L395"><span class="lineNum">     395</span>                 :             :   void criticalMessage(const QString &amp;title, const QString &amp;text);</span>
+<span id="L396"><span class="lineNum">     396</span>                 :             : </span>
+<span id="L397"><span class="lineNum">     397</span>                 :             :   /**</span>
+<span id="L398"><span class="lineNum">     398</span>                 :             :    * @brief Whether qrencode can run: @p configuredPath when it is an</span>
+<span id="L399"><span class="lineNum">     399</span>                 :             :    * executable file, else a `qrencode` on Util's PATH, which is then saved</span>
+<span id="L400"><span class="lineNum">     400</span>                 :             :    * as the qrencode executable. Always false on Windows.</span>
+<span id="L401"><span class="lineNum">     401</span>                 :             :    * @param configuredPath The saved qrencode executable, possibly empty.</span>
+<span id="L402"><span class="lineNum">     402</span>                 :             :    * @return true when QR codes can be shown.</span>
 <span id="L403"><span class="lineNum">     403</span>                 :             :    */</span>
-<span id="L404"><span class="lineNum">     404</span>                 :             :   void validate();</span>
-<span id="L405"><span class="lineNum">     405</span>                 :             :   /// Shows m_passGitWarning for the stores Util::repositoryPassClimbsTo()</span>
-<span id="L406"><span class="lineNum">     406</span>                 :             :   /// names, while the pass backend is chosen.</span>
-<span id="L407"><span class="lineNum">     407</span>                 :             :   void updatePassGitWarning();</span>
-<span id="L408"><span class="lineNum">     408</span>                 :             :   /**</span>
-<span id="L409"><span class="lineNum">     409</span>                 :             :    * @brief What is wrong with @p entry's name, store path and signing keys.</span>
-<span id="L410"><span class="lineNum">     410</span>                 :             :    * @param entry The profile to check.</span>
-<span id="L411"><span class="lineNum">     411</span>                 :             :    * @param names How many profiles carry each case-folded name, for</span>
-<span id="L412"><span class="lineNum">     412</span>                 :             :    *        duplicates.</span>
-<span id="L413"><span class="lineNum">     413</span>                 :             :    * @return The complaints, empty where a field is fine.</span>
-<span id="L414"><span class="lineNum">     414</span>                 :             :    */</span>
-<span id="L415"><span class="lineNum">     415</span>                 :             :   auto problemsOf(const ProfileEntry &amp;entry,</span>
-<span id="L416"><span class="lineNum">     416</span>                 :             :                   const QHash&lt;QString, int&gt; &amp;names) const -&gt; ProfileProblems;</span>
-<span id="L417"><span class="lineNum">     417</span>                 :             :   /**</span>
-<span id="L418"><span class="lineNum">     418</span>                 :             :    * @brief Mark row @p row of the profile list, and the form fields when it</span>
-<span id="L419"><span class="lineNum">     419</span>                 :             :    * is the row being edited, with @p problems.</span>
-<span id="L420"><span class="lineNum">     420</span>                 :             :    * @param row Row in the profile list.</span>
-<span id="L421"><span class="lineNum">     421</span>                 :             :    * @param problems What problemsOf() found for it.</span>
-<span id="L422"><span class="lineNum">     422</span>                 :             :    */</span>
-<span id="L423"><span class="lineNum">     423</span>                 :             :   void showProblems(int row, const ProfileProblems &amp;problems);</span>
-<span id="L424"><span class="lineNum">     424</span>                 :             :   /// Per profile row: its store as the file system resolves it, and its</span>
-<span id="L425"><span class="lineNum">     425</span>                 :             :   /// signing-key fingerprints (upper case).</span>
-<span id="L426"><span class="lineNum">     426</span>                 :<span class="tlaGNC">         244 :   struct SigningStores {</span></span>
-<span id="L427"><span class="lineNum">     427</span>                 :             :     QStringList stores;        ///&lt; Canonical (or cleaned) store path.</span>
-<span id="L428"><span class="lineNum">     428</span>                 :             :     QList&lt;QSet&lt;QString&gt;&gt; keys; ///&lt; Fingerprints of the signing key.</span>
-<span id="L429"><span class="lineNum">     429</span>                 :             :   };</span>
-<span id="L430"><span class="lineNum">     430</span>                 :             :   /**</span>
-<span id="L431"><span class="lineNum">     431</span>                 :             :    * @brief Resolve every profile's store and fingerprints once.</span>
-<span id="L432"><span class="lineNum">     432</span>                 :             :    * @return One entry per row of m_entries.</span>
-<span id="L433"><span class="lineNum">     433</span>                 :             :    */</span>
-<span id="L434"><span class="lineNum">     434</span>                 :             :   [[nodiscard]] auto signingStores() const -&gt; SigningStores;</span>
-<span id="L435"><span class="lineNum">     435</span>                 :             :   /**</span>
-<span id="L436"><span class="lineNum">     436</span>                 :             :    * @brief One profile's signing keys as signers: each key as written, plus</span>
-<span id="L437"><span class="lineNum">     437</span>                 :             :    * the primary fingerprint gpg gives for a complete key ID or (sub)key</span>
-<span id="L438"><span class="lineNum">     438</span>                 :             :    * fingerprint.</span>
-<span id="L439"><span class="lineNum">     439</span>                 :             :    * @param signingKey The profile's signing-key setting.</span>
-<span id="L440"><span class="lineNum">     440</span>                 :             :    * @param env The environment gpg looks keys up in (its GPG home).</span>
-<span id="L441"><span class="lineNum">     441</span>                 :             :    * @return Upper-case fingerprints and key IDs.</span>
-<span id="L442"><span class="lineNum">     442</span>                 :             :    */</span>
-<span id="L443"><span class="lineNum">     443</span>                 :             :   [[nodiscard]] auto signerKeys(const QString &amp;signingKey,</span>
-<span id="L444"><span class="lineNum">     444</span>                 :             :                                 const QProcessEnvironment &amp;env) const</span>
-<span id="L445"><span class="lineNum">     445</span>                 :             :       -&gt; QSet&lt;QString&gt;;</span>
-<span id="L446"><span class="lineNum">     446</span>                 :             :   /**</span>
-<span id="L447"><span class="lineNum">     447</span>                 :             :    * @brief The other profiles, for other stores, whose signing keys share a</span>
-<span id="L448"><span class="lineNum">     448</span>                 :             :    * fingerprint with row @p row's.</span>
-<span id="L449"><span class="lineNum">     449</span>                 :             :    * @param row The profile's row.</span>
-<span id="L450"><span class="lineNum">     450</span>                 :             :    * @param resolved What signingStores() gave for this validation.</span>
-<span id="L451"><span class="lineNum">     451</span>                 :             :    * @return Their names, sorted; empty when none or no key is set.</span>
-<span id="L452"><span class="lineNum">     452</span>                 :             :    */</span>
-<span id="L453"><span class="lineNum">     453</span>                 :             :   [[nodiscard]] auto sharingTheKey(int row, const SigningStores &amp;resolved) const</span>
-<span id="L454"><span class="lineNum">     454</span>                 :             :       -&gt; QStringList;</span>
-<span id="L455"><span class="lineNum">     455</span>                 :             : </span>
-<span id="L456"><span class="lineNum">     456</span>                 :             :   /**</span>
-<span id="L457"><span class="lineNum">     457</span>                 :             :    * @brief For every saved profile whose store was not a profile's store</span>
-<span id="L458"><span class="lineNum">     458</span>                 :             :    * when the dialog opened: offer to create the folder and, when it has no</span>
-<span id="L459"><span class="lineNum">     459</span>                 :             :    * `.gpg-id`, ask for recipients and initialise it.</span>
-<span id="L460"><span class="lineNum">     460</span>                 :             :    * @param existingProfiles The profiles as they were when the dialog opened.</span>
-<span id="L461"><span class="lineNum">     461</span>                 :             :    */</span>
-<span id="L462"><span class="lineNum">     462</span>                 :             :   void initializeNewProfiles(const Profiles &amp;existingProfiles);</span>
-<span id="L463"><span class="lineNum">     463</span>                 :             :   /**</span>
-<span id="L464"><span class="lineNum">     464</span>                 :             :    * @brief Offer to create a new profile's store folder when it is missing.</span>
-<span id="L465"><span class="lineNum">     465</span>                 :             :    * @param path The folder, cleaned.</span>
-<span id="L466"><span class="lineNum">     466</span>                 :             :    * @return Whether the folder exists now.</span>
+<span id="L404"><span class="lineNum">     404</span>                 :             :   auto isQrencodeAvailable(const QString &amp;configuredPath) -&gt; bool;</span>
+<span id="L405"><span class="lineNum">     405</span>                 :             :   /**</span>
+<span id="L406"><span class="lineNum">     406</span>                 :             :    * @brief Check every profile (problemsOf(), sharingTheKey()), mark the</span>
+<span id="L407"><span class="lineNum">     407</span>                 :             :    * rows and the form, enable OK only when no profile has a problem, and</span>
+<span id="L408"><span class="lineNum">     408</span>                 :             :    * refresh the pass Git warning.</span>
+<span id="L409"><span class="lineNum">     409</span>                 :             :    */</span>
+<span id="L410"><span class="lineNum">     410</span>                 :             :   void validate();</span>
+<span id="L411"><span class="lineNum">     411</span>                 :             :   /// Shows m_passGitWarning for the stores Util::repositoryPassClimbsTo()</span>
+<span id="L412"><span class="lineNum">     412</span>                 :             :   /// names, while the pass backend is chosen.</span>
+<span id="L413"><span class="lineNum">     413</span>                 :             :   void updatePassGitWarning();</span>
+<span id="L414"><span class="lineNum">     414</span>                 :             :   /**</span>
+<span id="L415"><span class="lineNum">     415</span>                 :             :    * @brief What is wrong with @p entry's name, store path and signing keys.</span>
+<span id="L416"><span class="lineNum">     416</span>                 :             :    * @param entry The profile to check.</span>
+<span id="L417"><span class="lineNum">     417</span>                 :             :    * @param names How many profiles carry each case-folded name, for</span>
+<span id="L418"><span class="lineNum">     418</span>                 :             :    *        duplicates.</span>
+<span id="L419"><span class="lineNum">     419</span>                 :             :    * @return The complaints, empty where a field is fine.</span>
+<span id="L420"><span class="lineNum">     420</span>                 :             :    */</span>
+<span id="L421"><span class="lineNum">     421</span>                 :             :   auto problemsOf(const ProfileEntry &amp;entry,</span>
+<span id="L422"><span class="lineNum">     422</span>                 :             :                   const QHash&lt;QString, int&gt; &amp;names) const -&gt; ProfileProblems;</span>
+<span id="L423"><span class="lineNum">     423</span>                 :             :   /**</span>
+<span id="L424"><span class="lineNum">     424</span>                 :             :    * @brief Mark row @p row of the profile list, and the form fields when it</span>
+<span id="L425"><span class="lineNum">     425</span>                 :             :    * is the row being edited, with @p problems.</span>
+<span id="L426"><span class="lineNum">     426</span>                 :             :    * @param row Row in the profile list.</span>
+<span id="L427"><span class="lineNum">     427</span>                 :             :    * @param problems What problemsOf() found for it.</span>
+<span id="L428"><span class="lineNum">     428</span>                 :             :    */</span>
+<span id="L429"><span class="lineNum">     429</span>                 :             :   void showProblems(int row, const ProfileProblems &amp;problems);</span>
+<span id="L430"><span class="lineNum">     430</span>                 :             :   /// Per profile row: its store as the file system resolves it, and its</span>
+<span id="L431"><span class="lineNum">     431</span>                 :             :   /// signing-key fingerprints (upper case).</span>
+<span id="L432"><span class="lineNum">     432</span>                 :<span class="tlaGNC">         250 :   struct SigningStores {</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :             :     QStringList stores;        ///&lt; Canonical (or cleaned) store path.</span>
+<span id="L434"><span class="lineNum">     434</span>                 :             :     QList&lt;QSet&lt;QString&gt;&gt; keys; ///&lt; Fingerprints of the signing key.</span>
+<span id="L435"><span class="lineNum">     435</span>                 :             :   };</span>
+<span id="L436"><span class="lineNum">     436</span>                 :             :   /**</span>
+<span id="L437"><span class="lineNum">     437</span>                 :             :    * @brief Resolve every profile's store and fingerprints once.</span>
+<span id="L438"><span class="lineNum">     438</span>                 :             :    * @return One entry per row of m_entries.</span>
+<span id="L439"><span class="lineNum">     439</span>                 :             :    */</span>
+<span id="L440"><span class="lineNum">     440</span>                 :             :   [[nodiscard]] auto signingStores() const -&gt; SigningStores;</span>
+<span id="L441"><span class="lineNum">     441</span>                 :             :   /**</span>
+<span id="L442"><span class="lineNum">     442</span>                 :             :    * @brief One profile's signing keys as signers: each key as written, plus</span>
+<span id="L443"><span class="lineNum">     443</span>                 :             :    * the primary fingerprint gpg gives for a complete key ID or (sub)key</span>
+<span id="L444"><span class="lineNum">     444</span>                 :             :    * fingerprint.</span>
+<span id="L445"><span class="lineNum">     445</span>                 :             :    * @param signingKey The profile's signing-key setting.</span>
+<span id="L446"><span class="lineNum">     446</span>                 :             :    * @param env The environment gpg looks keys up in (its GPG home).</span>
+<span id="L447"><span class="lineNum">     447</span>                 :             :    * @return Upper-case fingerprints and key IDs.</span>
+<span id="L448"><span class="lineNum">     448</span>                 :             :    */</span>
+<span id="L449"><span class="lineNum">     449</span>                 :             :   [[nodiscard]] auto signerKeys(const QString &amp;signingKey,</span>
+<span id="L450"><span class="lineNum">     450</span>                 :             :                                 const QProcessEnvironment &amp;env) const</span>
+<span id="L451"><span class="lineNum">     451</span>                 :             :       -&gt; QSet&lt;QString&gt;;</span>
+<span id="L452"><span class="lineNum">     452</span>                 :             :   /**</span>
+<span id="L453"><span class="lineNum">     453</span>                 :             :    * @brief The other profiles, for other stores, whose signing keys share a</span>
+<span id="L454"><span class="lineNum">     454</span>                 :             :    * fingerprint with row @p row's.</span>
+<span id="L455"><span class="lineNum">     455</span>                 :             :    * @param row The profile's row.</span>
+<span id="L456"><span class="lineNum">     456</span>                 :             :    * @param resolved What signingStores() gave for this validation.</span>
+<span id="L457"><span class="lineNum">     457</span>                 :             :    * @return Their names, sorted; empty when none or no key is set.</span>
+<span id="L458"><span class="lineNum">     458</span>                 :             :    */</span>
+<span id="L459"><span class="lineNum">     459</span>                 :             :   [[nodiscard]] auto sharingTheKey(int row, const SigningStores &amp;resolved) const</span>
+<span id="L460"><span class="lineNum">     460</span>                 :             :       -&gt; QStringList;</span>
+<span id="L461"><span class="lineNum">     461</span>                 :             : </span>
+<span id="L462"><span class="lineNum">     462</span>                 :             :   /**</span>
+<span id="L463"><span class="lineNum">     463</span>                 :             :    * @brief For every saved profile whose store was not a profile's store</span>
+<span id="L464"><span class="lineNum">     464</span>                 :             :    * when the dialog opened: offer to create the folder and, when it has no</span>
+<span id="L465"><span class="lineNum">     465</span>                 :             :    * `.gpg-id`, ask for recipients and initialise it.</span>
+<span id="L466"><span class="lineNum">     466</span>                 :             :    * @param existingProfiles The profiles as they were when the dialog opened.</span>
 <span id="L467"><span class="lineNum">     467</span>                 :             :    */</span>
-<span id="L468"><span class="lineNum">     468</span>                 :             :   auto ensureProfileFolder(const QString &amp;path) -&gt; bool;</span>
+<span id="L468"><span class="lineNum">     468</span>                 :             :   void initializeNewProfiles(const Profiles &amp;existingProfiles);</span>
 <span id="L469"><span class="lineNum">     469</span>                 :             :   /**</span>
-<span id="L470"><span class="lineNum">     470</span>                 :             :    * @brief Ask for a new profile's recipients and initialise its store with</span>
-<span id="L471"><span class="lineNum">     471</span>                 :             :    * them, keeping the active backend's settings and queue on the active</span>
-<span id="L472"><span class="lineNum">     472</span>                 :             :    * store (#1774).</span>
-<span id="L473"><span class="lineNum">     473</span>                 :             :    * @param name The profile's name, for titles and messages.</span>
-<span id="L474"><span class="lineNum">     474</span>                 :             :    * @param profile The profile.</span>
-<span id="L475"><span class="lineNum">     475</span>                 :             :    * @param path Its store folder, cleaned.</span>
-<span id="L476"><span class="lineNum">     476</span>                 :             :    */</span>
-<span id="L477"><span class="lineNum">     477</span>                 :             :   void initialiseProfileStore(const QString &amp;name, const Profile &amp;profile,</span>
-<span id="L478"><span class="lineNum">     478</span>                 :             :                               const QString &amp;path);</span>
-<span id="L479"><span class="lineNum">     479</span>                 :             :   /// Warn, without refusing, when the SSH_AUTH_SOCK override does not look</span>
-<span id="L480"><span class="lineNum">     480</span>                 :             :   /// like a socket; the value is saved as entered either way.</span>
-<span id="L481"><span class="lineNum">     481</span>                 :             :   void warnAboutSshAuthSockOverride();</span>
-<span id="L482"><span class="lineNum">     482</span>                 :             :   /**</span>
-<span id="L483"><span class="lineNum">     483</span>                 :             :    * @brief Point the active profile at its new name after a rename (or at</span>
-<span id="L484"><span class="lineNum">     484</span>                 :             :    * none after a deletion), and let its own Git flags replace the global</span>
-<span id="L485"><span class="lineNum">     485</span>                 :             :    * ones, as switching to it does.</span>
-<span id="L486"><span class="lineNum">     486</span>                 :             :    * @param profiles The profiles as saved.</span>
-<span id="L487"><span class="lineNum">     487</span>                 :             :    */</span>
-<span id="L488"><span class="lineNum">     488</span>                 :             :   void followActiveProfile(const Profiles &amp;profiles);</span>
-<span id="L489"><span class="lineNum">     489</span>                 :             : </span>
-<span id="L490"><span class="lineNum">     490</span>                 :             :   /// User-defined custom charset, retained while a builtin set is selected so</span>
-<span id="L491"><span class="lineNum">     491</span>                 :             :   /// it is not lost when the line edit shows the builtin's characters instead.</span>
-<span id="L492"><span class="lineNum">     492</span>                 :             :   QString m_customPasswordChars;</span>
-<span id="L493"><span class="lineNum">     493</span>                 :             : };</span>
-<span id="L494"><span class="lineNum">     494</span>                 :             : </span>
-<span id="L495"><span class="lineNum">     495</span>                 :             : #endif // SRC_CONFIGDIALOG_H_</span>
+<span id="L470"><span class="lineNum">     470</span>                 :             :    * @brief Offer to create a new profile's store folder when it is missing.</span>
+<span id="L471"><span class="lineNum">     471</span>                 :             :    * @param path The folder, cleaned.</span>
+<span id="L472"><span class="lineNum">     472</span>                 :             :    * @return Whether the folder exists now.</span>
+<span id="L473"><span class="lineNum">     473</span>                 :             :    */</span>
+<span id="L474"><span class="lineNum">     474</span>                 :             :   auto ensureProfileFolder(const QString &amp;path) -&gt; bool;</span>
+<span id="L475"><span class="lineNum">     475</span>                 :             :   /**</span>
+<span id="L476"><span class="lineNum">     476</span>                 :             :    * @brief Ask for a new profile's recipients and initialise its store with</span>
+<span id="L477"><span class="lineNum">     477</span>                 :             :    * them, keeping the active backend's settings and queue on the active</span>
+<span id="L478"><span class="lineNum">     478</span>                 :             :    * store (#1774).</span>
+<span id="L479"><span class="lineNum">     479</span>                 :             :    * @param name The profile's name, for titles and messages.</span>
+<span id="L480"><span class="lineNum">     480</span>                 :             :    * @param profile The profile.</span>
+<span id="L481"><span class="lineNum">     481</span>                 :             :    * @param path Its store folder, cleaned.</span>
+<span id="L482"><span class="lineNum">     482</span>                 :             :    */</span>
+<span id="L483"><span class="lineNum">     483</span>                 :             :   void initialiseProfileStore(const QString &amp;name, const Profile &amp;profile,</span>
+<span id="L484"><span class="lineNum">     484</span>                 :             :                               const QString &amp;path);</span>
+<span id="L485"><span class="lineNum">     485</span>                 :             :   /// Warn, without refusing, when the SSH_AUTH_SOCK override does not look</span>
+<span id="L486"><span class="lineNum">     486</span>                 :             :   /// like a socket; the value is saved as entered either way.</span>
+<span id="L487"><span class="lineNum">     487</span>                 :             :   void warnAboutSshAuthSockOverride();</span>
+<span id="L488"><span class="lineNum">     488</span>                 :             :   /**</span>
+<span id="L489"><span class="lineNum">     489</span>                 :             :    * @brief Point the active profile at its new name after a rename (or at</span>
+<span id="L490"><span class="lineNum">     490</span>                 :             :    * none after a deletion), and let its own Git flags replace the global</span>
+<span id="L491"><span class="lineNum">     491</span>                 :             :    * ones, as switching to it does.</span>
+<span id="L492"><span class="lineNum">     492</span>                 :             :    * @param profiles The profiles as saved.</span>
+<span id="L493"><span class="lineNum">     493</span>                 :             :    */</span>
+<span id="L494"><span class="lineNum">     494</span>                 :             :   void followActiveProfile(const Profiles &amp;profiles);</span>
+<span id="L495"><span class="lineNum">     495</span>                 :             : </span>
+<span id="L496"><span class="lineNum">     496</span>                 :             :   /// User-defined custom charset, retained while a builtin set is selected so</span>
+<span id="L497"><span class="lineNum">     497</span>                 :             :   /// it is not lost when the line edit shows the builtin's characters instead.</span>
+<span id="L498"><span class="lineNum">     498</span>                 :             :   QString m_customPasswordChars;</span>
+<span id="L499"><span class="lineNum">     499</span>                 :             : };</span>
+<span id="L500"><span class="lineNum">     500</span>                 :             : </span>
+<span id="L501"><span class="lineNum">     501</span>                 :             : #endif // SRC_CONFIGDIALOG_H_</span>
         </pre>
               </td>
             </tr>

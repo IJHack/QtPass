@@ -6,6 +6,6 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="241,116,210,113,209,108,246,114"/>
 <area shape="rect" id="Node000004" href="$class_config_dialog.html#a930e754343bae4fccbabe902323a537a" title="Pick the pass executable in a file dialog; cancel keeps the field." alt="" coords="5,144,209,189"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="241,149,210,155,208,150,246,147"/>
-<area shape="rect" id="Node000005" href="$class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog unticks and disables it." alt="" coords="5,213,209,258"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#ac22dcb9077296941812bdb51270fdac7" title="Pick the pwgen executable; a choice enables &quot;use pwgen&quot;, a cancelled dialog keeps the field and the c..." alt="" coords="5,213,209,258"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="325,152,210,203,178,215,176,210,208,199,320,153"/>
 </map>

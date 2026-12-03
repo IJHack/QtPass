@@ -72,6 +72,7 @@ var group__ui =
       [ "signingStores", "class_config_dialog.html#a8a0804534596a8293402575b60bf1fcf", null ],
       [ "updatePassGitWarning", "class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80", null ],
       [ "updateProfileStatus", "class_config_dialog.html#adf90869f278396a2efc8a03cdc6d450d", null ],
+      [ "updatePwgenCheckbox", "class_config_dialog.html#a7a2fce74ee907c67e8cdbf05e35e22b5", null ],
       [ "updateSecretFieldsEnabled", "class_config_dialog.html#a33efa7532ff400b7790ec7d55884ee90", null ],
       [ "useGit", "class_config_dialog.html#a4dcec976dc9117924ed9c230e9683c9f", null ],
       [ "useGrepSearch", "class_config_dialog.html#a859c596a86c2ee90176c93d8c52f12a7", null ],
