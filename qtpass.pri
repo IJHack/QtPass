@@ -47,14 +47,15 @@ QT += widgets
 # table is read-only before main() starts. Position-independent executables
 # are the compilers' default. _FORTIFY_SOURCE needs optimisation and gets in
 # the way of AddressSanitizer, so not for debug or sanitizer builds (also
-# not when the environment's flags ask for a sanitizer); -U first so a level
-# the environment set (3, say) does not clash with this one.
-ENV_BUILD_FLAGS = $$(CPPFLAGS) $$(CFLAGS) $$(CXXFLAGS) $$(LDFLAGS)
+# not when the flags, from the environment above or the qmake command line,
+# ask for a sanitizer); -U first so a level the environment set (3, say)
+# does not clash with this one.
+SANITIZER_FLAGS = $$QMAKE_CFLAGS $$QMAKE_CXXFLAGS $$QMAKE_LFLAGS
 linux:!android:!CONFIG(debug, debug|release) {
     clang|gcc {
         QMAKE_CFLAGS += -fstack-protector-strong
         QMAKE_CXXFLAGS += -fstack-protector-strong
-        !sanitizer:!contains(ENV_BUILD_FLAGS, -fsanitize=.*): \
+        !sanitizer:!contains(SANITIZER_FLAGS, -fsanitize=.*): \
             QMAKE_CXXFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
         QMAKE_LFLAGS += -Wl,-z,relro -Wl,-z,now
     }
