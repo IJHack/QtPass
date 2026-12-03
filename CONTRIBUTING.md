@@ -48,6 +48,21 @@ problems to <help@qtpass.org>.
    last pusher has approved it; committers then merge their own. A Pull Request from outside the
    team is reviewed by a committer, who merges it.
 
+## Coding standards
+
+- **Format:** C++ follows [`.clang-format`](.clang-format); format the
+  files you change with `clang-format --style=file -i <file>...`.
+- **Static analysis:** [`.clang-tidy`](.clang-tidy) lists the clang-tidy
+  checks, and the Static analysis workflow runs clang-tidy and clazy on
+  `src/` with warnings as errors. CodeQL runs on every pull request.
+- **Compiler warnings:** the build uses `-Wall -Wextra`; a pull request
+  adds no new warnings.
+- **Documentation:** every class, function and member in `src/` has a
+  Doxygen comment; the Documentation workflow fails on a missing one.
+- **Tests:** see step 2 of the Pull Request Process above.
+
+The project's [governance](GOVERNANCE.md) says who reviews and merges.
+
 ## AI assistance
 
 Using an AI coding assistant is fine. The rules:
