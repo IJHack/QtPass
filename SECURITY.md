@@ -49,7 +49,6 @@ The [assurance case](ASSURANCE.md) summarises why QtPass meets these
 requirements: trust boundaries, secure design principles, the common
 weaknesses it counters and how that is checked.
 
-
 QtPass is a GUI for [pass](https://www.passwordstore.org/), the standard Unix password manager. Keep in mind:
 
 - QtPass does not encrypt passwords - encryption is handled by GPG

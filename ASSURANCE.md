@@ -7,7 +7,7 @@ principles, which common weaknesses it counters, and how that is checked.
 
 ## What QtPass protects
 
-QtPass is a graphical front end for [pass](https://www.passwordstore.org/).
+QtPass is a graphical frontend for [pass](https://www.passwordstore.org/).
 It does not implement encryption itself: entries are encrypted with GnuPG to
 the keys listed in each folder's `.gpg-id`. What QtPass is responsible for:
 
