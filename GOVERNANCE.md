@@ -19,7 +19,19 @@ who decides what, and how.
 The current committers are the members of the
 [IJHack organization](https://github.com/IJHack) with write access to
 QtPass. The IJHack organization requires two-factor authentication for
-every member.
+every member, with an authenticator app or a passkey; SMS is not accepted.
+
+## Who has access to what
+
+| Resource | Who |
+| --- | --- |
+| Merging to `main` and `1.8`, repository settings | [Anne Jan Brouwer](https://github.com/annejan), [burne-code](https://github.com/burne-code) |
+| Release signing key (GPG) and release tags | Anne Jan Brouwer |
+| Approving Windows code-signing requests (SignPath) | Anne Jan Brouwer |
+| Security reports (<help@qtpass.org>, private advisories) | Anne Jan Brouwer, burne-code |
+| The `qtpass.org` domain and the project's accounts (Weblate, Codecov, Coverity) | the IJHack organization |
+
+This list changes through a pull request, like the rest of this page.
 
 ## How decisions are made
 
@@ -34,7 +46,8 @@ every member.
   what is planned; it changes through pull requests like any other file.
 - **Disagreements** are settled in the issue or pull request where they
   arise. When committers do not reach agreement, the maintainer decides.
-- **Releases** are tagged with signed tags and built by the release
+- **Releases** are tagged with signed tags (signed with the maintainer's
+  SSH key, checked with `git tag -v`) and built by the release
   workflow from that tag. Every release file comes with a detached GPG
   signature. The Windows files are to be code-signed through SignPath
   after the maintainer approves each request; until the SignPath
