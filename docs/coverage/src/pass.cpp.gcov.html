@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 12:40:38</td>
+            <td class="headerValue">2026-12-03 13:04:55</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -955,22 +955,22 @@
 <span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">         332 :   const auto reportedOut = qScopeGuard([this] { m_reportedInsert.clear(); });</span></span>
 <span id="L883"><span class="lineNum">     883</span>              : </span>
 <span id="L884"><span class="lineNum">     884</span> <span class="tlaGNC">         332 :   if (exitCode != 0) {</span></span>
-<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">          68 :     handleProcessError(pid, exitCode, out, err);</span></span>
+<span id="L885"><span class="lineNum">     885</span> <span class="tlaGNC">          66 :     handleProcessError(pid, exitCode, out, err);</span></span>
 <span id="L886"><span class="lineNum">     886</span>              :     return;</span>
 <span id="L887"><span class="lineNum">     887</span>              :   }</span>
 <span id="L888"><span class="lineNum">     888</span>              : </span>
-<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">         264 :   if (pid == PASS_SHOW) {</span></span>
-<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">          50 :     emit finishedShow(out, shownFile, exec.lastOutputLossless());</span></span>
+<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">         266 :   if (pid == PASS_SHOW) {</span></span>
+<span id="L890"><span class="lineNum">     890</span> <span class="tlaGNC">          52 :     emit finishedShow(out, shownFile, exec.lastOutputLossless());</span></span>
 <span id="L891"><span class="lineNum">     891</span>              :     return;</span>
 <span id="L892"><span class="lineNum">     892</span>              :   }</span>
 <span id="L893"><span class="lineNum">     893</span> <span class="tlaGNC">         214 :   emitProcessFinishedSignal(pid, out, err);</span></span>
 <span id="L894"><span class="lineNum">     894</span>              : }</span>
 <span id="L895"><span class="lineNum">     895</span>              : </span>
-<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          68 : void Pass::handleProcessError(PROCESS pid, int exitCode, const QString &amp;out,</span></span>
+<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          66 : void Pass::handleProcessError(PROCESS pid, int exitCode, const QString &amp;out,</span></span>
 <span id="L897"><span class="lineNum">     897</span>              :                               const QString &amp;err) {</span>
 <span id="L898"><span class="lineNum">     898</span>              :   Q_UNUSED(out);</span>
 <span id="L899"><span class="lineNum">     899</span>              : </span>
-<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">          68 :   if (pid == PASS_INSERT) {</span></span>
+<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">          66 :   if (pid == PASS_INSERT) {</span></span>
 <span id="L901"><span class="lineNum">     901</span> <span class="tlaGNC">          20 :     const QString friendly = gpgErrorMessage(err);</span></span>
 <span id="L902"><span class="lineNum">     902</span>              :     const QString why =</span>
 <span id="L903"><span class="lineNum">     903</span> <span class="tlaGNC">          20 :         friendly.isEmpty() ? err : formatInsertError(friendly, err);</span></span>
@@ -990,10 +990,10 @@
 <span id="L917"><span class="lineNum">     917</span>              :     return;</span>
 <span id="L918"><span class="lineNum">     918</span>              :   }</span>
 <span id="L919"><span class="lineNum">     919</span>              : </span>
-<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">          48 :   if (pid == GPG_GENKEYS) {</span></span>
+<span id="L920"><span class="lineNum">     920</span> <span class="tlaGNC">          46 :   if (pid == GPG_GENKEYS) {</span></span>
 <span id="L921"><span class="lineNum">     921</span> <span class="tlaGNC">           1 :     emit generateGPGKeysFailed(err);</span></span>
 <span id="L922"><span class="lineNum">     922</span>              :   }</span>
-<span id="L923"><span class="lineNum">     923</span> <span class="tlaGNC">          48 :   emit processErrorExit(exitCode, err);</span></span>
+<span id="L923"><span class="lineNum">     923</span> <span class="tlaGNC">          46 :   emit processErrorExit(exitCode, err);</span></span>
 <span id="L924"><span class="lineNum">     924</span>              : }</span>
 <span id="L925"><span class="lineNum">     925</span>              : </span>
 <span id="L926"><span class="lineNum">     926</span> <span class="tlaGNC">          54 : auto Pass::withoutStatusLines(const QString &amp;err) -&gt; QString {</span></span>
@@ -1268,10 +1268,10 @@
 <span id="L1195"><span class="lineNum">    1195</span>              : #endif</span>
 <span id="L1196"><span class="lineNum">    1196</span>              : </span>
 <span id="L1197"><span class="lineNum">    1197</span>              : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        4387 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">        4386 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1199"><span class="lineNum">    1199</span>              :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        7899 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        3512 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1200"><span class="lineNum">    1200</span> <span class="tlaGNC">        7897 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1201"><span class="lineNum">    1201</span> <span class="tlaGNC">        3511 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1202"><span class="lineNum">    1202</span>              : }</span>
 <span id="L1203"><span class="lineNum">    1203</span>              : </span>
 <span id="L1204"><span class="lineNum">    1204</span>              : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1365,8 +1365,8 @@
 <span id="L1292"><span class="lineNum">    1292</span> <span class="tlaGNC">          68 :   const QString store = scopePath(QString());</span></span>
 <span id="L1293"><span class="lineNum">    1293</span> <span class="tlaGNC">          68 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1294"><span class="lineNum">    1294</span> <span class="tlaGNC">          68 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaGNC">         198 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1296"><span class="lineNum">    1296</span> <span class="tlaGNC">         396 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaGNC">         197 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1296"><span class="lineNum">    1296</span> <span class="tlaGNC">         394 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1297"><span class="lineNum">    1297</span> <span class="tlaGNC">          68 :                      });</span></span>
 <span id="L1298"><span class="lineNum">    1298</span>              : }</span>
 <span id="L1299"><span class="lineNum">    1299</span>              : </span>
