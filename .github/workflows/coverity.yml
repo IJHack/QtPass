@@ -107,6 +107,12 @@ jobs:
             tail -n 40 cov-int/build-log.txt
             exit 1
           fi
+          # A unit with a recoverable error is analysed without the function
+          # the error is in. The most frequent ones, for whoever reads this.
+          grep -E 'error #[0-9]+' cov-int/build-log.txt |
+            sed -E 's/^.*(error #[0-9]+)/\1/' | sort | uniq -c | sort -rn |
+            head -n 15 || true
+          grep -B2 -A6 -m 3 -E 'error #[0-9]+' cov-int/build-log.txt || true
 
       - name: Upload to Coverity Scan
         if: github.event_name != 'pull_request'
