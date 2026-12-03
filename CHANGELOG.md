@@ -1065,6 +1065,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- "Use Git" in Settings follows the git field, as "Use pwgen" follows the
+  pwgen field: a typed path or Autodetect makes it a choice, an emptied field
+  switches Git off, and a cancelled file dialog changes nothing (it switched
+  Git off before). Git that was on comes back on when you replace the path by
+  hand.
 - "Use pwgen" in Settings can be switched off again. With a pwgen program
   set, the checkbox opened ticked but greyed out, so the character set of
   QtPass's own generator stayed out of reach until you switched the backend

@@ -145,8 +145,8 @@ private slots:
   /// pass backend chosen: enable its group box, disable the native one.
   void on_radioButtonPass_clicked();
   /**
-   * @brief Pick the git executable in a file dialog; a cancelled dialog
-   * turns Git off and disables its checkbox, as a missing git does.
+   * @brief Pick the git executable in a file dialog; a choice enables "use
+   * Git", a cancelled dialog keeps the field and the checkbox.
    */
   void on_toolButtonGit_clicked();
   /// Pick the gpg executable in a file dialog; cancel keeps the field.
@@ -283,6 +283,9 @@ private:
   QLabel *m_sharedKeyWarning = nullptr;
   /// In the pass box: the stores pass would commit outside of, if any.
   QLabel *m_passGitWarning = nullptr;
+  /// "Use Git" was on when the git path field was emptied; the next path
+  /// turns it on again.
+  bool m_gitOnBeforeEmptyPath = false;
   /// Primary fingerprint per gpg and signing-key token (empty: gpg does
   /// not know it), so each key is looked up once, not on every keystroke.
   mutable QHash<QString, QString> m_primaryOf;
@@ -376,6 +379,12 @@ private:
    * on_checkBoxUsePwgen_clicked() set the generator controls.
    */
   void updatePwgenCheckbox();
+  /**
+   * @brief Make "use Git" follow the git path field: enabled with a path,
+   * turned off and disabled without one. A path that comes back after the
+   * field was emptied turns Git on again if it was on before.
+   */
+  void updateGitCheckbox();
   /**
    * @brief Ask for an existing file in a read-only file dialog.
    * @return The chosen file, empty when cancelled.

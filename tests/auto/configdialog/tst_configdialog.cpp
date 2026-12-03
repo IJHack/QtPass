@@ -204,6 +204,7 @@ private Q_SLOTS:
   void autodetectFindsTheProgramsOnPath();
   void backendRadioButtonsToggleTheGroupBoxes();
   void typedPwgenPathDecidesThePwgenCheckbox();
+  void typedGitPathDecidesTheGitCheckbox();
   void autodetectWithoutPassMakesPwgenSelectable();
   void charsetSelectorFollowsTheSavedSets();
   void browseButtonsTakeTheChosenFile();
@@ -2066,6 +2067,45 @@ void tst_configdialog::typedPwgenPathDecidesThePwgenCheckbox() {
 }
 
 /**
+ * @brief The git field is a plain line edit: a typed path makes "Use Git" a
+ *        choice, an emptied field turns Git off. Retyping the path of a
+ *        store that had Git on turns it on again, so replacing the path by
+ *        hand does not stop the commits.
+ */
+void tst_configdialog::typedGitPathDecidesTheGitCheckbox() {
+  ConfigDialog dialog(nullptr);
+  auto *cb = child<QCheckBox>(dialog, "checkBoxUseGit");
+  auto *gitPath = child<QLineEdit>(dialog, "gitPath");
+  auto *autoPush = child<QCheckBox>(dialog, "checkBoxAutoPush");
+  child<QRadioButton>(dialog, "radioButtonNative")->click();
+  dialog.useGit(false);
+  gitPath->clear();
+  QVERIFY2(!cb->isEnabled(), "no git path, no choice");
+
+  QTest::keyClicks(gitPath, QStringLiteral("/opt/git"));
+  QVERIFY2(cb->isEnabled(), "a typed git path makes Git selectable");
+  QVERIFY2(!cb->isChecked(), "typing a path does not switch Git on");
+
+  cb->click();
+  QVERIFY(cb->isChecked() && autoPush->isEnabled());
+  gitPath->clear();
+  QVERIFY2(!cb->isChecked(), "no git path means no Git");
+  QVERIFY2(!cb->isEnabled(), "and none to select");
+  QVERIFY2(!autoPush->isEnabled(), "no Git means nothing to push with");
+
+  QTest::keyClicks(gitPath, QStringLiteral("/usr/bin/git"));
+  QVERIFY2(cb->isChecked(), "a new path gives back the Git that was on");
+  QVERIFY2(autoPush->isEnabled(), "and its options");
+
+  // Switched off by hand, it stays off through the same edit.
+  cb->click();
+  gitPath->clear();
+  QTest::keyClicks(gitPath, QStringLiteral("/opt/git"));
+  QVERIFY2(cb->isEnabled() && !cb->isChecked(),
+           "Git that was off stays off when the path is replaced");
+}
+
+/**
  * @brief Autodetect on a machine with pwgen but without pass stays in native
  *        mode and makes "Use pwgen" a choice. The backend step runs before
  *        the pwgen path is filled in, so the path has to enable the box.
@@ -2217,10 +2257,9 @@ void tst_configdialog::browseButtonsTakeTheChosenFile() {
 }
 
 /**
- * @brief Cancelling a program browse leaves gpg, pass and pwgen alone: the
- *        pwgen field can be emptied by hand, and that is what switches pwgen
- *        off. Git is switched off: its checkbox does not follow its field,
- *        so the file dialog is how the dialog learns there is none.
+ * @brief Cancelling a program browse changes nothing. The git and pwgen
+ *        fields can be emptied by hand, and that is what switches those two
+ *        off.
  */
 void tst_configdialog::browseButtonsLeaveTheFieldWhenCancelled() {
   ConfigDialog dialog(nullptr);
@@ -2239,14 +2278,18 @@ void tst_configdialog::browseButtonsLeaveTheFieldWhenCancelled() {
            QStringLiteral("/opt/pass"));
 
   auto *useGit = child<QCheckBox>(dialog, "checkBoxUseGit");
-  useGit->setEnabled(true);
-  useGit->setChecked(true);
+  child<QLineEdit>(dialog, "gitPath")->setText(QStringLiteral("/opt/git"));
+  dialog.useGit(true);
+  QVERIFY2(useGit->isChecked() && useGit->isEnabled(),
+           "precondition: git set and switched on");
   problem = browse(dialog, "toolButtonGit", QString());
   QVERIFY2(problem.isEmpty(), qPrintable(problem));
-  QVERIFY2(!useGit->isChecked(), "no git binary means no git");
-  QVERIFY2(!useGit->isEnabled(), "and none to select");
-  QVERIFY2(!child<QCheckBox>(dialog, "checkBoxAutoPush")->isEnabled(),
-           "no git means nothing to push with");
+  QCOMPARE(child<QLineEdit>(dialog, "gitPath")->text(),
+           QStringLiteral("/opt/git"));
+  QVERIFY2(useGit->isChecked(), "a cancelled dialog keeps Git on");
+  QVERIFY2(useGit->isEnabled(), "and keeps it a choice");
+  QVERIFY2(child<QCheckBox>(dialog, "checkBoxAutoPush")->isEnabled(),
+           "and keeps its options");
 
   auto *usePwgen = child<QCheckBox>(dialog, "checkBoxUsePwgen");
   dialog.setPwgenPath(QStringLiteral("/opt/pwgen"));
