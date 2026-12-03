@@ -2036,23 +2036,29 @@ void tst_configdialog::typedPwgenPathDecidesThePwgenCheckbox() {
   ConfigDialog dialog(nullptr);
   auto *cb = child<QCheckBox>(dialog, "checkBoxUsePwgen");
   auto *pwgenPath = child<QLineEdit>(dialog, "pwgenPath");
+  auto *selector = child<QComboBox>(dialog, "passwordCharTemplateSelector");
+  auto *chars = child<QLineEdit>(dialog, "lineEditPasswordChars");
   child<QRadioButton>(dialog, "radioButtonNative")->click();
   pwgenPath->clear();
   QVERIFY2(!cb->isEnabled(), "precondition: no path, no choice");
 
+  selector->setCurrentIndex(PasswordConfiguration::ALPHANUMERIC);
+  emit selector->activated(PasswordConfiguration::ALPHANUMERIC);
   QTest::keyClicks(pwgenPath, QStringLiteral("/opt/pwgen"));
   QVERIFY2(cb->isEnabled(), "a typed pwgen path makes pwgen selectable");
   QVERIFY2(!cb->isChecked(), "typing a path does not switch pwgen on");
+  QVERIFY2(!chars->isEnabled(), "typing leaves a builtin set read-only");
+  selector->setCurrentIndex(PasswordConfiguration::CUSTOM);
+  emit selector->activated(PasswordConfiguration::CUSTOM);
 
   cb->click();
   QVERIFY(cb->isChecked());
-  QVERIFY2(!child<QLineEdit>(dialog, "lineEditPasswordChars")->isEnabled(),
-           "with pwgen on, the character set is pwgen's");
+  QVERIFY2(!chars->isEnabled(), "with pwgen on, the character set is pwgen's");
   pwgenPath->clear();
   QVERIFY2(!cb->isChecked(), "no pwgen path means no pwgen");
   QVERIFY2(!cb->isEnabled(), "and none to select");
-  QVERIFY2(child<QLineEdit>(dialog, "lineEditPasswordChars")->isEnabled(),
-           "without pwgen the character set is editable again");
+  QVERIFY2(chars->isEnabled(),
+           "without pwgen the custom character set is editable again");
 
   child<QRadioButton>(dialog, "radioButtonPass")->click();
   pwgenPath->setText(QStringLiteral("/opt/pwgen"));

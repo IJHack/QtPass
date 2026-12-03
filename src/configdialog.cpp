@@ -1069,7 +1069,10 @@ void ConfigDialog::on_checkBoxUsePwgen_clicked() {
   ui->checkBoxAvoidNumbers->setEnabled(usePwgen);
   ui->checkBoxLessRandom->setEnabled(usePwgen);
   ui->checkBoxUseSymbols->setEnabled(usePwgen);
-  ui->lineEditPasswordChars->setEnabled(!usePwgen);
+  // Only the custom set is editable; a builtin one is saved as it is.
+  ui->lineEditPasswordChars->setEnabled(
+      !usePwgen && ui->passwordCharTemplateSelector->currentIndex() ==
+                       PasswordConfiguration::CUSTOM);
   ui->labelPasswordChars->setEnabled(!usePwgen);
   ui->passwordCharTemplateSelector->setEnabled(!usePwgen);
 }
