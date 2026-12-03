@@ -15,10 +15,13 @@ Git, and CVEs whose affected list names Qt, GnuPG (or its libraries), Git
 or pass. The daily job opens an issue, labelled "dependencies", per NEW line.
 
 What was seen is kept in a JSON state file, so each item is reported once;
-the first run only records a baseline. A run within 23 hours of the last one
-does nothing, so a job that runs more often can call this every time.
+the first run only records a baseline. CVEs are read from the last check of
+the delta log that worked, so a failed run loses nothing. A run within 23
+hours of the last one does nothing, so a job that runs more often can call
+this every time.
 
-Only fixed https URLs are fetched (bandit B310).
+Only https URLs made here are fetched: fixed ones, and CVE records whose
+address is built from a checked CVE id (bandit B310).
 """
 
 from __future__ import annotations
@@ -42,9 +45,13 @@ GIT_TAGS = "https://api.github.com/repos/git/git/tags?per_page=50"
 MIN_QT = (6, 8)
 FETCH_ERRORS = (OSError, ValueError)
 CVE_ERRORS = (OSError, ValueError, KeyError)
+CVE_ID_RE = re.compile(r"CVE-(\d{4})-(\d{4,})")
+DELTALOG_SPAN = timedelta(days=29)  # the delta log holds 30 days
+FIRST_LOOK_BACK = timedelta(hours=26)
+OVERLAP = timedelta(hours=1)
 
 # What a CVE's affected list must name (vendor or product, lower case).
-WATCH = {
+WATCH: dict[str, dict[str, set[str]]] = {
     "qt": {
         "vendors": {"qt", "the qt company", "qt project", "qt-project"},
         "products": {"qt", "qtbase", "qt base", "qtsvg", "qtnetwork"},
@@ -64,8 +71,9 @@ WATCH = {
         },
     },
     "git": {"vendors": {"git", "git-scm", "git project"}, "products": {"git"}},
+    # zx2c4 also publishes WireGuard, so pass is matched by product only.
     "pass": {
-        "vendors": {"zx2c4", "password-store"},
+        "vendors": set(),
         "products": {"pass", "password-store", "password store"},
     },
 }
@@ -171,9 +179,9 @@ def git_release() -> dict:
     return newest_git(fetch_json(GIT_TAGS))
 
 
-def watched_component(container: dict):
+def watched_component(cna: dict):
     """Which watched component a CVE's affected list names, or None."""
-    for affected in container.get("affected", []):
+    for affected in cna.get("affected", []):
         vendor = (affected.get("vendor") or "").strip().lower()
         product = (affected.get("product") or "").strip().lower()
         for name, watch in WATCH.items():
@@ -187,49 +195,17 @@ def watched_component(container: dict):
     return None
 
 
-def cve_title(container: dict) -> str:
+def cve_title(cna: dict) -> str:
     """A CVE's title, or else its English description, on one short line."""
-    title = container.get("title") or next(
+    title = cna.get("title") or next(
         (
             description["value"]
-            for description in container.get("descriptions", [])
+            for description in cna.get("descriptions", [])
             if description.get("lang", "").startswith("en")
         ),
         "",
     )
     return " ".join(title.split())[:160]
-
-
-def recent_cve_links(deltas: list, cut: datetime) -> dict:
-    """CVE id -> record URL for each CVE added or changed after cut."""
-    links = {}
-    for delta in deltas:
-        fetched = datetime.fromisoformat(delta["fetchTime"].replace("Z", "+00:00"))
-        if fetched < cut:
-            continue
-        for change in delta.get("new", []) + delta.get("updated", []):
-            links[change["cveId"]] = change["githubLink"]
-    return links
-
-
-def check_cve(item: tuple):
-    """(id, component, title) when the CVE names a watched component."""
-    cve_id, url = item
-    try:
-        record = fetch_json(url)
-    except FETCH_ERRORS:
-        return None
-    container = record.get("containers", {}).get("container", {})
-    name = watched_component(container)
-    return (cve_id, name, cve_title(container)) if name else None
-
-
-def new_cves(hours: float) -> list:
-    """Watched CVEs added or changed in the last hours."""
-    cut = datetime.now(timezone.utc) - timedelta(hours=hours)
-    links = recent_cve_links(fetch_json(DELTALOG), cut)
-    with ThreadPoolExecutor(16) as pool:
-        return [found for found in pool.map(check_cve, links.items()) if found]
 
 
 def default_state() -> Path:
@@ -241,8 +217,12 @@ def default_state() -> Path:
 def load_state(path: Path) -> dict:
     """The saved state, or an empty one."""
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return {"releases": {}, "cves": []}
+        state = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(state.get("cves"), list):  # before the dates were kept
+            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            state["cves"] = {cve_id: now for cve_id in state["cves"]}
+        return state
+    return {"releases": {}, "cves": {}}
 
 
 def check_releases(state: dict) -> list:
@@ -268,18 +248,89 @@ def check_releases(state: dict) -> list:
     return lines
 
 
-def check_cves(state: dict, hours: float) -> list:
-    """Report lines for new CVEs; updates state["cves"]."""
-    lines = []
+def parse_time(text: str) -> datetime:
+    """A timestamp from the delta log or the state, as an aware datetime."""
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def record_url(cve_id: str) -> str:
+    """Where the CVE list keeps a record: cves/<year>/<number less 3>xxx/."""
+    match = CVE_ID_RE.fullmatch(cve_id)
+    if not match:
+        raise ValueError("not a CVE id: " + cve_id)
+    year, number = match.groups()
+    return f"{CVE_LIST}/cves/{year}/{number[:-3]}xxx/{cve_id}.json"
+
+
+def recent_cve_ids(deltas: list, since: datetime) -> set:
+    """Ids of the CVEs added or changed after since (ill-formed ids skipped)."""
+    ids = set()
+    for delta in deltas:
+        if parse_time(delta["fetchTime"]) < since:
+            continue
+        for change in delta.get("new", []) + delta.get("updated", []):
+            cve_id = str(change.get("cveId", ""))
+            if CVE_ID_RE.fullmatch(cve_id):
+                ids.add(cve_id)
+    return ids
+
+
+def match_record(cve_id: str, record: dict):
+    """(id, component, title) when the record names a watched component."""
+    cna = record.get("containers", {}).get("cna", {})
+    name = watched_component(cna)
+    return (cve_id, name, cve_title(cna)) if name else None
+
+
+def check_cve(cve_id: str) -> tuple:
+    """(match or None, error or "") for one CVE id."""
     try:
-        found = new_cves(hours)
+        return match_record(cve_id, fetch_json(record_url(cve_id))), ""
+    except FETCH_ERRORS as error:
+        return None, f"ERROR cve {cve_id}: {error}"
+
+
+def cve_window(state: dict, now: datetime, hours) -> datetime:
+    """From when to read the delta log: --hours, else the last good check."""
+    if hours is not None:
+        return now - timedelta(hours=hours)
+    checked = state.get("cves_checked")
+    since = parse_time(checked) - OVERLAP if checked else now - FIRST_LOOK_BACK
+    return max(since, now - DELTALOG_SPAN)
+
+
+def check_cves(state: dict, now: datetime, hours=None) -> list:
+    """Report lines for new CVEs; updates the CVE part of the state.
+
+    The window starts at the last check that read the delta log, so a failed
+    run loses nothing; a record that could not be fetched is reported and
+    tried again next run.
+    """
+    try:
+        ids = recent_cve_ids(fetch_json(DELTALOG), cve_window(state, now, hours))
     except CVE_ERRORS as error:
         return [f"ERROR cves: {error}"]
-    for cve_id, name, title in found:
-        if cve_id not in state["cves"]:
+    ids |= set(state.get("cves_retry", []))
+    with ThreadPoolExecutor(4) as pool:  # more draws HTTP 429 from GitHub
+        results = list(pool.map(check_cve, sorted(ids)))
+    lines = []
+    seen = state.setdefault("cves", {})
+    retry = []
+    for cve_id, (found, error) in zip(sorted(ids), results):
+        if error:
+            lines.append(error)
+            retry.append(cve_id)
+        elif found and cve_id not in seen:
+            _, name, title = found
             link = "https://www.cve.org/CVERecord?id=" + cve_id
             lines.append(f"NEW cve {cve_id} [{name}] {title} {link}")
-            state["cves"].append(cve_id)
+            seen[cve_id] = now.isoformat(timespec="seconds")
+    state["cves_retry"] = retry
+    state["cves_checked"] = now.isoformat(timespec="seconds")
+    # Past the delta log's span an id cannot come back through it.
+    for cve_id, when in list(seen.items()):
+        if parse_time(when) < now - DELTALOG_SPAN - OVERLAP:
+            del seen[cve_id]
     return lines
 
 
@@ -287,7 +338,7 @@ def main() -> int:
     """Run the watch and print what is new."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--state", type=Path, default=default_state())
-    parser.add_argument("--hours", type=float, default=26, help="CVE look-back")
+    parser.add_argument("--hours", type=float, help="CVE look-back, in hours")
     parser.add_argument("--dry-run", action="store_true", help="do not save state")
     parser.add_argument("--force", action="store_true", help="ignore the 23 hours")
     args = parser.parse_args()
@@ -300,7 +351,7 @@ def main() -> int:
         return 0
     state["last_run"] = now.isoformat(timespec="seconds")
 
-    for line in check_releases(state) + check_cves(state, args.hours):
+    for line in check_releases(state) + check_cves(state, now, args.hours):
         print(line)
 
     if not args.dry_run:
