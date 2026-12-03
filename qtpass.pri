@@ -17,6 +17,40 @@ lessThan(QT_MAJOR_VERSION, 6): error("QtPass 2.x requires Qt 6.8 or newer (Qt 5 
 equals(QT_MAJOR_VERSION, 6):lessThan(QT_MINOR_VERSION, 8): error("QtPass 2.x requires Qt 6.8 or newer")
 QT += widgets
 
+# The build honours the usual variables from the environment, as a build
+# that a distribution or a user wraps expects: CC, CXX, CPPFLAGS, CFLAGS,
+# CXXFLAGS and LDFLAGS. Given on the qmake command line (QMAKE_CXX=...,
+# QMAKE_CXXFLAGS+=...) they work as before.
+!msvc {
+    ENV_CC = $$(CC)
+    ENV_CXX = $$(CXX)
+    !isEmpty(ENV_CC): QMAKE_CC = $$ENV_CC
+    !isEmpty(ENV_CXX) {
+        QMAKE_CXX = $$ENV_CXX
+        QMAKE_LINK = $$ENV_CXX
+    }
+    QMAKE_CFLAGS += $$(CPPFLAGS) $$(CFLAGS)
+    QMAKE_CXXFLAGS += $$(CPPFLAGS) $$(CXXFLAGS)
+    QMAKE_LFLAGS += $$(LDFLAGS)
+}
+
+# Hardening for a release build on Linux, which a plain qmake build did not
+# get (distribution packages add their own): a stack protector (Qt's own
+# stack_protector_strong feature has the flag for QNX only), glibc's
+# checked string and memory functions, and full RELRO, so the relocation
+# table is read-only before main() starts. Position-independent executables
+# are the compilers' default. _FORTIFY_SOURCE needs optimisation and gets in
+# the way of AddressSanitizer, so not for debug or sanitizer builds; -U first
+# so a level the environment set (3, say) does not clash with this one.
+linux:!android:!CONFIG(debug, debug|release) {
+    clang|gcc {
+        QMAKE_CFLAGS += -fstack-protector-strong
+        QMAKE_CXXFLAGS += -fstack-protector-strong
+        !sanitizer: QMAKE_CXXFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
+        QMAKE_LFLAGS += -Wl,-z,relro -Wl,-z,now
+    }
+}
+
 clang|gcc:QMAKE_CXXFLAGS_WARN_ON += -Wno-unknown-pragmas
 # GCC 16 reports Qt's own headers (qchar.h, qbitarray.h, met through
 # libstdc++'s range_access.h) under -Wsfinae-incomplete: dozens of warnings
