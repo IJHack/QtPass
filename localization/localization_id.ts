@@ -448,7 +448,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Nama profil tidak boleh berisi / atau \</translation>
+        <translation>Nama profil tidak boleh berisi / atau \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -590,7 +590,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Tidak ada berkas eksekusi yang dikonfigurasi untuk perintah ini</translation>
+        <translation>Tidak ada berkas eksekusi yang dikonfigurasi untuk perintah ini</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -600,7 +600,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 dihentikan</translation>
+        <translation>%1 dihentikan</translation>
     </message>
 </context>
 <context>
@@ -649,7 +649,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 adalah tautan simbolik, jadi kunci tidak disimpan di sana. Pilih nama lain.</translation>
+        <translation>%1 adalah tautan simbolik, jadi kunci tidak disimpan di sana. Pilih nama lain.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -691,28 +691,28 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Menolak menghapus melalui tautan</translation>
+        <translation>Menolak menghapus melalui tautan</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; berada di bawah tautan simbolik, jadi tidak berada di penyimpanan kata sandi dan tidak dihapus.</translation>
+        <translation>&quot;%1&quot; berada di bawah tautan simbolik, jadi tidak berada di penyimpanan kata sandi dan tidak dihapus.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Penghapusan gagal</translation>
+        <translation>Penghapusan gagal</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Tidak dapat menghapus seluruh %1. Apa yang dapat dihapus sudah hilang; periksa apa yang tersisa di dalamnya.</translation>
+        <translation>Tidak dapat menghapus seluruh %1. Apa yang dapat dihapus sudah hilang; periksa apa yang tersisa di dalamnya.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Tidak dapat menghapus %1: %2</translation>
+        <translation>Tidak dapat menghapus %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="401"/>
@@ -761,7 +761,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Kunci penandatangan %1 cocok dengan lebih dari satu kunci: %2. gpg dapat menilai tanda tangan dengan salah satu dari kunci itu, jadi tidak ada daftar penerima bertanda tangan yang diterima. Kunci yang memuat kunci penandatangan milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
+        <translation>Kunci penandatangan %1 cocok dengan lebih dari satu kunci: %2. gpg dapat menilai tanda tangan dengan salah satu dari kunci itu, jadi tidak ada daftar penerima bertanda tangan yang diterima. Kunci yang memuat kunci penandatangan milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -799,7 +799,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">siapa pun dalam daftar: tidak dapat diketahui siapa yang boleh membaca entri ini</translation>
+        <translation>siapa pun dalam daftar: tidak dapat diketahui siapa yang boleh membaca entri ini</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -825,7 +825,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Berkas eksekusi Git tidak dikonfigurasi, melewati git</translation>
+        <translation>Berkas eksekusi Git tidak dikonfigurasi, melewati git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -836,7 +836,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Enkripsi ulang membiarkan %n entri seperti semula: entri tersebut akan mendapat pembaca baru. Tidak melakukan push.</numerusform>
         </translation>
     </message>
@@ -853,12 +853,12 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Pemindahan gagal</translation>
+        <translation>Pemindahan gagal</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Tidak dapat memindahkan %1 ke %2.</translation>
+        <translation>Tidak dapat memindahkan %1 ke %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -942,7 +942,7 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg tidak dapat membaca kunci ini dengan benar, jadi tidak ada yang diimpor:
+        <translation>gpg tidak dapat membaca kunci ini dengan benar, jadi tidak ada yang diimpor:
 %1</translation>
     </message>
     <message>
@@ -1020,22 +1020,22 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Masukan tidak valid</translation>
+        <translation>Masukan tidak valid</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Nama dan frasa sandi tidak boleh berisi pemisah baris.</translation>
+        <translation>Nama dan frasa sandi tidak boleh berisi pemisah baris.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Nama atau frasa sandi berisi setengah karakter, misalnya emoji yang rusak. Ketik ulang.</translation>
+        <translation>Nama atau frasa sandi berisi setengah karakter, misalnya emoji yang rusak. Ketik ulang.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Frasa sandi tidak boleh diawali atau diakhiri dengan spasi atau tab.</translation>
+        <translation>Frasa sandi tidak boleh diawali atau diakhiri dengan spasi atau tab.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1280,52 +1280,52 @@ Anda tidak akan dapat mengubah daftar pengguna!</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">proses dekripsi</translation>
+        <translation>proses dekripsi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">perintah</translation>
+        <translation>perintah</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Hentikan %1 yang masih berjalan</translation>
+        <translation>Hentikan %1 yang masih berjalan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Hentikan</translation>
+        <translation>Hentikan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Hentikan proses gpg, git, atau pass yang masih berjalan</translation>
+        <translation>Hentikan proses gpg, git, atau pass yang masih berjalan</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Hentikan %1?</translation>
+        <translation>Hentikan %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">%1 belum selesai. Menghentikannya dapat membuat perubahannya setengah jadi: sebagian entri sudah dienkripsi ulang dan yang lain belum, atau langkah Git terputus, setelah itu Git mungkin menolak berjalan sampai .git/index.lock dihapus.
+        <translation>%1 belum selesai. Menghentikannya dapat membuat perubahannya setengah jadi: sebagian entri sudah dienkripsi ulang dan yang lain belum, atau langkah Git terputus, setelah itu Git mungkin menolak berjalan sampai .git/index.lock dihapus.
 
 Tetap hentikan?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">%1 dihentikan sebelum selesai; penyimpanan kata sandi mungkin sudah berubah sebagian.</translation>
+        <translation>%1 dihentikan sebelum selesai; penyimpanan kata sandi mungkin sudah berubah sebagian.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">%1 dihentikan.</translation>
+        <translation>%1 dihentikan.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1565,14 +1565,14 @@ Lanjutkan?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... dan %n lainnya</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Beri entri ini pembaca baru?</translation>
+        <translation>Beri entri ini pembaca baru?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1581,7 +1581,7 @@ Lanjutkan?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Enkripsi ulang akan membuat entri ini dapat dibaca oleh seseorang dalam daftar penerima folder yang saat ini tidak dapat membacanya:
+        <translation>Enkripsi ulang akan membuat entri ini dapat dibaca oleh seseorang dalam daftar penerima folder yang saat ini tidak dapat membacanya:
 
 %1
 
@@ -1636,12 +1636,12 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Direktori home GPG %1 yang dikonfigurasi tidak ada, menggunakan keyring bawaan</translation>
+        <translation>Direktori home GPG %1 yang dikonfigurasi tidak ada, menggunakan keyring bawaan</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Direktori home GPG %1 yang dikonfigurasi tidak ada, menggunakan GNUPGHOME %2 dari lingkungan</translation>
+        <translation>Direktori home GPG %1 yang dikonfigurasi tidak ada, menggunakan GNUPGHOME %2 dari lingkungan</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1671,27 +1671,27 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Kunci penerima cocok dengan lebih dari satu kunci</translation>
+        <translation>Kunci penerima cocok dengan lebih dari satu kunci</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Tidak dapat memeriksa kunci penerima</translation>
+        <translation>Tidak dapat memeriksa kunci penerima</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg tidak dapat menampilkan daftar keyring, jadi QtPass tidak dapat memastikan apakah setiap ID kunci dan sidik jari dalam daftar penerima hanya menunjuk satu kunci. Tidak ada yang dienkripsi.</translation>
+        <translation>gpg tidak dapat menampilkan daftar keyring, jadi QtPass tidak dapat memastikan apakah setiap ID kunci dan sidik jari dalam daftar penerima hanya menunjuk satu kunci. Tidak ada yang dienkripsi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 cocok dengan lebih dari satu kunci: %2</translation>
+        <translation>%1 cocok dengan lebih dari satu kunci: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg dapat mengenkripsi ke salah satu dari kunci itu, jadi tidak ada yang dienkripsi ke daftar ini. Kunci yang memuat kunci milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
+        <translation>gpg dapat mengenkripsi ke salah satu dari kunci itu, jadi tidak ada yang dienkripsi ke daftar ini. Kunci yang memuat kunci milik orang lain sebagai subkunci memang sengaja dibuat demikian: periksa kunci itu, dan hapus jika Anda tidak mengharapkannya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1720,37 +1720,37 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">diawali dengan byte-order mark (BOM)</translation>
+        <translation>diawali dengan byte-order mark (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">berisi byte NUL</translation>
+        <translation>berisi byte NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">memiliki akhir baris Windows (carriage return)</translation>
+        <translation>memiliki akhir baris Windows (carriage return)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">bukan UTF-8 yang valid</translation>
+        <translation>bukan UTF-8 yang valid</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">baris %1 berisi spasi putih selain spasi dan tab</translation>
+        <translation>baris %1 berisi spasi putih selain spasi dan tab</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">baris %1 diawali dengan tanda hubung</translation>
+        <translation>baris %1 diawali dengan tanda hubung</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">baris terakhirnya tidak memiliki akhir baris</translation>
+        <translation>baris terakhirnya tidak memiliki akhir baris</translation>
     </message>
 </context>
 <context>
@@ -1758,14 +1758,14 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... dan %n lainnya</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Beri entri ini pembaca baru?</translation>
+        <translation>Beri entri ini pembaca baru?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1774,7 +1774,7 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass mengenkripsi ulang setiap entri di sini, dan entri ini akan dapat dibaca oleh seseorang dalam daftar penerimanya yang saat ini tidak dapat membacanya:
+        <translation>pass mengenkripsi ulang setiap entri di sini, dan entri ini akan dapat dibaca oleh seseorang dalam daftar penerimanya yang saat ini tidak dapat membacanya:
 
 %1
 
@@ -1832,41 +1832,41 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Mendekripsi…</translation>
+        <translation>Mendekripsi…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Masih menyimpan</translation>
+        <translation>Masih menyimpan</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Entri masih disimpan. Tetap tutup dialog? Jika penyimpanan kemudian gagal, apa yang Anda ketik akan hilang.</translation>
+        <translation>Entri masih disimpan. Tetap tutup dialog? Jika penyimpanan kemudian gagal, apa yang Anda ketik akan hilang.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Beri entri ini pembaca baru?</translation>
+        <translation>Beri entri ini pembaca baru?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Menyimpan akan mengenkripsi ulang %1 ke penerima foldernya, dan kini termasuk seseorang yang tidak dapat membacanya: %2.
+        <translation>Menyimpan akan mengenkripsi ulang %1 ke penerima foldernya, dan kini termasuk seseorang yang tidak dapat membacanya: %2.
 
 Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya mungkin telah diubah atau dihapus, atau foldernya diganti nama atau dipindahkan. Tetap simpan?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Menyimpan…</translation>
+        <translation>Menyimpan…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Tidak disimpan: %1</translation>
+        <translation>Tidak disimpan: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2031,79 +2031,79 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull gagal: %1</translation>
+        <translation>Git pull gagal: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">Daftar penerima untuk entri ini dibaca secara berbeda oleh pass. Tidak ada yang disimpan.</translation>
+        <translation>Daftar penerima untuk entri ini dibaca secara berbeda oleh pass. Tidak ada yang disimpan.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">bukan berkas biasa berukuran paling besar 64 KiB</translation>
+        <translation>bukan berkas biasa berukuran paling besar 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Daftar penerima dibaca secara berbeda</translation>
+        <translation>Daftar penerima dibaca secara berbeda</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass membaca %1 secara berbeda dari QtPass (%2), jadi pass dapat mengenkripsi ke penerima yang tidak ditampilkan dialog Pengguna, atau menjalankan gpg dengan opsi dari daftar tersebut. Tidak ada yang dienkripsi. Periksa penerima di Pengguna untuk folder itu dan tekan OK untuk menulis ulang daftar.</translation>
+        <translation>pass membaca %1 secara berbeda dari QtPass (%2), jadi pass dapat mengenkripsi ke penerima yang tidak ditampilkan dialog Pengguna, atau menjalankan gpg dengan opsi dari daftar tersebut. Tidak ada yang dienkripsi. Periksa penerima di Pengguna untuk folder itu dan tekan OK untuk menulis ulang daftar.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Menolak menghapus tautan</translation>
+        <translation>Menolak menghapus tautan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">&quot;%1&quot; adalah tautan simbolik, bukan folder dari penyimpanan kata sandi, jadi tidak dihapus. Hapus tautan itu di luar QtPass jika memang itu maksud Anda.</translation>
+        <translation>&quot;%1&quot; adalah tautan simbolik, bukan folder dari penyimpanan kata sandi, jadi tidak dihapus. Hapus tautan itu di luar QtPass jika memang itu maksud Anda.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Menolak menghapus melalui tautan</translation>
+        <translation>Menolak menghapus melalui tautan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; berada di bawah tautan simbolik, jadi tidak berada di penyimpanan kata sandi dan tidak dihapus.</translation>
+        <translation>&quot;%1&quot; berada di bawah tautan simbolik, jadi tidak berada di penyimpanan kata sandi dan tidak dihapus.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Menolak memindahkan atau menyalin melalui tautan</translation>
+        <translation>Menolak memindahkan atau menyalin melalui tautan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Sumber atau tujuan berada di luar penyimpanan kata sandi, atau di balik tautan simbolik yang menunjuk ke luar penyimpanan, jadi operasi tidak dilakukan.</translation>
+        <translation>Sumber atau tujuan berada di luar penyimpanan kata sandi, atau di balik tautan simbolik yang menunjuk ke luar penyimpanan, jadi operasi tidak dilakukan.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Tidak dipindahkan</translation>
+        <translation>Tidak dipindahkan</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Tidak disalin</translation>
+        <translation>Tidak disalin</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 sudah ada, dan pass akan menimpanya. Tidak ada yang diubah; ganti nama salah satunya terlebih dahulu.</translation>
+        <translation>%1 sudah ada, dan pass akan menimpanya. Tidak ada yang diubah; ganti nama salah satunya terlebih dahulu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 adalah tautan simbolik. Pada beberapa sistem, menyalin folder yang memuatnya akan menyalin apa yang ditunjuknya ke dalam penyimpanan kata sandi. Tidak ada yang disalin; hapus tautan itu terlebih dahulu.</translation>
+        <translation>%1 adalah tautan simbolik. Pada beberapa sistem, menyalin folder yang memuatnya akan menyalin apa yang ditunjuknya ke dalam penyimpanan kata sandi. Tidak ada yang disalin; hapus tautan itu terlebih dahulu.</translation>
     </message>
 </context>
 <context>
@@ -2205,12 +2205,12 @@ Entri merah tidak valid, Anda tidak akan dapat mengenkripsi ke entri ini.</trans
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Cocok dengan lebih dari satu kunci; disimpan seperti yang ditulis</translation>
+        <translation>Cocok dengan lebih dari satu kunci; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Tidak cocok persis; disimpan seperti yang ditulis</translation>
+        <translation>Tidak cocok persis; disimpan seperti yang ditulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
