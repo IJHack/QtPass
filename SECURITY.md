@@ -28,6 +28,21 @@ If you discover a security vulnerability in QtPass, please report it responsibly
 - **Initial assessment**: Within 7 days
 - **Fix timeline**: Depends on severity; critical issues are prioritized
 
+## How a report is handled
+
+1. The maintainer confirms the report and, where it helps, opens a private
+   GitHub security advisory to work on it with the reporter.
+2. The fix is written and reviewed in private and lands in a release for
+   every supported version in the table above.
+3. The advisory is published with the release, with a CVE where one
+   applies, and the release notes in [CHANGELOG.md](CHANGELOG.md) name
+   the issue.
+
+## Credit
+
+Reporters are credited by name, or by the handle they choose, in the
+advisory and the release notes, unless they ask not to be.
+
 ## Security Considerations
 
 QtPass is a GUI for [pass](https://www.passwordstore.org/), the standard Unix password manager. Keep in mind:
