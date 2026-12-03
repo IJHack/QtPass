@@ -6,6 +6,7 @@
 #include <QLoggingCategory>
 #include <QScopeGuard>
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QThread>
 #include <QtTest>
@@ -181,10 +182,11 @@ void tst_realpass::initTestCase() {
   qputenv("GIT_CONFIG_NOSYSTEM", "1");
   qputenv("GIT_CONFIG_GLOBAL", "/dev/null");
   qunsetenv("GIT_CONFIG_PARAMETERS");
-  // Nor a repository named from outside (as in a Git hook): the fixture's
-  // git commands must stay in the temporary store.
-  for (const char *name : {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
-                           "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"}) {
+  // Nor a repository or template named from outside (as in a Git hook):
+  // the fixture's git commands must stay in the temporary store.
+  for (const char *name :
+       {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+        "GIT_COMMON_DIR", "GIT_TEMPLATE_DIR"}) {
     qunsetenv(name);
   }
   qputenv("GIT_CONFIG_COUNT", "1");
@@ -3188,6 +3190,9 @@ void tst_realpass::moveIsRefusedOverChangesGitHasNotRecorded() {
 #ifdef Q_OS_WIN
   QSKIP("uses a shell script as the pass stand-in");
 #else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
   QTemporaryDir tmp;
   QVERIFY(tmp.isValid());
   AppSettings settings;
@@ -3264,6 +3269,9 @@ void tst_realpass::unrecordedChangesNameTheGitignoreOfTheirOwnRepository() {
 #ifdef Q_OS_WIN
   QSKIP("uses a shell script as the pass stand-in");
 #else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
   QTemporaryDir tmp;
   QVERIFY(tmp.isValid());
   AppSettings settings;
@@ -3310,6 +3318,9 @@ void tst_realpass::insertSaysWhenGitIgnoresTheNewEntry() {
 #ifdef Q_OS_WIN
   QSKIP("uses a shell script as the pass stand-in");
 #else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
   QTemporaryDir tmp;
   QVERIFY(tmp.isValid());
   AppSettings settings;
@@ -3352,6 +3363,9 @@ void tst_realpass::moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand() {
 #ifdef Q_OS_WIN
   QSKIP("uses a shell script as the pass stand-in");
 #else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
   QTemporaryDir tmp;
   QVERIFY(tmp.isValid());
   AppSettings settings;
@@ -3417,6 +3431,9 @@ void tst_realpass::
 #ifdef Q_OS_WIN
   QSKIP("uses a shell script as the pass stand-in");
 #else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
   QTemporaryDir tmp;
   QVERIFY(tmp.isValid());
   AppSettings settings;
