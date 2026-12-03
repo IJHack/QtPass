@@ -1021,6 +1021,11 @@ void ConfigDialog::on_checkBoxUseTrayIcon_clicked() {
 }
 
 void ConfigDialog::useGit(bool useGit) {
+  // Without a git path the checkbox is disabled; ticked as well, it could
+  // not be unticked.
+  if (ui->gitPath->text().isEmpty()) {
+    useGit = false;
+  }
   ui->checkBoxUseGit->setChecked(useGit);
   on_checkBoxUseGit_clicked();
 }

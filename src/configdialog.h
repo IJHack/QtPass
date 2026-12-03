@@ -73,7 +73,7 @@ public:
 
   /**
    * @brief Enable or disable git integration.
-   * @param useGit true to enable git.
+   * @param useGit true to enable git; ignored without a git path.
    */
   void useGit(bool useGit);
 

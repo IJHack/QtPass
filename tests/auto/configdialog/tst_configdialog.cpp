@@ -367,8 +367,18 @@ void tst_configdialog::autoclearPanelIsOneSpinBoxWhereZeroIsNever() {
 void tst_configdialog::useGitTogglesCheckbox() {
   ConfigDialog dialog(nullptr);
   auto *cb = dialog.findChild<QCheckBox *>(QStringLiteral("checkBoxUseGit"));
+  auto *gitPath = dialog.findChild<QLineEdit *>(QStringLiteral("gitPath"));
   QVERIFY2(cb != nullptr, "checkBoxUseGit widget must exist");
+  QVERIFY2(gitPath != nullptr, "gitPath widget must exist");
 
+  // The settings load the path first and the flag after it: Git on without
+  // a git path must not leave the checkbox ticked and disabled.
+  gitPath->clear();
+  dialog.useGit(true);
+  QVERIFY2(!cb->isChecked(), "useGit(true) without a git path stays off");
+  QVERIFY2(!cb->isEnabled(), "and there is none to select");
+
+  gitPath->setText(QStringLiteral("/usr/bin/git"));
   dialog.useGit(true);
   QVERIFY2(cb->isChecked(), "useGit(true) should check checkBoxUseGit");
   dialog.useGit(false);
