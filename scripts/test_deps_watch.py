@@ -97,9 +97,8 @@ class CveTest(unittest.TestCase):
             },
         ]
         cut = datetime(2026, 12, 2, tzinfo=timezone.utc)
-        self.assertEqual(
-            deps_watch.recent_cve_ids(deltas, cut), {"CVE-2026-1001", "CVE-2026-1002"}
-        )
+        found = deps_watch.recent_cve_ids(deltas, cut)
+        self.assertEqual(found, {"CVE-2026-1001", "CVE-2026-1002"})
 
     def test_record_url_is_built_from_the_id(self):
         """The CVE list's folder layout; anything else is refused."""
@@ -193,9 +192,8 @@ class CheckCvesTest(unittest.TestCase):
         """Last check minus an hour, but never past the delta log's span."""
         window = deps_watch.cve_window
         checked = {"cves_checked": "2026-12-01T12:00:00+00:00"}
-        self.assertEqual(
-            window(checked, NOW, None), datetime(2026, 12, 1, 11, tzinfo=timezone.utc)
-        )
+        an_hour_before = datetime(2026, 12, 1, 11, tzinfo=timezone.utc)
+        self.assertEqual(window(checked, NOW, None), an_hour_before)
         old = {"cves_checked": "2026-01-01T00:00:00+00:00"}
         self.assertEqual(window(old, NOW, None), NOW - deps_watch.DELTALOG_SPAN)
         two_hours_ago = datetime(2026, 12, 3, 10, tzinfo=timezone.utc)
