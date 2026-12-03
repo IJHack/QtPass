@@ -54,14 +54,27 @@ QT += widgets
 # are the compilers' default. _FORTIFY_SOURCE needs optimisation and gets in
 # the way of AddressSanitizer, so not for debug or sanitizer builds (also
 # not when the flags, from the environment above or the qmake command line,
-# ask for a sanitizer); -U first so a level the environment set (3, say)
-# does not clash with this one.
+# ask for a sanitizer). A level the flags or DEFINES already set (a
+# distribution's 3, say, also as -Wp,-D_FORTIFY_SOURCE=3) is left as it is;
+# otherwise -U first, so the compiler's own default does not clash with 2.
 SANITIZER_FLAGS = $$QMAKE_CFLAGS $$QMAKE_CXXFLAGS $$QMAKE_LFLAGS
+# The macro by its exact name: -D or -U, alone or inside -Wp,..., also with
+# the name as a separate argument (-D _FORTIFY_SOURCE=3, -Wp,-D,_FORTIFY...);
+# and in DEFINES. The release variables count too.
+FORTIFY_FLAG = "(-Wp,([^,]*,)*)?(-[DU],?)?_FORTIFY_SOURCE(=[^,]*)?(,.*)?"
+FORTIFY_DEFINE = "_FORTIFY_SOURCE(=.*)?"
+FORTIFY_SET =
+for(flags, $$list(QMAKE_CXXFLAGS QMAKE_CXXFLAGS_RELEASE)) {
+    contains($$flags, $$FORTIFY_FLAG): FORTIFY_SET = yes
+}
+for(defines, $$list(DEFINES DEFINES_RELEASE)) {
+    contains($$defines, $$FORTIFY_DEFINE): FORTIFY_SET = yes
+}
 linux:!android:!CONFIG(debug, debug|release) {
     clang|gcc {
         QMAKE_CFLAGS += -fstack-protector-strong
         QMAKE_CXXFLAGS += -fstack-protector-strong
-        !sanitizer:!contains(SANITIZER_FLAGS, -fsanitize=.*): \
+        !sanitizer:!contains(SANITIZER_FLAGS, -fsanitize=.*):isEmpty(FORTIFY_SET): \
             QMAKE_CXXFLAGS += -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
         QMAKE_LFLAGS += -Wl,-z,relro -Wl,-z,now
     }
