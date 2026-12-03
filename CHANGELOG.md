@@ -1065,7 +1065,7 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
-- "Use Git" in Settings follows the git field, as "Use pwgen" follows the
+- "Use Git" in Settings follows the Git field, as "Use pwgen" follows the
   pwgen field: a typed path or Autodetect makes it a choice, an emptied field
   switches Git off, and a cancelled file dialog changes nothing (it switched
   Git off before). Git that was on comes back on when you replace the path by
