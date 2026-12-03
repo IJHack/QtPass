@@ -32,9 +32,8 @@ class ParserTest(unittest.TestCase):
     def test_parse_swdb(self):
         """Only the listed keys, by their readable names."""
         text = "gnupg24_ver 2.4.9\nlibgcrypt_ver 1.12.4\nother_ver 1\n"
-        self.assertEqual(
-            deps_watch.parse_swdb(text), {"GnuPG 2.4": "2.4.9", "Libgcrypt": "1.12.4"}
-        )
+        expected = {"GnuPG 2.4": "2.4.9", "Libgcrypt": "1.12.4"}
+        self.assertEqual(deps_watch.parse_swdb(text), expected)
 
     def test_newest_git_skips_release_candidates(self):
         """v2.56.0-rc1 is no release; v2.10.0 is newer than v2.9.5."""
@@ -47,36 +46,39 @@ class CveTest(unittest.TestCase):
     """Which CVEs are ours."""
 
     @staticmethod
-    def cna(vendor, product):
-        """A CNA container with one affected entry."""
+    def container(vendor, product):
+        """A CVE record container with one affected entry."""
         return {"affected": [{"vendor": vendor, "product": product}]}
 
     def test_watched_components(self):
         """Vendor or product of each watched component matches."""
-        self.assertEqual(deps_watch.watched_component(self.cna("Qt", "qtbase")), "qt")
-        self.assertEqual(
-            deps_watch.watched_component(self.cna("n/a", "Libgcrypt")), "gnupg"
-        )
-        self.assertEqual(deps_watch.watched_component(self.cna("git", "git")), "git")
-        self.assertEqual(
-            deps_watch.watched_component(self.cna("zx2c4", "anything")), "pass"
-        )
+        cases = [
+            ("Qt", "qtbase", "qt"),
+            ("n/a", "Libgcrypt", "gnupg"),
+            ("git", "git", "git"),
+            ("zx2c4", "anything", "pass"),
+        ]
+        for vendor, product, expected in cases:
+            with self.subTest(vendor=vendor, product=product):
+                found = deps_watch.watched_component(self.container(vendor, product))
+                self.assertEqual(found, expected)
 
     def test_someone_elses_qt_product(self):
         """A product called "qt" from another vendor is not Qt itself."""
-        self.assertIsNone(deps_watch.watched_component(self.cna("acme", "qt")))
-        self.assertIsNone(deps_watch.watched_component(self.cna("acme", "widget")))
-        self.assertEqual(deps_watch.watched_component(self.cna("", "qt")), "qt")
+        match = deps_watch.watched_component
+        self.assertIsNone(match(self.container("acme", "qt")))
+        self.assertIsNone(match(self.container("acme", "widget")))
+        self.assertEqual(match(self.container("", "qt")), "qt")
 
     def test_cve_title_falls_back_to_description(self):
         """No title: the English description, on one line, at most 160 chars."""
-        cna = {
+        container = {
             "descriptions": [
                 {"lang": "de", "value": "Nein"},
                 {"lang": "en", "value": "A  flaw\nin " + "x" * 200},
             ]
         }
-        title = deps_watch.cve_title(cna)
+        title = deps_watch.cve_title(container)
         self.assertTrue(title.startswith("A flaw in x"))
         self.assertEqual(len(title), 160)
 

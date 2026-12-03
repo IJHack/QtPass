@@ -34,14 +34,14 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 USER_AGENT = {"User-Agent": "qtpass-deps-watch", "Accept-Encoding": "gzip"}
-DELTALOG = (
-    "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/deltaLog.json"
-)
+CVE_LIST = "https://raw.githubusercontent.com/CVEProject/cvelistV5/main"
+DELTALOG = CVE_LIST + "/cves/deltaLog.json"
 QT_RELEASES = "https://download.qt.io/official_releases/qt/"
 GNUPG_SWDB = ("https://versions.gnupg.org/swdb.lst", "https://gnupg.org/swdb.lst")
 GIT_TAGS = "https://api.github.com/repos/git/git/tags?per_page=50"
 MIN_QT = (6, 8)
 FETCH_ERRORS = (OSError, ValueError)
+CVE_ERRORS = (OSError, ValueError, KeyError)
 
 # What a CVE's affected list must name (vendor or product, lower case).
 WATCH = {
@@ -117,7 +117,7 @@ def newest_patch(minor: tuple, listing: str) -> str:
 
 def qt_releases() -> dict:
     """Newest patch of the newest Qt 6 minor, and of QtPass's minimum minor."""
-    out = {}
+    out: dict[str, str] = {}
     minors = qt_minors(fetch_text(QT_RELEASES))
     if not minors:
         return out
@@ -136,7 +136,7 @@ def qt_releases() -> dict:
 
 def parse_swdb(text: str) -> dict:
     """GnuPG and its libraries from the GnuPG software database."""
-    out = {}
+    out: dict[str, str] = {}
     for line in text.splitlines():
         key, _, value = line.partition(" ")
         if key in GNUPG_NAMES and value.strip():
@@ -171,9 +171,9 @@ def git_release() -> dict:
     return newest_git(fetch_json(GIT_TAGS))
 
 
-def watched_component(cna: dict):
+def watched_component(container: dict):
     """Which watched component a CVE's affected list names, or None."""
-    for affected in cna.get("affected", []):
+    for affected in container.get("affected", []):
         vendor = (affected.get("vendor") or "").strip().lower()
         product = (affected.get("product") or "").strip().lower()
         for name, watch in WATCH.items():
@@ -187,12 +187,12 @@ def watched_component(cna: dict):
     return None
 
 
-def cve_title(cna: dict) -> str:
+def cve_title(container: dict) -> str:
     """A CVE's title, or else its English description, on one short line."""
-    title = cna.get("title") or next(
+    title = container.get("title") or next(
         (
             description["value"]
-            for description in cna.get("descriptions", [])
+            for description in container.get("descriptions", [])
             if description.get("lang", "").startswith("en")
         ),
         "",
@@ -219,9 +219,9 @@ def check_cve(item: tuple):
         record = fetch_json(url)
     except FETCH_ERRORS:
         return None
-    cna = record.get("containers", {}).get("cna", {})
-    name = watched_component(cna)
-    return (cve_id, name, cve_title(cna)) if name else None
+    container = record.get("containers", {}).get("container", {})
+    name = watched_component(container)
+    return (cve_id, name, cve_title(container)) if name else None
 
 
 def new_cves(hours: float) -> list:
@@ -262,9 +262,8 @@ def check_releases(state: dict) -> list:
                 lines.append(f"NEW release {name} {version} (was {old or '-'})")
             state["releases"][name] = version
     if first:
-        listed = ", ".join(
-            f"{name} {version}" for name, version in sorted(releases.items())
-        )
+        pairs = sorted(releases.items())
+        listed = ", ".join(f"{name} {version}" for name, version in pairs)
         lines.append("BASELINE " + listed)
     return lines
 
@@ -274,7 +273,7 @@ def check_cves(state: dict, hours: float) -> list:
     lines = []
     try:
         found = new_cves(hours)
-    except (FETCH_ERRORS + (KeyError,)) as error:
+    except CVE_ERRORS as error:
         return [f"ERROR cves: {error}"]
     for cve_id, name, title in found:
         if cve_id not in state["cves"]:
@@ -288,18 +287,14 @@ def main() -> int:
     """Run the watch and print what is new."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--state", type=Path, default=default_state())
-    parser.add_argument(
-        "--hours", type=float, default=26, help="CVE look-back (default 26)"
-    )
+    parser.add_argument("--hours", type=float, default=26, help="CVE look-back")
     parser.add_argument("--dry-run", action="store_true", help="do not save state")
-    parser.add_argument(
-        "--force", action="store_true", help="run even within 23 hours of the last"
-    )
+    parser.add_argument("--force", action="store_true", help="ignore the 23 hours")
     args = parser.parse_args()
 
     state = load_state(args.state)
     now = datetime.now(timezone.utc)
-    last = state.get("last_run")
+    last = str(state.get("last_run") or "")
     recent = bool(last) and now - datetime.fromisoformat(last) < timedelta(hours=23)
     if recent and not args.force:
         return 0
@@ -310,9 +305,8 @@ def main() -> int:
 
     if not args.dry_run:
         args.state.parent.mkdir(parents=True, exist_ok=True)
-        args.state.write_text(
-            json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8"
-        )
+        text = json.dumps(state, indent=1, sort_keys=True) + "\n"
+        args.state.write_text(text, encoding="utf-8")
     return 0
 
 
