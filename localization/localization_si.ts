@@ -3384,7 +3384,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් දෙවරක් ඇත</translation>
+        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් යතුරු එකකට වඩා ගැළපේ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

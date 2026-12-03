@@ -3184,7 +3184,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ਇੱਕ ਪ੍ਰਾਪਤਕਰਤਾ ਕੀ ਦੋ ਵਾਰ ਮੌਜੂਦ ਹੈ</translation>
+        <translation type="unfinished">ਇੱਕ ਪ੍ਰਾਪਤਕਰਤਾ ਕੀ ਇੱਕ ਤੋਂ ਵੱਧ ਕੀਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
@@ -4480,7 +4480,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished">ਕੀਰਿੰਗ ਵਿੱਚ ਨਹੀਂ ਲੱਭੀ ਗਈ</translation>
+        <translation type="unfinished">ਕੀਰਿੰਗ ਵਿੱਚ ਖੋਜ ਨਹੀਂ ਕੀਤੀ ਗਈ</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>

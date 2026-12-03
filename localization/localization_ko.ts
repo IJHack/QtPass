@@ -4377,7 +4377,7 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished">무시된 파일이 커밋됨</translation>
+        <translation type="unfinished">무시된 파일이 커밋될 것임</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>

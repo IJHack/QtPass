@@ -3270,7 +3270,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Bir alıcı anahtarı iki kez bulunuyor</translation>
+        <translation type="unfinished">Bir alıcı anahtarı birden fazla anahtarla eşleşiyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

@@ -3180,7 +3180,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">یک کلید گیرنده دو بار وجود دارد</translation>
+        <translation type="unfinished">یک کلید گیرنده با بیش از یک کلید مطابقت دارد</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

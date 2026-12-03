@@ -4486,7 +4486,7 @@ Không thể mã hóa cho các mục [KHÔNG HỢP LỆ] và [HẾT HẠN]; các
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">Danh sách người nhận của thư mục này đã thay đổi trong khi hộp thoại này đang mở, ví dụ do một bản cập nhật từ Git. Nhấn OK sẽ ghi lại danh sách cũ. Hãy đóng hộp thoại này và mở lại để xem danh sách mới.</translation>
+        <translation type="unfinished">Danh sách người nhận của thư mục này đã thay đổi trong khi hộp thoại này đang mở, ví dụ do một bản cập nhật từ Git. Nếu không bị chặn, nhấn OK đã ghi lại danh sách cũ. Hãy đóng hộp thoại này và mở lại để xem danh sách mới.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

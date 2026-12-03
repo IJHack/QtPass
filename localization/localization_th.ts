@@ -4482,7 +4482,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">รายชื่อผู้รับของโฟลเดอร์นี้เปลี่ยนไปขณะที่กล่องโต้ตอบนี้เปิดอยู่ เช่น จากการอัปเดตจาก Git การกด OK จะเขียนรายชื่อเก่ากลับไป โปรดปิดกล่องโต้ตอบนี้แล้วเปิดใหม่เพื่อดูรายชื่อใหม่</translation>
+        <translation type="unfinished">รายชื่อผู้รับของโฟลเดอร์นี้เปลี่ยนไปขณะที่กล่องโต้ตอบนี้เปิดอยู่ เช่น จากการอัปเดตจาก Git หากไม่ถูกป้องกันไว้ การกด OK จะเขียนรายชื่อเก่ากลับไปแล้ว โปรดปิดกล่องโต้ตอบนี้แล้วเปิดใหม่เพื่อดูรายชื่อใหม่</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

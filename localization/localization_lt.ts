@@ -4150,7 +4150,7 @@ Pirmiausia su Git juos įtraukite, pašalinkite arba ignoruokite, tada bandykite
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished">%1 yra pavadinimas, kurio QtPass negali perskaityti, todėl negali nustatyti, ar kopijuojant aplanką nebūtų nukopijuota kas nors iš už saugyklos ribų. Niekas nenukopijuota.</translation>
+        <translation type="unfinished">Aplanke %1 yra pavadinimas, kurio QtPass negali perskaityti, todėl negali nustatyti, ar kopijuojant aplanką nebūtų nukopijuota kas nors iš už saugyklos ribų. Niekas nenukopijuota.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>

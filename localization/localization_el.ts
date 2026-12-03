@@ -3022,7 +3022,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished">Να επανακρυπτογραφηθούν για τους παραλήπτες αυτού του φακέλου; Αν όχι, θα παραμείνουν αναγνώσιμες μόνο από όσους είναι κρυπτογραφημένες τώρα.</translation>
+        <translation type="unfinished">Να επανακρυπτογραφηθούν για τους παραλήπτες αυτού του φακέλου; Αν όχι, θα παραμείνουν αναγνώσιμες μόνο από εκείνους για τους οποίους είναι ήδη κρυπτογραφημένες.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>

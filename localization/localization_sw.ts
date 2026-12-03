@@ -3190,7 +3190,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Funguo ya mpokeaji inashikiliwa mara mbili</translation>
+        <translation type="unfinished">Funguo ya mpokeaji inalingana na zaidi ya funguo moja</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

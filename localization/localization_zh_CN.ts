@@ -4754,7 +4754,7 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">此对话框打开期间，此文件夹的接收者列表已更改，例如通过来自 Git 的更新。点击“确定”将会写回旧列表。请关闭此对话框并重新打开以查看新列表。</translation>
+        <translation type="unfinished">此对话框打开期间，此文件夹的接收者列表已更改，例如通过来自 Git 的更新。若未阻止，点击“确定”就会写回旧列表。请关闭此对话框并重新打开以查看新列表。</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

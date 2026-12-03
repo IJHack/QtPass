@@ -1756,7 +1756,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished">তালিকার যে কেউ: এন্ট্রির প্রাপকদের বলা যাচ্ছে না</translation>
+        <translation type="unfinished">তালিকার যে কেউ: এন্ট্রির প্রাপক কারা তা নির্ধারণ করা যাচ্ছে না</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
@@ -1799,7 +1799,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished">এর প্রাপকদের বলা যাচ্ছে না (লুকানো কী আইডি); এটি %1 এর কাছে পাঠযোগ্য হয়ে যাবে</translation>
+        <translation type="unfinished">এর প্রাপক কারা তা নির্ধারণ করা যাচ্ছে না (লুকানো কী আইডি); এটি %1 এর কাছে পাঠযোগ্য হয়ে যাবে</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
@@ -3186,7 +3186,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">একটি প্রাপক কী দুবার রয়েছে</translation>
+        <translation type="unfinished">একটি প্রাপক কী একাধিক কী-র সঙ্গে মেলে</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

@@ -3194,7 +3194,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">एक प्राप्तकर्ता की दोनदा आहे</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता की एकापेक्षा जास्त कींशी जुळते</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>

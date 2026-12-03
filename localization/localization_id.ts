@@ -4474,7 +4474,7 @@ Enkripsi tidak dapat dilakukan ke entri [TIDAK VALID] dan [KEDALUWARSA]; entri [
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">Daftar penerima folder ini berubah saat dialog ini terbuka, misalnya karena pembaruan dari Git. OK akan menulis kembali daftar lama. Tutup dialog ini dan buka lagi untuk melihat daftar yang baru.</translation>
+        <translation type="unfinished">Daftar penerima folder ini berubah saat dialog ini terbuka, misalnya karena pembaruan dari Git. Seandainya tidak dicegah, OK akan menulis kembali daftar lama. Tutup dialog ini dan buka lagi untuk melihat daftar yang baru.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>
