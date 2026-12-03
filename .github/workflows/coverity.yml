@@ -99,14 +99,6 @@ jobs:
       - name: Check what was recorded
         working-directory: build
         run: |
-          summary=$(grep -E 'compilation units \([0-9]+%\)' cov-int/build-log.txt | tail -n 1)
-          echo "${summary:-cov-build recorded no compilation units.}"
-          percent=$(sed -E 's/.*\(([0-9]+)%\).*/\1/' <<<"$summary")
-          if [[ ! $percent =~ ^[0-9]+$ ]] || ((percent < 85)); then
-            echo "::error::cov-build recorded too little; see cov-int/build-log.txt."
-            tail -n 40 cov-int/build-log.txt
-            exit 1
-          fi
           # What Coverity's own compiler front end did not accept, most
           # frequent first. Expected with GCC 14: one per unit for the
           # __bfloat16_t typedef in libstdc++'s c++config.h, which costs
@@ -114,6 +106,14 @@ jobs:
           grep -A1 -E '^"[^"]+", line [0-9]+: (error|warning)' cov-int/build-log.txt |
             grep -v '^--$' | paste - - | tr -s ' \t' ' ' | sort | uniq -c |
             sort -rn | head -n 15 || true
+          summary=$(grep -E 'compilation units \([0-9]+%\)' cov-int/build-log.txt | tail -n 1) || true
+          echo "${summary:-cov-build recorded no compilation units.}"
+          percent=$(sed -E 's/.*\(([0-9]+)%\).*/\1/' <<<"$summary")
+          if [[ ! $percent =~ ^[0-9]+$ ]] || ((percent < 85)); then
+            echo "::error::cov-build recorded too little; see cov-int/build-log.txt."
+            tail -n 40 cov-int/build-log.txt
+            exit 1
+          fi
 
       - name: Upload to Coverity Scan
         if: github.event_name != 'pull_request'
