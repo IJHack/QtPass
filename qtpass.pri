@@ -58,11 +58,18 @@ QT += widgets
 # distribution's 3, say, also as -Wp,-D_FORTIFY_SOURCE=3) is left as it is;
 # otherwise -U first, so the compiler's own default does not clash with 2.
 SANITIZER_FLAGS = $$QMAKE_CFLAGS $$QMAKE_CXXFLAGS $$QMAKE_LFLAGS
-# The macro by its exact name: -D or -U, alone or inside -Wp,...
-FORTIFY_FLAG = "(-Wp,([^,]*,)*)?-[DU]_FORTIFY_SOURCE(=[^,]*)?(,.*)?"
+# The macro by its exact name: -D or -U, alone or inside -Wp,..., also with
+# the name as a separate argument (-D _FORTIFY_SOURCE=3, -Wp,-D,_FORTIFY...);
+# and in DEFINES. The release variables count too.
+FORTIFY_FLAG = "(-Wp,([^,]*,)*)?(-[DU],?)?_FORTIFY_SOURCE(=[^,]*)?(,.*)?"
+FORTIFY_DEFINE = "_FORTIFY_SOURCE(=.*)?"
 FORTIFY_SET =
-contains(QMAKE_CXXFLAGS, $$FORTIFY_FLAG)|contains(DEFINES, "_FORTIFY_SOURCE(=.*)?"): \
-    FORTIFY_SET = yes
+for(flags, $$list(QMAKE_CXXFLAGS QMAKE_CXXFLAGS_RELEASE)) {
+    contains($$flags, $$FORTIFY_FLAG): FORTIFY_SET = yes
+}
+for(defines, $$list(DEFINES DEFINES_RELEASE)) {
+    contains($$defines, $$FORTIFY_DEFINE): FORTIFY_SET = yes
+}
 linux:!android:!CONFIG(debug, debug|release) {
     clang|gcc {
         QMAKE_CFLAGS += -fstack-protector-strong
