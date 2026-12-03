@@ -9389,6 +9389,8 @@ void tst_imitatepass::recoveryGoesOnPastTemporariesItCannotRemove() {
     QFile f(stale);
     QVERIFY(f.open(QIODevice::WriteOnly));
     QVERIFY(f.write("half") > 0);
+    // Flushed first: the buffered write would land after the timestamp.
+    QVERIFY(f.flush());
     QVERIFY(f.setFileTime(QDateTime::currentDateTime().addSecs(-7200),
                           QFileDevice::FileModificationTime));
   }
