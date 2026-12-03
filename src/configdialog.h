@@ -155,7 +155,7 @@ private slots:
   void on_pushButtonGenerateKey_clicked();
   /**
    * @brief Pick the pwgen executable; a choice enables "use pwgen", a
-   * cancelled dialog unticks and disables it.
+   * cancelled dialog keeps the field and the checkbox.
    */
   void on_toolButtonPwgen_clicked();
   /// Pick the pass executable in a file dialog; cancel keeps the field.
@@ -370,6 +370,12 @@ private:
    * mode hand them back to on_checkBoxUsePwgen_clicked().
    */
   void setGroupBoxState();
+  /**
+   * @brief Make "use pwgen" follow the pwgen path field: enabled with a path
+   * in native mode, unticked and disabled without one, then let
+   * on_checkBoxUsePwgen_clicked() set the generator controls.
+   */
+  void updatePwgenCheckbox();
   /**
    * @brief Ask for an existing file in a read-only file dialog.
    * @return The chosen file, empty when cancelled.

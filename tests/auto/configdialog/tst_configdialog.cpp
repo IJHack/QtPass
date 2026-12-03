@@ -169,6 +169,7 @@ private Q_SLOTS:
   void useQrencodeTogglesCheckbox();
   void setPwgenPathSetsLineEdit();
   void setPwgenPathEmptyDisablesPwgenCheckbox();
+  void setPwgenPathEnablesPwgenCheckboxInNativeMode();
   void setAndGetPasswordConfigurationRoundTrip();
   void customCharsetRoundTrip();
   void customCharsetPreservedWhenBuiltinSelected();
@@ -202,6 +203,8 @@ private Q_SLOTS:
   void trayIconOffSavesItsCompanionsOff();
   void autodetectFindsTheProgramsOnPath();
   void backendRadioButtonsToggleTheGroupBoxes();
+  void typedPwgenPathDecidesThePwgenCheckbox();
+  void autodetectWithoutPassMakesPwgenSelectable();
   void charsetSelectorFollowsTheSavedSets();
   void browseButtonsTakeTheChosenFile();
   void browseButtonsLeaveTheFieldWhenCancelled();
@@ -544,6 +547,38 @@ void tst_configdialog::setPwgenPathEmptyDisablesPwgenCheckbox() {
   dialog.setPwgenPath(QString());
   QVERIFY2(!cb->isChecked(), "setPwgenPath('') must uncheck checkBoxUsePwgen");
   QVERIFY2(!cb->isEnabled(), "setPwgenPath('') must disable checkBoxUsePwgen");
+}
+
+/**
+ * @brief A pwgen path makes "Use pwgen" a choice again. The dialog loads its
+ *        settings in the order backend, pwgen path, pwgen flag; the backend
+ *        step disables the checkbox while the path is still empty, so the
+ *        path step has to enable it. With the pass backend it stays disabled.
+ */
+void tst_configdialog::setPwgenPathEnablesPwgenCheckboxInNativeMode() {
+  ConfigDialog dialog(nullptr);
+  auto *cb = dialog.findChild<QCheckBox *>(QStringLiteral("checkBoxUsePwgen"));
+  auto *native =
+      dialog.findChild<QRadioButton *>(QStringLiteral("radioButtonNative"));
+  auto *pass =
+      dialog.findChild<QRadioButton *>(QStringLiteral("radioButtonPass"));
+  QVERIFY2(cb != nullptr, "checkBoxUsePwgen widget must exist");
+  QVERIFY2(native != nullptr, "radioButtonNative widget must exist");
+  QVERIFY2(pass != nullptr, "radioButtonPass widget must exist");
+
+  native->click();
+  dialog.setPwgenPath(QStringLiteral("/usr/bin/pwgen"));
+  dialog.usePwgen(true);
+  QVERIFY2(cb->isChecked(), "usePwgen(true) with a path must check the box");
+  QVERIFY2(cb->isEnabled(),
+           "with a pwgen path the checkbox must be enabled, or pwgen cannot "
+           "be switched off");
+
+  pass->click();
+  dialog.setPwgenPath(QStringLiteral("/usr/bin/pwgen"));
+  QVERIFY2(!cb->isEnabled(),
+           "the pass backend generates passwords itself, so the checkbox "
+           "stays disabled");
 }
 
 void tst_configdialog::setAndGetPasswordConfigurationRoundTrip() {
@@ -1993,6 +2028,75 @@ void tst_configdialog::backendRadioButtonsToggleTheGroupBoxes() {
 }
 
 /**
+ * @brief The pwgen field is a plain line edit: a typed path makes "Use pwgen"
+ *        a choice, an emptied field takes the choice away again. In pass mode
+ *        typing changes nothing, pass generates there.
+ */
+void tst_configdialog::typedPwgenPathDecidesThePwgenCheckbox() {
+  ConfigDialog dialog(nullptr);
+  auto *cb = child<QCheckBox>(dialog, "checkBoxUsePwgen");
+  auto *pwgenPath = child<QLineEdit>(dialog, "pwgenPath");
+  auto *selector = child<QComboBox>(dialog, "passwordCharTemplateSelector");
+  auto *chars = child<QLineEdit>(dialog, "lineEditPasswordChars");
+  child<QRadioButton>(dialog, "radioButtonNative")->click();
+  pwgenPath->clear();
+  QVERIFY2(!cb->isEnabled(), "precondition: no path, no choice");
+
+  selector->setCurrentIndex(PasswordConfiguration::ALPHANUMERIC);
+  emit selector->activated(PasswordConfiguration::ALPHANUMERIC);
+  QTest::keyClicks(pwgenPath, QStringLiteral("/opt/pwgen"));
+  QVERIFY2(cb->isEnabled(), "a typed pwgen path makes pwgen selectable");
+  QVERIFY2(!cb->isChecked(), "typing a path does not switch pwgen on");
+  QVERIFY2(!chars->isEnabled(), "typing leaves a builtin set read-only");
+  selector->setCurrentIndex(PasswordConfiguration::CUSTOM);
+  emit selector->activated(PasswordConfiguration::CUSTOM);
+
+  cb->click();
+  QVERIFY(cb->isChecked());
+  QVERIFY2(!chars->isEnabled(), "with pwgen on, the character set is pwgen's");
+  pwgenPath->clear();
+  QVERIFY2(!cb->isChecked(), "no pwgen path means no pwgen");
+  QVERIFY2(!cb->isEnabled(), "and none to select");
+  QVERIFY2(chars->isEnabled(),
+           "without pwgen the custom character set is editable again");
+
+  child<QRadioButton>(dialog, "radioButtonPass")->click();
+  pwgenPath->setText(QStringLiteral("/opt/pwgen"));
+  QVERIFY2(!cb->isEnabled(), "a path in pass mode does not enable the box");
+}
+
+/**
+ * @brief Autodetect on a machine with pwgen but without pass stays in native
+ *        mode and makes "Use pwgen" a choice. The backend step runs before
+ *        the pwgen path is filled in, so the path has to enable the box.
+ */
+void tst_configdialog::autodetectWithoutPassMakesPwgenSelectable() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in programs are shell scripts");
+#endif
+  // Util reads PATH once, so take the pass stand-in out of its directory
+  // instead of pointing PATH somewhere else.
+  const QString parked = m_pass + QStringLiteral(".parked");
+  QVERIFY2(QFile::rename(m_pass, parked), "cannot park the pass stand-in");
+  const auto unpark =
+      qScopeGuard([this, &parked] { QFile::rename(parked, m_pass); });
+
+  ConfigDialog dialog(nullptr);
+  auto *cb = child<QCheckBox>(dialog, "checkBoxUsePwgen");
+  child<QLineEdit>(dialog, "pwgenPath")->clear();
+  QVERIFY2(!cb->isEnabled(), "precondition: no path, no choice");
+
+  child<QToolButton>(dialog, "autodetectButton")->click();
+
+  QVERIFY2(child<QRadioButton>(dialog, "radioButtonNative")->isChecked(),
+           "no pass on PATH selects native mode");
+  QCOMPARE(QFileInfo(child<QLineEdit>(dialog, "pwgenPath")->text())
+               .canonicalFilePath(),
+           QFileInfo(m_pwgen).canonicalFilePath());
+  QVERIFY2(cb->isEnabled(), "a detected pwgen makes pwgen selectable");
+}
+
+/**
  * @brief Picking a character set in the selector shows that set's saved
  *        characters and only lets the custom one be edited.
  */
@@ -2113,9 +2217,10 @@ void tst_configdialog::browseButtonsTakeTheChosenFile() {
 }
 
 /**
- * @brief Cancelling a program browse leaves gpg and pass alone, but git and
- *        pwgen are switched off: their file dialog is the only way to say
- *        "none" and the checkbox must not promise a tool that is not there.
+ * @brief Cancelling a program browse leaves gpg, pass and pwgen alone: the
+ *        pwgen field can be emptied by hand, and that is what switches pwgen
+ *        off. Git is switched off: its checkbox does not follow its field,
+ *        so the file dialog is how the dialog learns there is none.
  */
 void tst_configdialog::browseButtonsLeaveTheFieldWhenCancelled() {
   ConfigDialog dialog(nullptr);
@@ -2144,12 +2249,16 @@ void tst_configdialog::browseButtonsLeaveTheFieldWhenCancelled() {
            "no git means nothing to push with");
 
   auto *usePwgen = child<QCheckBox>(dialog, "checkBoxUsePwgen");
-  usePwgen->setEnabled(true);
-  usePwgen->setChecked(true);
+  dialog.setPwgenPath(QStringLiteral("/opt/pwgen"));
+  dialog.usePwgen(true);
+  QVERIFY2(usePwgen->isChecked() && usePwgen->isEnabled(),
+           "precondition: pwgen set and switched on");
   problem = browse(dialog, "toolButtonPwgen", QString());
   QVERIFY2(problem.isEmpty(), qPrintable(problem));
-  QVERIFY2(!usePwgen->isChecked(), "no pwgen binary means no pwgen");
-  QVERIFY2(!usePwgen->isEnabled(), "and none to select");
+  QCOMPARE(child<QLineEdit>(dialog, "pwgenPath")->text(),
+           QStringLiteral("/opt/pwgen"));
+  QVERIFY2(usePwgen->isChecked(), "a cancelled dialog keeps pwgen on");
+  QVERIFY2(usePwgen->isEnabled(), "and keeps it a choice");
 }
 
 /**
