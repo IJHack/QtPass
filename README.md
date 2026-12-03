@@ -9,6 +9,7 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/IJHack/QtPass/badge.svg)](https://coveralls.io/github/IJHack/QtPass)
 [![codecov](https://codecov.io/gh/IJHack/QtPass/branch/main/graph/badge.svg)](https://codecov.io/gh/IJHack/QtPass)
+[![Coverity Scan](https://scan.coverity.com/projects/ijhack-qtpass/badge.svg)](https://scan.coverity.com/projects/ijhack-qtpass)
 
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FIJHack%2FQtPass.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FIJHack%2FQtPass)
 [![REUSE status](https://api.reuse.software/badge/github.com/IJHack/QtPass)](https://api.reuse.software/info/github.com/IJHack/QtPass)
