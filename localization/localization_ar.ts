@@ -1769,7 +1769,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">تحتوي على نهايات أسطر ويندوز (حرف إرجاع العربة)</translation>
+        <translation type="unfinished">تحتوي على نهايات أسطر Windows (حرف إرجاع العربة)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

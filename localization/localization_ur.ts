@@ -1746,7 +1746,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">اس میں ونڈوز کے لائن اختتام (کیریج ریٹرن) ہیں</translation>
+        <translation type="unfinished">اس میں Windows کے لائن اختتام (کیریج ریٹرن) ہیں</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

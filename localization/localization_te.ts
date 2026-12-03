@@ -1746,7 +1746,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">దానిలో విండోస్ లైన్ ముగింపులు (క్యారేజ్ రిటర్న్) ఉన్నాయి</translation>
+        <translation type="unfinished">దానిలో Windows లైన్ ముగింపులు (క్యారేజ్ రిటర్న్) ఉన్నాయి</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

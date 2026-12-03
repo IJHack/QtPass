@@ -2024,7 +2024,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">அதில் விண்டோஸ் வரி முடிவுகள் (கேரேஜ் ரிட்டர்ன்) உள்ளன</translation>
+        <translation type="unfinished">அதில் Windows வரி முடிவுகள் (கேரேஜ் ரிட்டர்ன்) உள்ளன</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

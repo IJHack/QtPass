@@ -1738,7 +1738,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">এতে উইন্ডোজ লাইন শেষ (ক্যারেজ রিটার্ন) রয়েছে</translation>
+        <translation type="unfinished">এতে Windows লাইন শেষ (ক্যারেজ রিটার্ন) রয়েছে</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
