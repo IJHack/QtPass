@@ -140,4 +140,24 @@ QtPass depends on:
 - **Git** (optional) - version control
 - **RNP** (optional, `CONFIG+=rnp` builds only) - in-process OpenPGP, see above
 
+How QtPass chooses, gets and follows them:
+
+- **Choosing:** as few as possible. Cryptography stays with GnuPG, the
+  store format with `pass`, the interface with Qt. A new dependency needs a
+  free licence, an active upstream and packages in the distributions QtPass
+  ships in, and is discussed in the pull request that adds it.
+- **Getting:** none of them is bundled in this repository. A build uses the
+  system's or the package manager's Qt, and QtPass runs the `gpg`, `git` and
+  `pass` the user has installed. The one vendored component is the Doxygen
+  Awesome style sheet of the developer documentation
+  (`doxygen/doxygen-awesome-css`, recorded with its version in
+  `REUSE.toml`). The GitHub Actions the workflows use are pinned and listed
+  in `.github/workflows/`.
+- **Following:** Dependabot proposes updates of the GitHub Actions every
+  week (`.github/dependabot.yml`). A daily job opens an issue, labelled
+  `dependencies`, for each new release of Qt, GnuPG (and its libraries) or
+  Git, and for each new CVE that names them or `pass`. A vulnerability in a
+  dependency that affects QtPass is handled like one in QtPass itself (see
+  above).
+
 Ensure your system dependencies are kept up to date for security patches.
