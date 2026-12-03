@@ -156,7 +156,8 @@ How QtPass chooses, gets and follows them:
 - **Following:** Dependabot proposes updates of the GitHub Actions every
   week (`.github/dependabot.yml`). A daily job opens an issue, labelled
   `dependencies`, for each new release of Qt, GnuPG (and its libraries) or
-  Git, and for each new CVE that names them or `pass`. A vulnerability in a
+  Git, and for each new CVE that names them or `pass`
+  ([`scripts/deps_watch.py`](scripts/deps_watch.py)). A vulnerability in a
   dependency that affects QtPass is handled like one in QtPass itself (see
   above).
 
