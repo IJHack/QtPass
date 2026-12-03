@@ -1954,6 +1954,563 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   syncs or mounts — see the FAQ entry
   [#1752](https://github.com/IJHack/QtPass/pull/1752)
 
+## [1.8.5](https://github.com/IJHack/QtPass/tree/v1.8.5) (2026-11-30)
+
+### Upgrade Notes <!-- markdownlint-disable-line MD024 -->
+
+- **"Add folder" no longer copies the recipients.** A new folder has no
+  `.gpg-id` of its own and uses its parent's recipients, as with `pass` (and
+  as QtPass already did with a signing key), until the users dialog gives it
+  a list. A copy made by an earlier version stays, and keeps its recipients
+  when someone is removed above it. `find <store> -mindepth 2 -name .gpg-id`
+  lists every recipient list below the top folder, such copies included. In
+  a store without a signing key, remove a copy you do not need, then use
+  "Re-encrypt all passwords" on that folder, since its entries stay
+  encrypted to whoever they were encrypted to until then. With a signing
+  key, open the users dialog for that folder instead, untick anyone who
+  should no longer read it, and save (scan finding ANT-2026-3I1PV36T,
+  [#2248](https://github.com/IJHack/QtPass/pull/2248) on main).
+- **WSL with a signing key: pass inside WSL now checks the signature.**
+  QtPass never handed the signing key to `pass` running in WSL, so `pass`
+  there did not check `.gpg-id.sig`. It does now: with a signing key set,
+  the store needs a signed `.gpg-id`, and WSL's own GnuPG needs that key
+  imported, or `pass` refuses to save and re-encrypt. The password length
+  and character set did not reach WSL either; they do now.
+- **Some OTP entries give no code instead of a wrong one.** An
+  `otpauth://` URI naming a hash function QtPass does not have
+  (`algorithm=SHA384`, `MD5`) is refused, where 1.8.4 and earlier gave the
+  SHA-1 code; that code was only right where the service really uses SHA-1
+  under the wrong label. A bare secret with characters a secret is not
+  written with (anything but letters, digits 0 to 8, spaces, `-`, `.`, `_`
+  and `=`) is refused too, also in an entry saved before. Such an entry
+  shows "Invalid OTP secret" in the edit dialog: correct the `algorithm`,
+  or write the secret without the extra characters.
+
+### Security <!-- markdownlint-disable-line MD024 -->
+
+- A gpg, Git or pass run that will not end can now be stopped. QtPass runs
+  them one at a time and waited for each without limit, so a store entry
+  crafted to keep gpg busy for minutes held up every later show, save and
+  Git step, while the window looked usable again after its 30-second
+  watchdog. When that watchdog fires while a run still goes, a Stop button
+  in the status bar names it and ends it, and what is queued behind it goes
+  on. For a run that changes the store, such as `pass init` or a Git step,
+  it asks first, as stopping one can leave it half done. Nothing stops a run
+  by itself, as a decrypt may be waiting for a passphrase. On Windows, and
+  with Qt older than 6.7, only the command QtPass started is ended, not what
+  it started in turn, such as the gpg run by `pass` (scan finding
+  ANT-2026-5ZCF42YU).
+- A recipient list signed with a revoked signing key, or with a signing key
+  held by more than one key, is no longer accepted as signed. QtPass took
+  any good signature by the configured key, also one gpg reported as made by
+  a revoked key; and gpg reports a revocation only for the key it picks, so
+  someone holding a revoked signing key's secret could bind it as a subkey
+  of their own key and have gpg call a list they signed good. The message
+  names both keys. Lost convenience: binding a key as a subkey needs only
+  its public part, so anyone whose key update you import can make every
+  signed list be refused this way; delete the key that claims your signing
+  key to undo it (scan finding ANT-2026-51HP7K09).
+- Importing a key that gpg cannot read cleanly no longer leaves the keyring
+  broken. gpg merges a certification it cannot parse into the key, reports a
+  failure and exits with an error, and from then on every gpg run that reads
+  that key fails too, so no entry encrypted to it could be shown or saved
+  until the key was cleaned with gpg by hand. The Import key dialog now has
+  gpg read the block first without importing anything, and refuses one gpg
+  cannot read cleanly (scan finding ANT-2026-T7LG2V4L).
+- A mail address in a recipient list now encrypts only to a key with exactly
+  that address. gpg reads a bare address as part of a user ID, so
+  `bob@example.com` also matched a key for `notbob@example.com`, and once
+  Bob's key had expired or was missing, the entry was encrypted to that
+  other key without a word; a signed list did not help, as it signs the
+  address. The native backend now hands an address to gpg in angle brackets,
+  gpg's exact form. Lost convenience: a line that relied on matching part of
+  an address matches nothing; write the whole address or the key's
+  fingerprint. The pass backend passes the lines to gpg itself and is
+  unchanged, and its checks before a pass run probe the lines as pass will
+  (scan finding ANT-2026-989BJN2S).
+- A signing key exported for pass in `PASSWORD_STORE_SIGNING_KEY` now counts
+  when no signing key is set in QtPass. QtPass removed the variable from the
+  environment of every pass it ran whenever its own field was empty, which
+  turned pass's check of the recipient list's signature off, and checked
+  nothing itself, so someone who could push to a shared store could add
+  their key to a list unnoticed. The exported key is now used by pass and by
+  QtPass's own checks. Lost convenience: while the variable is exported,
+  signature checks cannot be turned off in QtPass (scan finding
+  ANT-2026-3RLKFIL7).
+- A store folder typed in Settings now opens as the profile it belongs to,
+  with that profile's signing key. It kept the profile that was active
+  before, so a signed profile's store typed under a profile without a
+  signing key was opened with every recipient-list signature check off, and
+  someone who could push to it could add their key to its list unnoticed. Of
+  several profiles on one folder, the active one is kept, else one with a
+  signing key is taken; a folder inside a signed profile's store takes that
+  profile's signing key. Whether two existing folders are the same is left
+  to the file system, so a store typed in another case still counts where
+  case is ignored; other paths compare without case on Windows and macOS.
+  Not covered: a folder above a signed profile's store (scan finding
+  ANT-2026-499FI4VU).
+- Re-encrypting a folder now asks before it hands an entry copied in from
+  elsewhere to the folder's recipients, with the native backend.
+  Re-encryption decrypted every entry in the folder and encrypted it to the
+  folder's list, whoever could read it before: someone on one folder's list
+  who can push to a shared store could copy an entry from a folder they
+  cannot read into theirs, and the next save of that folder's recipients
+  gave them its plaintext. An entry that would become readable by someone on
+  the list who cannot read it now, and whom you did not just add, is now
+  left as it is and named, and QtPass asks whether to re-encrypt it; nothing
+  is pushed automatically while such entries are left. Taking readers away,
+  adding someone, and what you copy in yourself work as before. Who reads an
+  entry is judged by the recipient IDs it carries, so an entry crafted to
+  name a reader it does not have still passes; a yes is not bound to the
+  entry's bytes, and whom you removed is not tracked per entry across runs
+  (scan finding ANT-2026-SEN4VBBB,
+  [#2375](https://github.com/IJHack/QtPass/pull/2375) on main).
+- With the pass backend too, saving a folder's recipients, and moving,
+  renaming or copying an entry or folder, now ask before an entry there
+  would become readable by someone on its recipient list who cannot read it
+  now, and whom the change does not add: a copy someone pushed in from a
+  folder you are not on, say. pass re-encrypts every entry itself, so QtPass
+  checks before it runs and names those entries; No runs nothing, Yes lets
+  pass go on as before. Who reads an entry is judged by the recipient IDs it
+  carries, as with the native backend, so an entry crafted to name a reader
+  it does not have still passes (scan finding ANT-2026-SEN4VBBB,
+  [#2391](https://github.com/IJHack/QtPass/pull/2391) on main).
+- Saving an edit of an existing entry now asks when the folder's recipient
+  list would let someone read it who cannot read it now, and names them with
+  their key IDs; the tree shows a folder whose name ends in `.gpg` with that
+  ending. Someone on the store's top list who can push to a shared store
+  could remove a sub-folder's recipient list, or rename the folder to
+  `admins.gpg` (which the tree showed as `admins`), and your next edit of an
+  entry there was encrypted to the top list, them included, without a word.
+  Lost convenience: saving over an entry whose readers the list would widen
+  asks once. A new entry is not asked about. Who reads an entry now is
+  judged by the recipient IDs it carries, which whoever can push can write:
+  one push that changes the list (or renames the folder) and also
+  re-encrypts the entries there to name the new key gets no question on 1.8;
+  main keeps the paths it saved for that case (scan finding
+  ANT-2026-VO6BE4T0, [#2382](https://github.com/IJHack/QtPass/pull/2382) on
+  main).
+- The Users dialog ticks only the keys a folder's list names exactly. It
+  ticked every key gpg's key search found for the list's lines, and that
+  search also finds keys that only resemble a recipient: someone whose key
+  you imported could add a recipient's address as a user ID of their own
+  key, or bind a recipient's key to theirs, and after you imported the
+  update, pressing OK without looking added their key to the folder. Now a
+  fingerprint or key ID ticks the key whose primary key it names, and an
+  address or name the key whose user ID or address it equals; a line that
+  matches no key, or more than one, is kept as written, so OK neither adds
+  nor drops anyone (scan finding ANT-2026-8Z9SUHAD,
+  [#2380](https://github.com/IJHack/QtPass/pull/2380) on main).
+- A name that starts with `:` is a name in the store. Qt takes such a name
+  for a resource path, which counts as absolute, so QtPass did not join it
+  onto the store folder: an entry or folder named `:team` was hidden from
+  the tree and the search, a drag into a folder or a move used the bare
+  name, and the pass backend looked at the wrong place before saving (scan
+  finding ANT-2026-70DZK0Q9,
+  [#2377](https://github.com/IJHack/QtPass/pull/2377) and
+  [#2378](https://github.com/IJHack/QtPass/pull/2378) on main).
+- A recipient key that another key also holds is refused instead of
+  encrypted to, with the native backend. gpg looks a `.gpg-id` fingerprint
+  up among subkeys too, and anyone can bind another person's public key to
+  their own as a subkey: after you imported such an update of a colleague's
+  key, every entry saved or re-encrypted for the person the line names went
+  to that colleague instead, without a word, and no access to the store was
+  needed. Saving, re-encrypting and changing recipients now refuse a key ID
+  or fingerprint line (grouped with spaces too) that more than one key
+  holds, and name both keys; so does a gpg that cannot list its keyring.
+  Lost convenience: such a folder cannot be saved to until the key that
+  claims the other's is deleted (scan finding ANT-2026-ZQIJE21W,
+  [#2383](https://github.com/IJHack/QtPass/pull/2383) on main).
+- A save whose gpg could not even be started is reported as failed again,
+  with Git on. The commit queued behind it ran before the start failure was
+  delivered, so the save was judged by the commit alone: with a pushed
+  `.gitattributes` making that commit find a change, QtPass closed the edit
+  dialog as saved while the entry kept its old password. A command that
+  cannot start is now reported before the next one starts, as every other
+  failure already was (scan finding ANT-2026-6ZWVCC4I).
+- Copying a folder with the `pass` backend is refused when the folder holds
+  a symbolic link. pass copies with `cp -r`, which on macOS and the BSDs
+  follows a link inside the folder: someone who can push to a shared store
+  could put a link to a file in your home folder there, and copying the
+  folder copied that file into the store. Refused on every system; remove
+  the link first. Moving the folder is unaffected.
+- Moving or copying with the `pass` backend no longer goes through a link
+  to a file outside the store. Someone who can push to a shared store could
+  add an entry that is such a link, or put one where the copy lands; pass
+  followed it, carrying an entry out of the store or writing over the file
+  it points to. QtPass now refuses such a move or copy (scan finding
+  ANT-2026-3KTRAFFH). The check looks where pass puts the item: pass moves
+  an entry into a folder, or a link to one, of the destination's name, and
+  takes an entry beside a folder of the same name. A move or copy onto
+  something already where pass would write is refused too: dropping an
+  entry on a folder that holds one of that name, renaming onto a taken
+  name, or copying a folder into one that holds a folder of its name. That
+  last one used to merge the two folders; rename one first.
+- An entry saved or edited with the native backend and Git is committed
+  even when the store's `.gitignore` matches it. Someone who can push to a
+  shared store could push a rule such as `*.gpg`; the entry then stayed an
+  ignored, uncommitted file, which a later pull could delete. QtPass now
+  stages the files it writes with `git add -f` (scan finding
+  ANT-2026-L2LXMCPM).
+- "Export my public key" no longer saves through a symbolic link. Someone who
+  can push to a shared store could push a link under the name the dialog
+  proposes (the key's fingerprint) into a store folder; saving there wrote
+  the key to the file the link points to, outside the store. QtPass now
+  refuses a link at the chosen name (scan finding ANT-2026-T5AWA17S).
+- Git no longer reads the config of a repository pushed into the store.
+  Someone who can push to a shared store could push a folder laid out as a
+  bare repository, with a config that names a command (`core.fsmonitor`);
+  saving an entry in that folder ran it. QtPass now sets
+  `safe.bareRepository=explicit` for every Git it runs, and for the Git that
+  `pass` runs (Git 2.38 or newer; scan finding ANT-2026-HJOPH9D4).
+- The pass backend refuses a recipient list that `pass` reads differently
+  from QtPass. `pass` 1.7.4 hands the lines of `.gpg-id` to `gpg` without a
+  `--` when it re-encrypts, so a line that starts with a dash is a `gpg`
+  option. Someone who can push to a shared store could push such a line and
+  have the next move, copy or Users save run a program. QtPass now refuses to
+  run `pass` when a list it would use has a line that starts with a dash, a
+  byte-order mark, a NUL byte, a carriage return, invalid UTF-8, other
+  whitespace than blanks and tabs, or a last line without a line end. Saving
+  the folder in Users writes the list anew (scan finding ANT-2026-MYROPA32).
+- With a signing key, the native backend no longer takes a signed Git commit
+  or tag as a signed `.gpg-id`. Git signs those the same way, and with
+  signed commits the signing key signs them. Someone who can push to a
+  shared store could push such a commit and its signature as `.gpg-id` and
+  `.gpg-id.sig`; its lines then became the recipients (scan finding
+  ANT-2026-NOWX23I7).
+- The pass backend ends the options with `--` before an entry's path. An
+  entry name that begins with `-` was read as an option to `pass show`,
+  `otp`, `insert`, `rm`, `mv` and `cp`. Someone who can push to a shared
+  store could push an entry named `--` beside a `.gpg` link at the store
+  root; showing it decrypted the file the link points to outside the store
+  (scan finding ANT-2026-BQMURTO3).
+- A pushed `.gitattributes` can no longer make Git rewrite encrypted
+  entries. Someone who can push to a shared store could add a line such as
+  `*.gpg text`; Git then changed the ciphertext on commit or checkout, and
+  the entry no longer decrypted while the save looked fine. QtPass now pins
+  `*.gpg`, `.gpg-id` and `.gpg-id.sig` as byte-for-byte in the store's own
+  `.git/info/attributes`, which outranks the pushed file (scan finding
+  ANT-2026-JWPWADT4).
+- Re-encryption no longer lets a file in a shared store write a file of its
+  own choosing. QtPass asked gpg which keys an entry was encrypted to
+  without telling it what to do with the data, so gpg guessed: a `.gpg`
+  file that holds OpenPGP data but is not encrypted was written out under
+  its name without `.gpg`, also through a link under that name, over a file
+  outside the store. gpg is now told to decrypt and only list the keys, and
+  nothing it would write is kept (scan finding ANT-2026-YG619YO8).
+- Deleting a folder that is really a link no longer empties the folder it
+  points to. Someone who can push to a shared store could add such a link;
+  the `pass` backend now refuses to delete it and the native backend removes
+  only the link. A folder or entry the tree shows under such a link is not
+  deleted either (scan finding ANT-2026-PME28PZX).
+- Decrypting an entry cannot fill QtPass's memory any more: gpg stops at
+  64 MiB of plaintext (`--max-output`, also for the `pass` backend through
+  `PASSWORD_STORE_GPG_OPTS`). An OpenPGP message is compressed, so a small
+  entry in a shared store could expand to gigabytes when shown, searched or
+  re-encrypted (ported from
+  [#2051](https://github.com/IJHack/QtPass/pull/2051))
+- `.templates` and `.default_template` are read only as the regular files
+  they claim to be, and only up to 64 KiB: a link to a device that never
+  ends (`/dev/zero`) made QtPass read forever on the GUI thread (ported from
+  [#2051](https://github.com/IJHack/QtPass/pull/2051))
+- An `otpauth://` line is never split into a field, also not when the
+  template lists `otpauth`: without its scheme the value no longer counted
+  as a shared secret and was shown, seed and all (ported from
+  [#2051](https://github.com/IJHack/QtPass/pull/2051))
+- With the `pass` backend in WSL, the signing key reaches `pass`, so it
+  checks `.gpg-id.sig` there as well; see the upgrade notes (ported from
+  [#2051](https://github.com/IJHack/QtPass/pull/2051))
+- Text selected and copied from a shown entry (Ctrl+C, the context menu, a
+  drag, or the X11/Wayland selection) carries the same "secret" hints as a
+  copy button's, so clipboard history leaves it out, and is cleared with the
+  rest when autoclear runs. That includes a hidden password shown with the
+  eye button, whose selection never goes out as plain text, not even for a
+  moment (ported from [#2051](https://github.com/IJHack/QtPass/pull/2051)
+  and [#2053](https://github.com/IJHack/QtPass/pull/2053))
+- Emptying the search box leaves no entry current in the tree. The search
+  made its first hit current and clearing it kept that, out of sight, so
+  Users, Add password and Add folder acted on the hit's folder instead of
+  the store: removing a colleague changed a subfolder's recipients and left
+  them on the store's own list (ported from
+  [#2236](https://github.com/IJHack/QtPass/pull/2236))
+- Import key reads only gpg's own status lines for the fingerprint it asks
+  you to verify. gpg repeats the key's user ID on an earlier line, and a
+  user ID containing `[GNUPG:] IMPORT_OK 1 <hex>` named that fingerprint
+  instead of the key's own (ported from
+  [#2238](https://github.com/IJHack/QtPass/pull/2238))
+- The search lists only entries of the current store. After a profile
+  switch it still matched the previous store's entries, which the tree
+  keeps loaded, and showed them when nothing in the current store matched;
+  Return opened one, and saving it re-encrypted it to the current store's
+  recipients (ported from
+  [#2239](https://github.com/IJHack/QtPass/pull/2239))
+- A folder in the store that leads back into its own path, such as a
+  planted link `x -> .`, a link to a folder above the store, or two links
+  pointing at each other, is listed by its name but never opened. Such a
+  folder expanded without end, and the search, which expands the whole
+  tree, loaded it level after level until QtPass ran out of memory. Links to
+  folders elsewhere are opened as before (scan finding ANT-2026-A8D6Z9HP,
+  [#2242](https://github.com/IJHack/QtPass/pull/2242) on main)
+
+### Bugfixes <!-- markdownlint-disable-line MD024 -->
+
+- Switching to a profile with its own Git settings no longer changes the Git
+  page. The profile's "Use Git", "Automatically push" and "Automatically
+  pull" replaced the Git page's values for good, so every profile without
+  Git settings of its own then ran with them: a store you push by hand had
+  each save pushed, or saves stopped being committed. The profile's values
+  now apply only while it is active (scan finding ANT-2026-VB865RAT).
+- Checking a `.gpg-id.sig` can no longer freeze QtPass. gpg checked every
+  signature in the file, each against the key it names, and someone who can
+  write to the store could fill it with signatures by a key built to be
+  slow; a pipe under either name blocked it for good. QtPass now reads the
+  list and its signature itself, only as regular files and the signature
+  only up to 4 KiB, and gpg checks copies of those bytes and stops at the
+  first bad signature (scan finding ANT-2026-XQUAU1HG,
+  [#2336](https://github.com/IJHack/QtPass/pull/2336) on main).
+- **Rename folder** and **Rename password** no longer move an entry out of
+  the store when the new name goes through a linked folder and back with
+  `..` (for example `handbook/../team-old`, with `handbook` a link another
+  writer put in the store). The check judged the name as text, but the
+  rename followed the link first. Without `pass`, move and copy now clean
+  the name first, so the entry lands where the check said (scan finding
+  ANT-2026-MVI4DGGO, [#2333](https://github.com/IJHack/QtPass/pull/2333) on
+  main).
+- Content search skips links. A link to a file in the store was searched
+  like an entry, so a matching line from the file it points to, outside the
+  store, showed among the results (scan finding ANT-2026-5W0UHRED,
+  [#2331](https://github.com/IJHack/QtPass/pull/2331) on main, which also
+  reads each entry without following a link that a pull put there during
+  the search).
+- Key generation refuses a pasted name, email or passphrase with a line
+  break, also a Unicode line or paragraph separator that the name field
+  shows as a space. Pasted text could otherwise add gpg directives such as
+  `%pubring` with a file of its choosing, which gpg then overwrote (scan
+  finding ANT-2026-7HDPIZ0N,
+  [#2326](https://github.com/IJHack/QtPass/pull/2326) on main).
+- Key generation no longer stores the new key without a passphrase when the
+  pasted name holds half of an emoji. The passphrase was then added after
+  gpg had already created the key. Such a name or passphrase is now refused
+  (scan finding ANT-2026-NBW31RDB,
+  [#2324](https://github.com/IJHack/QtPass/pull/2324) on main).
+- The edit dialog no longer cuts a password or field longer than 32767
+  characters, such as a key file kept as one line of base64. Such a line was
+  loaded and pasted shortened, without a word, and saved shortened over the
+  entry, even when only the notes changed. A line now holds up to 1 MiB of
+  characters; a longer one is still cut (scan finding ANT-2026-0OJ00WWX,
+  [#2316](https://github.com/IJHack/QtPass/pull/2316) on main, where the
+  edit dialog refuses such an entry instead).
+- The users dialog lists a key under its first user ID with the best
+  validity, not always under its primary one. A key you certified could
+  otherwise be shown as valid under a name its owner added later and nobody
+  certified (scan finding ANT-2026-I8UP2BUX,
+  [#2310](https://github.com/IJHack/QtPass/pull/2310) on main).
+- After a failed save in the edit dialog, Enter tries the save again. The
+  keyboard focus was left on Cancel, so the next Enter closed the dialog
+  without a question and dropped the typed password (scan finding
+  ANT-2026-FJJBL9H5, [#2306](https://github.com/IJHack/QtPass/pull/2306) on
+  main).
+- The text of an entry below its fields is shown, and so selected and
+  copied, with its whitespace as stored: two spaces in a row became one and
+  indentation was dropped
+  ([#210](https://github.com/IJHack/QtPass/issues/210), broken again since
+  1.4.0), and a tab became a space; also in a field value with a link in it.
+  Only a run of more than 1000 spaces is shown shorter (ported from
+  [#2178](https://github.com/IJHack/QtPass/pull/2178))
+- Generating a key refuses a passphrase that starts or ends with a space or
+  a tab, and says so: `gpg` cut those off, so the new key was protected
+  without them and then refused the passphrase as typed twice (ported from
+  [#2179](https://github.com/IJHack/QtPass/pull/2179))
+- Return in the search box only searches. In content search it also opened
+  the entry current in the tree, one the user had not asked for, also on an
+  empty search box; in the name search it decrypted the first hit twice.
+  Return on a content search result opens that result (ported from
+  [#2180](https://github.com/IJHack/QtPass/pull/2180))
+- A profile name cannot contain `/` or `\`: a name such as "Work/Client"
+  was saved a level too deep in the settings and came back as a profile
+  "Work" without folder or signing key (ported from
+  [#2181](https://github.com/IJHack/QtPass/pull/2181))
+- "Hide on close" and "Start minimized" hide the window only into a tray
+  icon. Without one, closing the window left QtPass running invisibly, with
+  the last entry in it and the password on the clipboard (ported from
+  [#2185](https://github.com/IJHack/QtPass/pull/2185))
+- With "Automatically push", a push that fails after a save stays on screen
+  in red, as one from the Push button does. The refresh of the entry
+  emptied the output before git's error was shown, so the save looked
+  pushed while it was only committed locally (ported from
+  [#2182](https://github.com/IJHack/QtPass/pull/2182))
+- With the `pass` backend, the pull before an edit ("Automatically pull")
+  pulls the configured store; it pulled `~/.password-store`, and the edit
+  dialog opened on the old copy of the entry. A failed pull is now said in
+  the status bar (ported from
+  [#2183](https://github.com/IJHack/QtPass/pull/2183))
+- Without Git (the default), a delete, rename or move that fails on disk
+  says so. A folder delete left what it could not remove without a word,
+  renaming an entry to a name its folder already had did nothing, and a
+  forced move that failed had already deleted the destination entry
+  (ported from [#2184](https://github.com/IJHack/QtPass/pull/2184))
+- Giving up on a content search stops it with the native backend: it used
+  to go on decrypting the rest of the store, unseen, after the search box
+  was emptied, the content search button released or the panel autoclear
+  ran (ported from [#2186](https://github.com/IJHack/QtPass/pull/2186))
+- Saving in the edit dialog keeps no-break spaces in notes the user did not
+  touch: every one became a plain space, which changed passphrases and
+  recovery codes written with them (ported from
+  [#2134](https://github.com/IJHack/QtPass/pull/2134) in
+  [#2137](https://github.com/IJHack/QtPass/pull/2137))
+- Saving in the edit dialog writes field lines the user did not touch back
+  as they were: a field with an empty value (`recovery:`) was dropped, a
+  value lost its own surrounding spaces, and `key:value` became
+  `key: value` ([#2148](https://github.com/IJHack/QtPass/pull/2148))
+- The password keeps a leading or trailing space when shown, copied, put in
+  a QR code or revealed with the eye button: the panel trimmed it, a
+  different password than the stored one (ported from
+  [#2149](https://github.com/IJHack/QtPass/pull/2149) in
+  [#2150](https://github.com/IJHack/QtPass/pull/2150))
+- A line break pasted into the password or a field of the edit dialog no
+  longer ends its line: a password pasted as a selection that began on the
+  line above was saved as an empty first line, so Ctrl+C copied nothing and
+  the password showed among the notes
+  ([#2165](https://github.com/IJHack/QtPass/pull/2165))
+- With the native backend and Git, the commit for a changed recipient list
+  names `.gpg-id` relative to the store ("Added work/.gpg-id using
+  QtPass."), as the other commits name their entry. It gave the local path,
+  so the account name and folder layout went into the shared history with
+  the push; a copied entry's commit too (ported from
+  [#2196](https://github.com/IJHack/QtPass/pull/2196))
+- Re-encrypting with the native backend fails, naming the folder, when a
+  folder in the store cannot be read. It looked empty, so its entries kept
+  their old recipients, a key just removed among them, while QtPass
+  reported "Re-encryption completed"; and a run with failures no longer
+  pushes, also with automatic pushing on (ported from
+  [#2201](https://github.com/IJHack/QtPass/pull/2201))
+- With Git run through WSL (`wsl git`), deleting or renaming a folder whose
+  name ends in whitespace acts on that folder. The path from `wslpath` was
+  trimmed, so "team" followed by a space became its neighbour `team`, and a
+  folder named with a single blank became the whole store (ported from
+  [#2204](https://github.com/IJHack/QtPass/pull/2204))
+- A content search still running when Settings change the store or the
+  backend no longer lists its matches for the store now open: accepting
+  Settings cancels it, and matches the other backend reports are dropped
+  (ported from [#2205](https://github.com/IJHack/QtPass/pull/2205))
+- An `otpauth://` URI whose parameter names are written with capitals
+  (`Digits=8`, `Period=60`, `Algorithm=SHA256`) gives the code those
+  parameters ask for; they were ignored, so the code used 6 digits, 30
+  seconds and SHA-1 (ported from
+  [#2192](https://github.com/IJHack/QtPass/pull/2192))
+- An OK in the edit dialog writes an untouched `OTP:` line back as it was
+  read. It was rewritten into QtPass's own form on every save, which wrote
+  the defaults over capitalised parameters and lost the text after a `#`
+  (recovery codes, a remark). A value typed into the field is still written
+  as a URI, and keeps what follows its `#` (ported from
+  [#2193](https://github.com/IJHack/QtPass/pull/2193))
+- An `otpauth://` URI naming a hash function QtPass does not have
+  (`algorithm=SHA384`, `MD5`) gives no OTP code and marks the field as
+  invalid, as an HOTP URI does; it gave the SHA-1 code without a warning,
+  and saving the entry wrote it back without its `algorithm`. Other
+  spellings of the supported ones (`SHA-256`, `HmacSHA256`) now give the
+  right code (ported from
+  [#2194](https://github.com/IJHack/QtPass/pull/2194))
+- A URI of another scheme typed or pasted into the OTP field (a Google
+  Authenticator export, `otpauth-migration://offline?data=…`, `steam://`,
+  `zbarimg` output with its `QR-Code:` prefix) is marked as invalid and
+  kept as typed. It was taken for a base32 secret made of its leftover
+  letters, with a running code that was not the account's, and the export
+  was saved as that secret. A bare secret may hold letters, digits, spaces,
+  `-`, `.`, `_` and `=` padding (ported from
+  [#2198](https://github.com/IJHack/QtPass/pull/2198) and
+  [#2207](https://github.com/IJHack/QtPass/pull/2207))
+- Ctrl+C with text selected in the shown entry (a login, a URL, a note)
+  copies that text. It copied the entry's password instead and cleared the
+  selection; only the context menu's Copy took the selection. With nothing
+  selected, Ctrl+C copies the password as before (ported from
+  [#2202](https://github.com/IJHack/QtPass/pull/2202))
+- For an entry saved with CRLF line ends, Ctrl+C and "Always copy" copy
+  the password without the carriage return, as the password row's copy
+  button already did (ported from
+  [#2189](https://github.com/IJHack/QtPass/pull/2189)). Saving such an
+  entry in the edit dialog still writes it with LF line ends in 1.8; 2.0
+  keeps them
+- A TOTP seed stays off the screen and the clipboard wherever it sits. An
+  `OTP:`/`TOTP:` field holding a seed, written as the entry's first line,
+  was shown and copied as the password and gave no code; a password that
+  only starts like one (`totp:Secr3t!`) is still the password. An
+  `otpauth://` URI after a list dash, in quotes, behind other text or a
+  second colon, or split as `otpauth: //`, showed `secret=` in the main
+  window, also with "Hide password" on (ported from
+  [#2190](https://github.com/IJHack/QtPass/pull/2190),
+  [#2191](https://github.com/IJHack/QtPass/pull/2191),
+  [#2199](https://github.com/IJHack/QtPass/pull/2199) and
+  [#2209](https://github.com/IJHack/QtPass/pull/2209))
+- The split `otpauth: //…` line that the edit dialog saved with `otpauth` in
+  the template gives its OTP code, read as the URI without the blanks. It
+  never gave a code, and since the change above it was hidden as well. The
+  entry is kept as written (ported from
+  [#2226](https://github.com/IJHack/QtPass/pull/2226))
+
+## [1.8.4](https://github.com/IJHack/QtPass/tree/v1.8.4) (2026-10-26)
+
+### Security <!-- markdownlint-disable-line MD024 -->
+
+- A copied password carries the KDE password hint on FreeBSD and OpenBSD
+  too, as it did on Linux, so Klipper, CopyQ and cliphist keep it out of
+  their history (ported from [#2038](https://github.com/IJHack/QtPass/pull/2038),
+  [#2039](https://github.com/IJHack/QtPass/pull/2039))
+
+### Bugfixes <!-- markdownlint-disable-line MD024 -->
+
+- Started from a terminal, QtPass no longer freezes when Git wants HTTPS
+  credentials or SSH a passphrase or host key. They prompted on that
+  terminal, unseen, and every decrypt and save waited behind them; child
+  processes now start without a controlling terminal, so Git and SSH use
+  `SSH_ASKPASS`/`GIT_ASKPASS` when set and otherwise fail with an error
+  QtPass shows. Needs Qt 6.7 or newer; older builds behave as before (ported
+  from [#2016](https://github.com/IJHack/QtPass/pull/2016),
+  [#2040](https://github.com/IJHack/QtPass/pull/2040))
+- GNOME shows the QtPass icon for its window: `StartupWMClass` in the
+  desktop entry ties the window to it (ported from
+  [#1975](https://github.com/IJHack/QtPass/pull/1975), by
+  [@carlos22](https://github.com/carlos22))
+
+## [1.8.3](https://github.com/IJHack/QtPass/tree/v1.8.3) (2026-10-06)
+
+### Bugfixes <!-- markdownlint-disable-line MD024 -->
+
+- Saving an entry no longer loses what was typed when it fails. The password
+  dialog closed as soon as OK was pressed and gpg ran afterwards, so a missing
+  or expired recipient key or an unusable `.gpg-id` lost the entry. The dialog
+  now stays open until the entry is written, locked and showing "Saving…"; on
+  failure the fields come back with the reason. Cancel, Esc and closing the window
+  still work while it waits, after asking, so a save that never reports (an
+  unanswered PIN prompt) cannot trap you
+  ([#1944](https://github.com/IJHack/QtPass/issues/1944), ported from
+  [#1951](https://github.com/IJHack/QtPass/pull/1951))
+
+## [1.8.2](https://github.com/IJHack/QtPass/tree/v1.8.2) (2026-09-24)
+
+### Changed <!-- markdownlint-disable-line MD024 -->
+
+- The AppStream metainfo installs as `org.qtpass.QtPass.metainfo.xml`, the
+  filename the spec derives from the component ID, instead of
+  `qtpass.appdata.xml` (ported from [#1804](https://github.com/IJHack/QtPass/pull/1804)). Packagers who install the
+  file themselves need the new name; the Flatpak manifest drops
+  `rename-appdata-file` with this tag
+
+### Bugfixes <!-- markdownlint-disable-line MD024 -->
+
+- "Automatically push" and "Automatically pull" in the settings did nothing
+  since 1.8.0: [#1140](https://github.com/IJHack/QtPass/pull/1140) started
+  storing them per profile and stopped writing the global keys that the
+  backends and the pull-on-start actually read. Both are saved again, and
+  switching profiles now applies that profile's Git flags along with its path
+  and signing key (ported from [#1792](https://github.com/IJHack/QtPass/pull/1792))
+- The Edit dialog turned every `key: value` line into a label-locked field
+  since 1.8.0, also with templates off, so those keys could no longer be
+  edited as text ([#1138](https://github.com/IJHack/QtPass/pull/1138) forced "all fields" on for [#132](https://github.com/IJHack/QtPass/issues/132)). Which lines become
+  fields follows the settings again: the template's fields when templates are
+  on, every `key: value` line only with "Template all fields", closes
+  [#1766](https://github.com/IJHack/QtPass/issues/1766) (ported from [#1767](https://github.com/IJHack/QtPass/pull/1767))
+
 ## [1.8.1](https://github.com/IJHack/QtPass/tree/v1.8.1) (2026-09-15)
 
 The security and data-loss fixes from the 2.0 branch, backported to the 1.8
@@ -2017,6 +2574,11 @@ line ([#1709](https://github.com/IJHack/QtPass/issues/1709)). Qt 5.15 and Qt 6 a
   ran as the user), closes [#1711](https://github.com/IJHack/QtPass/issues/1711) [#1741](https://github.com/IJHack/QtPass/pull/1741) (ported from [#1740](https://github.com/IJHack/QtPass/pull/1740))
 - `make check` no longer kills the developer's own gpg-agent
   [#1739](https://github.com/IJHack/QtPass/pull/1739) (ported from [#1738](https://github.com/IJHack/QtPass/pull/1738))
+- Ctrl-drag copying an entry onto a folder failed with "Copy failed" in the
+  native (`gpg2`/`git`) backend because the folder path was handed to the file
+  copy; the destination is now resolved like a move (`<folder>/<entry>.gpg`,
+  no overwrite without force, never onto the entry itself)
+  [#1748](https://github.com/IJHack/QtPass/pull/1748) (ported from [#1735](https://github.com/IJHack/QtPass/pull/1735))
 
 ## [1.8.0](https://github.com/IJHack/QtPass/tree/v1.8.0) (2026-09-13)
 
