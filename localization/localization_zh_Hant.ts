@@ -422,7 +422,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">設定檔名稱不能包含 / 或 \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -650,7 +650,7 @@ e-mail</source>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">此命令未設定執行檔</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -660,7 +660,7 @@ e-mail</source>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 已停止</translation>
     </message>
 </context>
 <context>
@@ -709,7 +709,7 @@ e-mail</source>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 是符號連結，因此金鑰未儲存到該處。請選擇其他名稱。</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -778,28 +778,28 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">拒絕透過連結刪除</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">「%1」位於符號連結之下，因此不在密碼儲存庫中，未被刪除。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">刪除失敗</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">無法完全移除 %1。能移除的部分已移除；請檢查其中剩餘的內容。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">無法移除 %1：%2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -821,7 +821,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">簽名金鑰 %1 符合多把金鑰：%2。gpg 可能依據其中任何一把來判斷簽章，因此不接受任何已簽署的接收者清單。將他人簽名金鑰作為子金鑰的金鑰是被刻意製作成這樣的：請檢查該金鑰，如果您並不知情，請將其刪除。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -859,7 +859,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">清單上的任何人：無法確定誰能讀取此條目</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -885,7 +885,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未設定 Git 執行檔，略過 git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -897,7 +897,7 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>重新加密讓 %n 個條目維持原樣：否則它們會增加讀者。不推送。</numerusform>
         </translation>
     </message>
     <message>
@@ -913,12 +913,12 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">移動失敗</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">無法將 %1 移動到 %2。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -1002,7 +1002,8 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg 無法正確讀取此金鑰，因此未匯入任何內容：
+%1</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="137"/>
@@ -1079,22 +1080,22 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">輸入無效</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">名稱和口令不能包含換行。</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">名稱或口令中含有不完整的字元，例如損壞的表情符號。請重新輸入。</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">口令不能以空格或定位字元開頭或結尾。</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1552,12 +1553,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">解密作業</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">命令</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1568,39 +1569,41 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">停止仍在執行的 %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">停止</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">停止仍在執行的 gpg、git 或 pass 作業</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">要停止 %1 嗎？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 尚未完成。停止它可能使變更只完成一半：部分條目已重新加密而其他條目沒有，或 Git 步驟被中斷，之後在移除 .git/index.lock 之前 Git 可能會拒絕執行。
+
+仍要停止嗎？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">已在 %1 完成前將其停止；密碼儲存庫可能已被部分變更。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">已停止 %1。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="464"/>
@@ -1716,13 +1719,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>... 以及另外 %n 項</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">要讓新的讀者能夠讀取這些條目嗎？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1731,7 +1734,11 @@ Stop it anyway?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">重新加密會讓資料夾接收者清單中目前無法讀取這些條目的人能夠讀取它們：
+
+%1
+
+從其他資料夾複製進來的條目可能會以這種方式出現在這裡。仍要重新加密嗎？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2180"/>
@@ -1855,12 +1862,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">設定的 GPG 主目錄 %1 不存在，使用預設金鑰圈</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">設定的 GPG 主目錄 %1 不存在，使用環境變數中的 GNUPGHOME %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1890,27 +1897,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">某個接收者金鑰符合多把金鑰</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">無法檢查接收者金鑰</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg 無法列出金鑰圈，因此 QtPass 無法判斷接收者清單中的每個金鑰 ID 和指紋是否只對應一把金鑰。未加密任何內容。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 符合多把金鑰：%2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg 可能會加密給其中任何一把，因此不會對此清單加密任何內容。將他人金鑰作為子金鑰的金鑰是被刻意製作成這樣的：請檢查該金鑰，如果您並不知情，請將其刪除。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1939,37 +1946,37 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它以位元組順序標記開頭</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它包含 NUL 位元組</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它使用 Windows 換行字元（歸位字元）</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它不是有效的 UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">第 %1 行包含空格和定位字元以外的空白字元</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">第 %1 行以短橫線開頭</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它的最後一行沒有換行字元</translation>
     </message>
 </context>
 <context>
@@ -1978,13 +1985,13 @@ Continue?</source>
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>... 以及另外 %n 項</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">要讓新的讀者能夠讀取這些條目嗎？</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1993,7 +2000,11 @@ Continue?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass 會重新加密此處的每個條目，這樣接收者清單中目前無法讀取這些條目的人將能夠讀取它們：
+
+%1
+
+從其他資料夾複製進來的條目可能會以這種方式出現在這裡。仍要繼續嗎？</translation>
     </message>
 </context>
 <context>
@@ -2047,39 +2058,41 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">正在解密…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">仍在儲存</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">條目仍在儲存中。仍要關閉對話框嗎？如果之後儲存失敗，您輸入的內容將會遺失。</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">要讓新的讀者能夠讀取此條目嗎？</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">儲存時會將 %1 依其資料夾的接收者重新加密，而其中現在包含一位無法讀取它的人：%2。
+
+如果您沒有變更誰可以讀取此資料夾，那麼其接收者清單可能已被變更或移除，或者該資料夾已被重新命名或移動。仍要儲存嗎？</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">正在儲存…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未儲存：%1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2244,79 +2257,79 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">從 Git 拉取失敗：%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">此條目的接收者清單在 pass 中的讀取結果不同。未儲存任何內容。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">它不是不超過 64 KiB 的一般檔案</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">接收者清單讀取結果不同</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass 對 %1 的讀取結果與 QtPass 不同（%2），因此它可能會加密給「使用者」對話框中未顯示的接收者，或以清單中的選項執行 gpg。未加密任何內容。請在「使用者」中檢查該資料夾的接收者，然後按「確定」重新寫入清單。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">拒絕刪除連結</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">「%1」是符號連結，而不是密碼儲存庫中的資料夾，因此未被刪除。如果您確實想刪除，請在 QtPass 之外移除該連結。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">拒絕透過連結刪除</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">「%1」位於符號連結之下，因此不在密碼儲存庫中，未被刪除。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">拒絕透過連結移動或複製</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">來源或目的地位於密碼儲存庫之外，或位於指向密碼儲存庫之外的符號連結之後，因此未執行該作業。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未移動</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未複製</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 已存在，pass 會將其取代。未做任何變更；請先重新命名其中之一。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 是符號連結。在某些系統上，複製包含它的資料夾會把它所指向的內容複製到密碼儲存庫中。未複製任何內容；請先移除該連結。</translation>
     </message>
 </context>
 <context>
@@ -2444,12 +2457,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">符合多把金鑰；依原樣保留</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未完全符合；依原樣保留</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>

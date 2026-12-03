@@ -448,7 +448,7 @@ URL
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रोफ़ाइल नाम में / या \ नहीं हो सकता</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -590,7 +590,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इस कमांड के लिए कोई निष्पादन योग्य फ़ाइल कॉन्फ़िगर नहीं है</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -600,7 +600,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 रोक दिया गया</translation>
     </message>
 </context>
 <context>
@@ -649,7 +649,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 एक प्रतीकात्मक लिंक है, इसलिए कुंजी वहाँ सहेजी नहीं गई। कोई दूसरा नाम चुनें।</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -691,28 +691,28 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लिंक के माध्यम से हटाने से इनकार</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; एक प्रतीकात्मक लिंक के नीचे है, इसलिए यह स्टोर में नहीं है और हटाया नहीं गया।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">हटाना विफल</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 को पूरी तरह नहीं हटाया जा सका। जो हटाया जा सकता था वह हट गया है; उसमें जो बचा है उसकी जाँच करें।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 को नहीं हटाया जा सका: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="401"/>
@@ -761,7 +761,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">हस्ताक्षर कुंजी %1 एक से अधिक कुंजियों में मौजूद है: %2। gpg इनमें से किसी के भी आधार पर हस्ताक्षर को परख सकता है, इसलिए कोई भी हस्ताक्षरित प्राप्तकर्ता सूची स्वीकार नहीं की जाती। जो कुंजी किसी और की हस्ताक्षर कुंजी को उपकुंजी के रूप में रखती है, उसे जानबूझकर ऐसा बनाया गया है: उसकी जाँच करें, और यदि आपको इसकी अपेक्षा नहीं थी तो उसे हटाएं।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -799,7 +799,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">सूची में कोई भी: यह नहीं बताया जा सकता कि इस प्रविष्टि को कौन पढ़ सकता है</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -825,7 +825,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git निष्पादन योग्य फ़ाइल कॉन्फ़िगर नहीं है, git को छोड़ा जा रहा है</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -837,8 +837,8 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>पुन: एन्क्रिप्शन ने %n प्रविष्टि को जैसी थी वैसी ही छोड़ दिया: उसे नए पाठक मिल जाते। रिमोट पर पुश नहीं किया जा रहा।</numerusform>
+            <numerusform>पुन: एन्क्रिप्शन ने %n प्रविष्टियों को जैसी थीं वैसी ही छोड़ दिया: उन्हें नए पाठक मिल जाते। रिमोट पर पुश नहीं किया जा रहा।</numerusform>
         </translation>
     </message>
     <message>
@@ -854,12 +854,12 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">स्थानांतरण विफल</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 को %2 में स्थानांतरित नहीं किया जा सका।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -943,7 +943,8 @@ You will not be able to change the user list!</source>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg इस कुंजी को ठीक से नहीं पढ़ सका, इसलिए कुछ भी आयात नहीं किया गया:
+%1</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="137"/>
@@ -1020,22 +1021,22 @@ You will not be able to change the user list!</source>
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">अमान्य इनपुट</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">नाम और पासफ़्रेज़ में पंक्ति विराम नहीं हो सकते।</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">नाम या पासफ़्रेज़ में आधा वर्ण है, जैसे टूटा हुआ इमोजी। इसे फिर से टाइप करें।</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पासफ़्रेज़ स्पेस या टैब से शुरू या समाप्त नहीं हो सकता।</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1357,12 +1358,12 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">डिक्रिप्शन</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कमांड</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1373,39 +1374,41 @@ You will not be able to change the user list!</source>
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 रोकें, जो अभी भी चल रहा है</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">रोकें</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">अभी भी चल रहे gpg, git या pass के काम को रोकें</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 रोकें?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 अभी पूरा नहीं हुआ है। इसे रोकने से इसका परिवर्तन अधूरा रह सकता है: कुछ प्रविष्टियाँ पुन: एन्क्रिप्ट हो जाएँगी और कुछ नहीं, या कोई Git चरण बीच में कट जाएगा, जिसके बाद Git तब तक चलने से इनकार कर सकता है जब तक .git/index.lock हटाया न जाए।
+
+फिर भी रोकें?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 को पूरा होने से पहले रोक दिया गया; स्टोर आंशिक रूप से बदला हुआ हो सकता है।</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 रोक दिया गया।</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1578,14 +1581,14 @@ Continue?</source>
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>... और %n अन्य</numerusform>
+            <numerusform>... और %n अन्य</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इन प्रविष्टियों को नए पाठक दें?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1594,7 +1597,11 @@ Continue?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पुन: एन्क्रिप्ट करने से ये प्रविष्टियाँ फ़ोल्डर की प्राप्तकर्ता सूची के किसी ऐसे व्यक्ति के लिए पढ़ने योग्य हो जाएँगी जो अभी इन्हें नहीं पढ़ सकता:
+
+%1
+
+किसी दूसरे फ़ोल्डर से कॉपी की गई प्रविष्टि इस तरह यहाँ आ सकती है। फिर भी इन्हें पुन: एन्क्रिप्ट करें?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2180"/>
@@ -1645,12 +1652,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कॉन्फ़िगर की गई GPG होम %1 मौजूद नहीं है, डिफ़ॉल्ट कीरिंग का उपयोग किया जा रहा है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कॉन्फ़िगर की गई GPG होम %1 मौजूद नहीं है, परिवेश से GNUPGHOME %2 का उपयोग किया जा रहा है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1680,27 +1687,27 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">एक प्राप्तकर्ता कुंजी दो बार मौजूद है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्राप्तकर्ता कुंजियों की जाँच नहीं की जा सकती</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg कीरिंग की सूची नहीं बना सका, इसलिए QtPass यह नहीं बता सकता कि प्राप्तकर्ता सूची में हर कुंजी आईडी और फ़िंगरप्रिंट ठीक एक कुंजी को दर्शाता है या नहीं। कुछ भी एन्क्रिप्ट नहीं किया गया।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 एक से अधिक कुंजियों में मौजूद है: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg इनमें से किसी के लिए भी एन्क्रिप्ट कर सकता है, इसलिए इस सूची के लिए कुछ भी एन्क्रिप्ट नहीं किया जाता। जो कुंजी किसी और की कुंजी को उपकुंजी के रूप में रखती है, उसे जानबूझकर ऐसा बनाया गया है: उसकी जाँच करें, और यदि आपको इसकी अपेक्षा नहीं थी तो उसे हटाएं।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1729,37 +1736,37 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">यह बाइट-ऑर्डर मार्क से शुरू होती है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इसमें एक NUL बाइट है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इसमें विंडोज़ पंक्ति अंत (कैरिज रिटर्न) हैं</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">यह मान्य UTF-8 नहीं है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पंक्ति %1 में स्पेस और टैब के अलावा अन्य रिक्त स्थान है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पंक्ति %1 डैश से शुरू होती है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इसकी अंतिम पंक्ति का कोई पंक्ति अंत नहीं है</translation>
     </message>
 </context>
 <context>
@@ -1768,14 +1775,14 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>... और %n अन्य</numerusform>
+            <numerusform>... और %n अन्य</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इन प्रविष्टियों को नए पाठक दें?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1784,7 +1791,11 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass यहाँ की हर प्रविष्टि को पुन: एन्क्रिप्ट करता है, और ये उनकी प्राप्तकर्ता सूची के किसी ऐसे व्यक्ति के लिए पढ़ने योग्य हो जाएँगी जो अभी इन्हें नहीं पढ़ सकता:
+
+%1
+
+किसी दूसरे फ़ोल्डर से कॉपी की गई प्रविष्टि इस तरह यहाँ आ सकती है। फिर भी जारी रखें?</translation>
     </message>
 </context>
 <context>
@@ -1838,39 +1849,41 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">डिक्रिप्ट किया जा रहा है…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">अभी भी सहेजा जा रहा है</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रविष्टि अभी भी सहेजी जा रही है। फिर भी डायलॉग बंद करें? यदि बाद में सहेजना विफल होता है, तो आपने जो टाइप किया वह खो जाएगा।</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इस प्रविष्टि को नए पाठक दें?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">सहेजने से %1 उसके फ़ोल्डर के प्राप्तकर्ताओं के लिए पुन: एन्क्रिप्ट होता है, और उनमें अब कोई ऐसा शामिल है जो इसे नहीं पढ़ सकता: %2।
+
+यदि आपने यह नहीं बदला कि इस फ़ोल्डर को कौन पढ़ सकता है, तो हो सकता है इसकी प्राप्तकर्ता सूची बदली या हटाई गई हो, या फ़ोल्डर का नाम बदला या स्थानांतरित किया गया हो। फिर भी सहेजें?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">सहेजा जा रहा है…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">सहेजा नहीं गया: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2035,79 +2048,79 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git पुल विफल: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">इस प्रविष्टि की प्राप्तकर्ता सूची pass में अलग तरह से पढ़ी जाती है। कुछ भी सहेजा नहीं गया।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">यह अधिकतम 64 KiB की सामान्य फ़ाइल नहीं है</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्राप्तकर्ता सूची अलग तरह से पढ़ी जाती है</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass %1 को QtPass (%2) से अलग तरह से पढ़ता है, इसलिए यह ऐसे प्राप्तकर्ताओं के लिए एन्क्रिप्ट कर सकता है जिन्हें उपयोगकर्ता डायलॉग नहीं दिखाता, या सूची के किसी विकल्प के साथ gpg चला सकता है। कुछ भी एन्क्रिप्ट नहीं किया गया। उस फ़ोल्डर के लिए उपयोगकर्ता में प्राप्तकर्ताओं की जाँच करें और सूची को नए सिरे से लिखने के लिए ठीक है दबाएं।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लिंक हटाने से इनकार</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; एक प्रतीकात्मक लिंक है, स्टोर का फ़ोल्डर नहीं, इसलिए इसे हटाया नहीं गया। यदि आपका यही इरादा था तो लिंक को QtPass के बाहर हटाएं।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लिंक के माध्यम से हटाने से इनकार</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; एक प्रतीकात्मक लिंक के नीचे है, इसलिए यह स्टोर में नहीं है और हटाया नहीं गया।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लिंक के माध्यम से स्थानांतरित या कॉपी करने से इनकार</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">स्रोत या गंतव्य स्टोर के बाहर है, या किसी ऐसे प्रतीकात्मक लिंक के पीछे है जो उसके बाहर इंगित करता है, इसलिए कार्रवाई नहीं की गई।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">स्थानांतरित नहीं किया गया</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कॉपी नहीं किया गया</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 पहले से मौजूद है, और pass उसे बदल देता। कुछ भी नहीं बदला गया; पहले इनमें से किसी एक का नाम बदलें।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 एक प्रतीकात्मक लिंक है। इसे रखने वाले फ़ोल्डर को कॉपी करने से, कुछ सिस्टम पर, वह चीज़ स्टोर में कॉपी हो सकती है जिसकी ओर यह इंगित करता है। कुछ भी कॉपी नहीं किया गया; पहले लिंक हटाएं।</translation>
     </message>
 </context>
 <context>
@@ -2209,12 +2222,12 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">एक से अधिक कुंजियों से मेल खाता है; जैसा लिखा था वैसा रखा गया</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">सटीक मेल नहीं खाया; जैसा लिखा था वैसा रखा गया</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>

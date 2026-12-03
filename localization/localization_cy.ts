@@ -448,7 +448,7 @@ e-mail</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni all enw proffil gynnwys / na \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -590,7 +590,7 @@ Bydd y gwerth yn dal i gael ei gadw fel y&apos;i nodwyd.</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nid oes rhaglen weithredadwy wedi&apos;i ffurfweddu ar gyfer y gorchymyn hwn</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -600,7 +600,7 @@ Bydd y gwerth yn dal i gael ei gadw fel y&apos;i nodwyd.</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cafodd %1 ei atal</translation>
     </message>
 </context>
 <context>
@@ -649,7 +649,7 @@ Bydd y gwerth yn dal i gael ei gadw fel y&apos;i nodwyd.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae %1 yn ddolen symbolaidd, felly ni chadwyd yr allwedd yno. Dewiswch enw arall.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -718,28 +718,28 @@ Ni fyddwch yn gallu newid y rhestr defnyddwyr!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn gwrthod dileu drwy ddolen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae &quot;%1&quot; o dan ddolen symbolaidd, felly nid yw yn y storfa ac ni chafodd ei ddileu.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methodd y dileu</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methwyd tynnu&apos;r cyfan o %1. Mae&apos;r hyn y gellid ei dynnu wedi mynd; gwiriwch beth sydd ar ôl ynddo.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methwyd tynnu %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -761,7 +761,7 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r allwedd lofnodi %1 yn perthyn i fwy nag un allwedd: %2. Gall gpg farnu llofnod yn ôl unrhyw un ohonynt, felly ni dderbynnir unrhyw restr derbynwyr wedi&apos;i llofnodi. Gwnaed allwedd sy&apos;n dal allwedd lofnodi rhywun arall fel is-allwedd felly yn fwriadol: edrychwch arni, a&apos;i dileu os nad oeddech yn ei disgwyl.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -799,7 +799,7 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">unrhyw un ar y rhestr: ni ellir dweud pwy all ddarllen y cofnod hwn</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -825,7 +825,7 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rhaglen Git heb ei ffurfweddu, yn hepgor git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -837,11 +837,11 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Gadawodd yr ail-amgryptio %n cofnod fel yr oeddent: byddent yn cael darllenwyr newydd. Dim gwthio.</numerusform>
+            <numerusform>Gadawodd yr ail-amgryptio %n cofnod fel yr oedd: byddai&apos;n yn cael darllenwyr newydd. Dim gwthio.</numerusform>
+            <numerusform>Gadawodd yr ail-amgryptio %n gofnod fel yr oeddent: byddent yn cael darllenwyr newydd. Dim gwthio.</numerusform>
+            <numerusform>Gadawodd yr ail-amgryptio %n chofnod fel yr oeddent: byddent yn cael darllenwyr newydd. Dim gwthio.</numerusform>
+            <numerusform>Gadawodd yr ail-amgryptio %n cofnod fel yr oeddent: byddent yn cael darllenwyr newydd. Dim gwthio.</numerusform>
         </translation>
     </message>
     <message>
@@ -857,12 +857,12 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methodd y symud</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methwyd symud %1 i %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -946,7 +946,8 @@ Ni fyddwch yn gallu dadgryptio unrhyw gyfrineiriau sydd newydd eu hychwanegu!</t
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni allai gpg ddarllen yr allwedd hon yn ddi-wall, felly ni fewnforiwyd dim:
+%1</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="137"/>
@@ -1087,22 +1088,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mewnbwn annilys</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni all yr enw na&apos;r ymadrodd cyfrin gynnwys toriadau llinell.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r enw neu&apos;r ymadrodd cyfrin yn cynnwys hanner nod, fel emoji wedi torri. Teipiwch ef eto.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni all yr ymadrodd cyfrin ddechrau na gorffen â bwlch neu dab.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1390,12 +1391,12 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">dadgryptiad</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gorchymyn</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1406,39 +1407,41 @@ Expire-Date: 0
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atal y %1 sy&apos;n dal i redeg</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atal</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atal y rhediad gpg, git neu pass sy&apos;n dal i fynd</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Atal y %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nid yw&apos;r %1 wedi gorffen. Gall ei atal adael ei newid ar ei hanner: rhai cofnodion wedi&apos;u hail-amgryptio ac eraill heb, neu gam Git wedi&apos;i dorri, ac wedi hynny gall Git wrthod rhedeg nes bod .git/index.lock wedi&apos;i dynnu.
+
+Ei atal beth bynnag?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ataliwyd y %1 cyn iddo orffen; efallai fod y storfa wedi newid yn rhannol.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ataliwyd y %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1584,17 +1587,17 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rhoi darllenwyr newydd i&apos;r cofnodion hyn?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1603,7 +1606,11 @@ Stop it anyway?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Byddai ail-amgryptio yn gwneud y cofnodion hyn yn ddarllenadwy i rywun ar restr derbynwyr y ffolder na all eu darllen nawr:
+
+%1
+
+Gall cofnod a gopïwyd o ffolder arall gyrraedd yma fel hyn. Ail-amgryptio beth bynnag?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2180"/>
@@ -1723,12 +1730,12 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nid yw&apos;r cartref GPG ffurfweddedig %1 yn bodoli, yn defnyddio&apos;r cylch allweddi rhagosodedig</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nid yw&apos;r cartref GPG ffurfweddedig %1 yn bodoli, yn defnyddio GNUPGHOME %2 o&apos;r amgylchedd</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1758,27 +1765,27 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae allwedd derbynnydd yn ymddangos ddwywaith</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methu gwirio allweddi&apos;r derbynwyr</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni allai gpg restru&apos;r cylch allweddi, felly ni all QtPass ddweud a yw pob ID allwedd ac olion bysedd yn y rhestr derbynwyr yn enwi un allwedd yn unig. Ni amgryptiwyd dim.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae %1 yn perthyn i fwy nag un allwedd: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Gall gpg amgryptio i unrhyw un ohonynt, felly nid amgryptir dim i&apos;r rhestr hon. Gwnaed allwedd sy&apos;n dal allwedd rhywun arall fel is-allwedd felly yn fwriadol: edrychwch arni, a&apos;i dileu os nad oeddech yn ei disgwyl.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1807,37 +1814,37 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mae&apos;n dechrau gyda nod trefn beit (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mae&apos;n cynnwys beit NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mae ganddi derfyniadau llinell Windows (dychwelyd cerbyd)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nid yw&apos;n UTF-8 dilys</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mae llinell %1 yn cynnwys gofod gwyn heblaw bylchau a thabiau</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mae llinell %1 yn dechrau â llinell doriad</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nid oes diwedd llinell ar ei llinell olaf</translation>
     </message>
 </context>
 <context>
@@ -1846,17 +1853,17 @@ Parhau?</translation>
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
+            <numerusform>... a %n arall</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rhoi darllenwyr newydd i&apos;r cofnodion hyn?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1865,7 +1872,11 @@ Parhau?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae pass yn ail-amgryptio pob cofnod yma, a byddai&apos;r rhain yn dod yn ddarllenadwy i rywun ar eu rhestr derbynwyr na all eu darllen nawr:
+
+%1
+
+Gall cofnod a gopïwyd o ffolder arall gyrraedd yma fel hyn. Parhau beth bynnag?</translation>
     </message>
 </context>
 <context>
@@ -1919,39 +1930,41 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn dadgryptio…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn dal i gadw</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r cofnod yn dal i gael ei gadw. Cau&apos;r ddeialog beth bynnag? Os bydd y cadw&apos;n methu wedyn, bydd yr hyn a deipiwyd gennych yn cael ei golli.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Rhoi darllenwyr newydd i&apos;r cofnod hwn?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae cadw yn ail-amgryptio %1 i dderbynwyr ei ffolder, ac mae hynny bellach yn cynnwys rhywun na all ei ddarllen: %2.
+
+Os na wnaethoch newid pwy all ddarllen y ffolder hon, efallai fod ei rhestr derbynwyr wedi&apos;i newid neu ei thynnu, neu fod y ffolder wedi&apos;i hailenwi neu ei symud. Cadw beth bynnag?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn cadw…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Heb ei gadw: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2116,79 +2129,79 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Methodd Git tynnu: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r rhestr derbynwyr ar gyfer y cofnod hwn yn darllen yn wahanol yn pass. Ni chadwyd dim.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">nid yw&apos;n ffeil reolaidd o 64 KiB ar y mwyaf</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r rhestr derbynwyr yn darllen yn wahanol</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae pass yn darllen %1 yn wahanol i QtPass (%2), felly gallai amgryptio i dderbynwyr nad yw&apos;r ddeialog Defnyddwyr yn eu dangos, neu redeg gpg gydag opsiwn o&apos;r rhestr. Ni amgryptiwyd dim. Gwiriwch y derbynwyr yn Defnyddwyr ar gyfer y ffolder honno a phwyswch OK i ysgrifennu&apos;r rhestr o&apos;r newydd.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn gwrthod dileu dolen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae &quot;%1&quot; yn ddolen symbolaidd, nid ffolder yn y storfa, felly ni chafodd ei ddileu. Tynnwch y ddolen y tu allan i QtPass os oeddech yn bwriadu gwneud hynny.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn gwrthod dileu drwy ddolen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae &quot;%1&quot; o dan ddolen symbolaidd, felly nid yw yn y storfa ac ni chafodd ei ddileu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn gwrthod symud neu gopïo drwy ddolen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae&apos;r ffynhonnell neu&apos;r gyrchfan y tu allan i&apos;r storfa, neu y tu ôl i ddolen symbolaidd sy&apos;n pwyntio y tu allan iddi, felly ni chyflawnwyd y weithred.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Heb ei symud</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Heb ei gopïo</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae %1 yn bodoli eisoes, a byddai pass yn ei ddisodli. Ni newidiwyd dim; ailenwch un ohonynt yn gyntaf.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mae %1 yn ddolen symbolaidd. Byddai copïo&apos;r ffolder sy&apos;n ei dal, ar rai systemau, yn copïo&apos;r hyn y mae&apos;n pwyntio ato i&apos;r storfa. Ni chopïwyd dim; tynnwch y ddolen yn gyntaf.</translation>
     </message>
 </context>
 <context>
@@ -2304,12 +2317,12 @@ Nid yw cofnodion coch yn ddilys, ni fyddwch yn gallu amgryptio i&apos;r rhain.</
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yn cyfateb i fwy nag un allwedd; cadwyd fel y&apos;i hysgrifennwyd</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dim cyfatebiaeth union; cadwyd fel y&apos;i hysgrifennwyd</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
