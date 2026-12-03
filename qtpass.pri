@@ -35,9 +35,15 @@ QT += widgets
         equals(QMAKE_LINK, g++)|equals(QMAKE_LINK, clang++)|equals(QMAKE_LINK, c++): \
             QMAKE_LINK = $$ENV_CXX
     }
-    QMAKE_CFLAGS += $$(CPPFLAGS) $$(CFLAGS)
-    QMAKE_CXXFLAGS += $$(CPPFLAGS) $$(CXXFLAGS)
-    QMAKE_LFLAGS += $$(LDFLAGS)
+    # One flag per list element, so that contains() below sees each of them:
+    # an environment variable comes in as one string.
+    ENV_CPPFLAGS = $$(CPPFLAGS)
+    ENV_CFLAGS = $$(CFLAGS)
+    ENV_CXXFLAGS = $$(CXXFLAGS)
+    ENV_LDFLAGS = $$(LDFLAGS)
+    QMAKE_CFLAGS += $$split(ENV_CPPFLAGS, " ") $$split(ENV_CFLAGS, " ")
+    QMAKE_CXXFLAGS += $$split(ENV_CPPFLAGS, " ") $$split(ENV_CXXFLAGS, " ")
+    QMAKE_LFLAGS += $$split(ENV_LDFLAGS, " ")
 }
 
 # Hardening for a release build on Linux, which a plain qmake build did not
