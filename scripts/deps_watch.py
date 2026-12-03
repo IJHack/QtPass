@@ -45,8 +45,14 @@ GIT_TAGS = "https://api.github.com/repos/git/git/tags?per_page=50"
 MIN_QT = (6, 8)
 FETCH_ERRORS = (OSError, ValueError)
 CVE_ERRORS = (OSError, ValueError, KeyError)
+# What a malformed record can raise while it is read.
+RECORD_ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError)
+MAX_TRIES = 3
 CVE_ID_RE = re.compile(r"CVE-(\d{4})-(\d{4,})")
 DELTALOG_SPAN = timedelta(days=29)  # the delta log holds 30 days
+# A reported CVE comes back through the delta log whenever its record
+# changes, so it is remembered for much longer than the log's span.
+REMEMBER = timedelta(days=365)
 FIRST_LOOK_BACK = timedelta(hours=26)
 OVERLAP = timedelta(hours=1)
 
@@ -93,6 +99,9 @@ def fetch_bytes(url: str) -> bytes:
         raise ValueError("not an https URL: " + url)
     request = urllib.request.Request(url, headers=USER_AGENT)
     with urllib.request.urlopen(request, timeout=60) as response:  # nosec B310
+        # urlopen follows redirects, also to plain http.
+        if not response.geturl().startswith("https://"):
+            raise ValueError("redirected away from https: " + response.geturl())
         body = response.read()
         if response.headers.get("Content-Encoding") == "gzip":
             body = gzip.decompress(body)
@@ -215,14 +224,27 @@ def default_state() -> Path:
 
 
 def load_state(path: Path) -> dict:
-    """The saved state, or an empty one."""
-    if path.exists():
-        state = json.loads(path.read_text(encoding="utf-8"))
-        if isinstance(state.get("cves"), list):  # before the dates were kept
-            now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            state["cves"] = {cve_id: now for cve_id in state["cves"]}
-        return state
-    return {"releases": {}, "cves": {}}
+    """The saved state, or an empty one; older layouts are brought up to date."""
+    state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if isinstance(state.get("cves"), list):  # before the dates were kept
+        state["cves"] = {cve_id: now for cve_id in state["cves"]}
+    if isinstance(state.get("cves_retry"), list):  # before tries were counted
+        state["cves_retry"] = {cve_id: 1 for cve_id in state["cves_retry"]}
+    if "baselined" not in state:  # before the flag: a filled map was one
+        state["baselined"] = bool(state.get("releases"))
+    state.setdefault("releases", {})
+    state.setdefault("cves", {})
+    return state
+
+
+def save_state(path: Path, state: dict) -> None:
+    """Write the state through a temporary file, so a crash leaves the old."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    text = json.dumps(state, indent=1, sort_keys=True) + "\n"
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, path)
 
 
 def check_releases(state: dict) -> list:
@@ -234,17 +256,20 @@ def check_releases(state: dict) -> list:
             releases.update(source())
         except FETCH_ERRORS as error:  # one source down must not hide the rest
             lines.append(f"ERROR {source.__name__}: {error}")
-    first = not state["releases"]
+    # The baseline is done after a run in which every source answered, so a
+    # first run with a source down does not make its versions "new" later.
+    first = not state.get("baselined")
     for name, version in sorted(releases.items()):
         old = state["releases"].get(name)
         if old != version:
             if not first:
                 lines.append(f"NEW release {name} {version} (was {old or '-'})")
             state["releases"][name] = version
-    if first:
+    if first and not lines:
         pairs = sorted(releases.items())
         listed = ", ".join(f"{name} {version}" for name, version in pairs)
         lines.append("BASELINE " + listed)
+        state["baselined"] = True
     return lines
 
 
@@ -286,8 +311,8 @@ def check_cve(cve_id: str) -> tuple:
     """(match or None, error or "") for one CVE id."""
     try:
         return match_record(cve_id, fetch_json(record_url(cve_id))), ""
-    except FETCH_ERRORS as error:
-        return None, f"ERROR cve {cve_id}: {error}"
+    except RECORD_ERRORS as error:  # one bad record must not stop the rest
+        return None, f"{type(error).__name__}: {error}"
 
 
 def cve_window(state: dict, now: datetime, hours) -> datetime:
@@ -306,24 +331,33 @@ def check_cves(state: dict, now: datetime, hours=None) -> list:
     run loses nothing; a record that could not be fetched is reported and
     tried again next run.
     """
+    since = cve_window(state, now, hours)
     try:
-        ids = recent_cve_ids(fetch_json(DELTALOG), cve_window(state, now, hours))
+        ids = recent_cve_ids(fetch_json(DELTALOG), since)
     except CVE_ERRORS as error:
         return [f"ERROR cves: {error}"]
-    todo = sorted(ids | set(state.get("cves_retry", [])))
+    tries = state.get("cves_retry", {})
+    todo = sorted(ids | set(tries))
     with ThreadPoolExecutor(4) as pool:  # more draws HTTP 429 from GitHub
         results = list(pool.map(check_cve, todo))
     seen = state.setdefault("cves", {})
     lines = []
-    state["cves_retry"] = []
+    state["cves_retry"] = {}
     for cve_id, (found, problem) in zip(todo, results):
         if problem:
-            lines.append(problem)
-            state["cves_retry"].append(cve_id)
+            tried = tries.get(cve_id, 0) + 1
+            if tried < MAX_TRIES:
+                state["cves_retry"][cve_id] = tried
+                lines.append(f"ERROR cve {cve_id}: {problem}")
+            else:
+                lines.append(f"ERROR cve {cve_id}: {problem}; given up")
         elif found and cve_id not in seen:
             lines.append(new_cve_line(*found))
             seen[cve_id] = now.isoformat(timespec="seconds")
-    state["cves_checked"] = now.isoformat(timespec="seconds")
+    # A short --hours window must not skip what lies between it and the
+    # last check.
+    if since <= cve_window(state, now, None):
+        state["cves_checked"] = now.isoformat(timespec="seconds")
     forget_old(seen, now)
     return lines
 
@@ -335,9 +369,9 @@ def new_cve_line(cve_id: str, name: str, title: str) -> str:
 
 
 def forget_old(seen: dict, now: datetime) -> None:
-    """Drop ids seen before the delta log's span: they cannot come back."""
+    """Drop ids reported more than a year ago."""
     for cve_id, when in list(seen.items()):
-        if parse_time(when) < now - DELTALOG_SPAN - OVERLAP:
+        if parse_time(when) < now - REMEMBER:
             del seen[cve_id]
 
 
@@ -362,9 +396,7 @@ def main() -> int:
         print(line)
 
     if not args.dry_run:
-        args.state.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps(state, indent=1, sort_keys=True) + "\n"
-        args.state.write_text(text, encoding="utf-8")
+        save_state(args.state, state)
     return 0
 
 

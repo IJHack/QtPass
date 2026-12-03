@@ -4,6 +4,8 @@
 """Tests for deps_watch: the parsers and the CVE match, without network."""
 
 import importlib.util
+import json
+import tempfile
 import unittest
 import unittest.mock
 from datetime import datetime, timezone
@@ -157,10 +159,10 @@ def fake_fetch(failing=()):
 class CheckCvesTest(unittest.TestCase):
     """check_cves end to end, with the network replaced."""
 
-    def run_check(self, state, failing=()):
+    def run_check(self, state, failing=(), hours=None):
         """check_cves at NOW with a fake fetch."""
         with unittest.mock.patch.object(deps_watch, "fetch_json", fake_fetch(failing)):
-            return deps_watch.check_cves(state, NOW)
+            return deps_watch.check_cves(state, NOW, hours)
 
     def test_reports_a_watched_cve_once(self):
         """A new watched CVE is reported, then remembered."""
@@ -168,6 +170,7 @@ class CheckCvesTest(unittest.TestCase):
         lines = self.run_check(state)
         self.assertEqual(len(lines), 1)
         self.assertTrue(lines[0].startswith("NEW cve CVE-2026-1001 [gnupg]"))
+        del state["cves_checked"]  # read the same delta again
         self.assertEqual(self.run_check(state), [])
 
     def test_a_failed_delta_log_keeps_the_window(self):
@@ -182,11 +185,38 @@ class CheckCvesTest(unittest.TestCase):
         """An unfetched record is an ERROR line now and checked next run."""
         state = {"cves": {}}
         lines = self.run_check(state, failing={"CVE-2026-1001"})
-        self.assertEqual(lines, ["ERROR cve CVE-2026-1001: timeout"])
-        self.assertEqual(state["cves_retry"], ["CVE-2026-1001"])
+        self.assertEqual(lines, ["ERROR cve CVE-2026-1001: OSError: timeout"])
+        self.assertEqual(state["cves_retry"], {"CVE-2026-1001": 1})
         lines = self.run_check(state)
         self.assertEqual(len(lines), 1)
-        self.assertEqual(state["cves_retry"], [])
+        self.assertEqual(state["cves_retry"], {})
+
+    def test_a_record_that_keeps_failing_is_given_up(self):
+        """After MAX_TRIES failed fetches the id leaves the retry list."""
+        state = {"cves": {}}
+        for _ in range(deps_watch.MAX_TRIES - 1):
+            self.run_check(state, failing={"CVE-2026-1001"})
+        lines = self.run_check(state, failing={"CVE-2026-1001"})
+        self.assertTrue(lines[0].endswith("given up"))
+        self.assertEqual(state["cves_retry"], {})
+
+    def test_a_malformed_record_is_an_error_line(self):
+        """A record that cannot be read stops neither the run nor the rest."""
+        bad = {"containers": {"cna": {"affected": ["not a dict"]}}}
+        with unittest.mock.patch.dict(RECORDS, {"CVE-2026-1002": bad}):
+            lines = self.run_check({"cves": {}})
+        self.assertEqual(len(lines), 2)
+        self.assertTrue(lines[0].startswith("NEW cve CVE-2026-1001"))
+        self.assertTrue(lines[1].startswith("ERROR cve CVE-2026-1002: Attribute"))
+
+    def test_a_short_hours_window_keeps_the_checkpoint(self):
+        """--hours shorter than the gap to the last check does not move it."""
+        checked = "2026-11-28T12:00:00+00:00"
+        state = {"cves": {}, "cves_checked": checked}
+        self.run_check(state, hours=2)
+        self.assertEqual(state["cves_checked"], checked)
+        self.run_check(state, hours=24 * 6)
+        self.assertEqual(state["cves_checked"], NOW.isoformat(timespec="seconds"))
 
     def test_window_starts_at_the_last_check(self):
         """Last check minus an hour, but never past the delta log's span."""
@@ -199,12 +229,77 @@ class CheckCvesTest(unittest.TestCase):
         two_hours_ago = datetime(2026, 12, 3, 10, tzinfo=timezone.utc)
         self.assertEqual(window({}, NOW, 2), two_hours_ago)
 
-    def test_old_ids_are_forgotten(self):
-        """Ids seen before the delta log's span are dropped from the state."""
-        state = {"cves": {"CVE-2020-0001": "2026-01-01T00:00:00+00:00"}}
+    def test_reported_ids_are_kept_for_a_year(self):
+        """An id reported months ago stays; one older than a year goes."""
+        state = {
+            "cves": {
+                "CVE-2026-0001": "2026-03-01T00:00:00+00:00",
+                "CVE-2025-0001": "2025-11-01T00:00:00+00:00",
+            }
+        }
         self.run_check(state)
-        self.assertNotIn("CVE-2020-0001", state["cves"])
-        self.assertIn("CVE-2026-1001", state["cves"])
+        self.assertIn("CVE-2026-0001", state["cves"])
+        self.assertNotIn("CVE-2025-0001", state["cves"])
+
+
+class ReleasesTest(unittest.TestCase):
+    """check_releases: the baseline, then only changes."""
+
+    def run_check(self, state, down=False):
+        """check_releases with fixed sources; the GnuPG one fails when down."""
+
+        def gnupg():
+            if down:
+                raise OSError("refused")
+            return {"GnuPG 2.4": "2.4.9"}
+
+        sources = {
+            "qt_releases": lambda: {"Qt 6.12": "6.12.1"},
+            "gnupg_releases": gnupg,
+            "git_release": lambda: {"Git": "2.56.1"},
+        }
+        with unittest.mock.patch.multiple(deps_watch, **sources):
+            return deps_watch.check_releases(state)
+
+    def test_baseline_then_news(self):
+        """The first run only records; a later change is reported."""
+        state = deps_watch.load_state(Path("/nonexistent/state.json"))
+        self.assertTrue(self.run_check(state)[0].startswith("BASELINE "))
+        self.assertEqual(self.run_check(state), [])
+        state["releases"]["Git"] = "2.56.0"
+        news = self.run_check(state)
+        self.assertEqual(news, ["NEW release Git 2.56.1 (was 2.56.0)"])
+
+    def test_a_source_down_on_the_first_run_delays_the_baseline(self):
+        """No NEW lines for versions that were only missed the first time."""
+        state = deps_watch.load_state(Path("/nonexistent/state.json"))
+        self.assertEqual(self.run_check(state, down=True), ["ERROR gnupg: refused"])
+        self.assertFalse(state["baselined"])
+        lines = self.run_check(state)
+        self.assertEqual(len(lines), 1)
+        self.assertTrue(lines[0].startswith("BASELINE "))
+
+
+class StateFileTest(unittest.TestCase):
+    """Loading old layouts and saving without a torn file."""
+
+    def test_old_layout_is_brought_up_to_date(self):
+        """Lists become dated maps; a filled release map counts as baselined."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            old = {"releases": {"Git": "2.56.1"}, "cves": ["CVE-2026-1"]}
+            path.write_text(json.dumps(old), encoding="utf-8")
+            state = deps_watch.load_state(path)
+        self.assertTrue(state["baselined"])
+        self.assertEqual(list(state["cves"]), ["CVE-2026-1"])
+
+    def test_save_replaces_the_file(self):
+        """The state is written whole, and no temporary file is left."""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sub" / "state.json"
+            deps_watch.save_state(path, {"releases": {}, "cves": {}})
+            self.assertEqual(deps_watch.load_state(path)["releases"], {})
+            self.assertEqual([p.name for p in path.parent.iterdir()], ["state.json"])
 
 
 class FetchTest(unittest.TestCase):
