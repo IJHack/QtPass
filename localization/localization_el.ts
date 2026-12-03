@@ -390,7 +390,7 @@
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Το όνομα προφίλ δεν μπορεί να περιέχει / ή \</translation>
+        <translation>Το όνομα προφίλ δεν μπορεί να περιέχει / ή \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -594,7 +594,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Δεν έχει ρυθμιστεί εκτελέσιμο αρχείο για αυτή την εντολή</translation>
+        <translation>Δεν έχει ρυθμιστεί εκτελέσιμο αρχείο για αυτή την εντολή</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -604,7 +604,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">Η διεργασία %1 διακόπηκε</translation>
+        <translation>Η διεργασία %1 διακόπηκε</translation>
     </message>
 </context>
 <context>
@@ -653,7 +653,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">Το %1 είναι συμβολικός σύνδεσμος, οπότε το κλειδί δεν αποθηκεύτηκε εκεί. Επιλέξτε άλλο όνομα.</translation>
+        <translation>Το %1 είναι συμβολικός σύνδεσμος, οπότε το κλειδί δεν αποθηκεύτηκε εκεί. Επιλέξτε άλλο όνομα.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -722,28 +722,28 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Άρνηση διαγραφής μέσω συνδέσμου</translation>
+        <translation>Άρνηση διαγραφής μέσω συνδέσμου</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">Το «%1» βρίσκεται κάτω από συμβολικό σύνδεσμο, οπότε δεν ανήκει στον χώρο αποθήκευσης και δεν διαγράφηκε.</translation>
+        <translation>Το «%1» βρίσκεται κάτω από συμβολικό σύνδεσμο, οπότε δεν ανήκει στον χώρο αποθήκευσης και δεν διαγράφηκε.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Η διαγραφή απέτυχε</translation>
+        <translation>Η διαγραφή απέτυχε</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Δεν ήταν δυνατή η αφαίρεση όλων από το %1. Ό,τι μπορούσε να αφαιρεθεί αφαιρέθηκε· ελέγξτε τι έχει απομείνει μέσα.</translation>
+        <translation>Δεν ήταν δυνατή η αφαίρεση όλων από το %1. Ό,τι μπορούσε να αφαιρεθεί αφαιρέθηκε· ελέγξτε τι έχει απομείνει μέσα.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Δεν ήταν δυνατή η αφαίρεση του %1: %2</translation>
+        <translation>Δεν ήταν δυνατή η αφαίρεση του %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -765,7 +765,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Στο κλειδί υπογραφής %1 αντιστοιχούν περισσότερα από ένα κλειδιά: %2. Το gpg μπορεί να κρίνει μια υπογραφή με βάση οποιοδήποτε από αυτά, οπότε δεν γίνεται δεκτή καμία υπογεγραμμένη λίστα παραληπτών. Ένα κλειδί που περιέχει το κλειδί υπογραφής κάποιου άλλου ως δευτερεύον κλειδί φτιάχτηκε σκόπιμα έτσι: εξετάστε το και διαγράψτε το, αν δεν το περιμένατε.</translation>
+        <translation>Στο κλειδί υπογραφής %1 αντιστοιχούν περισσότερα από ένα κλειδιά: %2. Το gpg μπορεί να κρίνει μια υπογραφή με βάση οποιοδήποτε από αυτά, οπότε δεν γίνεται δεκτή καμία υπογεγραμμένη λίστα παραληπτών. Ένα κλειδί που περιέχει το κλειδί υπογραφής κάποιου άλλου ως δευτερεύον κλειδί φτιάχτηκε σκόπιμα έτσι: εξετάστε το και διαγράψτε το, αν δεν το περιμένατε.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -803,7 +803,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">οποιοσδήποτε στη λίστα: δεν μπορεί να προσδιοριστεί ποιος μπορεί να διαβάσει αυτή την καταχώριση</translation>
+        <translation>οποιοσδήποτε στη λίστα: δεν μπορεί να προσδιοριστεί ποιος μπορεί να διαβάσει αυτή την καταχώριση</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -829,7 +829,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Δεν έχει ρυθμιστεί εκτελέσιμο του Git, το git παραλείπεται</translation>
+        <translation>Δεν έχει ρυθμιστεί εκτελέσιμο του Git, το git παραλείπεται</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -840,7 +840,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Η επανακρυπτογράφηση άφησε %n καταχώριση ως είχε: θα αποκτούσε νέους αναγνώστες. Δεν γίνεται προώθηση.</numerusform>
             <numerusform>Η επανακρυπτογράφηση άφησε %n καταχωρίσεις ως είχαν: θα αποκτούσαν νέους αναγνώστες. Δεν γίνεται προώθηση.</numerusform>
         </translation>
@@ -858,12 +858,12 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Η μετακίνηση απέτυχε</translation>
+        <translation>Η μετακίνηση απέτυχε</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Δεν ήταν δυνατή η μετακίνηση του %1 στο %2.</translation>
+        <translation>Δεν ήταν δυνατή η μετακίνηση του %1 στο %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -947,7 +947,7 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">Το gpg δεν μπόρεσε να διαβάσει καθαρά αυτό το κλειδί, οπότε δεν εισήχθη τίποτα:
+        <translation>Το gpg δεν μπόρεσε να διαβάσει καθαρά αυτό το κλειδί, οπότε δεν εισήχθη τίποτα:
 %1</translation>
     </message>
     <message>
@@ -1057,22 +1057,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Μη έγκυρη εισαγωγή</translation>
+        <translation>Μη έγκυρη εισαγωγή</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Το όνομα και η κωδική φράση δεν μπορούν να περιέχουν αλλαγές γραμμής.</translation>
+        <translation>Το όνομα και η κωδική φράση δεν μπορούν να περιέχουν αλλαγές γραμμής.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Το όνομα ή η κωδική φράση περιέχει μισό χαρακτήρα, όπως ένα κατεστραμμένο εμότζι. Πληκτρολογήστε το ξανά.</translation>
+        <translation>Το όνομα ή η κωδική φράση περιέχει μισό χαρακτήρα, όπως ένα κατεστραμμένο εμότζι. Πληκτρολογήστε το ξανά.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Η κωδική φράση δεν μπορεί να αρχίζει ή να τελειώνει με κενό ή στηλοθέτη.</translation>
+        <translation>Η κωδική φράση δεν μπορεί να αρχίζει ή να τελειώνει με κενό ή στηλοθέτη.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1358,12 +1358,12 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">αποκρυπτογράφηση</translation>
+        <translation>αποκρυπτογράφηση</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">εντολή</translation>
+        <translation>εντολή</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1374,41 +1374,41 @@ Expire-Date: 0
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Διακοπή της εργασίας (%1) που εκτελείται ακόμα</translation>
+        <translation>Διακοπή της εργασίας (%1) που εκτελείται ακόμα</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Διακοπή</translation>
+        <translation>Διακοπή</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Διακοπή της εκτέλεσης gpg, git ή pass που βρίσκεται ακόμα σε εξέλιξη</translation>
+        <translation>Διακοπή της εκτέλεσης gpg, git ή pass που βρίσκεται ακόμα σε εξέλιξη</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Να διακοπεί η %1;</translation>
+        <translation>Να διακοπεί η %1;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Η %1 δεν έχει ολοκληρωθεί. Η διακοπή μπορεί να αφήσει την αλλαγή μισοτελειωμένη: κάποιες καταχωρίσεις επανακρυπτογραφημένες και άλλες όχι, ή ένα βήμα του Git κομμένο, μετά από το οποίο το Git μπορεί να αρνείται να εκτελεστεί μέχρι να αφαιρεθεί το .git/index.lock.
+        <translation>Η %1 δεν έχει ολοκληρωθεί. Η διακοπή μπορεί να αφήσει την αλλαγή μισοτελειωμένη: κάποιες καταχωρίσεις επανακρυπτογραφημένες και άλλες όχι, ή ένα βήμα του Git κομμένο, μετά από το οποίο το Git μπορεί να αρνείται να εκτελεστεί μέχρι να αφαιρεθεί το .git/index.lock.
 
 Να διακοπεί παρ&apos; όλα αυτά;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Η %1 διακόπηκε πριν ολοκληρωθεί· ο χώρος αποθήκευσης μπορεί να έχει αλλάξει εν μέρει.</translation>
+        <translation>Η %1 διακόπηκε πριν ολοκληρωθεί· ο χώρος αποθήκευσης μπορεί να έχει αλλάξει εν μέρει.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Η %1 διακόπηκε.</translation>
+        <translation>Η %1 διακόπηκε.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1542,7 +1542,7 @@ Stop it anyway?</source>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... και %n ακόμα</numerusform>
             <numerusform>... και %n ακόμα</numerusform>
         </translation>
@@ -1550,7 +1550,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Να αποκτήσουν αυτές οι καταχωρίσεις νέους αναγνώστες;</translation>
+        <translation>Να αποκτήσουν αυτές οι καταχωρίσεις νέους αναγνώστες;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1559,7 +1559,7 @@ Stop it anyway?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Η επανακρυπτογράφηση θα έκανε αυτές τις καταχωρίσεις αναγνώσιμες από κάποιον στη λίστα παραληπτών του φακέλου που δεν μπορεί να τις διαβάσει τώρα:
+        <translation>Η επανακρυπτογράφηση θα έκανε αυτές τις καταχωρίσεις αναγνώσιμες από κάποιον στη λίστα παραληπτών του φακέλου που δεν μπορεί να τις διαβάσει τώρα:
 
 %1
 
@@ -1703,12 +1703,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Ο ρυθμισμένος αρχικός κατάλογος GPG %1 δεν υπάρχει, χρησιμοποιείται η προεπιλεγμένη κλειδοθήκη</translation>
+        <translation>Ο ρυθμισμένος αρχικός κατάλογος GPG %1 δεν υπάρχει, χρησιμοποιείται η προεπιλεγμένη κλειδοθήκη</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Ο ρυθμισμένος αρχικός κατάλογος GPG %1 δεν υπάρχει, χρησιμοποιείται το GNUPGHOME %2 από το περιβάλλον</translation>
+        <translation>Ο ρυθμισμένος αρχικός κατάλογος GPG %1 δεν υπάρχει, χρησιμοποιείται το GNUPGHOME %2 από το περιβάλλον</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1738,27 +1738,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ένα κλειδί παραλήπτη αντιστοιχεί σε περισσότερα από ένα κλειδιά</translation>
+        <translation>Ένα κλειδί παραλήπτη αντιστοιχεί σε περισσότερα από ένα κλειδιά</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Δεν είναι δυνατός ο έλεγχος των κλειδιών παραληπτών</translation>
+        <translation>Δεν είναι δυνατός ο έλεγχος των κλειδιών παραληπτών</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">Το gpg δεν μπόρεσε να απαριθμήσει την κλειδοθήκη, οπότε το QtPass δεν μπορεί να διαπιστώσει αν κάθε αναγνωριστικό κλειδιού και αποτύπωμα στη λίστα παραληπτών αντιστοιχεί σε ακριβώς ένα κλειδί. Δεν κρυπτογραφήθηκε τίποτα.</translation>
+        <translation>Το gpg δεν μπόρεσε να απαριθμήσει την κλειδοθήκη, οπότε το QtPass δεν μπορεί να διαπιστώσει αν κάθε αναγνωριστικό κλειδιού και αποτύπωμα στη λίστα παραληπτών αντιστοιχεί σε ακριβώς ένα κλειδί. Δεν κρυπτογραφήθηκε τίποτα.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">Στο %1 αντιστοιχούν περισσότερα από ένα κλειδιά: %2</translation>
+        <translation>Στο %1 αντιστοιχούν περισσότερα από ένα κλειδιά: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Το gpg μπορεί να κρυπτογραφήσει για οποιοδήποτε από αυτά, οπότε δεν κρυπτογραφείται τίποτα για αυτή τη λίστα. Ένα κλειδί που περιέχει το κλειδί κάποιου άλλου ως δευτερεύον κλειδί φτιάχτηκε σκόπιμα έτσι: εξετάστε το και διαγράψτε το, αν δεν το περιμένατε.</translation>
+        <translation>Το gpg μπορεί να κρυπτογραφήσει για οποιοδήποτε από αυτά, οπότε δεν κρυπτογραφείται τίποτα για αυτή τη λίστα. Ένα κλειδί που περιέχει το κλειδί κάποιου άλλου ως δευτερεύον κλειδί φτιάχτηκε σκόπιμα έτσι: εξετάστε το και διαγράψτε το, αν δεν το περιμένατε.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1787,37 +1787,37 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">αρχίζει με σήμανση σειράς ψηφιολέξεων</translation>
+        <translation>αρχίζει με σήμανση σειράς ψηφιολέξεων</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">περιέχει ψηφιολέξη NUL</translation>
+        <translation>περιέχει ψηφιολέξη NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">έχει τέλη γραμμής των Windows (χαρακτήρα επαναφοράς κεφαλής)</translation>
+        <translation>έχει τέλη γραμμής των Windows (χαρακτήρα επαναφοράς κεφαλής)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">δεν είναι έγκυρο UTF-8</translation>
+        <translation>δεν είναι έγκυρο UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">η γραμμή %1 περιέχει κενούς χαρακτήρες εκτός από κενά και στηλοθέτες</translation>
+        <translation>η γραμμή %1 περιέχει κενούς χαρακτήρες εκτός από κενά και στηλοθέτες</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">η γραμμή %1 αρχίζει με παύλα</translation>
+        <translation>η γραμμή %1 αρχίζει με παύλα</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">η τελευταία του γραμμή δεν έχει τέλος γραμμής</translation>
+        <translation>η τελευταία του γραμμή δεν έχει τέλος γραμμής</translation>
     </message>
 </context>
 <context>
@@ -1825,7 +1825,7 @@ Continue?</source>
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... και %n ακόμα</numerusform>
             <numerusform>... και %n ακόμα</numerusform>
         </translation>
@@ -1833,7 +1833,7 @@ Continue?</source>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Να αποκτήσουν αυτές οι καταχωρίσεις νέους αναγνώστες;</translation>
+        <translation>Να αποκτήσουν αυτές οι καταχωρίσεις νέους αναγνώστες;</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1842,7 +1842,7 @@ Continue?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">Το pass επανακρυπτογραφεί κάθε καταχώριση εδώ, και αυτές θα γίνονταν αναγνώσιμες από κάποιον στη λίστα παραληπτών τους που δεν μπορεί να τις διαβάσει τώρα:
+        <translation>Το pass επανακρυπτογραφεί κάθε καταχώριση εδώ, και αυτές θα γίνονταν αναγνώσιμες από κάποιον στη λίστα παραληπτών τους που δεν μπορεί να τις διαβάσει τώρα:
 
 %1
 
@@ -1900,41 +1900,41 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Αποκρυπτογράφηση…</translation>
+        <translation>Αποκρυπτογράφηση…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Αποθήκευση σε εξέλιξη</translation>
+        <translation>Αποθήκευση σε εξέλιξη</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Η καταχώριση αποθηκεύεται ακόμα. Να κλείσει το παράθυρο παρ&apos; όλα αυτά; Αν η αποθήκευση αποτύχει στη συνέχεια, ό,τι πληκτρολογήσατε θα χαθεί.</translation>
+        <translation>Η καταχώριση αποθηκεύεται ακόμα. Να κλείσει το παράθυρο παρ&apos; όλα αυτά; Αν η αποθήκευση αποτύχει στη συνέχεια, ό,τι πληκτρολογήσατε θα χαθεί.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Να αποκτήσει αυτή η καταχώριση νέους αναγνώστες;</translation>
+        <translation>Να αποκτήσει αυτή η καταχώριση νέους αναγνώστες;</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Η αποθήκευση επανακρυπτογραφεί το %1 για τους παραλήπτες του φακέλου του, και σε αυτούς περιλαμβάνεται τώρα κάποιος που δεν μπορεί να το διαβάσει: %2.
+        <translation>Η αποθήκευση επανακρυπτογραφεί το %1 για τους παραλήπτες του φακέλου του, και σε αυτούς περιλαμβάνεται τώρα κάποιος που δεν μπορεί να το διαβάσει: %2.
 
 Αν δεν αλλάξατε το ποιος μπορεί να διαβάζει αυτόν τον φάκελο, η λίστα παραληπτών του μπορεί να άλλαξε ή να αφαιρέθηκε, ή ο φάκελος να μετονομάστηκε ή να μετακινήθηκε. Να γίνει αποθήκευση παρ&apos; όλα αυτά;</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Αποθήκευση…</translation>
+        <translation>Αποθήκευση…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Δεν αποθηκεύτηκε: %1</translation>
+        <translation>Δεν αποθηκεύτηκε: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2099,79 +2099,79 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Η έλξη Git απέτυχε: %1</translation>
+        <translation>Η έλξη Git απέτυχε: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">Το pass διαβάζει διαφορετικά τη λίστα παραληπτών αυτής της καταχώρισης. Δεν αποθηκεύτηκε τίποτα.</translation>
+        <translation>Το pass διαβάζει διαφορετικά τη λίστα παραληπτών αυτής της καταχώρισης. Δεν αποθηκεύτηκε τίποτα.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">δεν είναι κανονικό αρχείο έως 64 KiB</translation>
+        <translation>δεν είναι κανονικό αρχείο έως 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Η λίστα παραληπτών διαβάζεται διαφορετικά</translation>
+        <translation>Η λίστα παραληπτών διαβάζεται διαφορετικά</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">Το pass διαβάζει το %1 διαφορετικά από το QtPass (%2), οπότε θα μπορούσε να κρυπτογραφήσει για παραλήπτες που δεν εμφανίζει το παράθυρο «Χρήστες» ή να εκτελέσει το gpg με μια επιλογή από τη λίστα. Δεν κρυπτογραφήθηκε τίποτα. Ελέγξτε τους παραλήπτες αυτού του φακέλου στους «Χρήστες» και πατήστε «Εντάξει» για να γραφτεί ξανά η λίστα.</translation>
+        <translation>Το pass διαβάζει το %1 διαφορετικά από το QtPass (%2), οπότε θα μπορούσε να κρυπτογραφήσει για παραλήπτες που δεν εμφανίζει το παράθυρο «Χρήστες» ή να εκτελέσει το gpg με μια επιλογή από τη λίστα. Δεν κρυπτογραφήθηκε τίποτα. Ελέγξτε τους παραλήπτες αυτού του φακέλου στους «Χρήστες» και πατήστε «Εντάξει» για να γραφτεί ξανά η λίστα.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Άρνηση διαγραφής συνδέσμου</translation>
+        <translation>Άρνηση διαγραφής συνδέσμου</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">Το «%1» είναι συμβολικός σύνδεσμος, όχι φάκελος του χώρου αποθήκευσης, οπότε δεν διαγράφηκε. Αφαιρέστε τον σύνδεσμο εκτός QtPass, αν αυτό θέλατε.</translation>
+        <translation>Το «%1» είναι συμβολικός σύνδεσμος, όχι φάκελος του χώρου αποθήκευσης, οπότε δεν διαγράφηκε. Αφαιρέστε τον σύνδεσμο εκτός QtPass, αν αυτό θέλατε.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Άρνηση διαγραφής μέσω συνδέσμου</translation>
+        <translation>Άρνηση διαγραφής μέσω συνδέσμου</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">Το «%1» βρίσκεται κάτω από συμβολικό σύνδεσμο, οπότε δεν ανήκει στον χώρο αποθήκευσης και δεν διαγράφηκε.</translation>
+        <translation>Το «%1» βρίσκεται κάτω από συμβολικό σύνδεσμο, οπότε δεν ανήκει στον χώρο αποθήκευσης και δεν διαγράφηκε.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Άρνηση μετακίνησης ή αντιγραφής μέσω συνδέσμου</translation>
+        <translation>Άρνηση μετακίνησης ή αντιγραφής μέσω συνδέσμου</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Η προέλευση ή ο προορισμός βρίσκεται εκτός του χώρου αποθήκευσης ή πίσω από συμβολικό σύνδεσμο που δείχνει έξω από αυτόν, οπότε η ενέργεια δεν εκτελέστηκε.</translation>
+        <translation>Η προέλευση ή ο προορισμός βρίσκεται εκτός του χώρου αποθήκευσης ή πίσω από συμβολικό σύνδεσμο που δείχνει έξω από αυτόν, οπότε η ενέργεια δεν εκτελέστηκε.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Δεν μετακινήθηκε</translation>
+        <translation>Δεν μετακινήθηκε</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Δεν αντιγράφηκε</translation>
+        <translation>Δεν αντιγράφηκε</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">Το %1 υπάρχει ήδη και το pass θα το αντικαθιστούσε. Δεν άλλαξε τίποτα· μετονομάστε πρώτα ένα από τα δύο.</translation>
+        <translation>Το %1 υπάρχει ήδη και το pass θα το αντικαθιστούσε. Δεν άλλαξε τίποτα· μετονομάστε πρώτα ένα από τα δύο.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">Το %1 είναι συμβολικός σύνδεσμος. Η αντιγραφή του φακέλου που τον περιέχει θα αντέγραφε, σε ορισμένα συστήματα, στον χώρο αποθήκευσης αυτό στο οποίο δείχνει. Δεν αντιγράφηκε τίποτα· αφαιρέστε πρώτα τον σύνδεσμο.</translation>
+        <translation>Το %1 είναι συμβολικός σύνδεσμος. Η αντιγραφή του φακέλου που τον περιέχει θα αντέγραφε, σε ορισμένα συστήματα, στον χώρο αποθήκευσης αυτό στο οποίο δείχνει. Δεν αντιγράφηκε τίποτα· αφαιρέστε πρώτα τον σύνδεσμο.</translation>
     </message>
 </context>
 <context>
@@ -2277,12 +2277,12 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Αντιστοιχεί σε περισσότερα από ένα κλειδιά· διατηρήθηκε όπως γράφτηκε</translation>
+        <translation>Αντιστοιχεί σε περισσότερα από ένα κλειδιά· διατηρήθηκε όπως γράφτηκε</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Δεν αντιστοιχεί ακριβώς· διατηρήθηκε όπως γράφτηκε</translation>
+        <translation>Δεν αντιστοιχεί ακριβώς· διατηρήθηκε όπως γράφτηκε</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
