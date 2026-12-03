@@ -59,6 +59,8 @@ problems to <help@qtpass.org>.
   adds no new warnings.
 - **Documentation:** every class, function and member in `src/` has a
   Doxygen comment; the Documentation workflow fails on a missing one.
+  Helpers in an anonymous namespace are not checked (the `Doxyfile` does
+  not extract them), but get a comment all the same.
 - **Tests:** see step 2 of the Pull Request Process above.
 
 The project's [governance](GOVERNANCE.md) says who reviews and merges.
