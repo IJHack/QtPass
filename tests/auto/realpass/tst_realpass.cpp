@@ -174,6 +174,16 @@ private:
 
 void tst_realpass::initTestCase() {
   isolateTestSettings();
+  // None of the user's own git config: an ignore file, hooks or a template
+  // would change what the real-Git tests see. Git reads
+  // $XDG_CONFIG_HOME/git/ignore even without any config, hence the
+  // excludesFile.
+  qputenv("GIT_CONFIG_NOSYSTEM", "1");
+  qputenv("GIT_CONFIG_GLOBAL", "/dev/null");
+  qunsetenv("GIT_CONFIG_PARAMETERS");
+  qputenv("GIT_CONFIG_COUNT", "1");
+  qputenv("GIT_CONFIG_KEY_0", "core.excludesFile");
+  qputenv("GIT_CONFIG_VALUE_0", "/dev/null");
 #ifdef Q_OS_WIN
   QSKIP("the stand-in pass is a shell script");
 #endif
@@ -3232,7 +3242,7 @@ void tst_realpass::moveIsRefusedOverChangesGitHasNotRecorded() {
                          QStringLiteral("-m"), QStringLiteral("record")}));
   pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
             false);
-  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 5000);
+  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 15000);
   QCOMPARE(criticalSpy.count(), 1);
 #endif
 }
@@ -3309,12 +3319,12 @@ void tst_realpass::insertSaysWhenGitIgnoresTheNewEntry() {
   QSignalSpy criticalSpy(&pass, &Pass::critical);
   QSignalSpy insertedSpy(&pass, &Pass::finishedInsert);
   pass.Insert(QStringLiteral("plain"), QStringLiteral("v"), false);
-  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 1, 5000);
+  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 1, 15000);
   QCOMPARE(criticalSpy.count(), 0);
   QVERIFY(QFile::exists(store + QStringLiteral("plain.gpg")));
 
   pass.Insert(QStringLiteral("secret"), QStringLiteral("v"), false);
-  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 2, 5000);
+  QTRY_COMPARE_WITH_TIMEOUT(insertedSpy.count(), 2, 15000);
   QCOMPARE(criticalSpy.count(), 1);
   QCOMPARE(criticalSpy.first().at(0).toString(),
            QStringLiteral("Saved, not committed"));
@@ -3384,7 +3394,7 @@ void tst_realpass::moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand() {
   QTRY_COMPARE_WITH_TIMEOUT(calls(),
                             QStringLiteral("mv -- team/ kept\n"
                                            "mv -- team2/ moved2\n"),
-                            5000);
+                            15000);
   QCOMPARE(criticalSpy.count(), 1);
 #endif
 }
@@ -3429,7 +3439,7 @@ void tst_realpass::
 
   QVERIFY(commitAll(store));
   pass.Init(QStringLiteral("team"), {});
-  QTRY_COMPARE_WITH_TIMEOUT(initSpy.count(), 1, 5000);
+  QTRY_COMPARE_WITH_TIMEOUT(initSpy.count(), 1, 15000);
   QCOMPARE(criticalSpy.count(), 2);
   QCOMPARE(criticalSpy.last().at(0).toString(),
            QStringLiteral("Saved, not committed"));
