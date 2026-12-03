@@ -181,6 +181,12 @@ void tst_realpass::initTestCase() {
   qputenv("GIT_CONFIG_NOSYSTEM", "1");
   qputenv("GIT_CONFIG_GLOBAL", "/dev/null");
   qunsetenv("GIT_CONFIG_PARAMETERS");
+  // Nor a repository named from outside (as in a Git hook): the fixture's
+  // git commands must stay in the temporary store.
+  for (const char *name : {"GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE",
+                           "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR"}) {
+    qunsetenv(name);
+  }
   qputenv("GIT_CONFIG_COUNT", "1");
   qputenv("GIT_CONFIG_KEY_0", "core.excludesFile");
   qputenv("GIT_CONFIG_VALUE_0", "/dev/null");
