@@ -148,6 +148,8 @@ ConfigDialog::ConfigDialog(QWidget *parent)
   ui->groupBoxPass->layout()->addWidget(m_passGitWarning);
   connect(ui->storePath, &QLineEdit::textChanged, this,
           [this] { updatePassGitWarning(); });
+  connect(ui->pwgenPath, &QLineEdit::textChanged, this,
+          &ConfigDialog::updatePwgenCheckbox);
   setProfiles(QtPassSettings::getProfiles(), QtPassSettings::getProfile());
 
   ui->label->setText(ui->label->text() + VERSION);
@@ -654,7 +656,7 @@ void ConfigDialog::on_autodetectButton_clicked() {
   }
   QString pwgen = Util::findBinaryInPath("pwgen");
   if (!pwgen.isEmpty()) {
-    ui->pwgenPath->setText(pwgen);
+    setPwgenPath(pwgen);
   }
 }
 
@@ -681,8 +683,7 @@ void ConfigDialog::setGroupBoxState() {
   } else {
     // native mode: restore pwgen/charset state from existing handlers
     ui->spinBoxPasswordLength->setEnabled(true);
-    ui->checkBoxUsePwgen->setEnabled(!ui->pwgenPath->text().isEmpty());
-    on_checkBoxUsePwgen_clicked();
+    updatePwgenCheckbox();
   }
 }
 
@@ -1037,22 +1038,25 @@ void ConfigDialog::on_checkBoxUseGit_clicked() {
 void ConfigDialog::on_toolButtonPwgen_clicked() {
   QString pwgen = selectExecutable();
   if (!pwgen.isEmpty()) {
-    ui->pwgenPath->setText(pwgen);
-    ui->checkBoxUsePwgen->setEnabled(true);
-  } else {
-    ui->checkBoxUsePwgen->setEnabled(false);
-    ui->checkBoxUsePwgen->setChecked(false);
+    setPwgenPath(pwgen);
   }
 }
 
 void ConfigDialog::setPwgenPath(const QString &pwgen) {
   ui->pwgenPath->setText(pwgen);
-  if (pwgen.isEmpty()) {
+  // setText() is silent when the text did not change.
+  updatePwgenCheckbox();
+}
+
+// Every way to a pwgen path ends here: loading the settings (where the backend
+// step runs while the path is still empty), Autodetect, the file dialog and
+// typing in the field.
+void ConfigDialog::updatePwgenCheckbox() {
+  const bool hasPwgen = !ui->pwgenPath->text().isEmpty();
+  if (!hasPwgen) {
     ui->checkBoxUsePwgen->setChecked(false);
   }
-  // Also enable it: the backend step of applySettings() ran while the path
-  // was still empty and left the checkbox disabled.
-  ui->checkBoxUsePwgen->setEnabled(!pwgen.isEmpty() &&
+  ui->checkBoxUsePwgen->setEnabled(hasPwgen &&
                                    !ui->radioButtonPass->isChecked());
   on_checkBoxUsePwgen_clicked();
 }
