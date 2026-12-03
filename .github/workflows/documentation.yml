@@ -42,6 +42,7 @@ jobs:
             docs:
               - "Doxyfile"
               - "doxygen/**"
+              - ".github/workflows/documentation.yml"
 
   docs:
     name: Build, with code coverage
