@@ -784,7 +784,7 @@ Sie können die Benutzerliste nicht ändern!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ liegt unter einem symbolischen Link, ist also nicht im Passwortspeicher und wurde nicht gelöscht.</translation>
+        <translation type="unfinished">„%1“ liegt unter einem symbolischen Link, ist also nicht im Kennwortspeicher und wurde nicht gelöscht.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
@@ -1363,7 +1363,7 @@ Trotzdem anhalten?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Die %1 wurde vor dem Abschluss angehalten; der Passwortspeicher ist möglicherweise teilweise geändert.</translation>
+        <translation type="unfinished">Die %1 wurde vor dem Abschluss angehalten; der Kennwortspeicher ist möglicherweise teilweise geändert.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
@@ -2295,7 +2295,7 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde seine Empfä
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">„%1“ ist ein symbolischer Link, kein Ordner des Passwortspeichers, und wurde daher nicht gelöscht. Entfernen Sie den Link außerhalb von QtPass, wenn Sie das wollten.</translation>
+        <translation type="unfinished">„%1“ ist ein symbolischer Link, kein Ordner des Kennwortspeichers, und wurde daher nicht gelöscht. Entfernen Sie den Link außerhalb von QtPass, wenn Sie das wollten.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
@@ -2305,7 +2305,7 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde seine Empfä
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ liegt unter einem symbolischen Link, ist also nicht im Passwortspeicher und wurde nicht gelöscht.</translation>
+        <translation type="unfinished">„%1“ liegt unter einem symbolischen Link, ist also nicht im Kennwortspeicher und wurde nicht gelöscht.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -2315,7 +2315,7 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde seine Empfä
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Quelle oder Ziel liegt außerhalb des Passwortspeichers oder hinter einem symbolischen Link, der nach außerhalb zeigt, daher wurde der Vorgang nicht ausgeführt.</translation>
+        <translation type="unfinished">Quelle oder Ziel liegt außerhalb des Kennwortspeichers oder hinter einem symbolischen Link, der nach außerhalb zeigt, daher wurde der Vorgang nicht ausgeführt.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
@@ -2336,7 +2336,7 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde seine Empfä
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 ist ein symbolischer Link. Das Kopieren des Ordners, der ihn enthält, würde auf manchen Systemen das Ziel des Links in den Passwortspeicher kopieren. Es wurde nichts kopiert; entfernen Sie zuerst den Link.</translation>
+        <translation type="unfinished">%1 ist ein symbolischer Link. Das Kopieren des Ordners, der ihn enthält, würde auf manchen Systemen das Ziel des Links in den Kennwortspeicher kopieren. Es wurde nichts kopiert; entfernen Sie zuerst den Link.</translation>
     </message>
 </context>
 <context>
