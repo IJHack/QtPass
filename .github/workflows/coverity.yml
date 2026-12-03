@@ -107,12 +107,12 @@ jobs:
             tail -n 40 cov-int/build-log.txt
             exit 1
           fi
-          # A unit with a recoverable error is analysed without the function
-          # the error is in. The most frequent ones, for whoever reads this.
-          grep -m 3 -B14 'recoverable error' cov-int/build-log.txt |
-            grep -v 'EXECUTING\|COMPILING\|EXPANDED ARGS\|CWD:' | cut -c1-400 || true
-          grep -h '": error\|: error:\|error #' cov-int/build-log.txt |
-            sed -E 's/^.*(error[ :#])/\1/' | cut -c1-200 | sort | uniq -c |
+          # What Coverity's own compiler front end did not accept, most
+          # frequent first. Expected with GCC 14: one per unit for the
+          # __bfloat16_t typedef in libstdc++'s c++config.h, which costs
+          # nothing. An entry in src/ or main/ costs the function it is in.
+          grep -A1 -E '^"[^"]+", line [0-9]+: (error|warning)' cov-int/build-log.txt |
+            grep -v '^--$' | paste - - | tr -s ' \t' ' ' | sort | uniq -c |
             sort -rn | head -n 15 || true
 
       - name: Upload to Coverity Scan
