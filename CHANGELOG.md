@@ -1065,6 +1065,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- "Use pwgen" in Settings can be switched off again. With a pwgen program
+  set, the checkbox opened ticked but greyed out, so the character set of
+  QtPass's own generator stayed out of reach until you switched the backend
+  to pass and back.
 - An action picked from a store tree menu now runs on the entry the menu was
   opened on. On macOS the tree passed the selection on to the next row when a
   folder was removed meanwhile (a pull, or another program), and the menu

@@ -169,6 +169,7 @@ private Q_SLOTS:
   void useQrencodeTogglesCheckbox();
   void setPwgenPathSetsLineEdit();
   void setPwgenPathEmptyDisablesPwgenCheckbox();
+  void setPwgenPathEnablesPwgenCheckboxInNativeMode();
   void setAndGetPasswordConfigurationRoundTrip();
   void customCharsetRoundTrip();
   void customCharsetPreservedWhenBuiltinSelected();
@@ -544,6 +545,38 @@ void tst_configdialog::setPwgenPathEmptyDisablesPwgenCheckbox() {
   dialog.setPwgenPath(QString());
   QVERIFY2(!cb->isChecked(), "setPwgenPath('') must uncheck checkBoxUsePwgen");
   QVERIFY2(!cb->isEnabled(), "setPwgenPath('') must disable checkBoxUsePwgen");
+}
+
+/**
+ * @brief A pwgen path makes "Use pwgen" a choice again. The dialog loads its
+ *        settings in the order backend, pwgen path, pwgen flag; the backend
+ *        step disables the checkbox while the path is still empty, so the
+ *        path step has to enable it. With the pass backend it stays disabled.
+ */
+void tst_configdialog::setPwgenPathEnablesPwgenCheckboxInNativeMode() {
+  ConfigDialog dialog(nullptr);
+  auto *cb = dialog.findChild<QCheckBox *>(QStringLiteral("checkBoxUsePwgen"));
+  auto *native =
+      dialog.findChild<QRadioButton *>(QStringLiteral("radioButtonNative"));
+  auto *pass =
+      dialog.findChild<QRadioButton *>(QStringLiteral("radioButtonPass"));
+  QVERIFY2(cb != nullptr, "checkBoxUsePwgen widget must exist");
+  QVERIFY2(native != nullptr, "radioButtonNative widget must exist");
+  QVERIFY2(pass != nullptr, "radioButtonPass widget must exist");
+
+  native->click();
+  dialog.setPwgenPath(QStringLiteral("/usr/bin/pwgen"));
+  dialog.usePwgen(true);
+  QVERIFY2(cb->isChecked(), "usePwgen(true) with a path must check the box");
+  QVERIFY2(cb->isEnabled(),
+           "with a pwgen path the checkbox must be enabled, or pwgen cannot "
+           "be switched off");
+
+  pass->click();
+  dialog.setPwgenPath(QStringLiteral("/usr/bin/pwgen"));
+  QVERIFY2(!cb->isEnabled(),
+           "the pass backend generates passwords itself, so the checkbox "
+           "stays disabled");
 }
 
 void tst_configdialog::setAndGetPasswordConfigurationRoundTrip() {

@@ -1049,8 +1049,11 @@ void ConfigDialog::setPwgenPath(const QString &pwgen) {
   ui->pwgenPath->setText(pwgen);
   if (pwgen.isEmpty()) {
     ui->checkBoxUsePwgen->setChecked(false);
-    ui->checkBoxUsePwgen->setEnabled(false);
   }
+  // Also enable it: the backend step of applySettings() ran while the path
+  // was still empty and left the checkbox disabled.
+  ui->checkBoxUsePwgen->setEnabled(!pwgen.isEmpty() &&
+                                   !ui->radioButtonPass->isChecked());
   on_checkBoxUsePwgen_clicked();
 }
 
