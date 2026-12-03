@@ -893,7 +893,7 @@ auto ImitatePass::previousListOf(const QString &path, const QString &gpgIdFile)
                              m_settings.passStore),
           &before, nullptr) &&
       !before.isEmpty()) {
-    return PreviousList{gpgIdFile, before};
+    return PreviousList{gpgIdFile, std::move(before)};
   }
   return std::nullopt;
 }
@@ -1094,7 +1094,7 @@ auto ImitatePass::verifyGpgIdForDir(const QString &file,
   }
   recipients.sort();
   verified.insert(gpgIdPath, recipients);
-  gpgId = recipients;
+  gpgId = std::move(recipients);
   return true;
 }
 

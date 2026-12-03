@@ -345,7 +345,7 @@ auto Executor::translatePathForWsl(const QString &path, const QString &exe)
   // Only the line end wslpath prints: white space at the end of the path is
   // the name's own ("team " beside "team", a folder named " "), and trimmed
   // it made git remove or move the neighbour, or the whole store.
-  QString translated = wslPath;
+  QString translated = std::move(wslPath);
   if (translated.endsWith(QLatin1Char('\n'))) {
     translated.chop(1);
   }

@@ -443,7 +443,7 @@ auto UsersDialog::setAsideHeldTwice(QStringList *recipients) -> bool {
     if (rest.isEmpty()) {
       return false;
     }
-    *recipients = rest;
+    *recipients = std::move(rest);
   }
   return true;
 }
@@ -477,7 +477,7 @@ auto UsersDialog::probeEachLine(QStringList *recipients) -> bool {
   if (unsure.isEmpty()) {
     return false;
   }
-  *recipients = unsure;
+  *recipients = std::move(unsure);
   return true;
 }
 
@@ -696,7 +696,7 @@ void UsersDialog::populateList(const QString &filter) {
         QRegularExpression::CaseInsensitiveOption);
     if (re.isValid()) {
       m_cachedNameFilter = re;
-      m_cachedPatternString = patternString;
+      m_cachedPatternString = std::move(patternString);
     }
   }
   const QRegularExpression &nameFilter = m_cachedNameFilter;

@@ -28,6 +28,7 @@
 #include <cstring>
 #include <memory>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #ifdef Q_OS_WIN
@@ -357,7 +358,7 @@ auto Util::repositoryPassClimbsTo(const QString &store) -> QString {
   for (QString dir = start;;) {
     switch (repositoryAt(dir)) {
     case Found::Repository:
-      return dir == start ? QString() : dir;
+      return dir == start ? QString() : std::move(dir);
     case Found::Refused:
       return {};
     case Found::Nothing:

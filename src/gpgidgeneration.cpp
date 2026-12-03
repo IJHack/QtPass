@@ -448,8 +448,9 @@ auto relativeFolder(const QString &path, const QString &root)
   if (folder == store) {
     return QStringLiteral(".");
   }
-  const QString prefix =
-      store.endsWith(QLatin1Char('/')) ? store : store + QLatin1Char('/');
+  const QString prefix = store.endsWith(QLatin1Char('/'))
+                             ? std::move(store)
+                             : store + QLatin1Char('/');
   if (!folder.startsWith(prefix)) {
     return std::nullopt;
   }

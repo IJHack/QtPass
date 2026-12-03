@@ -374,8 +374,9 @@ auto FileContent::parse(const QString &fileContent,
   // from there and PasswordDialog::getPassword() drops empty fields, so
   // stripping it here would delete the secret on the next save. Suppression
   // happens in getRemainingDataForDisplay() and PasswordDisplayPanel.
-  return {password,   namedValues,    remaining.data, remaining.forDisplay(),
-          otp.pick(), remaining.lines};
+  return {password,       std::move(namedValues),
+          remaining.data, remaining.forDisplay(),
+          otp.pick(),     remaining.lines};
 }
 
 auto FileContent::isOtpFieldName(const QString &name) -> bool {

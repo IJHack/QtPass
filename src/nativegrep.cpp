@@ -303,9 +303,8 @@ void NativeGrep::search(const QString &pattern, bool caseInsensitive,
         Qt::QueuedConnection);
     return;
   }
-  QPointer<NativeGrep> self(this);
-
-  auto emitResults = [self, seq](QList<QPair<QString, QStringList>> results) {
+  auto emitResults = [self = QPointer<NativeGrep>(this),
+                      seq](QList<QPair<QString, QStringList>> results) {
     if (!self)
       return;
     QMetaObject::invokeMethod(
@@ -324,7 +323,7 @@ void NativeGrep::search(const QString &pattern, bool caseInsensitive,
         scanStore(env, gpgExe, storeDir, rx, cancelFlag.get()));
   });
 
-  m_workers.append({thread, cancelFlag});
+  m_workers.append({thread, std::move(cancelFlag)});
   connect(thread, &QThread::finished, thread, &QObject::deleteLater);
   connect(thread, &QThread::finished, this, [this, thread]() {
     m_workers.removeIf(

@@ -411,7 +411,7 @@ auto Pass::resolveGpgconfCommand(const QString &gpgPath)
 
   QString gpgconfPath = findGpgconfInGpgDir(first);
   if (!gpgconfPath.isEmpty()) {
-    return {gpgconfPath, {}};
+    return {std::move(gpgconfPath), {}};
   }
 
   return {"gpgconf", {}};
