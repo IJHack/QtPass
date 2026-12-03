@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 13:29:32</td>
+            <td class="headerValue">2026-12-03 16:15:43</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span>              :  * This is used as a fallback when RealPass cannot be initialized.</span>
 <span id="L40"><span class="lineNum">      40</span>              :  */</span>
 <span id="L41"><span class="lineNum">      41</span>              : class ImitatePass : public Pass {</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         755 :   Q_OBJECT</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         926 :   Q_OBJECT</span></span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              :   friend class tst_util;</span>
 <span id="L45"><span class="lineNum">      45</span>              :   friend class tst_imitatepass;</span>
@@ -450,12 +450,12 @@
 <span id="L377"><span class="lineNum">     377</span>              :      */</span>
 <span id="L378"><span class="lineNum">     378</span>              :     TransactionHelper(SimpleTransaction *trans, PROCESS result)</span>
 <span id="L379"><span class="lineNum">     379</span>              :         : m_transaction(trans), m_result(result) {</span>
-<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         122 :       m_transaction-&gt;transactionStart();</span></span>
-<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         122 :     }</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">         127 :       m_transaction-&gt;transactionStart();</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">         127 :     }</span></span>
 <span id="L382"><span class="lineNum">     382</span>              :     /**</span>
 <span id="L383"><span class="lineNum">     383</span>              :      * @brief End transaction on destruction.</span>
 <span id="L384"><span class="lineNum">     384</span>              :      */</span>
-<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         122 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         127 :     ~TransactionHelper() { m_transaction-&gt;transactionEnd(m_result); }</span></span>
 <span id="L386"><span class="lineNum">     386</span>              :   };</span>
 <span id="L387"><span class="lineNum">     387</span>              : </span>
 <span id="L388"><span class="lineNum">     388</span>              : protected:</span>
@@ -1101,7 +1101,7 @@
 <span id="L1028"><span class="lineNum">    1028</span>              :   /**</span>
 <span id="L1029"><span class="lineNum">    1029</span>              :    * @brief A `.gpg-id` Init() wrote but could not commit.</span>
 <span id="L1030"><span class="lineNum">    1030</span>              :    */</span>
-<span id="L1031"><span class="lineNum">    1031</span> <span class="tlaGNC">           6 :   struct UncommittedGpgId {</span></span>
+<span id="L1031"><span class="lineNum">    1031</span> <span class="tlaGNC">           8 :   struct UncommittedGpgId {</span></span>
 <span id="L1032"><span class="lineNum">    1032</span>              :     QString folder;   ///&lt; The folder whose recipients changed.</span>
 <span id="L1033"><span class="lineNum">    1033</span>              :     QString gitError; ///&lt; What Git said when the commit failed.</span>
 <span id="L1034"><span class="lineNum">    1034</span>              :   };</span>
@@ -1115,7 +1115,7 @@
 <span id="L1042"><span class="lineNum">    1042</span>              :    * @brief The `.gpg-id` Init() wrote for the run it starts: the recipients</span>
 <span id="L1043"><span class="lineNum">    1043</span>              :    * the user ticked, as written.</span>
 <span id="L1044"><span class="lineNum">    1044</span>              :    */</span>
-<span id="L1045"><span class="lineNum">    1045</span> <span class="tlaGNC">          36 :   struct WrittenGpgId {</span></span>
+<span id="L1045"><span class="lineNum">    1045</span> <span class="tlaGNC">          40 :   struct WrittenGpgId {</span></span>
 <span id="L1046"><span class="lineNum">    1046</span>              :     QString file;     ///&lt; The list's path.</span>
 <span id="L1047"><span class="lineNum">    1047</span>              :     QByteArray bytes; ///&lt; What Init() wrote there.</span>
 <span id="L1048"><span class="lineNum">    1048</span>              :   };</span>
@@ -1132,7 +1132,7 @@
 <span id="L1059"><span class="lineNum">    1059</span>              :    * left alone). An entry is not compared with it: the worker asks before</span>
 <span id="L1060"><span class="lineNum">    1060</span>              :    * an entry gains anyone on the new list other than those added.</span>
 <span id="L1061"><span class="lineNum">    1061</span>              :    */</span>
-<span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">          21 :   struct PreviousList {</span></span>
+<span id="L1062"><span class="lineNum">    1062</span> <span class="tlaGNC">          26 :   struct PreviousList {</span></span>
 <span id="L1063"><span class="lineNum">    1063</span>              :     QString gpgIdFile;      ///&lt; The list Init() wrote, which now applies.</span>
 <span id="L1064"><span class="lineNum">    1064</span>              :     QStringList recipients; ///&lt; The lines that applied there before.</span>
 <span id="L1065"><span class="lineNum">    1065</span>              :   };</span>
@@ -1192,7 +1192,7 @@
 <span id="L1119"><span class="lineNum">    1119</span>              :   /// runs.</span>
 <span id="L1120"><span class="lineNum">    1120</span>              :   QStringList m_reencryptTrusted;</span>
 <span id="L1121"><span class="lineNum">    1121</span>              :   /// What the user was shown for an entry: its bytes and its folder's keys.</span>
-<span id="L1122"><span class="lineNum">    1122</span> <span class="tlaGNC">          12 :   struct Agreed {</span></span>
+<span id="L1122"><span class="lineNum">    1122</span> <span class="tlaGNC">          14 :   struct Agreed {</span></span>
 <span id="L1123"><span class="lineNum">    1123</span>              :     QByteArray hash;       ///&lt; SHA-256 of the entry's bytes.</span>
 <span id="L1124"><span class="lineNum">    1124</span>              :     QSet&lt;QString&gt; readers; ///&lt; The primary keys its list encrypted to.</span>
 <span id="L1125"><span class="lineNum">    1125</span>              :   };</span>
