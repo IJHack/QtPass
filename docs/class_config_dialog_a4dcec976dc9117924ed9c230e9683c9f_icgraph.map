@@ -1,24 +1,29 @@
 <map id="ConfigDialog::useGit" name="ConfigDialog::useGit">
-<area shape="rect" id="Node000001" title="Enable or disable git integration." alt="" coords="784,147,939,174"/>
-<area shape="poly" id="edge13_Node000001_Node000001" title=" " alt="" coords="900,131,887,128,861,125,837,127,824,132,821,137,827,147,822,145,815,138,820,128,836,122,862,120,889,123,905,132"/>
-<area shape="rect" id="Node000002" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="261,177,462,205"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="767,156,736,158,629,153,582,153,522,158,424,179,423,174,522,153,582,148,629,148,736,153,772,156"/>
-<area shape="rect" id="Node000004" href="$class_config_dialog.html#a3afedbe68e00232d5f68382eccfe93cd" title="Show row row&#39;s profile in the form (or clear and disable it for &#45;1), with m_loadingForm set so the fi..." alt="" coords="522,65,736,93"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="810,140,735,114,681,96,682,91,737,109,815,141"/>
-<area shape="rect" id="Node000008" href="$class_config_dialog.html#a1a52ca14165a03beea9340cbce56afd0" title="Pick the git executable in a file dialog; a cancelled dialog turns Git off and disables its checkbox,..." alt="" coords="528,168,731,212"/>
-<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="771,172,731,180,731,174,766,172"/>
-<area shape="rect" id="Node000009" href="$class_config_dialog.html#a920010e30f9c4ae45ab046b1b689e290" title="Show path as the git executable; an empty path disables and turns off &quot;use Git&quot;." alt="" coords="540,236,719,264"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="826,182,784,207,737,227,702,238,701,233,735,222,781,202,821,183"/>
-<area shape="rect" id="Node000003" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,125,201,153"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="272,175,176,156,176,151,276,173"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="146,111,132,106,103,104,76,106,61,111,57,116,64,124,59,125,52,116,58,107,75,101,103,99,133,101,151,109"/>
+<area shape="rect" id="Node000001" title="Enable or disable git integration." alt="" coords="1073,243,1227,270"/>
+<area shape="poly" id="edge16_Node000001_Node000001" title=" " alt="" coords="1190,227,1177,224,1150,221,1124,223,1110,228,1107,233,1113,243,1108,241,1101,234,1107,224,1123,218,1150,216,1179,218,1196,228"/>
+<area shape="rect" id="Node000002" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="261,365,462,393"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1069,274,1025,284,718,333,463,369,462,364,717,328,1024,279,1064,274"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#a3afedbe68e00232d5f68382eccfe93cd" title="Show row row&#39;s profile in the form (or clear and disable it for &#45;1), with m_loadingForm set so the fi..." alt="" coords="522,96,736,124"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="1080,239,681,127,682,122,1085,237"/>
+<area shape="rect" id="Node000008" href="$class_config_dialog.html#a4739458511c0879996e30cd024e1d54c" title="Make &quot;use Git&quot; follow the git path field: enabled with a path, turned off and disabled without one...." alt="" coords="784,243,1025,270"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="1055,257,1025,259,1025,254,1060,256"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,151,201,178"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="254,358,247,356,221,337,197,314,157,264,127,216,110,181,111,176,132,213,162,261,201,310,225,333,250,352,260,359"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="146,136,132,132,103,129,76,131,61,136,57,141,64,149,59,151,52,142,58,132,75,126,103,124,133,126,151,134"/>
 <area shape="rect" id="Node000005" href="$class_config_dialog.html#a013a0a52437c29cb37ac47d73ed900a6" title="Remove the selected profile row (a message when none is); the list&#39;s currentRowChanged re&#45;points the ..." alt="" coords="252,57,471,102"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="504,80,472,82,471,77,509,79"/>
-<area shape="rect" id="Node000006" href="$class_config_dialog.html#a88d327d76d34dd8cf2c592d8add6ccd9" title="The profile list&#39;s current row changed: show that profile." alt="" coords="249,125,474,153"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="547,98,427,127,426,122,552,96"/>
-<area shape="rect" id="Node000007" href="$class_config_dialog.html#a68f58b41ba03c59341759473d95c839e" title="Fill the profile list and m_entries from profiles, dropping the empty&#45;named leftover older versions w..." alt="" coords="271,5,452,33"/>
-<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="547,62,426,36,426,31,552,61"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="231,140,202,142,200,137,236,138"/>
-<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="264,39,250,47,213,65,178,87,124,127,120,123,175,82,210,61,248,42,269,37"/>
-<area shape="poly" id="edge12_Node000009_Node000002" title=" " alt="" coords="545,232,428,208,428,203,550,232"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="504,96,472,94,471,89,509,95"/>
+<area shape="rect" id="Node000006" href="$class_config_dialog.html#a88d327d76d34dd8cf2c592d8add6ccd9" title="The profile list&#39;s current row changed: show that profile." alt="" coords="249,5,474,33"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="582,89,531,69,473,47,435,36,435,31,475,42,533,64,587,89"/>
+<area shape="rect" id="Node000007" href="$class_config_dialog.html#a68f58b41ba03c59341759473d95c839e" title="Fill the profile list and m_entries from profiles, dropping the empty&#45;named leftover older versions w..." alt="" coords="271,125,452,153"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="504,124,453,132,451,127,509,122"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="260,40,250,47,209,71,173,100,119,152,115,148,169,96,206,67,247,42,264,37"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="253,151,202,157,200,152,258,148"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="768,243,201,178,201,173,770,239"/>
+<area shape="rect" id="Node000009" href="$class_config_dialog.html#a920010e30f9c4ae45ab046b1b689e290" title="Show path as the git executable; an empty path disables and turns off &quot;use Git&quot;." alt="" coords="540,273,719,301"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="766,272,719,280,719,275,772,271"/>
+<area shape="poly" id="edge13_Node000009_Node000002" title=" " alt="" coords="566,306,523,326,500,341,475,356,442,367,441,362,473,351,497,337,521,321,561,307"/>
+<area shape="rect" id="Node000010" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="259,228,464,272"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="522,273,465,267,464,262,527,272"/>
+<area shape="rect" id="Node000011" href="$class_config_dialog.html#a1a52ca14165a03beea9340cbce56afd0" title="Pick the git executable in a file dialog; a choice enables &quot;useGit&quot;, a cancelled dialog keeps the fie..." alt="" coords="260,297,463,342"/>
+<area shape="poly" id="edge15_Node000009_Node000011" title=" " alt="" coords="522,300,464,310,463,304,527,299"/>
 </map>

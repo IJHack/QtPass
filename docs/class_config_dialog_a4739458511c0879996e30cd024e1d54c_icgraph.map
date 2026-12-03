@@ -1,0 +1,15 @@
+<map id="ConfigDialog::updateGitCheckbox" name="ConfigDialog::updateGitCheckbox">
+<area shape="rect" id="Node000001" title="Make &quot;use Git&quot; follow the git path field: enabled with a path, turned off and disabled without one...." alt="" coords="729,59,970,86"/>
+<area shape="rect" id="Node000002" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,29,201,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="711,61,454,46,202,44,201,39,454,41,716,59"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#a920010e30f9c4ae45ab046b1b689e290" title="Show path as the git executable; an empty path disables and turns off &quot;use Git&quot;." alt="" coords="502,84,681,112"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="711,86,682,92,681,86,716,85"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="144,15,131,10,103,8,77,10,63,15,59,20,66,28,60,29,54,20,59,11,76,5,103,3,132,5,149,13"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#abad77b747ca028e7b042b995a4620211" title="Load the dialog&#39;s value widgets from an AppSettings struct." alt="" coords="251,55,452,82"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="484,85,453,83,452,78,489,85"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="249,106,454,151"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="484,112,455,118,454,113,489,111"/>
+<area shape="rect" id="Node000006" href="$class_config_dialog.html#a1a52ca14165a03beea9340cbce56afd0" title="Pick the git executable in a file dialog; a choice enables &quot;useGit&quot;, a cancelled dialog keeps the fie..." alt="" coords="250,176,453,220"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="552,119,455,166,424,178,422,172,453,161,546,120"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="233,58,202,56,200,51,238,56"/>
+</map>

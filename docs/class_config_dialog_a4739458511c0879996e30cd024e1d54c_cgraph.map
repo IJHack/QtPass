@@ -1,0 +1,8 @@
+<map id="ConfigDialog::updateGitCheckbox" name="ConfigDialog::updateGitCheckbox">
+<area shape="rect" id="Node000001" title="Make &quot;use Git&quot; follow the git path field: enabled with a path, turned off and disabled without one...." alt="" coords="5,29,246,57"/>
+<area shape="rect" id="Node000002" href="$class_config_dialog.html#a4dcec976dc9117924ed9c230e9683c9f" title="Enable or disable git integration." alt="" coords="294,29,448,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,41,281,43,275,43,246,46"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="332,28,326,20,331,11,346,5,371,3,397,5,413,14,408,14,396,10,371,8,347,10,335,15,331,20,337,30"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository..." alt="" coords="496,21,694,66"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,41,483,43,478,43,449,46"/>
+</map>

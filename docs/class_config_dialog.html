@@ -192,7 +192,8 @@ Private Slots</h2></td></tr>
 <tr class="memitem:a4ed1aadd50231d08811bb5c5b0bcc0f2" id="r_a4ed1aadd50231d08811bb5c5b0bcc0f2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4ed1aadd50231d08811bb5c5b0bcc0f2">on_radioButtonPass_clicked</a> ()</td></tr>
 <tr class="memdesc:a4ed1aadd50231d08811bb5c5b0bcc0f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">pass backend chosen: enable its group box, disable the native one.  <br /></td></tr>
 <tr class="memitem:a1a52ca14165a03beea9340cbce56afd0" id="r_a1a52ca14165a03beea9340cbce56afd0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a52ca14165a03beea9340cbce56afd0">on_toolButtonGit_clicked</a> ()</td></tr>
-<tr class="memdesc:a1a52ca14165a03beea9340cbce56afd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick the git executable in a file dialog; a cancelled dialog turns Git off and disables its checkbox, as a missing git does.  <br /></td></tr>
+<tr class="memdesc:a1a52ca14165a03beea9340cbce56afd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick the git executable in a file dialog; a choice enables "use
+Git", a cancelled dialog keeps the field and the checkbox.  <br /></td></tr>
 <tr class="memitem:ab801a2b12893d85d8eafbe681ae27021" id="r_ab801a2b12893d85d8eafbe681ae27021"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab801a2b12893d85d8eafbe681ae27021">on_toolButtonGpg_clicked</a> ()</td></tr>
 <tr class="memdesc:ab801a2b12893d85d8eafbe681ae27021"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick the gpg executable in a file dialog; cancel keeps the field.  <br /></td></tr>
 <tr class="memitem:a3c8eaa46778f3979272be6bbce64f91e" id="r_a3c8eaa46778f3979272be6bbce64f91e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3c8eaa46778f3979272be6bbce64f91e">on_pushButtonGenerateKey_clicked</a> ()</td></tr>
@@ -255,6 +256,8 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a93a014267e13ce2a518d6ff125bcb172"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable the group box of the chosen backend and, in pass mode, disable the password-generation controls pass takes care of; in native mode hand them back to <a class="el" href="#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character-set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">on_checkBoxUsePwgen_clicked()</a>.  <br /></td></tr>
 <tr class="memitem:a7a2fce74ee907c67e8cdbf05e35e22b5" id="r_a7a2fce74ee907c67e8cdbf05e35e22b5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7a2fce74ee907c67e8cdbf05e35e22b5">updatePwgenCheckbox</a> ()</td></tr>
 <tr class="memdesc:a7a2fce74ee907c67e8cdbf05e35e22b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make "use pwgen" follow the pwgen path field: enabled with a path in native mode, unticked and disabled without one, then let <a class="el" href="#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character-set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">on_checkBoxUsePwgen_clicked()</a> set the generator controls.  <br /></td></tr>
+<tr class="memitem:a4739458511c0879996e30cd024e1d54c" id="r_a4739458511c0879996e30cd024e1d54c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4739458511c0879996e30cd024e1d54c">updateGitCheckbox</a> ()</td></tr>
+<tr class="memdesc:a4739458511c0879996e30cd024e1d54c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make "use Git" follow the git path field: enabled with a path, turned off and disabled without one. A path that comes back after the field was emptied turns Git on again if it was on before.  <br /></td></tr>
 <tr class="memitem:a8ac46697f885118d2eb8773e22d28d85" id="r_a8ac46697f885118d2eb8773e22d28d85"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8ac46697f885118d2eb8773e22d28d85">selectExecutable</a> () -&gt; QString</td></tr>
 <tr class="memdesc:a8ac46697f885118d2eb8773e22d28d85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ask for an existing file in a read-only file dialog.  <br /></td></tr>
 <tr class="memitem:af46ecbc080ed3effc646a2776608bc03" id="r_af46ecbc080ed3effc646a2776608bc03"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#af46ecbc080ed3effc646a2776608bc03">selectFolder</a> () -&gt; QString</td></tr>
@@ -295,6 +298,7 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a5bcbd3edb7659a10b98fdeefdd706162"><td class="mdescLeft">&#160;</td><td class="mdescRight">Below the signing key: the profiles that share it, if any.  <br /></td></tr>
 <tr class="memitem:a88445c315f1570bfcb7a867527874dea" id="r_a88445c315f1570bfcb7a867527874dea"><td class="memItemLeft">QLabel *&#160;</td><td class="memItemRight"><a class="el" href="#a88445c315f1570bfcb7a867527874dea">m_passGitWarning</a> = nullptr</td></tr>
 <tr class="memdesc:a88445c315f1570bfcb7a867527874dea"><td class="mdescLeft">&#160;</td><td class="mdescRight">In the pass box: the stores pass would commit outside of, if any.  <br /></td></tr>
+<tr class="memitem:a3af85a9abd54df4ce8e6abc60c7c1bbc" id="r_a3af85a9abd54df4ce8e6abc60c7c1bbc"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3af85a9abd54df4ce8e6abc60c7c1bbc">m_gitOnBeforeEmptyPath</a> = false</td></tr>
 <tr class="memitem:a4ccba57212e79149d0f1726084f46fb5" id="r_a4ccba57212e79149d0f1726084f46fb5"><td class="memItemLeft">QHash&lt; QString, QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4ccba57212e79149d0f1726084f46fb5">m_primaryOf</a></td></tr>
 <tr class="memitem:a93c7c680886d37da60613c14c9a0b236" id="r_a93c7c680886d37da60613c14c9a0b236"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a93c7c680886d37da60613c14c9a0b236">m_recheckSigners</a> = false</td></tr>
 <tr class="memitem:a02ee4fd4b269da59846fb38b8efda5ee" id="r_a02ee4fd4b269da59846fb38b8efda5ee"><td class="memItemLeft">std::optional&lt; <a class="el" href="struct_app_settings.html">AppSettings</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a02ee4fd4b269da59846fb38b8efda5ee">m_gpgSettings</a></td></tr>
@@ -392,7 +396,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00185">185</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00187">187</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary">
 </div>
@@ -439,7 +443,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00477">477</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00494">494</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary">
 </div>
@@ -485,7 +489,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00966">966</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00978">978</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 
 </div>
 </div>
@@ -515,7 +519,7 @@ Private Attributes</h2></td></tr>
 <p>The entry the form is editing. </p>
 <dl class="section return"><dt>Returns</dt><dd>A pointer into m_entries, or nullptr when no row is current. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00811">811</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00823">823</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -557,7 +561,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the folder exists now. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00853">853</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00865">865</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
@@ -604,7 +608,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00598">598</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00615">615</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-10-summary" class="dynsummary">
 </div>
@@ -638,7 +642,7 @@ Private Attributes</h2></td></tr>
 <p>Read the current password configuration from the dialog controls. </p>
 <dl class="section return"><dt>Returns</dt><dd>Current <a class="el" href="struct_password_configuration.html" title="Holds the password generator settings: which character set is selected, the alphabet of every set,...">PasswordConfiguration</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01101">1101</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01118">1118</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -666,7 +670,7 @@ Private Attributes</h2></td></tr>
 <p>Return all configured profiles. </p>
 <dl class="section return"><dt>Returns</dt><dd>Hash of profile name to key-value settings map. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00845">845</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00857">857</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-13" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-13-summary" class="dynsummary">
 </div>
@@ -718,7 +722,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00872">872</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00884">884</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-14" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-14-summary" class="dynsummary">
 </div>
@@ -765,7 +769,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00913">913</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00925">925</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-16" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-16-summary" class="dynsummary">
 </div>
@@ -813,7 +817,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when every token is a fingerprint. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00346">346</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00363">363</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>
@@ -855,7 +859,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when QR codes can be shown. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00972">972</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00984">984</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-19" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-19-summary" class="dynsummary">
 </div>
@@ -902,7 +906,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00820">820</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00832">832</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-21" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-21-summary" class="dynsummary">
 </div>
@@ -943,7 +947,7 @@ Private Attributes</h2></td></tr>
 
 <p>On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles, let the active profile follow a rename, and create and initialise the stores of profiles added in this session. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00627">627</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00644">644</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-23" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-23-summary" class="dynsummary">
 </div>
@@ -984,7 +988,7 @@ Private Attributes</h2></td></tr>
 
 <p>Append a "New profile" row pointing at the global store path, select it and put the cursor in the name field. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00930">930</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00942">942</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
 </div>
@@ -1019,12 +1023,12 @@ Private Attributes</h2></td></tr>
 
 <p>Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing is found, and choose the pass backend when pass was found. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00640">640</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00657">657</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-26" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-26-summary" class="dynsummary">
 </div>
 <div id="dynsection-26-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a6e92d229bd1e70a1f4e7e8976a469a6a_cgraph.svg" width="100%" height="599"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a6e92d229bd1e70a1f4e7e8976a469a6a_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1054,7 +1058,7 @@ Private Attributes</h2></td></tr>
 
 <p>Re-apply the clipboard gating for the current clipboard mode. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00785">785</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00797">797</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-27" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-27-summary" class="dynsummary">
 </div>
@@ -1095,7 +1099,7 @@ Private Attributes</h2></td></tr>
 
 <p>Enable the Git-dependent boxes (add .gpg-id, auto pull/push, and in native mode the parent-repository switch) with "use Git". </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01028">1028</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01045">1045</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-29" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-29-summary" class="dynsummary">
 </div>
@@ -1130,7 +1134,7 @@ Private Attributes</h2></td></tr>
 
 <p>Enable pwgen's flags or the character-set controls, whichever the "use pwgen" box selects; nothing in pass mode, where pass generates. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01064">1064</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01081">1081</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-30" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-30-summary" class="dynsummary">
 </div>
@@ -1171,7 +1175,7 @@ Private Attributes</h2></td></tr>
 
 <p>Hide-on-close and start-minimised are only offered with a tray icon. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01005">1005</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01017">1017</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 
 </div>
 </div>
@@ -1206,7 +1210,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00752">752</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00764">764</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
@@ -1247,7 +1251,7 @@ Private Attributes</h2></td></tr>
 
 <p>Remove the selected profile row (a message when none is); the list's currentRowChanged re-points the form at a neighbour. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00950">950</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00962">962</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-34" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-34-summary" class="dynsummary">
 </div>
@@ -1288,7 +1292,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01117">1117</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01134">1134</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-35-summary" class="dynsummary">
 </div>
@@ -1323,7 +1327,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pick the selected profile's store folder and store it in its entry. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00942">942</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00954">954</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-36" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-36-summary" class="dynsummary">
 </div>
@@ -1358,7 +1362,7 @@ Private Attributes</h2></td></tr>
 
 <p>Open <a class="el" href="class_keygen_dialog.html" title="Handles GPG keypair generation.">KeygenDialog</a> for the gpg shown in the dialog. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00732">732</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00744">744</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-37" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-37-summary" class="dynsummary">
 </div>
@@ -1393,7 +1397,7 @@ Private Attributes</h2></td></tr>
 
 <p>Native (gpg/git) backend chosen: enable its group box, disable pass's. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00663">663</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00680">680</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-38" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-38-summary" class="dynsummary">
 </div>
@@ -1428,7 +1432,7 @@ Private Attributes</h2></td></tr>
 
 <p>pass backend chosen: enable its group box, disable the native one. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00665">665</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00682">682</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-39" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-39-summary" class="dynsummary">
 </div>
@@ -1461,14 +1465,15 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Pick the git executable in a file dialog; a cancelled dialog turns Git off and disables its checkbox, as a missing git does. </p>
+<p>Pick the git executable in a file dialog; a choice enables "use
+Git", a cancelled dialog keeps the field and the checkbox. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00713">713</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00730">730</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
 <div id="dynsection-40-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a1a52ca14165a03beea9340cbce56afd0_cgraph.svg" width="100%" height="392"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a1a52ca14165a03beea9340cbce56afd0_cgraph.svg" width="100%" height="374"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1498,7 +1503,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pick the gpg executable in a file dialog; cancel keeps the field. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00725">725</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00737">737</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-41" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-41-summary" class="dynsummary">
 </div>
@@ -1533,7 +1538,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pick the pass executable in a file dialog; cancel keeps the field. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00737">737</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00749">749</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -1568,7 +1573,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pick the pwgen executable; a choice enables "use pwgen", a cancelled dialog keeps the field and the checkbox. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01038">1038</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01055">1055</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-43" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-43-summary" class="dynsummary">
 </div>
@@ -1603,7 +1608,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pick the password store folder for the pass backend's store path. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00744">744</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00756">756</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
@@ -1638,7 +1643,7 @@ Private Attributes</h2></td></tr>
 
 <p>One of the profile's Git boxes was clicked: all three flags become the profile's own (no longer following the globals), and push and pull are enabled only with Git. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01162">1162</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01179">1179</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-45" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-45-summary" class="dynsummary">
 </div>
@@ -1685,7 +1690,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01129">1129</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01146">1146</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-47-summary" class="dynsummary">
 </div>
@@ -1732,7 +1737,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01142">1142</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01159">1159</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-49-summary" class="dynsummary">
 </div>
@@ -1779,7 +1784,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01127">1127</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01144">1144</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-51" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-51-summary" class="dynsummary">
 </div>
@@ -1826,7 +1831,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01152">1152</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01169">1169</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-53" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-53-summary" class="dynsummary">
 </div>
@@ -1879,7 +1884,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The complaints, empty where a field is fine. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00364">364</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00381">381</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-55" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-55-summary" class="dynsummary">
 </div>
@@ -1921,7 +1926,7 @@ Private Attributes</h2></td></tr>
 <p>Build an <a class="el" href="struct_app_settings.html" title="Plain value-object holding all flat QtPass configuration.">AppSettings</a> struct from the dialog's widgets. </p>
 <p>Starts from the currently persisted settings and overwrites only the fields this dialog owns, so unrelated keys (window geometry, profiles, etc.) are preserved on save. </p><dl class="section return"><dt>Returns</dt><dd>Settings reflecting the dialog state. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00248">248</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00250">250</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-57" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-57-summary" class="dynsummary">
 </div>
@@ -1963,7 +1968,7 @@ Private Attributes</h2></td></tr>
 <p>Ask for an existing file in a read-only file dialog. </p>
 <dl class="section return"><dt>Returns</dt><dd>The chosen file, empty when cancelled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00690">690</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00707">707</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-59" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-59-summary" class="dynsummary">
 </div>
@@ -1999,7 +2004,7 @@ Private Attributes</h2></td></tr>
 <p>Ask for a directory in a directories-only file dialog. </p>
 <dl class="section return"><dt>Returns</dt><dd>The chosen folder, empty when cancelled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00701">701</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00718">718</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-60" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-60-summary" class="dynsummary">
 </div>
@@ -2040,18 +2045,18 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00332">332</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00334">334</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-61" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-61-summary" class="dynsummary">
 </div>
 <div id="dynsection-61-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a920010e30f9c4ae45ab046b1b689e290_cgraph.svg" width="639" height="71"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a920010e30f9c4ae45ab046b1b689e290_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-62" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-62-summary" class="dynsummary">
 </div>
 <div id="dynsection-62-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a920010e30f9c4ae45ab046b1b689e290_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a920010e30f9c4ae45ab046b1b689e290_icgraph.svg" width="100%" height="450"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -2081,7 +2086,7 @@ Private Attributes</h2></td></tr>
 
 <p>Enable the group box of the chosen backend and, in pass mode, disable the password-generation controls pass takes care of; in native mode hand them back to <a class="el" href="#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character-set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">on_checkBoxUsePwgen_clicked()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00667">667</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00684">684</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-63" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-63-summary" class="dynsummary">
 </div>
@@ -2120,7 +2125,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01088">1088</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01105">1105</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-65" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-65-summary" class="dynsummary">
 </div>
@@ -2166,7 +2171,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00789">789</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00801">801</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-66" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-66-summary" class="dynsummary">
 </div>
@@ -2205,7 +2210,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01045">1045</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01062">1062</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-68" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-68-summary" class="dynsummary">
 </div>
@@ -2258,7 +2263,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Their names, sorted; empty when none or no key is set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00498">498</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00515">515</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-70" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-70-summary" class="dynsummary">
 </div>
@@ -2304,7 +2309,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00389">389</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00406">406</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-71" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-71-summary" class="dynsummary">
 </div>
@@ -2357,7 +2362,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Upper-case fingerprints and key IDs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00431">431</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00448">448</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-73" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-73-summary" class="dynsummary">
 </div>
@@ -2399,7 +2404,7 @@ Private Attributes</h2></td></tr>
 <p>Resolve every profile's store and fingerprints once. </p>
 <dl class="section return"><dt>Returns</dt><dd>One entry per row of m_entries. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00407">407</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00424">424</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
 <div id="dynsection-75" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-75-summary" class="dynsummary">
 </div>
@@ -2411,6 +2416,47 @@ Private Attributes</h2></td></tr>
 </div>
 <div id="dynsection-76-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a8a0804534596a8293402575b60bf1fcf_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4739458511c0879996e30cd024e1d54c" name="a4739458511c0879996e30cd024e1d54c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4739458511c0879996e30cd024e1d54c">&#9670;&#160;</a></span>updateGitCheckbox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ConfigDialog::updateGitCheckbox </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Make "use Git" follow the git path field: enabled with a path, turned off and disabled without one. A path that comes back after the field was emptied turns Git on again if it was on before. </p>
+
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00342">342</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-77" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-77-summary" class="dynsummary">
+</div>
+<div id="dynsection-77-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a4739458511c0879996e30cd024e1d54c_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-78" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-78-summary" class="dynsummary">
+</div>
+<div id="dynsection-78-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a4739458511c0879996e30cd024e1d54c_icgraph.svg" width="100%" height="469"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -2439,17 +2485,17 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Shows m_passGitWarning for the stores <a class="el" href="class_util.html#a158b1927cee3cffacaec8d583fbf72ad" title="The repository above store that pass itself would commit to, if any.">Util::repositoryPassClimbsTo()</a> names, while the pass backend is chosen. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00544">544</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-77" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-77-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00561">561</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-79" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-79-summary" class="dynsummary">
 </div>
-<div id="dynsection-77-content" class="dyncontent hidden">
+<div id="dynsection-79-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a22ec9ee25af48a65870b3ee28d594a80_cgraph.svg" width="452" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-78" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-78-summary" class="dynsummary">
+<div id="dynsection-80" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-80-summary" class="dynsummary">
 </div>
-<div id="dynsection-78-content" class="dyncontent hidden">
+<div id="dynsection-80-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a22ec9ee25af48a65870b3ee28d594a80_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2480,17 +2526,17 @@ Private Attributes</h2></td></tr>
 
 <p>Refresh the status line under the form: the profile's name and cleaned path, marked "New" while the folder does not exist, or a reminder to fill in the required fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01174">1174</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-79" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-79-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01191">1191</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-81" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-81-summary" class="dynsummary">
 </div>
-<div id="dynsection-79-content" class="dyncontent hidden">
+<div id="dynsection-81-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_adf90869f278396a2efc8a03cdc6d450d_cgraph.svg" width="450" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-80" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-80-summary" class="dynsummary">
+<div id="dynsection-82" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-82-summary" class="dynsummary">
 </div>
-<div id="dynsection-80-content" class="dyncontent hidden">
+<div id="dynsection-82-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_adf90869f278396a2efc8a03cdc6d450d_icgraph.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2521,17 +2567,17 @@ Private Attributes</h2></td></tr>
 
 <p>Make "use pwgen" follow the pwgen path field: enabled with a path in native mode, unticked and disabled without one, then let <a class="el" href="#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character-set controls, whichever the &quot;use pwgen&quot; box selects; nothing in...">on_checkBoxUsePwgen_clicked()</a> set the generator controls. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01054">1054</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-81" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-81-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01071">1071</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-83" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-83-summary" class="dynsummary">
 </div>
-<div id="dynsection-81-content" class="dyncontent hidden">
+<div id="dynsection-83-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a7a2fce74ee907c67e8cdbf05e35e22b5_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-82" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-82-summary" class="dynsummary">
+<div id="dynsection-84" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-84-summary" class="dynsummary">
 </div>
-<div id="dynsection-82-content" class="dyncontent hidden">
+<div id="dynsection-84-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a7a2fce74ee907c67e8cdbf05e35e22b5_icgraph.svg" width="100%" height="524"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2561,11 +2607,11 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The secret-fields and every-field checkboxes only while passwords are hidden; the secret words and "Default" only while secret fields are hidden and every field is not. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00765">765</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-83" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-83-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00777">777</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-85" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-85-summary" class="dynsummary">
 </div>
-<div id="dynsection-83-content" class="dyncontent hidden">
+<div id="dynsection-85-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a33efa7532ff400b7790ec7d55884ee90_icgraph.svg" width="100%" height="423"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2589,23 +2635,23 @@ Private Attributes</h2></td></tr>
 <p>Enable or disable git integration. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">useGit</td><td>true to enable git. </td></tr>
+    <tr><td class="paramname">useGit</td><td>true to enable git; ignored without a git path. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01011">1011</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-84" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-84-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01023">1023</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-86" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-86-summary" class="dynsummary">
 </div>
-<div id="dynsection-84-content" class="dyncontent hidden">
+<div id="dynsection-86-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a4dcec976dc9117924ed9c230e9683c9f_cgraph.svg" width="412" height="71"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-85" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-85-summary" class="dynsummary">
+<div id="dynsection-87" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-87-summary" class="dynsummary">
 </div>
-<div id="dynsection-85-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a4dcec976dc9117924ed9c230e9683c9f_icgraph.svg" width="100%" height="502"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-87-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a4dcec976dc9117924ed9c230e9683c9f_icgraph.svg" width="100%" height="599"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -2633,17 +2679,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01020">1020</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-86" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-86-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01037">1037</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-88" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-88-summary" class="dynsummary">
 </div>
-<div id="dynsection-86-content" class="dyncontent hidden">
+<div id="dynsection-88-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a859c596a86c2ee90176c93d8c52f12a7_cgraph.svg" width="222" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-87" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-87-summary" class="dynsummary">
+<div id="dynsection-89" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-89-summary" class="dynsummary">
 </div>
-<div id="dynsection-87-content" class="dyncontent hidden">
+<div id="dynsection-89-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a859c596a86c2ee90176c93d8c52f12a7_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2672,17 +2718,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01016">1016</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-88" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-88-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01033">1033</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-90" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-90-summary" class="dynsummary">
 </div>
-<div id="dynsection-88-content" class="dyncontent hidden">
+<div id="dynsection-90-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a2a395844557989cf343503e80b075ba0_cgraph.svg" width="170" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-89" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-89-summary" class="dynsummary">
+<div id="dynsection-91" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-91-summary" class="dynsummary">
 </div>
-<div id="dynsection-89-content" class="dyncontent hidden">
+<div id="dynsection-91-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a2a395844557989cf343503e80b075ba0_icgraph.svg" width="662" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2719,17 +2765,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00340">340</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-90" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-90-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00357">357</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-92" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-92-summary" class="dynsummary">
 </div>
-<div id="dynsection-90-content" class="dyncontent hidden">
+<div id="dynsection-92-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a7f3e2d9557dc842724d7754504e9ee0a_cgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-91" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-91-summary" class="dynsummary">
+<div id="dynsection-93" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-93-summary" class="dynsummary">
 </div>
-<div id="dynsection-91-content" class="dyncontent hidden">
+<div id="dynsection-93-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a7f3e2d9557dc842724d7754504e9ee0a_icgraph.svg" width="100%" height="398"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2758,17 +2804,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01080">1080</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-92" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-92-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01097">1097</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-94" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-94-summary" class="dynsummary">
 </div>
-<div id="dynsection-92-content" class="dyncontent hidden">
+<div id="dynsection-94-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_ac3ebb263a2b69e39c81217a6d8630995_cgraph.svg" width="436" height="71"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-93" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-93-summary" class="dynsummary">
+<div id="dynsection-95" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-95-summary" class="dynsummary">
 </div>
-<div id="dynsection-93-content" class="dyncontent hidden">
+<div id="dynsection-95-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_ac3ebb263a2b69e39c81217a6d8630995_icgraph.svg" width="100%" height="560"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2797,17 +2843,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01024">1024</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-94" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-94-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01041">1041</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-96" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-96-summary" class="dynsummary">
 </div>
-<div id="dynsection-94-content" class="dyncontent hidden">
+<div id="dynsection-96-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a6dbe2089e9c89952aac994d4a359c3f9_cgraph.svg" width="208" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-95" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-95-summary" class="dynsummary">
+<div id="dynsection-97" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-97-summary" class="dynsummary">
 </div>
-<div id="dynsection-95-content" class="dyncontent hidden">
+<div id="dynsection-97-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a6dbe2089e9c89952aac994d4a359c3f9_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2836,17 +2882,17 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00780">780</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-96" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-96-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00792">792</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-98" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-98-summary" class="dynsummary">
 </div>
-<div id="dynsection-96-content" class="dyncontent hidden">
+<div id="dynsection-98-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_af93386c7b55bd8ae35fda6f096d46eb6_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-97" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-97-summary" class="dynsummary">
+<div id="dynsection-99" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-99-summary" class="dynsummary">
 </div>
-<div id="dynsection-97-content" class="dyncontent hidden">
+<div id="dynsection-99-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_af93386c7b55bd8ae35fda6f096d46eb6_icgraph.svg" width="450" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -2875,11 +2921,11 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00992">992</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-98" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-98-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l01004">1004</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-100" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-100-summary" class="dynsummary">
 </div>
-<div id="dynsection-98-content" class="dyncontent hidden">
+<div id="dynsection-100-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_aac383b23ed9b34eb52918de2b10d9567_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2910,17 +2956,17 @@ Private Attributes</h2></td></tr>
 
 <p>Check every profile (<a class="el" href="#a7357606476ffeb9a76748429901e72cc" title="What is wrong with entry&#39;s name, store path and signing keys.">problemsOf()</a>, <a class="el" href="#a1bffc0693aa2cb44f849aedcde4081be" title="The other profiles, for other stores, whose signing keys share a fingerprint with row row&#39;s.">sharingTheKey()</a>), mark the rows and the form, enable OK only when no profile has a problem, and refresh the pass Git warning. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00519">519</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-99" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-99-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00536">536</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-101" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-101-summary" class="dynsummary">
 </div>
-<div id="dynsection-99-content" class="dyncontent hidden">
+<div id="dynsection-101-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a20e465aae5c77fb6219fbe6b477fbe0d_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-100" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-100-summary" class="dynsummary">
+<div id="dynsection-102" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-102-summary" class="dynsummary">
 </div>
-<div id="dynsection-100-content" class="dyncontent hidden">
+<div id="dynsection-102-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_a20e465aae5c77fb6219fbe6b477fbe0d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2950,17 +2996,17 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Warn, without refusing, when the SSH_AUTH_SOCK override does not look like a socket; the value is saved as entered either way. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00572">572</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
-<div id="dynsection-101" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-101-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="configdialog_8cpp_source.html#l00589">589</a> of file <a class="el" href="configdialog_8cpp_source.html">configdialog.cpp</a>.</p>
+<div id="dynsection-103" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-103-summary" class="dynsummary">
 </div>
-<div id="dynsection-101-content" class="dyncontent hidden">
+<div id="dynsection-103-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_ab929ea2f2dc20e2851eee510d5feb02a_cgraph.svg" width="100%" height="368"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-102" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-102-summary" class="dynsummary">
+<div id="dynsection-104" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-104-summary" class="dynsummary">
 </div>
-<div id="dynsection-102-content" class="dyncontent hidden">
+<div id="dynsection-104-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_config_dialog_ab929ea2f2dc20e2851eee510d5feb02a_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -2989,7 +3035,7 @@ Private Attributes</h2></td></tr>
 
 <p>Row whose fields the form shows, -1 for none. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00298">298</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00301">301</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3014,7 +3060,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>User-defined custom charset, retained while a builtin set is selected so it is not lost when the line edit shows the builtin's characters instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00498">498</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00507">507</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3040,7 +3086,32 @@ Private Attributes</h2></td></tr>
 
 <p>The profiles as shown; index == row in profileList. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00296">296</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00299">299</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+
+</div>
+</div>
+<a id="a3af85a9abd54df4ce8e6abc60c7c1bbc" name="a3af85a9abd54df4ce8e6abc60c7c1bbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3af85a9abd54df4ce8e6abc60c7c1bbc">&#9670;&#160;</a></span>m_gitOnBeforeEmptyPath</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ConfigDialog::m_gitOnBeforeEmptyPath = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>"Use Git" was on when the git path field was emptied; the next path turns it on again. </p>
+
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00288">288</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3065,7 +3136,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The settings naming the GPG home those lookups run in, read on first use. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00294">294</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00297">297</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3115,7 +3186,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>True while <a class="el" href="#a3afedbe68e00232d5f68382eccfe93cd" title="Show row row&#39;s profile in the form (or clear and disable it for -1), with m_loadingForm set so the fi...">loadProfileForm()</a> sets the fields, so their edited-signals do not write back. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00301">301</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00304">304</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3216,7 +3287,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Primary fingerprint per gpg and signing-key token (empty: gpg does not know it), so each key is looked up once, not on every keystroke. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00288">288</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00291">291</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3241,7 +3312,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>An unknown key was forgotten in the background: <a class="el" href="#a20e465aae5c77fb6219fbe6b477fbe0d" title="Check every profile (problemsOf(), sharingTheKey()), mark the rows and the form, enable OK only when ...">validate()</a> again on return. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00291">291</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00294">294</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>
@@ -3293,7 +3364,7 @@ Private Attributes</h2></td></tr>
 
 <p>The widgets from configdialog.ui. </p>
 
-<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00323">323</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="configdialog_8h_source.html#l00326">326</a> of file <a class="el" href="configdialog_8h_source.html">configdialog.h</a>.</p>
 
 </div>
 </div>

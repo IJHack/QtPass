@@ -1,10 +1,14 @@
 <map id="ConfigDialog::on_toolButtonGit_clicked" name="ConfigDialog::on_toolButtonGit_clicked">
-<area shape="rect" id="Node000001" title="Pick the git executable in a file dialog; a cancelled dialog turns Git off and disables its checkbox,..." alt="" coords="5,36,209,80"/>
+<area shape="rect" id="Node000001" title="Pick the git executable in a file dialog; a choice enables &quot;useGit&quot;, a cancelled dialog keeps the fie..." alt="" coords="5,24,209,68"/>
 <area shape="rect" id="Node000002" href="$class_config_dialog.html#a8ac46697f885118d2eb8773e22d28d85" title="Ask for an existing file in a read&#45;only file dialog." alt="" coords="257,5,479,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,40,257,35,252,37,210,45"/>
-<area shape="rect" id="Node000003" href="$class_config_dialog.html#a4dcec976dc9117924ed9c230e9683c9f" title="Enable or disable git integration." alt="" coords="291,81,445,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,70,278,82,272,82,209,75"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="324,80,317,72,322,63,340,57,368,55,398,57,416,66,411,66,397,62,368,60,341,62,326,67,322,72,329,82"/>
-<area shape="rect" id="Node000004" href="$class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository..." alt="" coords="527,73,725,118"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="445,93,514,95,509,95,446,98"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,33,244,32,239,33,210,38"/>
+<area shape="rect" id="Node000003" href="$class_config_dialog.html#a920010e30f9c4ae45ab046b1b689e290" title="Show path as the git executable; an empty path disables and turns off &quot;use Git&quot;." alt="" coords="278,57,458,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,53,265,61,260,61,209,58"/>
+<area shape="rect" id="Node000004" href="$class_config_dialog.html#a4739458511c0879996e30cd024e1d54c" title="Make &quot;use Git&quot; follow the git path field: enabled with a path, turned off and disabled without one...." alt="" coords="527,57,767,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="458,69,514,71,509,71,458,74"/>
+<area shape="rect" id="Node000005" href="$class_config_dialog.html#a4dcec976dc9117924ed9c230e9683c9f" title="Enable or disable git integration." alt="" coords="815,57,970,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="768,69,802,71,797,71,768,74"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="854,56,848,48,853,39,868,33,893,31,919,33,935,42,929,42,917,38,892,36,869,38,856,43,853,48,859,58"/>
+<area shape="rect" id="Node000006" href="$class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository..." alt="" coords="1018,49,1216,94"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="970,69,1005,71,999,71,970,74"/>
 </map>

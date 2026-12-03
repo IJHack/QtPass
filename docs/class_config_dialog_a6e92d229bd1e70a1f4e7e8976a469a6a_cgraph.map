@@ -1,51 +1,59 @@
 <map id="ConfigDialog::on_autodetectButton_clicked" name="ConfigDialog::on_autodetectButton_clicked">
-<area shape="rect" id="Node000001" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="5,203,211,247"/>
-<area shape="rect" id="Node000002" href="$class_util.html#aee9122a528c60168a0c105bfbed062d5" title="Locate an executable by searching the process PATH and (on Windows) falling back to WSL." alt="" coords="281,147,440,175"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,200,290,178,286,181,200,205"/>
-<area shape="rect" id="Node000014" href="$class_config_dialog.html#a3d42b658f6b8436e9f6ca17059703c0a" title="Set the path to the pwgen executable." alt="" coords="259,211,462,239"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="211,222,246,224,241,226,212,228"/>
-<area shape="rect" id="Node000018" href="$class_config_dialog.html#a7f3e2d9557dc842724d7754504e9ee0a" title="Tick the pass or the native radio button and enable the matching group box." alt="" coords="278,287,442,315"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="185,245,299,281,295,283,184,251"/>
-<area shape="poly" id="edge13_Node000002_Node000002" title=" " alt="" coords="318,146,311,138,317,129,333,123,360,121,389,123,407,132,401,132,388,128,360,126,334,128,320,133,317,138,323,147"/>
-<area shape="rect" id="Node000003" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="512,92,704,120"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="425,144,530,123,525,125,427,149"/>
-<area shape="rect" id="Node000013" href="$class_util.html#ae448351f44d5e8f0d03eeff8ef3e54b2" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG..." alt="" coords="512,147,704,175"/>
-<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="439,158,499,160,494,162,440,164"/>
-<area shape="rect" id="Node000004" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="773,86,936,114"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="704,101,760,102,755,103,705,106"/>
-<area shape="rect" id="Node000005" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="1011,84,1201,112"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="936,97,998,98,992,99,937,102"/>
-<area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="1257,5,1435,50"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1155,81,1251,56,1256,54,1157,86"/>
-<area shape="rect" id="Node000008" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="1264,143,1429,171"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1165,110,1274,139,1269,139,1165,115"/>
-<area shape="rect" id="Node000012" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="1257,75,1435,119"/>
-<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="1201,95,1244,97,1238,98,1202,100"/>
-<area shape="rect" id="Node000007" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="1503,15,1682,59"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1436,28,1490,33,1485,33,1436,34"/>
-<area shape="rect" id="Node000009" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="1483,91,1702,119"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1415,140,1506,123,1511,122,1416,145"/>
-<area shape="rect" id="Node000010" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="1486,143,1699,171"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="1429,154,1473,157,1468,157,1430,160"/>
-<area shape="rect" id="Node000011" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="1490,195,1695,223"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="1416,169,1511,191,1506,191,1415,174"/>
-<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="1435,73,1486,63,1491,62,1436,78"/>
-<area shape="rect" id="Node000015" href="$class_config_dialog.html#a7a2fce74ee907c67e8cdbf05e35e22b5" title="Make &quot;use pwgen&quot; follow the pwgen path field: enabled with a path in native mode, unticked and disabl..." alt="" coords="754,209,955,254"/>
-<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="462,224,741,229,736,231,463,229"/>
-<area shape="rect" id="Node000016" href="$class_config_dialog.html#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character&#45;set controls, whichever the &quot;use pwgen&quot; box selects; nothing in..." alt="" coords="1007,211,1205,255"/>
-<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="955,230,994,232,988,233,955,235"/>
-<area shape="rect" id="Node000017" href="$class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995" title="Enable or disable pwgen&#45;based password generation." alt="" coords="1257,219,1435,247"/>
-<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="1205,239,1244,242,1238,242,1206,245"/>
-<area shape="poly" id="edge19_Node000017_Node000016" title=" " alt="" coords="1254,224,1221,227,1221,221,1259,224"/>
-<area shape="poly" id="edge20_Node000017_Node000017" title=" " alt="" coords="1305,218,1298,210,1304,201,1320,195,1346,193,1374,195,1391,204,1386,204,1373,200,1346,198,1321,200,1307,205,1304,210,1310,220"/>
-<area shape="poly" id="edge27_Node000018_Node000018" title=" " alt="" coords="318,286,311,278,317,269,333,263,360,261,389,263,407,272,401,272,388,268,360,266,334,268,320,273,317,278,323,287"/>
-<area shape="rect" id="Node000019" href="$class_config_dialog.html#a93a014267e13ce2a518d6ff125bcb172" title="Enable the group box of the chosen backend and, in pass mode, disable the password&#45;generation control..." alt="" coords="510,279,706,323"/>
-<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="443,298,497,301,492,301,443,304"/>
-<area shape="poly" id="edge26_Node000019_Node000015" title=" " alt="" coords="690,275,755,259,761,258,691,281"/>
-<area shape="rect" id="Node000020" href="$class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository..." alt="" coords="755,279,954,323"/>
-<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="707,298,742,301,737,301,707,304"/>
-<area shape="rect" id="Node000021" href="$class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" title=" " alt="" coords="761,348,948,393"/>
-<area shape="poly" id="edge24_Node000019_Node000021" title=" " alt="" coords="691,321,761,343,755,343,690,327"/>
-<area shape="rect" id="Node000022" href="$class_util.html#a158b1927cee3cffacaec8d583fbf72ad" title="The repository above store that pass itself would commit to, if any." alt="" coords="1003,356,1209,384"/>
-<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="948,368,990,370,984,370,948,373"/>
+<area shape="rect" id="Node000001" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="5,246,211,291"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aee9122a528c60168a0c105bfbed062d5" title="Locate an executable by searching the process PATH and (on Windows) falling back to WSL." alt="" coords="281,127,440,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,243,257,185,315,160,311,163,260,190,151,248"/>
+<area shape="rect" id="Node000014" href="$class_config_dialog.html#a920010e30f9c4ae45ab046b1b689e290" title="Show path as the git executable; an empty path disables and turns off &quot;use Git&quot;." alt="" coords="271,199,450,226"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="210,243,282,229,278,232,212,248"/>
+<area shape="rect" id="Node000018" href="$class_config_dialog.html#a3d42b658f6b8436e9f6ca17059703c0a" title="Set the path to the pwgen executable." alt="" coords="259,352,462,380"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="162,289,260,329,304,346,298,347,258,334,161,294"/>
+<area shape="rect" id="Node000022" href="$class_config_dialog.html#a7f3e2d9557dc842724d7754504e9ee0a" title="Tick the pass or the native radio button and enable the matching group box." alt="" coords="278,292,442,320"/>
+<area shape="poly" id="edge26_Node000001_Node000022" title=" " alt="" coords="211,281,265,291,260,292,212,286"/>
+<area shape="poly" id="edge13_Node000002_Node000002" title=" " alt="" coords="317,126,310,118,316,108,333,102,360,100,390,102,407,111,402,112,389,108,360,105,334,107,319,112,316,117,322,126"/>
+<area shape="rect" id="Node000003" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="534,127,726,154"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="439,138,521,140,516,141,441,143"/>
+<area shape="rect" id="Node000013" href="$class_util.html#ae448351f44d5e8f0d03eeff8ef3e54b2" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG..." alt="" coords="534,75,726,102"/>
+<area shape="poly" id="edge14_Node000002_Node000013" title=" " alt="" coords="435,123,542,105,537,107,437,129"/>
+<area shape="rect" id="Node000004" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="817,117,980,145"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="726,135,804,134,799,135,727,140"/>
+<area shape="rect" id="Node000005" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="1055,117,1245,145"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="980,129,1042,131,1036,132,981,134"/>
+<area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="1301,109,1479,154"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1245,129,1288,131,1282,131,1246,134"/>
+<area shape="rect" id="Node000008" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="1308,57,1473,85"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1207,114,1314,90,1320,89,1209,119"/>
+<area shape="rect" id="Node000012" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="1301,178,1479,223"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="1201,143,1298,173,1293,173,1200,148"/>
+<area shape="rect" id="Node000007" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="1547,169,1726,214"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1480,150,1535,166,1530,166,1480,156"/>
+<area shape="rect" id="Node000009" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="1527,57,1746,85"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1473,69,1514,71,1509,71,1474,74"/>
+<area shape="rect" id="Node000010" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="1530,109,1743,137"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="1459,83,1555,105,1550,106,1459,88"/>
+<area shape="rect" id="Node000011" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="1534,5,1739,33"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="1459,54,1555,36,1550,37,1460,59"/>
+<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="1480,194,1534,195,1529,195,1480,200"/>
+<area shape="rect" id="Node000015" href="$class_config_dialog.html#a4739458511c0879996e30cd024e1d54c" title="Make &quot;use Git&quot; follow the git path field: enabled with a path, turned off and disabled without one...." alt="" coords="510,196,750,224"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="450,209,497,211,491,212,451,214"/>
+<area shape="rect" id="Node000016" href="$class_config_dialog.html#a4dcec976dc9117924ed9c230e9683c9f" title="Enable or disable git integration." alt="" coords="821,193,976,221"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="750,206,808,208,803,208,751,211"/>
+<area shape="poly" id="edge19_Node000016_Node000016" title=" " alt="" coords="855,192,849,184,854,175,871,169,899,167,928,169,945,178,940,178,927,174,898,172,872,174,858,179,854,184,861,194"/>
+<area shape="rect" id="Node000017" href="$class_config_dialog.html#a96ca92ab55a5269a7d8615a137a877ac" title="Enable the Git&#45;dependent boxes (add .gpg&#45;id, auto pull/push, and in native mode the parent&#45;repository..." alt="" coords="1051,210,1249,255"/>
+<area shape="poly" id="edge18_Node000016_Node000017" title=" " alt="" coords="976,212,1038,221,1032,221,976,218"/>
+<area shape="rect" id="Node000019" href="$class_config_dialog.html#a7a2fce74ee907c67e8cdbf05e35e22b5" title="Make &quot;use pwgen&quot; follow the pwgen path field: enabled with a path in native mode, unticked and disabl..." alt="" coords="798,365,999,410"/>
+<area shape="poly" id="edge21_Node000018_Node000019" title=" " alt="" coords="462,367,786,382,780,383,462,373"/>
+<area shape="rect" id="Node000020" href="$class_config_dialog.html#a60f6395954c6e70c33ad3c6c42260e73" title="Enable pwgen&#39;s flags or the character&#45;set controls, whichever the &quot;use pwgen&quot; box selects; nothing in..." alt="" coords="1051,365,1249,410"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="999,385,1038,387,1032,387,999,390"/>
+<area shape="rect" id="Node000021" href="$class_config_dialog.html#ac3ebb263a2b69e39c81217a6d8630995" title="Enable or disable pwgen&#45;based password generation." alt="" coords="1301,373,1479,401"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="1250,393,1288,396,1282,396,1250,399"/>
+<area shape="poly" id="edge24_Node000021_Node000020" title=" " alt="" coords="1298,378,1265,381,1265,376,1303,378"/>
+<area shape="poly" id="edge25_Node000021_Node000021" title=" " alt="" coords="1349,372,1342,364,1348,355,1364,349,1390,347,1418,349,1435,358,1430,358,1417,354,1390,352,1365,354,1351,359,1348,364,1354,374"/>
+<area shape="poly" id="edge32_Node000022_Node000022" title=" " alt="" coords="317,291,310,283,316,273,333,267,360,265,390,268,407,277,402,277,389,273,360,271,334,273,319,277,316,283,322,292"/>
+<area shape="rect" id="Node000023" href="$class_config_dialog.html#a93a014267e13ce2a518d6ff125bcb172" title="Enable the group box of the chosen backend and, in pass mode, disable the password&#45;generation control..." alt="" coords="532,292,728,336"/>
+<area shape="poly" id="edge27_Node000022_Node000023" title=" " alt="" coords="443,306,519,310,514,311,443,311"/>
+<area shape="poly" id="edge28_Node000023_Node000017" title=" " alt="" coords="728,293,798,281,1038,247,1032,248,799,286,729,298"/>
+<area shape="poly" id="edge31_Node000023_Node000019" title=" " alt="" coords="715,334,802,360,796,360,714,339"/>
+<area shape="rect" id="Node000024" href="$class_config_dialog.html#a22ec9ee25af48a65870b3ee28d594a80" title=" " alt="" coords="805,296,992,340"/>
+<area shape="poly" id="edge29_Node000023_Node000024" title=" " alt="" coords="729,313,793,316,787,316,729,318"/>
+<area shape="rect" id="Node000025" href="$class_util.html#a158b1927cee3cffacaec8d583fbf72ad" title="The repository above store that pass itself would commit to, if any." alt="" coords="1047,304,1253,332"/>
+<area shape="poly" id="edge30_Node000024_Node000025" title=" " alt="" coords="992,315,1034,318,1028,318,992,320"/>
 </map>

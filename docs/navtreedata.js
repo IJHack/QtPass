@@ -66,14 +66,14 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"class_file_content.html#ae2d4131533e5e1eee2a5af47fdb653d4",
-"class_keygen_dialog.html#a085a87e910e15156b8cc113af5cd5d82",
-"class_pass.html#a36a6f3e2815272e10ff895edc487d388",
-"class_q_progress_indicator.html#a5ca2c2e3a6e271add0a72ab5b3609d30",
-"class_settings_constants.html#aaa144f0572561c7c4000154457963dc4",
-"class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b",
-"importkeydialog_8h_source.html",
-"struct_app_settings.html#adcdcefd0f896681f9ec31ca33cb5232b"
+"class_file_content.html#ad4c28b38d683a03cff0dd83ab23afee7",
+"class_key_wizard_page.html#af4836dab87ec18aaf72adfa7ab82ba4a",
+"class_pass.html#a30c3829a890d65d3e4ba90c12b1852e8",
+"class_q_progress_indicator.html#a47b1957d5839a55ce0ea7b25c15ec464",
+"class_settings_constants.html#aa0488c30e7780f2341e24d319fed477d",
+"class_users_dialog.html#a9a4174d9ae0e84c8742e24f1092a63b9",
+"importkeydialog_8cpp_source.html",
+"struct_app_settings.html#ac73a141ef053548af932d5d6cc56e1b9"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
