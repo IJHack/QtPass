@@ -9,10 +9,12 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/IJHack/QtPass/badge.svg)](https://coveralls.io/github/IJHack/QtPass)
 [![codecov](https://codecov.io/gh/IJHack/QtPass/branch/main/graph/badge.svg)](https://codecov.io/gh/IJHack/QtPass)
+[![Coverity Scan](https://scan.coverity.com/projects/ijhack-qtpass/badge.svg)](https://scan.coverity.com/projects/ijhack-qtpass)
 
 [![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FIJHack%2FQtPass.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FIJHack%2FQtPass)
 [![REUSE status](https://api.reuse.software/badge/github.com/IJHack/QtPass)](https://api.reuse.software/info/github.com/IJHack/QtPass)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15371/badge)](https://www.bestpractices.dev/projects/15371)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/15371/baseline)](https://www.bestpractices.dev/en/projects/15371/baseline-1)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/IJHack/QtPass/badge)](https://scorecard.dev/viewer/?uri=github.com/IJHack/QtPass)
 [![Translation status](https://hosted.weblate.org/widgets/qtpass/-/qtpass/svg-badge.svg)](https://hosted.weblate.org/engage/qtpass/?utm_source=widget)
 
