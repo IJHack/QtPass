@@ -422,7 +422,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Názov profilu nesmie obsahovať / ani \</translation>
+        <translation>Názov profilu nesmie obsahovať / ani \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -650,7 +650,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Pre tento príkaz nie je nastavený žiadny spustiteľný súbor</translation>
+        <translation>Pre tento príkaz nie je nastavený žiadny spustiteľný súbor</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -660,7 +660,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">Proces %1 bol zastavený</translation>
+        <translation>Proces %1 bol zastavený</translation>
     </message>
 </context>
 <context>
@@ -709,7 +709,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 je symbolický odkaz, preto doň kľúč nebol uložený. Zvoľte iný názov.</translation>
+        <translation>%1 je symbolický odkaz, preto doň kľúč nebol uložený. Zvoľte iný názov.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -778,28 +778,28 @@ Nebudete môcť zmeniť zoznam užívateľov!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Mazanie cez odkaz bolo odmietnuté</translation>
+        <translation>Mazanie cez odkaz bolo odmietnuté</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ leží pod symbolickým odkazom, nie je teda v úložisku a mazanie neprebehlo.</translation>
+        <translation>„%1“ leží pod symbolickým odkazom, nie je teda v úložisku a mazanie neprebehlo.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Mazanie zlyhalo</translation>
+        <translation>Mazanie zlyhalo</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Z %1 sa nepodarilo odstrániť všetko. Čo sa dalo odstrániť, je preč; skontrolujte, čo v ňom zostalo.</translation>
+        <translation>Z %1 sa nepodarilo odstrániť všetko. Čo sa dalo odstrániť, je preč; skontrolujte, čo v ňom zostalo.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Nepodarilo sa odstrániť %1: %2</translation>
+        <translation>Nepodarilo sa odstrániť %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -821,7 +821,7 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Podpisový kľúč %1 zodpovedá viac ako jednému kľúču: %2. gpg môže podpis posúdiť podľa ktoréhokoľvek z nich, preto sa neprijme žiadny podpísaný zoznam príjemcov. Kľúč, ktorý obsahuje cudzí podpisový kľúč ako podkľúč, bol tak vytvorený zámerne: prezrite si ho a zmažte ho, ak ste ho nečakali.</translation>
+        <translation>Podpisový kľúč %1 zodpovedá viac ako jednému kľúču: %2. gpg môže podpis posúdiť podľa ktoréhokoľvek z nich, preto sa neprijme žiadny podpísaný zoznam príjemcov. Kľúč, ktorý obsahuje cudzí podpisový kľúč ako podkľúč, bol tak vytvorený zámerne: prezrite si ho a zmažte ho, ak ste ho nečakali.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -859,7 +859,7 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">ktokoľvek zo zoznamu: nedá sa určiť, kto smie tento záznam čítať</translation>
+        <translation>ktokoľvek zo zoznamu: nedá sa určiť, kto smie tento záznam čítať</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -885,7 +885,7 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Spustiteľný súbor Git nie je nastavený, git sa preskakuje</translation>
+        <translation>Spustiteľný súbor Git nie je nastavený, git sa preskakuje</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -896,7 +896,7 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Rešifrovanie ponechalo %n záznam bez zmeny: získal by nových čitateľov. Neodosiela sa.</numerusform>
             <numerusform>Rešifrovanie ponechalo %n záznamy bez zmeny: získali by nových čitateľov. Neodosiela sa.</numerusform>
             <numerusform>Rešifrovanie ponechalo %n záznamov bez zmeny: získali by nových čitateľov. Neodosiela sa.</numerusform>
@@ -915,12 +915,12 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Presun zlyhal</translation>
+        <translation>Presun zlyhal</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Nepodarilo sa presunúť %1 do %2.</translation>
+        <translation>Nepodarilo sa presunúť %1 do %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -1004,7 +1004,7 @@ Nebudete môcť dešifrovať žiadne novo pridané heslá!</translation>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg nedokázal tento kľúč čisto prečítať, preto sa nič neimportovalo:
+        <translation>gpg nedokázal tento kľúč čisto prečítať, preto sa nič neimportovalo:
 %1</translation>
     </message>
     <message>
@@ -1146,22 +1146,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Neplatný vstup</translation>
+        <translation>Neplatný vstup</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Meno a bezpečnostné heslo nesmú obsahovať zalomenie riadka.</translation>
+        <translation>Meno a bezpečnostné heslo nesmú obsahovať zalomenie riadka.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Meno alebo bezpečnostné heslo obsahuje polovicu znaku, napríklad poškodené emoji. Zadajte ho znova.</translation>
+        <translation>Meno alebo bezpečnostné heslo obsahuje polovicu znaku, napríklad poškodené emoji. Zadajte ho znova.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Bezpečnostné heslo nesmie začínať ani končiť medzerou alebo tabulátorom.</translation>
+        <translation>Bezpečnostné heslo nesmie začínať ani končiť medzerou alebo tabulátorom.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1621,12 +1621,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">dešifrovanie</translation>
+        <translation>dešifrovanie</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">vykonávanie príkazu</translation>
+        <translation>vykonávanie príkazu</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1637,41 +1637,41 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Zastaviť %1, ktoré stále beží</translation>
+        <translation>Zastaviť %1, ktoré stále beží</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Zastaviť</translation>
+        <translation>Zastaviť</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Zastaviť beh gpg, git alebo pass, ktorý stále prebieha</translation>
+        <translation>Zastaviť beh gpg, git alebo pass, ktorý stále prebieha</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Zastaviť %1?</translation>
+        <translation>Zastaviť %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Ešte neskončilo %1. Zastavenie môže nechať zmenu napoly hotovú: niektoré záznamy rešifrované a iné nie, alebo prerušený krok Gitu, po ktorom Git môže odmietať bežať, kým sa neodstráni .git/index.lock.
+        <translation>Ešte neskončilo %1. Zastavenie môže nechať zmenu napoly hotovú: niektoré záznamy rešifrované a iné nie, alebo prerušený krok Gitu, po ktorom Git môže odmietať bežať, kým sa neodstráni .git/index.lock.
 
 Predsa zastaviť?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Zastavené pred dokončením: %1. Úložisko môže byť čiastočne zmenené.</translation>
+        <translation>Zastavené pred dokončením: %1. Úložisko môže byť čiastočne zmenené.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Zastavené: %1.</translation>
+        <translation>Zastavené: %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="464"/>
@@ -1788,7 +1788,7 @@ Predsa zastaviť?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... a %n ďalší</numerusform>
             <numerusform>... a %n ďalšie</numerusform>
             <numerusform>... a %n ďalších</numerusform>
@@ -1797,7 +1797,7 @@ Predsa zastaviť?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Dať týmto záznamom nových čitateľov?</translation>
+        <translation>Dať týmto záznamom nových čitateľov?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1806,7 +1806,7 @@ Predsa zastaviť?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Rešifrovanie by tieto záznamy sprístupnilo niekomu zo zoznamu príjemcov priečinka, kto ich teraz čítať nemôže:
+        <translation>Rešifrovanie by tieto záznamy sprístupnilo niekomu zo zoznamu príjemcov priečinka, kto ich teraz čítať nemôže:
 
 %1
 
@@ -1934,12 +1934,12 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Nastavený domovský adresár GPG %1 neexistuje, použije sa predvolený zväzok kľúčov</translation>
+        <translation>Nastavený domovský adresár GPG %1 neexistuje, použije sa predvolený zväzok kľúčov</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Nastavený domovský adresár GPG %1 neexistuje, použije sa GNUPGHOME %2 z prostredia</translation>
+        <translation>Nastavený domovský adresár GPG %1 neexistuje, použije sa GNUPGHOME %2 z prostredia</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1969,27 +1969,27 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Kľúč príjemcu zodpovedá viac ako jednému kľúču</translation>
+        <translation>Kľúč príjemcu zodpovedá viac ako jednému kľúču</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Kľúče príjemcov sa nedajú overiť</translation>
+        <translation>Kľúče príjemcov sa nedajú overiť</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg nedokázal vypísať zväzok kľúčov, takže QtPass nemôže zistiť, či každé ID kľúča a odtlačok v zozname príjemcov označuje práve jeden kľúč. Nič sa nezašifrovalo.</translation>
+        <translation>gpg nedokázal vypísať zväzok kľúčov, takže QtPass nemôže zistiť, či každé ID kľúča a odtlačok v zozname príjemcov označuje práve jeden kľúč. Nič sa nezašifrovalo.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 zodpovedá viac ako jednému kľúču: %2</translation>
+        <translation>%1 zodpovedá viac ako jednému kľúču: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg môže šifrovať pre ktorýkoľvek z nich, preto sa pre tento zoznam nič nešifruje. Kľúč, ktorý obsahuje cudzí kľúč ako podkľúč, bol tak vytvorený zámerne: prezrite si ho a zmažte ho, ak ste ho nečakali.</translation>
+        <translation>gpg môže šifrovať pre ktorýkoľvek z nich, preto sa pre tento zoznam nič nešifruje. Kľúč, ktorý obsahuje cudzí kľúč ako podkľúč, bol tak vytvorený zámerne: prezrite si ho a zmažte ho, ak ste ho nečakali.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -2018,37 +2018,37 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">začína značkou poradia bajtov (BOM)</translation>
+        <translation>začína značkou poradia bajtov (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">obsahuje bajt NUL</translation>
+        <translation>obsahuje bajt NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">má konce riadkov Windows (znak návratu vozíka)</translation>
+        <translation>má konce riadkov Windows (znak návratu vozíka)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">nie je platné UTF-8</translation>
+        <translation>nie je platné UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">riadok %1 obsahuje iné biele znaky ako medzery a tabulátory</translation>
+        <translation>riadok %1 obsahuje iné biele znaky ako medzery a tabulátory</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">riadok %1 začína pomlčkou</translation>
+        <translation>riadok %1 začína pomlčkou</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">jeho posledný riadok nie je ukončený koncom riadka</translation>
+        <translation>jeho posledný riadok nie je ukončený koncom riadka</translation>
     </message>
 </context>
 <context>
@@ -2056,7 +2056,7 @@ Pokračovať?</translation>
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... a %n ďalší</numerusform>
             <numerusform>... a %n ďalšie</numerusform>
             <numerusform>... a %n ďalších</numerusform>
@@ -2065,7 +2065,7 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Dať týmto záznamom nových čitateľov?</translation>
+        <translation>Dať týmto záznamom nových čitateľov?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -2074,7 +2074,7 @@ Pokračovať?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass rešifruje každý záznam tu a tieto by sa stali čitateľnými pre niekoho z ich zoznamu príjemcov, kto ich teraz čítať nemôže:
+        <translation>pass rešifruje každý záznam tu a tieto by sa stali čitateľnými pre niekoho z ich zoznamu príjemcov, kto ich teraz čítať nemôže:
 
 %1
 
@@ -2132,41 +2132,41 @@ Takto sa sem môže dostať záznam skopírovaný z iného priečinka. Predsa po
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Dešifruje sa…</translation>
+        <translation>Dešifruje sa…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Stále sa ukladá</translation>
+        <translation>Stále sa ukladá</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Záznam sa stále ukladá. Predsa zavrieť dialóg? Ak ukladanie potom zlyhá, to, čo ste napísali, sa stratí.</translation>
+        <translation>Záznam sa stále ukladá. Predsa zavrieť dialóg? Ak ukladanie potom zlyhá, to, čo ste napísali, sa stratí.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Dať tomuto záznamu nových čitateľov?</translation>
+        <translation>Dať tomuto záznamu nových čitateľov?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Uloženie rešifruje %1 pre príjemcov jeho priečinka a medzi nimi je teraz niekto, kto ho čítať nemôže: %2.
+        <translation>Uloženie rešifruje %1 pre príjemcov jeho priečinka a medzi nimi je teraz niekto, kto ho čítať nemôže: %2.
 
 Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam príjemcov zmenený alebo odstránený, prípadne priečinok premenovaný či presunutý. Predsa uložiť?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Ukladá sa…</translation>
+        <translation>Ukladá sa…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Neuložené: %1</translation>
+        <translation>Neuložené: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2331,79 +2331,79 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam prí
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull zlyhal: %1</translation>
+        <translation>Git pull zlyhal: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">Zoznam príjemcov tohto záznamu číta pass inak. Nič sa neuložilo.</translation>
+        <translation>Zoznam príjemcov tohto záznamu číta pass inak. Nič sa neuložilo.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">nejde o bežný súbor s veľkosťou najviac 64 KiB</translation>
+        <translation>nejde o bežný súbor s veľkosťou najviac 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Zoznam príjemcov sa číta inak</translation>
+        <translation>Zoznam príjemcov sa číta inak</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass číta %1 inak ako QtPass (%2), takže by mohol šifrovať pre príjemcov, ktorých dialóg Uživatelia nezobrazuje, alebo spustiť gpg s voľbou zo zoznamu. Nič sa nezašifrovalo. Skontrolujte príjemcov tohto priečinka v dialógu Uživatelia a stlačte OK, aby sa zoznam zapísal nanovo.</translation>
+        <translation>pass číta %1 inak ako QtPass (%2), takže by mohol šifrovať pre príjemcov, ktorých dialóg Uživatelia nezobrazuje, alebo spustiť gpg s voľbou zo zoznamu. Nič sa nezašifrovalo. Skontrolujte príjemcov tohto priečinka v dialógu Uživatelia a stlačte OK, aby sa zoznam zapísal nanovo.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Mazanie odkazu bolo odmietnuté</translation>
+        <translation>Mazanie odkazu bolo odmietnuté</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">„%1“ je symbolický odkaz, nie priečinok úložiska, preto nebol zmazaný. Ak ste to chceli, odstráňte odkaz mimo QtPass.</translation>
+        <translation>„%1“ je symbolický odkaz, nie priečinok úložiska, preto nebol zmazaný. Ak ste to chceli, odstráňte odkaz mimo QtPass.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Mazanie cez odkaz bolo odmietnuté</translation>
+        <translation>Mazanie cez odkaz bolo odmietnuté</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ leží pod symbolickým odkazom, nie je teda v úložisku a mazanie neprebehlo.</translation>
+        <translation>„%1“ leží pod symbolickým odkazom, nie je teda v úložisku a mazanie neprebehlo.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Presun alebo kopírovanie cez odkaz bolo odmietnuté</translation>
+        <translation>Presun alebo kopírovanie cez odkaz bolo odmietnuté</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Zdroj alebo cieľ leží mimo úložiska alebo za symbolickým odkazom, ktorý vedie mimo neho, preto sa operácia nevykonala.</translation>
+        <translation>Zdroj alebo cieľ leží mimo úložiska alebo za symbolickým odkazom, ktorý vedie mimo neho, preto sa operácia nevykonala.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Nepresunuté</translation>
+        <translation>Nepresunuté</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Neskopírované</translation>
+        <translation>Neskopírované</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 už existuje a pass by ho nahradil. Nič sa nezmenilo; najprv jeden z nich premenujte.</translation>
+        <translation>%1 už existuje a pass by ho nahradil. Nič sa nezmenilo; najprv jeden z nich premenujte.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 je symbolický odkaz. Kopírovanie priečinka, ktorý ho obsahuje, by v niektorých systémoch skopírovalo do úložiska to, na čo odkazuje. Nič sa neskopírovalo; najprv odkaz odstráňte.</translation>
+        <translation>%1 je symbolický odkaz. Kopírovanie priečinka, ktorý ho obsahuje, by v niektorých systémoch skopírovalo do úložiska to, na čo odkazuje. Nič sa neskopírovalo; najprv odkaz odstráňte.</translation>
     </message>
 </context>
 <context>
@@ -2541,12 +2541,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Zodpovedá viac ako jednému kľúču; ponechané tak, ako je zapísané</translation>
+        <translation>Zodpovedá viac ako jednému kľúču; ponechané tak, ako je zapísané</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Nezodpovedá presne; ponechané tak, ako je zapísané</translation>
+        <translation>Nezodpovedá presne; ponechané tak, ako je zapísané</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
