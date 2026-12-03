@@ -44,5 +44,5 @@ every member.
 
 More than one person can merge pull requests and cut a release. If the
 maintainer becomes unavailable, the committers continue the project and
-the IJHack organization, which owns the repository, the website and the
+the IJHack organization, which owns the repository, the site and the
 project's accounts, appoints a new maintainer.
