@@ -390,7 +390,7 @@
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Emri i profilit nuk mund të përmbajë / ose \</translation>
+        <translation>Emri i profilit nuk mund të përmbajë / ose \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -594,7 +594,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Për këtë komandë nuk është formësuar asnjë skedar i ekzekutueshëm</translation>
+        <translation>Për këtë komandë nuk është formësuar asnjë skedar i ekzekutueshëm</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -604,7 +604,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 u ndal</translation>
+        <translation>%1 u ndal</translation>
     </message>
 </context>
 <context>
@@ -653,7 +653,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 është lidhje simbolike, ndaj çelësi nuk u ruajt aty. Zgjidhni një emër tjetër.</translation>
+        <translation>%1 është lidhje simbolike, ndaj çelësi nuk u ruajt aty. Zgjidhni një emër tjetër.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -722,28 +722,28 @@ Nuk do të jeni në gjendje të ndryshoni listën e përdoruesve!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Fshirja përmes një lidhjeje u refuzua</translation>
+        <translation>Fshirja përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
+        <translation>“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Fshirja dështoi</translation>
+        <translation>Fshirja dështoi</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Nuk u hoq dot gjithçka nga %1. Ajo që mund të hiqej është hequr; kontrolloni se çfarë ka mbetur në të.</translation>
+        <translation>Nuk u hoq dot gjithçka nga %1. Ajo që mund të hiqej është hequr; kontrolloni se çfarë ka mbetur në të.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Nuk u hoq dot %1: %2</translation>
+        <translation>Nuk u hoq dot %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -765,7 +765,7 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Çelësit të nënshkrimit %1 i përputhen më shumë se një çelës: %2. gpg mund ta gjykojë një nënshkrim sipas cilitdo prej tyre, ndaj nuk pranohet asnjë listë e nënshkruar marrësish. Një çelës që përmban si nënçelës çelësin e nënshkrimit të dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
+        <translation>Çelësit të nënshkrimit %1 i përputhen më shumë se një çelës: %2. gpg mund ta gjykojë një nënshkrim sipas cilitdo prej tyre, ndaj nuk pranohet asnjë listë e nënshkruar marrësish. Një çelës që përmban si nënçelës çelësin e nënshkrimit të dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -803,7 +803,7 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">kushdo në listë: nuk mund të thuhet se kush mund ta lexojë këtë hyrje</translation>
+        <translation>kushdo në listë: nuk mund të thuhet se kush mund ta lexojë këtë hyrje</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -829,7 +829,7 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Skedari i ekzekutueshëm i Git nuk është formësuar, git po anashkalohet</translation>
+        <translation>Skedari i ekzekutueshëm i Git nuk është formësuar, git po anashkalohet</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -840,7 +840,7 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Ri-enkriptimi e la %n hyrje siç ishte: do të fitonte lexues të rinj. Nuk po bëhet push.</numerusform>
             <numerusform>Ri-enkriptimi i la %n hyrje siç ishin: do të fitonin lexues të rinj. Nuk po bëhet push.</numerusform>
         </translation>
@@ -858,12 +858,12 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Zhvendosja dështoi</translation>
+        <translation>Zhvendosja dështoi</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Nuk u zhvendos dot %1 te %2.</translation>
+        <translation>Nuk u zhvendos dot %1 te %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -947,7 +947,7 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg nuk e lexoi dot pastër këtë çelës, ndaj nuk u importua asgjë:
+        <translation>gpg nuk e lexoi dot pastër këtë çelës, ndaj nuk u importua asgjë:
 %1</translation>
     </message>
     <message>
@@ -1057,22 +1057,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Hyrje e pavlefshme</translation>
+        <translation>Hyrje e pavlefshme</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Emri dhe fraza e kalimit nuk mund të përmbajnë ndërprerje rreshti.</translation>
+        <translation>Emri dhe fraza e kalimit nuk mund të përmbajnë ndërprerje rreshti.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Emri ose fraza e kalimit përmban gjysmë shenje, si p.sh. një emoji të dëmtuar. Shkruajeni sërish.</translation>
+        <translation>Emri ose fraza e kalimit përmban gjysmë shenje, si p.sh. një emoji të dëmtuar. Shkruajeni sërish.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Fraza e kalimit nuk mund të fillojë ose të mbarojë me hapësirë ose tabulim.</translation>
+        <translation>Fraza e kalimit nuk mund të fillojë ose të mbarojë me hapësirë ose tabulim.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1354,12 +1354,12 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">deshifrim</translation>
+        <translation>deshifrim</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">ekzekutim komande</translation>
+        <translation>ekzekutim komande</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1370,41 +1370,41 @@ Expire-Date: 0
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Ndal veprimin (%1) që është ende në ekzekutim</translation>
+        <translation>Ndal veprimin (%1) që është ende në ekzekutim</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Ndal</translation>
+        <translation>Ndal</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Ndal ekzekutimin e gpg, git ose pass që është ende në vazhdim</translation>
+        <translation>Ndal ekzekutimin e gpg, git ose pass që është ende në vazhdim</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Të ndalet veprimi (%1)?</translation>
+        <translation>Të ndalet veprimi (%1)?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Veprimi (%1) nuk ka përfunduar. Ndalimi mund ta lërë ndryshimin përgjysmë: disa hyrje të ri-enkriptuara dhe të tjera jo, ose një hap të Git të ndërprerë, pas të cilit Git mund të refuzojë të ekzekutohet derisa të hiqet .git/index.lock.
+        <translation>Veprimi (%1) nuk ka përfunduar. Ndalimi mund ta lërë ndryshimin përgjysmë: disa hyrje të ri-enkriptuara dhe të tjera jo, ose një hap të Git të ndërprerë, pas të cilit Git mund të refuzojë të ekzekutohet derisa të hiqet .git/index.lock.
 
 Të ndalet gjithsesi?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Veprimi (%1) u ndal para se të përfundonte; depoja mund të jetë ndryshuar pjesërisht.</translation>
+        <translation>Veprimi (%1) u ndal para se të përfundonte; depoja mund të jetë ndryshuar pjesërisht.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Veprimi (%1) u ndal.</translation>
+        <translation>Veprimi (%1) u ndal.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1543,7 +1543,7 @@ Të ndalet gjithsesi?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... dhe %n tjetër</numerusform>
             <numerusform>... dhe %n të tjera</numerusform>
         </translation>
@@ -1551,7 +1551,7 @@ Të ndalet gjithsesi?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">T’u jepen këtyre hyrjeve lexues të rinj?</translation>
+        <translation>T’u jepen këtyre hyrjeve lexues të rinj?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1560,7 +1560,7 @@ Të ndalet gjithsesi?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Ri-enkriptimi do t’i bënte këto hyrje të lexueshme për dikë në listën e marrësve të dosjes, i cili tani nuk mund t’i lexojë:
+        <translation>Ri-enkriptimi do t’i bënte këto hyrje të lexueshme për dikë në listën e marrësve të dosjes, i cili tani nuk mund t’i lexojë:
 
 %1
 
@@ -1695,12 +1695,12 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret vargu parazgjedhje i çelësave</translation>
+        <translation>Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret vargu parazgjedhje i çelësave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret GNUPGHOME %2 nga mjedisi</translation>
+        <translation>Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret GNUPGHOME %2 nga mjedisi</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1730,27 +1730,27 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Një çelës marrësi përputhet me më shumë se një çelës</translation>
+        <translation>Një çelës marrësi përputhet me më shumë se një çelës</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Çelësat e marrësve nuk mund të kontrollohen</translation>
+        <translation>Çelësat e marrësve nuk mund të kontrollohen</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg nuk e listoi dot vargun e çelësave, ndaj QtPass nuk mund të përcaktojë nëse çdo ID çelësi dhe shenjë gishtash në listën e marrësve tregon saktësisht një çelës. Nuk u enkriptua asgjë.</translation>
+        <translation>gpg nuk e listoi dot vargun e çelësave, ndaj QtPass nuk mund të përcaktojë nëse çdo ID çelësi dhe shenjë gishtash në listën e marrësve tregon saktësisht një çelës. Nuk u enkriptua asgjë.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 i përputhet më shumë se një çelësi: %2</translation>
+        <translation>%1 i përputhet më shumë se një çelësi: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg mund të enkriptojë për cilindo prej tyre, ndaj për këtë listë nuk enkriptohet asgjë. Një çelës që përmban si nënçelës çelësin e dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
+        <translation>gpg mund të enkriptojë për cilindo prej tyre, ndaj për këtë listë nuk enkriptohet asgjë. Një çelës që përmban si nënçelës çelësin e dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1779,37 +1779,37 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">fillon me një shenjë të renditjes së bajteve (BOM)</translation>
+        <translation>fillon me një shenjë të renditjes së bajteve (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">përmban një bajt NUL</translation>
+        <translation>përmban një bajt NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">ka fund rreshtash Windows (kthim karroce)</translation>
+        <translation>ka fund rreshtash Windows (kthim karroce)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">nuk është UTF-8 i vlefshëm</translation>
+        <translation>nuk është UTF-8 i vlefshëm</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">rreshti %1 përmban hapësira të bardha të tjera përveç hapësirave dhe tabulimeve</translation>
+        <translation>rreshti %1 përmban hapësira të bardha të tjera përveç hapësirave dhe tabulimeve</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">rreshti %1 fillon me vizë</translation>
+        <translation>rreshti %1 fillon me vizë</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">rreshti i tij i fundit s’ka fund rreshti</translation>
+        <translation>rreshti i tij i fundit s’ka fund rreshti</translation>
     </message>
 </context>
 <context>
@@ -1817,7 +1817,7 @@ Të vazhdohet?</translation>
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... dhe %n tjetër</numerusform>
             <numerusform>... dhe %n të tjera</numerusform>
         </translation>
@@ -1825,7 +1825,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">T’u jepen këtyre hyrjeve lexues të rinj?</translation>
+        <translation>T’u jepen këtyre hyrjeve lexues të rinj?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1834,7 +1834,7 @@ Të vazhdohet?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass ri-enkripton çdo hyrje këtu, dhe këto do të bëheshin të lexueshme për dikë në listën e tyre të marrësve, i cili tani nuk mund t’i lexojë:
+        <translation>pass ri-enkripton çdo hyrje këtu, dhe këto do të bëheshin të lexueshme për dikë në listën e tyre të marrësve, i cili tani nuk mund t’i lexojë:
 
 %1
 
@@ -1892,41 +1892,41 @@ Një hyrje e kopjuar nga një dosje tjetër mund të përfundojë këtu në kët
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Po deshifrohet…</translation>
+        <translation>Po deshifrohet…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Ende po ruhet</translation>
+        <translation>Ende po ruhet</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Hyrja ende po ruhet. Të mbyllet dialogu gjithsesi? Nëse ruajtja pastaj dështon, ajo që shkruat humbet.</translation>
+        <translation>Hyrja ende po ruhet. Të mbyllet dialogu gjithsesi? Nëse ruajtja pastaj dështon, ajo që shkruat humbet.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">T’i jepen kësaj hyrjeje lexues të rinj?</translation>
+        <translation>T’i jepen kësaj hyrjeje lexues të rinj?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Ruajtja e ri-enkripton %1 për marrësit e dosjes së saj, dhe tani mes tyre është dikush që nuk mund ta lexojë: %2.
+        <translation>Ruajtja e ri-enkripton %1 për marrësit e dosjes së saj, dhe tani mes tyre është dikush që nuk mund ta lexojë: %2.
 
 Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësve mund të jetë ndryshuar ose hequr, ose dosja të jetë riemërtuar apo zhvendosur. Të ruhet gjithsesi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Po ruhet…</translation>
+        <translation>Po ruhet…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">S’u ruajt: %1</translation>
+        <translation>S’u ruajt: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2092,79 +2092,79 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull dështoi: %1</translation>
+        <translation>Git pull dështoi: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">pass e lexon ndryshe listën e marrësve për këtë hyrje. Nuk u ruajt asgjë.</translation>
+        <translation>pass e lexon ndryshe listën e marrësve për këtë hyrje. Nuk u ruajt asgjë.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">nuk është skedar i rregullt prej jo më shumë se 64 KiB</translation>
+        <translation>nuk është skedar i rregullt prej jo më shumë se 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Lista e marrësve lexohet ndryshe</translation>
+        <translation>Lista e marrësve lexohet ndryshe</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass e lexon %1 ndryshe nga QtPass (%2), ndaj mund të enkriptonte për marrës që dialogu Përdoruesit nuk i shfaq, ose të ekzekutonte gpg me një mundësi nga lista. Nuk u enkriptua asgjë. Kontrolloni marrësit në Përdoruesit për atë dosje dhe shtypni OK që lista të shkruhet nga e para.</translation>
+        <translation>pass e lexon %1 ndryshe nga QtPass (%2), ndaj mund të enkriptonte për marrës që dialogu Përdoruesit nuk i shfaq, ose të ekzekutonte gpg me një mundësi nga lista. Nuk u enkriptua asgjë. Kontrolloni marrësit në Përdoruesit për atë dosje dhe shtypni OK që lista të shkruhet nga e para.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Fshirja e një lidhjeje u refuzua</translation>
+        <translation>Fshirja e një lidhjeje u refuzua</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">“%1” është lidhje simbolike, jo dosje e depos, ndaj nuk u fshi. Hiqeni lidhjen jashtë QtPass, nëse kjo ishte ajo që donit.</translation>
+        <translation>“%1” është lidhje simbolike, jo dosje e depos, ndaj nuk u fshi. Hiqeni lidhjen jashtë QtPass, nëse kjo ishte ajo që donit.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Fshirja përmes një lidhjeje u refuzua</translation>
+        <translation>Fshirja përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
+        <translation>“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Zhvendosja ose kopjimi përmes një lidhjeje u refuzua</translation>
+        <translation>Zhvendosja ose kopjimi përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Burimi ose vendmbërritja ndodhet jashtë depos, ose pas një lidhjeje simbolike që tregon jashtë saj, ndaj veprimi nuk u krye.</translation>
+        <translation>Burimi ose vendmbërritja ndodhet jashtë depos, ose pas një lidhjeje simbolike që tregon jashtë saj, ndaj veprimi nuk u krye.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">S’u zhvendos</translation>
+        <translation>S’u zhvendos</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">S’u kopjua</translation>
+        <translation>S’u kopjua</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 ekziston tashmë dhe pass do ta zëvendësonte. Nuk u ndryshua asgjë; së pari riemërtoni njërin prej tyre.</translation>
+        <translation>%1 ekziston tashmë dhe pass do ta zëvendësonte. Nuk u ndryshua asgjë; së pari riemërtoni njërin prej tyre.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 është lidhje simbolike. Kopjimi i dosjes që e përmban do të kopjonte në disa sisteme te depoja atë ku tregon lidhja. Nuk u kopjua asgjë; së pari hiqni lidhjen.</translation>
+        <translation>%1 është lidhje simbolike. Kopjimi i dosjes që e përmban do të kopjonte në disa sisteme te depoja atë ku tregon lidhja. Nuk u kopjua asgjë; së pari hiqni lidhjen.</translation>
     </message>
 </context>
 <context>
@@ -2294,12 +2294,12 @@ Regjistrimet e kuqe nuk janë të vlefshme, ju nuk do të jeni në gjendje t&apo
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">I përputhet më shumë se një çelësi; u mbajt siç është shkruar</translation>
+        <translation>I përputhet më shumë se një çelësi; u mbajt siç është shkruar</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Nuk përputhet saktësisht; u mbajt siç është shkruar</translation>
+        <translation>Nuk përputhet saktësisht; u mbajt siç është shkruar</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
