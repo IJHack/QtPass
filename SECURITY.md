@@ -45,6 +45,10 @@ advisory and the release notes, unless they ask not to be.
 
 ## Security Considerations
 
+The [assurance case](ASSURANCE.md) summarises why QtPass meets these
+requirements: trust boundaries, secure design principles, the common
+weaknesses it counters and how that is checked.
+
 QtPass is a GUI for [pass](https://www.passwordstore.org/), the standard Unix password manager. Keep in mind:
 
 - QtPass does not encrypt passwords - encryption is handled by GPG
@@ -59,7 +63,8 @@ QtPass is a GUI for [pass](https://www.passwordstore.org/), the standard Unix pa
 - That ownership is judged each time Git runs, not once: a `.git` that appears or changes hands later is refused then. The check is not repeated on Windows, where Git checks owners by SID ([#2089](https://github.com/IJHack/QtPass/issues/2089)).
 - `safe.directory` counts only from system, global and command-line configuration, never the repository's own. A relative entry such as `.`, which Git resolves against its working directory, trusts nothing here.
 - With the `pass` backend, `pass` runs the Git steps itself; `pass` 1.7.4 sets only the ceiling, so a parent path holding `:` lets it climb.
-- **A signed `.gpg-id` protects the recipient list against someone who can change the store but does not hold the signing key.** QtPass verifies the signature over the exact bytes it then encrypts to, so a file swapped between the check and its use is not a way in.
+- **A signed `.gpg-id` protects the recipient list against someone who can change the store but does not hold the signing key.** With the native backend, QtPass verifies the signature over the exact bytes it then encrypts to, so a file swapped between the check and its use is not a way in.
+- With the `pass` backend, `pass` reads the list again when it encrypts (see below), and a `PASSWORD_STORE_KEY` in the environment QtPass was started with makes `pass` encrypt to those keys instead of the list, unchecked (a setting of the user's own, not something a store writer can set).
 - **A signature proves authentic, not current, and not placed.** An older list, genuinely signed, that still names a member since removed can be put back by the same someone, or copied into a folder that never had a list of its own.
 - **A revoked signing key vouches for nothing.** A signature gpg reports as made by a revoked key does not verify, so revoking a leaked signing key stops it from signing lists QtPass accepts, also while it is still configured. A signature by an expired key still does.
 - **The signature binds a list to its folder and to its store.** One signing key may sign the lists of several stores, and an authentic list of another store, copied into this one at the same folder, would verify here too ([#2050](https://github.com/IJHack/QtPass/issues/2050)).
