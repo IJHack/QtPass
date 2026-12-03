@@ -31,7 +31,7 @@ problems to <help@qtpass.org>.
 
 ## Pull Request Process
 
-1. **Sign your commits** - All commits must be signed with GPG and signed off under the
+1. **Sign your commits** - All commits must be signed (with GPG or SSH) and signed off under the
    [Developer Certificate of Origin](https://developercertificate.org):
    `git commit -s -S -m "description"` (`-S` signs, `-s` adds the `Signed-off-by:` line).
    Translation updates from [Weblate](https://hosted.weblate.org/projects/qtpass/) arrive as
