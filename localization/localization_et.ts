@@ -1969,7 +1969,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Saaja võti on kaks korda</translation>
+        <translation type="unfinished">Saaja võti vastab mitmele võtmele</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

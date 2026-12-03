@@ -1944,7 +1944,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">&apos;n Ontvangersleutel kom twee keer voor</translation>
+        <translation type="unfinished">&apos;n Ontvangersleutel pas by meer as een sleutel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

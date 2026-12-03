@@ -1905,7 +1905,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ключ на получател е посочен два пъти</translation>
+        <translation type="unfinished">Ключ на получател съвпада с повече от един ключ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

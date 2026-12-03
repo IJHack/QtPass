@@ -1117,17 +1117,17 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">이름과 암호문에는 줄 바꿈을 넣을 수 없습니다.</translation>
+        <translation type="unfinished">이름과 암호 구문에는 줄 바꿈을 넣을 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">이름 또는 암호문에 깨진 이모지 같은 불완전한 문자가 들어 있습니다. 다시 입력하십시오.</translation>
+        <translation type="unfinished">이름 또는 암호 구문에 깨진 이모지 같은 불완전한 문자가 들어 있습니다. 다시 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">암호문은 공백이나 탭으로 시작하거나 끝날 수 없습니다.</translation>
+        <translation type="unfinished">암호 구문은 공백이나 탭으로 시작하거나 끝날 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>

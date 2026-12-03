@@ -1972,7 +1972,7 @@ In ynfier dy&apos;t út in oare map kopiearre is, kin sa hjir telâne komme. Doc
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">In ûntfangerskaai komt dûbel foar</translation>
+        <translation type="unfinished">In ûntfangerskaai komt oerien mei mear as ien kaai</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

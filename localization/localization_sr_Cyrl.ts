@@ -1921,7 +1921,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Кључ примаоца је наведен двапут</translation>
+        <translation type="unfinished">Кључ примаоца одговара више од једног кључа</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

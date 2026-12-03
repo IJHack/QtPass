@@ -1687,7 +1687,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">एक प्राप्तकर्ता की दोनदा आहे</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता की एकापेक्षा जास्त कींशी जुळते</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
@@ -1746,7 +1746,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">तिच्यात विंडोज ओळ-शेवट (कॅरेज रिटर्न) आहेत</translation>
+        <translation type="unfinished">तिच्यात Windows ओळ-शेवट (कॅरेज रिटर्न) आहेत</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

@@ -1683,7 +1683,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">یک کلید گیرنده دو بار وجود دارد</translation>
+        <translation type="unfinished">یک کلید گیرنده با بیش از یک کلید مطابقت دارد</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
@@ -1742,7 +1742,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">پایان خط ویندوزی (بازگشت نورد) دارد</translation>
+        <translation type="unfinished">پایان خط Windows (بازگشت نورد) دارد</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

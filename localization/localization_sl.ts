@@ -1683,7 +1683,7 @@ Vnos, kopiran iz druge mape, lahko na ta način pristane tukaj. Jih vseeno ponov
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ključ prejemnika je naveden dvakrat</translation>
+        <translation type="unfinished">Ključ prejemnika ustreza več kot enemu ključu</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

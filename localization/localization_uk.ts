@@ -1953,7 +1953,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ключ одержувача вказано двічі</translation>
+        <translation type="unfinished">Ключ одержувача відповідає більш ніж одному ключу</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

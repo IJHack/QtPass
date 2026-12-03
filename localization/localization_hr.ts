@@ -1969,7 +1969,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ključ primatelja naveden je dvaput</translation>
+        <translation type="unfinished">Ključ primatelja odgovara više od jednom ključu</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

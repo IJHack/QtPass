@@ -1738,7 +1738,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ένα κλειδί παραλήπτη υπάρχει δύο φορές</translation>
+        <translation type="unfinished">Ένα κλειδί παραλήπτη αντιστοιχεί σε περισσότερα από ένα κλειδιά</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

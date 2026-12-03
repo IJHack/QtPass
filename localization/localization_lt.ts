@@ -1679,7 +1679,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Gavėjo raktas nurodytas du kartus</translation>
+        <translation type="unfinished">Gavėjo raktas atitinka daugiau nei vieną raktą</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

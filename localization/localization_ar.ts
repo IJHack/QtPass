@@ -1710,7 +1710,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">مفتاح مستلم موجود مرتين</translation>
+        <translation type="unfinished">مفتاح مستلم يطابق أكثر من مفتاح واحد</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

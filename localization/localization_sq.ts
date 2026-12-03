@@ -1730,7 +1730,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Një çelës marrësi gjendet dy herë</translation>
+        <translation type="unfinished">Një çelës marrësi përputhet me më shumë se një çelës</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

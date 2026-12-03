@@ -1933,7 +1933,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Vastaanottajan avain on kahdesti</translation>
+        <translation type="unfinished">Vastaanottajan avain vastaa useampaa kuin yhtä avainta</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

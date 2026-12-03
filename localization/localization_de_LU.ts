@@ -1865,7 +1865,7 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ein Empfängerschlüssel kommt doppelt vor</translation>
+        <translation type="unfinished">Ein Empfängerschlüssel passt zu mehr als einem Schlüssel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

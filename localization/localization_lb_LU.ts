@@ -1730,7 +1730,7 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">En Empfängerschlëssel kënnt duebel vir</translation>
+        <translation type="unfinished">En Empfängerschlëssel passt op méi wéi ee Schlëssel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

@@ -1965,7 +1965,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ஒரு பெறுநர் விசை இருமுறை உள்ளது</translation>
+        <translation type="unfinished">ஒரு பெறுநர் விசை ஒன்றுக்கு மேற்பட்ட விசைகளுடன் பொருந்துகிறது</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

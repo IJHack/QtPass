@@ -1813,7 +1813,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Egy címzettkulcs kétszer szerepel</translation>
+        <translation type="unfinished">Egy címzettkulcs több kulccsal is egyezik</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

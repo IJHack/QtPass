@@ -1944,7 +1944,7 @@ En post, der er kopieret ind fra en anden mappe, kan ende her på den måde. Gen
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">En modtagernøgle findes to gange</translation>
+        <translation type="unfinished">En modtagernøgle passer til mere end én nøgle</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

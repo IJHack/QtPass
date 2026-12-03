@@ -1679,7 +1679,7 @@ Ieraksts, kas iekopēts no citas mapes, šeit var nonākt tieši tā. Tomēr ši
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Saņēmēja atslēga norādīta divreiz</translation>
+        <translation type="unfinished">Saņēmēja atslēga atbilst vairāk nekā vienai atslēgai</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

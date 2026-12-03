@@ -1987,7 +1987,7 @@ Een item dat uit een andere map is gekopieerd, kan op deze manier hier terechtko
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Een ontvangerssleutel komt dubbel voor</translation>
+        <translation type="unfinished">Een ontvangerssleutel komt overeen met meer dan één sleutel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

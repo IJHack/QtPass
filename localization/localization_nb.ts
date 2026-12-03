@@ -1715,7 +1715,7 @@ Fortsette?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">En mottakernøkkel finnes to ganger</translation>
+        <translation type="unfinished">En mottakernøkkel passer til mer enn én nøkkel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

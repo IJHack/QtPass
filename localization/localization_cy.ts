@@ -1765,7 +1765,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Mae allwedd derbynnydd yn ymddangos ddwywaith</translation>
+        <translation type="unfinished">Mae allwedd derbynnydd yn cyfateb i fwy nag un allwedd</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

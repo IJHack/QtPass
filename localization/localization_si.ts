@@ -1897,7 +1897,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් දෙවරක් ඇත</translation>
+        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් යතුරු එකකට වඩා ගැළපේ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
@@ -1956,7 +1956,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">එහි වින්ඩෝස් පේළි අවසාන (කැරේජ් රිටර්න්) ඇත</translation>
+        <translation type="unfinished">එහි Windows පේළි අවසාන (කැරේජ් රිටර්න්) ඇත</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>

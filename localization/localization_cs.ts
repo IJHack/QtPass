@@ -1901,7 +1901,7 @@ Takto se sem může dostat záznam zkopírovaný z jiné složky. Přesto je zno
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Klíč příjemce je uveden dvakrát</translation>
+        <translation type="unfinished">Klíč příjemce odpovídá více než jednomu klíči</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>

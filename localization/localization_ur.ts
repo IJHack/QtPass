@@ -1687,7 +1687,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ایک وصول کنندہ کلید دو بار موجود ہے</translation>
+        <translation type="unfinished">ایک وصول کنندہ کلید ایک سے زیادہ کلیدوں سے ملتی ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
