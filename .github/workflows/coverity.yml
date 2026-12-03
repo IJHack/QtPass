@@ -109,10 +109,11 @@ jobs:
           fi
           # A unit with a recoverable error is analysed without the function
           # the error is in. The most frequent ones, for whoever reads this.
-          grep -ic 'error' cov-int/build-log.txt || true
-          grep -i 'error' cov-int/build-log.txt | cut -d'|' -f5- | cut -c1-300 |
-            sed -E 's/[0-9]+/N/g' | sort | uniq -c | sort -rn | head -n 25 || true
-          grep -i -m 4 -A8 'error' cov-int/build-log.txt | cut -c1-400 || true
+          grep -m 3 -B14 'recoverable error' cov-int/build-log.txt |
+            grep -v 'EXECUTING\|COMPILING\|EXPANDED ARGS\|CWD:' | cut -c1-400 || true
+          grep -h '": error\|: error:\|error #' cov-int/build-log.txt |
+            sed -E 's/^.*(error[ :#])/\1/' | cut -c1-200 | sort | uniq -c |
+            sort -rn | head -n 15 || true
 
       - name: Upload to Coverity Scan
         if: github.event_name != 'pull_request'
