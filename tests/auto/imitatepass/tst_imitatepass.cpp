@@ -53,6 +53,7 @@
 #include "../../../src/imitatepass.h"
 #include "../../../src/passbackendfactory.h"
 #include "../../../src/realpass.h"
+#include "../../../src/util.h"
 #include "../testsettings.h"
 
 namespace {
@@ -613,6 +614,54 @@ class tst_imitatepass : public QObject {
     return s;
   }
 
+  /// A fake gpg for readersAnEditWouldAdd(): the recipients an entry lists
+  /// come from @p stateDir/entry-ids, those of the throwaway encryption
+  /// (probe.gpg) from probe-ids, the key listing from keys; the probe's
+  /// encryption fails while probe-fails exists, the listing while
+  /// keys-fail does. Returns the script path, or
+  /// an empty string on failure.
+  static QString writeReadersGpg(const QString &stateDir) {
+    const QString script = QDir(stateDir).filePath(QStringLiteral("rd-gpg.sh"));
+    QFile f(script);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Text))
+      return {};
+    QTextStream out(&f);
+    out << "#!/bin/sh\n"
+        << "d='" << stateDir << "'\n"
+        << "out=''; prev=''\n"
+        << "for a in \"$@\"; do [ \"$prev\" = '--output' ] && out=\"$a\"; "
+           "prev=\"$a\"; done\n"
+        << "case \"$*\" in\n"
+        << "  *--list-only*probe.gpg*) cat \"$d/probe-ids\";;\n"
+        << "  *--list-only*) cat \"$d/entry-ids\";;\n"
+        << "  *--list-keys) [ -e \"$d/keys-fail\" ] && exit 2; cat "
+           "\"$d/keys\";;\n"
+        << "  *-eq*) cat >/dev/null; [ -e \"$d/probe-fails\" ] && exit 2; "
+           "printf 'c' > \"$out\";;\n"
+        << "esac\n"
+        << "exit 0\n";
+    out.flush();
+    f.close();
+    if (!QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                           QFile::ExeOwner))
+      return {};
+    return script;
+  }
+
+  /// Write @p ids to @p path as gpg's ENC_TO status lines, one per ID.
+  static bool writeEncTo(const QString &path, const QStringList &ids) {
+    QFile f(path);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
+      return false;
+    for (const QString &id : ids) {
+      if (f.write(
+              QStringLiteral("[GNUPG:] ENC_TO %1 18 0\n").arg(id).toUtf8()) <=
+          0)
+        return false;
+    }
+    return true;
+  }
+
 private Q_SLOTS:
   void initTestCase();
   void reencryptPathEmitsStartSynchronouslyAndEndLater();
@@ -754,6 +803,36 @@ private Q_SLOTS:
   void aLostInsertReportIsHealedWhenTheQueueDrains();
   void aBareAddressIsMatchedExactly();
   void aSigningKeyTwoKeysHoldIsNamedWhenRefused();
+  void backupCommitRefusesEveryUnmergedStatus_data();
+  void backupCommitRefusesEveryUnmergedStatus();
+  void reencryptAbortsWhenTheStoreStatusFails();
+  void reencryptAbortsWhenTheBackupCannotBeStaged();
+  void signedCommitsSettingSignsEveryCommitOfARun();
+  void reencryptAbortsWhenTheUnmergedCheckAfterAPullFails();
+  void aFailedPullWithoutAnUpstreamStillReencrypts();
+  void aYesReencryptsOnlyTheEntriesAgreedTo();
+  void moveIntoAnotherListReencryptsWhatMovedOnly();
+  void aFolderMovedWithItsOwnListIsNotReencrypted();
+  void aMoveIntoTheFolderBeingReencryptedIsRefused();
+  void aMoveOfAPathStillBeingMovedIsRefused();
+  void aPushAskedForDuringAMoveWaitsForTheMove();
+  void editReadersNameOnlyWhoWouldGainTheEntry();
+  void editReadersAskNothingWhenTheyCannotBeTold();
+  void insertRefusesARecipientListTooLargeToRead();
+  void initCommitsNothingWhenTheListIsAlreadyCommitted();
+  void initNamesGitsExitCodeWhenTheStagedCheckFails();
+  void aFolderAPullTurnsIntoALinkIsLeftAlone();
+  void aStoreThatSignsCommitsGetsASignedInsertCommit();
+  void gitStaysQuietWhenItIsOff();
+  void reencryptOfOnePathTakesOnlyAnEntry();
+  void reencryptFailsWhenADecryptionGivesNothing();
+  void initWritesOnlyTheEnabledUsers();
+  void aSecondRunWaitsWhileOneIsActive();
+  void refusesToMoveOrCopyWhileAPullIsInFlight();
+  void copyFromOutsideTheStoreCommitsOnlyTheName();
+  void recoveryGoesOnPastTemporariesItCannotRemove();
+  void initSignsTheListCommitWhenTheStoreAsks();
+  void moveAndCopyOfAMissingSourceChangeNothing();
 };
 
 void tst_imitatepass::initTestCase() { isolateTestSettings(); }
@@ -7913,6 +7992,1504 @@ void tst_imitatepass::aSigningKeyTwoKeysHoldIsNamedWhenRefused() {
            qPrintable(message));
   QVERIFY(encryptCalls(loggedCalls(logPath)).isEmpty());
 #endif
+}
+
+/**
+ * @brief The backup commit's `git add -u` would record conflict markers as
+ *        the resolution of any unmerged path, whichever operation left it.
+ *        Every porcelain status of an unmerged path stops the run before
+ *        anything is staged or encrypted; a staged addition, deletion or
+ *        modification, and a line too short to hold a status, do not.
+ */
+void tst_imitatepass::backupCommitRefusesEveryUnmergedStatus_data() {
+  QTest::addColumn<QString>("line");
+  QTest::addColumn<bool>("refused");
+  QTest::newRow("both modified") << QStringLiteral("UU entry0.gpg") << true;
+  QTest::newRow("both added") << QStringLiteral("AA entry0.gpg") << true;
+  QTest::newRow("both deleted") << QStringLiteral("DD entry0.gpg") << true;
+  QTest::newRow("added by us") << QStringLiteral("AU entry0.gpg") << true;
+  QTest::newRow("added by them") << QStringLiteral("UA entry0.gpg") << true;
+  QTest::newRow("deleted by us") << QStringLiteral("DU entry0.gpg") << true;
+  QTest::newRow("deleted by them") << QStringLiteral("UD entry0.gpg") << true;
+  QTest::newRow("staged addition") << QStringLiteral("A  new.gpg") << false;
+  QTest::newRow("staged deletion") << QStringLiteral("D  old.gpg") << false;
+  QTest::newRow("modified twice") << QStringLiteral("MM entry0.gpg") << false;
+  QTest::newRow("deleted in tree") << QStringLiteral(" D old.gpg") << false;
+  QTest::newRow("too short") << QStringLiteral("M") << false;
+}
+
+void tst_imitatepass::backupCommitRefusesEveryUnmergedStatus() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QFETCH(QString, line);
+  QFETCH(bool, refused);
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  // The repository-wide status lists the path; the store's own is clean, so
+  // a run that goes on makes no backup commit.
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *'--untracked-files=no -- .') ;;\n"
+                     "  *'--untracked-files=no') printf '%s\\n' '%1';;")
+          .arg(line));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts,
+                              false, !refused));
+  if (refused) {
+    QCOMPARE(encrypts, 0);
+    QCOMPARE(rec.criticals.size(), 1);
+    QVERIFY2(rec.criticals.first().contains(QStringLiteral("unmerged files")),
+             qPrintable(rec.criticals.first()));
+    QVERIFY2(std::none_of(git.cbegin(), git.cend(),
+                          [](const QStringList &c) {
+                            return c.contains(QStringLiteral("add")) ||
+                                   c.contains(QStringLiteral("commit"));
+                          }),
+             "nothing may be staged or committed over a conflict");
+    QVERIFY2(!hasPush(git), "an aborted run is not pushed");
+  } else {
+    QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+    QCOMPARE(encrypts, 1);
+    QVERIFY2(hasPush(git), "a clean run with autoPush on is pushed");
+  }
+#endif
+}
+
+/**
+ * @brief The second status, of the store's own folder, decides whether a
+ *        backup commit is needed. When git cannot answer it the run stops
+ *        with the same dialog as the first, before anything is encrypted.
+ */
+void tst_imitatepass::reencryptAbortsWhenTheStoreStatusFails() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *'--untracked-files=no -- .') exit 128;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts));
+  QCOMPARE(encrypts, 0);
+  QCOMPARE(rec.criticals.size(), 1);
+  QVERIFY2(rec.criticals.first().contains(
+               QStringLiteral("Could not inspect git status")),
+           qPrintable(rec.criticals.first()));
+  QCOMPARE(contentsOf(QDir(storeDir.path()).filePath("entry0.gpg")),
+           QByteArrayLiteral("not really encrypted"));
+  QVERIFY2(!hasPush(git), "an aborted run is not pushed");
+#endif
+}
+
+/**
+ * @brief A modified store whose changes cannot be staged has no backup to
+ *        fall back to: the run stops with a dialog, no commit is attempted
+ *        and nothing is encrypted.
+ */
+void tst_imitatepass::reencryptAbortsWhenTheBackupCannotBeStaged() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *'--untracked-files=no -- .') echo ' M entry0.gpg';;\n"
+                     "  *' add -u -- .') exit 128;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts));
+  QCOMPARE(encrypts, 0);
+  QCOMPARE(rec.criticals.size(), 1);
+  QVERIFY2(rec.criticals.first().contains(
+               QStringLiteral("git backup could not be created")),
+           qPrintable(rec.criticals.first()));
+  QVERIFY2(std::none_of(git.cbegin(), git.cend(),
+                        [](const QStringList &c) {
+                          return c.contains(QStringLiteral("commit"));
+                        }),
+           "no commit may follow a failed add");
+  QVERIFY2(!hasPush(git), "an aborted run is not pushed");
+#endif
+}
+
+/**
+ * @brief As pass's git_commit(), a store that sets pass.signcommits gets
+ *        signed commits: the backup commit and each entry's re-encryption
+ *        commit carry -S, so a commit that cannot be signed fails rather
+ *        than going in unsigned.
+ */
+void tst_imitatepass::signedCommitsSettingSignsEveryCommitOfARun() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *' pass.signcommits') echo true;;\n"
+                     "  *' status '*) echo ' M entry0.gpg';;"));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts,
+                              false, true));
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+  QCOMPARE(encrypts, 1);
+  QList<QStringList> commits;
+  for (const QStringList &c : std::as_const(git)) {
+    if (c.contains(QStringLiteral("commit"))) {
+      commits << c;
+    }
+  }
+  QCOMPARE(commits.size(), 2);
+  QVERIFY2(commits.first().contains(QStringLiteral("Backup")),
+           qPrintable(commits.first().join(' ')));
+  QVERIFY2(commits.last().contains(QStringLiteral("Re-encrypt")),
+           qPrintable(commits.last().join(' ')));
+  for (const QStringList &c : std::as_const(commits)) {
+    QCOMPARE(c.value(c.indexOf(QStringLiteral("commit")) + 1),
+             QStringLiteral("-S"));
+  }
+#endif
+}
+
+/**
+ * @brief After a failed pull, a store whose unmerged files cannot even be
+ *        listed may have stopped in a merge: unknown is not clean, so the
+ *        run stops with a dialog before the backup commit.
+ */
+void tst_imitatepass::reencryptAbortsWhenTheUnmergedCheckAfterAPullFails() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit =
+      writeScriptedGit(storeDir.path(), gitLog,
+                       QStringLiteral("  *' pull') exit 1;;\n"
+                                      "  *' ls-files --unmerged') exit 128;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts,
+                              true));
+  QCOMPARE(encrypts, 0);
+  QCOMPARE(rec.criticals.size(), 1);
+  QVERIFY2(rec.criticals.first().contains(
+               QStringLiteral("Could not check the store for unmerged files")),
+           qPrintable(rec.criticals.first()));
+  QVERIFY2(std::none_of(git.cbegin(), git.cend(),
+                        [](const QStringList &c) {
+                          return c.contains(QStringLiteral("status"));
+                        }),
+           "no backup commit is attempted after an unknown pull");
+  QVERIFY2(!hasPush(git), "an aborted run is not pushed");
+#endif
+}
+
+/**
+ * @brief A failed pull in a store whose branch has no upstream (rev-list
+ *        cannot count what is behind) had nothing to merge: the run goes on
+ *        with the store as it is, and says so.
+ */
+void tst_imitatepass::aFailedPullWithoutAnUpstreamStillReencrypts() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *' pull') exit 1;;\n"
+                     "  *' rev-list --count HEAD..@{upstream}') exit 128;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  Recorder rec;
+  QList<QStringList> git;
+  int encrypts = 0;
+  QVERIFY(runReencryptWithGit(storeDir.path(), fakeGit, rec, &git, &encrypts,
+                              true, true));
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+  QCOMPARE(encrypts, 1);
+  QVERIFY2(std::any_of(rec.statusMessages.cbegin(), rec.statusMessages.cend(),
+                       [](const QString &m) {
+                         return m.contains("Git pull failed") &&
+                                m.contains("as it is");
+                       }),
+           qPrintable(rec.statusMessages.join(" | ")));
+  QVERIFY2(std::any_of(git.cbegin(), git.cend(),
+                       [](const QStringList &c) {
+                         return c.contains(QStringLiteral("rev-list"));
+                       }),
+           "the run must ask how far behind its upstream the store is");
+#endif
+}
+
+/**
+ * @brief A yes to the question about entries a list member would gain
+ *        covers the entries it was given for, no more: the run that follows
+ *        re-encrypts those to the list and leaves the other named entry as
+ *        it was, without asking about it again.
+ */
+void tst_imitatepass::aYesReencryptsOnlyTheEntriesAgreedTo() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store = tmp.path();
+  const QString logPath = QDir(store).filePath("gpg-argv.log");
+  const QString script = QDir(store).filePath("group-gpg.sh");
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    QTextStream out(&f);
+    // Every entry only A reads; the list `grp` encrypts to A and B.
+    out << "#!/bin/sh\n"
+        << "printf '%s\\n' \"$*\" >> '" << logPath << "'\n"
+        << "out=''; prev=''\n"
+        << "for a in \"$@\"; do [ \"$prev\" = '--output' ] && out=\"$a\"; "
+           "prev=\"$a\"; done\n"
+        << "case \"$*\" in\n"
+        << "  *--list-only*probe.gpg*) echo '[GNUPG:] ENC_TO AAAAAAAAAAAAAAAA "
+           "18 0'; echo '[GNUPG:] ENC_TO BBBBBBBBBBBBBBBB 18 0';;\n"
+        << "  *--list-only*) echo '[GNUPG:] ENC_TO AAAAAAAAAAAAAAAA 18 0';;\n"
+        << "  *--list-keys) printf 'pub:u:255:22:AAAAAAAAAAAAAAAA:::::::::\\n"
+           "fpr:::::::::AAAA111111111111111111111111111111111111:\\n"
+           "uid:u::::::::Alice <a@example.org>:\\n"
+           "pub:u:255:22:BBBBBBBBBBBBBBBB:::::::::\\n"
+           "fpr:::::::::BBBB222222222222222222222222222222222222:\\n"
+           "uid:u::::::::Bob <b@example.org>:\\n';;\n"
+        << "  -d\\ *) cat >/dev/null; printf 'plaintext\\n';;\n"
+        << "  *-eq*) cat >/dev/null; printf 'ciphertext\\n' > \"$out\";;\n"
+        << "esac\n"
+        << "exit 0\n";
+    out.flush();
+    f.close();
+    QVERIFY(QFile::setPermissions(script, QFile::ReadOwner | QFile::WriteOwner |
+                                              QFile::ExeOwner));
+  }
+  const QString agreed = QDir(store).filePath("agreed.gpg");
+  const QString other = QDir(store).filePath("other.gpg");
+  {
+    QFile list(QDir(store).filePath(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("grp\n") > 0);
+    QFile a(agreed);
+    QVERIFY(a.open(QIODevice::WriteOnly));
+    QVERIFY(a.write("sealed-a") > 0);
+    QFile o(other);
+    QVERIFY(o.open(QIODevice::WriteOnly));
+    QVERIFY(o.write("sealed-o") > 0);
+  }
+  ImitatePass pass;
+  pass.init(settingsFor(store, script));
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(store);
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCoreApplication::processEvents();
+  QCOMPARE(unexpected.count(), 1);
+  QStringList named = unexpected.first().at(1).toStringList();
+  named.sort();
+  QCOMPARE(named, (QStringList{agreed, other}));
+
+  unexpected.clear();
+  endSpy.clear();
+  QFile::remove(logPath);
+  pass.reencryptAlso(store, {agreed}, settingsFor(store, script));
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCoreApplication::processEvents();
+  QCOMPARE(unexpected.count(), 0);
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+  QList<QStringList> entryEncrypts;
+  for (const QStringList &call : encryptCalls(loggedCalls(logPath))) {
+    if (!call.join(' ').contains(QStringLiteral("probe.gpg"))) {
+      entryEncrypts << call;
+    }
+  }
+  QCOMPARE(entryEncrypts.size(), 1);
+  QCOMPARE(recipientsOf(entryEncrypts.first()), QStringList{"grp"});
+  QCOMPARE(contentsOf(agreed), QByteArrayLiteral("ciphertext\n"));
+  QCOMPARE(contentsOf(other), QByteArrayLiteral("sealed-o"));
+  QVERIFY2(!rec.statusMessages.isEmpty() &&
+               rec.statusMessages.last().contains(
+                   QStringLiteral("1 files re-encrypted")),
+           qPrintable(rec.statusMessages.join(" | ")));
+#endif
+}
+
+/**
+ * @brief As `pass mv`, what is moved under another folder's list is
+ *        encrypted for that list: a single entry and a folder without a list
+ *        of its own are re-encrypted, each on its own, and the entries that
+ *        were there already are left alone. A rename under the same list
+ *        re-encrypts nothing.
+ */
+void tst_imitatepass::moveIntoAnotherListReencryptsWhatMovedOnly() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  const QList<QPair<QString, QByteArray>> files{
+      {QStringLiteral("team/.gpg-id"), "FEDCBA9876543210\n"},
+      {QStringLiteral("team/neighbour.gpg"), "neighbour bytes"},
+      {QStringLiteral("plain/x.gpg"), "x bytes"}};
+  for (const auto &file : files) {
+    QFile f(root.filePath(file.first));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write(file.second) > 0);
+  }
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+
+  pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
+            root.filePath(QStringLiteral("team")), false);
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QList<QStringList> encrypts = encryptCalls(loggedCalls(logPath));
+  QCOMPARE(encrypts.size(), 1);
+  QCOMPARE(recipientsOf(encrypts.first()),
+           QStringList{QStringLiteral("FEDCBA9876543210")});
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("team/entry0.gpg"))),
+           QByteArrayLiteral("ciphertext\n"));
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("team/neighbour.gpg"))),
+           QByteArrayLiteral("neighbour bytes"));
+
+  pass.Move(root.filePath(QStringLiteral("plain")),
+            root.filePath(QStringLiteral("team")), false);
+  QVERIFY(endSpy.count() > 1 || endSpy.wait(15000));
+  encrypts = encryptCalls(loggedCalls(logPath));
+  QCOMPARE(encrypts.size(), 2);
+  QCOMPARE(recipientsOf(encrypts.last()),
+           QStringList{QStringLiteral("FEDCBA9876543210")});
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("team/plain/x.gpg"))),
+           QByteArrayLiteral("ciphertext\n"));
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("team/neighbour.gpg"))),
+           QByteArrayLiteral("neighbour bytes"));
+
+  // A rename under the same list.
+  pass.Move(root.filePath(QStringLiteral("team/neighbour.gpg")),
+            root.filePath(QStringLiteral("team/renamed")), false);
+  QTest::qWait(300);
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("team/renamed.gpg"))),
+           QByteArrayLiteral("neighbour bytes"));
+  QCOMPARE(startSpy.count(), 2);
+  QCOMPARE(encryptCalls(loggedCalls(logPath)).size(), 2);
+  QCOMPARE(criticalSpy.count(), 0);
+#endif
+}
+
+/**
+ * @brief A folder that has its own list takes it along wherever it is
+ *        moved: its entries keep the recipients they had, so nothing is
+ *        re-encrypted.
+ */
+void tst_imitatepass::aFolderMovedWithItsOwnListIsNotReencrypted() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  QVERIFY(root.mkpath(QStringLiteral("archive")));
+  for (const auto &file : QList<QPair<QString, QByteArray>>{
+           {QStringLiteral("team/.gpg-id"), "FEDCBA9876543210\n"},
+           {QStringLiteral("team/x.gpg"), "x bytes"}}) {
+    QFile f(root.filePath(file.first));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write(file.second) > 0);
+  }
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
+
+  pass.Move(root.filePath(QStringLiteral("team")),
+            root.filePath(QStringLiteral("archive")), false);
+  QTest::qWait(300);
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("archive/team/x.gpg"))),
+           QByteArrayLiteral("x bytes"));
+  QCOMPARE(startSpy.count(), 0);
+  QVERIFY(encryptCalls(loggedCalls(logPath)).isEmpty());
+  QCOMPARE(criticalSpy.count(), 0);
+#endif
+}
+
+/**
+ * @brief While a folder is being re-encrypted, a move out of it or into it
+ *        is refused with a dialog and changes nothing: the worker has
+ *        listed its entries and would miss or rewrite what moved. A move
+ *        elsewhere in the store goes ahead.
+ */
+void tst_imitatepass::aMoveIntoTheFolderBeingReencryptedIsRefused() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a blocking fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  QVERIFY(root.mkpath(QStringLiteral("other")));
+  for (const QString &name :
+       {QStringLiteral("team/a.gpg"), QStringLiteral("other/b.gpg")}) {
+    QFile f(root.filePath(name));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("bytes") > 0);
+  }
+  QTemporaryDir toolsDir;
+  QVERIFY(toolsDir.isValid());
+  const QString marker = QDir(toolsDir.path()).filePath("started");
+  const QString fakeGpg = writeBlockingGpg(toolsDir.path(), marker, 30);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(root.filePath(QStringLiteral("team")));
+  QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(marker), 10000);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  // Out of the folder being re-encrypted, and into it.
+  pass.Move(root.filePath(QStringLiteral("team/a.gpg")),
+            root.filePath(QStringLiteral("moved")), false);
+  pass.Move(root.filePath(QStringLiteral("other/b.gpg")),
+            root.filePath(QStringLiteral("team")), false);
+  QCOMPARE(criticalSpy.count(), 2);
+  for (const QList<QVariant> &call : std::as_const(criticalSpy)) {
+    QCOMPARE(call.at(0).toString(), QStringLiteral("Move not started"));
+  }
+  QVERIFY(QFileInfo::exists(root.filePath(QStringLiteral("team/a.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("moved.gpg"))));
+  QVERIFY(QFileInfo::exists(root.filePath(QStringLiteral("other/b.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("team/b.gpg"))));
+
+  // Elsewhere in the store.
+  pass.Move(root.filePath(QStringLiteral("other/b.gpg")),
+            root.filePath(QStringLiteral("other/c")), false);
+  QCOMPARE(criticalSpy.count(), 2);
+  QVERIFY(QFileInfo::exists(root.filePath(QStringLiteral("other/c.gpg"))));
+
+  pass.cancelReencryptPath();
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+#endif
+}
+
+/**
+ * @brief With Git a move settles only once git mv has run. Until then a
+ *        second move of the same source, or onto the same destination, is
+ *        refused with a dialog instead of being queued behind it.
+ */
+void tst_imitatepass::aMoveOfAPathStillBeingMovedIsRefused() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a slow fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 2));
+  const QDir root(storeDir.path());
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog, QStringLiteral("  mv\\ *) sleep 1;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy moveSpy(&pass, &Pass::finishedMove);
+
+  pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
+            root.filePath(QStringLiteral("renamed")), false);
+  pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
+            root.filePath(QStringLiteral("elsewhere")), false);
+  pass.Move(root.filePath(QStringLiteral("entry1.gpg")),
+            root.filePath(QStringLiteral("renamed")), false);
+  QCOMPARE(criticalSpy.count(), 2);
+  for (const QList<QVariant> &call : std::as_const(criticalSpy)) {
+    QCOMPARE(call.at(0).toString(), QStringLiteral("Move not started"));
+  }
+  QVERIFY(moveSpy.count() > 0 || moveSpy.wait(10000));
+  QTest::qWait(300);
+  QCOMPARE(moveSpy.count(), 1);
+  int mvs = 0;
+  for (const QStringList &call : loggedCalls(gitLog)) {
+    mvs += call.value(0) == QStringLiteral("mv") ? 1 : 0;
+  }
+  QCOMPARE(mvs, 1);
+#endif
+}
+
+/**
+ * @brief A push asked for while a move is still running through Git waits
+ *        for the move: it would otherwise publish the store before the move
+ *        is committed. Once the move has settled, the push goes, once.
+ */
+void tst_imitatepass::aPushAskedForDuringAMoveWaitsForTheMove() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a slow fake git");
+#else
+  // By hand, and the automatic push that follows an edit.
+  for (const bool automatic : {false, true}) {
+    QTemporaryDir storeDir;
+    QVERIFY(storeDir.isValid());
+    QVERIFY(populateStore(storeDir.path(), 1));
+    const QDir root(storeDir.path());
+    const QString gitLog = root.filePath("git-argv.log");
+    const QString fakeGit = writeScriptedGit(
+        storeDir.path(), gitLog, QStringLiteral("  mv\\ *) sleep 1;;"));
+    QVERIFY(!fakeGit.isEmpty());
+    AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+    s.useGit = true;
+    s.gitExecutable = fakeGit;
+    ImitatePass pass;
+    pass.init(s);
+    QSignalSpy moveSpy(&pass, &Pass::finishedMove);
+    QSignalSpy pushSpy(&pass, &Pass::finishedGitPush);
+
+    pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
+              root.filePath(QStringLiteral("renamed")), false);
+    if (automatic) {
+      pass.GitPushAutomatic();
+    } else {
+      pass.GitPush();
+    }
+    QVERIFY(moveSpy.count() > 0 || moveSpy.wait(10000));
+    QVERIFY(pushSpy.count() > 0 || pushSpy.wait(5000));
+    QTest::qWait(300);
+    QStringList subcommands;
+    for (const QStringList &call : loggedCalls(gitLog)) {
+      subcommands << call.value(0);
+    }
+    QCOMPARE(subcommands,
+             (QStringList{QStringLiteral("mv"), QStringLiteral("commit"),
+                          QStringLiteral("push")}));
+  }
+#endif
+}
+
+/**
+ * @brief Before an edit is saved, the question names whoever the entry's
+ *        list encrypts to and its recipient IDs do not: a subkey counts for
+ *        its primary key, a key without a user ID is named by its ID, and a
+ *        key gpg encrypts to but does not list still counts. When the entry
+ *        already reaches everyone on the list, nothing is asked.
+ */
+void tst_imitatepass::editReadersNameOnlyWhoWouldGainTheEntry() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  QTemporaryDir stateDir;
+  QVERIFY(stateDir.isValid());
+  const QDir state(stateDir.path());
+  const QString fa = QStringLiteral("AAAA") + QString(36, QLatin1Char('1'));
+  const QString fb = QStringLiteral("BBBB") + QString(36, QLatin1Char('2'));
+  {
+    // Alice has two user IDs and a subkey; B has no user ID; the last key
+    // block's own ID field is empty.
+    QFile keys(state.filePath(QStringLiteral("keys")));
+    QVERIFY(keys.open(QIODevice::WriteOnly));
+    QVERIFY(
+        keys.write(QStringLiteral("pub:u:255:22:AAAAAAAAAAAAAAAA:::::::::\n"
+                                  "fpr:::::::::%1:\n"
+                                  "uid:u::::::::Alice <a@example.org>:\n"
+                                  "uid:u::::::::Alice Again <a2@example.org>:\n"
+                                  "sub:u:255:18:A2A2A2A2A2A2A2A2:::::::::\n"
+                                  "fpr:::::::::A2A2%3:\n"
+                                  "pub:u:255:22:BBBBBBBBBBBBBBBB:::::::::\n"
+                                  "fpr:::::::::%2:\n"
+                                  "pub:u:255:22::::::::::\n"
+                                  "fpr:::::::::DDDD%3:\n")
+                       .arg(fa, fb, QString(36, QLatin1Char('4')))
+                       .toUtf8()) > 0);
+  }
+  const QString fakeGpg = writeReadersGpg(stateDir.path());
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  const QString entryIds = state.filePath(QStringLiteral("entry-ids"));
+  const QString probeIds = state.filePath(QStringLiteral("probe-ids"));
+
+  // Read by Alice's subkey; the list reaches Alice, B and a key gpg found
+  // for the probe but does not list.
+  QVERIFY(writeEncTo(entryIds, {QStringLiteral("A2A2A2A2A2A2A2A2")}));
+  QVERIFY(writeEncTo(probeIds, {QStringLiteral("AAAAAAAAAAAAAAAA"),
+                                QStringLiteral("BBBBBBBBBBBBBBBB"),
+                                QStringLiteral("CCCCCCCCCCCCCCCC")}));
+  Pass::EditReaders readers =
+      pass.readersAnEditWouldAdd(QStringLiteral("entry0"));
+  QCOMPARE(readers.names,
+           (QStringList{fb.right(16), QStringLiteral("CCCCCCCCCCCCCCCC")}));
+  QVERIFY(!readers.notSavedHere);
+
+  // Read by B only: Alice gains it, named by her first user ID.
+  QVERIFY(writeEncTo(entryIds, {QStringLiteral("BBBBBBBBBBBBBBBB")}));
+  QVERIFY(writeEncTo(probeIds, {QStringLiteral("AAAAAAAAAAAAAAAA"),
+                                QStringLiteral("BBBBBBBBBBBBBBBB")}));
+  readers = pass.readersAnEditWouldAdd(QStringLiteral("entry0"));
+  QCOMPARE(readers.names,
+           QStringList{
+               QStringLiteral("Alice <a@example.org> (%1)").arg(fa.right(16))});
+
+  // Read by everyone the list reaches: nothing to ask.
+  QVERIFY(writeEncTo(entryIds, {QStringLiteral("AAAAAAAAAAAAAAAA"),
+                                QStringLiteral("BBBBBBBBBBBBBBBB")}));
+  readers = pass.readersAnEditWouldAdd(QStringLiteral("entry0"));
+  QVERIFY2(readers.names.isEmpty(), qPrintable(readers.names.join('|')));
+  QVERIFY(!readers.notSavedHere);
+
+  // A keyring that cannot be listed tells no ID's key: none is taken as
+  // reading the entry already, and each is named by its ID.
+  {
+    QFile marker(state.filePath(QStringLiteral("keys-fail")));
+    QVERIFY(marker.open(QIODevice::WriteOnly));
+  }
+  readers = pass.readersAnEditWouldAdd(QStringLiteral("entry0"));
+  QCOMPARE(readers.names, (QStringList{QStringLiteral("AAAAAAAAAAAAAAAA"),
+                                       QStringLiteral("BBBBBBBBBBBBBBBB")}));
+#endif
+}
+
+/**
+ * @brief The question before an edit is only asked when its answer can be
+ *        told: a name that is no entry, a list that cannot be read or names
+ *        nobody, a probe gpg refuses or whose recipients it does not say,
+ *        and an entry gpg lists no recipients for all ask nothing (Insert()
+ *        refuses or carries out the save). An entry whose recipient IDs are
+ *        all hidden asks about anyone on the list.
+ */
+void tst_imitatepass::editReadersAskNothingWhenTheyCannotBeTold() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("folder.gpg")));
+  QTemporaryDir stateDir;
+  QVERIFY(stateDir.isValid());
+  const QDir state(stateDir.path());
+  {
+    QFile keys(state.filePath(QStringLiteral("keys")));
+    QVERIFY(keys.open(QIODevice::WriteOnly));
+    QVERIFY(keys.write("pub:u:255:22:AAAAAAAAAAAAAAAA:::::::::\n"
+                       "fpr:::::::::AAAA111111111111111111111111111111111111:\n"
+                       "uid:u::::::::Alice <a@example.org>:\n") > 0);
+  }
+  const QString fakeGpg = writeReadersGpg(stateDir.path());
+  QVERIFY(!fakeGpg.isEmpty());
+  const QString entryIds = state.filePath(QStringLiteral("entry-ids"));
+  const QString probeIds = state.filePath(QStringLiteral("probe-ids"));
+  const QString probeFails = state.filePath(QStringLiteral("probe-fails"));
+  QVERIFY(writeEncTo(entryIds, {QStringLiteral("BBBBBBBBBBBBBBBB")}));
+  QVERIFY(writeEncTo(probeIds, {QStringLiteral("AAAAAAAAAAAAAAAA")}));
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  const Pass::EditReaders none;
+  const QString entry = QStringLiteral("entry0");
+  // The setup asks about Alice, so each case below is the one change.
+  QCOMPARE(pass.readersAnEditWouldAdd(entry).names.size(), 1);
+
+  QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("new-one")), none);
+  QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("folder")), none);
+  {
+    QFile marker(probeFails);
+    QVERIFY(marker.open(QIODevice::WriteOnly));
+  }
+  QCOMPARE(pass.readersAnEditWouldAdd(entry), none);
+  QVERIFY(QFile::remove(probeFails));
+  QVERIFY(writeEncTo(probeIds, {}));
+  QCOMPARE(pass.readersAnEditWouldAdd(entry), none);
+  QVERIFY(writeEncTo(probeIds, {QStringLiteral("AAAAAAAAAAAAAAAA")}));
+  QVERIFY(writeEncTo(entryIds, {}));
+  QCOMPARE(pass.readersAnEditWouldAdd(entry), none);
+
+  // Hidden recipient IDs (throw-keyids): who reads it cannot be told.
+  QVERIFY(writeEncTo(entryIds, {QStringLiteral("0000000000000000"),
+                                QStringLiteral("0000000000000000")}));
+  const Pass::EditReaders hidden = pass.readersAnEditWouldAdd(entry);
+  QCOMPARE(hidden.names.size(), 1);
+  QVERIFY2(hidden.names.first().contains(QStringLiteral("cannot be told")),
+           qPrintable(hidden.names.first()));
+  QVERIFY(!hidden.notSavedHere);
+
+  // A list of no recipients, and one too large to read.
+  QFile list(root.filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  QVERIFY(list.write("\n") > 0);
+  list.close();
+  QCOMPARE(pass.readersAnEditWouldAdd(entry), none);
+  QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+  QVERIFY(list.write(QByteArray(Util::kMaxGpgIdBytes + 1, 'A')) > 0);
+  list.close();
+  QCOMPARE(pass.readersAnEditWouldAdd(entry), none);
+#endif
+}
+
+/**
+ * @brief A recipient list larger than any list could be is not read whole
+ *        to find out: the save is refused, saying why, and gpg is never
+ *        started.
+ */
+void tst_imitatepass::insertRefusesARecipientListTooLargeToRead() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  {
+    QFile list(root.filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(list.open(QIODevice::WriteOnly | QIODevice::Truncate));
+    const QByteArray line("0123456789ABCDEF\n");
+    QByteArray big;
+    while (big.size() <= Util::kMaxGpgIdBytes)
+      big += line;
+    QVERIFY(list.write(big) == big.size());
+  }
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  pass.Insert(QStringLiteral("new"), QStringLiteral("secret\n"), false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Check .gpg-id file signature!"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("cannot be read as a recipient list")),
+           qPrintable(criticalSpy.first().at(1).toString()));
+  QTest::qWait(200);
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("new.gpg"))));
+  QVERIFY2(loggedCalls(logPath).isEmpty(), "gpg must not be started");
+#endif
+}
+
+/**
+ * @brief Saving the recipients a folder already has, with its list already
+ *        committed, stages nothing new: no empty commit is attempted (it
+ *        would fail and read as a failed change), the entries are still
+ *        re-encrypted and the interface hears finishedInit.
+ */
+void tst_imitatepass::initCommitsNothingWhenTheListIsAlreadyCommitted() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  const QString gpgLog = root.filePath("gpg-argv.log");
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), gpgLog);
+  // Every git call succeeds: `diff --cached --quiet` says nothing is staged.
+  const QString fakeGit = writeRecordingGit(storeDir.path(), gitLog);
+  QVERIFY(!fakeGpg.isEmpty() && !fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.useGit = true;
+  s.addGPGId = true;
+  s.gitExecutable = fakeGit;
+  pass.init(s);
+  QSignalSpy initSpy(&pass, &Pass::finishedInit);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  pass.Init(root.path() + QLatin1Char('/'),
+            {user(QStringLiteral("0123456789ABCDEF"))});
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QVERIFY(initSpy.count() > 0 || initSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 0);
+  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 1);
+  const QList<QStringList> git = loggedCalls(gitLog);
+  QVERIFY2(std::any_of(git.cbegin(), git.cend(),
+                       [](const QStringList &c) {
+                         return c.contains(QStringLiteral("diff")) &&
+                                c.contains(QStringLiteral("--quiet"));
+                       }),
+           "git must be asked whether anything is staged");
+  QVERIFY2(std::none_of(git.cbegin(), git.cend(),
+                        [](const QStringList &c) {
+                          return c.contains(QStringLiteral("commit")) &&
+                                 c.join(' ').contains(
+                                     QStringLiteral(".gpg-id"));
+                        }),
+           "no commit of an unchanged list");
+#endif
+}
+
+/**
+ * @brief When git cannot say whether the new list is staged (`diff --cached`
+ *        fails without a word), the change is treated as not committed: the
+ *        entries are still re-encrypted, and the dialog quotes git's exit
+ *        code since there is no message to show.
+ */
+void tst_imitatepass::initNamesGitsExitCodeWhenTheStagedCheckFails() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  const QString gpgLog = root.filePath("gpg-argv.log");
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), gpgLog);
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *' diff --cached --quiet '*) exit 128;;"));
+  QVERIFY(!fakeGpg.isEmpty() && !fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.useGit = true;
+  s.addGPGId = true;
+  s.gitExecutable = fakeGit;
+  pass.init(s);
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+
+  pass.Init(root.path() + QLatin1Char('/'),
+            {user(QStringLiteral("FEDCBA9876543210"))});
+  QVERIFY2(errorSpy.count() > 0, "the failed git step must be reported");
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QTest::qWait(200);
+  QCoreApplication::processEvents();
+  const QList<QStringList> enc = encryptCalls(loggedCalls(gpgLog));
+  QCOMPARE(enc.size(), 1);
+  QCOMPARE(recipientsOf(enc.first()),
+           QStringList{QStringLiteral("FEDCBA9876543210")});
+  QCOMPARE(rec.criticals.size(), 1);
+  QVERIFY2(rec.criticals.first().contains(
+               QStringLiteral("Git exited with code 128.")),
+           qPrintable(rec.criticals.first()));
+  const QList<QStringList> git = loggedCalls(gitLog);
+  QVERIFY2(std::none_of(git.cbegin(), git.cend(),
+                        [](const QStringList &c) {
+                          return c.contains(QStringLiteral("commit"));
+                        }),
+           "nothing may be committed after the failed check");
+#endif
+}
+
+/**
+ * @brief A pull can make the folder being re-encrypted a link to somewhere
+ *        outside the store. The run checks again after its pull and leaves
+ *        it alone with a dialog: recovery and the walk would otherwise
+ *        rename and rewrite files beyond the store.
+ */
+void tst_imitatepass::aFolderAPullTurnsIntoALinkIsLeftAlone() {
+#ifdef Q_OS_WIN
+  QSKIP("uses symlinks and shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  {
+    QFile f(root.filePath(QStringLiteral("team/x.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("x bytes") > 0);
+  }
+  QTemporaryDir outside;
+  QVERIFY(outside.isValid());
+  const QString outsideEntry =
+      QDir(outside.path()).filePath(QStringLiteral("y.gpg"));
+  {
+    QFile f(outsideEntry);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("outside bytes") > 0);
+  }
+  const QString team = root.filePath(QStringLiteral("team"));
+  const QString gpgLog = root.filePath("gpg-argv.log");
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), gpgLog);
+  const QString fakeGit = writeScriptedGit(
+      storeDir.path(), gitLog,
+      QStringLiteral("  *' pull') rm -rf '%1' && ln -s '%2' '%1';;")
+          .arg(team, outside.path()));
+  QVERIFY(!fakeGpg.isEmpty() && !fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  s.autoPull = true;
+  s.autoPush = true;
+  pass.init(s);
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(team);
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QTest::qWait(300);
+  QCoreApplication::processEvents();
+  QVERIFY2(QFileInfo(team).isSymLink(), "the pull must have made the link");
+  QCOMPARE(rec.criticals.size(), 1);
+  QVERIFY2(rec.criticals.first().contains(QStringLiteral("after pulling")),
+           qPrintable(rec.criticals.first()));
+  QVERIFY(encryptCalls(loggedCalls(gpgLog)).isEmpty());
+  QCOMPARE(contentsOf(outsideEntry), QByteArrayLiteral("outside bytes"));
+  QVERIFY2(!hasPush(loggedCalls(gitLog)), "an aborted run is not pushed");
+#endif
+}
+
+/**
+ * @brief A store that sets pass.signcommits gets a signed commit for a new
+ *        entry too, as pass does, not only for the commits of a run.
+ */
+void tst_imitatepass::aStoreThatSignsCommitsGetsASignedInsertCommit() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  const QString gpgLog = root.filePath("gpg-argv.log");
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), gpgLog);
+  const QString fakeGit =
+      writeScriptedGit(storeDir.path(), gitLog,
+                       QStringLiteral("  *' pass.signcommits') echo true;;"));
+  QVERIFY(!fakeGpg.isEmpty() && !fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  pass.init(s);
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("new"), QStringLiteral("secret\n"), false);
+  QVERIFY(insertSpy.count() > 0 || insertSpy.wait(10000));
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("new.gpg"))),
+           QByteArrayLiteral("ciphertext\n"));
+  QList<QStringList> commits;
+  for (const QStringList &c : loggedCalls(gitLog)) {
+    if (c.value(0) == QStringLiteral("commit")) {
+      commits << c;
+    }
+  }
+  QCOMPARE(commits.size(), 1);
+  QCOMPARE(commits.first().value(1), QStringLiteral("-S"));
+  QVERIFY2(commits.first().join(' ').contains(
+               QStringLiteral("Add for new using QtPass.")),
+           qPrintable(commits.first().join(' ')));
+#endif
+}
+
+/**
+ * @brief With Git off, pulling and pushing do nothing at all; with Git on
+ *        but no git executable set, the user is told git was skipped rather
+ *        than the queue being handed an empty program. A cancel with no run
+ *        in progress changes nothing.
+ */
+void tst_imitatepass::gitStaysQuietWhenItIsOff() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a recording fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QString gitLog = QDir(storeDir.path()).filePath("git-argv.log");
+  const QString fakeGit = writeRecordingGit(storeDir.path(), gitLog);
+  QVERIFY(!fakeGit.isEmpty());
+  AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+  s.gitExecutable = fakeGit;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy statusSpy(&pass, &Pass::statusMsg);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.GitPull();
+  pass.GitPull_b(1000);
+  pass.GitPush();
+  pass.cancelReencryptPath();
+  QTest::qWait(300);
+  QVERIFY2(!QFileInfo::exists(gitLog), "git must not be started");
+  QCOMPARE(statusSpy.count(), 0);
+  QCOMPARE(endSpy.count(), 0);
+
+  s.useGit = true;
+  s.gitExecutable.clear();
+  pass.init(s);
+  pass.GitPull();
+  pass.GitPush();
+  QCOMPARE(statusSpy.count(), 2);
+  for (const QList<QVariant> &call : std::as_const(statusSpy)) {
+    QVERIFY2(call.at(0).toString().contains(
+                 QStringLiteral("Git executable not configured")),
+             qPrintable(call.at(0).toString()));
+  }
+
+  // A run then works without Git: no backup commit, nothing pushed.
+  const QString gpgLog = QDir(storeDir.path()).filePath("gpg-argv.log");
+  s.gpgExecutable = writeRecordingGpg(storeDir.path(), gpgLog);
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  s.autoPush = true;
+  pass.init(s);
+  statusSpy.clear();
+  pass.reencryptPath(storeDir.path());
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 1);
+  for (const QList<QVariant> &call : std::as_const(statusSpy)) {
+    QVERIFY2(!call.at(0).toString().contains(QStringLiteral("backup")) &&
+                 !call.at(0).toString().contains(QStringLiteral("Updating")),
+             qPrintable(call.at(0).toString()));
+  }
+  QVERIFY2(!QFileInfo::exists(gitLog), "git must not be started");
+#endif
+}
+
+/**
+ * @brief Re-encrypting one path (what a move hands over) takes it only when
+ *        it is an entry: a file that is no `.gpg` entry is left alone and
+ *        the run reports nothing re-encrypted, while an entry on its own is
+ *        re-encrypted without its neighbours.
+ */
+void tst_imitatepass::reencryptOfOnePathTakesOnlyAnEntry() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 2));
+  const QDir root(storeDir.path());
+  const QString notes = root.filePath(QStringLiteral("notes.txt"));
+  {
+    QFile f(notes);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("plain notes") > 0);
+  }
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+
+  pass.reencryptPath(notes);
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCoreApplication::processEvents();
+  QVERIFY2(!QFileInfo::exists(logPath), "gpg must not be started");
+  QCOMPARE(contentsOf(notes), QByteArrayLiteral("plain notes"));
+  QVERIFY2(!rec.statusMessages.isEmpty() &&
+               rec.statusMessages.last().contains(
+                   QStringLiteral("0 files re-encrypted")),
+           qPrintable(rec.statusMessages.join(" | ")));
+
+  pass.reencryptPath(root.filePath(QStringLiteral("entry1.gpg")));
+  QVERIFY(endSpy.count() > 1 || endSpy.wait(15000));
+  QCoreApplication::processEvents();
+  QCOMPARE(encryptCalls(loggedCalls(logPath)).size(), 1);
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("entry1.gpg"))),
+           QByteArrayLiteral("ciphertext\n"));
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("entry0.gpg"))),
+           QByteArrayLiteral("not really encrypted"));
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+#endif
+}
+
+/**
+ * @brief gpg exiting 0 with no output is not a decryption: an entry that
+ *        decrypts to nothing, or a new ciphertext that reads back as
+ *        nothing, fails the entry and leaves it as it was.
+ */
+void tst_imitatepass::reencryptFailsWhenADecryptionGivesNothing() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  // The entry itself (read on stdin), then the new ciphertext (a .tmp).
+  for (const QString &decrypt :
+       {QStringLiteral("cat >/dev/null"),
+        QStringLiteral("case \"$last\" in *.tmp) ;; *) printf "
+                       "'plaintext\\n';; esac")}) {
+    QTemporaryDir storeDir;
+    QVERIFY(storeDir.isValid());
+    QVERIFY(populateStore(storeDir.path(), 1));
+    const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+    const QString fakeGpg = writeCustomGpg(
+        storeDir.path(), logPath, {{QStringLiteral("decrypt"), decrypt}});
+    QVERIFY(!fakeGpg.isEmpty());
+    QStringList criticals;
+    QStringList status;
+    QList<QStringList> calls;
+    expectSingleFailureLeavesEntryIntact(storeDir.path(), fakeGpg, &criticals,
+                                         &status, &calls, logPath);
+    if (QTest::currentTestFailed())
+      return;
+    QCOMPARE(contentsOf(QDir(storeDir.path()).filePath("entry0.gpg")),
+             QByteArrayLiteral("not really encrypted"));
+  }
+#endif
+}
+
+/**
+ * @brief Only the users ticked in the dialog go into the list: one left
+ *        unticked is neither written nor encrypted to.
+ */
+void tst_imitatepass::initWritesOnlyTheEnabledUsers() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeRecordingGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), fakeGpg));
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  UserInfo unticked = user(QStringLiteral("0123456789ABCDEF"));
+  unticked.enabled = false;
+  pass.Init(root.path() + QLatin1Char('/'),
+            {unticked, user(QStringLiteral("FEDCBA9876543210"))});
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCOMPARE(criticalSpy.count(), 0);
+  QCOMPARE(contentsOf(root.filePath(".gpg-id")),
+           QByteArrayLiteral("FEDCBA9876543210\n"));
+  const QList<QStringList> enc = encryptCalls(loggedCalls(logPath));
+  QCOMPARE(enc.size(), 1);
+  QCOMPARE(recipientsOf(enc.first()),
+           QStringList{QStringLiteral("FEDCBA9876543210")});
+#endif
+}
+
+/**
+ * @brief While one run is active another cannot start: asking to re-encrypt
+ *        again, or to re-encrypt entries the user agreed to, says a run is
+ *        already going, and a copy made meanwhile is placed but left for a
+ *        later run instead of being taken into this one.
+ */
+void tst_imitatepass::aSecondRunWaitsWhileOneIsActive() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a blocking fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  QVERIFY(root.mkpath(QStringLiteral("other")));
+  for (const QString &name :
+       {QStringLiteral("team/a.gpg"), QStringLiteral("other/b.gpg")}) {
+    QFile f(root.filePath(name));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("bytes") > 0);
+  }
+  QTemporaryDir toolsDir;
+  QVERIFY(toolsDir.isValid());
+  const QString marker = QDir(toolsDir.path()).filePath("started");
+  const QString fakeGpg = writeBlockingGpg(toolsDir.path(), marker, 30);
+  QVERIFY(!fakeGpg.isEmpty());
+  const AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.reencryptPath(root.filePath(QStringLiteral("team")));
+  QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(marker), 10000);
+  QSignalSpy statusSpy(&pass, &Pass::statusMsg);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  pass.reencryptPath(root.path(), s);
+  pass.reencryptAlso(root.path(), {root.filePath(QStringLiteral("team/a.gpg"))},
+                     s);
+  pass.Copy(root.filePath(QStringLiteral("other/b.gpg")),
+            root.filePath(QStringLiteral("other/c")), false);
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("other/c.gpg"))),
+           QByteArrayLiteral("bytes"));
+  QCOMPARE(criticalSpy.count(), 0);
+  QCOMPARE(startSpy.count(), 1);
+  QCOMPARE(endSpy.count(), 0);
+  int alreadyRunning = 0;
+  for (const QList<QVariant> &call : std::as_const(statusSpy)) {
+    alreadyRunning +=
+        call.at(0).toString() ==
+                QStringLiteral("A re-encryption is already running")
+            ? 1
+            : 0;
+  }
+  QCOMPARE(alreadyRunning, 3);
+
+  pass.cancelReencryptPath();
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+#endif
+}
+
+/**
+ * @brief Like a delete, a move and a copy are refused while a pull is still
+ *        in flight: the pull's conflict, which no call-time check can see
+ *        yet, could otherwise swallow the change.
+ */
+void tst_imitatepass::refusesToMoveOrCopyWhileAPullIsInFlight() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGit = writeScriptedGit(storeDir.path(), gitLog,
+                                           QStringLiteral("  pull) sleep 2;;"));
+  QVERIFY(!fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy pullSpy(&pass, &Pass::finishedGitPull);
+  pass.GitPull();
+  pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
+            root.filePath(QStringLiteral("moved")), false);
+  pass.Copy(root.filePath(QStringLiteral("entry0.gpg")),
+            root.filePath(QStringLiteral("copied")), false);
+  QCOMPARE(criticalSpy.count(), 2);
+  for (const QList<QVariant> &call : std::as_const(criticalSpy)) {
+    QCOMPARE(call.at(0).toString(), QStringLiteral("Update in progress"));
+  }
+  QVERIFY(QFileInfo::exists(root.filePath(QStringLiteral("entry0.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("moved.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("copied.gpg"))));
+  QVERIFY(pullSpy.count() > 0 || pullSpy.wait(10000));
+#endif
+}
+
+/**
+ * @brief An entry copied in from outside the store is committed under its
+ *        file name alone: a "../.." path or an absolute one would put the
+ *        local layout into a commit that autoPush publishes.
+ */
+void tst_imitatepass::copyFromOutsideTheStoreCommitsOnlyTheName() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a recording fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  QTemporaryDir outside;
+  QVERIFY(outside.isValid());
+  const QString source =
+      QDir(outside.path()).filePath(QStringLiteral("imported.gpg"));
+  {
+    QFile f(source);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("imported bytes") > 0);
+  }
+  const QDir root(storeDir.path());
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString fakeGit = writeRecordingGit(storeDir.path(), gitLog);
+  QVERIFY(!fakeGit.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  pass.init(s);
+  QSignalSpy copySpy(&pass, &Pass::finishedCopy);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.Copy(source, root.path(), false);
+  QVERIFY(copySpy.count() > 0 || copySpy.wait(10000));
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("imported.gpg"))),
+           QByteArrayLiteral("imported bytes"));
+  QStringList messages;
+  for (const QStringList &c : loggedCalls(gitLog)) {
+    if (c.value(0) == QStringLiteral("commit")) {
+      messages << c.join(' ');
+    }
+  }
+  QCOMPARE(messages.size(), 1);
+  QVERIFY2(messages.first().contains(QStringLiteral(
+               "Copied from imported to imported using QtPass.")),
+           qPrintable(messages.first()));
+  QVERIFY2(!messages.first().contains(outside.path()),
+           qPrintable(messages.first()));
+#endif
+}
+
+/**
+ * @brief A leftover temporary the run cannot remove (its folder is read
+ *        only) does not stop the run: a temporary is never a source of
+ *        truth, so it is only logged, and the entries are re-encrypted.
+ */
+void tst_imitatepass::recoveryGoesOnPastTemporariesItCannotRemove() {
+#ifdef Q_OS_WIN
+  QSKIP("uses directory permissions and symlinks");
+#else
+  if (geteuid() == 0)
+    QSKIP("root ignores directory permissions");
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("locked")));
+  const QString stale =
+      root.filePath(QStringLiteral("locked/.qtpass-abcdef.tmp"));
+  const QString link =
+      root.filePath(QStringLiteral("locked/x.gpg.reencrypt.tmp"));
+  {
+    QFile f(stale);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("half") > 0);
+    // Flushed first: the buffered write would land after the timestamp.
+    QVERIFY(f.flush());
+    QVERIFY(f.setFileTime(QDateTime::currentDateTime().addSecs(-7200),
+                          QFileDevice::FileModificationTime));
+  }
+  QVERIFY(QFile::link(root.filePath(QStringLiteral("entry0.gpg")), link));
+  const QString locked = root.filePath(QStringLiteral("locked"));
+  const auto writable = qScopeGuard([&locked] {
+    QFile::setPermissions(locked, QFile::ReadOwner | QFile::WriteOwner |
+                                      QFile::ExeOwner);
+  });
+  QVERIFY(QFile::setPermissions(locked, QFile::ReadOwner | QFile::ExeOwner));
+  Recorder rec;
+  int encrypts = 0;
+  bool aborted = false;
+  QVERIFY2(runReencrypt(storeDir.path(), rec, &encrypts, &aborted),
+           "re-encryption must finish");
+  QVERIFY2(!aborted, qPrintable(rec.criticals.join(" | ")));
+  QCOMPARE(encrypts, 1);
+  QVERIFY(QFileInfo::exists(stale));
+  QVERIFY(QFileInfo(link).isSymLink());
+  QCOMPARE(contentsOf(root.filePath(QStringLiteral("entry0.gpg"))),
+           QByteArrayLiteral("ciphertext\n"));
+#endif
+}
+
+/**
+ * @brief With pass.signcommits set, the commit of a new recipient list is
+ *        signed as well; when git cannot say what the setting is, the
+ *        commit goes in as git would make it, unsigned.
+ */
+void tst_imitatepass::initSignsTheListCommitWhenTheStoreAsks() {
+#ifdef Q_OS_WIN
+  QSKIP("uses shell scripts as fake gpg and git");
+#else
+  for (const bool asks : {true, false}) {
+    QTemporaryDir storeDir;
+    QVERIFY(storeDir.isValid());
+    QVERIFY(populateStore(storeDir.path(), 1));
+    const QDir root(storeDir.path());
+    const QString gpgLog = root.filePath("gpg-argv.log");
+    const QString gitLog = root.filePath("git-argv.log");
+    const QString fakeGpg = writeRecordingGpg(storeDir.path(), gpgLog);
+    const QString fakeGit = writeScriptedGit(
+        storeDir.path(), gitLog,
+        QStringLiteral("  *' pass.signcommits') %1;;\n"
+                       "  *' diff --cached --quiet '*) exit 1;;")
+            .arg(asks ? QStringLiteral("echo true")
+                      : QStringLiteral("exit 1")));
+    QVERIFY(!fakeGpg.isEmpty() && !fakeGit.isEmpty());
+    ImitatePass pass;
+    AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+    s.useGit = true;
+    s.addGPGId = true;
+    s.gitExecutable = fakeGit;
+    pass.init(s);
+    QSignalSpy initSpy(&pass, &Pass::finishedInit);
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(root.path() + QLatin1Char('/'),
+              {user(QStringLiteral("FEDCBA9876543210"))});
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+    QVERIFY(initSpy.count() > 0 || initSpy.wait(5000));
+    QStringList listCommit;
+    for (const QStringList &c : loggedCalls(gitLog)) {
+      if (c.contains(QStringLiteral("commit")) &&
+          c.join(' ').contains(QStringLiteral("Added .gpg-id"))) {
+        listCommit = c;
+      }
+    }
+    QVERIFY2(!listCommit.isEmpty(), "the new list must be committed");
+    const qsizetype at = listCommit.indexOf(QStringLiteral("commit"));
+    QCOMPARE(listCommit.value(at + 1) == QStringLiteral("-S"), asks);
+  }
+#endif
+}
+
+/**
+ * @brief A move or copy whose source is gone (removed by a pull, say, while
+ *        the menu was open) changes nothing: the move is dropped without a
+ *        word, as there is nothing left to move, and the copy says it failed.
+ */
+void tst_imitatepass::moveAndCopyOfAMissingSourceChangeNothing() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), unstartableGpg()));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
+  const QString missing = root.filePath(QStringLiteral("gone.gpg"));
+
+  pass.Move(missing, root.filePath(QStringLiteral("moved")), false);
+  QCOMPARE(criticalSpy.count(), 0);
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("moved.gpg"))));
+
+  pass.Copy(missing, root.filePath(QStringLiteral("copied")), false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(), QStringLiteral("Copy failed"));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("copied.gpg"))));
+  QCOMPARE(startSpy.count(), 0);
 }
 
 QTEST_MAIN(tst_imitatepass)
