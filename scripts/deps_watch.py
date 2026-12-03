@@ -338,19 +338,12 @@ def check_cves(state: dict, now: datetime, hours=None) -> list:
         return [f"ERROR cves: {error}"]
     tries = state.get("cves_retry", {})
     todo = sorted(ids | set(tries))
-    with ThreadPoolExecutor(4) as pool:  # more draws HTTP 429 from GitHub
-        results = list(pool.map(check_cve, todo))
     seen = state.setdefault("cves", {})
     lines = []
     state["cves_retry"] = {}
-    for cve_id, (found, problem) in zip(todo, results):
+    for cve_id, (found, problem) in zip(todo, check_all(todo)):
         if problem:
-            tried = tries.get(cve_id, 0) + 1
-            if tried < MAX_TRIES:
-                state["cves_retry"][cve_id] = tried
-                lines.append(f"ERROR cve {cve_id}: {problem}")
-            else:
-                lines.append(f"ERROR cve {cve_id}: {problem}; given up")
+            lines.append(note_failure(state, tries, cve_id, problem))
         elif found and cve_id not in seen:
             lines.append(new_cve_line(*found))
             seen[cve_id] = now.isoformat(timespec="seconds")
@@ -360,6 +353,21 @@ def check_cves(state: dict, now: datetime, hours=None) -> list:
         state["cves_checked"] = now.isoformat(timespec="seconds")
     forget_old(seen, now)
     return lines
+
+
+def check_all(cve_ids: list) -> list:
+    """check_cve for each id, a few at a time."""
+    with ThreadPoolExecutor(4) as pool:  # more draws HTTP 429 from GitHub
+        return list(pool.map(check_cve, cve_ids))
+
+
+def note_failure(state: dict, tries: dict, cve_id: str, problem: str) -> str:
+    """Keep a failed id for the next run, up to MAX_TRIES; the ERROR line."""
+    tried = tries.get(cve_id, 0) + 1
+    if tried >= MAX_TRIES:
+        return f"ERROR cve {cve_id}: {problem}; given up"
+    state["cves_retry"][cve_id] = tried
+    return f"ERROR cve {cve_id}: {problem}"
 
 
 def new_cve_line(cve_id: str, name: str, title: str) -> str:
