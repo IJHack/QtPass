@@ -1000,7 +1000,7 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 durduruldu</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1070,7 +1070,7 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bir sembolik bağlantı, bu yüzden anahtar oraya kaydedilmedi. Başka bir ad seçin.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1343,7 +1343,7 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imzalama anahtarı birden fazla anahtarda bulunuyor: %2. gpg bir imzayı bunlardan herhangi birine göre değerlendirebilir, bu yüzden imzalı hiçbir alıcı listesi kabul edilmez. Başka birinin imzalama anahtarını alt anahtar olarak içeren bir anahtar bilerek böyle yapılmıştır: inceleyin ve beklemiyorsanız silin.</translation>
     </message>
 </context>
 <context>
@@ -1537,7 +1537,7 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 normal bir dosya değil, bu yüzden alıcılar değiştirilmedi. Onu başka bir yere taşıyın, ardından alıcıları yeniden kaydedin.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1655,7 +1655,7 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 yeniden şifreleniyor</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1683,7 +1683,7 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pull, depo uzak depoyla güncel hale gelmeden durdu ve çekilen commit&apos;lere ait dosyaları depoda bırakmış olabilir. Yeniden şifrelemeden önce depoyu git ile kontrol edin.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1761,69 +1761,69 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">listedeki herkes: girdinin alıcıları belirlenemiyor</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Önceki bir yeniden şifrelemeden kalanlar</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Önceki bir yeniden şifrelemeden kalan %n öğenin, çalıştırma başlamadan önce gözden geçirilmesi gerekiyor:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 artık normal bir dosya değil ya da çok büyük; yeniden şifrelenmedi.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 artık normal bir dosya değil ya da bir bağlantının arkasında; yeniden şifrelenmedi.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg&apos;nin adlandırmadığı bir alıcı</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 yeniden şifrelenmedi: %2 tarafından okunabilir hale gelecekti ve bunu sormak için okunamıyor (çok büyük ya da normal bir dosya değil).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">alıcıları belirlenemiyor (gizli anahtar kimlikleri); %1 tarafından okunabilir hale gelecekti</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 tarafından okunabilir hale gelecekti</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">listeden çıkarılan biri tarafından hâlâ okunabilir olabilir</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">listeden çıkarılan %1 tarafından hâlâ okunabilir</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Push yapılmıyor: olduğu gibi bırakılan bir girdi, çıkarılan bir alıcı tarafından hâlâ okunabilir</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yeniden şifrelenecek bir şey yok: bu girdiler son çalıştırmada adlandırılmamıştı</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1870,12 +1870,12 @@ Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taşıma başlatılmadı</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 hâlâ taşınıyor ya da yeniden şifreleniyor. Bu işlem bittikten sonra yeniden taşıyın.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2037,30 +2037,30 @@ Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pano</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu metin özel bir anahtar içeriyor. QtPass yalnızca genel anahtarları içe aktarır, bu yüzden hiçbir şey içe aktarılmadı. Genel anahtarı içe aktarın: gpg --armor --export onu yazar.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg bu metinde anahtar bulamadı, bu yüzden hiçbir şey içe aktarılmadı.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Bu metin %n anahtar içeriyor. QtPass parmak izini kontrol edebilmeniz için anahtarları tek tek içe aktarır ve adını gösterir: hiçbir şey içe aktarılmadı. Her anahtarı ayrı ayrı içe aktarın.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>gpg içe aktarmayı %n saniye içinde bitirmedi ve durduruldu. Anahtarın bir kısmı anahtarlığınızda zaten olabilir: kullanmadan önce gpg --list-keys ile kontrol edin.</numerusform>
         </translation>
     </message>
     <message>
@@ -2078,7 +2078,7 @@ Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, ASCII zırhlı bir anahtar gibi düzenlenmemiş: %2 karakterden uzun bir satırı ya da %3 satırdan fazlası var.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2122,7 +2122,8 @@ Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GnuPG gizli anahtarları listelerken bir sorun bildirdi:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2271,7 +2272,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ad veya parola, bozuk bir emoji gibi yarım bir karakter içeriyor. Yeniden yazın.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2837,75 +2838,77 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">şifre çözme işlemi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">komut</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hâlâ çalışan işlemi durdur: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Durdur</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hâlâ süren gpg, git veya pass çalışmasını durdur</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 durdurulsun mu?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 henüz bitmedi. Durdurmak, değişikliği yarım bırakabilir: bazı girdiler yeniden şifrelenmiş, diğerleri değil ya da bir Git adımı yarıda kesilmiş olabilir; bu durumda Git, .git/index.lock kaldırılana kadar çalışmayı reddedebilir.
+
+Yine de durdurulsun mu?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bitmeden durduruldu; depo kısmen değişmiş olabilir.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 durduruldu.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ayarlar açılmadı</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bir gpg, Git veya pass komutu hâlâ çalışıyor ya da bekliyor. Bittiğinde ayarları yeniden açın. Bitmezse beklediği PIN veya parola istemini yanıtlayın ya da iptal edin veya QtPass&apos;i yeniden başlatın. Yeniden başlatma, hangi klasörlerin hâlâ yeniden şifrelenmesi gerektiğini unutur: herhangi bir şey push edilmeden önce, yeniden şifrelemesi bitmeyen ya da içine girdi taşıdığınız her klasörü yeniden şifreleyin.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gizli</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tek kullanımlık parola gizli anahtarı: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parola: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -2971,7 +2974,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 artık listede değil.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3040,19 +3043,19 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bunlar da yeniden şifrelensin mi?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Buradaki %n girdi, bu klasörün listesinde olup şu anda onları okuyamayan ve sizin az önce eklemediğiniz kişiler tarafından okunabilir hale gelecekti, bu yüzden olduğu gibi bırakıldı. Bu klasörü okuyabilen biri, onları okuyamadığı bir klasörden buraya kopyalamış olabilir.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bunlar bu klasörün alıcıları için yeniden şifrelensin mi? Hayır derseniz, yalnızca şu anda şifrelendikleri kişiler tarafından okunabilir kalırlar.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3071,7 +3074,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anahtarınız tek başına dışa aktarılamıyor:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3265,27 +3270,27 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bir alıcı anahtarı birden fazla anahtarla eşleşiyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alıcı anahtarları kontrol edilemiyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg anahtarlığı listeleyemedi, bu yüzden QtPass alıcı listesindeki her anahtar kimliğinin ve parmak izinin tek bir anahtarı gösterip göstermediğini anlayamıyor. Hiçbir şey şifrelenmedi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 birden fazla anahtarda bulunuyor: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg bunlardan herhangi birine şifreleyebilir, bu yüzden bu listeye hiçbir şey şifrelenmez. Başka birinin anahtarını alt anahtar olarak içeren bir anahtar bilerek böyle yapılmıştır: inceleyin ve beklemiyorsanız silin.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3345,31 +3350,31 @@ Devam edilsin mi?</translation>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick veya revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3390,7 +3395,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu klasörün alıcı listesi, kullanıcılar penceresi onu okuduktan sonra değişti; örneğin Git&apos;ten gelen bir güncellemeyle. Hiçbir şey yazılmadı. Yeni listeyi görmek için pencereyi yeniden açın.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3401,7 +3406,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Başka bir işlem hâlâ çalışıyor. Bitmesini bekleyin, ardından alıcıları yeniden kaydedin.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3427,7 +3432,7 @@ Devam edilsin mi?</translation>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass, %1 dosyasını bu pencereden farklı okuyor (%2), bu yüzden burada gösterilmeyen alıcılara şifreleyebilir. QtPass onunla pass üzerinden şifreleme yapmaz: alıcıları kontrol edin, ardından OK listeyi yeniden yazar.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3447,43 +3452,43 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bayt sırası işaretiyle başlıyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bir NUL baytı içeriyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Windows satır sonları (satır başı karakteri) içeriyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">geçerli UTF-8 değil</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. satır boşluk ve sekme dışında boşluk karakterleri içeriyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1. satır tire ile başlıyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">son satırın satır sonu yok</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Git pull %n saniye içinde bitmedi; girdi buradaki haliyle düzenleniyor.</numerusform>
         </translation>
     </message>
     <message>
@@ -3600,19 +3605,23 @@ Devam edilsin mi?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bu cihazdan daha önce kaydedilmedi ve klasörü alıcılarını üstündeki bir klasörden alıyor. Kaydetme onu şunlara şifreler: %2.
+
+Bu klasörü burada beklemiyorsanız, yeniden adlandırılmış ya da taşınmış ve kendi alıcı listesi kaldırılmış olabilir. Yine de kaydedilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kaydetme, %1 girdisini klasörünün alıcılarına yeniden şifreler ve bunlar artık onu okuyamayan birini içeriyor: %2.
+
+Bu klasörü kimlerin okuyabileceğini siz değiştirmediyseniz, alıcı listesi değiştirilmiş ya da klasör taşınmış olabilir. Yine de kaydedilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu girdiye yeni okuyucular verilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3673,7 +3682,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klasörün yolu yukarıda kısaltıldı; kaydetmeden önce tamamını okumak için işaretçiyi üzerinde tutun.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3689,7 +3698,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Bu girdide %n karakterlik bir satır var; burada düzenlenemeyecek kadar uzun.</numerusform>
         </translation>
     </message>
     <message>
@@ -3732,7 +3741,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu girdilere yeni okuyucular verilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3741,7 +3750,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass buradaki her girdiyi yeniden şifreler ve bunlar, alıcı listelerinde bulunan ve şu anda okuyamayan birinin okuyabileceği hale gelir:
+
+%1
+
+Başka bir klasörden kopyalanan bir girdi bu şekilde buraya gelebilir. Yine de devam edilsin mi?</translation>
     </message>
 </context>
 <context>
@@ -3776,7 +3789,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 imzalama anahtarının gizli anahtarı kullanılamıyor, bu yüzden alıcı listesi yazılmadı.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3798,12 +3811,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, deponun içinde bir Git deposu. Onu depodan dışarı taşıyın, ardından yeniden deneyin.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 normal bir dosya değil ve Git onu sonsuza kadar bekleyebilir. Kaldırın ya da normal bir dosya yapın, ardından yeniden deneyin.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3823,7 +3836,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1, %3 içinde %2 dakika içinde bitmedi ve durduruldu.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4091,56 +4104,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alıcı listesi bir bağlantı</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bir bağlantı. pass, gösterdiği dosyadaki alıcılara şifreler, QtPass ise üstteki bir klasörün listesini gösterir; bu yüzden hiçbir şey şifrelenmedi. Bağlantıyı listenin bir kopyasıyla değiştirin ya da kaldırın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alıcı listesi okunamıyor</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 en fazla %2 boyutunda normal bir dosya değil, bu yüzden QtPass pass&apos;in kime şifreleyeceğini gösteremiyor. Hiçbir şey şifrelenmedi. O klasör için Kullanıcılar&apos;daki alıcıları kontrol edin ve listeyi yeniden yazmak için OK&apos;e basın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Alıcı listesi farklı okunuyor</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass, %1 dosyasını Kullanıcılar penceresinden farklı okuyor (%2), bu yüzden pencerenin göstermediği alıcılara şifreleyebilir. Hiçbir şey şifrelenmedi. O klasör için Kullanıcılar&apos;daki alıcıları kontrol edin ve listeyi yeniden yazmak için OK&apos;e basın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parola dosyası değil</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bir parola gibi adlandırılmış ama normal bir dosya değil (örneğin adlandırılmış bir kanal). pass onu sonsuza kadar bekler, bu yüzden hiçbir şey değiştirilmedi. Kaldırın, ardından yeniden deneyin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ad bir satır sonu içeriyor</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot; bir satır sonu içeriyor. pass onun için başka bir klasörün alıcı listesini okur, bu yüzden hiçbir şey değiştirilmedi. Önce taşıyın ya da yeniden adlandırın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4152,7 +4165,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>ve %n tane daha</numerusform>
         </translation>
     </message>
     <message>
@@ -4162,19 +4175,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Klasörde Git&apos;in kaydetmediği değişiklikler var ve pass bunları bu değişiklikle birlikte commit ve push eder:
+
+%1
+
+Önce bunları Git ile commit edin, kaldırın ya da yok sayın, ardından yeniden deneyin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sistem, bir dosya yöneticisinin açtığı klasörlere %1 dosyasını kendiliğinden yazar (macOS&apos;ta Finder, Windows&apos;ta Explorer, KDE&apos;de Dolphin). Aşağıdaki, depodaki her .gitignore bu satırları içerip commit edildiğinde Git bu tür dosyaları her klasörde rahat bırakır:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git&apos;in kaydetmediği değişiklikler</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4186,23 +4205,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Değişiklik depoda, ancak Git onu kaydetmedi; bu yüzden push edilmedi ve bir pull onun üzerine yazabilir (&quot;!!&quot;, Git&apos;in yok saydığı bir dosyayı gösterir):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, QtPass&apos;in okuyamadığı bir ad içeriyor; bu yüzden klasörü kopyalamanın depo dışından bir şey kopyalayıp kopyalamayacağını anlayamıyor. Hiçbir şey kopyalanmadı.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bir sembolik bağlantı veya bağlantı noktası (junction). Onu içeren klasörü kopyalamak, bazı sistemlerde gösterdiği şeyi depoya kopyalayabilir. Hiçbir şey kopyalanmadı; önce bağlantıyı kaldırın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kopyalanmadı</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4211,12 +4232,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git bu dosyaları yalnızca şu anki yerlerinde yok sayar ve pass onları taşındıkları yerde commit ve push eder:
+
+%1
+
+Onları klasörün dışına taşıyın ya da Git&apos;in orada da yok saymasını sağlayın, ardından yeniden deneyin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Yok sayılan dosyalar commit edilecek</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4256,12 +4281,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 zaten var ve pass onun yerine yazacaktı. Hiçbir şey değiştirilmedi; önce birini yeniden adlandırın.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taşınmadı</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4525,32 +4550,32 @@ Normal girdilerin güvenilir bir şifreleme anahtarı vardır; başkalarının �
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Birden fazla anahtarla eşleşiyor; yazıldığı gibi tutuldu</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anahtarlar kontrol edilemedi; yazıldığı gibi tutuldu</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Birden fazla anahtarda bulunuyor; yazıldığı gibi tutuldu</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kontrol edilmedi; yazıldığı gibi tutuldu</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anahtar, anahtarlıkta bulunamadı ya da kullanılamaz</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Anahtarlıkta aranmadı</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4565,7 +4590,7 @@ Normal girdilerin güvenilir bir şifreleme anahtarı vardır; başkalarının �
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu pencere açıkken bu klasörün alıcı listesi değişti; örneğin Git&apos;ten gelen bir güncellemeyle. OK eski listeyi geri yazacaktı. Yeni listeyi görmek için bu pencereyi kapatıp yeniden açın.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>

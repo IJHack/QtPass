@@ -1040,7 +1040,7 @@ e-mail</translation>
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 중지되었습니다</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 심볼릭 링크이므로 키를 그곳에 저장하지 않았습니다. 다른 이름을 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1383,7 +1383,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">서명 키 %1이(가) 둘 이상의 키와 일치합니다: %2. gpg가 그중 어느 키로든 서명을 판정할 수 있으므로 서명된 수신자 목록을 받아들이지 않습니다. 다른 사람의 서명 키를 하위 키로 가진 키는 의도적으로 그렇게 만들어진 것입니다. 해당 키를 살펴보고, 예상하지 못한 키라면 삭제하십시오.</translation>
     </message>
 </context>
 <context>
@@ -1577,7 +1577,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 일반 파일이 아니므로 수신자를 변경하지 않았습니다. 다른 곳으로 옮긴 다음 수신자를 다시 저장하십시오.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1695,7 +1695,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 재암호화 중</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1723,7 +1723,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">저장소가 원격과 일치하기 전에 pull이 멈췄으며, 가져온 커밋의 파일이 저장소에 남아 있을 수 있습니다. 재암호화하기 전에 git으로 저장소를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1801,69 +1801,69 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">목록에 있는 누구나: 항목의 수신자를 알 수 없음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이전 재암호화의 잔여 파일</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>실행을 시작하기 전에 이전 재암호화에서 남은 파일 %n개를 확인해야 합니다:</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 더 이상 일반 파일이 아니거나 너무 커서 재암호화하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 더 이상 일반 파일이 아니거나 링크 뒤에 있어서 재암호화하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg가 이름을 밝히지 않는 수신자</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1을(를) 재암호화하지 않았습니다. %2이(가) 읽을 수 있게 되는데, 이를 확인하기 위해 읽을 수도 없습니다(너무 크거나 일반 파일이 아님).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자를 알 수 없음(숨겨진 키 식별자). %1이(가) 읽을 수 있게 됨</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 읽을 수 있게 됨</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">목록에서 제외된 사람이 아직 읽을 수 있음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">제거된 %1이(가) 아직 읽을 수 있음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">푸시하지 않음: 그대로 둔 항목을 제거된 수신자가 아직 읽을 수 있음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">재암호화할 항목 없음: 해당 항목은 마지막 실행에서 지정되지 않았음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1910,12 +1910,12 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이동을 시작하지 않음</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 아직 이동 또는 재암호화 중입니다. 완료된 후 다시 이동하십시오.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2077,30 +2077,30 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">클립보드</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 텍스트에는 개인 키가 들어 있습니다. QtPass는 공개 키만 가져오므로 아무것도 가져오지 않았습니다. 공개 키를 가져오십시오. gpg --armor --export로 공개 키를 출력할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg가 이 텍스트에서 키를 찾지 못해 아무것도 가져오지 않았습니다.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>이 텍스트에는 키가 %n개 들어 있습니다. QtPass는 지문을 확인할 수 있도록 한 번에 키 하나만 가져오고 그 이름을 표시하므로, 아무것도 가져오지 않았습니다. 각 키를 하나씩 가져오십시오.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>gpg가 %n초 안에 가져오기를 끝내지 못해 중지되었습니다. 키의 일부가 이미 키링에 들어 있을 수 있습니다. 사용하기 전에 gpg --list-keys로 확인하십시오.</numerusform>
         </translation>
     </message>
     <message>
@@ -2118,7 +2118,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) ASCII 형식 키의 구성이 아닙니다. %2자를 넘는 줄이 있거나 %3줄을 넘습니다.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2162,7 +2162,8 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">비밀 키 목록을 가져오는 중 GnuPG가 문제를 보고했습니다:
+%1</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="394"/>
@@ -2279,7 +2280,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이름 또는 암호 구문에 깨진 이모지 같은 불완전한 문자가 들어 있습니다. 다시 입력하십시오.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
@@ -2990,75 +2991,77 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">복호화 작업</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">명령</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">아직 실행 중인 %1 중지</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">중지</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">아직 실행 중인 gpg, git 또는 pass 작업 중지</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1을(를) 중지하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 아직 끝나지 않았습니다. 중지하면 변경이 반쯤만 적용될 수 있습니다. 일부 항목만 재암호화되거나 Git 단계가 중간에 끊길 수 있으며, 그 뒤에는 .git/index.lock을 제거할 때까지 Git이 실행을 거부할 수 있습니다.
+
+그래도 중지하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1을(를) 완료 전에 중지했습니다. 비밀번호 저장소가 일부만 변경되었을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1을(를) 중지했습니다.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">설정을 열지 않음</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg, Git 또는 pass 명령이 아직 실행 중이거나 대기 중입니다. 완료된 후 설정을 다시 여십시오. 끝나지 않으면 기다리고 있는 PIN 또는 비밀번호 입력 창에 응답하거나 취소하고, 아니면 QtPass를 다시 시작하십시오. 다시 시작하면 어떤 폴더를 아직 재암호화해야 하는지 잊어버립니다. 재암호화가 끝나지 않은 폴더나 항목을 옮겨 넣은 폴더는 무엇이든 푸시되기 전에 재암호화하십시오.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">숨김</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">일회용 비밀번호 비밀 값: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">비밀번호: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3119,7 +3122,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 더 이상 목록에 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3188,19 +3191,19 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 항목들도 재암호화하시겠습니까?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>여기 있는 항목 %n개는 이 폴더 목록에 있지만 지금은 읽을 수 없고 방금 추가하지도 않은 사람이 읽을 수 있게 되므로 그대로 두었습니다. 이 폴더를 읽을 수 있는 누군가가 자신이 읽을 수 없는 폴더에서 복사해 왔을 수 있습니다.</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 폴더의 수신자에 맞게 재암호화하시겠습니까? 그렇지 않으면 현재 암호화된 대상만 계속 읽을 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3219,7 +3222,9 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">내 키는 단독으로 내보낼 수 없습니다:
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2508"/>
@@ -3401,27 +3406,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 키가 둘 이상의 키와 일치함</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 키를 확인할 수 없음</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg가 키링 목록을 가져오지 못해, QtPass는 수신자 목록의 각 키 ID와 지문이 하나의 키만 가리키는지 확인할 수 없습니다. 아무것도 암호화하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 둘 이상의 키와 일치합니다: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg가 그중 어느 키로든 암호화할 수 있으므로 이 목록으로는 아무것도 암호화하지 않습니다. 다른 사람의 키를 하위 키로 가진 키는 의도적으로 그렇게 만들어진 것입니다. 해당 키를 살펴보고, 예상하지 못한 키라면 삭제하십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3481,31 +3486,31 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cherry-pick 또는 revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
@@ -3526,7 +3531,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">사용자 대화 상자가 읽은 후에 이 폴더의 수신자 목록이 변경되었습니다(예: Git에서 갱신). 아무것도 쓰지 않았습니다. 새 목록을 보려면 대화 상자를 다시 여십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
@@ -3537,7 +3542,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">다른 작업이 아직 실행 중입니다. 끝날 때까지 기다린 다음 수신자를 다시 저장하십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
@@ -3563,7 +3568,7 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass는 %1을(를) 이 대화 상자와 다르게 읽으므로(%2), 여기에 표시되지 않은 수신자에게 암호화할 수 있습니다. QtPass는 pass를 통해 이 목록으로 암호화하지 않습니다. 수신자를 확인하십시오. 그러면 OK를 눌러 목록을 새로 씁니다.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3583,43 +3588,43 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">바이트 순서 표시로 시작함</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">NUL 바이트가 포함되어 있음</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Windows 줄 끝(캐리지 리턴)이 있음</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">올바른 UTF-8이 아님</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1번째 줄에 공백과 탭 이외의 공백 문자가 있음</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1번째 줄이 대시로 시작함</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">마지막 줄에 줄 끝이 없음</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>Git pull이 %n초 안에 끝나지 않았습니다. 여기 있는 상태 그대로 항목을 편집합니다.</numerusform>
         </translation>
     </message>
     <message>
@@ -3736,19 +3741,23 @@ Continue?</source>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 이 장치에서 저장된 적이 없으며, 그 폴더는 상위 폴더에서 수신자를 가져옵니다. 저장하면 다음 대상에게 암호화됩니다: %2.
+
+이 폴더가 여기 있을 것으로 예상하지 않았다면, 이름이 바뀌었거나 이동되었고 자체 수신자 목록이 제거되었을 수 있습니다. 그래도 저장하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="195"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">저장하면 %1이(가) 폴더의 수신자에 맞게 재암호화되며, 여기에는 현재 이 항목을 읽을 수 없는 사람이 포함됩니다: %2.
+
+이 폴더를 읽을 수 있는 사람을 바꾸지 않았다면, 수신자 목록이 변경되었거나 폴더가 이동되었을 수 있습니다. 그래도 저장하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 항목을 새로운 사람이 읽을 수 있게 하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3809,7 +3818,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">위의 폴더 경로가 줄여서 표시되어 있습니다. 저장하기 전에 포인터를 올려 전체 경로를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3825,7 +3834,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>이 항목에는 %n자 길이의 줄이 있어 여기에서 편집하기에는 너무 깁니다.</numerusform>
         </translation>
     </message>
     <message>
@@ -3868,7 +3877,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 항목들을 새로운 사람이 읽을 수 있게 하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3877,7 +3886,11 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass는 여기 있는 모든 항목을 재암호화하며, 그러면 수신자 목록에 있지만 현재 이 항목들을 읽을 수 없는 사람이 읽을 수 있게 됩니다:
+
+%1
+
+다른 폴더에서 복사해 온 항목은 이런 식으로 여기에 들어올 수 있습니다. 그래도 계속하시겠습니까?</translation>
     </message>
 </context>
 <context>
@@ -3912,7 +3925,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">서명 키 %1의 비밀 키를 사용할 수 없으므로 수신자 목록을 쓰지 않았습니다.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -3934,12 +3947,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 비밀번호 저장소 안에 있는 Git 저장소입니다. 비밀번호 저장소 밖으로 옮긴 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 일반 파일이 아니며, Git이 이를 계속 기다릴 수 있습니다. 제거하거나 일반 파일로 만든 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -3959,7 +3972,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">git %1이(가) %3에서 %2분 안에 끝나지 않아 중지되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4227,56 +4240,56 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 목록이 링크임</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 링크입니다. pass는 링크가 가리키는 파일의 수신자에게 암호화하지만 QtPass는 상위 폴더의 목록을 표시하므로, 아무것도 암호화하지 않았습니다. 링크를 목록의 사본으로 바꾸거나 제거하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 목록을 읽을 수 없음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) %2 이하의 일반 파일이 아니므로 QtPass는 pass가 누구에게 암호화할지 보여 줄 수 없습니다. 아무것도 암호화하지 않았습니다. 해당 폴더의 &apos;사용자&apos;에서 수신자를 확인하고 OK를 눌러 목록을 새로 쓰십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 목록이 다르게 읽힘</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pass는 %1을(를) &apos;사용자&apos; 대화 상자와 다르게 읽으므로(%2), 대화 상자에 표시되지 않은 수신자에게 암호화할 수 있습니다. 아무것도 암호화하지 않았습니다. 해당 폴더의 &apos;사용자&apos;에서 수신자를 확인하고 OK를 눌러 목록을 새로 쓰십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">비밀번호 파일이 아님</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 비밀번호 같은 이름이지만 일반 파일이 아닙니다(예: 명명된 파이프). pass가 이를 끝없이 기다리게 되므로 아무것도 변경하지 않았습니다. 제거한 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이름에 줄 바꿈이 있음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&quot;%1&quot;에 줄 바꿈이 있습니다. pass가 이에 대해 다른 폴더의 수신자 목록을 읽게 되므로 아무것도 변경하지 않았습니다. 먼저 이동하거나 이름을 바꾸십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
@@ -4288,7 +4301,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
         <translation type="unfinished">
-            <numerusform></numerusform>
+            <numerusform>외 %n개</numerusform>
         </translation>
     </message>
     <message>
@@ -4298,19 +4311,25 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">폴더에 Git이 기록하지 않은 변경 사항이 있으며, pass는 이번 변경과 함께 이를 커밋하고 푸시합니다:
+
+%1
+
+먼저 Git으로 커밋하거나 제거하거나 무시하도록 한 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="841"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">시스템은 파일 관리자가 여는 폴더에 %1을(를) 스스로 씁니다(macOS의 Finder, Windows의 Explorer, KDE의 Dolphin). 아래에 있는 저장소의 각 .gitignore에 해당 줄을 넣고 커밋하면 Git은 모든 폴더에서 이런 파일을 무시합니다:
+
+%2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git이 기록하지 않은 변경 사항</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
@@ -4322,23 +4341,25 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">변경 사항은 저장소에 있지만 Git이 기록하지 않았으므로 푸시되지 않으며, pull로 덮어쓰일 수 있습니다(&quot;!!&quot;는 Git이 무시하는 파일을 나타냄):
+
+%1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1에 QtPass가 읽을 수 없는 이름이 있어, 폴더를 복사하면 저장소 바깥의 것이 복사되는지 판단할 수 없습니다. 아무것도 복사하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은(는) 심볼릭 링크 또는 접합 지점입니다. 이를 포함하는 폴더를 복사하면 일부 시스템에서는 링크가 가리키는 대상이 저장소로 복사됩니다. 아무것도 복사하지 않았습니다. 먼저 링크를 제거하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">복사되지 않음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4347,12 +4368,16 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Git은 이 파일들을 현재 위치에서만 무시하며, pass는 옮겨진 위치에서 이를 커밋하고 푸시합니다:
+
+%1
+
+파일을 폴더 밖으로 옮기거나 그곳에서도 Git이 무시하도록 한 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">무시된 파일이 커밋될 것임</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4392,12 +4417,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1이(가) 이미 있으며 pass가 이를 덮어쓰게 됩니다. 아무것도 변경하지 않았습니다. 먼저 둘 중 하나의 이름을 바꾸십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이동되지 않음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4683,32 +4708,32 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">둘 이상의 키와 일치함, 입력한 그대로 유지함</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">키를 확인할 수 없음, 입력한 그대로 유지함</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">둘 이상의 키에 포함됨, 입력한 그대로 유지함</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">확인하지 않음, 입력한 그대로 유지함</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">키링에서 키를 찾을 수 없거나 사용할 수 없음</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">키링에서 조회하지 않음</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4723,7 +4748,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">이 대화 상자가 열려 있는 동안 이 폴더의 수신자 목록이 변경되었습니다(예: Git에서 갱신). OK를 누르면 이전 목록을 다시 썼을 것입니다. 이 대화 상자를 닫고 다시 열어 새 목록을 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>
