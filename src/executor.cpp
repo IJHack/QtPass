@@ -181,10 +181,11 @@ Executor::~Executor() {
   // What ~QProcess does for a command still running, without its warning
   // that nobody ended the process: ending it here is meant. The wait is
   // short: a process that outlives its kill is left to ~QProcess, which
-  // waits its own 30 seconds and then does warn.
+  // waits its own 30 seconds and then does warn. So the result of the wait
+  // changes nothing here.
   if (m_process.state() != QProcess::NotRunning) {
     m_process.kill();
-    m_process.waitForFinished(killWaitMs);
+    static_cast<void>(m_process.waitForFinished(killWaitMs));
   }
 }
 
@@ -345,7 +346,7 @@ auto Executor::translatePathForWsl(const QString &path, const QString &exe)
   // Only the line end wslpath prints: white space at the end of the path is
   // the name's own ("team " beside "team", a folder named " "), and trimmed
   // it made git remove or move the neighbour, or the whole store.
-  QString translated = wslPath;
+  QString translated = std::move(wslPath);
   if (translated.endsWith(QLatin1Char('\n'))) {
     translated.chop(1);
   }

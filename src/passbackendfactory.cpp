@@ -13,6 +13,7 @@
 #include "qtpasssettings.h"
 #include "util.h"
 
+#include <QDebug>
 #include <QDir>
 
 Pass *PassBackendFactory::pass = nullptr;
@@ -25,8 +26,9 @@ auto PassBackendFactory::getPass() -> Pass * {
     AppSettings s = QtPassSettings::loadEffective();
     // Ensure store directory exists (first-run side effect — load() normalises
     // the path but does not create the directory).
-    if (!QDir(s.passStore).exists())
-      Util::mkpathForStore(s.passStore);
+    if (!QDir(s.passStore).exists() && !Util::mkpathForStore(s.passStore)) {
+      qWarning() << "Failed to create password store directory:" << s.passStore;
+    }
     if (s.usePass) {
       pass = getRealPass();
     } else {

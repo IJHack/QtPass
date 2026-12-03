@@ -773,7 +773,7 @@ void MainWindow::on_treeView_clicked(const QModelIndex &index) {
     // Remember what the panel is about to show, so onOtp() can tell whether the
     // code it can see belongs to the entry that is currently selected.
     m_shownFile = file;
-    QtPassSettings::getPass()->Show(file);
+    QtPassSettings::getPass()->Show(std::move(file));
   } else {
     m_shownFile.clear();
     clearPanel(false);
@@ -874,7 +874,7 @@ void MainWindow::passShowHandler(const QString &p_output, const QString &file) {
 
   // Shown as it is, the text holds the password and every secret field: no
   // links in it, or a click on a URL-shaped one handed it to the browser.
-  flashText(QtPass::formatOutput(output, QString(), QString(),
+  flashText(QtPass::formatOutput(std::move(output), QString(), QString(),
                                  !s.displayAsIs || s.hideContent),
             false, true);
   setUiElementsEnabled(true);
@@ -1700,7 +1700,7 @@ void MainWindow::onOtp() {
   // Keep the marker in step so a second request takes the fast path; safe as
   // executeWrapperStarted() clears the panel, so a failed decrypt shows none.
   m_shownFile = file;
-  QtPassSettings::getPass()->Show(file);
+  QtPassSettings::getPass()->Show(std::move(file));
 }
 
 void MainWindow::onEdit() {
@@ -2176,7 +2176,7 @@ void MainWindow::renameFolder() {
           })) {
     return;
   }
-  QtPassSettings::getPass()->Move(srcDir, destDir, false);
+  QtPassSettings::getPass()->Move(std::move(srcDir), std::move(destDir), false);
 }
 
 void MainWindow::editPassword(const QString &file) {
@@ -2221,7 +2221,7 @@ void MainWindow::renamePassword() {
           })) {
     return;
   }
-  QtPassSettings::getPass()->Move(file, newFile, false);
+  QtPassSettings::getPass()->Move(std::move(file), std::move(newFile), false);
 }
 
 void MainWindow::copySelectionOrPassword() {
@@ -2267,7 +2267,7 @@ void MainWindow::copyPasswordFromTreeview() {
     m_copyRequestFile = file;
     // This Show repaints the panel as well; see onOtp().
     m_shownFile = file;
-    QtPassSettings::getPass()->Show(file);
+    QtPassSettings::getPass()->Show(std::move(file));
   }
 }
 

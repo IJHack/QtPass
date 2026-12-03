@@ -223,7 +223,7 @@ void PasswordDialog::save() {
   // taken as this dialog's own. The count is read before our own Insert()
   // queues, so it does not include it.
   m_insertsAhead = m_pass->insertsPending();
-  m_pass->Insert(m_file, newValue, !m_isNew);
+  m_pass->Insert(m_file, std::move(newValue), !m_isNew);
   disconnect(refused);
   if (m_saving && !refusal.isEmpty()) {
     setSaving(false);

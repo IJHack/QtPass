@@ -109,8 +109,7 @@ void KeygenDialog::replace(const QString &key, const QString &value) {
     return;
   }
   QStringList clear;
-  QString expert = ui->plainTextEdit->toPlainText();
-  const QStringList lines = batchLines(expert);
+  const QStringList lines = batchLines(ui->plainTextEdit->toPlainText());
   for (QString line : lines) {
     line.replace(QRegularExpression(key + ":.*"), key + ": " + value);
     clear.append(line);

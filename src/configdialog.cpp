@@ -394,7 +394,7 @@ void ConfigDialog::showProblems(int row, const ProfileProblems &problems) {
   }
   m_sharedKeyWarning->setText(problems.sharedKey);
   m_sharedKeyWarning->setVisible(!problems.sharedKey.isEmpty());
-  const auto tipOr = [](const QString &problem, const QString &tip) {
+  const auto tipOr = [](const QString &problem, const QString &tip) -> QString {
     return problem.isEmpty() ? tip : problem;
   };
   ui->profileName->setToolTip(tipOr(problems.name, m_nameTip));
