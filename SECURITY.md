@@ -149,7 +149,7 @@ How QtPass chooses, gets and follows them:
 - **Getting:** none of them is bundled in this repository. A build uses the
   system's or the package manager's Qt, and QtPass runs the `gpg`, `git` and
   `pass` the user has installed. The one vendored component is the Doxygen
-  Awesome stylesheet of the developer documentation
+  Awesome style sheet of the developer documentation
   (`doxygen/doxygen-awesome-css`, recorded with its version in
   `REUSE.toml`). The GitHub Actions the workflows use are pinned and listed
   in `.github/workflows/`.

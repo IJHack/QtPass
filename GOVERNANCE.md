@@ -10,8 +10,8 @@ who decides what, and how.
   releases and approves every code-signing request. Security reports go to
   the maintainer (see [SECURITY.md](SECURITY.md)).
 - **Committers:** the IJHack members with write access to this repository.
-  They review and merge pull requests, triage issues and can cut a release
-  when the maintainer cannot.
+  They review and merge pull requests and triage issues. Releases are
+  tagged and signed by the maintainer (see the table below).
 - **Contributors:** everyone who opens an issue, sends a pull request,
   translates on [Weblate](https://hosted.weblate.org/projects/qtpass/) or
   helps others. No membership is needed.
@@ -23,13 +23,13 @@ every member, with an authenticator app or a passkey; SMS is not accepted.
 
 ## Who has access to what
 
-| Resource | Who |
-| --- | --- |
-| Merging to `main` and `1.8`, repository settings | [Anne Jan Brouwer](https://github.com/annejan), [burne-code](https://github.com/burne-code) |
-| Release signing key (GPG) and release tags | Anne Jan Brouwer |
-| Approving Windows code-signing requests (SignPath) | Anne Jan Brouwer |
-| Security reports (<help@qtpass.org>, private advisories) | Anne Jan Brouwer, burne-code |
-| The `qtpass.org` domain and the project's accounts (Weblate, Codecov, Coverity) | the IJHack organization |
+| Resource                                                                        | Who                                                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Merging to `main` and `1.8`, repository settings                                | [Anne Jan Brouwer](https://github.com/annejan), [burne-code](https://github.com/burne-code) |
+| Release signing key (GPG) and release tags                                      | Anne Jan Brouwer                                                                            |
+| Approving Windows code-signing requests (SignPath)                              | Anne Jan Brouwer                                                                            |
+| Security reports (<help@qtpass.org>, private advisories)                        | Anne Jan Brouwer, burne-code                                                                |
+| The `qtpass.org` domain and the project's accounts (Weblate, Codecov, Coverity) | the IJHack organization                                                                     |
 
 This list changes through a pull request, like the rest of this page.
 
@@ -58,7 +58,8 @@ This list changes through a pull request, like the rest of this page.
 
 ## Continuity
 
-More than one person can merge pull requests and cut a release. If the
-maintainer becomes unavailable, the committers continue the project and
-the IJHack organization, which owns the repository, the site and the
-project's accounts, appoints a new maintainer.
+More than one person can merge pull requests. If the maintainer becomes
+unavailable, the committers continue the project and the IJHack
+organization, which owns the repository, the site and the project's
+accounts, appoints a new maintainer, who signs the releases from then on
+with a key of their own, announced in SECURITY.md.
