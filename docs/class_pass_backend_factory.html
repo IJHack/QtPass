@@ -190,7 +190,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get the lazily-constructed <a class="el" href="class_imitate_pass.html" title="Implementation that imitates &#39;pass&#39; when the real tool is unavailable.">ImitatePass</a> backend. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="class_imitate_pass.html" title="Implementation that imitates &#39;pass&#39; when the real tool is unavailable.">ImitatePass</a> instance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00049">49</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00051">51</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
 <div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>
@@ -232,7 +232,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get the active backend, constructing and initialising it on first use after construction or invalidation. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the active <a class="el" href="class_pass.html" title="Abstract base class for password store operations.">Pass</a> backend (<a class="el" href="class_real_pass.html" title="Implementation of Pass that wraps the &#39;pass&#39; command-line tool.">RealPass</a> when "use pass" is enabled, otherwise <a class="el" href="class_imitate_pass.html" title="Implementation that imitates &#39;pass&#39; when the real tool is unavailable.">ImitatePass</a>). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00022">22</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00023">23</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -274,7 +274,7 @@ Static Private Attributes</h2></td></tr>
 <p>Get the lazily-constructed <a class="el" href="class_real_pass.html" title="Implementation of Pass that wraps the &#39;pass&#39; command-line tool.">RealPass</a> backend. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pointer to the <a class="el" href="class_real_pass.html" title="Implementation of Pass that wraps the &#39;pass&#39; command-line tool.">RealPass</a> instance. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00042">42</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00044">44</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -316,7 +316,7 @@ Static Private Attributes</h2></td></tr>
 <p>Forget the currently active backend. </p>
 <p>The next <a class="el" href="#a51cc8fe2ab743a6fa1e81182d83a7843" title="Get the active backend, constructing and initialising it on first use after construction or invalidat...">getPass()</a> call re-selects and re-initialises a backend. Call after changing the "use pass" setting so the switch takes effect. </p>
 
-<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00063">63</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00065">65</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
 <div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
@@ -352,7 +352,7 @@ Static Private Attributes</h2></td></tr>
 <p>Whether neither backend runs or waits for anything: after a switch of backend the previous one is kept, with its own queue. Backends not constructed yet count as idle (none is constructed here). </p>
 <dl class="section return"><dt>Returns</dt><dd>true when every constructed backend is idle. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00058">58</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="passbackendfactory_8cpp_source.html#l00060">60</a> of file <a class="el" href="passbackendfactory_8cpp_source.html">passbackendfactory.cpp</a>.</p>
 <div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>

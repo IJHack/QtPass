@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 21:52:17</td>
+            <td class="headerValue">2026-12-03 01:56:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
@@ -467,7 +467,7 @@
 <span id="L394"><span class="lineNum">     394</span>              :   }</span>
 <span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         108 :   m_sharedKeyWarning-&gt;setText(problems.sharedKey);</span></span>
 <span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">         108 :   m_sharedKeyWarning-&gt;setVisible(!problems.sharedKey.isEmpty());</span></span>
-<span id="L397"><span class="lineNum">     397</span>              :   const auto tipOr = [](const QString &amp;problem, const QString &amp;tip) {</span>
+<span id="L397"><span class="lineNum">     397</span>              :   const auto tipOr = [](const QString &amp;problem, const QString &amp;tip) -&gt; QString {</span>
 <span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         324 :     return problem.isEmpty() ? tip : problem;</span></span>
 <span id="L399"><span class="lineNum">     399</span>              :   };</span>
 <span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">         324 :   ui-&gt;profileName-&gt;setToolTip(tipOr(problems.name, m_nameTip));</span></span>

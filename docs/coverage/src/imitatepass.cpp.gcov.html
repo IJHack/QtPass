@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 21:52:17</td>
+            <td class="headerValue">2026-12-03 01:56:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -135,7 +135,7 @@
 <span id="L62"><span class="lineNum">      62</span>              :   // ends its own blocked process on the flag (see execBlocking()).</span>
 <span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">         249 :   if (m_reencryptThread &amp;&amp; m_reencryptThread-&gt;isRunning()) {</span></span>
 <span id="L64"><span class="lineNum">      64</span>              :     m_reencryptCancel.store(true);</span>
-<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">           5 :     m_reencryptThread-&gt;wait();</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">           6 :     m_reencryptThread-&gt;wait();</span></span>
 <span id="L66"><span class="lineNum">      66</span>              :   }</span>
 <span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">         754 : }</span></span>
 <span id="L68"><span class="lineNum">      68</span>              : </span>
@@ -879,7 +879,7 @@
 <span id="L806"><span class="lineNum">     806</span>              :       return;</span>
 <span id="L807"><span class="lineNum">     807</span>              :     }</span>
 <span id="L808"><span class="lineNum">     808</span>              :   }</span>
-<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">          36 :   m_writtenGpgId = WrittenGpgId{gpgIdFile, written};</span></span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">          36 :   m_writtenGpgId = WrittenGpgId{gpgIdFile, std::move(written)};</span></span>
 <span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">          36 :   keepPreviousList(gpgIdFile, previous);</span></span>
 <span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">          36 :   reencryptPath(path);</span></span>
 <span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">          36 :   if (!m_reencryptActive) {</span></span>
@@ -966,7 +966,7 @@
 <span id="L893"><span class="lineNum">     893</span> <span class="tlaGNC">          42 :                              m_settings.passStore),</span></span>
 <span id="L894"><span class="lineNum">     894</span> <span class="tlaGNC">          42 :           &amp;before, nullptr) &amp;&amp;</span></span>
 <span id="L895"><span class="lineNum">     895</span>              :       !before.isEmpty()) {</span>
-<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          42 :     return PreviousList{gpgIdFile, before};</span></span>
+<span id="L896"><span class="lineNum">     896</span> <span class="tlaGNC">          42 :     return PreviousList{gpgIdFile, std::move(before)};</span></span>
 <span id="L897"><span class="lineNum">     897</span>              :   }</span>
 <span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">          21 :   return std::nullopt;</span></span>
 <span id="L899"><span class="lineNum">     899</span>              : }</span>
@@ -1167,7 +1167,7 @@
 <span id="L1094"><span class="lineNum">    1094</span>              :   }</span>
 <span id="L1095"><span class="lineNum">    1095</span>              :   recipients.sort();</span>
 <span id="L1096"><span class="lineNum">    1096</span>              :   verified.insert(gpgIdPath, recipients);</span>
-<span id="L1097"><span class="lineNum">    1097</span>              :   gpgId = recipients;</span>
+<span id="L1097"><span class="lineNum">    1097</span>              :   gpgId = std::move(recipients);</span>
 <span id="L1098"><span class="lineNum">    1098</span> <span class="tlaGNC">          94 :   return true;</span></span>
 <span id="L1099"><span class="lineNum">    1099</span>              : }</span>
 <span id="L1100"><span class="lineNum">    1100</span>              : </span>
@@ -1321,7 +1321,7 @@
 <span id="L1248"><span class="lineNum">    1248</span> <span class="tlaGNC">           6 :     leading &lt;&lt; QStringLiteral(&quot;--no-auto-key-locate&quot;);</span></span>
 <span id="L1249"><span class="lineNum">    1249</span>              :   }</span>
 <span id="L1250"><span class="lineNum">    1250</span> <span class="tlaGNC">          52 :   if (execBlockingRaw(m_settings.gpgExecutable,</span></span>
-<span id="L1251"><span class="lineNum">    1251</span> <span class="tlaGNC">         156 :                       encryptArgs(leading, pgpg(probe), recipients),</span></span>
+<span id="L1251"><span class="lineNum">    1251</span> <span class="tlaGNC">         104 :                       encryptArgs(std::move(leading), pgpg(probe), recipients),</span></span>
 <span id="L1252"><span class="lineNum">    1252</span> <span class="tlaGNC">         104 :                       QByteArrayLiteral(&quot;probe&quot;), nullptr) != 0) {</span></span>
 <span id="L1253"><span class="lineNum">    1253</span> <span class="tlaGNC">           4 :     return std::nullopt;</span></span>
 <span id="L1254"><span class="lineNum">    1254</span>              :   }</span>
@@ -1739,7 +1739,7 @@
 <span id="L1666"><span class="lineNum">    1666</span>              :   // The worker's own copy: env is the owning thread's to change meanwhile.</span>
 <span id="L1667"><span class="lineNum">    1667</span> <span class="tlaGNC">         137 :   updateEnv();</span></span>
 <span id="L1668"><span class="lineNum">    1668</span> <span class="tlaGNC">         137 :   m_reencryptEnv = storeEnvironment();</span></span>
-<span id="L1669"><span class="lineNum">    1669</span> <span class="tlaGNC">         274 :   QThread *thread = QThread::create([this, self, dir]() {</span></span>
+<span id="L1669"><span class="lineNum">    1669</span> <span class="tlaGNC">         137 :   QThread *thread = QThread::create([this, self = std::move(self), dir]() {</span></span>
 <span id="L1670"><span class="lineNum">    1670</span> <span class="tlaGNC">         137 :     ReencryptResult result = reencryptFiles(dir);</span></span>
 <span id="L1671"><span class="lineNum">    1671</span> <span class="tlaGNC">         137 :     QMetaObject::invokeMethod(</span></span>
 <span id="L1672"><span class="lineNum">    1672</span>              :         self,</span>

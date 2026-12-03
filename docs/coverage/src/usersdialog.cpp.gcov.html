@@ -43,12 +43,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">96.5&nbsp;%</td>
-            <td class="headerCovTableEntry">429</td>
-            <td class="headerCovTableEntry">414</td>
+            <td class="headerCovTableEntry">428</td>
+            <td class="headerCovTableEntry">413</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-02 21:52:17</td>
+            <td class="headerValue">2026-12-03 01:56:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -516,7 +516,7 @@
 <span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">           1 :     if (rest.isEmpty()) {</span></span>
 <span id="L444"><span class="lineNum">     444</span>              :       return false;</span>
 <span id="L445"><span class="lineNum">     445</span>              :     }</span>
-<span id="L446"><span class="lineNum">     446</span>              :     *recipients = rest;</span>
+<span id="L446"><span class="lineNum">     446</span>              :     *recipients = std::move(rest);</span>
 <span id="L447"><span class="lineNum">     447</span>              :   }</span>
 <span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">          46 :   return true;</span></span>
 <span id="L449"><span class="lineNum">     449</span>              : }</span>
@@ -550,7 +550,7 @@
 <span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">           7 :   if (unsure.isEmpty()) {</span></span>
 <span id="L478"><span class="lineNum">     478</span>              :     return false;</span>
 <span id="L479"><span class="lineNum">     479</span>              :   }</span>
-<span id="L480"><span class="lineNum">     480</span>              :   *recipients = unsure;</span>
+<span id="L480"><span class="lineNum">     480</span>              :   *recipients = std::move(unsure);</span>
 <span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">           4 :   return true;</span></span>
 <span id="L482"><span class="lineNum">     482</span>              : }</span>
 <span id="L483"><span class="lineNum">     483</span>              : </span>
@@ -567,7 +567,7 @@
 <span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">           2 :     std::copy_if(recipients.cbegin(), recipients.cend(),</span></span>
 <span id="L495"><span class="lineNum">     495</span>              :                  std::back_inserter(readable), judgedLocally);</span>
 <span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">           2 :     if (!readable.isEmpty() &amp;&amp; readable.size() &lt; recipients.size()) {</span></span>
-<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">           4 :       resolved = m_pass-&gt;listKeys(readable);</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">           4 :       resolved = m_pass-&gt;listKeys(std::move(readable));</span></span>
 <span id="L498"><span class="lineNum">     498</span>              :     }</span>
 <span id="L499"><span class="lineNum">     499</span>              :   }</span>
 <span id="L500"><span class="lineNum">     500</span>              : </span>
@@ -769,7 +769,7 @@
 <span id="L696"><span class="lineNum">     696</span> <span class="tlaGNC">          86 :         QRegularExpression::CaseInsensitiveOption);</span></span>
 <span id="L697"><span class="lineNum">     697</span> <span class="tlaGNC">          86 :     if (re.isValid()) {</span></span>
 <span id="L698"><span class="lineNum">     698</span> <span class="tlaGNC">          86 :       m_cachedNameFilter = re;</span></span>
-<span id="L699"><span class="lineNum">     699</span> <span class="tlaGNC">          86 :       m_cachedPatternString = patternString;</span></span>
+<span id="L699"><span class="lineNum">     699</span>              :       m_cachedPatternString = std::move(patternString);</span>
 <span id="L700"><span class="lineNum">     700</span>              :     }</span>
 <span id="L701"><span class="lineNum">     701</span> <span class="tlaGNC">          86 :   }</span></span>
 <span id="L702"><span class="lineNum">     702</span> <span class="tlaGNC">          95 :   const QRegularExpression &amp;nameFilter = m_cachedNameFilter;</span></span>
