@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 16:15:43</td>
+            <td class="headerValue">2026-12-03 16:28:57</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
@@ -509,14 +509,14 @@
 <span id="L424"><span class="lineNum">     424</span>                 :<span class="tlaGNC">          82 :   m_firstShowCompleted = true;</span></span>
 <span id="L425"><span class="lineNum">     425</span>                 :             : }</span>
 <span id="L426"><span class="lineNum">     426</span>                 :             : </span>
-<span id="L427"><span class="lineNum">     427</span>                 :<span class="tlaGNC">        9588 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L428"><span class="lineNum">     428</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9577 times"> + </span>]:<span class="tlaGNC">        9588 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :<span class="tlaGNC">        9587 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L428"><span class="lineNum">     428</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9576 times"> + </span>]:<span class="tlaGNC">        9587 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L430"><span class="lineNum">     430</span>                 :             :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L431"><span class="lineNum">     431</span>                 :             :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L432"><span class="lineNum">     432</span>                 :<span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L433"><span class="lineNum">     433</span>                 :             :   }</span>
-<span id="L434"><span class="lineNum">     434</span>                 :<span class="tlaGNC">        9588 :   return QMainWindow::event(event);</span></span>
+<span id="L434"><span class="lineNum">     434</span>                 :<span class="tlaGNC">        9587 :   return QMainWindow::event(event);</span></span>
 <span id="L435"><span class="lineNum">     435</span>                 :             : }</span>
 <span id="L436"><span class="lineNum">     436</span>                 :             : </span>
 <span id="L437"><span class="lineNum">     437</span>                 :<span class="tlaGNC">         276 : void MainWindow::changeEvent(QEvent *event) {</span></span>
