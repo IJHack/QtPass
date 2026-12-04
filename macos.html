@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>QtPass on macOS: Homebrew, Gatekeeper and how you can help</title>
+    <title>QtPass on macOS: Homebrew, Gatekeeper and signing</title>
     <meta
       name="description"
       content="Install QtPass 1.8.5 on macOS while the app is unsigned and the Homebrew cask is disabled: Gatekeeper, GnuPG with pinentry-mac, and building from source."
@@ -119,7 +119,7 @@
     />
     <meta
       property="og:title"
-      content="QtPass on macOS: Homebrew, Gatekeeper and how you can help"
+      content="QtPass on macOS: Homebrew, Gatekeeper and signing"
     />
     <meta property="og:site_name" content="QtPass" />
     <meta property="og:url" content="https://qtpass.org/macos" />
@@ -442,13 +442,14 @@
           should be: the app is not signed, so macOS refuses it once, and the
           Homebrew cask is disabled for the same reason. Here is how to install
           it anyway, how to get GnuPG asking for your passphrase properly, and
-          what would fix the signing for good.
+          when the signing arrives.
         </p>
         <p>
-          <strong>This is about to change.</strong> Signing and notarization are
-          being set up, and QtPass 1.8.6 and 2.0.0 will ship a signed and
-          notarized <code>.dmg</code>. Until then, the steps below apply to
-          1.8.5 and to the 2.0 release candidates.
+          <strong>This is about to change.</strong> Thanks to
+          <a href="https://github.com/burne-code">burne-code</a>, QtPass 1.8.6
+          and 2.0.0 will ship a signed and notarized <code>.dmg</code>. Until
+          then, the steps below apply to 1.8.5 and to the 2.0 release
+          candidates.
         </p>
 
         <h2>
@@ -551,67 +552,41 @@ qmake6 &amp;&amp; make &amp;&amp; macdeployqt QtPass.app</code></pre>
             aria-hidden="true"
             tabindex="-1"
             ><span class="octicon octicon-link"></span></a
-          >Why QtPass is not signed
+          >Why QtPass is not signed yet
         </h2>
         <p>
-          Signing and notarizing a macOS app needs a paid Apple Developer
-          Program membership, about 99 euro per year. QtPass is maintained by
-          volunteers in their spare time; none of us use macOS any more (I have
-          not touched a MacBook in five years) and none of us have that
-          membership. QtPass started life as a macOS-only app, so there is some
-          irony here.
-        </p>
-        <p>
-          The build side is solved: GitHub Actions already produce the
-          <code>.dmg</code>. What is missing is a Developer ID certificate to
-          sign it with and an account to notarize it against.
+          Signing and notarizing a macOS app needs an Apple Developer ID, which
+          comes with a paid Apple Developer Program membership. QtPass is
+          maintained by volunteers in their spare time; none of the maintainers
+          use macOS any more (I have not touched a MacBook in five years) and
+          none of us have that membership. QtPass started life as a macOS-only
+          app, so there is some irony here.
         </p>
 
         <h2>
           <a
-            id="how-to-help"
+            id="signed-soon"
             class="anchor"
-            href="#how-to-help"
+            href="#signed-soon"
             aria-hidden="true"
             tabindex="-1"
             ><span class="octicon octicon-link"></span></a
-          >How you can help
+          >Signed soon, thanks to burne-code
         </h2>
         <p>
-          <strong
-            >Best option: you or your company already have an Apple Developer
-            ID.</strong
-          >
-          Then you can sign and notarize our releases. It is a one-time setup: a
-          Developer ID Application certificate and an app-specific password go
-          into the GitHub Actions secrets, and from then on every release is
-          signed and notarized automatically. Say hello in
-          <a href="https://github.com/IJHack/QtPass/issues/1542">#1542</a>.
+          <a href="https://github.com/burne-code">burne-code</a> answered the
+          call. They have a Developer ID, added signing and notarization to the
+          release script (<a href="https://github.com/IJHack/QtPass/pull/1943"
+            >#1943</a
+          >) and will sign the releases. QtPass 1.8.6 and 2.0.0 will ship a
+          signed and notarized <code>.dmg</code>, and then Homebrew can be asked
+          to re-enable the cask.
         </p>
         <p>
-          <strong>Otherwise: fund the account.</strong> 100 euro covers one year
-          of the Apple Developer Program. Two ways to do that:
-        </p>
-        <ul>
-          <li>
-            Sponsor the maintainer on
-            <a href="https://github.com/sponsors/annejan">GitHub Sponsors</a>.
-          </li>
-          <li>
-            Donate a minimum of 100 euro to
-            <a href="https://www.aidtoukraine.nl/site/en/donate/"
-              >Stichting Aid to Ukraine</a
-            >. It is a Dutch ANBI charity (tax-deductible in the Netherlands,
-            RSIN 866916556) that brings vehicles, medical supplies and IT
-            equipment to Kharkiv. Send proof of the donation to
-            <a href="mailto:help@qtpass.org">help@qtpass.org</a> and I will pay
-            Apple out of my own pocket. Honestly, this is the option I prefer.
-          </li>
-        </ul>
-        <p>
-          As soon as the year is covered I will enrol, put signing and
-          notarization into the release pipeline, publish a notarized 1.8.x
-          <code>.dmg</code>, and ask Homebrew to re-enable the cask.
+          Nothing more is needed for this: no sponsor and no donation. If you
+          want to help QtPass on macOS, test a release candidate and
+          <a href="https://github.com/IJHack/QtPass/issues">report</a> what you
+          find.
         </p>
 
         <h2>
@@ -649,8 +624,10 @@ qmake6 &amp;&amp; make &amp;&amp; macdeployqt QtPass.app</code></pre>
           <dt>4 December 2026</dt>
           <dd>
             QtPass 1.8.5 and 2.0.0-rc4 ship, each with an unsigned
-            <code>.dmg</code>. Signing and notarization are being set up: QtPass
-            1.8.6 and 2.0.0 will ship a signed and notarized <code>.dmg</code>.
+            <code>.dmg</code>.
+            <a href="https://github.com/burne-code">burne-code</a> is setting up
+            signing and notarization: QtPass 1.8.6 and 2.0.0 will ship a signed
+            and notarized <code>.dmg</code>.
           </dd>
         </dl>
         <p>
