@@ -26,7 +26,7 @@ Update version in all build files:
 - `changelog.1.4.html` (gh-pages)
 - `old.html` (gh-pages)
 
-**NOTE:** `org.qtpass.QtPass.metainfo.xml` and `appdmg.json` don't have version fields to update.
+**NOTE:** `org.qtpass.QtPass.metainfo.xml` has no version field of its own to update; it gets a `<release>` entry.
 
 ```bash
 # Find version strings (replace X.Y with actual version)
@@ -65,6 +65,19 @@ git archive --prefix=qtpass-x.y.z/ -o qtpass-x.y.z.tar.gz HEAD
 ```bash
 ./scripts/release-mac.sh
 ```
+
+That builds an unsigned `QtPass-X.Y.Z.dmg` with `create-dmg`, as CI does. To
+sign and notarize it you need a **Developer ID Application** certificate in the
+login keychain and notarization credentials saved once:
+
+```bash
+xcrun notarytool store-credentials qtpass-notary --apple-id you@example.com --team-id TEAMID
+MAC_SIGN_IDENTITY="Developer ID Application: Name (TEAMID)" \
+  MAC_NOTARY_PROFILE=qtpass-notary ./scripts/release-mac.sh
+```
+
+The script checks both before building and ends by running `spctl` on the dmg
+and on the app inside it; both must be accepted.
 
 #### Windows
 

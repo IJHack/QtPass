@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased] — 1.8.6
+
+### macOS
+
+- `scripts/release-mac.sh` can sign and notarize the `.dmg`. Set
+  `MAC_SIGN_IDENTITY` to a "Developer ID Application" identity and
+  `MAC_NOTARY_PROFILE` to a saved `notarytool` profile; without them the
+  build is unsigned as before. The script now builds the `.dmg` with
+  `create-dmg`, as the release workflow does, and no longer needs `pandoc`
+  or `appdmg` (ported from
+  [#1943](https://github.com/IJHack/QtPass/pull/1943)).
+- The app bundle says it is an application (`CFBundlePackageType`) and
+  carries its full version, which Gatekeeper wants from a notarized app
+  (ported from [#1953](https://github.com/IJHack/QtPass/pull/1953)).
+
 ## [1.8.5](https://github.com/IJHack/QtPass/tree/v1.8.5) (2026-11-30)
 
 ### Upgrade Notes

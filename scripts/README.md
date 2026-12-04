@@ -11,11 +11,11 @@ This directory contains helper scripts for development and releases.
 
 ## Release
 
-| Script                   | Description                     |
-| ------------------------ | ------------------------------- |
-| `release-linux.sh`       | Build and install on Linux      |
-| `release-mac.sh`         | Build and package for macOS     |
-| `sign-release-assets.sh` | Sign release artifacts with GPG |
+| Script                   | Description                      |
+| ------------------------ | -------------------------------- |
+| `release-linux.sh`       | Build and install on Linux       |
+| `release-mac.sh`         | Build the macOS dmg; can sign it |
+| `sign-release-assets.sh` | Sign release artifacts with GPG  |
 
 ## Usage
 

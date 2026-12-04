@@ -54,7 +54,6 @@ tests/auto/passbackendfactory/tst_passbackendfactory
 *.bak
 README.c*
 README.faq
-README.rtf
 html/**
 rtf/**
 latex/**
