@@ -56,6 +56,10 @@ for f in ./*.html; do
   case "$name" in
     index|404) continue ;;
   esac
+  # A page that asks not to be indexed (a preview) stays out of the sitemap.
+  if grep -q '<meta name="robots" content="noindex' "$f"; then
+    continue
+  fi
   entry "$BASE/$name" "$f" "$name"
 done
 

@@ -42,3 +42,18 @@ come from `renders/web/` in
 ```bash
 rsync -avh --checksum video/history/ qtpass.org:www/qtpass/video/history/
 ```
+
+The film on `/people` is handled the same way: its three files
+(`video/people/qtpass-people-{480,720,1080}.mp4`, 146 MB together) come
+from `renders/web/` in the `v2` branch of qtpass-world.
+
+```bash
+rsync -avh --checksum video/people/ qtpass.org:www/qtpass/video/people/
+```
+
+`/people` is a preview until QtPass 2.0 is out: it carries
+`<meta name="robots" content="noindex" />`, no page links to it, it is not
+in `sw.js`, and `scripts/update-sitemap.sh` leaves a page with that tag out
+of `sitemap.xml`. At the release, remove the tag and the preview paragraph,
+link it from the home page and `/history`, add it to `sw.js` and run the
+sitemap script.
