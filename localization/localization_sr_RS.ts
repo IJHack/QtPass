@@ -422,7 +422,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Ime profila ne sme da sadrži / ni \</translation>
+        <translation>Ime profila ne sme da sadrži / ni \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -650,7 +650,7 @@ e-pošta</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Za ovu komandu nije podešena izvršna datoteka</translation>
+        <translation>Za ovu komandu nije podešena izvršna datoteka</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -660,7 +660,7 @@ e-pošta</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">Proces %1 je zaustavljen</translation>
+        <translation>Proces %1 je zaustavljen</translation>
     </message>
 </context>
 <context>
@@ -709,7 +709,7 @@ e-pošta</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 je simbolička veza, pa ključ nije sačuvan tamo. Izaberite drugo ime.</translation>
+        <translation>%1 je simbolička veza, pa ključ nije sačuvan tamo. Izaberite drugo ime.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -778,28 +778,28 @@ Nećete moći da menjate listu korisnika!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Brisanje preko veze je odbijeno</translation>
+        <translation>Brisanje preko veze je odbijeno</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ se nalazi ispod simboličke veze, pa nije u skladištu i nije obrisano.</translation>
+        <translation>„%1“ se nalazi ispod simboličke veze, pa nije u skladištu i nije obrisano.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Brisanje nije uspelo</translation>
+        <translation>Brisanje nije uspelo</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Nije bilo moguće ukloniti sve iz %1. Ono što je moglo da se ukloni je uklonjeno; proverite šta je ostalo u njoj.</translation>
+        <translation>Nije bilo moguće ukloniti sve iz %1. Ono što je moglo da se ukloni je uklonjeno; proverite šta je ostalo u njoj.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Nije moguće ukloniti %1: %2</translation>
+        <translation>Nije moguće ukloniti %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="402"/>
@@ -821,7 +821,7 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Ključ za potpisivanje %1 odgovara većem broju ključeva: %2. gpg može da proceni potpis prema bilo kom od njih, pa se ne prihvata nijedan potpisani spisak primalaca. Ključ koji kao potključ sadrži tuđi ključ za potpisivanje namerno je tako napravljen: pregledajte ga i obrišite ga ako ga niste očekivali.</translation>
+        <translation>Ključ za potpisivanje %1 odgovara većem broju ključeva: %2. gpg može da proceni potpis prema bilo kom od njih, pa se ne prihvata nijedan potpisani spisak primalaca. Ključ koji kao potključ sadrži tuđi ključ za potpisivanje namerno je tako napravljen: pregledajte ga i obrišite ga ako ga niste očekivali.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -859,7 +859,7 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">bilo ko sa spiska: ne može se utvrditi ko sme da čita ovaj unos</translation>
+        <translation>bilo ko sa spiska: ne može se utvrditi ko sme da čita ovaj unos</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -885,7 +885,7 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Izvršna datoteka za Git nije podešena, git se preskače</translation>
+        <translation>Izvršna datoteka za Git nije podešena, git se preskače</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -896,7 +896,7 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Ponovno šifrovanje je ostavilo %n unos nepromenjenim: dobio bi nove čitaoce. Ne šalje se.</numerusform>
             <numerusform>Ponovno šifrovanje je ostavilo %n unosa nepromenjenim: dobili bi nove čitaoce. Ne šalje se.</numerusform>
             <numerusform>Ponovno šifrovanje je ostavilo %n unosa nepromenjenim: dobili bi nove čitaoce. Ne šalje se.</numerusform>
@@ -915,12 +915,12 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Premeštanje nije uspelo</translation>
+        <translation>Premeštanje nije uspelo</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Nije moguće premestiti %1 u %2.</translation>
+        <translation>Nije moguće premestiti %1 u %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -1004,7 +1004,7 @@ Nećete moći da dekriptujete nove dodate lozinke!</translation>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg nije mogao ispravno da pročita ovaj ključ, pa ništa nije uvezeno:
+        <translation>gpg nije mogao ispravno da pročita ovaj ključ, pa ništa nije uvezeno:
 %1</translation>
     </message>
     <message>
@@ -1114,22 +1114,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Neispravan unos</translation>
+        <translation>Neispravan unos</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Ime i lozinka ne smeju da sadrže prelome redova.</translation>
+        <translation>Ime i lozinka ne smeju da sadrže prelome redova.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Ime ili lozinka sadrži pola znaka, na primer oštećeni emoji. Unesite ga ponovo.</translation>
+        <translation>Ime ili lozinka sadrži pola znaka, na primer oštećeni emoji. Unesite ga ponovo.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Lozinka ne sme da počinje ni da se završava razmakom ili tabulatorom.</translation>
+        <translation>Lozinka ne sme da počinje ni da se završava razmakom ili tabulatorom.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1589,12 +1589,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">dešifrovanje</translation>
+        <translation>dešifrovanje</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">izvršavanje komande</translation>
+        <translation>izvršavanje komande</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1605,41 +1605,41 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Zaustavi %1 koje još traje</translation>
+        <translation>Zaustavi %1 koje još traje</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Zaustavi</translation>
+        <translation>Zaustavi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Zaustavi pokretanje gpg-a, git-a ili pass-a koje još traje</translation>
+        <translation>Zaustavi pokretanje gpg-a, git-a ili pass-a koje još traje</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Zaustaviti %1?</translation>
+        <translation>Zaustaviti %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Još nije završeno %1. Zaustavljanje može da ostavi promenu napola gotovom: neki unosi ponovo šifrovani, a drugi ne, ili prekinut korak Git-a, posle čega Git može da odbija da radi dok se ne ukloni .git/index.lock.
+        <translation>Još nije završeno %1. Zaustavljanje može da ostavi promenu napola gotovom: neki unosi ponovo šifrovani, a drugi ne, ili prekinut korak Git-a, posle čega Git može da odbija da radi dok se ne ukloni .git/index.lock.
 
 Ipak zaustaviti?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Zaustavljeno pre završetka: %1. Skladište je možda delimično promenjeno.</translation>
+        <translation>Zaustavljeno pre završetka: %1. Skladište je možda delimično promenjeno.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Zaustavljeno: %1.</translation>
+        <translation>Zaustavljeno: %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="464"/>
@@ -1756,7 +1756,7 @@ Ipak zaustaviti?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
@@ -1765,7 +1765,7 @@ Ipak zaustaviti?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Dati ovim unosima nove čitaoce?</translation>
+        <translation>Dati ovim unosima nove čitaoce?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1774,7 +1774,7 @@ Ipak zaustaviti?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Ponovno šifrovanje bi omogućilo čitanje ovih unosa nekome sa spiska primalaca mape ko ih sada ne može čitati:
+        <translation>Ponovno šifrovanje bi omogućilo čitanje ovih unosa nekome sa spiska primalaca mape ko ih sada ne može čitati:
 
 %1
 
@@ -1902,12 +1902,12 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Podešeni GPG direktorijum %1 ne postoji, koristi se podrazumevani privezak ključeva</translation>
+        <translation>Podešeni GPG direktorijum %1 ne postoji, koristi se podrazumevani privezak ključeva</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Podešeni GPG direktorijum %1 ne postoji, koristi se GNUPGHOME %2 iz okruženja</translation>
+        <translation>Podešeni GPG direktorijum %1 ne postoji, koristi se GNUPGHOME %2 iz okruženja</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1937,27 +1937,27 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ključ primaoca odgovara više od jednog ključa</translation>
+        <translation>Ključ primaoca odgovara više od jednog ključa</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Nije moguće proveriti ključeve primalaca</translation>
+        <translation>Nije moguće proveriti ključeve primalaca</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg nije mogao da izlista privezak ključeva, pa QtPass ne može da utvrdi da li svaki ID ključa i otisak u spisku primalaca označava tačno jedan ključ. Ništa nije šifrovano.</translation>
+        <translation>gpg nije mogao da izlista privezak ključeva, pa QtPass ne može da utvrdi da li svaki ID ključa i otisak u spisku primalaca označava tačno jedan ključ. Ništa nije šifrovano.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 odgovara većem broju ključeva: %2</translation>
+        <translation>%1 odgovara većem broju ključeva: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg može da šifruje za bilo koji od njih, pa se za ovaj spisak ništa ne šifruje. Ključ koji kao potključ sadrži tuđi ključ namerno je tako napravljen: pregledajte ga i obrišite ga ako ga niste očekivali.</translation>
+        <translation>gpg može da šifruje za bilo koji od njih, pa se za ovaj spisak ništa ne šifruje. Ključ koji kao potključ sadrži tuđi ključ namerno je tako napravljen: pregledajte ga i obrišite ga ako ga niste očekivali.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1986,37 +1986,37 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">počinje oznakom redosleda bajtova (BOM)</translation>
+        <translation>počinje oznakom redosleda bajtova (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">sadrži bajt NUL</translation>
+        <translation>sadrži bajt NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">ima Windows završetke redova (povratak na početak reda)</translation>
+        <translation>ima Windows završetke redova (povratak na početak reda)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">nije ispravan UTF-8</translation>
+        <translation>nije ispravan UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">red %1 sadrži beline osim razmaka i tabulatora</translation>
+        <translation>red %1 sadrži beline osim razmaka i tabulatora</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">red %1 počinje crticom</translation>
+        <translation>red %1 počinje crticom</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">njegov poslednji red nema završetak reda</translation>
+        <translation>njegov poslednji red nema završetak reda</translation>
     </message>
 </context>
 <context>
@@ -2024,7 +2024,7 @@ Nastaviti?</translation>
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
@@ -2033,7 +2033,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Dati ovim unosima nove čitaoce?</translation>
+        <translation>Dati ovim unosima nove čitaoce?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -2042,7 +2042,7 @@ Nastaviti?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass ponovo šifruje svaki unos ovde, a ovi bi postali čitljivi nekome sa njihovog spiska primalaca ko ih sada ne može čitati:
+        <translation>pass ponovo šifruje svaki unos ovde, a ovi bi postali čitljivi nekome sa njihovog spiska primalaca ko ih sada ne može čitati:
 
 %1
 
@@ -2100,41 +2100,41 @@ Unos kopiran iz druge mape može ovako da završi ovde. Ipak nastaviti?</transla
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Dešifrovanje…</translation>
+        <translation>Dešifrovanje…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Čuvanje još traje</translation>
+        <translation>Čuvanje još traje</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Unos se još čuva. Ipak zatvoriti dijalog? Ako čuvanje zatim ne uspe, ono što ste uneli biće izgubljeno.</translation>
+        <translation>Unos se još čuva. Ipak zatvoriti dijalog? Ako čuvanje zatim ne uspe, ono što ste uneli biće izgubljeno.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Dati ovom unosu nove čitaoce?</translation>
+        <translation>Dati ovom unosu nove čitaoce?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Čuvanje ponovo šifruje %1 za primaoce njegove mape, a među njima je sada neko ko ga ne može čitati: %2.
+        <translation>Čuvanje ponovo šifruje %1 za primaoce njegove mape, a među njima je sada neko ko ga ne može čitati: %2.
 
 Ako niste menjali ko sme da čita ovu mapu, njen spisak primalaca je možda promenjen ili uklonjen, ili je mapa preimenovana ili premeštena. Ipak sačuvati?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Čuvanje…</translation>
+        <translation>Čuvanje…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Nije sačuvano: %1</translation>
+        <translation>Nije sačuvano: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2299,79 +2299,79 @@ Ako niste menjali ko sme da čita ovu mapu, njen spisak primalaca je možda prom
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull nije uspeo: %1</translation>
+        <translation>Git pull nije uspeo: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">pass drugačije čita spisak primalaca za ovaj unos. Ništa nije sačuvano.</translation>
+        <translation>pass drugačije čita spisak primalaca za ovaj unos. Ništa nije sačuvano.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">nije obična datoteka od najviše 64 KiB</translation>
+        <translation>nije obična datoteka od najviše 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Spisak primalaca se čita drugačije</translation>
+        <translation>Spisak primalaca se čita drugačije</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass čita %1 drugačije od QtPass-a (%2), pa bi mogao da šifruje za primaoce koje dijalog Korisnici ne prikazuje ili da pokrene gpg sa opcijom sa spiska. Ništa nije šifrovano. Proverite primaoce te mape u dijalogu Korisnici i pritisnite OK da se spisak ponovo upiše.</translation>
+        <translation>pass čita %1 drugačije od QtPass-a (%2), pa bi mogao da šifruje za primaoce koje dijalog Korisnici ne prikazuje ili da pokrene gpg sa opcijom sa spiska. Ništa nije šifrovano. Proverite primaoce te mape u dijalogu Korisnici i pritisnite OK da se spisak ponovo upiše.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Brisanje veze je odbijeno</translation>
+        <translation>Brisanje veze je odbijeno</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">„%1“ je simbolička veza, a ne mapa skladišta, pa nije obrisana. Uklonite vezu izvan QtPass-a ako ste to želeli.</translation>
+        <translation>„%1“ je simbolička veza, a ne mapa skladišta, pa nije obrisana. Uklonite vezu izvan QtPass-a ako ste to želeli.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Brisanje preko veze je odbijeno</translation>
+        <translation>Brisanje preko veze je odbijeno</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">„%1“ se nalazi ispod simboličke veze, pa nije u skladištu i nije obrisano.</translation>
+        <translation>„%1“ se nalazi ispod simboličke veze, pa nije u skladištu i nije obrisano.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Premeštanje ili kopiranje preko veze je odbijeno</translation>
+        <translation>Premeštanje ili kopiranje preko veze je odbijeno</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Izvor ili odredište se nalazi izvan skladišta ili iza simboličke veze koja vodi izvan njega, pa radnja nije izvršena.</translation>
+        <translation>Izvor ili odredište se nalazi izvan skladišta ili iza simboličke veze koja vodi izvan njega, pa radnja nije izvršena.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Nije premešteno</translation>
+        <translation>Nije premešteno</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Nije kopirano</translation>
+        <translation>Nije kopirano</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 već postoji i pass bi ga zamenio. Ništa nije promenjeno; najpre preimenujte jedno od njih.</translation>
+        <translation>%1 već postoji i pass bi ga zamenio. Ništa nije promenjeno; najpre preimenujte jedno od njih.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 je simbolička veza. Kopiranje mape koja je sadrži na nekim sistemima bi kopiralo u skladište ono na šta pokazuje. Ništa nije kopirano; najpre uklonite vezu.</translation>
+        <translation>%1 je simbolička veza. Kopiranje mape koja je sadrži na nekim sistemima bi kopiralo u skladište ono na šta pokazuje. Ništa nije kopirano; najpre uklonite vezu.</translation>
     </message>
 </context>
 <context>
@@ -2499,12 +2499,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Odgovara većem broju ključeva; zadržano kako je napisano</translation>
+        <translation>Odgovara većem broju ključeva; zadržano kako je napisano</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Ne odgovara tačno; zadržano kako je napisano</translation>
+        <translation>Ne odgovara tačno; zadržano kako je napisano</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>

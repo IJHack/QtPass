@@ -448,7 +448,7 @@ e-mail</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">ชื่อโปรไฟล์ต้องไม่มี / หรือ \</translation>
+        <translation>ชื่อโปรไฟล์ต้องไม่มี / หรือ \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -590,7 +590,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">ไม่ได้กำหนดค่าไฟล์ปฏิบัติการสำหรับคำสั่งนี้</translation>
+        <translation>ไม่ได้กำหนดค่าไฟล์ปฏิบัติการสำหรับคำสั่งนี้</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -600,7 +600,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 ถูกหยุดแล้ว</translation>
+        <translation>%1 ถูกหยุดแล้ว</translation>
     </message>
 </context>
 <context>
@@ -649,7 +649,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 เป็นลิงก์สัญลักษณ์ จึงไม่ได้บันทึกกุญแจไว้ที่นั่น โปรดเลือกชื่ออื่น</translation>
+        <translation>%1 เป็นลิงก์สัญลักษณ์ จึงไม่ได้บันทึกกุญแจไว้ที่นั่น โปรดเลือกชื่ออื่น</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -691,28 +691,28 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">ปฏิเสธการลบผ่านลิงก์</translation>
+        <translation>ปฏิเสธการลบผ่านลิงก์</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; อยู่ใต้ลิงก์สัญลักษณ์ จึงไม่ได้อยู่ในที่เก็บรหัสผ่านและไม่ได้ถูกลบ</translation>
+        <translation>&quot;%1&quot; อยู่ใต้ลิงก์สัญลักษณ์ จึงไม่ได้อยู่ในที่เก็บรหัสผ่านและไม่ได้ถูกลบ</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">การลบล้มเหลว</translation>
+        <translation>การลบล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">ไม่สามารถลบ %1 ได้ทั้งหมด ส่วนที่ลบได้ถูกลบไปแล้ว โปรดตรวจสอบสิ่งที่ยังเหลืออยู่ในนั้น</translation>
+        <translation>ไม่สามารถลบ %1 ได้ทั้งหมด ส่วนที่ลบได้ถูกลบไปแล้ว โปรดตรวจสอบสิ่งที่ยังเหลืออยู่ในนั้น</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">ไม่สามารถลบ %1: %2</translation>
+        <translation>ไม่สามารถลบ %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="401"/>
@@ -761,7 +761,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">กุญแจลงนาม %1 ตรงกับกุญแจมากกว่าหนึ่งดอก: %2 gpg อาจตัดสินลายเซ็นด้วยกุญแจดอกใดก็ได้ในนั้น จึงไม่ยอมรับรายชื่อผู้รับที่มีการลงนามใด ๆ กุญแจที่มีกุญแจลงนามของผู้อื่นเป็นกุญแจย่อยถูกสร้างขึ้นมาให้เป็นเช่นนั้นโดยเจตนา: โปรดตรวจสอบกุญแจนั้น และลบทิ้งหากคุณไม่ได้คาดไว้</translation>
+        <translation>กุญแจลงนาม %1 ตรงกับกุญแจมากกว่าหนึ่งดอก: %2 gpg อาจตัดสินลายเซ็นด้วยกุญแจดอกใดก็ได้ในนั้น จึงไม่ยอมรับรายชื่อผู้รับที่มีการลงนามใด ๆ กุญแจที่มีกุญแจลงนามของผู้อื่นเป็นกุญแจย่อยถูกสร้างขึ้นมาให้เป็นเช่นนั้นโดยเจตนา: โปรดตรวจสอบกุญแจนั้น และลบทิ้งหากคุณไม่ได้คาดไว้</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -799,7 +799,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">ใครก็ได้ในรายชื่อ: ไม่สามารถระบุได้ว่าใครอ่านรายการนี้ได้</translation>
+        <translation>ใครก็ได้ในรายชื่อ: ไม่สามารถระบุได้ว่าใครอ่านรายการนี้ได้</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -825,7 +825,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">ไม่ได้กำหนดค่าไฟล์ปฏิบัติการ Git จึงข้าม git</translation>
+        <translation>ไม่ได้กำหนดค่าไฟล์ปฏิบัติการ Git จึงข้าม git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -836,7 +836,7 @@ You will not be able to change the user list!</source>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>การเข้ารหัสใหม่คงรายการ %n รายการไว้ตามเดิม: เพราะจะทำให้มีผู้อ่านเพิ่มขึ้น จะไม่ส่งข้อมูลขึ้น (พุช)</numerusform>
         </translation>
     </message>
@@ -853,12 +853,12 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">การย้ายล้มเหลว</translation>
+        <translation>การย้ายล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">ไม่สามารถย้าย %1 ไปยัง %2</translation>
+        <translation>ไม่สามารถย้าย %1 ไปยัง %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -942,7 +942,7 @@ You will not be able to change the user list!</source>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg อ่านกุญแจนี้ได้ไม่สมบูรณ์ จึงไม่ได้นำเข้าสิ่งใด:
+        <translation>gpg อ่านกุญแจนี้ได้ไม่สมบูรณ์ จึงไม่ได้นำเข้าสิ่งใด:
 %1</translation>
     </message>
     <message>
@@ -1020,22 +1020,22 @@ You will not be able to change the user list!</source>
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">ข้อมูลที่ป้อนไม่ถูกต้อง</translation>
+        <translation>ข้อมูลที่ป้อนไม่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">ชื่อและวลีรหัสผ่านต้องไม่มีการขึ้นบรรทัดใหม่</translation>
+        <translation>ชื่อและวลีรหัสผ่านต้องไม่มีการขึ้นบรรทัดใหม่</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">ชื่อหรือวลีรหัสผ่านมีอักขระที่ไม่สมบูรณ์ เช่น อีโมจิที่เสียหาย โปรดพิมพ์ใหม่อีกครั้ง</translation>
+        <translation>ชื่อหรือวลีรหัสผ่านมีอักขระที่ไม่สมบูรณ์ เช่น อีโมจิที่เสียหาย โปรดพิมพ์ใหม่อีกครั้ง</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">วลีรหัสผ่านต้องไม่ขึ้นต้นหรือลงท้ายด้วยช่องว่างหรือแท็บ</translation>
+        <translation>วลีรหัสผ่านต้องไม่ขึ้นต้นหรือลงท้ายด้วยช่องว่างหรือแท็บ</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1355,12 +1355,12 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">การถอดรหัส</translation>
+        <translation>การถอดรหัส</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">คำสั่ง</translation>
+        <translation>คำสั่ง</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1371,41 +1371,41 @@ You will not be able to change the user list!</source>
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">หยุด%1ที่ยังทำงานอยู่</translation>
+        <translation>หยุด%1ที่ยังทำงานอยู่</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">หยุด</translation>
+        <translation>หยุด</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">หยุดการทำงานของ gpg, git หรือ pass ที่ยังดำเนินอยู่</translation>
+        <translation>หยุดการทำงานของ gpg, git หรือ pass ที่ยังดำเนินอยู่</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">หยุด%1หรือไม่?</translation>
+        <translation>หยุด%1หรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">%1 ยังไม่เสร็จสิ้น การหยุดอาจทำให้การเปลี่ยนแปลงเสร็จเพียงครึ่งเดียว: บางรายการถูกเข้ารหัสใหม่แต่บางรายการไม่ถูก หรือขั้นตอน Git ถูกตัดกลางคัน หลังจากนั้น Git อาจปฏิเสธการทำงานจนกว่าจะลบ .git/index.lock
+        <translation>%1 ยังไม่เสร็จสิ้น การหยุดอาจทำให้การเปลี่ยนแปลงเสร็จเพียงครึ่งเดียว: บางรายการถูกเข้ารหัสใหม่แต่บางรายการไม่ถูก หรือขั้นตอน Git ถูกตัดกลางคัน หลังจากนั้น Git อาจปฏิเสธการทำงานจนกว่าจะลบ .git/index.lock
 
 ต้องการหยุดต่อไปหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">หยุด%1ก่อนที่จะเสร็จสิ้น ที่เก็บรหัสผ่านอาจถูกเปลี่ยนแปลงไปบางส่วน</translation>
+        <translation>หยุด%1ก่อนที่จะเสร็จสิ้น ที่เก็บรหัสผ่านอาจถูกเปลี่ยนแปลงไปบางส่วน</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">หยุด%1แล้ว</translation>
+        <translation>หยุด%1แล้ว</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1577,14 +1577,14 @@ Continue?</source>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... และอีก %n รายการ</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">ให้ผู้อ่านใหม่อ่านรายการเหล่านี้ได้หรือไม่?</translation>
+        <translation>ให้ผู้อ่านใหม่อ่านรายการเหล่านี้ได้หรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1593,7 +1593,7 @@ Continue?</source>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">การเข้ารหัสใหม่จะทำให้บุคคลในรายชื่อผู้รับของโฟลเดอร์ซึ่งตอนนี้อ่านรายการเหล่านี้ไม่ได้ สามารถอ่านได้:
+        <translation>การเข้ารหัสใหม่จะทำให้บุคคลในรายชื่อผู้รับของโฟลเดอร์ซึ่งตอนนี้อ่านรายการเหล่านี้ไม่ได้ สามารถอ่านได้:
 
 %1
 
@@ -1648,12 +1648,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">ไม่มีโฮม GPG %1 ที่กำหนดค่าไว้ จะใช้พวงกุญแจเริ่มต้น</translation>
+        <translation>ไม่มีโฮม GPG %1 ที่กำหนดค่าไว้ จะใช้พวงกุญแจเริ่มต้น</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">ไม่มีโฮม GPG %1 ที่กำหนดค่าไว้ จะใช้ GNUPGHOME %2 จากตัวแปรสภาพแวดล้อม</translation>
+        <translation>ไม่มีโฮม GPG %1 ที่กำหนดค่าไว้ จะใช้ GNUPGHOME %2 จากตัวแปรสภาพแวดล้อม</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1683,27 +1683,27 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">กุญแจผู้รับตรงกับกุญแจหลายดอก</translation>
+        <translation>กุญแจผู้รับตรงกับกุญแจหลายดอก</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">ไม่สามารถตรวจสอบกุญแจผู้รับ</translation>
+        <translation>ไม่สามารถตรวจสอบกุญแจผู้รับ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg ไม่สามารถแสดงรายการพวงกุญแจได้ QtPass จึงไม่สามารถบอกได้ว่า ID กุญแจและลายนิ้วมือแต่ละรายการในรายชื่อผู้รับระบุกุญแจเพียงดอกเดียวหรือไม่ ไม่ได้เข้ารหัสสิ่งใด</translation>
+        <translation>gpg ไม่สามารถแสดงรายการพวงกุญแจได้ QtPass จึงไม่สามารถบอกได้ว่า ID กุญแจและลายนิ้วมือแต่ละรายการในรายชื่อผู้รับระบุกุญแจเพียงดอกเดียวหรือไม่ ไม่ได้เข้ารหัสสิ่งใด</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 ตรงกับกุญแจมากกว่าหนึ่งดอก: %2</translation>
+        <translation>%1 ตรงกับกุญแจมากกว่าหนึ่งดอก: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg อาจเข้ารหัสให้กุญแจดอกใดก็ได้ในนั้น จึงไม่เข้ารหัสสิ่งใดให้รายชื่อนี้ กุญแจที่มีกุญแจของผู้อื่นเป็นกุญแจย่อยถูกสร้างขึ้นมาให้เป็นเช่นนั้นโดยเจตนา: โปรดตรวจสอบกุญแจนั้น และลบทิ้งหากคุณไม่ได้คาดไว้</translation>
+        <translation>gpg อาจเข้ารหัสให้กุญแจดอกใดก็ได้ในนั้น จึงไม่เข้ารหัสสิ่งใดให้รายชื่อนี้ กุญแจที่มีกุญแจของผู้อื่นเป็นกุญแจย่อยถูกสร้างขึ้นมาให้เป็นเช่นนั้นโดยเจตนา: โปรดตรวจสอบกุญแจนั้น และลบทิ้งหากคุณไม่ได้คาดไว้</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1732,37 +1732,37 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">ขึ้นต้นด้วยเครื่องหมายลำดับไบต์</translation>
+        <translation>ขึ้นต้นด้วยเครื่องหมายลำดับไบต์</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">มีไบต์ NUL</translation>
+        <translation>มีไบต์ NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">มีการขึ้นบรรทัดแบบ Windows (carriage return)</translation>
+        <translation>มีการขึ้นบรรทัดแบบ Windows (carriage return)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">ไม่ใช่ UTF-8 ที่ถูกต้อง</translation>
+        <translation>ไม่ใช่ UTF-8 ที่ถูกต้อง</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">บรรทัดที่ %1 มีอักขระช่องว่างอื่นนอกเหนือจากช่องว่างและแท็บ</translation>
+        <translation>บรรทัดที่ %1 มีอักขระช่องว่างอื่นนอกเหนือจากช่องว่างและแท็บ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">บรรทัดที่ %1 ขึ้นต้นด้วยขีด</translation>
+        <translation>บรรทัดที่ %1 ขึ้นต้นด้วยขีด</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">บรรทัดสุดท้ายไม่มีการขึ้นบรรทัดใหม่</translation>
+        <translation>บรรทัดสุดท้ายไม่มีการขึ้นบรรทัดใหม่</translation>
     </message>
 </context>
 <context>
@@ -1770,14 +1770,14 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... และอีก %n รายการ</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">ให้ผู้อ่านใหม่อ่านรายการเหล่านี้ได้หรือไม่?</translation>
+        <translation>ให้ผู้อ่านใหม่อ่านรายการเหล่านี้ได้หรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1786,7 +1786,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass จะเข้ารหัสใหม่ทุกรายการที่นี่ และรายการเหล่านี้จะอ่านได้โดยบุคคลในรายชื่อผู้รับซึ่งตอนนี้อ่านไม่ได้:
+        <translation>pass จะเข้ารหัสใหม่ทุกรายการที่นี่ และรายการเหล่านี้จะอ่านได้โดยบุคคลในรายชื่อผู้รับซึ่งตอนนี้อ่านไม่ได้:
 
 %1
 
@@ -1844,41 +1844,41 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">กำลังถอดรหัส…</translation>
+        <translation>กำลังถอดรหัส…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">ยังบันทึกอยู่</translation>
+        <translation>ยังบันทึกอยู่</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">รายการยังบันทึกอยู่ ต้องการปิดกล่องโต้ตอบหรือไม่? หากการบันทึกล้มเหลวภายหลัง สิ่งที่คุณพิมพ์จะสูญหาย</translation>
+        <translation>รายการยังบันทึกอยู่ ต้องการปิดกล่องโต้ตอบหรือไม่? หากการบันทึกล้มเหลวภายหลัง สิ่งที่คุณพิมพ์จะสูญหาย</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">ให้ผู้อ่านใหม่อ่านรายการนี้ได้หรือไม่?</translation>
+        <translation>ให้ผู้อ่านใหม่อ่านรายการนี้ได้หรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">การบันทึกจะเข้ารหัส %1 ใหม่ให้ผู้รับของโฟลเดอร์ ซึ่งตอนนี้รวมถึงบุคคลที่อ่านรายการนี้ไม่ได้: %2
+        <translation>การบันทึกจะเข้ารหัส %1 ใหม่ให้ผู้รับของโฟลเดอร์ ซึ่งตอนนี้รวมถึงบุคคลที่อ่านรายการนี้ไม่ได้: %2
 
 หากคุณไม่ได้เปลี่ยนว่าใครอ่านโฟลเดอร์นี้ได้ รายชื่อผู้รับอาจถูกเปลี่ยนหรือลบ หรือโฟลเดอร์อาจถูกเปลี่ยนชื่อหรือย้าย ต้องการบันทึกต่อไปหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">กำลังบันทึก…</translation>
+        <translation>กำลังบันทึก…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">ไม่ได้บันทึก: %1</translation>
+        <translation>ไม่ได้บันทึก: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2043,79 +2043,79 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull ล้มเหลว: %1</translation>
+        <translation>Git pull ล้มเหลว: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">pass อ่านรายชื่อผู้รับของรายการนี้ต่างออกไป ไม่ได้บันทึกสิ่งใด</translation>
+        <translation>pass อ่านรายชื่อผู้รับของรายการนี้ต่างออกไป ไม่ได้บันทึกสิ่งใด</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">ไม่ใช่ไฟล์ปกติที่มีขนาดไม่เกิน 64 KiB</translation>
+        <translation>ไม่ใช่ไฟล์ปกติที่มีขนาดไม่เกิน 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">อ่านรายชื่อผู้รับได้ต่างกัน</translation>
+        <translation>อ่านรายชื่อผู้รับได้ต่างกัน</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass อ่าน %1 ต่างจาก QtPass (%2) จึงอาจเข้ารหัสให้ผู้รับที่ไม่แสดงในกล่องโต้ตอบผู้ใช้ หรือเรียกใช้ gpg ด้วยตัวเลือกจากรายชื่อ ไม่ได้เข้ารหัสสิ่งใด โปรดตรวจสอบผู้รับในผู้ใช้สำหรับโฟลเดอร์นั้น แล้วกด OK เพื่อเขียนรายชื่อใหม่</translation>
+        <translation>pass อ่าน %1 ต่างจาก QtPass (%2) จึงอาจเข้ารหัสให้ผู้รับที่ไม่แสดงในกล่องโต้ตอบผู้ใช้ หรือเรียกใช้ gpg ด้วยตัวเลือกจากรายชื่อ ไม่ได้เข้ารหัสสิ่งใด โปรดตรวจสอบผู้รับในผู้ใช้สำหรับโฟลเดอร์นั้น แล้วกด OK เพื่อเขียนรายชื่อใหม่</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">ปฏิเสธการลบลิงก์</translation>
+        <translation>ปฏิเสธการลบลิงก์</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">&quot;%1&quot; เป็นลิงก์สัญลักษณ์ ไม่ใช่โฟลเดอร์ของที่เก็บรหัสผ่าน จึงไม่ได้ถูกลบ หากต้องการลบ โปรดลบลิงก์นอก QtPass</translation>
+        <translation>&quot;%1&quot; เป็นลิงก์สัญลักษณ์ ไม่ใช่โฟลเดอร์ของที่เก็บรหัสผ่าน จึงไม่ได้ถูกลบ หากต้องการลบ โปรดลบลิงก์นอก QtPass</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">ปฏิเสธการลบผ่านลิงก์</translation>
+        <translation>ปฏิเสธการลบผ่านลิงก์</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; อยู่ใต้ลิงก์สัญลักษณ์ จึงไม่ได้อยู่ในที่เก็บรหัสผ่านและไม่ได้ถูกลบ</translation>
+        <translation>&quot;%1&quot; อยู่ใต้ลิงก์สัญลักษณ์ จึงไม่ได้อยู่ในที่เก็บรหัสผ่านและไม่ได้ถูกลบ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">ปฏิเสธการย้ายหรือคัดลอกผ่านลิงก์</translation>
+        <translation>ปฏิเสธการย้ายหรือคัดลอกผ่านลิงก์</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">ต้นทางหรือปลายทางอยู่นอกที่เก็บรหัสผ่าน หรืออยู่หลังลิงก์สัญลักษณ์ที่ชี้ออกไปนอกที่เก็บ จึงไม่ได้ดำเนินการ</translation>
+        <translation>ต้นทางหรือปลายทางอยู่นอกที่เก็บรหัสผ่าน หรืออยู่หลังลิงก์สัญลักษณ์ที่ชี้ออกไปนอกที่เก็บ จึงไม่ได้ดำเนินการ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">ไม่ได้ย้าย</translation>
+        <translation>ไม่ได้ย้าย</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">ไม่ได้คัดลอก</translation>
+        <translation>ไม่ได้คัดลอก</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 มีอยู่แล้ว และ pass จะแทนที่มัน ไม่ได้เปลี่ยนแปลงสิ่งใด โปรดเปลี่ยนชื่ออันใดอันหนึ่งก่อน</translation>
+        <translation>%1 มีอยู่แล้ว และ pass จะแทนที่มัน ไม่ได้เปลี่ยนแปลงสิ่งใด โปรดเปลี่ยนชื่ออันใดอันหนึ่งก่อน</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 เป็นลิงก์สัญลักษณ์ ในบางระบบ การคัดลอกโฟลเดอร์ที่มีลิงก์นี้จะคัดลอกสิ่งที่ลิงก์ชี้ไปเข้ามาในที่เก็บรหัสผ่าน ไม่ได้คัดลอกสิ่งใด โปรดลบลิงก์ก่อน</translation>
+        <translation>%1 เป็นลิงก์สัญลักษณ์ ในบางระบบ การคัดลอกโฟลเดอร์ที่มีลิงก์นี้จะคัดลอกสิ่งที่ลิงก์ชี้ไปเข้ามาในที่เก็บรหัสผ่าน ไม่ได้คัดลอกสิ่งใด โปรดลบลิงก์ก่อน</translation>
     </message>
 </context>
 <context>
@@ -2217,12 +2217,12 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">ตรงกับกุญแจหลายดอก คงไว้ตามที่เขียน</translation>
+        <translation>ตรงกับกุญแจหลายดอก คงไว้ตามที่เขียน</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">ไม่ตรงกันพอดี คงไว้ตามที่เขียน</translation>
+        <translation>ไม่ตรงกันพอดี คงไว้ตามที่เขียน</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>

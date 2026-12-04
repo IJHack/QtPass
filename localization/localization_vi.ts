@@ -448,7 +448,7 @@ e-mail</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="276"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Tên hồ sơ không được chứa / hoặc \</translation>
+        <translation>Tên hồ sơ không được chứa / hoặc \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="340"/>
@@ -590,7 +590,7 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
     <message>
         <location filename="../src/executor.cpp" line="149"/>
         <source>No executable configured for this command</source>
-        <translation type="unfinished">Chưa cấu hình tệp thực thi cho lệnh này</translation>
+        <translation>Chưa cấu hình tệp thực thi cho lệnh này</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="189"/>
@@ -600,7 +600,7 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
     <message>
         <location filename="../src/executor.cpp" line="493"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 đã bị dừng</translation>
+        <translation>%1 đã bị dừng</translation>
     </message>
 </context>
 <context>
@@ -649,7 +649,7 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="100"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 là một liên kết tượng trưng nên khóa không được lưu ở đó. Hãy chọn tên khác.</translation>
+        <translation>%1 là một liên kết tượng trưng nên khóa không được lưu ở đó. Hãy chọn tên khác.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="107"/>
@@ -691,28 +691,28 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="312"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Từ chối xóa thông qua liên kết</translation>
+        <translation>Từ chối xóa thông qua liên kết</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="313"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; nằm dưới một liên kết tượng trưng nên không thuộc kho mật khẩu và đã không bị xóa.</translation>
+        <translation>&quot;%1&quot; nằm dưới một liên kết tượng trưng nên không thuộc kho mật khẩu và đã không bị xóa.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="343"/>
         <location filename="../src/imitatepass.cpp" line="352"/>
         <source>Delete failed</source>
-        <translation type="unfinished">Xóa thất bại</translation>
+        <translation>Xóa thất bại</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="344"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Không thể xóa toàn bộ %1. Những gì có thể xóa đã được xóa; hãy kiểm tra những gì còn lại trong đó.</translation>
+        <translation>Không thể xóa toàn bộ %1. Những gì có thể xóa đã được xóa; hãy kiểm tra những gì còn lại trong đó.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="353"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Không thể xóa %1: %2</translation>
+        <translation>Không thể xóa %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="401"/>
@@ -761,7 +761,7 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="773"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Khóa ký %1 khớp với nhiều hơn một khóa: %2. gpg có thể đánh giá chữ ký bằng bất kỳ khóa nào trong số đó, nên không danh sách người nhận có chữ ký nào được chấp nhận. Một khóa chứa khóa ký của người khác làm khóa con là được cố ý tạo ra như vậy: hãy kiểm tra nó và xóa nó nếu bạn không mong đợi điều này.</translation>
+        <translation>Khóa ký %1 khớp với nhiều hơn một khóa: %2. gpg có thể đánh giá chữ ký bằng bất kỳ khóa nào trong số đó, nên không danh sách người nhận có chữ ký nào được chấp nhận. Một khóa chứa khóa ký của người khác làm khóa con là được cố ý tạo ra như vậy: hãy kiểm tra nó và xóa nó nếu bạn không mong đợi điều này.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="987"/>
@@ -799,7 +799,7 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1092"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
-        <translation type="unfinished">bất kỳ ai trong danh sách: không thể xác định ai được đọc mục này</translation>
+        <translation>bất kỳ ai trong danh sách: không thể xác định ai được đọc mục này</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1127"/>
@@ -825,7 +825,7 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1594"/>
         <source>Git executable not configured, skipping git</source>
-        <translation type="unfinished">Chưa cấu hình tệp thực thi Git, bỏ qua git</translation>
+        <translation>Chưa cấu hình tệp thực thi Git, bỏ qua git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1186"/>
@@ -836,7 +836,7 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1270"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Mã hóa lại đã giữ nguyên %n mục: chúng sẽ có thêm người đọc. Không push.</numerusform>
         </translation>
     </message>
@@ -853,12 +853,12 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1450"/>
         <source>Move failed</source>
-        <translation type="unfinished">Di chuyển thất bại</translation>
+        <translation>Di chuyển thất bại</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1451"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Không thể di chuyển %1 đến %2.</translation>
+        <translation>Không thể di chuyển %1 đến %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1514"/>
@@ -942,7 +942,7 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
         <location filename="../src/importkeydialog.cpp" line="123"/>
         <source>gpg could not read this key cleanly, so nothing was imported:
 %1</source>
-        <translation type="unfinished">gpg không thể đọc khóa này một cách trọn vẹn nên không có gì được nhập:
+        <translation>gpg không thể đọc khóa này một cách trọn vẹn nên không có gì được nhập:
 %1</translation>
     </message>
     <message>
@@ -1020,22 +1020,22 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
         <location filename="../src/keygendialog.cpp" line="286"/>
         <location filename="../src/keygendialog.cpp" line="296"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Dữ liệu nhập không hợp lệ</translation>
+        <translation>Dữ liệu nhập không hợp lệ</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="280"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Tên và cụm mật khẩu không được chứa dấu xuống dòng.</translation>
+        <translation>Tên và cụm mật khẩu không được chứa dấu xuống dòng.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="287"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Tên hoặc cụm mật khẩu chứa một nửa ký tự, chẳng hạn như một emoji bị hỏng. Hãy nhập lại.</translation>
+        <translation>Tên hoặc cụm mật khẩu chứa một nửa ký tự, chẳng hạn như một emoji bị hỏng. Hãy nhập lại.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="297"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Cụm mật khẩu không được bắt đầu hoặc kết thúc bằng dấu cách hoặc tab.</translation>
+        <translation>Cụm mật khẩu không được bắt đầu hoặc kết thúc bằng dấu cách hoặc tab.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="303"/>
@@ -1355,12 +1355,12 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="57"/>
         <source>a decrypt</source>
-        <translation type="unfinished">một tác vụ giải mã</translation>
+        <translation>một tác vụ giải mã</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="64"/>
         <source>a command</source>
-        <translation type="unfinished">một lệnh</translation>
+        <translation>một lệnh</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="175"/>
@@ -1371,41 +1371,41 @@ Bạn sẽ không thể thay đổi danh sách người dùng!</translation>
         <location filename="../src/mainwindow.cpp" line="181"/>
         <location filename="../src/mainwindow.cpp" line="428"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Dừng %1 vẫn đang chạy</translation>
+        <translation>Dừng %1 vẫn đang chạy</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="374"/>
         <source>Stop</source>
-        <translation type="unfinished">Dừng</translation>
+        <translation>Dừng</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="377"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Dừng tác vụ gpg, git hoặc pass vẫn đang chạy</translation>
+        <translation>Dừng tác vụ gpg, git hoặc pass vẫn đang chạy</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="395"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Dừng %1?</translation>
+        <translation>Dừng %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="396"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">%1 chưa hoàn tất. Dừng nó có thể khiến thay đổi chỉ được thực hiện một nửa: một số mục đã được mã hóa lại còn số khác thì chưa, hoặc một bước Git bị cắt ngang, sau đó Git có thể từ chối chạy cho đến khi .git/index.lock được xóa.
+        <translation>%1 chưa hoàn tất. Dừng nó có thể khiến thay đổi chỉ được thực hiện một nửa: một số mục đã được mã hóa lại còn số khác thì chưa, hoặc một bước Git bị cắt ngang, sau đó Git có thể từ chối chạy cho đến khi .git/index.lock được xóa.
 
 Vẫn dừng?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="412"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Đã dừng %1 trước khi hoàn tất; kho mật khẩu có thể đã bị thay đổi một phần.</translation>
+        <translation>Đã dừng %1 trước khi hoàn tất; kho mật khẩu có thể đã bị thay đổi một phần.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="415"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Đã dừng %1.</translation>
+        <translation>Đã dừng %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="881"/>
@@ -1577,14 +1577,14 @@ Tiếp tục?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2144"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... và %n mục khác</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Cho thêm người đọc các mục này?</translation>
+        <translation>Cho thêm người đọc các mục này?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2148"/>
@@ -1593,7 +1593,7 @@ Tiếp tục?</translation>
 %1
 
 An entry copied in from another folder can end up here this way. Re-encrypt them anyway?</source>
-        <translation type="unfinished">Mã hóa lại sẽ khiến các mục này đọc được bởi một người trong danh sách người nhận của thư mục mà hiện không đọc được chúng:
+        <translation>Mã hóa lại sẽ khiến các mục này đọc được bởi một người trong danh sách người nhận của thư mục mà hiện không đọc được chúng:
 
 %1
 
@@ -1648,12 +1648,12 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message>
         <location filename="../src/pass.cpp" line="185"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
-        <translation type="unfinished">Thư mục GPG home %1 đã cấu hình không tồn tại, đang dùng kho khóa mặc định</translation>
+        <translation>Thư mục GPG home %1 đã cấu hình không tồn tại, đang dùng kho khóa mặc định</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="193"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
-        <translation type="unfinished">Thư mục GPG home %1 đã cấu hình không tồn tại, đang dùng GNUPGHOME %2 từ biến môi trường</translation>
+        <translation>Thư mục GPG home %1 đã cấu hình không tồn tại, đang dùng GNUPGHOME %2 từ biến môi trường</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="213"/>
@@ -1683,27 +1683,27 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message>
         <location filename="../src/pass.cpp" line="645"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Một khóa người nhận khớp với nhiều khóa</translation>
+        <translation>Một khóa người nhận khớp với nhiều khóa</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Không thể kiểm tra các khóa người nhận</translation>
+        <translation>Không thể kiểm tra các khóa người nhận</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="720"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg không thể liệt kê kho khóa, nên QtPass không thể xác định liệu mỗi ID khóa và dấu vân tay trong danh sách người nhận có chỉ đến đúng một khóa hay không. Không có gì được mã hóa.</translation>
+        <translation>gpg không thể liệt kê kho khóa, nên QtPass không thể xác định liệu mỗi ID khóa và dấu vân tay trong danh sách người nhận có chỉ đến đúng một khóa hay không. Không có gì được mã hóa.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="728"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 khớp với nhiều hơn một khóa: %2</translation>
+        <translation>%1 khớp với nhiều hơn một khóa: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="732"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg có thể mã hóa cho bất kỳ khóa nào trong số đó, nên không có gì được mã hóa cho danh sách này. Một khóa chứa khóa của người khác làm khóa con là được cố ý tạo ra như vậy: hãy kiểm tra nó và xóa nó nếu bạn không mong đợi điều này.</translation>
+        <translation>gpg có thể mã hóa cho bất kỳ khóa nào trong số đó, nên không có gì được mã hóa cho danh sách này. Một khóa chứa khóa của người khác làm khóa con là được cố ý tạo ra như vậy: hãy kiểm tra nó và xóa nó nếu bạn không mong đợi điều này.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="822"/>
@@ -1732,37 +1732,37 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message>
         <location filename="../src/pass.cpp" line="1277"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">nó bắt đầu bằng dấu thứ tự byte (BOM)</translation>
+        <translation>nó bắt đầu bằng dấu thứ tự byte (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1280"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">nó chứa một byte NUL</translation>
+        <translation>nó chứa một byte NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1283"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">nó có ký tự xuống dòng kiểu Windows (ký tự về đầu dòng)</translation>
+        <translation>nó có ký tự xuống dòng kiểu Windows (ký tự về đầu dòng)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1287"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">nó không phải UTF-8 hợp lệ</translation>
+        <translation>nó không phải UTF-8 hợp lệ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1296"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">dòng %1 chứa khoảng trắng khác ngoài dấu cách và tab</translation>
+        <translation>dòng %1 chứa khoảng trắng khác ngoài dấu cách và tab</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1302"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">dòng %1 bắt đầu bằng dấu gạch ngang</translation>
+        <translation>dòng %1 bắt đầu bằng dấu gạch ngang</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1307"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">dòng cuối của nó không có ký tự xuống dòng</translation>
+        <translation>dòng cuối của nó không có ký tự xuống dòng</translation>
     </message>
 </context>
 <context>
@@ -1770,14 +1770,14 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message numerus="yes">
         <location filename="../src/passrunquestion.cpp" line="27"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... và %n mục khác</numerusform>
         </translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="34"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Cho thêm người đọc các mục này?</translation>
+        <translation>Cho thêm người đọc các mục này?</translation>
     </message>
     <message>
         <location filename="../src/passrunquestion.cpp" line="36"/>
@@ -1786,7 +1786,7 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass mã hóa lại mọi mục ở đây, và các mục này sẽ đọc được bởi một người trong danh sách người nhận của chúng mà hiện không đọc được chúng:
+        <translation>pass mã hóa lại mọi mục ở đây, và các mục này sẽ đọc được bởi một người trong danh sách người nhận của chúng mà hiện không đọc được chúng:
 
 %1
 
@@ -1844,41 +1844,41 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message>
         <location filename="../src/passworddialog.cpp" line="112"/>
         <source>Decrypting…</source>
-        <translation type="unfinished">Đang giải mã…</translation>
+        <translation>Đang giải mã…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="169"/>
         <source>Still saving</source>
-        <translation type="unfinished">Vẫn đang lưu</translation>
+        <translation>Vẫn đang lưu</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="170"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
-        <translation type="unfinished">Mục vẫn đang được lưu. Vẫn đóng hộp thoại? Nếu sau đó việc lưu thất bại, những gì bạn đã nhập sẽ bị mất.</translation>
+        <translation>Mục vẫn đang được lưu. Vẫn đóng hộp thoại? Nếu sau đó việc lưu thất bại, những gì bạn đã nhập sẽ bị mất.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="217"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Cho thêm người đọc mục này?</translation>
+        <translation>Cho thêm người đọc mục này?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="218"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or removed, or the folder renamed or moved. Save anyway?</source>
-        <translation type="unfinished">Khi lưu, %1 sẽ được mã hóa lại cho những người nhận của thư mục chứa nó, và giờ đây có cả một người hiện không đọc được nó: %2.
+        <translation>Khi lưu, %1 sẽ được mã hóa lại cho những người nhận của thư mục chứa nó, và giờ đây có cả một người hiện không đọc được nó: %2.
 
 Nếu bạn không thay đổi ai được đọc thư mục này, danh sách người nhận của nó có thể đã bị thay đổi hoặc xóa, hoặc thư mục đã bị đổi tên hay di chuyển. Vẫn lưu?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="261"/>
         <source>Saving…</source>
-        <translation type="unfinished">Đang lưu…</translation>
+        <translation>Đang lưu…</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="302"/>
         <source>Not saved: %1</source>
-        <translation type="unfinished">Chưa lưu: %1</translation>
+        <translation>Chưa lưu: %1</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="416"/>
@@ -2043,79 +2043,79 @@ Nếu bạn không thay đổi ai được đọc thư mục này, danh sách ng
     <message>
         <location filename="../src/realpass.cpp" line="55"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull thất bại: %1</translation>
+        <translation>Git pull thất bại: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="103"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
-        <translation type="unfinished">Danh sách người nhận của mục này được pass đọc khác đi. Không có gì được lưu.</translation>
+        <translation>Danh sách người nhận của mục này được pass đọc khác đi. Không có gì được lưu.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="158"/>
         <source>it is not a regular file of at most 64 KiB</source>
-        <translation type="unfinished">nó không phải là tệp thông thường có kích thước tối đa 64 KiB</translation>
+        <translation>nó không phải là tệp thông thường có kích thước tối đa 64 KiB</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="165"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Danh sách người nhận được đọc khác đi</translation>
+        <translation>Danh sách người nhận được đọc khác đi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="167"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass đọc %1 khác với QtPass (%2), nên nó có thể mã hóa cho những người nhận không hiển thị trong hộp thoại Người dùng, hoặc chạy gpg với một tùy chọn từ danh sách. Không có gì được mã hóa. Hãy kiểm tra người nhận trong Người dùng cho thư mục đó và nhấn OK để ghi lại danh sách.</translation>
+        <translation>pass đọc %1 khác với QtPass (%2), nên nó có thể mã hóa cho những người nhận không hiển thị trong hộp thoại Người dùng, hoặc chạy gpg với một tùy chọn từ danh sách. Không có gì được mã hóa. Hãy kiểm tra người nhận trong Người dùng cho thư mục đó và nhấn OK để ghi lại danh sách.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="193"/>
         <source>Refusing to delete a link</source>
-        <translation type="unfinished">Từ chối xóa một liên kết</translation>
+        <translation>Từ chối xóa một liên kết</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="194"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
-        <translation type="unfinished">&quot;%1&quot; là một liên kết tượng trưng, không phải thư mục của kho mật khẩu, nên đã không bị xóa. Hãy xóa liên kết bên ngoài QtPass nếu bạn muốn.</translation>
+        <translation>&quot;%1&quot; là một liên kết tượng trưng, không phải thư mục của kho mật khẩu, nên đã không bị xóa. Hãy xóa liên kết bên ngoài QtPass nếu bạn muốn.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="205"/>
         <source>Refusing to delete through a link</source>
-        <translation type="unfinished">Từ chối xóa thông qua liên kết</translation>
+        <translation>Từ chối xóa thông qua liên kết</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="206"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
-        <translation type="unfinished">&quot;%1&quot; nằm dưới một liên kết tượng trưng nên không thuộc kho mật khẩu và đã không bị xóa.</translation>
+        <translation>&quot;%1&quot; nằm dưới một liên kết tượng trưng nên không thuộc kho mật khẩu và đã không bị xóa.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>Refusing to move or copy through a link</source>
-        <translation type="unfinished">Từ chối di chuyển hoặc sao chép thông qua liên kết</translation>
+        <translation>Từ chối di chuyển hoặc sao chép thông qua liên kết</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="511"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
-        <translation type="unfinished">Nguồn hoặc đích nằm ngoài kho mật khẩu, hoặc nằm sau một liên kết tượng trưng trỏ ra ngoài kho, nên thao tác đã không được thực hiện.</translation>
+        <translation>Nguồn hoặc đích nằm ngoài kho mật khẩu, hoặc nằm sau một liên kết tượng trưng trỏ ra ngoài kho, nên thao tác đã không được thực hiện.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="533"/>
         <source>Not moved</source>
-        <translation type="unfinished">Chưa di chuyển</translation>
+        <translation>Chưa di chuyển</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="534"/>
         <location filename="../src/realpass.cpp" line="558"/>
         <source>Not copied</source>
-        <translation type="unfinished">Chưa sao chép</translation>
+        <translation>Chưa sao chép</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="535"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 đã tồn tại và pass sẽ thay thế nó. Không có gì bị thay đổi; hãy đổi tên một trong hai trước.</translation>
+        <translation>%1 đã tồn tại và pass sẽ thay thế nó. Không có gì bị thay đổi; hãy đổi tên một trong hai trước.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="559"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 là một liên kết tượng trưng. Trên một số hệ thống, sao chép thư mục chứa nó sẽ sao chép nội dung mà nó trỏ tới vào kho mật khẩu. Không có gì được sao chép; hãy xóa liên kết trước.</translation>
+        <translation>%1 là một liên kết tượng trưng. Trên một số hệ thống, sao chép thư mục chứa nó sẽ sao chép nội dung mà nó trỏ tới vào kho mật khẩu. Không có gì được sao chép; hãy xóa liên kết trước.</translation>
     </message>
 </context>
 <context>
@@ -2217,12 +2217,12 @@ Các mục màu đỏ không hợp lệ, bạn sẽ không thể mã hóa với 
     <message>
         <location filename="../src/usersdialog.cpp" line="217"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Khớp với nhiều khóa; giữ nguyên như đã nhập</translation>
+        <translation>Khớp với nhiều khóa; giữ nguyên như đã nhập</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="226"/>
         <source>Not matched exactly; kept as written</source>
-        <translation type="unfinished">Không khớp chính xác; giữ nguyên như đã nhập</translation>
+        <translation>Không khớp chính xác; giữ nguyên như đã nhập</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="227"/>
