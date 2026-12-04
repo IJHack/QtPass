@@ -703,7 +703,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="370"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Назва профілю не може містити / або \</translation>
+        <translation>Назва профілю не може містити / або \</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="372"/>
@@ -718,7 +718,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="529"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
-        <translation type="unfinished">%1 підписує тим самим ключем і для іншого сховища. Список отримувачів, підписаний для одного з цих сховищ, приймається в іншому: використовуйте окремий ключ підписання для кожного сховища, отримувачі якого відрізняються.</translation>
+        <translation>%1 підписує тим самим ключем і для іншого сховища. Список отримувачів, підписаний для одного з цих сховищ, приймається в іншому: використовуйте окремий ключ підписання для кожного сховища, отримувачі якого відрізняються.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="557"/>
@@ -1040,7 +1040,7 @@ URL
     <message>
         <location filename="../src/executor.cpp" line="787"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">Процес %1 зупинено</translation>
+        <translation>Процес %1 зупинено</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="803"/>
@@ -1110,7 +1110,7 @@ URL
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 — символьне посилання, тому ключ туди не збережено. Виберіть іншу назву.</translation>
+        <translation>%1 — символьне посилання, тому ключ туди не збережено. Виберіть іншу назву.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1277,19 +1277,19 @@ URL
         <location filename="../src/gpgidgeneration.cpp" line="494"/>
         <source>The list carries more than one store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Список містить більше ніж один рядок з ідентифікатором сховища.</translation>
+        <translation>Список містить більше ніж один рядок з ідентифікатором сховища.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="505"/>
         <source>The store ID line is malformed: %1</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Рядок з ідентифікатором сховища має неправильний формат: %1</translation>
+        <translation>Рядок з ідентифікатором сховища має неправильний формат: %1</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="589"/>
         <source>The list carries a store ID line but no generation line.</source>
         <extracomment>The store ID line names the password store by its ID; see the other store ID line messages.</extracomment>
-        <translation type="unfinished">Список містить рядок з ідентифікатором сховища, але не містить рядка покоління.</translation>
+        <translation>Список містить рядок з ідентифікатором сховища, але не містить рядка покоління.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="708"/>
@@ -1357,7 +1357,7 @@ URL
         <location filename="../src/gpgidgeneration.cpp" line="888"/>
         <source>The signed recipient list %1 carries no store ID line, while this device knows this store by its ID %2: it may have been written for another store and copied here, or by an older QtPass. A holder of the signing key gets through by opening Users, selecting the recipients afresh and saving, which writes the store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list that names the password store by its ID (%2 here).</extracomment>
-        <translation type="unfinished">Підписаний список одержувачів %1 не містить рядка з ідентифікатором сховища, хоча цей пристрій знає це сховище за його ідентифікатором %2: можливо, список було записано для іншого сховища та скопійовано сюди або його записала старіша версія QtPass. Власник ключа підписання може зняти це блокування, відкривши «Користувачі», заново вибравши одержувачів і зберігши їх, що запише рядок з ідентифікатором сховища.</translation>
+        <translation>Підписаний список одержувачів %1 не містить рядка з ідентифікатором сховища, хоча цей пристрій знає це сховище за його ідентифікатором %2: можливо, список було записано для іншого сховища та скопійовано сюди або його записала старіша версія QtPass. Власник ключа підписання може зняти це блокування, відкривши «Користувачі», заново вибравши одержувачів і зберігши їх, що запише рядок з ідентифікатором сховища.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="932"/>
@@ -1385,7 +1385,7 @@ URL
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Ключ підписання %1 відповідає кільком ключам: %2. gpg може оцінювати підпис за будь-яким із них, тому жоден підписаний список одержувачів не приймається. Ключ, що містить чужий ключ підписання як підключ, було навмисно так створено: перегляньте його й видаліть, якщо ви на нього не очікували.</translation>
+        <translation>Ключ підписання %1 відповідає кільком ключам: %2. gpg може оцінювати підпис за будь-яким із них, тому жоден підписаний список одержувачів не приймається. Ключ, що містить чужий ключ підписання як підключ, було навмисно так створено: перегляньте його й видаліть, якщо ви на нього не очікували.</translation>
     </message>
 </context>
 <context>
@@ -1452,12 +1452,12 @@ URL
     <message>
         <location filename="../src/imitatepass.cpp" line="479"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">Не вдалося повністю видалити %1. Те, що можна було видалити, видалено; перевірте, що в ній залишилося.</translation>
+        <translation>Не вдалося повністю видалити %1. Те, що можна було видалити, видалено; перевірте, що в ній залишилося.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="488"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">Не вдалося видалити %1: %2</translation>
+        <translation>Не вдалося видалити %1: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="512"/>
@@ -1579,7 +1579,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="876"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished">%1 не є звичайним файлом, тому одержувачів не змінено. Приберіть його, а потім збережіть одержувачів ще раз.</translation>
+        <translation>%1 не є звичайним файлом, тому одержувачів не змінено. Приберіть його, а потім збережіть одержувачів ще раз.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="848"/>
@@ -1624,7 +1624,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1486"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
-        <translation type="unfinished">Репозиторій Git сховища паролів має незлиті файли. Розв&apos;яжіть конфлікт за допомогою Git перед повторним шифруванням.</translation>
+        <translation>Репозиторій Git сховища паролів має незлиті файли. Розв&apos;яжіть конфлікт за допомогою Git перед повторним шифруванням.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2201"/>
@@ -1666,7 +1666,7 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/imitatepass.cpp" line="1485"/>
         <location filename="../src/imitatepass.cpp" line="1863"/>
         <source>Unfinished Git operation</source>
-        <translation type="unfinished">Незавершена операція Git</translation>
+        <translation>Незавершена операція Git</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1512"/>
@@ -1697,7 +1697,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1618"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished">Повторне шифрування %1</translation>
+        <translation>Повторне шифрування %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1697"/>
@@ -1725,7 +1725,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1735"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Отримання змін (pull) зупинилося до того, як сховище було синхронізовано з віддаленим репозиторієм, і могло залишити в ньому файли отриманих комітів. Перевірте сховище за допомогою git перед повторним шифруванням.</translation>
+        <translation>Отримання змін (pull) зупинилося до того, як сховище було синхронізовано з віддаленим репозиторієм, і могло залишити в ньому файли отриманих комітів. Перевірте сховище за допомогою git перед повторним шифруванням.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
@@ -1735,7 +1735,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1769"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
-        <translation type="unfinished">Не вдалося прочитати %1: записи в ній не було повторно зашифровано</translation>
+        <translation>Не вдалося прочитати %1: записи в ній не було повторно зашифровано</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1773"/>
@@ -1764,17 +1764,17 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1873"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
-        <translation type="unfinished">Після pull %1 є символічним посиланням чи точкою з&apos;єднання або лежить за ними. Те, на що вказує посилання, не є частиною сховища паролів і залишається без змін.</translation>
+        <translation>Після pull %1 є символічним посиланням чи точкою з&apos;єднання або лежить за ними. Те, на що вказує посилання, не є частиною сховища паролів і залишається без змін.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1891"/>
         <source>Recipients changed by the pull</source>
-        <translation type="unfinished">Одержувачів змінено операцією pull</translation>
+        <translation>Одержувачів змінено операцією pull</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1892"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
-        <translation type="unfinished">Операція pull змінила одержувачів папки %1 після того, як ви їх зберегли, тому нічого не було повторно зашифровано: записи в ній досі можуть бути зашифровані для попередніх одержувачів, і ті, кого ви щойно видалили, можливо, все ще можуть їх прочитати. Знову відкрийте «Користувачі» для цієї папки, перевірте одержувачів і збережіть.</translation>
+        <translation>Операція pull змінила одержувачів папки %1 після того, як ви їх зберегли, тому нічого не було повторно зашифровано: записи в ній досі можуть бути зашифровані для попередніх одержувачів, і ті, кого ви щойно видалили, можливо, все ще можуть їх прочитати. Знову відкрийте «Користувачі» для цієї папки, перевірте одержувачів і збережіть.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1056"/>
@@ -1804,22 +1804,22 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/imitatepass.cpp" line="191"/>
         <location filename="../src/imitatepass.cpp" line="2279"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished">Git push не виконується: попереднє повторне шифрування в цьому сховищі не завершилося</translation>
+        <translation>Git push не виконується: попереднє повторне шифрування в цьому сховищі не завершилося</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="339"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished">будь-хто зі списку: одержувачів запису неможливо визначити</translation>
+        <translation>будь-хто зі списку: одержувачів запису неможливо визначити</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1059"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished">Залишки попереднього повторного шифрування</translation>
+        <translation>Залишки попереднього повторного шифрування</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1060"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n залишок попереднього повторного шифрування потрібно переглянути, перш ніж операцію можна буде почати:</numerusform>
             <numerusform>%n залишки попереднього повторного шифрування потрібно переглянути, перш ніж операцію можна буде почати:</numerusform>
             <numerusform>%n залишків попереднього повторного шифрування потрібно переглянути, перш ніж операцію можна буде почати:</numerusform>
@@ -1828,52 +1828,52 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="1292"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished">%1 більше не є звичайним файлом або завеликий, тому його не зашифровано повторно.</translation>
+        <translation>%1 більше не є звичайним файлом або завеликий, тому його не зашифровано повторно.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2098"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished">%1 більше не є звичайним файлом або лежить за посиланням, тому його не зашифровано повторно.</translation>
+        <translation>%1 більше не є звичайним файлом або лежить за посиланням, тому його не зашифровано повторно.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2023"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished">одержувач, якого gpg не називає</translation>
+        <translation>одержувач, якого gpg не називає</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2043"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished">%1 не зашифровано повторно: він став би доступним для читання %2, а прочитати його, щоб запитати про це, неможливо (завеликий або не є звичайним файлом).</translation>
+        <translation>%1 не зашифровано повторно: він став би доступним для читання %2, а прочитати його, щоб запитати про це, неможливо (завеликий або не є звичайним файлом).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2062"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished">його одержувачів неможливо визначити (приховані ідентифікатори ключів); він став би доступним для читання %1</translation>
+        <translation>його одержувачів неможливо визначити (приховані ідентифікатори ключів); він став би доступним для читання %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2065"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished">став би доступним для читання %1</translation>
+        <translation>став би доступним для читання %1</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2077"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished">може досі бути доступним для читання комусь, кого вилучено зі списку</translation>
+        <translation>може досі бути доступним для читання комусь, кого вилучено зі списку</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished">досі доступний для читання %1, кого вилучено</translation>
+        <translation>досі доступний для читання %1, кого вилучено</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2274"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished">Без надсилання: запис, залишений як є, досі доступний для читання вилученому одержувачу</translation>
+        <translation>Без надсилання: запис, залишений як є, досі доступний для читання вилученому одержувачу</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished">Нічого шифрувати повторно: останній запуск не називав цих записів</translation>
+        <translation>Нічого шифрувати повторно: останній запуск не називав цих записів</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2363"/>
@@ -1910,22 +1910,22 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/imitatepass.cpp" line="2512"/>
         <source>Move failed</source>
-        <translation type="unfinished">Не вдалося перемістити</translation>
+        <translation>Не вдалося перемістити</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2513"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">Не вдалося перемістити %1 до %2.</translation>
+        <translation>Не вдалося перемістити %1 до %2.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Move not started</source>
-        <translation type="unfinished">Переміщення не розпочато</translation>
+        <translation>Переміщення не розпочато</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2545"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished">%1 ще переміщується або повторно шифрується. Перемістіть його ще раз, коли це завершиться.</translation>
+        <translation>%1 ще переміщується або повторно шифрується. Перемістіть його ще раз, коли це завершиться.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2685"/>
@@ -2089,22 +2089,22 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished">Буфер обміну</translation>
+        <translation>Буфер обміну</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished">Цей текст містить приватний ключ. QtPass імпортує лише відкриті ключі, тому нічого не імпортовано. Імпортуйте відкритий ключ: його виводить gpg --armor --export.</translation>
+        <translation>Цей текст містить приватний ключ. QtPass імпортує лише відкриті ключі, тому нічого не імпортовано. Імпортуйте відкритий ключ: його виводить gpg --armor --export.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished">gpg не знайшов у цьому тексті жодного ключа, тому нічого не імпортовано.</translation>
+        <translation>gpg не знайшов у цьому тексті жодного ключа, тому нічого не імпортовано.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Цей текст містить %n ключ. QtPass імпортує по одному ключу й називає його, щоб ви могли перевірити його відбиток: нічого не імпортовано. Імпортуйте кожен ключ окремо.</numerusform>
             <numerusform>Цей текст містить %n ключі. QtPass імпортує по одному ключу й називає його, щоб ви могли перевірити його відбиток: нічого не імпортовано. Імпортуйте кожен ключ окремо.</numerusform>
             <numerusform>Цей текст містить %n ключів. QtPass імпортує по одному ключу й називає його, щоб ви могли перевірити його відбиток: нічого не імпортовано. Імпортуйте кожен ключ окремо.</numerusform>
@@ -2113,7 +2113,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>gpg не завершив імпорт протягом %n секунди, і його зупинено. Частина ключа вже може бути у вашому брелоку ключів: перевірте її за допомогою gpg --list-keys, перш ніж використовувати ключ.</numerusform>
             <numerusform>gpg не завершив імпорт протягом %n секунд, і його зупинено. Частина ключа вже може бути у вашому брелоку ключів: перевірте її за допомогою gpg --list-keys, перш ніж використовувати ключ.</numerusform>
             <numerusform>gpg не завершив імпорт протягом %n секунд, і його зупинено. Частина ключа вже може бути у вашому брелоку ключів: перевірте її за допомогою gpg --list-keys, перш ніж використовувати ключ.</numerusform>
@@ -2134,7 +2134,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished">%1 не має вигляду ключа в текстовому форматі ASCII: у ньому є рядок довший за %2 символів або понад %3 рядків.</translation>
+        <translation>%1 не має вигляду ключа в текстовому форматі ASCII: у ньому є рядок довший за %2 символів або понад %3 рядків.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2178,7 +2178,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished">GnuPG повідомив про проблему під час переліку секретних ключів:
+        <translation>GnuPG повідомив про проблему під час переліку секретних ключів:
 %1</translation>
     </message>
     <message>
@@ -2296,12 +2296,12 @@ Expire-Date: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="246"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Ім&apos;я або парольна фраза містить половину символу, наприклад пошкоджений емодзі. Введіть знову.</translation>
+        <translation>Ім&apos;я або парольна фраза містить половину символу, наприклад пошкоджений емодзі. Введіть знову.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="256"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Парольна фраза не може починатися або закінчуватися пробілом чи табуляцією.</translation>
+        <translation>Парольна фраза не може починатися або закінчуватися пробілом чи табуляцією.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="260"/>
@@ -2908,12 +2908,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="1044"/>
         <source>Settings not opened</source>
-        <translation type="unfinished">Налаштування не відкрито</translation>
+        <translation>Налаштування не відкрито</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1045"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished">Команда gpg, Git або pass ще виконується або чекає. Відкрийте налаштування знову, коли вона завершиться. Якщо вона не завершується, дайте відповідь на запит PIN-коду чи пароля, на який вона чекає, або скасуйте його, чи перезапустіть QtPass. Після перезапуску забувається, які папки ще потрібно повторно зашифрувати: перш ніж щось буде надіслано, повторно зашифруйте кожну папку, повторне шифрування якої не завершилося або до якої ви перемістили записи.</translation>
+        <translation>Команда gpg, Git або pass ще виконується або чекає. Відкрийте налаштування знову, коли вона завершиться. Якщо вона не завершується, дайте відповідь на запит PIN-коду чи пароля, на який вона чекає, або скасуйте його, чи перезапустіть QtPass. Після перезапуску забувається, які папки ще потрібно повторно зашифрувати: перш ніж щось буде надіслано, повторно зашифруйте кожну папку, повторне шифрування якої не завершилося або до якої ви перемістили записи.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1121"/>
@@ -3003,52 +3003,52 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="79"/>
         <source>a decrypt</source>
-        <translation type="unfinished">розшифрування</translation>
+        <translation>розшифрування</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="83"/>
         <source>a command</source>
-        <translation type="unfinished">виконання команди</translation>
+        <translation>виконання команди</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="292"/>
         <location filename="../src/mainwindow.cpp" line="364"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Зупинити %1, яке ще триває</translation>
+        <translation>Зупинити %1, яке ще триває</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="532"/>
         <source>Stop</source>
-        <translation type="unfinished">Зупинити</translation>
+        <translation>Зупинити</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="535"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Зупинити запуск gpg, git або pass, який ще триває</translation>
+        <translation>Зупинити запуск gpg, git або pass, який ще триває</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="552"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">Зупинити %1?</translation>
+        <translation>Зупинити %1?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="553"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Ще не завершилося %1. Зупинка може залишити зміну наполовину виконаною: одні записи повторно зашифровані, інші ні, або перервано крок Git, після чого Git може відмовлятися працювати, доки не буде вилучено .git/index.lock.
+        <translation>Ще не завершилося %1. Зупинка може залишити зміну наполовину виконаною: одні записи повторно зашифровані, інші ні, або перервано крок Git, після чого Git може відмовлятися працювати, доки не буде вилучено .git/index.lock.
 
 Все одно зупинити?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="568"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Зупинено до завершення: %1. Сховище може бути частково змінене.</translation>
+        <translation>Зупинено до завершення: %1. Сховище може бути частково змінене.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="571"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Зупинено: %1.</translation>
+        <translation>Зупинено: %1.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1157"/>
@@ -3058,17 +3058,17 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="1191"/>
         <source>hidden</source>
-        <translation type="unfinished">приховано</translation>
+        <translation>приховано</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1193"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished">Секрет одноразового пароля: %1</translation>
+        <translation>Секрет одноразового пароля: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>Password: %1</source>
-        <translation type="unfinished">Пароль: %1</translation>
+        <translation>Пароль: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1258"/>
@@ -3108,13 +3108,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1594"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
-        <translation type="unfinished">Не вдалося прочитати папку %1, тому її вміст невідомий.</translation>
+        <translation>Не вдалося прочитати папку %1, тому її вміст невідомий.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="1604"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Не вдалося прочитати %n вкладену папку, тому їхній вміст невідомий.</numerusform>
             <numerusform>Не вдалося прочитати %n вкладені папки, тому їхній вміст невідомий.</numerusform>
             <numerusform>Не вдалося прочитати %n вкладених папок, тому їхній вміст невідомий.</numerusform>
@@ -3158,7 +3158,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2003"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished">%1 більше немає в списку.</translation>
+        <translation>%1 більше немає в списку.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2114"/>
@@ -3175,12 +3175,12 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2139"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Прихована папка</translation>
+        <translation>Прихована папка</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2140"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Папка, назва якої починається з крапки, була б прихована у списку: %1</translation>
+        <translation>Папка, назва якої починається з крапки, була б прихована у списку: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2147"/>
@@ -3215,7 +3215,7 @@ Stop it anyway?</source>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2412"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... і ще %n файл</numerusform>
             <numerusform>... і ще %n файли</numerusform>
             <numerusform>... і ще %n файлів</numerusform>
@@ -3224,12 +3224,12 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished">Повторно зашифрувати й ці?</translation>
+        <translation>Повторно зашифрувати й ці?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n запис тут став би доступним для читання людям зі списку цієї папки, які зараз не можуть його читати і яких ви щойно не додавали, тому його залишено як є. Хтось, хто може читати цю папку, міг скопіювати його сюди з папки, яку сам читати не може.</numerusform>
             <numerusform>%n записи тут стали б доступними для читання людям зі списку цієї папки, які зараз не можуть їх читати і яких ви щойно не додавали, тому їх залишено як є. Хтось, хто може читати цю папку, міг скопіювати їх сюди з папки, яку сам читати не може.</numerusform>
             <numerusform>%n записів тут стали б доступними для читання людям зі списку цієї папки, які зараз не можуть їх читати і яких ви щойно не додавали, тому їх залишено як є. Хтось, хто може читати цю папку, міг скопіювати їх сюди з папки, яку сам читати не може.</numerusform>
@@ -3238,7 +3238,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="2425"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished">Повторно зашифрувати їх для одержувачів цієї папки? Якщо ні, вони залишаться доступними для читання лише тим, для кого зашифровані зараз.</translation>
+        <translation>Повторно зашифрувати їх для одержувачів цієї папки? Якщо ні, вони залишаться доступними для читання лише тим, для кого зашифровані зараз.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2439"/>
@@ -3257,7 +3257,7 @@ Stop it anyway?</source>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished">Ваш ключ неможливо експортувати окремо:
+        <translation>Ваш ключ неможливо експортувати окремо:
 
 %1</translation>
     </message>
@@ -3424,12 +3424,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="275"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Не вдалося згенерувати пароль</translation>
+        <translation>Не вдалося згенерувати пароль</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Не вдалося запустити pwgen («%1»). Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
+        <translation>Не вдалося запустити pwgen («%1»). Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="290"/>
@@ -3450,27 +3450,27 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="574"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ключ одержувача відповідає кільком ключам</translation>
+        <translation>Ключ одержувача відповідає кільком ключам</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="575"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Неможливо перевірити ключі одержувачів</translation>
+        <translation>Неможливо перевірити ключі одержувачів</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="646"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg не зміг вивести список в&apos;язки ключів, тому QtPass не може визначити, чи кожен ідентифікатор ключа й відбиток у списку одержувачів вказує рівно на один ключ. Нічого не зашифровано.</translation>
+        <translation>gpg не зміг вивести список в&apos;язки ключів, тому QtPass не може визначити, чи кожен ідентифікатор ключа й відбиток у списку одержувачів вказує рівно на один ключ. Нічого не зашифровано.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="654"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 відповідає кільком ключам: %2</translation>
+        <translation>%1 відповідає кільком ключам: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="658"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg може шифрувати для будь-якого з них, тому для цього списку нічого не шифрується. Ключ, що містить чужий ключ як підключ, було навмисно так створено: перегляньте його й видаліть, якщо ви на нього не очікували.</translation>
+        <translation>gpg може шифрувати для будь-якого з них, тому для цього списку нічого не шифрується. Ключ, що містить чужий ключ як підключ, було навмисно так створено: перегляньте його й видаліть, якщо ви на нього не очікували.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="812"/>
@@ -3530,68 +3530,68 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1379"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">rebase</translation>
+        <translation>rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1382"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">merge</translation>
+        <translation>merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1385"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">cherry-pick</translation>
+        <translation>cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1388"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">revert</translation>
+        <translation>revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1395"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished">cherry-pick або revert</translation>
+        <translation>cherry-pick або revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1419"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
-        <translation type="unfinished">Репозиторій Git сховища паролів перебуває посеред операції %1. Завершіть або скасуйте її за допомогою Git перед зміною сховища паролів, інакше ваші зміни можуть бути втрачені.</translation>
+        <translation>Репозиторій Git сховища паролів перебуває посеред операції %1. Завершіть або скасуйте її за допомогою Git перед зміною сховища паролів, інакше ваші зміни можуть бути втрачені.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1432"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Сховище паролів оновлюється (виконується Git pull). Зачекайте, поки оновлення завершиться, а потім спробуйте ще раз.</translation>
+        <translation>Сховище паролів оновлюється (виконується Git pull). Зачекайте, поки оновлення завершиться, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1437"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Триває оновлення</translation>
+        <translation>Триває оновлення</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1465"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished">Список одержувачів цієї папки змінився після того, як діалог користувачів його прочитав, наприклад через оновлення з Git. Нічого не записано. Відкрийте діалог знову, щоб побачити новий список.</translation>
+        <translation>Список одержувачів цієї папки змінився після того, як діалог користувачів його прочитав, наприклад через оновлення з Git. Нічого не записано. Відкрийте діалог знову, щоб побачити новий список.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1470"/>
         <location filename="../src/pass.cpp" line="1484"/>
         <source>Recipients not changed</source>
-        <translation type="unfinished">Одержувачів не змінено</translation>
+        <translation>Одержувачів не змінено</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1480"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished">Ще виконується інша операція. Дочекайтеся її завершення, а потім збережіть одержувачів ще раз.</translation>
+        <translation>Ще виконується інша операція. Дочекайтеся її завершення, а потім збережіть одержувачів ще раз.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Unfinished Git operation</source>
-        <translation type="unfinished">Незавершена операція Git</translation>
+        <translation>Незавершена операція Git</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1507"/>
@@ -3612,7 +3612,7 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="1783"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass читає %1 інакше, ніж цей діалог (%2), тому може шифрувати для одержувачів, яких тут не показано. QtPass не шифруватиме з ним через pass: перевірте одержувачів, тоді OK запише список заново.</translation>
+        <translation>pass читає %1 інакше, ніж цей діалог (%2), тому може шифрувати для одержувачів, яких тут не показано. QtPass не шифруватиме з ним через pass: перевірте одержувачів, тоді OK запише список заново.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1801"/>
@@ -3632,42 +3632,42 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1871"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">він починається з позначки порядку байтів</translation>
+        <translation>він починається з позначки порядку байтів</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1874"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">він містить байт NUL</translation>
+        <translation>він містить байт NUL</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1877"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">він має кінці рядків із символом повернення каретки, як у Windows</translation>
+        <translation>він має кінці рядків із символом повернення каретки, як у Windows</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1881"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">він не є коректним UTF-8</translation>
+        <translation>він не є коректним UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1890"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">рядок %1 містить пробільні символи, відмінні від пробілів і табуляцій</translation>
+        <translation>рядок %1 містить пробільні символи, відмінні від пробілів і табуляцій</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1896"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">рядок %1 починається з дефіса</translation>
+        <translation>рядок %1 починається з дефіса</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1901"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">його останній рядок не має символу кінця рядка</translation>
+        <translation>його останній рядок не має символу кінця рядка</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="1944"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Git pull не завершився протягом %n секунди; запис редагується в тому вигляді, в якому він є тут.</numerusform>
             <numerusform>Git pull не завершився протягом %n секунд; запис редагується в тому вигляді, в якому він є тут.</numerusform>
             <numerusform>Git pull не завершився протягом %n секунд; запис редагується в тому вигляді, в якому він є тут.</numerusform>
@@ -3787,7 +3787,7 @@ Continue?</source>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 ще не зберігався з цього пристрою, а його папка бере одержувачів із папки вище. Збереження зашифрує його для: %2.
+        <translation>%1 ще не зберігався з цього пристрою, а його папка бере одержувачів із папки вище. Збереження зашифрує його для: %2.
 
 Якщо ви не очікували цієї папки тут, її могли перейменувати або перемістити, а її власний список одержувачів — вилучити. Все одно зберегти?</translation>
     </message>
@@ -3796,14 +3796,14 @@ If you did not expect this folder here, it may have been renamed or moved, and i
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished">Збереження повторно шифрує %1 для одержувачів його папки, а серед них тепер є хтось, хто не може його читати: %2.
+        <translation>Збереження повторно шифрує %1 для одержувачів його папки, а серед них тепер є хтось, хто не може його читати: %2.
 
 Якщо ви не змінювали, хто може читати цю папку, її список одержувачів могли змінити або папку перемістити. Все одно зберегти?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="201"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Надати цьому запису нових читачів?</translation>
+        <translation>Надати цьому запису нових читачів?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="247"/>
@@ -3844,12 +3844,12 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="391"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Назва або папка, що починається з крапки, була б прихована у списку.</translation>
+        <translation>Назва або папка, що починається з крапки, була б прихована у списку.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="397"/>
         <source>%1 lies behind a symbolic link or junction, outside the password store.</source>
-        <translation type="unfinished">%1 знаходиться за символічним посиланням або точкою з&apos;єднання, поза сховищем паролів.</translation>
+        <translation>%1 знаходиться за символічним посиланням або точкою з&apos;єднання, поза сховищем паролів.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="402"/>
@@ -3864,7 +3864,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="466"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished">Шлях до папки вище скорочено; перед збереженням затримайте над ним вказівник, щоб прочитати його повністю.</translation>
+        <translation>Шлях до папки вище скорочено; перед збереженням затримайте над ним вказівник, щоб прочитати його повністю.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="488"/>
@@ -3879,7 +3879,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1043"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Цей запис має рядок завдовжки %n символ — задовгий для редагування тут.</numerusform>
             <numerusform>Цей запис має рядок завдовжки %n символи — задовгий для редагування тут.</numerusform>
             <numerusform>Цей запис має рядок завдовжки %n символів — задовгий для редагування тут.</numerusform>
@@ -3903,7 +3903,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/passworddialog.cpp" line="1000"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
-        <translation type="unfinished">Цей запис містить байти, які QtPass не може зберегти без змін, тому його не можна редагувати тут.</translation>
+        <translation>Цей запис містить байти, які QtPass не може зберегти без змін, тому його не можна редагувати тут.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1026"/>
@@ -3920,7 +3920,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/plainmessagebox.cpp" line="152"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... і ще %n файл</numerusform>
             <numerusform>... і ще %n файли</numerusform>
             <numerusform>... і ще %n файлів</numerusform>
@@ -3929,7 +3929,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/plainmessagebox.cpp" line="158"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Надати цим записам нових читачів?</translation>
+        <translation>Надати цим записам нових читачів?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="160"/>
@@ -3938,7 +3938,7 @@ If you did not change who may read this folder, its recipient list may have been
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass повторно шифрує кожен запис тут, і ці стали б доступними для читання комусь із їхнього списку одержувачів, хто зараз не може їх читати:
+        <translation>pass повторно шифрує кожен запис тут, і ці стали б доступними для читання комусь із їхнього списку одержувачів, хто зараз не може їх читати:
 
 %1
 
@@ -3977,7 +3977,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="229"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished">Секретний ключ ключа підписання %1 недоступний, тому список одержувачів не записано.</translation>
+        <translation>Секретний ключ ключа підписання %1 недоступний, тому список одержувачів не записано.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="216"/>
@@ -4001,12 +4001,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="428"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished">%1 — це репозиторій Git усередині сховища. Перемістіть його за межі сховища, а потім спробуйте ще раз.</translation>
+        <translation>%1 — це репозиторій Git усередині сховища. Перемістіть його за межі сховища, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="431"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished">%1 не є звичайним файлом, і Git може чекати на нього безкінечно. Видаліть його або зробіть звичайним файлом, а потім спробуйте ще раз.</translation>
+        <translation>%1 не є звичайним файлом, і Git може чекати на нього безкінечно. Видаліть його або зробіть звичайним файлом, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -4026,7 +4026,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="410"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished">git %1 не завершився протягом %2 хвилин у %3, і його зупинено.</translation>
+        <translation>git %1 не завершився протягом %2 хвилин у %3, і його зупинено.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="416"/>
@@ -4246,7 +4246,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/qtpass.cpp" line="175"/>
         <source>Not pushing automatically: the last re-encryption did not finish. Re-encrypt again, or push by hand.</source>
-        <translation type="unfinished">Автоматичне надсилання не виконується: останнє повторне шифрування не завершилося. Повторіть шифрування ще раз або надішліть зміни (push) вручну.</translation>
+        <translation>Автоматичне надсилання не виконується: останнє повторне шифрування не завершилося. Повторіть шифрування ще раз або надішліть зміни (push) вручну.</translation>
     </message>
     <message>
         <location filename="../src/qtpass.cpp" line="196"/>
@@ -4274,12 +4274,12 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="73"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Не вдалося виконати Git pull: %1</translation>
+        <translation>Не вдалося виконати Git pull: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="100"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished">Git push не виконується: попереднє повторне шифрування в цьому сховищі не завершилося</translation>
+        <translation>Git push не виконується: попереднє повторне шифрування в цьому сховищі не завершилося</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="548"/>
@@ -4289,72 +4289,72 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="507"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Не вдається перевірити списки одержувачів</translation>
+        <translation>Не вдається перевірити списки одержувачів</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="179"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished">Список одержувачів є посиланням</translation>
+        <translation>Список одержувачів є посиланням</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="180"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished">%1 є посиланням. pass шифрував би для одержувачів із файлу, на який воно вказує, тоді як QtPass показує список папки вище, тому нічого не зашифровано. Замініть посилання копією списку або видаліть його.</translation>
+        <translation>%1 є посиланням. pass шифрував би для одержувачів із файлу, на який воно вказує, тоді як QtPass показує список папки вище, тому нічого не зашифровано. Замініть посилання копією списку або видаліть його.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="207"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished">Неможливо прочитати список одержувачів</translation>
+        <translation>Неможливо прочитати список одержувачів</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="209"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished">%1 не є звичайним файлом розміром щонайбільше %2, тому QtPass не може показати, для кого шифрував би pass. Нічого не зашифровано. Перевірте одержувачів цієї папки в «Користувачі» й натисніть OK, щоб записати список заново.</translation>
+        <translation>%1 не є звичайним файлом розміром щонайбільше %2, тому QtPass не може показати, для кого шифрував би pass. Нічого не зашифровано. Перевірте одержувачів цієї папки в «Користувачі» й натисніть OK, щоб записати список заново.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Список одержувачів читається інакше</translation>
+        <translation>Список одержувачів читається інакше</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="225"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass читає %1 інакше, ніж діалог «Користувачі» (%2), тому міг би шифрувати для одержувачів, яких діалог не показує. Нічого не зашифровано. Перевірте одержувачів цієї папки в «Користувачі» й натисніть OK, щоб записати список заново.</translation>
+        <translation>pass читає %1 інакше, ніж діалог «Користувачі» (%2), тому міг би шифрувати для одержувачів, яких діалог не показує. Нічого не зашифровано. Перевірте одержувачів цієї папки в «Користувачі» й натисніть OK, щоб записати список заново.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="311"/>
         <source>Not a password file</source>
-        <translation type="unfinished">Не файл пароля</translation>
+        <translation>Не файл пароля</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="314"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished">%1 названо як пароль, але це не звичайний файл (наприклад, іменований канал). pass чекав би на нього вічно, тому нічого не змінено. Видаліть його, а потім спробуйте ще раз.</translation>
+        <translation>%1 названо як пароль, але це не звичайний файл (наприклад, іменований канал). pass чекав би на нього вічно, тому нічого не змінено. Видаліть його, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="330"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished">Назва містить розрив рядка</translation>
+        <translation>Назва містить розрив рядка</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="333"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished">«%1» містить розрив рядка. pass прочитав би для нього список одержувачів іншої папки, тому нічого не змінено. Спершу перемістіть або перейменуйте його.</translation>
+        <translation>«%1» містить розрив рядка. pass прочитав би для нього список одержувачів іншої папки, тому нічого не змінено. Спершу перемістіть або перейменуйте його.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="510"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 містить файл або папку, назва яких не є дійсним UTF-8. QtPass не бачить, що стоїть за цією назвою, тоді як pass повторно зашифрував би це, тому нічого не змінено. Перейменуйте цей елемент, а потім спробуйте ще раз.</translation>
+        <translation>%1 містить файл або папку, назва яких не є дійсним UTF-8. QtPass не бачить, що стоїть за цією назвою, тоді як pass повторно зашифрував би це, тому нічого не змінено. Перейменуйте цей елемент, а потім спробуйте ще раз.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/realpass.cpp" line="752"/>
         <source>and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>і ще %n</numerusform>
             <numerusform>і ще %n</numerusform>
             <numerusform>і ще %n</numerusform>
@@ -4367,7 +4367,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished">Папка містить зміни, яких Git не зафіксував, і pass закомітив би й надіслав їх разом із цією:
+        <translation>Папка містить зміни, яких Git не зафіксував, і pass закомітив би й надіслав їх разом із цією:
 
 %1
 
@@ -4378,44 +4378,44 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished">Система сама записує %1 у папки, які відкриває файловий менеджер (Finder у macOS, Explorer у Windows, Dolphin у KDE). Git залишає такі файли в спокої в кожній папці, щойно кожен .gitignore у сховищі нижче містить свої рядки й закомічений:
+        <translation>Система сама записує %1 у папки, які відкриває файловий менеджер (Finder у macOS, Explorer у Windows, Dolphin у KDE). Git залишає такі файли в спокої в кожній папці, щойно кожен .gitignore у сховищі нижче містить свої рядки й закомічений:
 
 %2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="852"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished">Зміни, яких Git не зафіксував</translation>
+        <translation>Зміни, яких Git не зафіксував</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="869"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Збережено, але коміт не створено</translation>
+        <translation>Збережено, але коміт не створено</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="870"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Зміна є в сховищі, але Git її не зафіксував, тому її не надіслано, і отримання змін (pull) може її перезаписати («!!» позначає файл, який Git ігнорує):
+        <translation>Зміна є в сховищі, але Git її не зафіксував, тому її не надіслано, і отримання змін (pull) може її перезаписати («!!» позначає файл, який Git ігнорує):
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="905"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished">%1 містить назву, яку QtPass не може прочитати, тому неможливо визначити, чи копіювання папки скопіювало б щось ззовні сховища. Нічого не скопійовано.</translation>
+        <translation>%1 містить назву, яку QtPass не може прочитати, тому неможливо визначити, чи копіювання папки скопіювало б щось ззовні сховища. Нічого не скопійовано.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="909"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 є символічним посиланням або точкою з&apos;єднання. Копіювання папки, що його містить, на деяких системах скопіювало б у сховище те, на що воно вказує. Нічого не скопійовано; спершу видаліть посилання.</translation>
+        <translation>%1 є символічним посиланням або точкою з&apos;єднання. Копіювання папки, що його містить, на деяких системах скопіювало б у сховище те, на що воно вказує. Нічого не скопійовано; спершу видаліть посилання.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="914"/>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not copied</source>
-        <translation type="unfinished">Не скопійовано</translation>
+        <translation>Не скопійовано</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="982"/>
@@ -4424,7 +4424,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished">Git ігнорує ці файли лише там, де вони є зараз, а pass закомітив би й надіслав їх туди, куди вони потраплять:
+        <translation>Git ігнорує ці файли лише там, де вони є зараз, а pass закомітив би й надіслав їх туди, куди вони потраплять:
 
 %1
 
@@ -4433,7 +4433,7 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="987"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished">Проігноровані файли було б закомічено</translation>
+        <translation>Проігноровані файли було б закомічено</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1166"/>
@@ -4459,7 +4459,7 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1361"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
-        <translation type="unfinished">Одержувачів змінено, але деякі записи не вдалося повторно зашифрувати для них: вони й далі зашифровані для попередніх одержувачів, які все ще можуть їх прочитати. З Git зміну зафіксовано локальним комітом і не надіслано: QtPass не надсилає це сховище автоматично, доки повторне шифрування не завершиться успішно, а надсилання вручну (push) її відправить.</translation>
+        <translation>Одержувачів змінено, але деякі записи не вдалося повторно зашифрувати для них: вони й далі зашифровані для попередніх одержувачів, які все ще можуть їх прочитати. З Git зміну зафіксовано локальним комітом і не надіслано: QtPass не надсилає це сховище автоматично, доки повторне шифрування не завершиться успішно, а надсилання вручну (push) її відправить.</translation>
     </message>
     <message>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and was not pushed now; the next push sends it.</source>
@@ -4473,12 +4473,12 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
     <message>
         <location filename="../src/realpass.cpp" line="1616"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 вже існує, і pass замінив би його. Нічого не змінено; спершу перейменуйте один із них.</translation>
+        <translation>%1 вже існує, і pass замінив би його. Нічого не змінено; спершу перейменуйте один із них.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1620"/>
         <source>Not moved</source>
-        <translation type="unfinished">Не переміщено</translation>
+        <translation>Не переміщено</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1676"/>
@@ -4587,37 +4587,37 @@ git config --global user.email you@example.org
         <location filename="../src/totp.cpp" line="333"/>
         <source>The OTP configuration is too long.</source>
         <extracomment>OTP is a one-time password (a two-factor code).</extracomment>
-        <translation type="unfinished">Конфігурація OTP задовга.</translation>
+        <translation>Конфігурація OTP задовга.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="337"/>
         <source>This is a counter-based (HOTP) configuration. QtPass makes time-based (TOTP) codes only.</source>
         <extracomment>Keep HOTP and TOTP as written: they are the names of the two kinds.</extracomment>
-        <translation type="unfinished">Це конфігурація на основі лічильника (HOTP). QtPass створює лише коди на основі часу (TOTP).</translation>
+        <translation>Це конфігурація на основі лічильника (HOTP). QtPass створює лише коди на основі часу (TOTP).</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="342"/>
         <source>The algorithm in this otpauth:// link is not supported. QtPass supports SHA1, SHA256 and SHA512.</source>
         <extracomment>Keep otpauth://, SHA1, SHA256 and SHA512 as written.</extracomment>
-        <translation type="unfinished">Алгоритм у цьому посиланні otpauth:// не підтримується. QtPass підтримує SHA1, SHA256 і SHA512.</translation>
+        <translation>Алгоритм у цьому посиланні otpauth:// не підтримується. QtPass підтримує SHA1, SHA256 і SHA512.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="347"/>
         <source>This otpauth:// link cannot be read.</source>
         <extracomment>Keep otpauth:// as written: it is the name of the link format.</extracomment>
-        <translation type="unfinished">Не вдається прочитати це посилання otpauth://.</translation>
+        <translation>Не вдається прочитати це посилання otpauth://.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="351"/>
         <source>This is not a TOTP secret or an otpauth://totp/ link.</source>
         <extracomment>Keep TOTP and otpauth://totp/ as written.</extracomment>
-        <translation type="unfinished">Це не секрет TOTP і не посилання otpauth://totp/.</translation>
+        <translation>Це не секрет TOTP і не посилання otpauth://totp/.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="355"/>
         <source>The secret is missing or is not valid base32.</source>
         <extracomment>The secret is the shared key of the one-time password; keep base32.</extracomment>
-        <translation type="unfinished">Секрет відсутній або не є коректним рядком base32.</translation>
+        <translation>Секрет відсутній або не є коректним рядком base32.</translation>
     </message>
 </context>
 <context>
@@ -4751,7 +4751,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <location filename="../src/usersdialog.cpp" line="178"/>
         <source>%n folder(s) below this one have their own recipients, which saving here does not change: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;. Shown when changing the recipients of a folder that has folders with their own list below it.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n вкладена папка має власних одержувачів, яких збереження тут не змінює: %1</numerusform>
             <numerusform>%n вкладені папки мають власних одержувачів, яких збереження тут не змінює: %1</numerusform>
             <numerusform>%n вкладених папок мають власних одержувачів, яких збереження тут не змінює: %1</numerusform>
@@ -4761,7 +4761,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <location filename="../src/usersdialog.cpp" line="186"/>
         <source>%n folder(s) below this one could not be read, so whether they have their own recipients is unknown: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;, that QtPass could not read: no permission, or a name in them that is not valid UTF-8.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Не вдалося прочитати %n вкладену папку, тому невідомо, чи має вона власних одержувачів: %1</numerusform>
             <numerusform>Не вдалося прочитати %n вкладені папки, тому невідомо, чи мають вони власних одержувачів: %1</numerusform>
             <numerusform>Не вдалося прочитати %n вкладених папок, тому невідомо, чи мають вони власних одержувачів: %1</numerusform>
@@ -4770,32 +4770,32 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="416"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Відповідає кільком ключам; збережено як написано</translation>
+        <translation>Відповідає кільком ключам; збережено як написано</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="436"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished">Ключі неможливо перевірити; збережено як написано</translation>
+        <translation>Ключі неможливо перевірити; збережено як написано</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="438"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished">Відповідає кільком ключам; збережено як написано</translation>
+        <translation>Відповідає кільком ключам; збережено як написано</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="464"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished">Не перевірено; збережено як написано</translation>
+        <translation>Не перевірено; збережено як написано</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="472"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished">Ключ не знайдено в брелоку ключів або він непридатний</translation>
+        <translation>Ключ не знайдено в брелоку ключів або він непридатний</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="540"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished">Не шукали в брелоку ключів</translation>
+        <translation>Не шукали в брелоку ключів</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="554"/>
@@ -4805,12 +4805,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="606"/>
         <source>Recipients not changed</source>
-        <translation type="unfinished">Одержувачів не змінено</translation>
+        <translation>Одержувачів не змінено</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="607"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">Список одержувачів цієї папки змінився, поки цей діалог був відкритий, наприклад через оновлення з Git. OK записав би старий список назад. Закрийте цей діалог і відкрийте його знову, щоб побачити новий список.</translation>
+        <translation>Список одержувачів цієї папки змінився, поки цей діалог був відкритий, наприклад через оновлення з Git. OK записав би старий список назад. Закрийте цей діалог і відкрийте його знову, щоб побачити новий список.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="786"/>
