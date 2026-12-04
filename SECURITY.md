@@ -2,12 +2,22 @@
 
 ## Supported Versions
 
-QtPass is actively maintained and security updates are provided for the latest releases. Older versions are not supported.
+QtPass has two supported lines.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.8.x   | :white_check_mark: |
-| < 1.8   | :x:                |
+| Version | Supported          | What it gets                                                                  |
+| ------- | ------------------ | ----------------------------------------------------------------------------- |
+| 2.0.x   | :white_check_mark: | Features and fixes (release candidates until 2.0.0 is out)                    |
+| 1.8.x   | :white_check_mark: | Security fixes until the end of June 2028, and bugfixes that are easy to port |
+| < 1.8   | :x:                | Nothing; update to 1.8.x                                                      |
+
+QtPass 2.0 needs Qt 6.8 or newer. The 1.8 line is the last one that builds
+with Qt 5.15, so it is the QtPass for systems without Qt 6.8, such as Debian
+12 and Ubuntu 24.04 LTS (both Qt 6.4). It gets security fixes until the end
+of June 2028, when long-term support for Debian 12 ends. After that only
+the 2.x line is supported.
+
+[Repology](https://repology.org/project/qt/versions) lists the Qt version
+of each distribution.
 
 ## Reporting a Vulnerability
 
