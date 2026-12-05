@@ -1457,6 +1457,9 @@ void tst_realpass::aRejectedPushIsAFailure() {
                                   pushed));
   QVERIFY(!RealPass::pushRejected(
       QStringLiteral(" ! [OK] policy checks passed\n") + pushed));
+  // A deletion the remote refused has no "source ->".
+  QVERIFY(RealPass::pushRejected(
+      QStringLiteral(" ! [remote rejected] gone (deletion prohibited)\n")));
   // What git prints for a forced push whose lease no longer holds.
   QVERIFY(RealPass::pushRejected(
       QStringLiteral(" ! [rejected]        main -> main (stale info)\n")));
