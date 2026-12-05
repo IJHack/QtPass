@@ -43,26 +43,26 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">95.6&nbsp;%</td>
-            <td class="headerCovTableEntry">1406</td>
-            <td class="headerCovTableEntry">1344</td>
+            <td class="headerCovTableEntry">1419</td>
+            <td class="headerCovTableEntry">1357</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 18:14:20</td>
+            <td class="headerValue">2026-12-05 19:00:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
+            <td class="headerCovTableEntry">128</td>
             <td class="headerCovTableEntry">127</td>
-            <td class="headerCovTableEntry">126</td>
           </tr>
           <tr>
             <td></td>
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">79.6&nbsp;%</td>
-            <td class="headerCovTableEntry">856</td>
-            <td class="headerCovTableEntry">681</td>
+            <td class="headerCovTableEntryMed">79.9&nbsp;%</td>
+            <td class="headerCovTableEntry">869</td>
+            <td class="headerCovTableEntry">694</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -511,14 +511,14 @@
 <span id="L426"><span class="lineNum">     426</span>                 :<span class="tlaGNC">          84 :   m_firstShowCompleted = true;</span></span>
 <span id="L427"><span class="lineNum">     427</span>                 :             : }</span>
 <span id="L428"><span class="lineNum">     428</span>                 :             : </span>
-<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">        9689 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9678 times"> + </span>]:<span class="tlaGNC">        9689 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">        9726 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9715 times"> + </span>]:<span class="tlaGNC">        9726 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L431"><span class="lineNum">     431</span>                 :<span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L432"><span class="lineNum">     432</span>                 :             :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L433"><span class="lineNum">     433</span>                 :             :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L434"><span class="lineNum">     434</span>                 :<span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L435"><span class="lineNum">     435</span>                 :             :   }</span>
-<span id="L436"><span class="lineNum">     436</span>                 :<span class="tlaGNC">        9689 :   return QMainWindow::event(event);</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 :<span class="tlaGNC">        9726 :   return QMainWindow::event(event);</span></span>
 <span id="L437"><span class="lineNum">     437</span>                 :             : }</span>
 <span id="L438"><span class="lineNum">     438</span>                 :             : </span>
 <span id="L439"><span class="lineNum">     439</span>                 :<span class="tlaGNC">         279 : void MainWindow::changeEvent(QEvent *event) {</span></span>
@@ -853,8 +853,8 @@
 <span id="L763"><span class="lineNum">     763</span>                 :             :   }</span>
 <span id="L764"><span class="lineNum">     764</span>                 :<span class="tlaGNC">           8 : }</span></span>
 <span id="L765"><span class="lineNum">     765</span>                 :             : </span>
-<span id="L766"><span class="lineNum">     766</span>                 :<span class="tlaGNC">          69 : auto MainWindow::getFile(const QModelIndex &amp;index, bool forPass) -&gt; QString {</span></span>
-<span id="L767"><span class="lineNum">     767</span>                 :<span class="tlaGNC">          69 :   return m_tree-&gt;fileFor(index, forPass);</span></span>
+<span id="L766"><span class="lineNum">     766</span>                 :<span class="tlaGNC">          70 : auto MainWindow::getFile(const QModelIndex &amp;index, bool forPass) -&gt; QString {</span></span>
+<span id="L767"><span class="lineNum">     767</span>                 :<span class="tlaGNC">          70 :   return m_tree-&gt;fileFor(index, forPass);</span></span>
 <span id="L768"><span class="lineNum">     768</span>                 :             : }</span>
 <span id="L769"><span class="lineNum">     769</span>                 :             : </span>
 <span id="L770"><span class="lineNum">     770</span>                 :<span class="tlaGNC">          28 : void MainWindow::on_treeView_clicked(const QModelIndex &amp;index) {</span></span>
@@ -1595,9 +1595,9 @@
 <span id="L1496"><span class="lineNum">    1496</span>                 :             : </span>
 <span id="L1497"><span class="lineNum">    1497</span>                 :             : // Guards the input dialogs (create, move, rename) against names like</span>
 <span id="L1498"><span class="lineNum">    1498</span>                 :             : // &quot;../../etc/passwd&quot; or absolute paths escaping the store root.</span>
-<span id="L1499"><span class="lineNum">    1499</span>                 :<span class="tlaGNC">          11 : auto MainWindow::confirmPathInStore(const QString &amp;candidate) -&gt; bool {</span></span>
-<span id="L1500"><span class="lineNum">    1500</span>   [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 3 times"> + </span> :<span class="tlaGNC">          22 :   if (PathValidator::isPathInStore(QtPassSettings::getPassStore(), candidate)) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 8 times"> + </span>]
+<span id="L1499"><span class="lineNum">    1499</span>                 :<span class="tlaGNC">          14 : auto MainWindow::confirmPathInStore(const QString &amp;candidate) -&gt; bool {</span></span>
+<span id="L1500"><span class="lineNum">    1500</span>   [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 3 times"> + </span> :<span class="tlaGNC">          28 :   if (PathValidator::isPathInStore(QtPassSettings::getPassStore(), candidate)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 11 times"> + </span>]
 <span id="L1501"><span class="lineNum">    1501</span>                 :             :     return true;</span>
 <span id="L1502"><span class="lineNum">    1502</span>                 :             :   }</span>
 <span id="L1503"><span class="lineNum">    1503</span>                 :<span class="tlaGNC">           9 :   QMessageBox::warning(this, tr(&quot;Invalid name&quot;),</span></span>
@@ -1966,9 +1966,9 @@
 <span id="L1859"><span class="lineNum">    1859</span>                 :             :   }</span>
 <span id="L1860"><span class="lineNum">    1860</span>                 :<span class="tlaGNC">           4 : }</span></span>
 <span id="L1861"><span class="lineNum">    1861</span>                 :             : </span>
-<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">        8867 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
-<span id="L1863"><span class="lineNum">    1863</span>   [<span class="tlaGBC" title="Branch 0 was taken 3579 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5288 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1487 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2092 times"> + </span> :<span class="tlaGNC">        8867 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
-<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 36 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 6739 times"> + </span>]
+<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">        8908 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
+<span id="L1863"><span class="lineNum">    1863</span>   [<span class="tlaGBC" title="Branch 0 was taken 3608 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5300 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1499 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2109 times"> + </span> :<span class="tlaGNC">        8908 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 36 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 6763 times"> + </span>]
 <span id="L1864"><span class="lineNum">    1864</span>                 :             :       event-&gt;type() == QEvent::PaletteChange) {</span>
 <span id="L1865"><span class="lineNum">    1865</span>                 :             :     // Breeze gives these bars a &quot;header&quot; palette and, after a runtime</span>
 <span id="L1866"><span class="lineNum">    1866</span>                 :             :     // light/dark switch, stamps the previous theme's colours back from a</span>
@@ -1976,7 +1976,7 @@
 <span id="L1868"><span class="lineNum">    1868</span>                 :             :     // re-enter the style while it is still applying its palette.</span>
 <span id="L1869"><span class="lineNum">    1869</span>                 :<span class="tlaGNC">          36 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L1870"><span class="lineNum">    1870</span>                 :             :   }</span>
-<span id="L1871"><span class="lineNum">    1871</span>   [<span class="tlaGBC" title="Branch 0 was taken 2092 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6775 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2086 times"> + </span>]:<span class="tlaGNC">        8867 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
+<span id="L1871"><span class="lineNum">    1871</span>   [<span class="tlaGBC" title="Branch 0 was taken 2109 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6799 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2103 times"> + </span>]:<span class="tlaGNC">        8908 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
 <span id="L1872"><span class="lineNum">    1872</span>                 :<span class="tlaGNC">           6 :     auto *key = dynamic_cast&lt;QKeyEvent *&gt;(event);</span></span>
 <span id="L1873"><span class="lineNum">    1873</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :     if (key != nullptr &amp;&amp; key-&gt;key() == Qt::Key_Down) {</span></span>
 <span id="L1874"><span class="lineNum">    1874</span>                 :             :       // Into whichever list is in sight: the tree, or content search results.</span>
@@ -2002,7 +2002,7 @@
 <span id="L1894"><span class="lineNum">    1894</span>                 :<span class="tlaGNC">           3 :       return true;</span></span>
 <span id="L1895"><span class="lineNum">    1895</span>                 :             :     }</span>
 <span id="L1896"><span class="lineNum">    1896</span>                 :             :   }</span>
-<span id="L1897"><span class="lineNum">    1897</span>                 :<span class="tlaGNC">        8864 :   return QObject::eventFilter(obj, event);</span></span>
+<span id="L1897"><span class="lineNum">    1897</span>                 :<span class="tlaGNC">        8905 :   return QObject::eventFilter(obj, event);</span></span>
 <span id="L1898"><span class="lineNum">    1898</span>                 :             : }</span>
 <span id="L1899"><span class="lineNum">    1899</span>                 :             : </span>
 <span id="L1900"><span class="lineNum">    1900</span>                 :             : // Only once the application palette changed (see m_themeSwitched): a bar</span>
@@ -2021,13 +2021,13 @@
 <span id="L1913"><span class="lineNum">    1913</span>                 :<span class="tlaGNC">          27 :                                .lightness();</span></span>
 <span id="L1914"><span class="lineNum">    1914</span>                 :<span class="tlaGNC">         108 :   for (QWidget *bar : {static_cast&lt;QWidget *&gt;(ui-&gt;toolBar),</span></span>
 <span id="L1915"><span class="lineNum">    1915</span>         [<span class="tlaGBC" title="Branch 0 was taken 54 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">          81 :                        static_cast&lt;QWidget *&gt;(menuBar())}) {</span></span>
-<span id="L1916"><span class="lineNum">    1916</span>         [<span class="tlaGBC" title="Branch 0 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">          54 :     if (!bar-&gt;testAttribute(Qt::WA_SetPalette)) {</span></span>
-<span id="L1917"><span class="lineNum">    1917</span>                 :<span class="tlaGNC">          48 :       continue;</span></span>
+<span id="L1916"><span class="lineNum">    1916</span>         [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">          54 :     if (!bar-&gt;testAttribute(Qt::WA_SetPalette)) {</span></span>
+<span id="L1917"><span class="lineNum">    1917</span>                 :<span class="tlaGNC">          45 :       continue;</span></span>
 <span id="L1918"><span class="lineNum">    1918</span>                 :             :     }</span>
 <span id="L1919"><span class="lineNum">    1919</span>                 :             :     const int barLightness =</span>
-<span id="L1920"><span class="lineNum">    1920</span>                 :<span class="tlaGNC">          12 :         bar-&gt;palette().color(QPalette::Active, QPalette::Window).lightness();</span></span>
-<span id="L1921"><span class="lineNum">    1921</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           6 :     if (qAbs(barLightness - appLightness) &lt;= kStaleToolsAreaLightness) {</span></span>
-<span id="L1922"><span class="lineNum">    1922</span>                 :<span class="tlaGNC">           2 :       continue;</span></span>
+<span id="L1920"><span class="lineNum">    1920</span>                 :<span class="tlaGNC">          18 :         bar-&gt;palette().color(QPalette::Active, QPalette::Window).lightness();</span></span>
+<span id="L1921"><span class="lineNum">    1921</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           9 :     if (qAbs(barLightness - appLightness) &lt;= kStaleToolsAreaLightness) {</span></span>
+<span id="L1922"><span class="lineNum">    1922</span>                 :<span class="tlaGNC">           5 :       continue;</span></span>
 <span id="L1923"><span class="lineNum">    1923</span>                 :             :     }</span>
 <span id="L1924"><span class="lineNum">    1924</span>                 :<span class="tlaGNC">           4 :     bar-&gt;setPalette(QPalette());</span></span>
 <span id="L1925"><span class="lineNum">    1925</span>                 :             :     // Both bars are transparent and the style paints the tools area from the</span>
@@ -2212,494 +2212,526 @@
 <span id="L2101"><span class="lineNum">    2101</span>                 :<span class="tlaGNC">           1 :   QDesktopServices::openUrl(QUrl::fromLocalFile(path));</span></span>
 <span id="L2102"><span class="lineNum">    2102</span>                 :<span class="tlaGNC">           1 : }</span></span>
 <span id="L2103"><span class="lineNum">    2103</span>                 :             : </span>
-<span id="L2104"><span class="lineNum">    2104</span>                 :<span class="tlaGNC">           7 : void MainWindow::addFolder() {</span></span>
-<span id="L2105"><span class="lineNum">    2105</span>                 :<span class="tlaGNC">           7 :   const AppSettings s = QtPassSettings::load();</span></span>
-<span id="L2106"><span class="lineNum">    2106</span>                 :             :   bool ok;</span>
-<span id="L2107"><span class="lineNum">    2107</span>                 :<span class="tlaGNC">           7 :   QString dir = m_tree-&gt;currentDir(false);</span></span>
-<span id="L2108"><span class="lineNum">    2108</span>                 :             :   QString newdir = QInputDialog::getText(</span>
-<span id="L2109"><span class="lineNum">    2109</span>                 :<span class="tlaGNC">           7 :       this, tr(&quot;New folder&quot;),</span></span>
-<span id="L2110"><span class="lineNum">    2110</span>                 :<span class="tlaGNC">           7 :       tr(&quot;New folder: \n(Will be placed in %1 )&quot;)</span></span>
-<span id="L2111"><span class="lineNum">    2111</span>                 :<span class="tlaGNC">          14 :           .arg(Util::shownName(s.passStore + m_tree-&gt;currentDir(true))),</span></span>
-<span id="L2112"><span class="lineNum">    2112</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 7 times"> + </span>]:<span class="tlaGNC">          14 :       QLineEdit::Normal, &quot;&quot;, &amp;ok);</span></span>
-<span id="L2113"><span class="lineNum">    2113</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :   if (!ok || newdir.isEmpty()) {</span></span>
-<span id="L2114"><span class="lineNum">    2114</span>                 :             :     return;</span>
-<span id="L2115"><span class="lineNum">    2115</span>                 :             :   }</span>
-<span id="L2116"><span class="lineNum">    2116</span>                 :             :   // Checked and created as one and the same path: the check resolves &quot;..&quot;</span>
-<span id="L2117"><span class="lineNum">    2117</span>                 :             :   // lexically, the system after following links, so &quot;link/../x&quot; would pass</span>
-<span id="L2118"><span class="lineNum">    2118</span>                 :             :   // as the store's x and be made beside the link's target.</span>
-<span id="L2119"><span class="lineNum">    2119</span>                 :<span class="tlaGNC">           6 :   newdir = QDir::cleanPath(newdir.prepend(dir));</span></span>
-<span id="L2120"><span class="lineNum">    2120</span>      [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           6 :   if (!confirmPathInStore(newdir)) {</span></span>
-<span id="L2121"><span class="lineNum">    2121</span>                 :             :     return;</span>
-<span id="L2122"><span class="lineNum">    2122</span>                 :             :   }</span>
-<span id="L2123"><span class="lineNum">    2123</span>                 :             :   // Behind a link the folder would be made outside the store, as Users,</span>
-<span id="L2124"><span class="lineNum">    2124</span>                 :             :   // Re-encrypt and Delete already refuse.</span>
-<span id="L2125"><span class="lineNum">    2125</span>      [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :   if (refuseLinkedFolder(newdir)) {</span></span>
-<span id="L2126"><span class="lineNum">    2126</span>                 :             :     return;</span>
-<span id="L2127"><span class="lineNum">    2127</span>                 :             :   }</span>
-<span id="L2128"><span class="lineNum">    2128</span>                 :             :   // The tree, like `pass ls`, hides names that start with a dot.</span>
-<span id="L2129"><span class="lineNum">    2129</span>                 :             :   const QStringList parts =</span>
-<span id="L2130"><span class="lineNum">    2130</span>                 :<span class="tlaGNC">           4 :       QDir(s.passStore).relativeFilePath(newdir).split(u'/');</span></span>
-<span id="L2131"><span class="lineNum">    2131</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 4 times"> + </span>]:<span class="tlaGNC">           8 :   if (std::any_of(parts.cbegin(), parts.cend(), [](const QString &amp;part) {</span></span>
-<span id="L2132"><span class="lineNum">    2132</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           4 :         return part != u'.' &amp;&amp; part.startsWith(u'.');</span></span>
-<span id="L2133"><span class="lineNum">    2133</span>                 :             :       })) {</span>
-<span id="L2134"><span class="lineNum">    2134</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Hidden folder&quot;),</span></span>
-<span id="L2135"><span class="lineNum">    2135</span>                 :<span class="tlaGNC">           1 :                              tr(&quot;A folder that starts with a dot would be &quot;</span></span>
-<span id="L2136"><span class="lineNum">    2136</span>                 :             :                                 &quot;hidden from the list: %1&quot;)</span>
-<span id="L2137"><span class="lineNum">    2137</span>                 :<span class="tlaGNC">           2 :                                  .arg(newdir));</span></span>
-<span id="L2138"><span class="lineNum">    2138</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2104"><span class="lineNum">    2104</span>                 :             : namespace {</span>
+<span id="L2105"><span class="lineNum">    2105</span>                 :             : /**</span>
+<span id="L2106"><span class="lineNum">    2106</span>                 :             :  * @brief Whether a path has a part below the store that starts with a dot:</span>
+<span id="L2107"><span class="lineNum">    2107</span>                 :             :  *        the tree, like `pass ls`, hides such a name.</span>
+<span id="L2108"><span class="lineNum">    2108</span>                 :             :  * @param store The store folder.</span>
+<span id="L2109"><span class="lineNum">    2109</span>                 :             :  * @param path A path in the store; cleaned here.</span>
+<span id="L2110"><span class="lineNum">    2110</span>                 :             :  * @return True when a folder or the name itself would be hidden.</span>
+<span id="L2111"><span class="lineNum">    2111</span>                 :             :  */</span>
+<span id="L2112"><span class="lineNum">    2112</span>                 :<span class="tlaGNC">          10 : auto hasHiddenPart(const QString &amp;store, const QString &amp;path) -&gt; bool {</span></span>
+<span id="L2113"><span class="lineNum">    2113</span>                 :             :   const QStringList parts =</span>
+<span id="L2114"><span class="lineNum">    2114</span>                 :<span class="tlaGNC">          20 :       QDir(store).relativeFilePath(QDir::cleanPath(path)).split(u'/');</span></span>
+<span id="L2115"><span class="lineNum">    2115</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 11 times"> + </span>]:<span class="tlaGNC">          21 :   return std::any_of(parts.cbegin(), parts.cend(), [](const QString &amp;part) {</span></span>
+<span id="L2116"><span class="lineNum">    2116</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          11 :     return part != u'.' &amp;&amp; part.startsWith(u'.');</span></span>
+<span id="L2117"><span class="lineNum">    2117</span>                 :<span class="tlaGNC">          10 :   });</span></span>
+<span id="L2118"><span class="lineNum">    2118</span>                 :             : }</span>
+<span id="L2119"><span class="lineNum">    2119</span>                 :             : } // namespace</span>
+<span id="L2120"><span class="lineNum">    2120</span>                 :             : </span>
+<span id="L2121"><span class="lineNum">    2121</span>                 :<span class="tlaGNC">           7 : void MainWindow::addFolder() {</span></span>
+<span id="L2122"><span class="lineNum">    2122</span>                 :<span class="tlaGNC">           7 :   const AppSettings s = QtPassSettings::load();</span></span>
+<span id="L2123"><span class="lineNum">    2123</span>                 :             :   bool ok;</span>
+<span id="L2124"><span class="lineNum">    2124</span>                 :<span class="tlaGNC">           7 :   QString dir = m_tree-&gt;currentDir(false);</span></span>
+<span id="L2125"><span class="lineNum">    2125</span>                 :             :   QString newdir = QInputDialog::getText(</span>
+<span id="L2126"><span class="lineNum">    2126</span>                 :<span class="tlaGNC">           7 :       this, tr(&quot;New folder&quot;),</span></span>
+<span id="L2127"><span class="lineNum">    2127</span>                 :<span class="tlaGNC">           7 :       tr(&quot;New folder: \n(Will be placed in %1 )&quot;)</span></span>
+<span id="L2128"><span class="lineNum">    2128</span>                 :<span class="tlaGNC">          14 :           .arg(Util::shownName(s.passStore + m_tree-&gt;currentDir(true))),</span></span>
+<span id="L2129"><span class="lineNum">    2129</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 7 times"> + </span>]:<span class="tlaGNC">          14 :       QLineEdit::Normal, &quot;&quot;, &amp;ok);</span></span>
+<span id="L2130"><span class="lineNum">    2130</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :   if (!ok || newdir.isEmpty()) {</span></span>
+<span id="L2131"><span class="lineNum">    2131</span>                 :             :     return;</span>
+<span id="L2132"><span class="lineNum">    2132</span>                 :             :   }</span>
+<span id="L2133"><span class="lineNum">    2133</span>                 :             :   // Checked and created as one and the same path: the check resolves &quot;..&quot;</span>
+<span id="L2134"><span class="lineNum">    2134</span>                 :             :   // lexically, the system after following links, so &quot;link/../x&quot; would pass</span>
+<span id="L2135"><span class="lineNum">    2135</span>                 :             :   // as the store's x and be made beside the link's target.</span>
+<span id="L2136"><span class="lineNum">    2136</span>                 :<span class="tlaGNC">           6 :   newdir = QDir::cleanPath(newdir.prepend(dir));</span></span>
+<span id="L2137"><span class="lineNum">    2137</span>      [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           6 :   if (!confirmPathInStore(newdir)) {</span></span>
+<span id="L2138"><span class="lineNum">    2138</span>                 :             :     return;</span>
 <span id="L2139"><span class="lineNum">    2139</span>                 :             :   }</span>
-<span id="L2140"><span class="lineNum">    2140</span>                 :             :   // Exists already: an error, as QDir::mkdir() made it before.</span>
-<span id="L2141"><span class="lineNum">    2141</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span> :<span class="tlaGNC">           3 :   if (QFileInfo::exists(newdir) || !Util::mkpathForStore(newdir)) {</span></span>
+<span id="L2140"><span class="lineNum">    2140</span>                 :             :   // Behind a link the folder would be made outside the store, as Users,</span>
+<span id="L2141"><span class="lineNum">    2141</span>                 :             :   // Re-encrypt and Delete already refuse.</span>
+<span id="L2142"><span class="lineNum">    2142</span>      [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :   if (refuseLinkedFolder(newdir)) {</span></span>
+<span id="L2143"><span class="lineNum">    2143</span>                 :             :     return;</span>
+<span id="L2144"><span class="lineNum">    2144</span>                 :             :   }</span>
+<span id="L2145"><span class="lineNum">    2145</span>                 :             :   // The tree, like `pass ls`, hides names that start with a dot.</span>
+<span id="L2146"><span class="lineNum">    2146</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if (hasHiddenPart(s.passStore, newdir)) {</span></span>
+<span id="L2147"><span class="lineNum">    2147</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Hidden folder&quot;),</span></span>
+<span id="L2148"><span class="lineNum">    2148</span>                 :<span class="tlaGNC">           1 :                              tr(&quot;A folder that starts with a dot would be &quot;</span></span>
+<span id="L2149"><span class="lineNum">    2149</span>                 :             :                                 &quot;hidden from the list: %1&quot;)</span>
+<span id="L2150"><span class="lineNum">    2150</span>                 :<span class="tlaGNC">           2 :                                  .arg(newdir));</span></span>
+<span id="L2151"><span class="lineNum">    2151</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2152"><span class="lineNum">    2152</span>                 :             :   }</span>
+<span id="L2153"><span class="lineNum">    2153</span>                 :             :   // Exists already: an error, as QDir::mkdir() made it before.</span>
+<span id="L2154"><span class="lineNum">    2154</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span> :<span class="tlaGNC">           3 :   if (QFileInfo::exists(newdir) || !Util::mkpathForStore(newdir)) {</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch &quot;6&quot; was taken 2 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
-<span id="L2142"><span class="lineNum">    2142</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Error&quot;),</span></span>
-<span id="L2143"><span class="lineNum">    2143</span>                 :<span class="tlaGNC">           2 :                              tr(&quot;Failed to create folder: %1&quot;).arg(newdir));</span></span>
-<span id="L2144"><span class="lineNum">    2144</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
-<span id="L2145"><span class="lineNum">    2145</span>                 :             :   }</span>
-<span id="L2146"><span class="lineNum">    2146</span>                 :             :   // No .gpg-id of its own: the folder uses its parent's recipients, as with</span>
-<span id="L2147"><span class="lineNum">    2147</span>                 :             :   // pass, until Users gives it a list. A copy of the parent's list (#1688)</span>
-<span id="L2148"><span class="lineNum">    2148</span>                 :             :   // kept every recipient later removed above it, and its entries stayed</span>
-<span id="L2149"><span class="lineNum">    2149</span>                 :             :   // readable by them.</span>
-<span id="L2150"><span class="lineNum">    2150</span>                 :<span class="tlaGNC">           7 : }</span></span>
-<span id="L2151"><span class="lineNum">    2151</span>                 :             : </span>
-<span id="L2152"><span class="lineNum">    2152</span>                 :<span class="tlaGNC">           4 : void MainWindow::renameFolder() {</span></span>
-<span id="L2153"><span class="lineNum">    2153</span>                 :             :   bool ok;</span>
-<span id="L2154"><span class="lineNum">    2154</span>                 :<span class="tlaGNC">           4 :   QString srcDir = QDir::cleanPath(m_tree-&gt;currentDir(false));</span></span>
-<span id="L2155"><span class="lineNum">    2155</span>                 :<span class="tlaGNC">           4 :   QString srcDirName = QDir(srcDir).dirName();</span></span>
-<span id="L2156"><span class="lineNum">    2156</span>                 :             :   QString newName =</span>
-<span id="L2157"><span class="lineNum">    2157</span>                 :<span class="tlaGNC">           4 :       QInputDialog::getText(this, tr(&quot;Rename folder&quot;), tr(&quot;Rename folder to: &quot;),</span></span>
-<span id="L2158"><span class="lineNum">    2158</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">           8 :                             QLineEdit::Normal, srcDirName, &amp;ok);</span></span>
-<span id="L2159"><span class="lineNum">    2159</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           4 :   if (!ok || newName.isEmpty()) {</span></span>
-<span id="L2160"><span class="lineNum">    2160</span>                 :             :     return;</span>
-<span id="L2161"><span class="lineNum">    2161</span>                 :             :   }</span>
-<span id="L2162"><span class="lineNum">    2162</span>                 :             :   QString destDir = srcDir;</span>
-<span id="L2163"><span class="lineNum">    2163</span>                 :<span class="tlaGNC">           3 :   destDir.replace(srcDir.lastIndexOf(srcDirName), srcDirName.length(), newName);</span></span>
-<span id="L2164"><span class="lineNum">    2164</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           3 :   if (!confirmPathInStore(destDir)) {</span></span>
-<span id="L2165"><span class="lineNum">    2165</span>                 :             :     return;</span>
-<span id="L2166"><span class="lineNum">    2166</span>                 :             :   }</span>
-<span id="L2167"><span class="lineNum">    2167</span>                 :<span class="tlaGNC">           2 :   if (!PlainMessageBox::confirmPassRun(</span></span>
-<span id="L2168"><span class="lineNum">    2168</span>                 :<span class="tlaGNC">           4 :           this, QtPassSettings::getPassStore(), [&amp;srcDir, &amp;destDir] {</span></span>
-<span id="L2169"><span class="lineNum">    2169</span>                 :<span class="tlaGNC">           2 :             return QtPassSettings::getPass()-&gt;entriesMoveWouldWiden(srcDir,</span></span>
-<span id="L2170"><span class="lineNum">    2170</span>                 :<span class="tlaGNC">           2 :                                                                     destDir);</span></span>
-<span id="L2171"><span class="lineNum">    2171</span>                 :             :           })) {</span>
-<span id="L2172"><span class="lineNum">    2172</span>                 :             :     return;</span>
-<span id="L2173"><span class="lineNum">    2173</span>                 :             :   }</span>
-<span id="L2174"><span class="lineNum">    2174</span>                 :<span class="tlaGNC">           4 :   QtPassSettings::getPass()-&gt;Move(std::move(srcDir), std::move(destDir), false);</span></span>
-<span id="L2175"><span class="lineNum">    2175</span>                 :             : }</span>
-<span id="L2176"><span class="lineNum">    2176</span>                 :             : </span>
-<span id="L2177"><span class="lineNum">    2177</span>                 :<span class="tlaGNC">           6 : void MainWindow::editPassword(const QString &amp;file) {</span></span>
-<span id="L2178"><span class="lineNum">    2178</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           6 :   if (!file.isEmpty()) {</span></span>
-<span id="L2179"><span class="lineNum">    2179</span>                 :<span class="tlaGNC">           6 :     const AppSettings s = QtPassSettings::loadEffective();</span></span>
-<span id="L2180"><span class="lineNum">    2180</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           6 :     if (s.useGit &amp;&amp; s.autoPull) {</span></span>
-<span id="L2181"><span class="lineNum">    2181</span>                 :<span class="tlaGNC">           1 :       onUpdate(true);</span></span>
-<span id="L2182"><span class="lineNum">    2182</span>                 :             :     }</span>
-<span id="L2183"><span class="lineNum">    2183</span>                 :             :     // The dialog decrypts the entry itself to fill its fields. That decrypt</span>
-<span id="L2184"><span class="lineNum">    2184</span>                 :             :     // lands on the same finishedShow the panel uses, so drop the panel's claim</span>
-<span id="L2185"><span class="lineNum">    2185</span>                 :             :     // to it: otherwise passShowHandler() repaints and, with &quot;Always copy&quot;,</span>
-<span id="L2186"><span class="lineNum">    2186</span>                 :             :     // puts the entry's old password on the clipboard - replacing whatever the</span>
-<span id="L2187"><span class="lineNum">    2187</span>                 :             :     // user copied to paste into the dialog.</span>
-<span id="L2188"><span class="lineNum">    2188</span>                 :<span class="tlaGNC">           6 :     m_shownFile.clear();</span></span>
-<span id="L2189"><span class="lineNum">    2189</span>                 :<span class="tlaGNC">           6 :     setPassword(file, false);</span></span>
-<span id="L2190"><span class="lineNum">    2190</span>                 :<span class="tlaGNC">           6 :   }</span></span>
-<span id="L2191"><span class="lineNum">    2191</span>                 :<span class="tlaGNC">           6 : }</span></span>
-<span id="L2192"><span class="lineNum">    2192</span>                 :             : </span>
-<span id="L2193"><span class="lineNum">    2193</span>                 :<span class="tlaGNC">           2 : void MainWindow::renamePassword() {</span></span>
-<span id="L2194"><span class="lineNum">    2194</span>                 :             :   bool ok;</span>
-<span id="L2195"><span class="lineNum">    2195</span>                 :<span class="tlaGNC">           2 :   QString file = getFile(ui-&gt;treeView-&gt;currentIndex(), false);</span></span>
-<span id="L2196"><span class="lineNum">    2196</span>                 :<span class="tlaGNC">           2 :   QString filePath = QFileInfo(file).path();</span></span>
-<span id="L2197"><span class="lineNum">    2197</span>                 :<span class="tlaGNC">           2 :   QString fileName = QFileInfo(file).fileName();</span></span>
-<span id="L2198"><span class="lineNum">    2198</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span>]:<span class="tlaGNC">           4 :   if (fileName.endsWith(&quot;.gpg&quot;, Qt::CaseInsensitive)) {</span></span>
-<span id="L2199"><span class="lineNum">    2199</span>                 :<span class="tlaGNC">           2 :     fileName.chop(4);</span></span>
-<span id="L2200"><span class="lineNum">    2200</span>                 :             :   }</span>
-<span id="L2201"><span class="lineNum">    2201</span>                 :             : </span>
-<span id="L2202"><span class="lineNum">    2202</span>                 :             :   QString newName =</span>
-<span id="L2203"><span class="lineNum">    2203</span>                 :<span class="tlaGNC">           2 :       QInputDialog::getText(this, tr(&quot;Rename file&quot;), tr(&quot;Rename file to: &quot;),</span></span>
-<span id="L2204"><span class="lineNum">    2204</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span>]:<span class="tlaGNC">           4 :                             QLineEdit::Normal, fileName, &amp;ok);</span></span>
-<span id="L2205"><span class="lineNum">    2205</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           2 :   if (!ok || newName.isEmpty()) {</span></span>
-<span id="L2206"><span class="lineNum">    2206</span>                 :             :     return;</span>
-<span id="L2207"><span class="lineNum">    2207</span>                 :             :   }</span>
-<span id="L2208"><span class="lineNum">    2208</span>                 :<span class="tlaGNC">           2 :   QString newFile = Util::joinPath(filePath, newName);</span></span>
-<span id="L2209"><span class="lineNum">    2209</span>      [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :   if (!confirmPathInStore(newFile)) {</span></span>
-<span id="L2210"><span class="lineNum">    2210</span>                 :             :     return;</span>
-<span id="L2211"><span class="lineNum">    2211</span>                 :             :   }</span>
-<span id="L2212"><span class="lineNum">    2212</span>                 :<span class="tlaGNC">           1 :   if (!PlainMessageBox::confirmPassRun(</span></span>
-<span id="L2213"><span class="lineNum">    2213</span>                 :<span class="tlaGNC">           2 :           this, QtPassSettings::getPassStore(), [&amp;file, &amp;newFile] {</span></span>
-<span id="L2214"><span class="lineNum">    2214</span>                 :<span class="tlaGNC">           1 :             return QtPassSettings::getPass()-&gt;entriesMoveWouldWiden(file,</span></span>
-<span id="L2215"><span class="lineNum">    2215</span>                 :<span class="tlaGNC">           1 :                                                                     newFile);</span></span>
-<span id="L2216"><span class="lineNum">    2216</span>                 :             :           })) {</span>
-<span id="L2217"><span class="lineNum">    2217</span>                 :             :     return;</span>
-<span id="L2218"><span class="lineNum">    2218</span>                 :             :   }</span>
-<span id="L2219"><span class="lineNum">    2219</span>                 :<span class="tlaGNC">           2 :   QtPassSettings::getPass()-&gt;Move(std::move(file), std::move(newFile), false);</span></span>
-<span id="L2220"><span class="lineNum">    2220</span>                 :             : }</span>
-<span id="L2221"><span class="lineNum">    2221</span>                 :             : </span>
-<span id="L2222"><span class="lineNum">    2222</span>                 :<span class="tlaGNC">           5 : void MainWindow::copySelectionOrPassword() {</span></span>
-<span id="L2223"><span class="lineNum">    2223</span>                 :<span class="tlaGNC">           5 :   QWidget *focus = QApplication::focusWidget();</span></span>
-<span id="L2224"><span class="lineNum">    2224</span>                 :             :   // The widget's own copy: a SecretTextBrowser marks what it copies as</span>
-<span id="L2225"><span class="lineNum">    2225</span>                 :             :   // secret for clipboard managers, as the context menu's Copy does.</span>
-<span id="L2226"><span class="lineNum">    2226</span>                 :<span class="tlaGNC">           5 :   if (auto *text = qobject_cast&lt;QTextEdit *&gt;(focus);</span></span>
-<span id="L2227"><span class="lineNum">    2227</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1 time"> + </span> :<span class="tlaGNC">           5 :       text != nullptr &amp;&amp; text-&gt;textCursor().hasSelection()) {</span></span>
+<span id="L2155"><span class="lineNum">    2155</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Error&quot;),</span></span>
+<span id="L2156"><span class="lineNum">    2156</span>                 :<span class="tlaGNC">           2 :                              tr(&quot;Failed to create folder: %1&quot;).arg(newdir));</span></span>
+<span id="L2157"><span class="lineNum">    2157</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2158"><span class="lineNum">    2158</span>                 :             :   }</span>
+<span id="L2159"><span class="lineNum">    2159</span>                 :             :   // No .gpg-id of its own: the folder uses its parent's recipients, as with</span>
+<span id="L2160"><span class="lineNum">    2160</span>                 :             :   // pass, until Users gives it a list. A copy of the parent's list (#1688)</span>
+<span id="L2161"><span class="lineNum">    2161</span>                 :             :   // kept every recipient later removed above it, and its entries stayed</span>
+<span id="L2162"><span class="lineNum">    2162</span>                 :             :   // readable by them.</span>
+<span id="L2163"><span class="lineNum">    2163</span>                 :<span class="tlaGNC">           7 : }</span></span>
+<span id="L2164"><span class="lineNum">    2164</span>                 :             : </span>
+<span id="L2165"><span class="lineNum">    2165</span>                 :<span class="tlaGNC">           6 : void MainWindow::renameFolder() {</span></span>
+<span id="L2166"><span class="lineNum">    2166</span>                 :             :   bool ok;</span>
+<span id="L2167"><span class="lineNum">    2167</span>                 :<span class="tlaGNC">           6 :   QString srcDir = QDir::cleanPath(m_tree-&gt;currentDir(false));</span></span>
+<span id="L2168"><span class="lineNum">    2168</span>                 :<span class="tlaGNC">           6 :   QString srcDirName = QDir(srcDir).dirName();</span></span>
+<span id="L2169"><span class="lineNum">    2169</span>                 :             :   QString newName =</span>
+<span id="L2170"><span class="lineNum">    2170</span>                 :<span class="tlaGNC">           6 :       QInputDialog::getText(this, tr(&quot;Rename folder&quot;), tr(&quot;Rename folder to: &quot;),</span></span>
+<span id="L2171"><span class="lineNum">    2171</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span>]:<span class="tlaGNC">          12 :                             QLineEdit::Normal, srcDirName, &amp;ok);</span></span>
+<span id="L2172"><span class="lineNum">    2172</span>   [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           6 :   if (!ok || newName.isEmpty()) {</span></span>
+<span id="L2173"><span class="lineNum">    2173</span>                 :             :     return;</span>
+<span id="L2174"><span class="lineNum">    2174</span>                 :             :   }</span>
+<span id="L2175"><span class="lineNum">    2175</span>                 :             :   QString destDir = srcDir;</span>
+<span id="L2176"><span class="lineNum">    2176</span>                 :<span class="tlaGNC">           5 :   destDir.replace(srcDir.lastIndexOf(srcDirName), srcDirName.length(), newName);</span></span>
+<span id="L2177"><span class="lineNum">    2177</span>      [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :   if (!confirmPathInStore(destDir)) {</span></span>
+<span id="L2178"><span class="lineNum">    2178</span>                 :             :     return;</span>
+<span id="L2179"><span class="lineNum">    2179</span>                 :             :   }</span>
+<span id="L2180"><span class="lineNum">    2180</span>                 :             :   // As &quot;New folder&quot; refuses it: renamed so, the folder and every entry in</span>
+<span id="L2181"><span class="lineNum">    2181</span>                 :             :   // it would leave the tree, with no way to rename it back from here.</span>
+<span id="L2182"><span class="lineNum">    2182</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 2 times"> + </span> :<span class="tlaGNC">           8 :   if (hasHiddenPart(QtPassSettings::getPassStore(), destDir)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 2 times"> + </span>]
+<span id="L2183"><span class="lineNum">    2183</span>                 :<span class="tlaGNC">           4 :     PlainMessageBox::warning(this, tr(&quot;Hidden folder&quot;),</span></span>
+<span id="L2184"><span class="lineNum">    2184</span>                 :<span class="tlaGNC">           2 :                              tr(&quot;A folder that starts with a dot would be &quot;</span></span>
+<span id="L2185"><span class="lineNum">    2185</span>                 :             :                                 &quot;hidden from the list: %1&quot;)</span>
+<span id="L2186"><span class="lineNum">    2186</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span>]:<span class="tlaGNC">           4 :                                  .arg(QDir::cleanPath(destDir)));</span></span>
+<span id="L2187"><span class="lineNum">    2187</span>                 :<span class="tlaGNC">           2 :     return;</span></span>
+<span id="L2188"><span class="lineNum">    2188</span>                 :             :   }</span>
+<span id="L2189"><span class="lineNum">    2189</span>                 :<span class="tlaGNC">           2 :   if (!PlainMessageBox::confirmPassRun(</span></span>
+<span id="L2190"><span class="lineNum">    2190</span>                 :<span class="tlaGNC">           4 :           this, QtPassSettings::getPassStore(), [&amp;srcDir, &amp;destDir] {</span></span>
+<span id="L2191"><span class="lineNum">    2191</span>                 :<span class="tlaGNC">           2 :             return QtPassSettings::getPass()-&gt;entriesMoveWouldWiden(srcDir,</span></span>
+<span id="L2192"><span class="lineNum">    2192</span>                 :<span class="tlaGNC">           2 :                                                                     destDir);</span></span>
+<span id="L2193"><span class="lineNum">    2193</span>                 :             :           })) {</span>
+<span id="L2194"><span class="lineNum">    2194</span>                 :             :     return;</span>
+<span id="L2195"><span class="lineNum">    2195</span>                 :             :   }</span>
+<span id="L2196"><span class="lineNum">    2196</span>                 :<span class="tlaGNC">           4 :   QtPassSettings::getPass()-&gt;Move(std::move(srcDir), std::move(destDir), false);</span></span>
+<span id="L2197"><span class="lineNum">    2197</span>                 :             : }</span>
+<span id="L2198"><span class="lineNum">    2198</span>                 :             : </span>
+<span id="L2199"><span class="lineNum">    2199</span>                 :<span class="tlaGNC">           6 : void MainWindow::editPassword(const QString &amp;file) {</span></span>
+<span id="L2200"><span class="lineNum">    2200</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           6 :   if (!file.isEmpty()) {</span></span>
+<span id="L2201"><span class="lineNum">    2201</span>                 :<span class="tlaGNC">           6 :     const AppSettings s = QtPassSettings::loadEffective();</span></span>
+<span id="L2202"><span class="lineNum">    2202</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           6 :     if (s.useGit &amp;&amp; s.autoPull) {</span></span>
+<span id="L2203"><span class="lineNum">    2203</span>                 :<span class="tlaGNC">           1 :       onUpdate(true);</span></span>
+<span id="L2204"><span class="lineNum">    2204</span>                 :             :     }</span>
+<span id="L2205"><span class="lineNum">    2205</span>                 :             :     // The dialog decrypts the entry itself to fill its fields. That decrypt</span>
+<span id="L2206"><span class="lineNum">    2206</span>                 :             :     // lands on the same finishedShow the panel uses, so drop the panel's claim</span>
+<span id="L2207"><span class="lineNum">    2207</span>                 :             :     // to it: otherwise passShowHandler() repaints and, with &quot;Always copy&quot;,</span>
+<span id="L2208"><span class="lineNum">    2208</span>                 :             :     // puts the entry's old password on the clipboard - replacing whatever the</span>
+<span id="L2209"><span class="lineNum">    2209</span>                 :             :     // user copied to paste into the dialog.</span>
+<span id="L2210"><span class="lineNum">    2210</span>                 :<span class="tlaGNC">           6 :     m_shownFile.clear();</span></span>
+<span id="L2211"><span class="lineNum">    2211</span>                 :<span class="tlaGNC">           6 :     setPassword(file, false);</span></span>
+<span id="L2212"><span class="lineNum">    2212</span>                 :<span class="tlaGNC">           6 :   }</span></span>
+<span id="L2213"><span class="lineNum">    2213</span>                 :<span class="tlaGNC">           6 : }</span></span>
+<span id="L2214"><span class="lineNum">    2214</span>                 :             : </span>
+<span id="L2215"><span class="lineNum">    2215</span>                 :<span class="tlaGNC">           3 : void MainWindow::renamePassword() {</span></span>
+<span id="L2216"><span class="lineNum">    2216</span>                 :             :   bool ok;</span>
+<span id="L2217"><span class="lineNum">    2217</span>                 :<span class="tlaGNC">           3 :   QString file = getFile(ui-&gt;treeView-&gt;currentIndex(), false);</span></span>
+<span id="L2218"><span class="lineNum">    2218</span>                 :<span class="tlaGNC">           3 :   QString filePath = QFileInfo(file).path();</span></span>
+<span id="L2219"><span class="lineNum">    2219</span>                 :<span class="tlaGNC">           3 :   QString fileName = QFileInfo(file).fileName();</span></span>
+<span id="L2220"><span class="lineNum">    2220</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span>]:<span class="tlaGNC">           6 :   if (fileName.endsWith(&quot;.gpg&quot;, Qt::CaseInsensitive)) {</span></span>
+<span id="L2221"><span class="lineNum">    2221</span>                 :<span class="tlaGNC">           3 :     fileName.chop(4);</span></span>
+<span id="L2222"><span class="lineNum">    2222</span>                 :             :   }</span>
+<span id="L2223"><span class="lineNum">    2223</span>                 :             : </span>
+<span id="L2224"><span class="lineNum">    2224</span>                 :             :   QString newName =</span>
+<span id="L2225"><span class="lineNum">    2225</span>                 :<span class="tlaGNC">           3 :       QInputDialog::getText(this, tr(&quot;Rename file&quot;), tr(&quot;Rename file to: &quot;),</span></span>
+<span id="L2226"><span class="lineNum">    2226</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :                             QLineEdit::Normal, fileName, &amp;ok);</span></span>
+<span id="L2227"><span class="lineNum">    2227</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (!ok || newName.isEmpty()) {</span></span>
+<span id="L2228"><span class="lineNum">    2228</span>                 :             :     return;</span>
+<span id="L2229"><span class="lineNum">    2229</span>                 :             :   }</span>
+<span id="L2230"><span class="lineNum">    2230</span>                 :<span class="tlaGNC">           3 :   QString newFile = Util::joinPath(filePath, newName);</span></span>
+<span id="L2231"><span class="lineNum">    2231</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           3 :   if (!confirmPathInStore(newFile)) {</span></span>
+<span id="L2232"><span class="lineNum">    2232</span>                 :             :     return;</span>
+<span id="L2233"><span class="lineNum">    2233</span>                 :             :   }</span>
+<span id="L2234"><span class="lineNum">    2234</span>                 :             :   // As the password dialog refuses it for a new entry, in its words.</span>
+<span id="L2235"><span class="lineNum">    2235</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 1 time"> + </span> :<span class="tlaGNC">           4 :   if (hasHiddenPart(QtPassSettings::getPassStore(), newFile)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 1 time"> + </span>]
+<span id="L2236"><span class="lineNum">    2236</span>                 :<span class="tlaGNC">           1 :     PlainMessageBox::warning(</span></span>
+<span id="L2237"><span class="lineNum">    2237</span>                 :<span class="tlaGNC">           1 :         this, tr(&quot;Rename file&quot;),</span></span>
+<span id="L2238"><span class="lineNum">    2238</span>                 :<span class="tlaGNC">           1 :         PasswordDialog::tr(&quot;A name or folder that starts with a dot would &quot;</span></span>
+<span id="L2239"><span class="lineNum">    2239</span>                 :             :                            &quot;be hidden from the list.&quot;));</span>
+<span id="L2240"><span class="lineNum">    2240</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2241"><span class="lineNum">    2241</span>                 :             :   }</span>
+<span id="L2242"><span class="lineNum">    2242</span>                 :<span class="tlaGNC">           1 :   if (!PlainMessageBox::confirmPassRun(</span></span>
+<span id="L2243"><span class="lineNum">    2243</span>                 :<span class="tlaGNC">           2 :           this, QtPassSettings::getPassStore(), [&amp;file, &amp;newFile] {</span></span>
+<span id="L2244"><span class="lineNum">    2244</span>                 :<span class="tlaGNC">           1 :             return QtPassSettings::getPass()-&gt;entriesMoveWouldWiden(file,</span></span>
+<span id="L2245"><span class="lineNum">    2245</span>                 :<span class="tlaGNC">           1 :                                                                     newFile);</span></span>
+<span id="L2246"><span class="lineNum">    2246</span>                 :             :           })) {</span>
+<span id="L2247"><span class="lineNum">    2247</span>                 :             :     return;</span>
+<span id="L2248"><span class="lineNum">    2248</span>                 :             :   }</span>
+<span id="L2249"><span class="lineNum">    2249</span>                 :<span class="tlaGNC">           2 :   QtPassSettings::getPass()-&gt;Move(std::move(file), std::move(newFile), false);</span></span>
+<span id="L2250"><span class="lineNum">    2250</span>                 :             : }</span>
+<span id="L2251"><span class="lineNum">    2251</span>                 :             : </span>
+<span id="L2252"><span class="lineNum">    2252</span>                 :<span class="tlaGNC">           5 : void MainWindow::copySelectionOrPassword() {</span></span>
+<span id="L2253"><span class="lineNum">    2253</span>                 :<span class="tlaGNC">           5 :   QWidget *focus = QApplication::focusWidget();</span></span>
+<span id="L2254"><span class="lineNum">    2254</span>                 :             :   // The widget's own copy: a SecretTextBrowser marks what it copies as</span>
+<span id="L2255"><span class="lineNum">    2255</span>                 :             :   // secret for clipboard managers, as the context menu's Copy does.</span>
+<span id="L2256"><span class="lineNum">    2256</span>                 :<span class="tlaGNC">           5 :   if (auto *text = qobject_cast&lt;QTextEdit *&gt;(focus);</span></span>
+<span id="L2257"><span class="lineNum">    2257</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1 time"> + </span> :<span class="tlaGNC">           5 :       text != nullptr &amp;&amp; text-&gt;textCursor().hasSelection()) {</span></span>
 <span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 4 times"> + </span>]
-<span id="L2228"><span class="lineNum">    2228</span>                 :<span class="tlaGNC">           1 :     text-&gt;copy();</span></span>
-<span id="L2229"><span class="lineNum">    2229</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
-<span id="L2230"><span class="lineNum">    2230</span>                 :             :   }</span>
-<span id="L2231"><span class="lineNum">    2231</span>                 :             :   // Through the clipboard manager, as a copy button would: the label may be</span>
-<span id="L2232"><span class="lineNum">    2232</span>                 :             :   // the OTP code, which gets the secret hint and the autoclear.</span>
-<span id="L2233"><span class="lineNum">    2233</span>                 :             :   if (auto *label = qobject_cast&lt;QLabel *&gt;(focus);</span>
-<span id="L2234"><span class="lineNum">    2234</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           4 :       label != nullptr &amp;&amp; label-&gt;hasSelectedText()) {</span></span>
-<span id="L2235"><span class="lineNum">    2235</span>                 :<span class="tlaGNC">           1 :     m_qtPass-&gt;clipboard().copyText(label-&gt;selectedText());</span></span>
-<span id="L2236"><span class="lineNum">    2236</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
-<span id="L2237"><span class="lineNum">    2237</span>                 :             :   }</span>
-<span id="L2238"><span class="lineNum">    2238</span>                 :             :   // A line of the content search results is decrypted text: through the</span>
-<span id="L2239"><span class="lineNum">    2239</span>                 :             :   // clipboard manager too, for the secret hint and the autoclear.</span>
-<span id="L2240"><span class="lineNum">    2240</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (focus == ui-&gt;grepResultsList) {</span></span>
-<span id="L2241"><span class="lineNum">    2241</span>                 :<span class="tlaGNC">           3 :     if (const QTreeWidgetItem *item = ui-&gt;grepResultsList-&gt;currentItem();</span></span>
-<span id="L2242"><span class="lineNum">    2242</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           6 :         item != nullptr &amp;&amp; !item-&gt;text(0).isEmpty()) {</span></span>
+<span id="L2258"><span class="lineNum">    2258</span>                 :<span class="tlaGNC">           1 :     text-&gt;copy();</span></span>
+<span id="L2259"><span class="lineNum">    2259</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2260"><span class="lineNum">    2260</span>                 :             :   }</span>
+<span id="L2261"><span class="lineNum">    2261</span>                 :             :   // Through the clipboard manager, as a copy button would: the label may be</span>
+<span id="L2262"><span class="lineNum">    2262</span>                 :             :   // the OTP code, which gets the secret hint and the autoclear.</span>
+<span id="L2263"><span class="lineNum">    2263</span>                 :             :   if (auto *label = qobject_cast&lt;QLabel *&gt;(focus);</span>
+<span id="L2264"><span class="lineNum">    2264</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           4 :       label != nullptr &amp;&amp; label-&gt;hasSelectedText()) {</span></span>
+<span id="L2265"><span class="lineNum">    2265</span>                 :<span class="tlaGNC">           1 :     m_qtPass-&gt;clipboard().copyText(label-&gt;selectedText());</span></span>
+<span id="L2266"><span class="lineNum">    2266</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2267"><span class="lineNum">    2267</span>                 :             :   }</span>
+<span id="L2268"><span class="lineNum">    2268</span>                 :             :   // A line of the content search results is decrypted text: through the</span>
+<span id="L2269"><span class="lineNum">    2269</span>                 :             :   // clipboard manager too, for the secret hint and the autoclear.</span>
+<span id="L2270"><span class="lineNum">    2270</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (focus == ui-&gt;grepResultsList) {</span></span>
+<span id="L2271"><span class="lineNum">    2271</span>                 :<span class="tlaGNC">           3 :     if (const QTreeWidgetItem *item = ui-&gt;grepResultsList-&gt;currentItem();</span></span>
+<span id="L2272"><span class="lineNum">    2272</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           6 :         item != nullptr &amp;&amp; !item-&gt;text(0).isEmpty()) {</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L2243"><span class="lineNum">    2243</span>                 :<span class="tlaGNC">           6 :       m_qtPass-&gt;clipboard().copyText(item-&gt;text(0));</span></span>
-<span id="L2244"><span class="lineNum">    2244</span>                 :             :     }</span>
-<span id="L2245"><span class="lineNum">    2245</span>                 :<span class="tlaGNC">           3 :     return;</span></span>
-<span id="L2246"><span class="lineNum">    2246</span>                 :             :   }</span>
-<span id="L2247"><span class="lineNum">    2247</span>                 :<span class="tlaUNC">           0 :   copyPasswordFromTreeview();</span></span>
-<span id="L2248"><span class="lineNum">    2248</span>                 :             : }</span>
-<span id="L2249"><span class="lineNum">    2249</span>                 :             : </span>
-<span id="L2250"><span class="lineNum">    2250</span>                 :<span class="tlaGNC">           9 : void MainWindow::copyPasswordFromTreeview() {</span></span>
-<span id="L2251"><span class="lineNum">    2251</span>                 :             :   // While content search results hide the tree, its current entry is not</span>
-<span id="L2252"><span class="lineNum">    2252</span>                 :             :   // what the user looks at: no decrypt, as for Edit and OTP.</span>
-<span id="L2253"><span class="lineNum">    2253</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">           9 :   if (ui-&gt;treeView-&gt;isHidden()) {</span></span>
-<span id="L2254"><span class="lineNum">    2254</span>                 :<span class="tlaUNC">           0 :     return;</span></span>
-<span id="L2255"><span class="lineNum">    2255</span>                 :             :   }</span>
-<span id="L2256"><span class="lineNum">    2256</span>                 :<span class="tlaGNC">           9 :   QFileInfo fileOrFolder = m_tree-&gt;fileInfo(ui-&gt;treeView-&gt;currentIndex());</span></span>
-<span id="L2257"><span class="lineNum">    2257</span>                 :             : </span>
-<span id="L2258"><span class="lineNum">    2258</span>      [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 9 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           9 :   if (fileOrFolder.isFile()) {</span></span>
-<span id="L2259"><span class="lineNum">    2259</span>                 :<span class="tlaGNC">           9 :     QString file = getFile(ui-&gt;treeView-&gt;currentIndex(), true);</span></span>
-<span id="L2260"><span class="lineNum">    2260</span>                 :             :     // The newest Ctrl+C wins: finishedShow names its file, so the decrypt of</span>
-<span id="L2261"><span class="lineNum">    2261</span>                 :             :     // an earlier request is simply not this one's.</span>
-<span id="L2262"><span class="lineNum">    2262</span>                 :<span class="tlaGNC">           9 :     m_copyRequestFile = file;</span></span>
-<span id="L2263"><span class="lineNum">    2263</span>                 :             :     // This Show repaints the panel as well; see onOtp().</span>
-<span id="L2264"><span class="lineNum">    2264</span>                 :<span class="tlaGNC">           9 :     m_shownFile = file;</span></span>
-<span id="L2265"><span class="lineNum">    2265</span>                 :<span class="tlaGNC">          18 :     QtPassSettings::getPass()-&gt;Show(std::move(file));</span></span>
-<span id="L2266"><span class="lineNum">    2266</span>                 :             :   }</span>
-<span id="L2267"><span class="lineNum">    2267</span>                 :<span class="tlaGNC">           9 : }</span></span>
-<span id="L2268"><span class="lineNum">    2268</span>                 :             : </span>
-<span id="L2269"><span class="lineNum">    2269</span>                 :<span class="tlaGNC">          33 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
-<span id="L2270"><span class="lineNum">    2270</span>                 :             :                                              const QString &amp;file) {</span>
-<span id="L2271"><span class="lineNum">    2271</span>   [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 24 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          33 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
-<span id="L2272"><span class="lineNum">    2272</span>                 :<span class="tlaGNC">          28 :     return;</span></span>
-<span id="L2273"><span class="lineNum">    2273</span>                 :             :   }</span>
-<span id="L2274"><span class="lineNum">    2274</span>                 :<span class="tlaGNC">           8 :   m_copyRequestFile.clear();</span></span>
-<span id="L2275"><span class="lineNum">    2275</span>                 :             :   // The first line, without a list of every line (an entry can expand into</span>
-<span id="L2276"><span class="lineNum">    2276</span>                 :             :   // millions of them), and without the &quot;\r&quot; of a CRLF line end, as the</span>
-<span id="L2277"><span class="lineNum">    2277</span>                 :             :   // password row and &quot;Always copy&quot; have it.</span>
-<span id="L2278"><span class="lineNum">    2278</span>                 :<span class="tlaGNC">           8 :   const QString first = FileContent::passwordLine(text);</span></span>
-<span id="L2279"><span class="lineNum">    2279</span>                 :             :   // A `pass otp insert` entry's first line is the otpauth:// URI carrying the</span>
-<span id="L2280"><span class="lineNum">    2280</span>                 :             :   // TOTP seed, and an OTP field holding a seed there is the same; copying it</span>
-<span id="L2281"><span class="lineNum">    2281</span>                 :             :   // would leak 2FA material. Matches the display path</span>
-<span id="L2282"><span class="lineNum">    2282</span>                 :             :   // (FileContent::getPasswordForDisplay / PasswordDisplayPanel).</span>
-<span id="L2283"><span class="lineNum">    2283</span>      [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 5 times"> + </span>]:<span class="tlaGNC">           8 :   if (FileContent::isOtpPasswordLine(first)) {</span></span>
-<span id="L2284"><span class="lineNum">    2284</span>                 :<span class="tlaGNC">           6 :     flashText(tr(&quot;This entry holds an OTP secret, not a password&quot;), true);</span></span>
-<span id="L2285"><span class="lineNum">    2285</span>                 :             :     return;</span>
-<span id="L2286"><span class="lineNum">    2286</span>                 :             :   }</span>
-<span id="L2287"><span class="lineNum">    2287</span>                 :<span class="tlaGNC">           5 :   m_qtPass-&gt;clipboard().copyText(first);</span></span>
-<span id="L2288"><span class="lineNum">    2288</span>                 :             : }</span>
-<span id="L2289"><span class="lineNum">    2289</span>                 :             : </span>
-<span id="L2290"><span class="lineNum">    2290</span>                 :<span class="tlaGNC">          46 : void MainWindow::showStatusMessage(const QString &amp;msg, int timeout) {</span></span>
-<span id="L2291"><span class="lineNum">    2291</span>                 :<span class="tlaGNC">          46 :   ui-&gt;statusBar-&gt;showMessage(msg, timeout);</span></span>
-<span id="L2292"><span class="lineNum">    2292</span>                 :<span class="tlaGNC">          46 : }</span></span>
-<span id="L2293"><span class="lineNum">    2293</span>                 :             : </span>
-<span id="L2294"><span class="lineNum">    2294</span>                 :<span class="tlaGNC">           4 : void MainWindow::reencryptPath(const QString &amp;dir) {</span></span>
-<span id="L2295"><span class="lineNum">    2295</span>                 :<span class="tlaGNC">           4 :   QDir checkDir(dir);</span></span>
-<span id="L2296"><span class="lineNum">    2296</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if (!checkDir.exists()) {</span></span>
-<span id="L2297"><span class="lineNum">    2297</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::critical(this, tr(&quot;Error&quot;),</span></span>
-<span id="L2298"><span class="lineNum">    2298</span>                 :<span class="tlaGNC">           2 :                               tr(&quot;Directory does not exist: %1&quot;).arg(dir));</span></span>
-<span id="L2299"><span class="lineNum">    2299</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
-<span id="L2300"><span class="lineNum">    2300</span>                 :             :   }</span>
-<span id="L2301"><span class="lineNum">    2301</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (refuseLinkedFolder(dir)) {</span></span>
-<span id="L2302"><span class="lineNum">    2302</span>                 :             :     return;</span>
+<span id="L2273"><span class="lineNum">    2273</span>                 :<span class="tlaGNC">           6 :       m_qtPass-&gt;clipboard().copyText(item-&gt;text(0));</span></span>
+<span id="L2274"><span class="lineNum">    2274</span>                 :             :     }</span>
+<span id="L2275"><span class="lineNum">    2275</span>                 :<span class="tlaGNC">           3 :     return;</span></span>
+<span id="L2276"><span class="lineNum">    2276</span>                 :             :   }</span>
+<span id="L2277"><span class="lineNum">    2277</span>                 :<span class="tlaUNC">           0 :   copyPasswordFromTreeview();</span></span>
+<span id="L2278"><span class="lineNum">    2278</span>                 :             : }</span>
+<span id="L2279"><span class="lineNum">    2279</span>                 :             : </span>
+<span id="L2280"><span class="lineNum">    2280</span>                 :<span class="tlaGNC">           9 : void MainWindow::copyPasswordFromTreeview() {</span></span>
+<span id="L2281"><span class="lineNum">    2281</span>                 :             :   // While content search results hide the tree, its current entry is not</span>
+<span id="L2282"><span class="lineNum">    2282</span>                 :             :   // what the user looks at: no decrypt, as for Edit and OTP.</span>
+<span id="L2283"><span class="lineNum">    2283</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">           9 :   if (ui-&gt;treeView-&gt;isHidden()) {</span></span>
+<span id="L2284"><span class="lineNum">    2284</span>                 :<span class="tlaUNC">           0 :     return;</span></span>
+<span id="L2285"><span class="lineNum">    2285</span>                 :             :   }</span>
+<span id="L2286"><span class="lineNum">    2286</span>                 :<span class="tlaGNC">           9 :   QFileInfo fileOrFolder = m_tree-&gt;fileInfo(ui-&gt;treeView-&gt;currentIndex());</span></span>
+<span id="L2287"><span class="lineNum">    2287</span>                 :             : </span>
+<span id="L2288"><span class="lineNum">    2288</span>      [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 9 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           9 :   if (fileOrFolder.isFile()) {</span></span>
+<span id="L2289"><span class="lineNum">    2289</span>                 :<span class="tlaGNC">           9 :     QString file = getFile(ui-&gt;treeView-&gt;currentIndex(), true);</span></span>
+<span id="L2290"><span class="lineNum">    2290</span>                 :             :     // The newest Ctrl+C wins: finishedShow names its file, so the decrypt of</span>
+<span id="L2291"><span class="lineNum">    2291</span>                 :             :     // an earlier request is simply not this one's.</span>
+<span id="L2292"><span class="lineNum">    2292</span>                 :<span class="tlaGNC">           9 :     m_copyRequestFile = file;</span></span>
+<span id="L2293"><span class="lineNum">    2293</span>                 :             :     // This Show repaints the panel as well; see onOtp().</span>
+<span id="L2294"><span class="lineNum">    2294</span>                 :<span class="tlaGNC">           9 :     m_shownFile = file;</span></span>
+<span id="L2295"><span class="lineNum">    2295</span>                 :<span class="tlaGNC">          18 :     QtPassSettings::getPass()-&gt;Show(std::move(file));</span></span>
+<span id="L2296"><span class="lineNum">    2296</span>                 :             :   }</span>
+<span id="L2297"><span class="lineNum">    2297</span>                 :<span class="tlaGNC">           9 : }</span></span>
+<span id="L2298"><span class="lineNum">    2298</span>                 :             : </span>
+<span id="L2299"><span class="lineNum">    2299</span>                 :<span class="tlaGNC">          33 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
+<span id="L2300"><span class="lineNum">    2300</span>                 :             :                                              const QString &amp;file) {</span>
+<span id="L2301"><span class="lineNum">    2301</span>   [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 24 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          33 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
+<span id="L2302"><span class="lineNum">    2302</span>                 :<span class="tlaGNC">          28 :     return;</span></span>
 <span id="L2303"><span class="lineNum">    2303</span>                 :             :   }</span>
-<span id="L2304"><span class="lineNum">    2304</span>                 :             : </span>
-<span id="L2305"><span class="lineNum">    2305</span>                 :<span class="tlaGNC">           3 :   const bool yes = PlainMessageBox::askYes(</span></span>
-<span id="L2306"><span class="lineNum">    2306</span>                 :<span class="tlaGNC">           3 :       this, tr(&quot;Re-encrypt passwords&quot;),</span></span>
-<span id="L2307"><span class="lineNum">    2307</span>                 :<span class="tlaGNC">           3 :       tr(&quot;Re-encrypt all passwords in %1?\n\n&quot;</span></span>
-<span id="L2308"><span class="lineNum">    2308</span>                 :             :          &quot;This will re-encrypt ALL password files in this folder &quot;</span>
-<span id="L2309"><span class="lineNum">    2309</span>                 :             :          &quot;using the current recipients defined in .gpg-id.\n\n&quot;</span>
-<span id="L2310"><span class="lineNum">    2310</span>                 :             :          &quot;This may rewrite many files and cannot be undone easily.\n\n&quot;</span>
-<span id="L2311"><span class="lineNum">    2311</span>                 :             :          &quot;Continue?&quot;)</span>
-<span id="L2312"><span class="lineNum">    2312</span>                 :             :           // On one line: a name with line feeds pushed the warning out of</span>
-<span id="L2313"><span class="lineNum">    2313</span>                 :             :           // the box, which shows 40 lines at most.</span>
-<span id="L2314"><span class="lineNum">    2314</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :           .arg(Util::displayable(QDir(dir).dirName(), false)));</span></span>
-<span id="L2315"><span class="lineNum">    2315</span>                 :             : </span>
-<span id="L2316"><span class="lineNum">    2316</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :   if (!yes)</span></span>
-<span id="L2317"><span class="lineNum">    2317</span>                 :             :     return;</span>
-<span id="L2318"><span class="lineNum">    2318</span>                 :             : </span>
-<span id="L2319"><span class="lineNum">    2319</span>                 :             :   // Disable now; the asynchronous startReencryptPath signal re-runs this</span>
-<span id="L2320"><span class="lineNum">    2320</span>                 :             :   // harmlessly.</span>
-<span id="L2321"><span class="lineNum">    2321</span>                 :<span class="tlaGNC">           1 :   startReencryptPath();</span></span>
-<span id="L2322"><span class="lineNum">    2322</span>                 :             : </span>
-<span id="L2323"><span class="lineNum">    2323</span>                 :             :   // Under the current profile's settings: with the pass backend active, the</span>
-<span id="L2324"><span class="lineNum">    2324</span>                 :             :   // native one is not re-initialised on a profile switch.</span>
-<span id="L2325"><span class="lineNum">    2325</span>                 :<span class="tlaGNC">           2 :   QtPassSettings::getImitatePass()-&gt;reencryptPath(</span></span>
-<span id="L2326"><span class="lineNum">    2326</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :       QDir::cleanPath(QDir(dir).absolutePath()), QtPassSettings::load());</span></span>
-<span id="L2327"><span class="lineNum">    2327</span>                 :<span class="tlaGNC">           4 : }</span></span>
-<span id="L2328"><span class="lineNum">    2328</span>                 :             : </span>
-<span id="L2329"><span class="lineNum">    2329</span>                 :             : // Idempotent: reencryptPath() calls it before ImitatePass emits the signal.</span>
-<span id="L2330"><span class="lineNum">    2330</span>                 :<span class="tlaGNC">           7 : void MainWindow::startReencryptPath() {</span></span>
-<span id="L2331"><span class="lineNum">    2331</span>                 :<span class="tlaGNC">           7 :   m_reencryptRunning = true;</span></span>
-<span id="L2332"><span class="lineNum">    2332</span>                 :<span class="tlaGNC">           7 :   setUiElementsEnabled(false);</span></span>
-<span id="L2333"><span class="lineNum">    2333</span>                 :             :   // The worker always ends with endReencryptPath(), and Cancel is available</span>
-<span id="L2334"><span class="lineNum">    2334</span>                 :             :   // throughout, so the generic watchdog is not needed for this operation.</span>
-<span id="L2335"><span class="lineNum">    2335</span>                 :<span class="tlaGNC">           7 :   m_uiWatchdog.stop();</span></span>
-<span id="L2336"><span class="lineNum">    2336</span>                 :<span class="tlaGNC">           7 :   ui-&gt;treeView-&gt;setDisabled(true);</span></span>
-<span id="L2337"><span class="lineNum">    2337</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           7 :   if (m_reencryptProgress)</span></span>
-<span id="L2338"><span class="lineNum">    2338</span>                 :             :     return;</span>
-<span id="L2339"><span class="lineNum">    2339</span>                 :<span class="tlaGNC">           5 :   auto *progress = new QProgressDialog(tr(&quot;Re-encrypting passwords...&quot;),</span></span>
-<span id="L2340"><span class="lineNum">    2340</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span>]:<span class="tlaGNC">          10 :                                        tr(&quot;Cancel&quot;), 0, 0, this);</span></span>
-<span id="L2341"><span class="lineNum">    2341</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setWindowTitle(tr(&quot;Re-encrypt passwords&quot;));</span></span>
-<span id="L2342"><span class="lineNum">    2342</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setWindowModality(Qt::WindowModal);</span></span>
-<span id="L2343"><span class="lineNum">    2343</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setAutoClose(false);</span></span>
-<span id="L2344"><span class="lineNum">    2344</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setAutoReset(false);</span></span>
-<span id="L2345"><span class="lineNum">    2345</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setMinimumDuration(0);</span></span>
-<span id="L2346"><span class="lineNum">    2346</span>                 :<span class="tlaGNC">           5 :   connect(progress, &amp;QProgressDialog::canceled, this, [this]() {</span></span>
-<span id="L2347"><span class="lineNum">    2347</span>                 :<span class="tlaGNC">           1 :     QtPassSettings::getImitatePass()-&gt;cancelReencryptPath();</span></span>
-<span id="L2348"><span class="lineNum">    2348</span>                 :<span class="tlaGNC">           1 :     showStatusMessage(tr(&quot;Cancelling re-encryption&quot;), 5000);</span></span>
-<span id="L2349"><span class="lineNum">    2349</span>                 :<span class="tlaGNC">           1 :   });</span></span>
-<span id="L2350"><span class="lineNum">    2350</span>                 :             :   m_reencryptProgress = progress;</span>
-<span id="L2351"><span class="lineNum">    2351</span>                 :<span class="tlaGNC">           5 :   progress-&gt;show();</span></span>
-<span id="L2352"><span class="lineNum">    2352</span>                 :             : }</span>
-<span id="L2353"><span class="lineNum">    2353</span>                 :             : </span>
-<span id="L2354"><span class="lineNum">    2354</span>                 :<span class="tlaGNC">           7 : void MainWindow::reencryptProgress(int current, int total) {</span></span>
-<span id="L2355"><span class="lineNum">    2355</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :   if (!m_reencryptProgress || m_inProgressUpdate)</span></span>
-<span id="L2356"><span class="lineNum">    2356</span>                 :             :     return;</span>
-<span id="L2357"><span class="lineNum">    2357</span>                 :             :   QProgressDialog *progress = m_reencryptProgress;</span>
-<span id="L2358"><span class="lineNum">    2358</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setMaximum(total);</span></span>
-<span id="L2359"><span class="lineNum">    2359</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setLabelText(</span></span>
-<span id="L2360"><span class="lineNum">    2360</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span>]:<span class="tlaGNC">           6 :       tr(&quot;Re-encrypting passwords: %1 of %2&quot;).arg(current).arg(total));</span></span>
-<span id="L2361"><span class="lineNum">    2361</span>                 :             :   // On a modal dialog setValue() runs processEvents(), which can deliver</span>
-<span id="L2362"><span class="lineNum">    2362</span>                 :             :   // endReencryptPath(), even inside a nested event loop that would delete a</span>
-<span id="L2363"><span class="lineNum">    2363</span>                 :             :   // deleteLater()ed dialog under setValue()'s feet: keep this last, and</span>
-<span id="L2364"><span class="lineNum">    2364</span>                 :             :   // delete the dialog only after it returns.</span>
-<span id="L2365"><span class="lineNum">    2365</span>                 :<span class="tlaGNC">           6 :   m_inProgressUpdate = true;</span></span>
-<span id="L2366"><span class="lineNum">    2366</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setValue(current);</span></span>
-<span id="L2367"><span class="lineNum">    2367</span>                 :<span class="tlaGNC">           6 :   m_inProgressUpdate = false;</span></span>
-<span id="L2368"><span class="lineNum">    2368</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           6 :   if (m_progressToDelete) {</span></span>
-<span id="L2369"><span class="lineNum">    2369</span>                 :<span class="tlaGNC">           2 :     m_progressToDelete-&gt;deleteLater();</span></span>
-<span id="L2370"><span class="lineNum">    2370</span>                 :             :     m_progressToDelete = nullptr;</span>
-<span id="L2371"><span class="lineNum">    2371</span>                 :             :   }</span>
-<span id="L2372"><span class="lineNum">    2372</span>                 :             : }</span>
-<span id="L2373"><span class="lineNum">    2373</span>                 :             : </span>
-<span id="L2374"><span class="lineNum">    2374</span>                 :<span class="tlaGNC">           5 : void MainWindow::endReencryptPath() {</span></span>
-<span id="L2375"><span class="lineNum">    2375</span>                 :<span class="tlaGNC">           5 :   m_reencryptRunning = false;</span></span>
-<span id="L2376"><span class="lineNum">    2376</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           5 :   if (m_reencryptProgress) {</span></span>
-<span id="L2377"><span class="lineNum">    2377</span>                 :<span class="tlaGNC">           5 :     m_reencryptProgress-&gt;hide();</span></span>
-<span id="L2378"><span class="lineNum">    2378</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           5 :     if (m_inProgressUpdate) {</span></span>
-<span id="L2379"><span class="lineNum">    2379</span>                 :             :       m_progressToDelete = m_reencryptProgress;</span>
-<span id="L2380"><span class="lineNum">    2380</span>                 :             :     } else {</span>
-<span id="L2381"><span class="lineNum">    2381</span>                 :<span class="tlaGNC">           3 :       m_reencryptProgress-&gt;deleteLater();</span></span>
-<span id="L2382"><span class="lineNum">    2382</span>                 :             :     }</span>
-<span id="L2383"><span class="lineNum">    2383</span>                 :             :     m_reencryptProgress = nullptr;</span>
-<span id="L2384"><span class="lineNum">    2384</span>                 :             :   }</span>
-<span id="L2385"><span class="lineNum">    2385</span>                 :<span class="tlaGNC">           5 :   setUiElementsEnabled(true);</span></span>
-<span id="L2386"><span class="lineNum">    2386</span>                 :<span class="tlaGNC">           5 : }</span></span>
-<span id="L2387"><span class="lineNum">    2387</span>                 :             : </span>
-<span id="L2388"><span class="lineNum">    2388</span>                 :<span class="tlaUNC">           0 : void MainWindow::askReencryptUnexpected(const QString &amp;dir,</span></span>
-<span id="L2389"><span class="lineNum">    2389</span>                 :             :                                         const QStringList &amp;files,</span>
-<span id="L2390"><span class="lineNum">    2390</span>                 :             :                                         const QStringList &amp;details) {</span>
-<span id="L2391"><span class="lineNum">    2391</span>                 :<span class="tlaUNC">           0 :   const AppSettings s = QtPassSettings::load();</span></span>
-<span id="L2392"><span class="lineNum">    2392</span>                 :<span class="tlaUNC">           0 :   const QDir store(s.passStore);</span></span>
-<span id="L2393"><span class="lineNum">    2393</span>                 :             :   // Sorted by name, so each folder's entries stand together; who would gain</span>
-<span id="L2394"><span class="lineNum">    2394</span>                 :             :   // each one beside it, as the names alone are the writer's choosing.</span>
-<span id="L2395"><span class="lineNum">    2395</span>                 :<span class="tlaUNC">           0 :   QList&lt;std::pair&lt;QString, QString&gt;&gt; rows;</span></span>
-<span id="L2396"><span class="lineNum">    2396</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   for (qsizetype i = 0; i &lt; files.size(); ++i) {</span></span>
-<span id="L2397"><span class="lineNum">    2397</span>                 :<span class="tlaUNC">           0 :     rows.append({Util::displayable(store.relativeFilePath(files.at(i)), false),</span></span>
-<span id="L2398"><span class="lineNum">    2398</span>                 :<span class="tlaUNC">           0 :                  details.value(i)});</span></span>
-<span id="L2399"><span class="lineNum">    2399</span>                 :             :   }</span>
-<span id="L2400"><span class="lineNum">    2400</span>                 :<span class="tlaUNC">           0 :   std::sort(rows.begin(), rows.end());</span></span>
-<span id="L2401"><span class="lineNum">    2401</span>                 :             :   constexpr int kListed = 15;</span>
-<span id="L2402"><span class="lineNum">    2402</span>                 :<span class="tlaUNC">           0 :   QStringList lines;</span></span>
-<span id="L2403"><span class="lineNum">    2403</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :   for (qsizetype i = 0; i &lt; rows.size() &amp;&amp; i &lt; kListed; ++i) {</span></span>
-<span id="L2404"><span class="lineNum">    2404</span>                 :<span class="tlaUNC">           0 :     lines &lt;&lt; rows.at(i).first + QStringLiteral(&quot;: &quot;) + rows.at(i).second;</span></span>
-<span id="L2405"><span class="lineNum">    2405</span>                 :             :   }</span>
-<span id="L2406"><span class="lineNum">    2406</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if (rows.size() &gt; kListed) {</span></span>
-<span id="L2407"><span class="lineNum">    2407</span>                 :<span class="tlaUNC">           0 :     lines &lt;&lt; tr(&quot;... and %n more&quot;, nullptr,</span></span>
-<span id="L2408"><span class="lineNum">    2408</span>                 :<span class="tlaUNC">           0 :                 static_cast&lt;int&gt;(rows.size() - kListed));</span></span>
-<span id="L2409"><span class="lineNum">    2409</span>                 :             :   }</span>
-<span id="L2410"><span class="lineNum">    2410</span>                 :<span class="tlaUNC">           0 :   const int n = static_cast&lt;int&gt;(files.size());</span></span>
-<span id="L2411"><span class="lineNum">    2411</span>                 :<span class="tlaUNC">           0 :   const bool yes = PlainMessageBox::askYes(</span></span>
-<span id="L2412"><span class="lineNum">    2412</span>                 :<span class="tlaUNC">           0 :       this, tr(&quot;Re-encrypt these too?&quot;),</span></span>
-<span id="L2413"><span class="lineNum">    2413</span>                 :<span class="tlaUNC">           0 :       tr(&quot;%n entry(s) here would become readable by people on this &quot;</span></span>
-<span id="L2414"><span class="lineNum">    2414</span>                 :             :          &quot;folder's list who cannot read them now, and whom you did not just &quot;</span>
-<span id="L2415"><span class="lineNum">    2415</span>                 :             :          &quot;add, so they were left as they are. Someone who can read this &quot;</span>
-<span id="L2416"><span class="lineNum">    2416</span>                 :             :          &quot;folder may have copied them in from a folder they cannot read.&quot;,</span>
-<span id="L2417"><span class="lineNum">    2417</span>                 :<span class="tlaUNC">           0 :          nullptr, n) +</span></span>
-<span id="L2418"><span class="lineNum">    2418</span>                 :<span class="tlaUNC">           0 :           QStringLiteral(&quot;\n\n&quot;) + lines.join(QLatin1Char('\n')) +</span></span>
-<span id="L2419"><span class="lineNum">    2419</span>                 :<span class="tlaUNC">           0 :           QStringLiteral(&quot;\n\n&quot;) +</span></span>
-<span id="L2420"><span class="lineNum">    2420</span>                 :<span class="tlaUNC">           0 :           tr(&quot;Re-encrypt them for this folder's recipients? If not, they &quot;</span></span>
-<span id="L2421"><span class="lineNum">    2421</span>                 :<span class="tlaUNC">           0 :              &quot;stay readable only by whoever they are encrypted to now.&quot;));</span></span>
-<span id="L2422"><span class="lineNum">    2422</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if (!yes) {</span></span>
-<span id="L2423"><span class="lineNum">    2423</span>                 :             :     return;</span>
-<span id="L2424"><span class="lineNum">    2424</span>                 :             :   }</span>
-<span id="L2425"><span class="lineNum">    2425</span>                 :<span class="tlaUNC">           0 :   startReencryptPath();</span></span>
-<span id="L2426"><span class="lineNum">    2426</span>                 :<span class="tlaUNC">           0 :   QtPassSettings::getImitatePass()-&gt;reencryptAlso(dir, files, s);</span></span>
-<span id="L2427"><span class="lineNum">    2427</span>                 :<span class="tlaUNC">           0 : }</span></span>
-<span id="L2428"><span class="lineNum">    2428</span>                 :             : </span>
-<span id="L2429"><span class="lineNum">    2429</span>                 :<span class="tlaGNC">           4 : void MainWindow::exportPublicKey() {</span></span>
-<span id="L2430"><span class="lineNum">    2430</span>                 :<span class="tlaGNC">           4 :   const AppSettings s = QtPassSettings::load();</span></span>
-<span id="L2431"><span class="lineNum">    2431</span>                 :             :   const QString identity = s.passSigningKey;</span>
-<span id="L2432"><span class="lineNum">    2432</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if (identity.isEmpty()) {</span></span>
-<span id="L2433"><span class="lineNum">    2433</span>                 :<span class="tlaGNC">           2 :     QMessageBox::information(</span></span>
-<span id="L2434"><span class="lineNum">    2434</span>                 :<span class="tlaGNC">           1 :         this, tr(&quot;Export public key&quot;),</span></span>
-<span id="L2435"><span class="lineNum">    2435</span>                 :<span class="tlaUNC">           0 :         tr(&quot;&lt;h3&gt;Export your public key&lt;/h3&gt;&quot;</span></span>
-<span id="L2436"><span class="lineNum">    2436</span>                 :             :            &quot;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &quot;</span>
-<span id="L2437"><span class="lineNum">    2437</span>                 :             :            &quot;&amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&quot;</span>
-<span id="L2438"><span class="lineNum">    2438</span>                 :             :            &quot;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&quot;</span>
-<span id="L2439"><span class="lineNum">    2439</span>                 :             :            &quot;&amp;gt;&lt;/pre&gt;&quot;</span>
-<span id="L2440"><span class="lineNum">    2440</span>                 :             :            &quot;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;&quot;));</span>
-<span id="L2441"><span class="lineNum">    2441</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
-<span id="L2442"><span class="lineNum">    2442</span>                 :             :   }</span>
-<span id="L2443"><span class="lineNum">    2443</span>                 :             :   QString gpgExe = s.gpgExecutable;</span>
-<span id="L2444"><span class="lineNum">    2444</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :   if (gpgExe.isEmpty()) {</span></span>
-<span id="L2445"><span class="lineNum">    2445</span>                 :<span class="tlaUNC">           0 :     gpgExe = QStringLiteral(&quot;gpg&quot;);</span></span>
-<span id="L2446"><span class="lineNum">    2446</span>                 :             :   }</span>
-<span id="L2447"><span class="lineNum">    2447</span>                 :<span class="tlaGNC">           3 :   const QStringList keys = identity.split(' ', Qt::SkipEmptyParts);</span></span>
-<span id="L2448"><span class="lineNum">    2448</span>                 :             :   // gpg --export takes every key block that holds the ID: another key that</span>
-<span id="L2449"><span class="lineNum">    2449</span>                 :             :   // holds yours as a subkey would go out to your teammates as yours.</span>
-<span id="L2450"><span class="lineNum">    2450</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (Pass *pass = QtPassSettings::getPass(); pass != nullptr) {</span></span>
-<span id="L2451"><span class="lineNum">    2451</span>                 :             :     if (const std::optional&lt;QHash&lt;QString, QStringList&gt;&gt; held =</span>
-<span id="L2452"><span class="lineNum">    2452</span>                 :<span class="tlaGNC">           3 :             pass-&gt;keyLinesHeldTwice(keys);</span></span>
-<span id="L2453"><span class="lineNum">    2453</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           3 :         !held || !held-&gt;isEmpty()) {</span></span>
-<span id="L2454"><span class="lineNum">    2454</span>                 :<span class="tlaGNC">           1 :       PlainMessageBox::warning(</span></span>
-<span id="L2455"><span class="lineNum">    2455</span>                 :<span class="tlaGNC">           1 :           this, tr(&quot;Export public key&quot;),</span></span>
-<span id="L2456"><span class="lineNum">    2456</span>                 :<span class="tlaGNC">           1 :           tr(&quot;Your key cannot be exported on its own:\n\n%1&quot;)</span></span>
-<span id="L2457"><span class="lineNum">    2457</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :               .arg(Pass::describeKeyLinesHeldTwice(held)));</span></span>
-<span id="L2458"><span class="lineNum">    2458</span>                 :             :       return;</span>
-<span id="L2459"><span class="lineNum">    2459</span>                 :             :     }</span>
-<span id="L2460"><span class="lineNum">    2460</span>                 :             :   }</span>
-<span id="L2461"><span class="lineNum">    2461</span>                 :<span class="tlaGNC">           2 :   QString stdOut;</span></span>
-<span id="L2462"><span class="lineNum">    2462</span>                 :<span class="tlaGNC">           2 :   QString stdErr;</span></span>
-<span id="L2463"><span class="lineNum">    2463</span>                 :             :   // In the store's environment, the keyring the check above read.</span>
-<span id="L2464"><span class="lineNum">    2464</span>                 :<span class="tlaGNC">           2 :   Pass *pass = QtPassSettings::getPass();</span></span>
-<span id="L2465"><span class="lineNum">    2465</span>                 :             :   int exitCode =</span>
-<span id="L2466"><span class="lineNum">    2466</span>                 :             :       pass != nullptr</span>
-<span id="L2467"><span class="lineNum">    2467</span>      [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span>]:<span class="tlaGNC">           2 :           ? pass-&gt;exportPublicKeys(gpgExe, keys, &amp;stdOut, &amp;stdErr)</span></span>
-<span id="L2468"><span class="lineNum">    2468</span>                 :<span class="tlaUNC">           0 :           : Executor::executeBlocking(gpgExe,</span></span>
-<span id="L2469"><span class="lineNum">    2469</span>                 :<span class="tlaUNC">           0 :                                       QStringList{QStringLiteral(&quot;--armor&quot;),</span></span>
-<span id="L2470"><span class="lineNum">    2470</span>                 :<span class="tlaGNC">           2 :                                                   QStringLiteral(&quot;--export&quot;)} +</span></span>
-<span id="L2471"><span class="lineNum">    2471</span>                 :<span class="tlaUNC">           0 :                                           keys,</span></span>
-<span id="L2472"><span class="lineNum">    2472</span>                 :             :                                       &amp;stdOut, &amp;stdErr);</span>
-<span id="L2473"><span class="lineNum">    2473</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           2 :   if (exitCode != 0 || stdOut.isEmpty()) {</span></span>
-<span id="L2474"><span class="lineNum">    2474</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Export public key&quot;),</span></span>
-<span id="L2475"><span class="lineNum">    2475</span>                 :<span class="tlaGNC">           1 :                              tr(&quot;Could not export public key for %1.\n\n%2&quot;)</span></span>
-<span id="L2476"><span class="lineNum">    2476</span>                 :<span class="tlaGNC">           2 :                                  .arg(identity, stdErr.isEmpty()</span></span>
-<span id="L2477"><span class="lineNum">    2477</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :                                                     ? tr(&quot;No output from gpg.&quot;)</span></span>
-<span id="L2478"><span class="lineNum">    2478</span>                 :             :                                                     : stdErr));</span>
-<span id="L2479"><span class="lineNum">    2479</span>                 :             :     return;</span>
-<span id="L2480"><span class="lineNum">    2480</span>                 :             :   }</span>
-<span id="L2481"><span class="lineNum">    2481</span>                 :<span class="tlaGNC">           1 :   ExportPublicKeyDialog dialog(identity, stdOut, this);</span></span>
-<span id="L2482"><span class="lineNum">    2482</span>                 :<span class="tlaGNC">           1 :   dialog.exec();</span></span>
-<span id="L2483"><span class="lineNum">    2483</span>                 :<span class="tlaGNC">           5 : }</span></span>
-<span id="L2484"><span class="lineNum">    2484</span>                 :             : </span>
-<span id="L2485"><span class="lineNum">    2485</span>                 :             : // UsersDialog only ticks keys already in the keyring; importing a foreign</span>
-<span id="L2486"><span class="lineNum">    2486</span>                 :             : // key still has to happen via gpg (or QtPass settings) first.</span>
-<span id="L2487"><span class="lineNum">    2487</span>                 :<span class="tlaGNC">           2 : void MainWindow::addRecipient(const QString &amp;dir) {</span></span>
-<span id="L2488"><span class="lineNum">    2488</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :   if (refuseLinkedFolder(dir)) {</span></span>
-<span id="L2489"><span class="lineNum">    2489</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2304"><span class="lineNum">    2304</span>                 :<span class="tlaGNC">           8 :   m_copyRequestFile.clear();</span></span>
+<span id="L2305"><span class="lineNum">    2305</span>                 :             :   // The first line, without a list of every line (an entry can expand into</span>
+<span id="L2306"><span class="lineNum">    2306</span>                 :             :   // millions of them), and without the &quot;\r&quot; of a CRLF line end, as the</span>
+<span id="L2307"><span class="lineNum">    2307</span>                 :             :   // password row and &quot;Always copy&quot; have it.</span>
+<span id="L2308"><span class="lineNum">    2308</span>                 :<span class="tlaGNC">           8 :   const QString first = FileContent::passwordLine(text);</span></span>
+<span id="L2309"><span class="lineNum">    2309</span>                 :             :   // A `pass otp insert` entry's first line is the otpauth:// URI carrying the</span>
+<span id="L2310"><span class="lineNum">    2310</span>                 :             :   // TOTP seed, and an OTP field holding a seed there is the same; copying it</span>
+<span id="L2311"><span class="lineNum">    2311</span>                 :             :   // would leak 2FA material. Matches the display path</span>
+<span id="L2312"><span class="lineNum">    2312</span>                 :             :   // (FileContent::getPasswordForDisplay / PasswordDisplayPanel).</span>
+<span id="L2313"><span class="lineNum">    2313</span>      [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 5 times"> + </span>]:<span class="tlaGNC">           8 :   if (FileContent::isOtpPasswordLine(first)) {</span></span>
+<span id="L2314"><span class="lineNum">    2314</span>                 :<span class="tlaGNC">           6 :     flashText(tr(&quot;This entry holds an OTP secret, not a password&quot;), true);</span></span>
+<span id="L2315"><span class="lineNum">    2315</span>                 :             :     return;</span>
+<span id="L2316"><span class="lineNum">    2316</span>                 :             :   }</span>
+<span id="L2317"><span class="lineNum">    2317</span>                 :<span class="tlaGNC">           5 :   m_qtPass-&gt;clipboard().copyText(first);</span></span>
+<span id="L2318"><span class="lineNum">    2318</span>                 :             : }</span>
+<span id="L2319"><span class="lineNum">    2319</span>                 :             : </span>
+<span id="L2320"><span class="lineNum">    2320</span>                 :<span class="tlaGNC">          46 : void MainWindow::showStatusMessage(const QString &amp;msg, int timeout) {</span></span>
+<span id="L2321"><span class="lineNum">    2321</span>                 :<span class="tlaGNC">          46 :   ui-&gt;statusBar-&gt;showMessage(msg, timeout);</span></span>
+<span id="L2322"><span class="lineNum">    2322</span>                 :<span class="tlaGNC">          46 : }</span></span>
+<span id="L2323"><span class="lineNum">    2323</span>                 :             : </span>
+<span id="L2324"><span class="lineNum">    2324</span>                 :<span class="tlaGNC">           4 : void MainWindow::reencryptPath(const QString &amp;dir) {</span></span>
+<span id="L2325"><span class="lineNum">    2325</span>                 :<span class="tlaGNC">           4 :   QDir checkDir(dir);</span></span>
+<span id="L2326"><span class="lineNum">    2326</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if (!checkDir.exists()) {</span></span>
+<span id="L2327"><span class="lineNum">    2327</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::critical(this, tr(&quot;Error&quot;),</span></span>
+<span id="L2328"><span class="lineNum">    2328</span>                 :<span class="tlaGNC">           2 :                               tr(&quot;Directory does not exist: %1&quot;).arg(dir));</span></span>
+<span id="L2329"><span class="lineNum">    2329</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2330"><span class="lineNum">    2330</span>                 :             :   }</span>
+<span id="L2331"><span class="lineNum">    2331</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (refuseLinkedFolder(dir)) {</span></span>
+<span id="L2332"><span class="lineNum">    2332</span>                 :             :     return;</span>
+<span id="L2333"><span class="lineNum">    2333</span>                 :             :   }</span>
+<span id="L2334"><span class="lineNum">    2334</span>                 :             : </span>
+<span id="L2335"><span class="lineNum">    2335</span>                 :<span class="tlaGNC">           3 :   const bool yes = PlainMessageBox::askYes(</span></span>
+<span id="L2336"><span class="lineNum">    2336</span>                 :<span class="tlaGNC">           3 :       this, tr(&quot;Re-encrypt passwords&quot;),</span></span>
+<span id="L2337"><span class="lineNum">    2337</span>                 :<span class="tlaGNC">           3 :       tr(&quot;Re-encrypt all passwords in %1?\n\n&quot;</span></span>
+<span id="L2338"><span class="lineNum">    2338</span>                 :             :          &quot;This will re-encrypt ALL password files in this folder &quot;</span>
+<span id="L2339"><span class="lineNum">    2339</span>                 :             :          &quot;using the current recipients defined in .gpg-id.\n\n&quot;</span>
+<span id="L2340"><span class="lineNum">    2340</span>                 :             :          &quot;This may rewrite many files and cannot be undone easily.\n\n&quot;</span>
+<span id="L2341"><span class="lineNum">    2341</span>                 :             :          &quot;Continue?&quot;)</span>
+<span id="L2342"><span class="lineNum">    2342</span>                 :             :           // On one line: a name with line feeds pushed the warning out of</span>
+<span id="L2343"><span class="lineNum">    2343</span>                 :             :           // the box, which shows 40 lines at most.</span>
+<span id="L2344"><span class="lineNum">    2344</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :           .arg(Util::displayable(QDir(dir).dirName(), false)));</span></span>
+<span id="L2345"><span class="lineNum">    2345</span>                 :             : </span>
+<span id="L2346"><span class="lineNum">    2346</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :   if (!yes)</span></span>
+<span id="L2347"><span class="lineNum">    2347</span>                 :             :     return;</span>
+<span id="L2348"><span class="lineNum">    2348</span>                 :             : </span>
+<span id="L2349"><span class="lineNum">    2349</span>                 :             :   // Disable now; the asynchronous startReencryptPath signal re-runs this</span>
+<span id="L2350"><span class="lineNum">    2350</span>                 :             :   // harmlessly.</span>
+<span id="L2351"><span class="lineNum">    2351</span>                 :<span class="tlaGNC">           1 :   startReencryptPath();</span></span>
+<span id="L2352"><span class="lineNum">    2352</span>                 :             : </span>
+<span id="L2353"><span class="lineNum">    2353</span>                 :             :   // Under the current profile's settings: with the pass backend active, the</span>
+<span id="L2354"><span class="lineNum">    2354</span>                 :             :   // native one is not re-initialised on a profile switch.</span>
+<span id="L2355"><span class="lineNum">    2355</span>                 :<span class="tlaGNC">           2 :   QtPassSettings::getImitatePass()-&gt;reencryptPath(</span></span>
+<span id="L2356"><span class="lineNum">    2356</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :       QDir::cleanPath(QDir(dir).absolutePath()), QtPassSettings::load());</span></span>
+<span id="L2357"><span class="lineNum">    2357</span>                 :<span class="tlaGNC">           4 : }</span></span>
+<span id="L2358"><span class="lineNum">    2358</span>                 :             : </span>
+<span id="L2359"><span class="lineNum">    2359</span>                 :             : // Idempotent: reencryptPath() calls it before ImitatePass emits the signal.</span>
+<span id="L2360"><span class="lineNum">    2360</span>                 :<span class="tlaGNC">           7 : void MainWindow::startReencryptPath() {</span></span>
+<span id="L2361"><span class="lineNum">    2361</span>                 :<span class="tlaGNC">           7 :   m_reencryptRunning = true;</span></span>
+<span id="L2362"><span class="lineNum">    2362</span>                 :<span class="tlaGNC">           7 :   setUiElementsEnabled(false);</span></span>
+<span id="L2363"><span class="lineNum">    2363</span>                 :             :   // The worker always ends with endReencryptPath(), and Cancel is available</span>
+<span id="L2364"><span class="lineNum">    2364</span>                 :             :   // throughout, so the generic watchdog is not needed for this operation.</span>
+<span id="L2365"><span class="lineNum">    2365</span>                 :<span class="tlaGNC">           7 :   m_uiWatchdog.stop();</span></span>
+<span id="L2366"><span class="lineNum">    2366</span>                 :<span class="tlaGNC">           7 :   ui-&gt;treeView-&gt;setDisabled(true);</span></span>
+<span id="L2367"><span class="lineNum">    2367</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           7 :   if (m_reencryptProgress)</span></span>
+<span id="L2368"><span class="lineNum">    2368</span>                 :             :     return;</span>
+<span id="L2369"><span class="lineNum">    2369</span>                 :<span class="tlaGNC">           5 :   auto *progress = new QProgressDialog(tr(&quot;Re-encrypting passwords...&quot;),</span></span>
+<span id="L2370"><span class="lineNum">    2370</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span>]:<span class="tlaGNC">          10 :                                        tr(&quot;Cancel&quot;), 0, 0, this);</span></span>
+<span id="L2371"><span class="lineNum">    2371</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setWindowTitle(tr(&quot;Re-encrypt passwords&quot;));</span></span>
+<span id="L2372"><span class="lineNum">    2372</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setWindowModality(Qt::WindowModal);</span></span>
+<span id="L2373"><span class="lineNum">    2373</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setAutoClose(false);</span></span>
+<span id="L2374"><span class="lineNum">    2374</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setAutoReset(false);</span></span>
+<span id="L2375"><span class="lineNum">    2375</span>                 :<span class="tlaGNC">           5 :   progress-&gt;setMinimumDuration(0);</span></span>
+<span id="L2376"><span class="lineNum">    2376</span>                 :<span class="tlaGNC">           5 :   connect(progress, &amp;QProgressDialog::canceled, this, [this]() {</span></span>
+<span id="L2377"><span class="lineNum">    2377</span>                 :<span class="tlaGNC">           1 :     QtPassSettings::getImitatePass()-&gt;cancelReencryptPath();</span></span>
+<span id="L2378"><span class="lineNum">    2378</span>                 :<span class="tlaGNC">           1 :     showStatusMessage(tr(&quot;Cancelling re-encryption&quot;), 5000);</span></span>
+<span id="L2379"><span class="lineNum">    2379</span>                 :<span class="tlaGNC">           1 :   });</span></span>
+<span id="L2380"><span class="lineNum">    2380</span>                 :             :   m_reencryptProgress = progress;</span>
+<span id="L2381"><span class="lineNum">    2381</span>                 :<span class="tlaGNC">           5 :   progress-&gt;show();</span></span>
+<span id="L2382"><span class="lineNum">    2382</span>                 :             : }</span>
+<span id="L2383"><span class="lineNum">    2383</span>                 :             : </span>
+<span id="L2384"><span class="lineNum">    2384</span>                 :<span class="tlaGNC">           7 : void MainWindow::reencryptProgress(int current, int total) {</span></span>
+<span id="L2385"><span class="lineNum">    2385</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           7 :   if (!m_reencryptProgress || m_inProgressUpdate)</span></span>
+<span id="L2386"><span class="lineNum">    2386</span>                 :             :     return;</span>
+<span id="L2387"><span class="lineNum">    2387</span>                 :             :   QProgressDialog *progress = m_reencryptProgress;</span>
+<span id="L2388"><span class="lineNum">    2388</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setMaximum(total);</span></span>
+<span id="L2389"><span class="lineNum">    2389</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setLabelText(</span></span>
+<span id="L2390"><span class="lineNum">    2390</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span>]:<span class="tlaGNC">           6 :       tr(&quot;Re-encrypting passwords: %1 of %2&quot;).arg(current).arg(total));</span></span>
+<span id="L2391"><span class="lineNum">    2391</span>                 :             :   // On a modal dialog setValue() runs processEvents(), which can deliver</span>
+<span id="L2392"><span class="lineNum">    2392</span>                 :             :   // endReencryptPath(), even inside a nested event loop that would delete a</span>
+<span id="L2393"><span class="lineNum">    2393</span>                 :             :   // deleteLater()ed dialog under setValue()'s feet: keep this last, and</span>
+<span id="L2394"><span class="lineNum">    2394</span>                 :             :   // delete the dialog only after it returns.</span>
+<span id="L2395"><span class="lineNum">    2395</span>                 :<span class="tlaGNC">           6 :   m_inProgressUpdate = true;</span></span>
+<span id="L2396"><span class="lineNum">    2396</span>                 :<span class="tlaGNC">           6 :   progress-&gt;setValue(current);</span></span>
+<span id="L2397"><span class="lineNum">    2397</span>                 :<span class="tlaGNC">           6 :   m_inProgressUpdate = false;</span></span>
+<span id="L2398"><span class="lineNum">    2398</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           6 :   if (m_progressToDelete) {</span></span>
+<span id="L2399"><span class="lineNum">    2399</span>                 :<span class="tlaGNC">           2 :     m_progressToDelete-&gt;deleteLater();</span></span>
+<span id="L2400"><span class="lineNum">    2400</span>                 :             :     m_progressToDelete = nullptr;</span>
+<span id="L2401"><span class="lineNum">    2401</span>                 :             :   }</span>
+<span id="L2402"><span class="lineNum">    2402</span>                 :             : }</span>
+<span id="L2403"><span class="lineNum">    2403</span>                 :             : </span>
+<span id="L2404"><span class="lineNum">    2404</span>                 :<span class="tlaGNC">           5 : void MainWindow::endReencryptPath() {</span></span>
+<span id="L2405"><span class="lineNum">    2405</span>                 :<span class="tlaGNC">           5 :   m_reencryptRunning = false;</span></span>
+<span id="L2406"><span class="lineNum">    2406</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           5 :   if (m_reencryptProgress) {</span></span>
+<span id="L2407"><span class="lineNum">    2407</span>                 :<span class="tlaGNC">           5 :     m_reencryptProgress-&gt;hide();</span></span>
+<span id="L2408"><span class="lineNum">    2408</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           5 :     if (m_inProgressUpdate) {</span></span>
+<span id="L2409"><span class="lineNum">    2409</span>                 :             :       m_progressToDelete = m_reencryptProgress;</span>
+<span id="L2410"><span class="lineNum">    2410</span>                 :             :     } else {</span>
+<span id="L2411"><span class="lineNum">    2411</span>                 :<span class="tlaGNC">           3 :       m_reencryptProgress-&gt;deleteLater();</span></span>
+<span id="L2412"><span class="lineNum">    2412</span>                 :             :     }</span>
+<span id="L2413"><span class="lineNum">    2413</span>                 :             :     m_reencryptProgress = nullptr;</span>
+<span id="L2414"><span class="lineNum">    2414</span>                 :             :   }</span>
+<span id="L2415"><span class="lineNum">    2415</span>                 :<span class="tlaGNC">           5 :   setUiElementsEnabled(true);</span></span>
+<span id="L2416"><span class="lineNum">    2416</span>                 :<span class="tlaGNC">           5 : }</span></span>
+<span id="L2417"><span class="lineNum">    2417</span>                 :             : </span>
+<span id="L2418"><span class="lineNum">    2418</span>                 :<span class="tlaUNC">           0 : void MainWindow::askReencryptUnexpected(const QString &amp;dir,</span></span>
+<span id="L2419"><span class="lineNum">    2419</span>                 :             :                                         const QStringList &amp;files,</span>
+<span id="L2420"><span class="lineNum">    2420</span>                 :             :                                         const QStringList &amp;details) {</span>
+<span id="L2421"><span class="lineNum">    2421</span>                 :<span class="tlaUNC">           0 :   const AppSettings s = QtPassSettings::load();</span></span>
+<span id="L2422"><span class="lineNum">    2422</span>                 :<span class="tlaUNC">           0 :   const QDir store(s.passStore);</span></span>
+<span id="L2423"><span class="lineNum">    2423</span>                 :             :   // Sorted by name, so each folder's entries stand together; who would gain</span>
+<span id="L2424"><span class="lineNum">    2424</span>                 :             :   // each one beside it, as the names alone are the writer's choosing.</span>
+<span id="L2425"><span class="lineNum">    2425</span>                 :<span class="tlaUNC">           0 :   QList&lt;std::pair&lt;QString, QString&gt;&gt; rows;</span></span>
+<span id="L2426"><span class="lineNum">    2426</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   for (qsizetype i = 0; i &lt; files.size(); ++i) {</span></span>
+<span id="L2427"><span class="lineNum">    2427</span>                 :<span class="tlaUNC">           0 :     rows.append({Util::displayable(store.relativeFilePath(files.at(i)), false),</span></span>
+<span id="L2428"><span class="lineNum">    2428</span>                 :<span class="tlaUNC">           0 :                  details.value(i)});</span></span>
+<span id="L2429"><span class="lineNum">    2429</span>                 :             :   }</span>
+<span id="L2430"><span class="lineNum">    2430</span>                 :<span class="tlaUNC">           0 :   std::sort(rows.begin(), rows.end());</span></span>
+<span id="L2431"><span class="lineNum">    2431</span>                 :             :   constexpr int kListed = 15;</span>
+<span id="L2432"><span class="lineNum">    2432</span>                 :<span class="tlaUNC">           0 :   QStringList lines;</span></span>
+<span id="L2433"><span class="lineNum">    2433</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :   for (qsizetype i = 0; i &lt; rows.size() &amp;&amp; i &lt; kListed; ++i) {</span></span>
+<span id="L2434"><span class="lineNum">    2434</span>                 :<span class="tlaUNC">           0 :     lines &lt;&lt; rows.at(i).first + QStringLiteral(&quot;: &quot;) + rows.at(i).second;</span></span>
+<span id="L2435"><span class="lineNum">    2435</span>                 :             :   }</span>
+<span id="L2436"><span class="lineNum">    2436</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if (rows.size() &gt; kListed) {</span></span>
+<span id="L2437"><span class="lineNum">    2437</span>                 :<span class="tlaUNC">           0 :     lines &lt;&lt; tr(&quot;... and %n more&quot;, nullptr,</span></span>
+<span id="L2438"><span class="lineNum">    2438</span>                 :<span class="tlaUNC">           0 :                 static_cast&lt;int&gt;(rows.size() - kListed));</span></span>
+<span id="L2439"><span class="lineNum">    2439</span>                 :             :   }</span>
+<span id="L2440"><span class="lineNum">    2440</span>                 :<span class="tlaUNC">           0 :   const int n = static_cast&lt;int&gt;(files.size());</span></span>
+<span id="L2441"><span class="lineNum">    2441</span>                 :<span class="tlaUNC">           0 :   const bool yes = PlainMessageBox::askYes(</span></span>
+<span id="L2442"><span class="lineNum">    2442</span>                 :<span class="tlaUNC">           0 :       this, tr(&quot;Re-encrypt these too?&quot;),</span></span>
+<span id="L2443"><span class="lineNum">    2443</span>                 :<span class="tlaUNC">           0 :       tr(&quot;%n entry(s) here would become readable by people on this &quot;</span></span>
+<span id="L2444"><span class="lineNum">    2444</span>                 :             :          &quot;folder's list who cannot read them now, and whom you did not just &quot;</span>
+<span id="L2445"><span class="lineNum">    2445</span>                 :             :          &quot;add, so they were left as they are. Someone who can read this &quot;</span>
+<span id="L2446"><span class="lineNum">    2446</span>                 :             :          &quot;folder may have copied them in from a folder they cannot read.&quot;,</span>
+<span id="L2447"><span class="lineNum">    2447</span>                 :<span class="tlaUNC">           0 :          nullptr, n) +</span></span>
+<span id="L2448"><span class="lineNum">    2448</span>                 :<span class="tlaUNC">           0 :           QStringLiteral(&quot;\n\n&quot;) + lines.join(QLatin1Char('\n')) +</span></span>
+<span id="L2449"><span class="lineNum">    2449</span>                 :<span class="tlaUNC">           0 :           QStringLiteral(&quot;\n\n&quot;) +</span></span>
+<span id="L2450"><span class="lineNum">    2450</span>                 :<span class="tlaUNC">           0 :           tr(&quot;Re-encrypt them for this folder's recipients? If not, they &quot;</span></span>
+<span id="L2451"><span class="lineNum">    2451</span>                 :<span class="tlaUNC">           0 :              &quot;stay readable only by whoever they are encrypted to now.&quot;));</span></span>
+<span id="L2452"><span class="lineNum">    2452</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if (!yes) {</span></span>
+<span id="L2453"><span class="lineNum">    2453</span>                 :             :     return;</span>
+<span id="L2454"><span class="lineNum">    2454</span>                 :             :   }</span>
+<span id="L2455"><span class="lineNum">    2455</span>                 :<span class="tlaUNC">           0 :   startReencryptPath();</span></span>
+<span id="L2456"><span class="lineNum">    2456</span>                 :<span class="tlaUNC">           0 :   QtPassSettings::getImitatePass()-&gt;reencryptAlso(dir, files, s);</span></span>
+<span id="L2457"><span class="lineNum">    2457</span>                 :<span class="tlaUNC">           0 : }</span></span>
+<span id="L2458"><span class="lineNum">    2458</span>                 :             : </span>
+<span id="L2459"><span class="lineNum">    2459</span>                 :<span class="tlaGNC">           4 : void MainWindow::exportPublicKey() {</span></span>
+<span id="L2460"><span class="lineNum">    2460</span>                 :<span class="tlaGNC">           4 :   const AppSettings s = QtPassSettings::load();</span></span>
+<span id="L2461"><span class="lineNum">    2461</span>                 :             :   const QString identity = s.passSigningKey;</span>
+<span id="L2462"><span class="lineNum">    2462</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if (identity.isEmpty()) {</span></span>
+<span id="L2463"><span class="lineNum">    2463</span>                 :<span class="tlaGNC">           2 :     QMessageBox::information(</span></span>
+<span id="L2464"><span class="lineNum">    2464</span>                 :<span class="tlaGNC">           1 :         this, tr(&quot;Export public key&quot;),</span></span>
+<span id="L2465"><span class="lineNum">    2465</span>                 :<span class="tlaUNC">           0 :         tr(&quot;&lt;h3&gt;Export your public key&lt;/h3&gt;&quot;</span></span>
+<span id="L2466"><span class="lineNum">    2466</span>                 :             :            &quot;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &quot;</span>
+<span id="L2467"><span class="lineNum">    2467</span>                 :             :            &quot;&amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&quot;</span>
+<span id="L2468"><span class="lineNum">    2468</span>                 :             :            &quot;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&quot;</span>
+<span id="L2469"><span class="lineNum">    2469</span>                 :             :            &quot;&amp;gt;&lt;/pre&gt;&quot;</span>
+<span id="L2470"><span class="lineNum">    2470</span>                 :             :            &quot;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;&quot;));</span>
+<span id="L2471"><span class="lineNum">    2471</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2472"><span class="lineNum">    2472</span>                 :             :   }</span>
+<span id="L2473"><span class="lineNum">    2473</span>                 :             :   QString gpgExe = s.gpgExecutable;</span>
+<span id="L2474"><span class="lineNum">    2474</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :   if (gpgExe.isEmpty()) {</span></span>
+<span id="L2475"><span class="lineNum">    2475</span>                 :<span class="tlaUNC">           0 :     gpgExe = QStringLiteral(&quot;gpg&quot;);</span></span>
+<span id="L2476"><span class="lineNum">    2476</span>                 :             :   }</span>
+<span id="L2477"><span class="lineNum">    2477</span>                 :<span class="tlaGNC">           3 :   const QStringList keys = identity.split(' ', Qt::SkipEmptyParts);</span></span>
+<span id="L2478"><span class="lineNum">    2478</span>                 :             :   // gpg --export takes every key block that holds the ID: another key that</span>
+<span id="L2479"><span class="lineNum">    2479</span>                 :             :   // holds yours as a subkey would go out to your teammates as yours.</span>
+<span id="L2480"><span class="lineNum">    2480</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (Pass *pass = QtPassSettings::getPass(); pass != nullptr) {</span></span>
+<span id="L2481"><span class="lineNum">    2481</span>                 :             :     if (const std::optional&lt;QHash&lt;QString, QStringList&gt;&gt; held =</span>
+<span id="L2482"><span class="lineNum">    2482</span>                 :<span class="tlaGNC">           3 :             pass-&gt;keyLinesHeldTwice(keys);</span></span>
+<span id="L2483"><span class="lineNum">    2483</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           3 :         !held || !held-&gt;isEmpty()) {</span></span>
+<span id="L2484"><span class="lineNum">    2484</span>                 :<span class="tlaGNC">           1 :       PlainMessageBox::warning(</span></span>
+<span id="L2485"><span class="lineNum">    2485</span>                 :<span class="tlaGNC">           1 :           this, tr(&quot;Export public key&quot;),</span></span>
+<span id="L2486"><span class="lineNum">    2486</span>                 :<span class="tlaGNC">           1 :           tr(&quot;Your key cannot be exported on its own:\n\n%1&quot;)</span></span>
+<span id="L2487"><span class="lineNum">    2487</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :               .arg(Pass::describeKeyLinesHeldTwice(held)));</span></span>
+<span id="L2488"><span class="lineNum">    2488</span>                 :             :       return;</span>
+<span id="L2489"><span class="lineNum">    2489</span>                 :             :     }</span>
 <span id="L2490"><span class="lineNum">    2490</span>                 :             :   }</span>
-<span id="L2491"><span class="lineNum">    2491</span>                 :<span class="tlaGNC">           1 :   UsersDialog d(QtPassSettings::getPass(), QtPassSettings::load(), dir, this);</span></span>
-<span id="L2492"><span class="lineNum">    2492</span>                 :<span class="tlaGNC">           1 :   d.exec();</span></span>
-<span id="L2493"><span class="lineNum">    2493</span>                 :<span class="tlaGNC">           1 : }</span></span>
-<span id="L2494"><span class="lineNum">    2494</span>                 :             : </span>
-<span id="L2495"><span class="lineNum">    2495</span>                 :             : // A tree-picked folder that is, or lies behind, a symlink or junction is not</span>
-<span id="L2496"><span class="lineNum">    2496</span>                 :             : // a folder of the store. The store root itself may be a link (a synced</span>
-<span id="L2497"><span class="lineNum">    2497</span>                 :             : // folder); that is configuration, not a tree pick.</span>
-<span id="L2498"><span class="lineNum">    2498</span>                 :<span class="tlaGNC">          23 : auto MainWindow::refuseLinkedFolder(const QString &amp;dir) -&gt; bool {</span></span>
-<span id="L2499"><span class="lineNum">    2499</span>      [<span class="tlaGBC" title="Branch 0 was taken 23 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 19 times"> + </span>]:<span class="tlaGNC">          23 :   if (!Util::isUnderLink(dir, QtPassSettings::load().passStore)) {</span></span>
-<span id="L2500"><span class="lineNum">    2500</span>                 :             :     return false;</span>
-<span id="L2501"><span class="lineNum">    2501</span>                 :             :   }</span>
-<span id="L2502"><span class="lineNum">    2502</span>                 :<span class="tlaGNC">           4 :   PlainMessageBox::critical(</span></span>
-<span id="L2503"><span class="lineNum">    2503</span>                 :<span class="tlaGNC">           4 :       this, tr(&quot;Not a folder of the store&quot;),</span></span>
-<span id="L2504"><span class="lineNum">    2504</span>                 :<span class="tlaGNC">           4 :       tr(&quot;%1 is, or lies behind, a symbolic link or junction. What that &quot;</span></span>
-<span id="L2505"><span class="lineNum">    2505</span>                 :             :          &quot;points to is not part of the password store and is left alone.&quot;)</span>
-<span id="L2506"><span class="lineNum">    2506</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">           8 :           .arg(QDir::toNativeSeparators(QDir::cleanPath(dir))));</span></span>
-<span id="L2507"><span class="lineNum">    2507</span>                 :<span class="tlaGNC">           4 :   return true;</span></span>
-<span id="L2508"><span class="lineNum">    2508</span>                 :             : }</span>
-<span id="L2509"><span class="lineNum">    2509</span>                 :             : </span>
-<span id="L2510"><span class="lineNum">    2510</span>                 :<span class="tlaGNC">           1 : void MainWindow::showShareHelp() {</span></span>
-<span id="L2511"><span class="lineNum">    2511</span>                 :<span class="tlaGNC">           2 :   QMessageBox::information(</span></span>
-<span id="L2512"><span class="lineNum">    2512</span>                 :<span class="tlaGNC">           1 :       this, tr(&quot;Sharing passwords with GPG&quot;),</span></span>
-<span id="L2513"><span class="lineNum">    2513</span>                 :<span class="tlaGNC">           1 :       tr(&quot;&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&quot;</span></span>
-<span id="L2514"><span class="lineNum">    2514</span>                 :             :          &quot;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&quot;</span>
-<span id="L2515"><span class="lineNum">    2515</span>                 :             :          &quot;&lt;ol&gt;&quot;</span>
-<span id="L2516"><span class="lineNum">    2516</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&quot;</span>
-<span id="L2517"><span class="lineNum">    2517</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Import teammates' public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&quot;</span>
-<span id="L2518"><span class="lineNum">    2518</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt &quot;</span>
-<span id="L2519"><span class="lineNum">    2519</span>                 :             :          &quot;them&lt;/li&gt;&quot;</span>
-<span id="L2520"><span class="lineNum">    2520</span>                 :             :          &quot;&lt;/ol&gt;&quot;</span>
-<span id="L2521"><span class="lineNum">    2521</span>                 :             :          &quot;&lt;p&gt;Only people who have a matching secret key can decrypt the &quot;</span>
-<span id="L2522"><span class="lineNum">    2522</span>                 :             :          &quot;passwords.&lt;/p&gt;&quot;</span>
-<span id="L2523"><span class="lineNum">    2523</span>                 :             :          &quot;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&quot;</span>
-<span id="L2524"><span class="lineNum">    2524</span>                 :             :          &quot;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;&quot;));</span>
-<span id="L2525"><span class="lineNum">    2525</span>                 :<span class="tlaGNC">           1 : }</span></span>
-<span id="L2526"><span class="lineNum">    2526</span>                 :             : </span>
-<span id="L2527"><span class="lineNum">    2527</span>                 :<span class="tlaGNC">         484 : void MainWindow::updateGitButtonVisibility(bool uiEnabled) {</span></span>
-<span id="L2528"><span class="lineNum">    2528</span>                 :<span class="tlaGNC">         484 :   const AppSettings s = QtPassSettings::loadEffective();</span></span>
-<span id="L2529"><span class="lineNum">    2529</span>                 :             :   // Without Git there is nothing to push or pull, ever: the buttons go, not</span>
-<span id="L2530"><span class="lineNum">    2530</span>                 :             :   // grey out. While an operation runs they stay and are disabled.</span>
-<span id="L2531"><span class="lineNum">    2531</span>                 :             :   const bool usable =</span>
-<span id="L2532"><span class="lineNum">    2532</span>   [<span class="tlaGBC" title="Branch 0 was taken 106 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 378 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 106 times"> + </span> :<span class="tlaGNC">         484 :       s.useGit &amp;&amp; !(s.gitExecutable.isEmpty() &amp;&amp; s.passExecutable.isEmpty());</span></span>
+<span id="L2491"><span class="lineNum">    2491</span>                 :<span class="tlaGNC">           2 :   QString stdOut;</span></span>
+<span id="L2492"><span class="lineNum">    2492</span>                 :<span class="tlaGNC">           2 :   QString stdErr;</span></span>
+<span id="L2493"><span class="lineNum">    2493</span>                 :             :   // In the store's environment, the keyring the check above read.</span>
+<span id="L2494"><span class="lineNum">    2494</span>                 :<span class="tlaGNC">           2 :   Pass *pass = QtPassSettings::getPass();</span></span>
+<span id="L2495"><span class="lineNum">    2495</span>                 :             :   int exitCode =</span>
+<span id="L2496"><span class="lineNum">    2496</span>                 :             :       pass != nullptr</span>
+<span id="L2497"><span class="lineNum">    2497</span>      [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span>]:<span class="tlaGNC">           2 :           ? pass-&gt;exportPublicKeys(gpgExe, keys, &amp;stdOut, &amp;stdErr)</span></span>
+<span id="L2498"><span class="lineNum">    2498</span>                 :<span class="tlaUNC">           0 :           : Executor::executeBlocking(gpgExe,</span></span>
+<span id="L2499"><span class="lineNum">    2499</span>                 :<span class="tlaUNC">           0 :                                       QStringList{QStringLiteral(&quot;--armor&quot;),</span></span>
+<span id="L2500"><span class="lineNum">    2500</span>                 :<span class="tlaGNC">           2 :                                                   QStringLiteral(&quot;--export&quot;)} +</span></span>
+<span id="L2501"><span class="lineNum">    2501</span>                 :<span class="tlaUNC">           0 :                                           keys,</span></span>
+<span id="L2502"><span class="lineNum">    2502</span>                 :             :                                       &amp;stdOut, &amp;stdErr);</span>
+<span id="L2503"><span class="lineNum">    2503</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           2 :   if (exitCode != 0 || stdOut.isEmpty()) {</span></span>
+<span id="L2504"><span class="lineNum">    2504</span>                 :<span class="tlaGNC">           2 :     PlainMessageBox::warning(this, tr(&quot;Export public key&quot;),</span></span>
+<span id="L2505"><span class="lineNum">    2505</span>                 :<span class="tlaGNC">           1 :                              tr(&quot;Could not export public key for %1.\n\n%2&quot;)</span></span>
+<span id="L2506"><span class="lineNum">    2506</span>                 :<span class="tlaGNC">           2 :                                  .arg(identity, stdErr.isEmpty()</span></span>
+<span id="L2507"><span class="lineNum">    2507</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :                                                     ? tr(&quot;No output from gpg.&quot;)</span></span>
+<span id="L2508"><span class="lineNum">    2508</span>                 :             :                                                     : stdErr));</span>
+<span id="L2509"><span class="lineNum">    2509</span>                 :             :     return;</span>
+<span id="L2510"><span class="lineNum">    2510</span>                 :             :   }</span>
+<span id="L2511"><span class="lineNum">    2511</span>                 :<span class="tlaGNC">           1 :   ExportPublicKeyDialog dialog(identity, stdOut, this);</span></span>
+<span id="L2512"><span class="lineNum">    2512</span>                 :<span class="tlaGNC">           1 :   dialog.exec();</span></span>
+<span id="L2513"><span class="lineNum">    2513</span>                 :<span class="tlaGNC">           5 : }</span></span>
+<span id="L2514"><span class="lineNum">    2514</span>                 :             : </span>
+<span id="L2515"><span class="lineNum">    2515</span>                 :             : // UsersDialog only ticks keys already in the keyring; importing a foreign</span>
+<span id="L2516"><span class="lineNum">    2516</span>                 :             : // key still has to happen via gpg (or QtPass settings) first.</span>
+<span id="L2517"><span class="lineNum">    2517</span>                 :<span class="tlaGNC">           2 : void MainWindow::addRecipient(const QString &amp;dir) {</span></span>
+<span id="L2518"><span class="lineNum">    2518</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :   if (refuseLinkedFolder(dir)) {</span></span>
+<span id="L2519"><span class="lineNum">    2519</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
+<span id="L2520"><span class="lineNum">    2520</span>                 :             :   }</span>
+<span id="L2521"><span class="lineNum">    2521</span>                 :<span class="tlaGNC">           1 :   UsersDialog d(QtPassSettings::getPass(), QtPassSettings::load(), dir, this);</span></span>
+<span id="L2522"><span class="lineNum">    2522</span>                 :<span class="tlaGNC">           1 :   d.exec();</span></span>
+<span id="L2523"><span class="lineNum">    2523</span>                 :<span class="tlaGNC">           1 : }</span></span>
+<span id="L2524"><span class="lineNum">    2524</span>                 :             : </span>
+<span id="L2525"><span class="lineNum">    2525</span>                 :             : // A tree-picked folder that is, or lies behind, a symlink or junction is not</span>
+<span id="L2526"><span class="lineNum">    2526</span>                 :             : // a folder of the store. The store root itself may be a link (a synced</span>
+<span id="L2527"><span class="lineNum">    2527</span>                 :             : // folder); that is configuration, not a tree pick.</span>
+<span id="L2528"><span class="lineNum">    2528</span>                 :<span class="tlaGNC">          23 : auto MainWindow::refuseLinkedFolder(const QString &amp;dir) -&gt; bool {</span></span>
+<span id="L2529"><span class="lineNum">    2529</span>      [<span class="tlaGBC" title="Branch 0 was taken 23 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 19 times"> + </span>]:<span class="tlaGNC">          23 :   if (!Util::isUnderLink(dir, QtPassSettings::load().passStore)) {</span></span>
+<span id="L2530"><span class="lineNum">    2530</span>                 :             :     return false;</span>
+<span id="L2531"><span class="lineNum">    2531</span>                 :             :   }</span>
+<span id="L2532"><span class="lineNum">    2532</span>                 :<span class="tlaGNC">           4 :   PlainMessageBox::critical(</span></span>
+<span id="L2533"><span class="lineNum">    2533</span>                 :<span class="tlaGNC">           4 :       this, tr(&quot;Not a folder of the store&quot;),</span></span>
+<span id="L2534"><span class="lineNum">    2534</span>                 :<span class="tlaGNC">           4 :       tr(&quot;%1 is, or lies behind, a symbolic link or junction. What that &quot;</span></span>
+<span id="L2535"><span class="lineNum">    2535</span>                 :             :          &quot;points to is not part of the password store and is left alone.&quot;)</span>
+<span id="L2536"><span class="lineNum">    2536</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">           8 :           .arg(QDir::toNativeSeparators(QDir::cleanPath(dir))));</span></span>
+<span id="L2537"><span class="lineNum">    2537</span>                 :<span class="tlaGNC">           4 :   return true;</span></span>
+<span id="L2538"><span class="lineNum">    2538</span>                 :             : }</span>
+<span id="L2539"><span class="lineNum">    2539</span>                 :             : </span>
+<span id="L2540"><span class="lineNum">    2540</span>                 :<span class="tlaGNC">           1 : void MainWindow::showShareHelp() {</span></span>
+<span id="L2541"><span class="lineNum">    2541</span>                 :<span class="tlaGNC">           2 :   QMessageBox::information(</span></span>
+<span id="L2542"><span class="lineNum">    2542</span>                 :<span class="tlaGNC">           1 :       this, tr(&quot;Sharing passwords with GPG&quot;),</span></span>
+<span id="L2543"><span class="lineNum">    2543</span>                 :<span class="tlaGNC">           1 :       tr(&quot;&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&quot;</span></span>
+<span id="L2544"><span class="lineNum">    2544</span>                 :             :          &quot;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&quot;</span>
+<span id="L2545"><span class="lineNum">    2545</span>                 :             :          &quot;&lt;ol&gt;&quot;</span>
+<span id="L2546"><span class="lineNum">    2546</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&quot;</span>
+<span id="L2547"><span class="lineNum">    2547</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Import teammates' public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&quot;</span>
+<span id="L2548"><span class="lineNum">    2548</span>                 :             :          &quot;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt &quot;</span>
+<span id="L2549"><span class="lineNum">    2549</span>                 :             :          &quot;them&lt;/li&gt;&quot;</span>
+<span id="L2550"><span class="lineNum">    2550</span>                 :             :          &quot;&lt;/ol&gt;&quot;</span>
+<span id="L2551"><span class="lineNum">    2551</span>                 :             :          &quot;&lt;p&gt;Only people who have a matching secret key can decrypt the &quot;</span>
+<span id="L2552"><span class="lineNum">    2552</span>                 :             :          &quot;passwords.&lt;/p&gt;&quot;</span>
+<span id="L2553"><span class="lineNum">    2553</span>                 :             :          &quot;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&quot;</span>
+<span id="L2554"><span class="lineNum">    2554</span>                 :             :          &quot;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;&quot;));</span>
+<span id="L2555"><span class="lineNum">    2555</span>                 :<span class="tlaGNC">           1 : }</span></span>
+<span id="L2556"><span class="lineNum">    2556</span>                 :             : </span>
+<span id="L2557"><span class="lineNum">    2557</span>                 :<span class="tlaGNC">         484 : void MainWindow::updateGitButtonVisibility(bool uiEnabled) {</span></span>
+<span id="L2558"><span class="lineNum">    2558</span>                 :<span class="tlaGNC">         484 :   const AppSettings s = QtPassSettings::loadEffective();</span></span>
+<span id="L2559"><span class="lineNum">    2559</span>                 :             :   // Without Git there is nothing to push or pull, ever: the buttons go, not</span>
+<span id="L2560"><span class="lineNum">    2560</span>                 :             :   // grey out. While an operation runs they stay and are disabled.</span>
+<span id="L2561"><span class="lineNum">    2561</span>                 :             :   const bool usable =</span>
+<span id="L2562"><span class="lineNum">    2562</span>   [<span class="tlaGBC" title="Branch 0 was taken 106 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 378 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 106 times"> + </span> :<span class="tlaGNC">         484 :       s.useGit &amp;&amp; !(s.gitExecutable.isEmpty() &amp;&amp; s.passExecutable.isEmpty());</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L2533"><span class="lineNum">    2533</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionPush-&gt;setVisible(usable);</span></span>
-<span id="L2534"><span class="lineNum">    2534</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionUpdate-&gt;setVisible(usable);</span></span>
-<span id="L2535"><span class="lineNum">    2535</span>                 :             :   // The separator in front of them would otherwise sit next to the next one.</span>
-<span id="L2536"><span class="lineNum">    2536</span>                 :<span class="tlaGNC">         484 :   const QList&lt;QAction *&gt; actions = ui-&gt;toolBar-&gt;actions();</span></span>
-<span id="L2537"><span class="lineNum">    2537</span>                 :<span class="tlaGNC">         484 :   const qsizetype at = actions.indexOf(ui-&gt;actionPush);</span></span>
-<span id="L2538"><span class="lineNum">    2538</span>   [<span class="tlaGBC" title="Branch 0 was taken 484 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 484 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 484 times"> + </span> :<span class="tlaGNC">         484 :   if (at &gt; 0 &amp;&amp; actions.at(at - 1)-&gt;isSeparator()) {</span></span>
+<span id="L2563"><span class="lineNum">    2563</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionPush-&gt;setVisible(usable);</span></span>
+<span id="L2564"><span class="lineNum">    2564</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionUpdate-&gt;setVisible(usable);</span></span>
+<span id="L2565"><span class="lineNum">    2565</span>                 :             :   // The separator in front of them would otherwise sit next to the next one.</span>
+<span id="L2566"><span class="lineNum">    2566</span>                 :<span class="tlaGNC">         484 :   const QList&lt;QAction *&gt; actions = ui-&gt;toolBar-&gt;actions();</span></span>
+<span id="L2567"><span class="lineNum">    2567</span>                 :<span class="tlaGNC">         484 :   const qsizetype at = actions.indexOf(ui-&gt;actionPush);</span></span>
+<span id="L2568"><span class="lineNum">    2568</span>   [<span class="tlaGBC" title="Branch 0 was taken 484 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 484 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 484 times"> + </span> :<span class="tlaGNC">         484 :   if (at &gt; 0 &amp;&amp; actions.at(at - 1)-&gt;isSeparator()) {</span></span>
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span>]
-<span id="L2539"><span class="lineNum">    2539</span>                 :<span class="tlaGNC">         484 :     actions.at(at - 1)-&gt;setVisible(usable);</span></span>
-<span id="L2540"><span class="lineNum">    2540</span>                 :             :   }</span>
-<span id="L2541"><span class="lineNum">    2541</span>                 :<span class="tlaGNC">         484 :   enableGitButtons(usable &amp;&amp; uiEnabled);</span></span>
-<span id="L2542"><span class="lineNum">    2542</span>                 :<span class="tlaGNC">         484 : }</span></span>
-<span id="L2543"><span class="lineNum">    2543</span>                 :             : </span>
-<span id="L2544"><span class="lineNum">    2544</span>                 :<span class="tlaGNC">         494 : void MainWindow::updateOtpButtonVisibility(bool uiEnabled) {</span></span>
-<span id="L2545"><span class="lineNum">    2545</span>                 :             :   // No platform gating: codes are generated in-process. Visible but disabled</span>
-<span id="L2546"><span class="lineNum">    2546</span>                 :             :   // when OTP is off: the panel never shows an OTP field (a secret), so hiding</span>
-<span id="L2547"><span class="lineNum">    2547</span>                 :             :   // this too would leave no trace of the feature. Honour uiEnabled, or the</span>
-<span id="L2548"><span class="lineNum">    2548</span>                 :             :   // user can stack Show calls while a decrypt is in flight.</span>
-<span id="L2549"><span class="lineNum">    2549</span>                 :<span class="tlaGNC">         494 :   ui-&gt;actionOtp-&gt;setVisible(true);</span></span>
-<span id="L2550"><span class="lineNum">    2550</span>         [<span class="tlaGBC" title="Branch 0 was taken 108 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 386 times"> + </span>]:<span class="tlaGNC">         602 :   ui-&gt;actionOtp-&gt;setEnabled(QtPassSettings::isUseOtp() &amp;&amp; uiEnabled);</span></span>
-<span id="L2551"><span class="lineNum">    2551</span>                 :<span class="tlaGNC">         494 : }</span></span>
-<span id="L2552"><span class="lineNum">    2552</span>                 :             : </span>
-<span id="L2553"><span class="lineNum">    2553</span>                 :<span class="tlaGNC">         213 : void MainWindow::updateGrepButtonVisibility() {</span></span>
-<span id="L2554"><span class="lineNum">    2554</span>                 :<span class="tlaGNC">         213 :   const bool enabled = QtPassSettings::isUseGrepSearch();</span></span>
-<span id="L2555"><span class="lineNum">    2555</span>                 :<span class="tlaGNC">         213 :   ui-&gt;grepButton-&gt;setVisible(enabled);</span></span>
-<span id="L2556"><span class="lineNum">    2556</span>                 :<span class="tlaGNC">         213 :   ui-&gt;grepCaseButton-&gt;setVisible(enabled);</span></span>
-<span id="L2557"><span class="lineNum">    2557</span>   [<span class="tlaGBC" title="Branch 0 was taken 166 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 165 times"> + </span>]:<span class="tlaGNC">         213 :   if (!enabled &amp;&amp; m_grep.inGrepMode()) {</span></span>
-<span id="L2558"><span class="lineNum">    2558</span>                 :<span class="tlaGNC">           1 :     ui-&gt;grepButton-&gt;setChecked(false);</span></span>
-<span id="L2559"><span class="lineNum">    2559</span>                 :             :   }</span>
-<span id="L2560"><span class="lineNum">    2560</span>                 :<span class="tlaGNC">         213 : }</span></span>
-<span id="L2561"><span class="lineNum">    2561</span>                 :             : </span>
-<span id="L2562"><span class="lineNum">    2562</span>                 :<span class="tlaGNC">         484 : void MainWindow::enableGitButtons(const bool &amp;state) {</span></span>
-<span id="L2563"><span class="lineNum">    2563</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionPush-&gt;setEnabled(state);</span></span>
-<span id="L2564"><span class="lineNum">    2564</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionUpdate-&gt;setEnabled(state);</span></span>
-<span id="L2565"><span class="lineNum">    2565</span>                 :<span class="tlaGNC">         484 : }</span></span>
-<span id="L2566"><span class="lineNum">    2566</span>                 :             : </span>
-<span id="L2567"><span class="lineNum">    2567</span>                 :<span class="tlaGNC">           4 : void MainWindow::critical(const QString &amp;title, const QString &amp;msg) {</span></span>
-<span id="L2568"><span class="lineNum">    2568</span>                 :             :   // Pass's messages quote store paths; see PlainMessageBox.</span>
-<span id="L2569"><span class="lineNum">    2569</span>                 :<span class="tlaGNC">           4 :   PlainMessageBox::critical(this, title, msg);</span></span>
-<span id="L2570"><span class="lineNum">    2570</span>                 :<span class="tlaGNC">           4 : }</span></span>
-<span id="L2571"><span class="lineNum">    2571</span>                 :             : </span>
-<span id="L2572"><span class="lineNum">    2572</span>                 :<span class="tlaGNC">           7 : void MainWindow::onProcessOutput(const QString &amp;output, bool isError,</span></span>
-<span id="L2573"><span class="lineNum">    2573</span>                 :             :                                  Enums::PROCESS pid) {</span>
-<span id="L2574"><span class="lineNum">    2574</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           7 :   if (!QtPassSettings::isShowProcessOutput()) {</span></span>
-<span id="L2575"><span class="lineNum">    2575</span>                 :             :     return;</span>
-<span id="L2576"><span class="lineNum">    2576</span>                 :             :   }</span>
-<span id="L2577"><span class="lineNum">    2577</span>                 :<span class="tlaGNC">           6 :   m_processOutput-&gt;append(output, isError,</span></span>
-<span id="L2578"><span class="lineNum">    2578</span>                 :<span class="tlaGNC">          12 :                           ProcessOutputPanel::processName(pid));</span></span>
-<span id="L2579"><span class="lineNum">    2579</span>                 :             : }</span>
-<span id="L2580"><span class="lineNum">    2580</span>                 :             : </span>
-<span id="L2581"><span class="lineNum">    2581</span>                 :<span class="tlaGNC">           5 : void MainWindow::updateProcessOutputVisibility() {</span></span>
-<span id="L2582"><span class="lineNum">    2582</span>                 :             :   // The action's toggled handler shows or hides the dock.</span>
-<span id="L2583"><span class="lineNum">    2583</span>                 :<span class="tlaGNC">           5 :   ui-&gt;actionShowProcessOutput-&gt;setChecked(</span></span>
-<span id="L2584"><span class="lineNum">    2584</span>                 :<span class="tlaGNC">           5 :       QtPassSettings::isShowProcessOutput());</span></span>
-<span id="L2585"><span class="lineNum">    2585</span>                 :<span class="tlaGNC">           5 :   m_processOutput-&gt;setVisible(QtPassSettings::isShowProcessOutput());</span></span>
-<span id="L2586"><span class="lineNum">    2586</span>                 :<span class="tlaGNC">           5 : }</span></span>
+<span id="L2569"><span class="lineNum">    2569</span>                 :<span class="tlaGNC">         484 :     actions.at(at - 1)-&gt;setVisible(usable);</span></span>
+<span id="L2570"><span class="lineNum">    2570</span>                 :             :   }</span>
+<span id="L2571"><span class="lineNum">    2571</span>                 :<span class="tlaGNC">         484 :   enableGitButtons(usable &amp;&amp; uiEnabled);</span></span>
+<span id="L2572"><span class="lineNum">    2572</span>                 :<span class="tlaGNC">         484 : }</span></span>
+<span id="L2573"><span class="lineNum">    2573</span>                 :             : </span>
+<span id="L2574"><span class="lineNum">    2574</span>                 :<span class="tlaGNC">         494 : void MainWindow::updateOtpButtonVisibility(bool uiEnabled) {</span></span>
+<span id="L2575"><span class="lineNum">    2575</span>                 :             :   // No platform gating: codes are generated in-process. Visible but disabled</span>
+<span id="L2576"><span class="lineNum">    2576</span>                 :             :   // when OTP is off: the panel never shows an OTP field (a secret), so hiding</span>
+<span id="L2577"><span class="lineNum">    2577</span>                 :             :   // this too would leave no trace of the feature. Honour uiEnabled, or the</span>
+<span id="L2578"><span class="lineNum">    2578</span>                 :             :   // user can stack Show calls while a decrypt is in flight.</span>
+<span id="L2579"><span class="lineNum">    2579</span>                 :<span class="tlaGNC">         494 :   ui-&gt;actionOtp-&gt;setVisible(true);</span></span>
+<span id="L2580"><span class="lineNum">    2580</span>         [<span class="tlaGBC" title="Branch 0 was taken 108 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 386 times"> + </span>]:<span class="tlaGNC">         602 :   ui-&gt;actionOtp-&gt;setEnabled(QtPassSettings::isUseOtp() &amp;&amp; uiEnabled);</span></span>
+<span id="L2581"><span class="lineNum">    2581</span>                 :<span class="tlaGNC">         494 : }</span></span>
+<span id="L2582"><span class="lineNum">    2582</span>                 :             : </span>
+<span id="L2583"><span class="lineNum">    2583</span>                 :<span class="tlaGNC">         213 : void MainWindow::updateGrepButtonVisibility() {</span></span>
+<span id="L2584"><span class="lineNum">    2584</span>                 :<span class="tlaGNC">         213 :   const bool enabled = QtPassSettings::isUseGrepSearch();</span></span>
+<span id="L2585"><span class="lineNum">    2585</span>                 :<span class="tlaGNC">         213 :   ui-&gt;grepButton-&gt;setVisible(enabled);</span></span>
+<span id="L2586"><span class="lineNum">    2586</span>                 :<span class="tlaGNC">         213 :   ui-&gt;grepCaseButton-&gt;setVisible(enabled);</span></span>
+<span id="L2587"><span class="lineNum">    2587</span>   [<span class="tlaGBC" title="Branch 0 was taken 166 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 165 times"> + </span>]:<span class="tlaGNC">         213 :   if (!enabled &amp;&amp; m_grep.inGrepMode()) {</span></span>
+<span id="L2588"><span class="lineNum">    2588</span>                 :<span class="tlaGNC">           1 :     ui-&gt;grepButton-&gt;setChecked(false);</span></span>
+<span id="L2589"><span class="lineNum">    2589</span>                 :             :   }</span>
+<span id="L2590"><span class="lineNum">    2590</span>                 :<span class="tlaGNC">         213 : }</span></span>
+<span id="L2591"><span class="lineNum">    2591</span>                 :             : </span>
+<span id="L2592"><span class="lineNum">    2592</span>                 :<span class="tlaGNC">         484 : void MainWindow::enableGitButtons(const bool &amp;state) {</span></span>
+<span id="L2593"><span class="lineNum">    2593</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionPush-&gt;setEnabled(state);</span></span>
+<span id="L2594"><span class="lineNum">    2594</span>                 :<span class="tlaGNC">         484 :   ui-&gt;actionUpdate-&gt;setEnabled(state);</span></span>
+<span id="L2595"><span class="lineNum">    2595</span>                 :<span class="tlaGNC">         484 : }</span></span>
+<span id="L2596"><span class="lineNum">    2596</span>                 :             : </span>
+<span id="L2597"><span class="lineNum">    2597</span>                 :<span class="tlaGNC">           4 : void MainWindow::critical(const QString &amp;title, const QString &amp;msg) {</span></span>
+<span id="L2598"><span class="lineNum">    2598</span>                 :             :   // Pass's messages quote store paths; see PlainMessageBox.</span>
+<span id="L2599"><span class="lineNum">    2599</span>                 :<span class="tlaGNC">           4 :   PlainMessageBox::critical(this, title, msg);</span></span>
+<span id="L2600"><span class="lineNum">    2600</span>                 :<span class="tlaGNC">           4 : }</span></span>
+<span id="L2601"><span class="lineNum">    2601</span>                 :             : </span>
+<span id="L2602"><span class="lineNum">    2602</span>                 :<span class="tlaGNC">           7 : void MainWindow::onProcessOutput(const QString &amp;output, bool isError,</span></span>
+<span id="L2603"><span class="lineNum">    2603</span>                 :             :                                  Enums::PROCESS pid) {</span>
+<span id="L2604"><span class="lineNum">    2604</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           7 :   if (!QtPassSettings::isShowProcessOutput()) {</span></span>
+<span id="L2605"><span class="lineNum">    2605</span>                 :             :     return;</span>
+<span id="L2606"><span class="lineNum">    2606</span>                 :             :   }</span>
+<span id="L2607"><span class="lineNum">    2607</span>                 :<span class="tlaGNC">           6 :   m_processOutput-&gt;append(output, isError,</span></span>
+<span id="L2608"><span class="lineNum">    2608</span>                 :<span class="tlaGNC">          12 :                           ProcessOutputPanel::processName(pid));</span></span>
+<span id="L2609"><span class="lineNum">    2609</span>                 :             : }</span>
+<span id="L2610"><span class="lineNum">    2610</span>                 :             : </span>
+<span id="L2611"><span class="lineNum">    2611</span>                 :<span class="tlaGNC">           5 : void MainWindow::updateProcessOutputVisibility() {</span></span>
+<span id="L2612"><span class="lineNum">    2612</span>                 :             :   // The action's toggled handler shows or hides the dock.</span>
+<span id="L2613"><span class="lineNum">    2613</span>                 :<span class="tlaGNC">           5 :   ui-&gt;actionShowProcessOutput-&gt;setChecked(</span></span>
+<span id="L2614"><span class="lineNum">    2614</span>                 :<span class="tlaGNC">           5 :       QtPassSettings::isShowProcessOutput());</span></span>
+<span id="L2615"><span class="lineNum">    2615</span>                 :<span class="tlaGNC">           5 :   m_processOutput-&gt;setVisible(QtPassSettings::isShowProcessOutput());</span></span>
+<span id="L2616"><span class="lineNum">    2616</span>                 :<span class="tlaGNC">           5 : }</span></span>
         </pre>
               </td>
             </tr>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 18:14:20</td>
+            <td class="headerValue">2026-12-05 19:00:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">97.4&nbsp;%</td>
@@ -110,8 +110,8 @@
 <span id="L28"><span class="lineNum">      28</span>                 :             : QtPassSettings *QtPassSettings::m_instance = nullptr;</span>
 <span id="L29"><span class="lineNum">      29</span>                 :             : // Portable mode: a qtpass.ini next to the executable wins over the platform</span>
 <span id="L30"><span class="lineNum">      30</span>                 :             : // settings store.</span>
-<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">       16567 : auto QtPassSettings::getInstance() -&gt; QtPassSettings * {</span></span>
-<span id="L32"><span class="lineNum">      32</span>         [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 16552 times"> + </span>]:<span class="tlaGNC">       16567 :   if (!QtPassSettings::initialized) {</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">       16576 : auto QtPassSettings::getInstance() -&gt; QtPassSettings * {</span></span>
+<span id="L32"><span class="lineNum">      32</span>         [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 16561 times"> + </span>]:<span class="tlaGNC">       16576 :   if (!QtPassSettings::initialized) {</span></span>
 <span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">          15 :     QString portable_ini = QCoreApplication::applicationDirPath() +</span></span>
 <span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">          15 :                            QDir::separator() + &quot;qtpass.ini&quot;;</span></span>
 <span id="L35"><span class="lineNum">      35</span>   [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 15 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 15 times"> + </span>]:<span class="tlaGNC">          15 :     if (QFile(portable_ini).exists()) {</span></span>
@@ -123,7 +123,7 @@
 <span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          15 :     initialized = true;</span></span>
 <span id="L42"><span class="lineNum">      42</span>                 :             :   }</span>
 <span id="L43"><span class="lineNum">      43</span>                 :             : </span>
-<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">       16567 :   return m_instance;</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">       16576 :   return m_instance;</span></span>
 <span id="L45"><span class="lineNum">      45</span>                 :             : }</span>
 <span id="L46"><span class="lineNum">      46</span>                 :             : </span>
 <span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">        3895 : auto QtPassSettings::load() -&gt; AppSettings {</span></span>
@@ -368,28 +368,28 @@
 <span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">         502 :       .toInt();</span></span>
 <span id="L282"><span class="lineNum">     282</span>                 :             : }</span>
 <span id="L283"><span class="lineNum">     283</span>                 :             : // Creates the directory if missing; the result always ends in a separator.</span>
-<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         501 : auto QtPassSettings::getPassStore(const QString &amp;defaultValue) -&gt; QString {</span></span>
-<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">         501 :   QString returnValue = getInstance()</span></span>
-<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">        1002 :                             -&gt;value(SettingsConstants::passStore, defaultValue)</span></span>
-<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">         501 :                             .toString();</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         510 : auto QtPassSettings::getPassStore(const QString &amp;defaultValue) -&gt; QString {</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">         510 :   QString returnValue = getInstance()</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">        1020 :                             -&gt;value(SettingsConstants::passStore, defaultValue)</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">         510 :                             .toString();</span></span>
 <span id="L288"><span class="lineNum">     288</span>                 :             : </span>
-<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">        1002 :   returnValue = QDir(returnValue).absolutePath();</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">        1020 :   returnValue = QDir(returnValue).absolutePath();</span></span>
 <span id="L290"><span class="lineNum">     290</span>                 :             : </span>
 <span id="L291"><span class="lineNum">     291</span>                 :             :   // ensure directory exists if never used pass or misconfigured.</span>
 <span id="L292"><span class="lineNum">     292</span>                 :             :   // otherwise process-&gt;setWorkingDirectory(passStore); will fail on execution.</span>
-<span id="L293"><span class="lineNum">     293</span>   [<span class="tlaGBC" title="Branch 0 was taken 501 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 501 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 498 times"> + </span>]:<span class="tlaGNC">         501 :   if (!QDir(returnValue).exists()) {</span></span>
+<span id="L293"><span class="lineNum">     293</span>   [<span class="tlaGBC" title="Branch 0 was taken 510 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 510 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 507 times"> + </span>]:<span class="tlaGNC">         510 :   if (!QDir(returnValue).exists()) {</span></span>
 <span id="L294"><span class="lineNum">     294</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :     if (!Util::mkpathForStore(returnValue)) {</span></span>
 <span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaUNC">           0 :       qWarning() &lt;&lt; &quot;Failed to create password store directory:&quot; &lt;&lt; returnValue;</span></span>
 <span id="L296"><span class="lineNum">     296</span>                 :             :     }</span>
 <span id="L297"><span class="lineNum">     297</span>                 :             :   }</span>
 <span id="L298"><span class="lineNum">     298</span>                 :             : </span>
-<span id="L299"><span class="lineNum">     299</span>   [<span class="tlaGBC" title="Branch 0 was taken 501 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 501 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 501 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span> :<span class="tlaGNC">        1002 :   if (!returnValue.endsWith(&quot;/&quot;) &amp;&amp; !returnValue.endsWith(QDir::separator())) {</span></span>
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;6&quot; was taken 501 times"> + </span><span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 501 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 501 times"> + </span> 
+<span id="L299"><span class="lineNum">     299</span>   [<span class="tlaGBC" title="Branch 0 was taken 510 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 510 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 510 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span> :<span class="tlaGNC">        1020 :   if (!returnValue.endsWith(&quot;/&quot;) &amp;&amp; !returnValue.endsWith(QDir::separator())) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;6&quot; was taken 510 times"> + </span><span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 510 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 510 times"> + </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;11&quot; was not taken"> - </span>]
-<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">         501 :     returnValue += QDir::separator();</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">         510 :     returnValue += QDir::separator();</span></span>
 <span id="L301"><span class="lineNum">     301</span>                 :             :   }</span>
 <span id="L302"><span class="lineNum">     302</span>                 :             : </span>
-<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">         501 :   return returnValue;</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">         510 :   return returnValue;</span></span>
 <span id="L304"><span class="lineNum">     304</span>                 :             : }</span>
 <span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaGNC">         433 : void QtPassSettings::setPassStore(const QString &amp;passStore) {</span></span>
 <span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">         433 :   getInstance()-&gt;setValue(SettingsConstants::passStore, passStore);</span></span>
