@@ -184,7 +184,8 @@ void ImitatePass::GitPull() {
  * @brief ImitatePass::GitPull_b git pull wrapper
  */
 void ImitatePass::GitPull_b() {
-  Executor::executeBlocking(m_settings.gitExecutable, {"pull"});
+  Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
+                            {"pull"});
 }
 
 /**
@@ -501,8 +502,9 @@ auto ImitatePass::gitAddGpgId(const QString &gpgIdFile,
   auto run = [&](const QStringList &args) -> int {
     QString runOut;
     QString runErr;
-    const int rc = Executor::executeBlocking(
-        git, QStringList{"-C", store} + args, &runOut, &runErr);
+    const int rc = Executor::executeBlocking(exec.environment(), git,
+                                             QStringList{"-C", store} + args,
+                                             &runOut, &runErr);
     if (out != nullptr) {
       out->append(runOut);
     }
@@ -540,7 +542,7 @@ auto ImitatePass::gitAddGpgId(const QString &gpgIdFile,
  * untracked or the lookup failed.
  */
 auto ImitatePass::gitTracks(const QString &file) -> bool {
-  return Executor::executeBlocking(m_settings.gitExecutable,
+  return Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
                                    {"-C", pgit(m_settings.passStore),
                                     "ls-files", "--error-unmatch", "--",
                                     pgit(file)}) == 0;
@@ -995,11 +997,11 @@ auto ImitatePass::reencryptSingleFile(const QString &fileName,
     // -C the store so git runs there rather than in QtPass's launch directory
     // (executeBlocking sets no working directory).
     const QString store = pgit(m_settings.passStore);
-    Executor::executeBlocking(m_settings.gitExecutable,
+    Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
                               {"-C", store, "add", pgit(fileName)});
     QString path = QDir(m_settings.passStore).relativeFilePath(fileName);
     path.replace(Util::endsWithGpg(), "");
-    Executor::executeBlocking(m_settings.gitExecutable,
+    Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
                               {"-C", store, "commit", pgit(fileName), "-m",
                                "Re-encrypt for " + path + " using QtPass."});
   }
@@ -1027,7 +1029,8 @@ auto ImitatePass::createBackupCommit() -> bool {
   // check and the add are restricted to what git already knows about.
   QString statusOut;
   if (Executor::executeBlocking(
-          git, {"-C", store, "status", "--porcelain", "--untracked-files=no"},
+          exec.environment(), git,
+          {"-C", store, "status", "--porcelain", "--untracked-files=no"},
           &statusOut) != 0) {
     emit critical(
         tr("Backup commit failed"),
@@ -1035,9 +1038,11 @@ auto ImitatePass::createBackupCommit() -> bool {
     return false;
   }
   if (!statusOut.trimmed().isEmpty()) {
-    if (Executor::executeBlocking(git, {"-C", store, "add", "-u"}) != 0 ||
-        Executor::executeBlocking(git, {"-C", store, "commit", "-m",
-                                        "Backup before re-encryption"}) != 0) {
+    if (Executor::executeBlocking(exec.environment(), git,
+                                  {"-C", store, "add", "-u"}) != 0 ||
+        Executor::executeBlocking(exec.environment(), git,
+                                  {"-C", store, "commit", "-m",
+                                   "Backup before re-encryption"}) != 0) {
       emit critical(tr("Backup commit failed"),
                     tr("Re-encryption was aborted because a git backup could "
                        "not be created."));
@@ -1063,8 +1068,10 @@ auto ImitatePass::createBackupCommit() -> bool {
 auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
   // The path Insert() writes; anything that cannot be told is left to
   // Insert() to refuse or carry out.
+  // Joined as Insert() joins it: Qt takes a name that starts with ':' for a
+  // resource path and QDir::filePath() then leaves the store folder off.
   const QString path = QDir::cleanPath(
-      QDir(m_settings.passStore).filePath(file + QStringLiteral(".gpg")));
+      Util::joinPath(m_settings.passStore, file + QStringLiteral(".gpg")));
   const QFileInfo entry(path);
   if (!entry.isFile() || entry.isSymLink()) {
     return {};

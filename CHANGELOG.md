@@ -2,6 +2,20 @@
 
 ## [Unreleased] — 1.8.6
 
+### Security
+
+- The question before an edit is asked for an entry whose name starts with
+  `:` too. 1.8.5 made such a name a name in the store, but this one check
+  still built the path the old way, did not find the entry, and let the edit
+  go to a wider recipient list without asking (scan finding
+  ANT-2026-70DZK0Q9).
+- The Git runs QtPass waits for (the check whether Git knows a file, the
+  backup commit before re-encryption, the commit of a re-encrypted entry)
+  now carry `safe.bareRepository=explicit`, as the queued ones have since
+  1.8.5. They ran with QtPass's own environment, so the guard against a
+  repository pushed into the store did not reach them (scan finding
+  ANT-2026-HJOPH9D4).
+
 ### macOS
 
 - `scripts/release-mac.sh` can sign and notarize the `.dmg`. Set
