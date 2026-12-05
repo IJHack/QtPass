@@ -873,6 +873,27 @@ void RealPass::reportUnrecorded(const QStringList &paths) {
                     .arg(namedChanges(changes)));
 }
 
+void RealPass::reportUnrecordedRemoval(const QString &path) {
+  QStringList changes;
+  for (const QString &line : unrecorded({path}, false)) {
+    // A removal git still has to hear of (" D"), or one it staged and did
+    // not commit ("D "). What is left in a folder is not a removal.
+    const bool removal =
+        line.at(0) == QLatin1Char('D') || line.at(1) == QLatin1Char('D');
+    if (removal && isStoreFileName(QFileInfo(line.mid(3)).fileName())) {
+      changes << line;
+    }
+  }
+  if (changes.isEmpty()) {
+    return;
+  }
+  emit critical(tr("Deleted, not committed"),
+                tr("This is gone from the store, but Git did not record "
+                   "the removal, so it is not pushed, and a pull or a "
+                   "teammate's copy still has it:\n\n%1")
+                    .arg(namedChanges(changes)));
+}
+
 auto RealPass::refuseLinkInCopiedFolder(const QString &src) -> bool {
   QStringList folders{src};
   QString found;
@@ -1114,6 +1135,17 @@ void RealPass::onDequeuing(int id, bool completes) {
     exec.setEnvironment(environment);
     return;
   }
+  if (id == PASS_REMOVE) {
+    // As a scope above: a dropped removal's path must not pair with the
+    // next one's completion.
+    if (!m_removeQueue.isEmpty()) {
+      const QString removed = m_removeQueue.dequeue();
+      if (completes) {
+        m_removePending.enqueue(removed);
+      }
+    }
+    return;
+  }
   if (id != PASS_INSERT || m_insertQueue.isEmpty()) {
     return;
   }
@@ -1241,6 +1273,8 @@ void RealPass::Remove(QString file, bool isDir) {
     removeLinkedFolder(full);
     return;
   }
+  // An entry's file carries the suffix the tree leaves off.
+  m_removeQueue.enqueue(isDir ? full : full + QStringLiteral(".gpg"));
   executePass(PASS_REMOVE, {"rm", (isDir ? "-rf" : "-f"), "--", file});
 }
 
@@ -1264,6 +1298,12 @@ void RealPass::finished(int id, int exitCode, const QString &out,
   }
   if (pid == PASS_INSERT && exitCode == 0 && !m_insertDone.target.isEmpty()) {
     reportUnrecorded({m_insertDone.target});
+  }
+  if (pid == PASS_REMOVE && !m_removePending.isEmpty()) {
+    const QString removed = m_removePending.dequeue();
+    if (exitCode == 0) {
+      reportUnrecordedRemoval(removed);
+    }
   }
   Pass::finished(id, exitCode, out, err);
 }

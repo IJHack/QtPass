@@ -167,6 +167,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- The pass backend says so when a delete was not committed. `pass rm` exits
+  0 whatever its `git rm` and commit did, so an entry could be gone here
+  while a pull, or a teammate's copy, still had it, and nothing told you.
+  After a `pass rm`, QtPass now asks Git and names what it did not record
+  ("Deleted, not committed"), as it does after a save (scan finding
+  ANT-2026-V9DS85ER).
 - Pulling a commit that rewrites thousands of entries in one folder no
   longer freezes the window. The tree let Qt watch every folder it listed,
   and Qt finds each changed row by a linear search, so anyone who could push
@@ -1065,6 +1071,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- Generate reports a pwgen that runs and prints nothing. Only a pwgen that
+  did not start or exited with an error was reported; one that exited 0 with
+  no output left the field as it was, and OK then saved an empty password,
+  or on an edit the old one (scan finding ANT-2026-XSIWQDME).
 - Deleting a folder that Git holds nothing of works with Git on, in the
   native backend. A folder just made and still empty, or one with only files
   that were never committed, stayed in the tree: QtPass asked `git rm` to

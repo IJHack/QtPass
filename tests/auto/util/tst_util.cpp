@@ -435,6 +435,7 @@ private Q_SLOTS:
   void generatePasswordPwgenPassesTheConfiguredFlags();
   void generatePasswordPwgenNegatedFlags();
   void generatePasswordPwgenFailureYieldsEmpty();
+  void generatePasswordPwgenEmptyOutputIsReported();
   void generatePasswordNoCharactersAtAllIsCritical();
   void generateRandomPasswordEmptyInputsYieldEmpty();
   // gpg / gpgconf discovery
@@ -6824,6 +6825,35 @@ void tst_util::generatePasswordPwgenNegatedFlags() {
   pass.init(s);
   QCOMPARE(pass.generatePassword(8, QString()),
            QStringLiteral("-1,--no-capitalize,--no-numerals,--symbols,8,"));
+#endif
+}
+
+/**
+ * @brief A pwgen that exits 0 and prints nothing is reported too: Generate
+ *        would otherwise do nothing, and OK then saves an empty (or, on
+ *        Edit, the old) password (scan finding ANT-2026-XSIWQDME).
+ */
+void tst_util::generatePasswordPwgenEmptyOutputIsReported() {
+#ifdef Q_OS_WIN
+  QSKIP("fake pwgen is a POSIX shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString pwgen =
+      writeScript(tmp.filePath(QStringLiteral("pwgen")), "printf '\\n'\n");
+  QVERIFY(!pwgen.isEmpty());
+  TestPass pass;
+  QSignalSpy critical(&pass, &Pass::critical);
+  AppSettings s;
+  s.usePwgen = true;
+  s.pwgenExecutable = pwgen;
+  pass.init(s);
+  QVERIFY(pass.generatePassword(12, QString()).isEmpty());
+  QCOMPARE(critical.count(), 1);
+  QCOMPARE(critical.first().at(0).toString(),
+           QStringLiteral("Password generation failed"));
+  QVERIFY2(critical.first().at(1).toString().contains(pwgen),
+           qPrintable(critical.first().at(1).toString()));
 #endif
 }
 
