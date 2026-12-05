@@ -253,6 +253,8 @@ void MainWindow::initDisplayPanel() {
           &m_qtPass->clipboard(), &ClipboardManager::trackCopied);
   connect(ui->textBrowser, &SecretTextBrowser::copied, &m_qtPass->clipboard(),
           &ClipboardManager::trackCopied);
+  connect(ui->textBrowser, &SecretTextBrowser::linkCopyRequested,
+          &m_qtPass->clipboard(), &ClipboardManager::copyText);
   connect(m_displayPanel, &PasswordDisplayPanel::qrRequested, m_qtPass,
           &QtPass::showTextAsQRCode);
   // Double-click on what is shown edits it, as in the tree.
@@ -2066,30 +2068,12 @@ void MainWindow::showContextMenu(const QPoint &pos) {
 }
 
 auto MainWindow::browserContextMenu(const QPoint &pos) -> QMenu * {
-  // createStandardContextMenu() takes document coordinates, anchorAt() and
-  // the menu's place viewport ones: scrolled, the menu checked the text
-  // above the link and left "Copy Link Location" disabled.
-  // Right to left, the horizontal offset counts from the other end.
-  const QScrollBar *across = ui->textBrowser->horizontalScrollBar();
-  const int dx = ui->textBrowser->isRightToLeft()
-                     ? across->maximum() - across->value()
-                     : across->value();
-  const QPoint documentPos =
-      pos + QPoint(dx, ui->textBrowser->verticalScrollBar()->value());
-  QMenu *contextMenu = ui->textBrowser->createStandardContextMenu(documentPos);
+  // "Copy Link Location" asks through linkCopyRequested(), wired to the
+  // clipboard manager in the constructor.
+  QMenu *contextMenu = ui->textBrowser->menuAt(pos);
   // Reparent from textBrowser: a browser stylesheet cascades to the child
   // QMenu and breaks its opaque native background.
   contextMenu->setParent(this, contextMenu->windowFlags());
-  if (auto *copyLink =
-          contextMenu->findChild<QAction *>(QStringLiteral("link-copy"))) {
-    const QString link = ui->textBrowser->anchorAt(pos);
-    disconnect(copyLink, &QAction::triggered, nullptr, nullptr);
-    connect(copyLink, &QAction::triggered, this, [this, link] {
-      if (!link.isEmpty()) {
-        m_qtPass->clipboard().copyText(link);
-      }
-    });
-  }
   return contextMenu;
 }
 

@@ -1487,6 +1487,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   [FAQ](FAQ.md#i-cant-select-or-copy-the-otp-code)) (scan findings
   ANT-2026-8O2CHMNT, ANT-2026-8PN56SET, ANT-2026-F6XDGDW8,
   ANT-2026-3BM3VV2Z)
+- "Copy Link Location" on a link in a field row now goes through the
+  clipboard manager too, with the secret hint and the autoclear. The fix
+  above covered the text below the fields only (scan finding
+  ANT-2026-F6XDGDW8).
 - Clearing the panel, as the autoclear does, also closes the QR code popup
   of the password (scan finding ANT-2026-TCCEFEJA)
 - A link in a shown entry reads as the address it opens: only plain ASCII

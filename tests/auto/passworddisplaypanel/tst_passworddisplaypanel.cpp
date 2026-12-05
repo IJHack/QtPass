@@ -2,14 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QtTest>
 
+#include <QApplication>
+#include <QClipboard>
 #include <QDrag>
 #include <QElapsedTimer>
 #include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPointer>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QTextBrowser>
 #include <QTextDocument>
 #include <QVBoxLayout>
@@ -77,6 +81,7 @@ private Q_SLOTS:
   void fieldValueWithNonWebUrlGetsNoAnchor_data();
   void fieldValueWithNonWebUrlGetsNoAnchor();
   void fieldValueLinksOnlyTheLaunchableUrl();
+  void fieldLinkCopyGoesThroughCopyRequested();
   void urlButtonToolTipShowsUrlVerbatim_data();
   void urlButtonToolTipShowsUrlVerbatim();
 
@@ -1029,6 +1034,42 @@ void tst_passworddisplaypanel::fieldValueLinksOnlyTheLaunchableUrl() {
       !html.contains(QStringLiteral("<a href=\"ssh://")),
       qPrintable(QStringLiteral("ssh URL must not be an anchor: ") + html));
   QCOMPARE(html.count(QStringLiteral("<a href=")), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-F6XDGDW8, the field rows: "Copy Link Location" in a
+ *        field's context menu was Qt's own action, which writes the link to
+ *        the clipboard without the secret hints and without telling the
+ *        clipboard manager. It now asks through copyRequested(), as the
+ *        copy button does, and Qt's action writes nothing.
+ */
+void tst_passworddisplaypanel::fieldLinkCopyGoesThroughCopyRequested() {
+  const QString url = QStringLiteral("https://example.org/reset?token=s3cr3t");
+  AppSettings s;
+  m_panel->displayFields(QStringLiteral("secret"), NamedValues{{"url", url}},
+                         s);
+  auto *browser = qobject_cast<SecretTextBrowser *>(browserAt(1));
+  QVERIFY(browser != nullptr);
+  m_parent->resize(900, 200);
+  m_parent->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_parent));
+
+  QTextCursor cursor = browser->textCursor();
+  cursor.setPosition(4);
+  const QPoint pos = browser->cursorRect(cursor).center();
+  QCOMPARE(browser->anchorAt(pos), url);
+
+  QSignalSpy asked(m_panel, &PasswordDisplayPanel::copyRequested);
+  QClipboard *clip = QApplication::clipboard();
+  clip->setText(QStringLiteral("sentinel"));
+  const QScopedPointer<QMenu> menu(browser->menuAt(pos));
+  auto *copyLink = menu->findChild<QAction *>(QStringLiteral("link-copy"));
+  QVERIFY2(copyLink != nullptr, "Qt's menu names the action link-copy");
+  QVERIFY2(copyLink->isEnabled(), "the menu must see the link under pos");
+  copyLink->trigger();
+  QCOMPARE(asked.count(), 1);
+  QCOMPARE(asked.first().first().toString(), url);
+  QCOMPARE(clip->text(), QStringLiteral("sentinel"));
 }
 
 auto tst_passworddisplaypanel::urlButtonAt(int row) const -> QPushButton * {
