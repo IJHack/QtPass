@@ -123,7 +123,9 @@ auto TemplateIO::secretFieldsIn(const QString &templateText) -> QStringList {
     }
     const QStringList listed = match.captured(1).split(QLatin1Char(','));
     for (const QString &name : listed) {
-      const QString trimmed = name.trimmed();
+      // Up to its first colon, as an entry line is read: "Card: PIN: 4821"
+      // is the field "Card", so "# secret: Card: PIN" marks "Card".
+      const QString trimmed = name.section(QLatin1Char(':'), 0, 0).trimmed();
       if (!trimmed.isEmpty()) {
         names << trimmed;
       }
