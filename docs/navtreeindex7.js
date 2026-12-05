@@ -1,5 +1,8 @@
 var NAVTREEINDEX7 =
 {
+"imitatepass_8h.html":[4,0,1,30],
+"imitatepass_8h_source.html":[4,0,1,30],
+"importkeydialog_8cpp.html":[4,0,1,31],
 "importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6":[4,0,1,31,0],
 "importkeydialog_8cpp_source.html":[4,0,1,31],
 "importkeydialog_8h.html":[4,0,1,32],
@@ -246,8 +249,5 @@ var NAVTREEINDEX7 =
 "struct_app_settings.html#aaf6d5f6bafc91640cf07293134308634":[1,4,1,52],
 "struct_app_settings.html#aaf958d6fdb0d9d28ddf10872e9be0238":[1,4,1,7],
 "struct_app_settings.html#aafa1f97c50a90866f9523851b2eaa058":[1,4,1,32],
-"struct_app_settings.html#ab55d5b7f9d9314de9d16a315795fc3ca":[1,4,1,27],
-"struct_app_settings.html#ab7ed344d235b3e5777a94c13d50e0b66":[1,4,1,39],
-"struct_app_settings.html#abca264324f7360383c5e262223a4f97e":[1,4,1,43],
-"struct_app_settings.html#abf7c1a08e3aeb6528162cef23c65a04d":[1,4,1,38]
+"struct_app_settings.html#ab55d5b7f9d9314de9d16a315795fc3ca":[1,4,1,27]
 };

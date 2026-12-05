@@ -51,6 +51,7 @@ var class_real_pass =
     [ "removeLinkedFolder", "class_real_pass.html#ac9826dbef96685d896e49f71e78a4e49", null ],
     [ "reportReencryptFailure", "class_real_pass.html#a0378bfc9a890a1a72037432f59a83aba", null ],
     [ "reportUnrecorded", "class_real_pass.html#a696202ddae3220f4da5f416fdd350d74", null ],
+    [ "reportUnrecordedRemoval", "class_real_pass.html#a706ff7fb2cead3753a8f94fc8ac6888d", null ],
     [ "repositoryOf", "class_real_pass.html#aa8c33f08cbdeb7d367d1bb9ca3a1435e", null ],
     [ "sendDeferredPush", "class_real_pass.html#aaaf6e02c8547397a5b1da80e45cebea2", null ],
     [ "Show", "class_real_pass.html#a63da21db00da709ae5aa8f7a992e16e1", null ],
@@ -66,5 +67,7 @@ var class_real_pass =
     [ "m_linkCommits", "class_real_pass.html#ac7c17226af0d3366f2e9388a08475839", null ],
     [ "m_pushAfterReencrypt", "class_real_pass.html#a23beacc4b226d2e34d192f1b04757d56", null ],
     [ "m_reencryptPending", "class_real_pass.html#a04781cd3743d356fc5a7b4bd3a3802b4", null ],
-    [ "m_reencryptScopes", "class_real_pass.html#ab7083af5f4d95bc272544b55f2414b24", null ]
+    [ "m_reencryptScopes", "class_real_pass.html#ab7083af5f4d95bc272544b55f2414b24", null ],
+    [ "m_removePending", "class_real_pass.html#a80f599743b2488892f7d49626ca86e43", null ],
+    [ "m_removeQueue", "class_real_pass.html#acdd40459f4e41a88529d2aa328d73b70", null ]
 ];

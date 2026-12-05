@@ -1,5 +1,8 @@
 var NAVTREEINDEX6 =
 {
+"class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29":[1,2,10,13],
+"class_users_dialog.html#a7c4ef95e4ab5bfd72e93f5dbcf1be189":[1,2,10,6],
+"class_users_dialog.html#a90c5f479650fd927e77af9cc11e3129d":[1,2,10,47],
 "class_users_dialog.html#a9742afa42c3edaec91f62ddcb116002d":[1,2,10,21],
 "class_users_dialog.html#a9a4174d9ae0e84c8742e24f1092a63b9":[1,2,10,26],
 "class_users_dialog.html#a9a6a4c61df81a43cf26fc0bfccedae01":[1,2,10,30],
@@ -246,8 +249,5 @@ var NAVTREEINDEX6 =
 "group__ui.html":[1,5],
 "hierarchy.html":[3,2],
 "imitatepass_8cpp.html":[4,0,1,29],
-"imitatepass_8cpp_source.html":[4,0,1,29],
-"imitatepass_8h.html":[4,0,1,30],
-"imitatepass_8h_source.html":[4,0,1,30],
-"importkeydialog_8cpp.html":[4,0,1,31]
+"imitatepass_8cpp_source.html":[4,0,1,29]
 };

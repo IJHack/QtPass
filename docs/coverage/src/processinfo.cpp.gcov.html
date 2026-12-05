@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 12:58:39</td>
+            <td class="headerValue">2026-12-05 13:55:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -137,11 +137,11 @@
 <span id="L55"><span class="lineNum">      55</span>                 :             : </span>
 <span id="L56"><span class="lineNum">      56</span>                 :             : } // namespace</span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : </span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         301 : auto processInfo(PROCESS pid) -&gt; const ProcessInfo &amp; {</span></span>
-<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 296 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">         301 :   if (pid &lt; 0 || pid &gt;= PROCESS_COUNT) {</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         305 : auto processInfo(PROCESS pid) -&gt; const ProcessInfo &amp; {</span></span>
+<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 300 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">         305 :   if (pid &lt; 0 || pid &gt;= PROCESS_COUNT) {</span></span>
 <span id="L60"><span class="lineNum">      60</span>                 :             :     return kNotAProcess;</span>
 <span id="L61"><span class="lineNum">      61</span>                 :             :   }</span>
-<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         296 :   return kTable.at(static_cast&lt;std::size_t&gt;(pid));</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         300 :   return kTable.at(static_cast&lt;std::size_t&gt;(pid));</span></span>
 <span id="L63"><span class="lineNum">      63</span>                 :             : }</span>
 <span id="L64"><span class="lineNum">      64</span>                 :             : </span>
 <span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">          41 : auto processLabel(PROCESS pid) -&gt; QString {</span></span>
