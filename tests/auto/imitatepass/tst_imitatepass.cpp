@@ -236,11 +236,13 @@ class tst_imitatepass : public QObject {
     return script;
   }
 
-  /// A fake git that logs argv and exits with @p failOn's code when the
-  /// subcommand matches, 0 otherwise; `diff --cached --quiet` reports "there
-  /// is something to commit" (exit 1) so the commit path is taken.
+  /// A fake git that logs argv and exits with @p code when the subcommand
+  /// is @p failOn, 0 otherwise; `diff --cached --quiet` reports "there is
+  /// something to commit" (exit 1) so the commit path is taken. 128 is
+  /// git's fatal error; 1 is what `ls-files --error-unmatch` says for a
+  /// path it does not track.
   static QString writeGitFailingOn(const QString &dir, const QString &logPath,
-                                   const QString &failOn) {
+                                   const QString &failOn, int code = 128) {
     const QString script = QDir(dir).filePath(QStringLiteral("fail-git.sh"));
     QFile f(script);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Text))
@@ -251,7 +253,8 @@ class tst_imitatepass : public QObject {
         << "case \"$*\" in\n"
         << "  *' diff --cached --quiet'*) exit 1;;\n";
     if (!failOn.isEmpty())
-      out << "  *' " << failOn << " '*|*' " << failOn << "') exit 128;;\n";
+      out << "  *' " << failOn << " '*|*' " << failOn << "') exit " << code
+          << ";;\n";
     out << "esac\n"
         << "exit 0\n";
     out.flush();
@@ -748,6 +751,7 @@ private Q_SLOTS:
   void insertRefusesWhenTheStoreHasNoRecipientList();
   void insertReportsAnUnusableTemporaryLocation();
   void removeEntryWithGitAsksGitToRemoveAndCommit();
+  void removeFolderGitDoesNotKnowWithGitOn();
   void removeReportsALinkItCannotUnlink();
   void initRefusesAFolderOutsideTheStoreWhenSigning();
   void initReportsAFailedSignature();
@@ -6169,6 +6173,82 @@ void tst_imitatepass::removeEntryWithGitAsksGitToRemoveAndCommit() {
                calls.at(1).contains(QStringLiteral("entry0")) &&
                QDir::cleanPath(calls.at(1).last()) == QDir::cleanPath(entry),
            qPrintable(calls.at(1).join(' ')));
+#endif
+}
+
+/**
+ * @brief With Git on, a folder Git holds nothing of (new and empty, or with
+ *        only files never committed) is removed all the same. `git rm -rf`
+ *        fails on such a folder ("pathspec did not match any files") and
+ *        left it in the tree (issue 181). Git is asked what it tracks and
+ *        nothing more: there is nothing to commit.
+ */
+void tst_imitatepass::removeFolderGitDoesNotKnowWithGitOn() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("fresh")));
+  QVERIFY(root.mkpath(QStringLiteral("drafts/deeper")));
+  {
+    QFile f(root.filePath(QStringLiteral("drafts/deeper/never-added.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("x");
+  }
+  const QString gitLog = root.filePath("git-argv.log");
+  // ls-files exits 1: Git tracks nothing under the folder.
+  const QString fakeGit =
+      writeGitFailingOn(storeDir.path(), gitLog, QStringLiteral("ls-files"), 1);
+  QVERIFY(!fakeGit.isEmpty());
+  AppSettings s = settingsFor(storeDir.path(), unstartableGpg());
+  s.useGit = true;
+  s.gitExecutable = fakeGit;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+
+  pass.Remove(QStringLiteral("fresh/"), true);
+  pass.Remove(QStringLiteral("drafts/"), true);
+  QTest::qWait(200);
+  QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("fresh"))),
+           "the empty folder must be gone");
+  QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("drafts"))),
+           "the folder of uncommitted files must be gone");
+  QVERIFY(QFile::exists(root.filePath(QStringLiteral("entry0.gpg"))));
+  QCOMPARE(criticalSpy.count(), 0);
+  QCOMPARE(errorSpy.count(), 0);
+  const QList<QStringList> calls = loggedCalls(gitLog);
+  for (const QStringList &call : calls) {
+    QVERIFY2(call.contains(QStringLiteral("ls-files")),
+             qPrintable(call.join(' ')));
+  }
+  QCOMPARE(calls.size(), 2);
+
+  // A probe that fails (exit 128: a damaged or locked index) is no answer.
+  // The folder is not removed from disk; git rm is asked, as before, and
+  // reports what is wrong.
+  QVERIFY(root.mkpath(QStringLiteral("unsure")));
+  QFile::remove(gitLog);
+  const QString brokenGit =
+      writeGitFailingOn(storeDir.path(), gitLog, QStringLiteral("ls-files"));
+  QVERIFY(!brokenGit.isEmpty());
+  s.gitExecutable = brokenGit;
+  ImitatePass unsure;
+  unsure.init(s);
+  unsure.Remove(QStringLiteral("unsure/"), true);
+  QTRY_VERIFY_WITH_TIMEOUT(loggedCalls(gitLog).size() >= 3, 5000);
+  QVERIFY2(QFileInfo::exists(root.filePath(QStringLiteral("unsure"))),
+           "a failed probe must not remove the folder from disk");
+  const QList<QStringList> unsureCalls = loggedCalls(gitLog);
+  QVERIFY2(unsureCalls.at(0).contains(QStringLiteral("ls-files")),
+           qPrintable(unsureCalls.at(0).join(' ')));
+  QVERIFY2(unsureCalls.at(1).contains(QStringLiteral("rm")) &&
+               unsureCalls.at(1).contains(QStringLiteral("-rf")),
+           qPrintable(unsureCalls.at(1).join(' ')));
 #endif
 }
 

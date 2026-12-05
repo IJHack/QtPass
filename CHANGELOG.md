@@ -1065,6 +1065,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- Deleting a folder that Git holds nothing of works with Git on, in the
+  native backend. A folder just made and still empty, or one with only files
+  that were never committed, stayed in the tree: QtPass asked `git rm` to
+  remove it, and Git knows no such path. Such a folder is now removed as it
+  is without Git, and no commit is made
+  ([#181](https://github.com/IJHack/QtPass/issues/181)).
 - "Use Git" in Settings follows the Git field, as "Use pwgen" follows the
   pwgen field: a typed path or Autodetect makes it a choice, an emptied field
   switches Git off, and a cancelled file dialog changes nothing (it switched
