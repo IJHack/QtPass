@@ -12,8 +12,9 @@
 - The Git runs QtPass waits for (the check whether Git knows a file, the
   commit of a recipient list, the pull and the backup commit before
   re-encryption, the commit of a re-encrypted entry) now carry
-  `safe.bareRepository=explicit`, as the queued ones have since 1.8.5. They ran with QtPass's own environment, so the guard against a
-  repository pushed into the store did not reach them (scan finding
+  `safe.bareRepository=explicit`, as the queued ones have since 1.8.5. They
+  ran with QtPass's own environment, so the guard against a repository
+  pushed into the store did not reach them (scan finding
   ANT-2026-HJOPH9D4).
 
 ### macOS
