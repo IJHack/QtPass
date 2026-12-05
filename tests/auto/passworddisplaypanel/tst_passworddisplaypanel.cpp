@@ -59,6 +59,7 @@ private Q_SLOTS:
   void fieldValueWithNonWebUrlGetsNoAnchor_data();
   void fieldValueWithNonWebUrlGetsNoAnchor();
   void fieldValueLinksOnlyTheLaunchableUrl();
+  void aShownPasswordIsNeverALink();
   void urlButtonToolTipShowsUrlVerbatim_data();
   void urlButtonToolTipShowsUrlVerbatim();
 
@@ -629,6 +630,30 @@ void tst_passworddisplaypanel::fieldValueLinksOnlyTheLaunchableUrl() {
       !html.contains(QStringLiteral("<a href=\"ssh://")),
       qPrintable(QStringLiteral("ssh URL must not be an anchor: ") + html));
   QCOMPARE(html.count(QStringLiteral("<a href=")), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-BSMYXPM7: with "Hide password" off the password is
+ *        shown in a text browser that opens links, and a URL-shaped
+ *        password was a link there. A click handed it to the browser. The
+ *        password row shows it as plain text; a field with the same value
+ *        still links.
+ */
+void tst_passworddisplaypanel::aShownPasswordIsNeverALink() {
+  const QString value =
+      QStringLiteral("https://example.org/reset?token=s3cr3t");
+  AppSettings s;
+  s.hidePassword = false;
+  m_panel->displayFields(value, NamedValues{{"url", value}}, s);
+  QTextBrowser *password = browserAt(0);
+  QVERIFY(password != nullptr);
+  QCOMPARE(password->toPlainText(), value);
+  QVERIFY2(!password->toHtml().contains(QStringLiteral("<a href=")),
+           qPrintable(password->toHtml()));
+  QTextBrowser *field = browserAt(1);
+  QVERIFY(field != nullptr);
+  QVERIFY2(field->toHtml().contains(QStringLiteral("<a href=")),
+           qPrintable(field->toHtml()));
 }
 
 auto tst_passworddisplaypanel::urlButtonAt(int row) const -> QPushButton * {

@@ -199,7 +199,7 @@ private slots:
   void processFinished(const QString &, const QString &);
 
   void passStoreChanged(const QString &, const QString &);
-  void passShowHandlerFinished(QString output);
+  void passShowHandlerFinished(QString output, bool links);
 
   void doGitPush();
   void finishedInsert(const QString &, const QString &);
@@ -207,7 +207,7 @@ private slots:
                                const QString &p_errout);
 
   void showInTextBrowser(QString output, const QString &prefix = QString(),
-                         const QString &postfix = QString());
+                         const QString &postfix = QString(), bool links = true);
 };
 
 #endif // SRC_QTPASS_H_

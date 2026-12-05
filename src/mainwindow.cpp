@@ -842,7 +842,9 @@ void MainWindow::passShowHandler(const QString &p_output) {
     clearPanelTimer.start();
   }
 
-  emit passShowHandlerFinished(output);
+  // Shown as it is, the text holds the password: no links in it, or a click
+  // on a URL-shaped one handed it to the browser.
+  emit passShowHandlerFinished(output, !s.displayAsIs || s.hideContent);
   setUiElementsEnabled(true);
 }
 

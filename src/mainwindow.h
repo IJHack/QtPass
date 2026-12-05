@@ -201,8 +201,10 @@ signals:
   /**
    * @brief Emitted when the pass show handler has finished decrypting.
    * @param output Decrypted password file content.
+   * @param links Whether web addresses in it may become links: not when it
+   * holds the password (the entry shown as it is).
    */
-  void passShowHandlerFinished(const QString &output);
+  void passShowHandlerFinished(const QString &output, bool links);
   /**
    * @brief Emitted when a Git init is required for the current store.
    */

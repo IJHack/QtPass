@@ -336,6 +336,27 @@ void tst_mainwindow::entryTextKeepsItsWhiteSpace() {
   browser->clear();
   m_window->passShowHandler(entry);
   QCOMPARE(copied(), entry);
+
+  // Shown as it is, the text holds the password: a URL in it is no link
+  // (scan finding ANT-2026-BSMYXPM7). In the remaining text of the field
+  // view it still is one.
+  const QString urlEntry =
+      QStringLiteral("https://example.org/reset?token=s3cr3t\nnote\n");
+  browser->clear();
+  m_window->passShowHandler(urlEntry);
+  QVERIFY2(browser->toPlainText().contains(QStringLiteral("token=s3cr3t")),
+           qPrintable(browser->toPlainText()));
+  QVERIFY2(!browser->toHtml().contains(QStringLiteral("<a href=")),
+           qPrintable(browser->toHtml()));
+  {
+    AppSettings s = QtPassSettings::load();
+    s.displayAsIs = false;
+    QtPassSettings::save(s);
+  }
+  browser->clear();
+  m_window->passShowHandler(QStringLiteral("pw\nsee https://example.org/x\n"));
+  QVERIFY2(browser->toHtml().contains(QStringLiteral("<a href=")),
+           qPrintable(browser->toHtml()));
 }
 
 /**

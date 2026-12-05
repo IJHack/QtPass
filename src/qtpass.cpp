@@ -423,9 +423,10 @@ void QtPass::onKeyGenerationComplete(const QString &p_output,
 /**
  * @brief Called when the password show handler has finished.
  * @param output The password content to display
+ * @param links Whether web addresses in it may become links
  */
-void QtPass::passShowHandlerFinished(QString output) {
-  showInTextBrowser(std::move(output));
+void QtPass::passShowHandlerFinished(QString output, bool links) {
+  showInTextBrowser(std::move(output), QString(), QString(), links);
 }
 
 /**
@@ -434,9 +435,11 @@ void QtPass::passShowHandlerFinished(QString output) {
  * @param output The text to display
  * @param prefix Optional prefix to prepend to the output
  * @param postfix Optional postfix to append to the output
+ * @param links Whether launchable web addresses become links; false for
+ * text that holds the password
  */
 void QtPass::showInTextBrowser(QString output, const QString &prefix,
-                               const QString &postfix) {
+                               const QString &postfix, bool links) {
   // White space is kept below, so a "\r\n" must be one line end, and a lone
   // "\r" stays a space inside its line, as before.
   output.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
@@ -444,8 +447,9 @@ void QtPass::showInTextBrowser(QString output, const QString &prefix,
   // Kept white space can hang Qt's layout on a run of 65536 spaces.
   output = Util::boundSpaceRuns(output);
   // Escapes and links only launchable http(s) URLs; anything else stays
-  // plain text (the text browser opens external links on click).
-  output = Util::linkifyUrls(output);
+  // plain text (the text browser opens external links on click). Without
+  // links, for text that holds the password, it is escaped alone.
+  output = links ? Util::linkifyUrls(output) : output.toHtmlEscaped();
   output.replace(QStringLiteral("\n"), "<br />");
   // As stored: rich text otherwise shows, and Select All + Copy hand back,
   // "a  b" as "a b", drops indentation and turns a tab into a space (#210).
