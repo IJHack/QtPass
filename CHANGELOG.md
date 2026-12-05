@@ -1298,6 +1298,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   running QtPass, is filtered at once and opens only an entry named exactly
   so, as qtpass(1) says; at first start it opened nothing, and from a second
   instance it opened whatever entry came first.
+- Down and then Return right after typing in the search box opens an
+  entry that matches what you typed. Down moved to the tree before the
+  search had run, so Return opened the first entry of the tree as the
+  previous text had left it (scan ANT-2026-ROR8PEWK).
 - The text of an entry below its fields is shown, and so selected and
   copied, with its whitespace as stored, as `pass show` prints it. Two
   spaces in a row became one and indentation was dropped

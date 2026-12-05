@@ -549,6 +549,12 @@ private slots:
    */
   void copySelectionOrPassword();
   /**
+   * @brief Filter the tree now when the search delay is still running, so
+   *        Return in the search box and Down out of it act on the tree as
+   *        the typed text filters it.
+   */
+  void runPendingSearch();
+  /**
    * @brief searchTimer fired: filter the tree on the typed words (matched
    *        literally, in order, case-insensitively) and select the first
    *        match; an empty query collapses the tree and deselects.

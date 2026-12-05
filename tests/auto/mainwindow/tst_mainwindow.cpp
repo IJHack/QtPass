@@ -492,6 +492,7 @@ private Q_SLOTS:
   void enterInTheSearchBoxOpensTheFirstMatch();
   void enterInTheSearchBoxPrefersTheEntryNamedAsTyped();
   void enterInsideTheSearchDelayUsesTheTypedText();
+  void downThenEnterInsideTheSearchDelayUsesTheTypedText();
   void messageFromAnotherInstanceShowsAndSearches();
   void messageFromAnotherInstanceOpensOnlyAnExactMatch();
   void anExactMatchKeepsSpacesInTheName();
@@ -4624,6 +4625,43 @@ void tst_mainwindow::enterInsideTheSearchDelayUsesTheTypedText() {
   searchBox()->setText(QStringLiteral("delay"));
   QVERIFY(QMetaObject::invokeMethod(
       m_window.data(), "on_lineEdit_returnPressed", Qt::DirectConnection));
+  QCOMPARE(passwordName()->text(), QStringLiteral("delayed"));
+#endif
+}
+
+/**
+ * @brief Scan ANT-2026-ROR8PEWK, the third way: Down in the search box
+ *        moves the focus to the tree, and Return there opens the tree's
+ *        current entry. Within the search delay the tree was still as the
+ *        previous text had filtered it, so the first entry of that tree
+ *        was opened. Down now runs the pending search first.
+ */
+void tst_mainwindow::downThenEnterInsideTheSearchDelayUsesTheTypedText() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  QVERIFY(!rebuildWithFakeGpg(scratch).isEmpty());
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("aaa")));
+  QVERIFY(
+      addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("delayed")));
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  m_window->activateWindow();
+  QVERIFY(QTest::qWaitForWindowActive(m_window.data()));
+  treeView()->setCurrentIndex(QModelIndex());
+
+  // The model lists the store from another thread; Down relies on the
+  // rows the view has, where Return in the search box asks by path.
+  QTRY_VERIFY(treeView()->model()->rowCount(treeView()->rootIndex()) >= 2);
+
+  // No onTimeoutSearch(): the search timer has not run yet.
+  searchBox()->setFocus();
+  searchBox()->setText(QStringLiteral("delay"));
+  QTest::keyClick(searchBox(), Qt::Key_Down);
+  QCOMPARE(QApplication::focusWidget(), treeView());
+  QTest::keyClick(treeView(), Qt::Key_Return);
   QCOMPARE(passwordName()->text(), QStringLiteral("delayed"));
 #endif
 }
