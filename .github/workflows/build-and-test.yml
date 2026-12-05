@@ -393,11 +393,14 @@ jobs:
             # the rsynced tree is owned by another uid inside the VM
             git config --global --add safe.directory "$(pwd)"
             # Built outside the checkout, so only the compiler cache comes
-            # back from the VM. The compiler is compared by content: its
-            # timestamp belongs to the VM image.
+            # back from the VM. The compiler is known by its version line:
+            # its timestamp belongs to the VM image, and hashing the binary
+            # on every call cost more than the cache saved.
             src="$(pwd)"
             export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
-            export CCACHE_COMPILERCHECK=content CCACHE_BASEDIR="$src"
+            export CCACHE_BASEDIR="$src"
+            CCACHE_COMPILERCHECK="string:$(c++ --version | head -1)"
+            export CCACHE_COMPILERCHECK
             mkdir -p /tmp/build
             cd /tmp/build
             qmake6 "$src/qtpass.pro"
@@ -465,11 +468,14 @@ jobs:
             # the rsynced tree is owned by another uid inside the VM
             git config --global --add safe.directory "$(pwd)"
             # Built outside the checkout, so only the compiler cache comes
-            # back from the VM. The compiler is compared by content: its
-            # timestamp belongs to the VM image.
+            # back from the VM. The compiler is known by its version line:
+            # its timestamp belongs to the VM image, and hashing the binary
+            # on every call cost more than the cache saved.
             src="$(pwd)"
             export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
-            export CCACHE_COMPILERCHECK=content CCACHE_BASEDIR="$src"
+            export CCACHE_BASEDIR="$src"
+            CCACHE_COMPILERCHECK="string:$(c++ --version | head -1)"
+            export CCACHE_COMPILERCHECK
             mkdir -p /tmp/build
             cd /tmp/build
             qmake-qt6 "$src/qtpass.pro"
