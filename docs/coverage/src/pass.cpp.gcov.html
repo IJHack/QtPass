@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 13:55:06</td>
+            <td class="headerValue">2026-12-05 16:48:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -176,10 +176,10 @@
 <span id="L94"><span class="lineNum">      94</span>                 :             :     // later dialog would take its own report for an earlier one and wait for</span>
 <span id="L95"><span class="lineNum">      95</span>                 :             :     // ever. Idle cannot fall between a dialog's insertsPending() read and its</span>
 <span id="L96"><span class="lineNum">      96</span>                 :             :     // own report, since that insert keeps the executor busy.</span>
-<span id="L97"><span class="lineNum">      97</span>                 :<span class="tlaGNC">         158 :     m_insertsPending = 0;</span></span>
-<span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">         158 :     m_insertedEntries.clear();</span></span>
-<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">         158 :     emit idle();</span></span>
-<span id="L100"><span class="lineNum">     100</span>                 :<span class="tlaGNC">         158 :   });</span></span>
+<span id="L97"><span class="lineNum">      97</span>                 :<span class="tlaGNC">         159 :     m_insertsPending = 0;</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">         159 :     m_insertedEntries.clear();</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">         159 :     emit idle();</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :<span class="tlaGNC">         159 :   });</span></span>
 <span id="L101"><span class="lineNum">     101</span>                 :             :   // Each queued process starts in the environment as the store is then:</span>
 <span id="L102"><span class="lineNum">     102</span>                 :             :   // the Git pin is judged at that moment (dequeuing() comes just before the</span>
 <span id="L103"><span class="lineNum">     103</span>                 :             :   // start, on this thread).</span>
@@ -1317,10 +1317,10 @@
 <span id="L1204"><span class="lineNum">    1204</span>                 :             : #endif</span>
 <span id="L1205"><span class="lineNum">    1205</span>                 :             : </span>
 <span id="L1206"><span class="lineNum">    1206</span>                 :             : /// Whether @p path is @p dir or lies under it.</span>
-<span id="L1207"><span class="lineNum">    1207</span>                 :<span class="tlaGNC">        5985 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
+<span id="L1207"><span class="lineNum">    1207</span>                 :<span class="tlaGNC">        6024 : auto isAtOrUnder(const QString &amp;path, const QString &amp;dir,</span></span>
 <span id="L1208"><span class="lineNum">    1208</span>                 :             :                  const QString &amp;dirPrefix) -&gt; bool {</span>
-<span id="L1209"><span class="lineNum">    1209</span>   [<span class="tlaGBC" title="Branch 0 was taken 5018 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 967 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 2650 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2368 times"> + </span>]:<span class="tlaGNC">       11003 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
-<span id="L1210"><span class="lineNum">    1210</span>                 :<span class="tlaGNC">        5018 :          path.startsWith(dirPrefix, kPathCase);</span></span>
+<span id="L1209"><span class="lineNum">    1209</span>   [<span class="tlaGBC" title="Branch 0 was taken 5057 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 967 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 2650 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2407 times"> + </span>]:<span class="tlaGNC">       11081 :   return path.compare(dir, kPathCase) == 0 ||</span></span>
+<span id="L1210"><span class="lineNum">    1210</span>                 :<span class="tlaGNC">        5057 :          path.startsWith(dirPrefix, kPathCase);</span></span>
 <span id="L1211"><span class="lineNum">    1211</span>                 :             : }</span>
 <span id="L1212"><span class="lineNum">    1212</span>                 :             : </span>
 <span id="L1213"><span class="lineNum">    1213</span>                 :             : /// Where the lookup of a .gpg-id starts and the store that bounds it.</span>
@@ -1422,8 +1422,8 @@
 <span id="L1301"><span class="lineNum">    1301</span>                 :<span class="tlaGNC">          76 :   const QString store = scopePath(QString());</span></span>
 <span id="L1302"><span class="lineNum">    1302</span>                 :<span class="tlaGNC">          76 :   const QSet&lt;QString&gt; &amp;scopes = heldScopes();</span></span>
 <span id="L1303"><span class="lineNum">    1303</span>                 :<span class="tlaGNC">          76 :   return std::any_of(scopes.cbegin(), scopes.cend(),</span></span>
-<span id="L1304"><span class="lineNum">    1304</span>                 :<span class="tlaGNC">         549 :                      [&amp;store](const QString &amp;s) {</span></span>
-<span id="L1305"><span class="lineNum">    1305</span>                 :<span class="tlaGNC">        1098 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
+<span id="L1304"><span class="lineNum">    1304</span>                 :<span class="tlaGNC">         588 :                      [&amp;store](const QString &amp;s) {</span></span>
+<span id="L1305"><span class="lineNum">    1305</span>                 :<span class="tlaGNC">        1176 :                        return isAtOrUnder(s, store, store + QLatin1Char('/'));</span></span>
 <span id="L1306"><span class="lineNum">    1306</span>                 :<span class="tlaGNC">          76 :                      });</span></span>
 <span id="L1307"><span class="lineNum">    1307</span>                 :             : }</span>
 <span id="L1308"><span class="lineNum">    1308</span>                 :             : </span>
