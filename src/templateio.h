@@ -54,7 +54,9 @@ public:
    *
    * A line `# secret: pin, cvv` names them, separated by commas; "secret"
    * may be written in any case. It is a comment line, so `pass`, QtPass 1.8
-   * and the field list skip it. Names are trimmed and empty ones dropped;
+   * and the field list skip it. A name ends at its first colon, as an entry
+   * line's field name does (`Card: PIN` marks `Card`, the field
+   * `Card: PIN: 4821` is read as). Names are trimmed and empty ones dropped;
    * every other line is ignored. A marked field is hidden like the password
    * (PasswordDisplayPanel), matched by its whole name in any case.
    * @param templateText The text of a template: the store's `.templates`

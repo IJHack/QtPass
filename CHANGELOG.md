@@ -1296,6 +1296,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   list such names, so the entry, or the folder with everything in it, was
   gone from QtPass with no way to rename it back there (scan
   ANT-2026-6JZX4S27).
+- A `# secret:` mark in a template hides a field written with a colon in
+  its name. `Card: PIN: 4821` is read as the field `Card`, but the mark
+  `# secret: Card: PIN` named `Card: PIN`, so the PIN stayed visible. A
+  marked name now ends at its first colon, as the field name does (scan
+  ANT-2026-L7230TCC).
 - With the `pass` backend, a push the remote rejected is reported as the
   failure it is. `pass git push` ends with exit 0 whatever Git did, so
   QtPass took it for done, and after a save the entry's refresh cleared

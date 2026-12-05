@@ -385,6 +385,7 @@ private Q_SLOTS:
   void readTemplatesSingleSection();
   void readTemplatesMultipleSections();
   void templateSecretMarkerLines();
+  void aSecretMarkWithAColonNamesTheFieldAsAnEntryReadsIt();
   void readSecretFieldsFromEverySection();
   void templateFieldsSkipCommentLines();
   void templateFieldsAreCappedLikeAnEntrys();
@@ -4844,6 +4845,28 @@ void tst_util::templateSecretMarkerLines() {
            (QStringList{QStringLiteral("pin"), QStringLiteral("cvv"),
                         QStringLiteral("tan"), QStringLiteral("iban")}));
   QVERIFY(TemplateIO::secretFieldsIn(QString()).isEmpty());
+}
+
+/**
+ * @brief Scan ANT-2026-L7230TCC, second half: a template field written with
+ *        a colon, `Card: PIN`, is a field the entry reads as `Card` (the
+ *        value is `PIN: 4821`). Its `# secret: Card: PIN` mark named
+ *        `Card: PIN`, which no field is called, so nothing was hidden. A
+ *        mark now ends at its first colon too, and names the field the
+ *        entry has.
+ */
+void tst_util::aSecretMarkWithAColonNamesTheFieldAsAnEntryReadsIt() {
+  const QStringList marks =
+      TemplateIO::secretFieldsIn(QStringLiteral("Card: PIN\n"
+                                                "# secret: Card: PIN, cvv\n"
+                                                "# secret: : nothing\n"));
+  QCOMPARE(marks, (QStringList{QStringLiteral("Card"), QStringLiteral("cvv")}));
+  const FileContent entry = FileContent::parse(
+      QStringLiteral("hunter2\nCard: PIN: 4821\n"), {}, true);
+  const NamedValues fields = entry.getNamedValues();
+  QCOMPARE(fields.size(), 1);
+  QCOMPARE(fields.first().name, QStringLiteral("Card"));
+  QVERIFY(FileContent::isSecretFieldName(fields.first().name, marks));
 }
 
 /**
