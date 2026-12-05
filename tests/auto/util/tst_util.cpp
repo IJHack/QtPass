@@ -4053,9 +4053,11 @@ void tst_util::grepTakesABoundedNumberOfMatches() {
   QFile script(gpg);
   QVERIFY(script.open(QIODevice::WriteOnly));
   // HITS matching lines per "decrypted" entry (150 unless set), empty lines
-  // between them.
-  script.write("#!/bin/sh\ni=0\nwhile [ $i -lt ${HITS:-150} ]; do "
-               "printf 'hit %d\\n\\n' $i; i=$((i+1)); done\n");
+  // between them. One awk call, not a shell loop with a printf per line:
+  // that loop took this test 80 seconds on OpenBSD, under 1 on FreeBSD.
+  script.write(
+      "#!/bin/sh\nexec awk -v n=\"${HITS:-150}\" "
+      "'BEGIN { for (i = 0; i < n; i++) printf \"hit %d\\n\\n\", i }'\n");
   script.close();
   QVERIFY(QFile::setPermissions(gpg, QFile::ReadOwner | QFile::WriteOwner |
                                          QFile::ExeOwner));
