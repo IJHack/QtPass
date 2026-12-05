@@ -233,14 +233,29 @@ auto Pass::generatePassword(unsigned int length, const QString &charset)
         0) {
       static const QRegularExpression literalNewLines{"[\\n\\r]"};
       passwd.remove(literalNewLines);
+      if (passwd.isEmpty()) {
+        // Exit 0 and nothing on stdout (a wrapper script, a pwgen that
+        // rejects the length quietly): as silent as a failed start was.
+        emit critical(
+            tr("Password generation failed"),
+            tr("pwgen (\"%1\") gave no password. Check the pwgen program "
+               "in the settings, or turn \"Use pwgen\" off.")
+                .arg(m_settings.pwgenExecutable));
+      }
     } else {
       passwd.clear();
 #ifdef QT_DEBUG
       qDebug() << __FILE__ << ":" << __LINE__ << "\t"
                << "pwgen fail";
 #endif
-      // Error is already handled by clearing passwd; no need for critical
-      // signal here
+      // Report it, as the other generation failures do: otherwise Generate
+      // does nothing silently and OK then saves an empty (or, on Edit, the
+      // old) password.
+      emit critical(
+          tr("Password generation failed"),
+          tr("Could not run pwgen (\"%1\"). Check the pwgen program in the "
+             "settings, or turn \"Use pwgen\" off.")
+              .arg(m_settings.pwgenExecutable));
     }
   } else {
     // Validate charset - if CUSTOM is selected but chars are empty,

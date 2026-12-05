@@ -68,6 +68,9 @@
 
 ### Bugfixes
 
+- Generate says so when pwgen fails, or exits without printing a password.
+  The password field was left as it was without a word, so OK saved an
+  empty password, or on Edit the old one (scan finding ANT-2026-XSIWQDME).
 - With the `pass` backend, a push the remote rejected is reported as the
   failure it is. `pass git push` ends with exit 0 whatever Git did, so
   QtPass took it for done, and after a save the entry's refresh cleared
