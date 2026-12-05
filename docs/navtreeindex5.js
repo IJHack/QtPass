@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"class_settings_constants.html#a79f1956996b05f80fe154913392841c5":[1,4,5,21],
 "class_settings_constants.html#a7d05bbc50a639edd067e7a1ea7bac296":[1,4,5,2],
 "class_settings_constants.html#a80c25fbbfd8513ea7548c31dc72bcf85":[1,4,5,47],
 "class_settings_constants.html#a87180f2fe03867a8e572ef9d62a655d2":[1,4,5,14],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "class_users_dialog.html#a50a8ee7a2dbd27672249f0c8d109beb8":[1,2,10,41],
 "class_users_dialog.html#a50e207112771a8c69d73a326f8efb0e2":[1,2,10,49],
 "class_users_dialog.html#a56e762c68f4ae6faf7e50c227598e0f1":[1,2,10,7],
-"class_users_dialog.html#a5b102b0beca4cd35f90e68dab491eda0":[1,2,10,28],
-"class_users_dialog.html#a5dab072f562c9a18ad7c68a25a552e78":[1,2,10,42]
+"class_users_dialog.html#a5b102b0beca4cd35f90e68dab491eda0":[1,2,10,28]
 };

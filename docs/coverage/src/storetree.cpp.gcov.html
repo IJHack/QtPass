@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 17:50:07</td>
+            <td class="headerValue">2026-12-05 18:14:20</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">92.0&nbsp;%</td>
@@ -95,51 +95,51 @@
 <span id="L13"><span class="lineNum">      13</span>                 :             : #include &lt;QTreeView&gt;</span>
 <span id="L14"><span class="lineNum">      14</span>                 :             : #include &lt;algorithm&gt;</span>
 <span id="L15"><span class="lineNum">      15</span>                 :             : </span>
-<span id="L16"><span class="lineNum">      16</span>                 :<span class="tlaGNC">         227 : StoreTree::StoreTree(QTreeView *view, QObject *parent)</span></span>
-<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">         227 :     : QObject(parent), m_view(view), m_fs(makeModel()) {</span></span>
-<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">         227 :   m_view-&gt;setModel(&amp;m_proxy);</span></span>
-<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">         227 :   m_view-&gt;setHeaderHidden(true);</span></span>
-<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">         227 :   m_view-&gt;setIndentation(15);</span></span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         227 :   m_view-&gt;setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);</span></span>
-<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         227 :   m_view-&gt;setContextMenuPolicy(Qt::CustomContextMenu);</span></span>
+<span id="L16"><span class="lineNum">      16</span>                 :<span class="tlaGNC">         229 : StoreTree::StoreTree(QTreeView *view, QObject *parent)</span></span>
+<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">         229 :     : QObject(parent), m_view(view), m_fs(makeModel()) {</span></span>
+<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">         229 :   m_view-&gt;setModel(&amp;m_proxy);</span></span>
+<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">         229 :   m_view-&gt;setHeaderHidden(true);</span></span>
+<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">         229 :   m_view-&gt;setIndentation(15);</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         229 :   m_view-&gt;setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);</span></span>
+<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         229 :   m_view-&gt;setContextMenuPolicy(Qt::CustomContextMenu);</span></span>
 <span id="L23"><span class="lineNum">      23</span>                 :             :   // An entry picked after a swap ends a restore still waiting: a later</span>
 <span id="L24"><span class="lineNum">      24</span>                 :             :   // listing must not undo that pick, or a deselect after it.</span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         227 :   connect(m_view-&gt;selectionModel(), &amp;QItemSelectionModel::currentChanged, this,</span></span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">         392 :           [this](const QModelIndex &amp;current) {</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         229 :   connect(m_view-&gt;selectionModel(), &amp;QItemSelectionModel::currentChanged, this,</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">         394 :           [this](const QModelIndex &amp;current) {</span></span>
 <span id="L27"><span class="lineNum">      27</span>                 :             :             if (current.isValid()) {</span>
 <span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">         124 :               m_restoreCurrent.clear();</span></span>
 <span id="L29"><span class="lineNum">      29</span>                 :             :             }</span>
 <span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">         165 :           });</span></span>
 <span id="L31"><span class="lineNum">      31</span>                 :             : </span>
 <span id="L32"><span class="lineNum">      32</span>                 :             :   // A burst of changes (a pull, a re-encryption) ends in one reload.</span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         227 :   m_reloadTimer.setSingleShot(true);</span></span>
-<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">         227 :   m_reloadTimer.setInterval(300);</span></span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">         227 :   connect(&amp;m_watcher, &amp;QFileSystemWatcher::directoryChanged, &amp;m_reloadTimer,</span></span>
-<span id="L36"><span class="lineNum">      36</span>                 :<span class="tlaGNC">         227 :           qOverload&lt;&gt;(&amp;QTimer::start));</span></span>
-<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">         227 :   connect(&amp;m_reloadTimer, &amp;QTimer::timeout, this, &amp;StoreTree::reload);</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         229 :   m_reloadTimer.setSingleShot(true);</span></span>
+<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">         229 :   m_reloadTimer.setInterval(300);</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">         229 :   connect(&amp;m_watcher, &amp;QFileSystemWatcher::directoryChanged, &amp;m_reloadTimer,</span></span>
+<span id="L36"><span class="lineNum">      36</span>                 :<span class="tlaGNC">         229 :           qOverload&lt;&gt;(&amp;QTimer::start));</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">         229 :   connect(&amp;m_reloadTimer, &amp;QTimer::timeout, this, &amp;StoreTree::reload);</span></span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :   // Also when a folder is expanded: the model does not always report a</span>
 <span id="L39"><span class="lineNum">      39</span>                 :             :   // listing (one it made while looking up a path, say).</span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">         227 :   connect(m_view, &amp;QTreeView::expanded, this, [this](const QModelIndex &amp;index) {</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          87 :     const QFileInfo info = m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
-<span id="L42"><span class="lineNum">      42</span>      [<span class="tlaGBC" title="Branch 0 was taken 87 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 87 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          87 :     if (info.isDir()) {</span></span>
-<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         174 :       watchDir(info.absoluteFilePath());</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">         229 :   connect(m_view, &amp;QTreeView::expanded, this, [this](const QModelIndex &amp;index) {</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          91 :     const QFileInfo info = m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
+<span id="L42"><span class="lineNum">      42</span>      [<span class="tlaGBC" title="Branch 0 was taken 91 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 91 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          91 :     if (info.isDir()) {</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         182 :       watchDir(info.absoluteFilePath());</span></span>
 <span id="L44"><span class="lineNum">      44</span>                 :             :     }</span>
-<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">          87 :   });</span></span>
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">         227 :   m_freshDeadline.setSingleShot(true);</span></span>
-<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">         227 :   m_freshDeadline.setInterval(3000);</span></span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         227 :   connect(&amp;m_freshDeadline, &amp;QTimer::timeout, this, &amp;StoreTree::swapInFresh);</span></span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">         227 : }</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">          91 :   });</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">         229 :   m_freshDeadline.setSingleShot(true);</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">         229 :   m_freshDeadline.setInterval(3000);</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         229 :   connect(&amp;m_freshDeadline, &amp;QTimer::timeout, this, &amp;StoreTree::swapInFresh);</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">         229 : }</span></span>
 <span id="L50"><span class="lineNum">      50</span>                 :             : </span>
-<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">         272 : auto StoreTree::makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt; {</span></span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         272 :   auto model = std::make_unique&lt;QFileSystemModel&gt;();</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         544 :   model-&gt;setNameFilters(QStringList() &lt;&lt; QStringLiteral(&quot;*.gpg&quot;));</span></span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         272 :   model-&gt;setNameFilterDisables(false);</span></span>
-<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         272 :   model-&gt;setOption(QFileSystemModel::DontWatchForChanges, true);</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">         274 : auto StoreTree::makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt; {</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         274 :   auto model = std::make_unique&lt;QFileSystemModel&gt;();</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         548 :   model-&gt;setNameFilters(QStringList() &lt;&lt; QStringLiteral(&quot;*.gpg&quot;));</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         274 :   model-&gt;setNameFilterDisables(false);</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         274 :   model-&gt;setOption(QFileSystemModel::DontWatchForChanges, true);</span></span>
 <span id="L56"><span class="lineNum">      56</span>                 :             :   QFileSystemModel *raw = model.get();</span>
-<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">         272 :   connect(raw, &amp;QFileSystemModel::directoryLoaded, this,</span></span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         272 :           [this, raw](const QString &amp;path) {</span></span>
-<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 210 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 44 times"> + </span>]:<span class="tlaGNC">         254 :             if (raw == m_fs.get()) {</span></span>
-<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">         210 :               shownListed(path);</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">         274 :   connect(raw, &amp;QFileSystemModel::directoryLoaded, this,</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         274 :           [this, raw](const QString &amp;path) {</span></span>
+<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 215 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 44 times"> + </span>]:<span class="tlaGNC">         259 :             if (raw == m_fs.get()) {</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">         215 :               shownListed(path);</span></span>
 <span id="L61"><span class="lineNum">      61</span>         [<span class="tlaGBC" title="Branch 0 was taken 42 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          44 :             } else if (raw == m_fresh.get()) {</span></span>
 <span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">          42 :               m_freshPending.remove(QDir::cleanPath(path));</span></span>
 <span id="L63"><span class="lineNum">      63</span>         [<span class="tlaGBC" title="Branch 0 was taken 42 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          42 :               if (m_freshPending.isEmpty()) {</span></span>
@@ -147,34 +147,34 @@
 <span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">          27 :                 QTimer::singleShot(0, this, &amp;StoreTree::swapInFresh);</span></span>
 <span id="L66"><span class="lineNum">      66</span>                 :             :               }</span>
 <span id="L67"><span class="lineNum">      67</span>                 :             :             }</span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         254 :           });</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         272 :   return model;</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         259 :           });</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         274 :   return model;</span></span>
 <span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaUNC">           0 : }</span></span>
 <span id="L71"><span class="lineNum">      71</span>                 :             : </span>
-<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         272 : void StoreTree::setUpColumns() {</span></span>
+<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         274 : void StoreTree::setUpColumns() {</span></span>
 <span id="L73"><span class="lineNum">      73</span>                 :             :   // Columns exist only once a source model is attached: hiding the size,</span>
 <span id="L74"><span class="lineNum">      74</span>                 :             :   // type and date ones is a no-op before that point, and addressing header</span>
 <span id="L75"><span class="lineNum">      75</span>                 :             :   // section 0 without any sections crashes on Qt 6.8.</span>
-<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         272 :   m_view-&gt;setColumnHidden(1, true);</span></span>
-<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">         272 :   m_view-&gt;setColumnHidden(2, true);</span></span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         272 :   m_view-&gt;setColumnHidden(3, true);</span></span>
-<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">         272 :   m_view-&gt;header()-&gt;setSectionResizeMode(0, QHeaderView::Stretch);</span></span>
-<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         272 :   m_view-&gt;sortByColumn(0, Qt::AscendingOrder);</span></span>
-<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         272 : }</span></span>
+<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         274 :   m_view-&gt;setColumnHidden(1, true);</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">         274 :   m_view-&gt;setColumnHidden(2, true);</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         274 :   m_view-&gt;setColumnHidden(3, true);</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">         274 :   m_view-&gt;header()-&gt;setSectionResizeMode(0, QHeaderView::Stretch);</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         274 :   m_view-&gt;sortByColumn(0, Qt::AscendingOrder);</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         274 : }</span></span>
 <span id="L82"><span class="lineNum">      82</span>                 :             : </span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         569 : void StoreTree::watchDir(const QString &amp;dir) {</span></span>
-<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         569 :   const QString clean = QDir::cleanPath(dir);</span></span>
-<span id="L85"><span class="lineNum">      85</span>      [<span class="tlaGBC" title="Branch 0 was taken 569 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 324 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 245 times"> + </span>]:<span class="tlaGNC">        1138 :   if (!m_watcher.directories().contains(clean)) {</span></span>
-<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         324 :     m_watcher.addPath(clean);</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         580 : void StoreTree::watchDir(const QString &amp;dir) {</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         580 :   const QString clean = QDir::cleanPath(dir);</span></span>
+<span id="L85"><span class="lineNum">      85</span>      [<span class="tlaGBC" title="Branch 0 was taken 580 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 330 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 250 times"> + </span>]:<span class="tlaGNC">        1160 :   if (!m_watcher.directories().contains(clean)) {</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         330 :     m_watcher.addPath(clean);</span></span>
 <span id="L87"><span class="lineNum">      87</span>                 :             :   }</span>
-<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">         569 : }</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">         580 : }</span></span>
 <span id="L89"><span class="lineNum">      89</span>                 :             : </span>
-<span id="L90"><span class="lineNum">      90</span>                 :<span class="tlaGNC">         210 : void StoreTree::shownListed(const QString &amp;path) {</span></span>
-<span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">         210 :   const QString clean = QDir::cleanPath(path);</span></span>
-<span id="L92"><span class="lineNum">      92</span>                 :<span class="tlaGNC">         210 :   watchDir(clean);</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 :<span class="tlaGNC">         215 : void StoreTree::shownListed(const QString &amp;path) {</span></span>
+<span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">         215 :   const QString clean = QDir::cleanPath(path);</span></span>
+<span id="L92"><span class="lineNum">      92</span>                 :<span class="tlaGNC">         215 :   watchDir(clean);</span></span>
 <span id="L93"><span class="lineNum">      93</span>                 :             :   // Listed during a build: the fresh model lists it too, or a search after</span>
 <span id="L94"><span class="lineNum">      94</span>                 :             :   // the swap would judge it by its name alone.</span>
-<span id="L95"><span class="lineNum">      95</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 209 times"> + </span>]:<span class="tlaGNC">         210 :   if (m_fresh != nullptr) {</span></span>
+<span id="L95"><span class="lineNum">      95</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 214 times"> + </span>]:<span class="tlaGNC">         215 :   if (m_fresh != nullptr) {</span></span>
 <span id="L96"><span class="lineNum">      96</span>                 :<span class="tlaGNC">           1 :     const QModelIndex fresh = m_fresh-&gt;index(clean);</span></span>
 <span id="L97"><span class="lineNum">      97</span>      [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           1 :     if (fresh.isValid() &amp;&amp; m_fresh-&gt;canFetchMore(fresh)) {</span></span>
 <span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">           1 :       m_freshPending.insert(clean);</span></span>
@@ -184,25 +184,25 @@
 <span id="L102"><span class="lineNum">     102</span>                 :             :   // The last listing a swap did not wait for: filter again, as folders it</span>
 <span id="L103"><span class="lineNum">     103</span>                 :             :   // judged before their rows came may match now.</span>
 <span id="L104"><span class="lineNum">     104</span>                 :             :   const bool lastLate =</span>
-<span id="L105"><span class="lineNum">     105</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 207 times"> + </span>]:<span class="tlaGNC">         210 :       m_stillListing.remove(clean) &amp;&amp; m_stillListing.isEmpty();</span></span>
-<span id="L106"><span class="lineNum">     106</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span> :<span class="tlaGNC">         212 :   if (lastLate &amp;&amp; !m_proxy.filterRegularExpression().pattern().isEmpty()) {</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 208 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 208 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
+<span id="L105"><span class="lineNum">     105</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 212 times"> + </span>]:<span class="tlaGNC">         215 :       m_stillListing.remove(clean) &amp;&amp; m_stillListing.isEmpty();</span></span>
+<span id="L106"><span class="lineNum">     106</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span><span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span> :<span class="tlaGNC">         217 :   if (lastLate &amp;&amp; !m_proxy.filterRegularExpression().pattern().isEmpty()) {</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 213 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 213 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;11&quot; was not taken"> - </span>]
 <span id="L107"><span class="lineNum">     107</span>                 :<span class="tlaGNC">           2 :     m_proxy.invalidate();</span></span>
 <span id="L108"><span class="lineNum">     108</span>                 :<span class="tlaGNC">           2 :     m_view-&gt;setRootIndex(m_proxy.rootIndexFor(m_store));</span></span>
 <span id="L109"><span class="lineNum">     109</span>                 :             :   }</span>
-<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">         210 :   restoreCurrent();</span></span>
-<span id="L111"><span class="lineNum">     111</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 208 times"> + </span>]:<span class="tlaGNC">         210 :   if (lastLate) {</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">         215 :   restoreCurrent();</span></span>
+<span id="L111"><span class="lineNum">     111</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 213 times"> + </span>]:<span class="tlaGNC">         215 :   if (lastLate) {</span></span>
 <span id="L112"><span class="lineNum">     112</span>                 :             :     // The wait ends with the late listings: a folder that does not show by</span>
 <span id="L113"><span class="lineNum">     113</span>                 :             :     // then is not made current later, steps after the user left it.</span>
 <span id="L114"><span class="lineNum">     114</span>                 :<span class="tlaGNC">           2 :     m_restoreCurrent.clear();</span></span>
 <span id="L115"><span class="lineNum">     115</span>                 :             :   }</span>
-<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">         210 :   emit directoryLoaded(path);</span></span>
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         210 : }</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">         215 :   emit directoryLoaded(path);</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         215 : }</span></span>
 <span id="L118"><span class="lineNum">     118</span>                 :             : </span>
-<span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">         331 : void StoreTree::restoreCurrent() {</span></span>
-<span id="L120"><span class="lineNum">     120</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 322 times"> + </span>]:<span class="tlaGNC">         331 :   if (m_restoreCurrent.isEmpty()) {</span></span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         329 :     return;</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">         337 : void StoreTree::restoreCurrent() {</span></span>
+<span id="L120"><span class="lineNum">     120</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 328 times"> + </span>]:<span class="tlaGNC">         337 :   if (m_restoreCurrent.isEmpty()) {</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         335 :     return;</span></span>
 <span id="L122"><span class="lineNum">     122</span>                 :             :   }</span>
 <span id="L123"><span class="lineNum">     123</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           9 :   if (!QFileInfo::exists(m_restoreCurrent)) {</span></span>
 <span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">           2 :     m_restoreCurrent.clear();</span></span>
@@ -339,46 +339,46 @@
 <span id="L253"><span class="lineNum">     253</span>                 :             :   }</span>
 <span id="L254"><span class="lineNum">     254</span>                 :             : }</span>
 <span id="L255"><span class="lineNum">     255</span>                 :             : </span>
-<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">         244 : void StoreTree::setStore(const QString &amp;path) {</span></span>
-<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">         244 :   m_store = path;</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">         246 : void StoreTree::setStore(const QString &amp;path) {</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">         246 :   m_store = path;</span></span>
 <span id="L258"><span class="lineNum">     258</span>                 :             :   // A build for the previous store is dropped; the folders watched were</span>
 <span id="L259"><span class="lineNum">     259</span>                 :             :   // that store's.</span>
-<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">         244 :   m_freshDeadline.stop();</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">         246 :   m_freshDeadline.stop();</span></span>
 <span id="L261"><span class="lineNum">     261</span>                 :             :   m_fresh.reset();</span>
 <span id="L262"><span class="lineNum">     262</span>                 :             :   m_freshPending.clear();</span>
 <span id="L263"><span class="lineNum">     263</span>                 :             :   m_stillListing.clear();</span>
-<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">         244 :   m_restoreCurrent.clear();</span></span>
-<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaGNC">         244 :   m_reloadAgain = false;</span></span>
-<span id="L266"><span class="lineNum">     266</span>         [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 227 times"> + </span>]:<span class="tlaGNC">         244 :   if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">         246 :   m_restoreCurrent.clear();</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaGNC">         246 :   m_reloadAgain = false;</span></span>
+<span id="L266"><span class="lineNum">     266</span>         [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 229 times"> + </span>]:<span class="tlaGNC">         246 :   if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {</span></span>
 <span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaGNC">          34 :     m_watcher.removePaths(watched);</span></span>
 <span id="L268"><span class="lineNum">     268</span>                 :             :   }</span>
 <span id="L269"><span class="lineNum">     269</span>                 :             :   // A fresh model for every store: one that listed this store before keeps</span>
 <span id="L270"><span class="lineNum">     270</span>                 :             :   // its folders cached and would show them as they were, unwatched while</span>
 <span id="L271"><span class="lineNum">     271</span>                 :             :   // another store was shown.</span>
-<span id="L272"><span class="lineNum">     272</span>         [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 227 times"> + </span>]:<span class="tlaGNC">         244 :   if (m_proxy.sourceModel() != nullptr) {</span></span>
+<span id="L272"><span class="lineNum">     272</span>         [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 229 times"> + </span>]:<span class="tlaGNC">         246 :   if (m_proxy.sourceModel() != nullptr) {</span></span>
 <span id="L273"><span class="lineNum">     273</span>                 :             :     m_retired = std::move(m_fs);</span>
 <span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaGNC">          34 :     m_fs = makeModel();</span></span>
 <span id="L275"><span class="lineNum">     275</span>                 :             :   }</span>
-<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">         244 :   const QModelIndex rootDir = m_fs-&gt;setRootPath(path);</span></span>
-<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">         244 :   m_fs-&gt;fetchMore(rootDir);</span></span>
-<span id="L278"><span class="lineNum">     278</span>                 :<span class="tlaGNC">         244 :   m_proxy.setModelAndStore(m_fs.get(), path);</span></span>
-<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">         244 :   setUpColumns();</span></span>
-<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">         244 :   m_proxy.setFilterRegularExpression(QRegularExpression());</span></span>
-<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">         244 :   m_view-&gt;setRootIndex(m_proxy.rootIndexFor(path));</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">         246 :   const QModelIndex rootDir = m_fs-&gt;setRootPath(path);</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">         246 :   m_fs-&gt;fetchMore(rootDir);</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :<span class="tlaGNC">         246 :   m_proxy.setModelAndStore(m_fs.get(), path);</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">         246 :   setUpColumns();</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">         246 :   m_proxy.setFilterRegularExpression(QRegularExpression());</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">         246 :   m_view-&gt;setRootIndex(m_proxy.rootIndexFor(path));</span></span>
 <span id="L282"><span class="lineNum">     282</span>                 :             :   // Not left to directoryLoaded alone: the root may be listed before then.</span>
-<span id="L283"><span class="lineNum">     283</span>      [<span class="tlaGBC" title="Branch 0 was taken 244 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 244 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         244 :   if (QFileInfo(path).isDir()) {</span></span>
-<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         244 :     watchDir(path);</span></span>
+<span id="L283"><span class="lineNum">     283</span>      [<span class="tlaGBC" title="Branch 0 was taken 246 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 246 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         246 :   if (QFileInfo(path).isDir()) {</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         246 :     watchDir(path);</span></span>
 <span id="L285"><span class="lineNum">     285</span>                 :             :   }</span>
-<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">         244 : }</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">         246 : }</span></span>
 <span id="L287"><span class="lineNum">     287</span>                 :             : </span>
-<span id="L288"><span class="lineNum">     288</span>                 :<span class="tlaGNC">         211 : void StoreTree::setPass(Pass *pass) { m_proxy.setPass(pass); }</span></span>
+<span id="L288"><span class="lineNum">     288</span>                 :<span class="tlaGNC">         213 : void StoreTree::setPass(Pass *pass) { m_proxy.setPass(pass); }</span></span>
 <span id="L289"><span class="lineNum">     289</span>                 :             : </span>
-<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">          93 : void StoreTree::setFilter(const QRegularExpression &amp;pattern) {</span></span>
-<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">          93 :   m_proxy.setFilterRegularExpression(pattern);</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">          94 : void StoreTree::setFilter(const QRegularExpression &amp;pattern) {</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">          94 :   m_proxy.setFilterRegularExpression(pattern);</span></span>
 <span id="L292"><span class="lineNum">     292</span>                 :             :   // Filtering re-derives the mapping; the root must be looked up again.</span>
-<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">          93 :   m_view-&gt;setRootIndex(m_proxy.rootIndexFor(m_store));</span></span>
-<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">          93 :   restoreCurrent();</span></span>
-<span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaGNC">          93 : }</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">          94 :   m_view-&gt;setRootIndex(m_proxy.rootIndexFor(m_store));</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">          94 :   restoreCurrent();</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaGNC">          94 : }</span></span>
 <span id="L296"><span class="lineNum">     296</span>                 :             : </span>
 <span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">          60 : auto StoreTree::dirFor(const QModelIndex &amp;index, bool forPass) const</span></span>
 <span id="L298"><span class="lineNum">     298</span>                 :             :     -&gt; QString {</span>
@@ -401,16 +401,16 @@
 <span id="L314"><span class="lineNum">     314</span>                 :<span class="tlaGNC">          53 :   return dirFor(m_view-&gt;currentIndex(), forPass);</span></span>
 <span id="L315"><span class="lineNum">     315</span>                 :             : }</span>
 <span id="L316"><span class="lineNum">     316</span>                 :             : </span>
-<span id="L317"><span class="lineNum">     317</span>                 :<span class="tlaGNC">          74 : auto StoreTree::fileFor(const QModelIndex &amp;index, bool forPass) const</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :<span class="tlaGNC">          75 : auto StoreTree::fileFor(const QModelIndex &amp;index, bool forPass) const</span></span>
 <span id="L318"><span class="lineNum">     318</span>                 :             :     -&gt; QString {</span>
-<span id="L319"><span class="lineNum">     319</span>         [<span class="tlaGBC" title="Branch 0 was taken 70 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">          71 :   if (!index.isValid() ||</span></span>
-<span id="L320"><span class="lineNum">     320</span>      [<span class="tlaGBC" title="Branch 0 was taken 71 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 70 times"> + </span>]:<span class="tlaGNC">         145 :       !m_fs-&gt;fileInfo(m_proxy.mapToSource(index)).isFile()) {</span></span>
+<span id="L319"><span class="lineNum">     319</span>         [<span class="tlaGBC" title="Branch 0 was taken 71 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">          72 :   if (!index.isValid() ||</span></span>
+<span id="L320"><span class="lineNum">     320</span>      [<span class="tlaGBC" title="Branch 0 was taken 72 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 71 times"> + </span>]:<span class="tlaGNC">         147 :       !m_fs-&gt;fileInfo(m_proxy.mapToSource(index)).isFile()) {</span></span>
 <span id="L321"><span class="lineNum">     321</span>                 :<span class="tlaGNC">           4 :     return {};</span></span>
 <span id="L322"><span class="lineNum">     322</span>                 :             :   }</span>
-<span id="L323"><span class="lineNum">     323</span>                 :<span class="tlaGNC">          70 :   QString filePath = m_fs-&gt;filePath(m_proxy.mapToSource(index));</span></span>
-<span id="L324"><span class="lineNum">     324</span>         [<span class="tlaGBC" title="Branch 0 was taken 63 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">          70 :   if (forPass) {</span></span>
-<span id="L325"><span class="lineNum">     325</span>                 :<span class="tlaGNC">         126 :     filePath = QDir(m_store).relativeFilePath(filePath);</span></span>
-<span id="L326"><span class="lineNum">     326</span>                 :<span class="tlaGNC">         126 :     filePath.replace(Util::endsWithGpg(), &quot;&quot;);</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :<span class="tlaGNC">          71 :   QString filePath = m_fs-&gt;filePath(m_proxy.mapToSource(index));</span></span>
+<span id="L324"><span class="lineNum">     324</span>         [<span class="tlaGBC" title="Branch 0 was taken 64 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">          71 :   if (forPass) {</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :<span class="tlaGNC">         128 :     filePath = QDir(m_store).relativeFilePath(filePath);</span></span>
+<span id="L326"><span class="lineNum">     326</span>                 :<span class="tlaGNC">         128 :     filePath.replace(Util::endsWithGpg(), &quot;&quot;);</span></span>
 <span id="L327"><span class="lineNum">     327</span>                 :             :   }</span>
 <span id="L328"><span class="lineNum">     328</span>                 :             :   return filePath;</span>
 <span id="L329"><span class="lineNum">     329</span>                 :             : }</span>
@@ -419,8 +419,8 @@
 <span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">           1 :   return fileFor(m_view-&gt;currentIndex(), forPass);</span></span>
 <span id="L333"><span class="lineNum">     333</span>                 :             : }</span>
 <span id="L334"><span class="lineNum">     334</span>                 :             : </span>
-<span id="L335"><span class="lineNum">     335</span>                 :<span class="tlaGNC">          99 : auto StoreTree::fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo {</span></span>
-<span id="L336"><span class="lineNum">     336</span>                 :<span class="tlaGNC">          99 :   return m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
+<span id="L335"><span class="lineNum">     335</span>                 :<span class="tlaGNC">         100 : auto StoreTree::fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo {</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 :<span class="tlaGNC">         100 :   return m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
 <span id="L337"><span class="lineNum">     337</span>                 :             : }</span>
 <span id="L338"><span class="lineNum">     338</span>                 :             : </span>
 <span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">         180 : auto StoreTree::indexFor(const QString &amp;path) const -&gt; QModelIndex {</span></span>
@@ -428,8 +428,8 @@
 <span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">         180 :   return src.isValid() ? m_proxy.mapFromSource(src) : QModelIndex();</span></span>
 <span id="L342"><span class="lineNum">     342</span>                 :             : }</span>
 <span id="L343"><span class="lineNum">     343</span>                 :             : </span>
-<span id="L344"><span class="lineNum">     344</span>                 :<span class="tlaGNC">          20 : auto StoreTree::rootIndex() -&gt; QModelIndex {</span></span>
-<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">          20 :   return m_proxy.rootIndexFor(m_store);</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :<span class="tlaGNC">          21 : auto StoreTree::rootIndex() -&gt; QModelIndex {</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :<span class="tlaGNC">          21 :   return m_proxy.rootIndexFor(m_store);</span></span>
 <span id="L346"><span class="lineNum">     346</span>                 :             : }</span>
 <span id="L347"><span class="lineNum">     347</span>                 :             : </span>
 <span id="L348"><span class="lineNum">     348</span>                 :<span class="tlaUNC">           0 : auto StoreTree::currentIndex() const -&gt; QModelIndex {</span></span>

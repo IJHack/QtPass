@@ -1,70 +1,74 @@
 <map id="MainWindow::cancelContentSearch" name="MainWindow::cancelContentSearch">
-<area shape="rect" id="Node000001" title=" " alt="" coords="2618,528,2823,573"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="2368,468,2564,513"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2605,524,2563,516,2564,511,2611,524"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1124,548,1275,576"/>
-<area shape="poly" id="edge41_Node000001_Node000004" title=" " alt="" coords="2625,577,2539,599,2440,618,2333,633,2226,638,1740,638,1607,632,1475,617,1357,598,1265,579,1265,574,1358,592,1476,612,1607,627,1740,633,2226,633,2333,627,2439,613,2538,594,2620,577"/>
-<area shape="rect" id="Node000018" href="$class_main_window.html#a6ed67aa63c63c4867166cb21115d64f7" title="Enter in the search box: in content&#45;search mode start (or, for an empty query, cancel) the grep; othe..." alt="" coords="1376,227,1561,271"/>
-<area shape="poly" id="edge43_Node000001_Node000018" title=" " alt="" coords="2687,516,2614,445,2563,402,2505,359,2441,319,2373,287,2300,265,2263,259,2226,257,1993,257,1561,253,1561,248,1994,252,2226,252,2264,254,2302,260,2374,282,2444,314,2508,354,2566,397,2617,441,2692,517"/>
-<area shape="rect" id="Node000025" href="$class_main_window.html#a7390a38fa0f78bcd05f797c70a959ac5" title="The content&#45;search toggle changed: switch the search box between name filtering and regex content sea..." alt="" coords="2362,673,2570,718"/>
-<area shape="poly" id="edge42_Node000001_Node000025" title=" " alt="" coords="2681,582,2629,621,2571,657,2531,675,2530,670,2568,652,2626,617,2676,583"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="2135,476,2314,504"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2350,490,2315,493,2315,488,2356,490"/>
-<area shape="rect" id="Node000017" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="1380,346,1558,374"/>
-<area shape="poly" id="edge40_Node000002_Node000017" title=" " alt="" coords="2351,471,2314,468,2085,428,1854,394,1698,378,1559,368,1558,362,1698,373,1855,389,2085,422,2315,462,2356,472"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2122,506,1855,544,1718,557,1580,565,1417,568,1276,567,1276,561,1417,563,1580,560,1718,552,1854,538,2117,507"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="1911,451,2078,479"/>
-<area shape="poly" id="edge14_Node000003_Node000010" title=" " alt="" coords="2117,479,2079,477,2079,472,2123,479"/>
-<area shape="rect" id="Node000019" href="$class_main_window.html#af679b5f4773b48738fc67c5d5179751d" title="The search box changed (name filtering only): drop the pending decrypt and the panel,..." alt="" coords="1903,553,2087,598"/>
-<area shape="poly" id="edge30_Node000003_Node000019" title=" " alt="" coords="2173,510,2058,555,2057,550,2168,511"/>
-<area shape="rect" id="Node000020" href="$class_main_window.html#adc7d4b2b210efab401f0b14641f80464" title="Handle a click on an item in the tree view." alt="" coords="1645,141,1838,186"/>
-<area shape="poly" id="edge31_Node000003_Node000020" title=" " alt="" coords="2187,467,1776,189,1777,184,2192,468"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,422,483,450"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1106,547,1041,540,898,524,785,517,673,506,530,482,426,453,426,447,532,477,674,501,786,511,898,519,1042,534,1111,547"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,535,232,563"/>
-<area shape="poly" id="edge13_Node000004_Node000007" title=" " alt="" coords="1107,580,1042,590,898,600,786,601,531,590,374,579,232,565,232,559,374,574,531,585,787,596,898,594,1041,585,1112,579"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="841,548,1011,576"/>
-<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="1106,563,1011,565,1011,560,1111,562"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="428,407,414,403,385,400,357,402,342,407,338,413,345,421,340,421,333,413,339,403,356,397,385,395,415,398,434,406"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,422,239,450"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="269,446,240,447,238,442,274,443"/>
-<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="336,458,158,537,155,532,338,454"/>
-<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="253,424,289,426,284,428,255,429"/>
-<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="166,521,151,516,122,514,94,516,79,521,75,526,82,534,77,535,70,526,76,516,93,511,122,509,153,511,171,519"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,548,762,576"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="823,563,763,565,762,560,828,562"/>
-<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="563,544,530,533,457,492,404,452,404,447,460,487,532,528,569,544"/>
-<area shape="poly" id="edge15_Node000010_Node000004" title=" " alt="" coords="1940,483,1855,508,1694,532,1533,548,1276,563,1275,558,1533,543,1693,527,1854,502,1934,484"/>
-<area shape="poly" id="edge16_Node000010_Node000005" title=" " alt="" coords="1917,447,1854,438,1663,417,1470,413,925,413,687,419,484,431,483,426,686,414,925,408,1470,408,1663,412,1855,433,1922,447"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1641,448,1842,493"/>
-<area shape="poly" id="edge17_Node000010_Node000011" title=" " alt="" coords="1893,467,1843,471,1842,466,1898,467"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="1628,295,1855,323"/>
-<area shape="poly" id="edge21_Node000010_Node000013" title=" " alt="" coords="1955,442,1765,326,1767,321,1960,443"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="1357,456,1580,484"/>
-<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="1623,471,1581,473,1581,468,1628,470"/>
-<area shape="poly" id="edge19_Node000012_Node000004" title=" " alt="" coords="1414,489,1243,550,1242,545,1409,490"/>
-<area shape="poly" id="edge20_Node000012_Node000005" title=" " alt="" coords="1340,469,484,441,484,436,1342,464"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="1090,270,1309,298"/>
-<area shape="poly" id="edge22_Node000013_Node000014" title=" " alt="" coords="1610,304,1309,291,1309,286,1615,303"/>
-<area shape="poly" id="edge27_Node000013_Node000017" title=" " alt="" coords="1646,327,1548,348,1547,343,1651,326"/>
-<area shape="poly" id="edge29_Node000013_Node000018" title=" " alt="" coords="1658,291,1561,272,1561,267,1663,291"/>
-<area shape="poly" id="edge23_Node000014_Node000005" title=" " alt="" coords="1072,288,934,296,778,306,634,322,576,332,532,344,494,360,458,382,404,423,400,419,455,378,491,356,530,338,575,327,633,317,777,301,934,291,1077,286"/>
-<area shape="rect" id="Node000015" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="810,244,1042,272"/>
-<area shape="poly" id="edge24_Node000014_Node000015" title=" " alt="" coords="1072,273,1043,272,1042,266,1077,272"/>
-<area shape="rect" id="Node000016" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="620,244,674,272"/>
-<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="792,259,675,261,673,256,797,257"/>
-<area shape="poly" id="edge26_Node000016_Node000016" title=" " alt="" coords="686,243,693,236,690,230,675,225,647,223,615,226,601,233,600,235,602,239,622,251,617,251,599,243,595,236,597,229,614,221,647,218,676,220,693,226,698,236,690,247"/>
-<area shape="poly" id="edge28_Node000017_Node000005" title=" " alt="" coords="1362,355,1203,353,995,355,763,367,646,378,531,394,475,408,425,424,423,419,473,402,531,389,645,373,763,361,995,349,1203,348,1367,354"/>
-<area shape="poly" id="edge37_Node000020_Node000018" title=" " alt="" coords="1651,192,1581,217,1544,229,1542,224,1580,212,1656,190"/>
-<area shape="rect" id="Node000021" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="813,147,1039,175"/>
-<area shape="poly" id="edge32_Node000020_Node000021" title=" " alt="" coords="1627,164,1039,164,1039,159,1632,162"/>
-<area shape="rect" id="Node000022" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="1096,44,1303,72"/>
-<area shape="poly" id="edge34_Node000020_Node000022" title=" " alt="" coords="1646,137,1580,122,1435,95,1304,75,1303,69,1436,90,1581,117,1652,137"/>
-<area shape="rect" id="Node000023" href="$class_main_window.html#a7cb8cceb6798c42b16f050462c37650f" title="A content&#45;search result was clicked: select the entry in the tree, show it, and go back to the tree (..." alt="" coords="1362,5,1575,50"/>
-<area shape="poly" id="edge35_Node000020_Node000023" title=" " alt="" coords="1690,133,1638,103,1579,71,1537,53,1537,48,1581,67,1641,98,1696,133"/>
-<area shape="rect" id="Node000024" href="$class_main_window.html#aa9c1d2737d74bd8b610e33ab6156771e" title="Makes index current and opens it, as a click on it would." alt="" coords="1358,175,1579,203"/>
-<area shape="poly" id="edge38_Node000020_Node000024" title=" " alt="" coords="1627,175,1580,181,1579,176,1632,173"/>
-<area shape="poly" id="edge33_Node000021_Node000005" title=" " alt="" coords="795,151,733,154,664,163,595,181,563,195,532,211,503,233,478,260,437,321,409,379,393,423,388,420,404,377,432,318,474,257,500,229,530,207,561,190,594,176,663,158,732,149,800,149"/>
-<area shape="poly" id="edge36_Node000023_Node000022" title=" " alt="" coords="1344,42,1304,49,1303,44,1349,41"/>
-<area shape="poly" id="edge39_Node000024_Node000014" title=" " alt="" coords="1378,208,1358,217,1288,244,1230,272,1228,267,1286,239,1356,212,1383,206"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="2613,319,2818,363"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a892f7b518075a656bdad4b0ecf9af5f4" title="Empty the content search results and, if they were showing, put the tree back and leave content searc..." alt="" coords="2363,205,2559,250"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2647,312,2513,253,2514,248,2652,312"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1112,102,1264,130"/>
+<area shape="poly" id="edge43_Node000001_Node000004" title=" " alt="" coords="2685,306,2614,226,2564,177,2507,129,2442,84,2372,47,2298,22,2260,16,2221,13,1735,13,1538,9,1453,15,1347,38,1308,52,1271,69,1212,104,1209,99,1268,65,1306,47,1345,33,1453,10,1538,3,1735,8,2221,8,2261,10,2299,17,2374,42,2445,79,2510,124,2568,173,2618,223,2690,307"/>
+<area shape="rect" id="Node000020" href="$class_main_window.html#a6ed67aa63c63c4867166cb21115d64f7" title="Enter in the search box: in content&#45;search mode start (or, for an empty query, cancel) the grep; othe..." alt="" coords="1096,407,1280,451"/>
+<area shape="poly" id="edge45_Node000001_Node000020" title=" " alt="" coords="2613,367,2527,388,2429,405,2325,418,2221,422,1735,422,1281,429,1280,424,1735,417,2221,417,2325,412,2429,400,2526,383,2607,368"/>
+<area shape="rect" id="Node000027" href="$class_main_window.html#a7390a38fa0f78bcd05f797c70a959ac5" title="The content&#45;search toggle changed: switch the search box between name filtering and regex content sea..." alt="" coords="2357,457,2565,502"/>
+<area shape="poly" id="edge44_Node000001_Node000027" title=" " alt="" coords="2673,372,2622,408,2566,441,2525,460,2524,454,2563,436,2619,404,2668,373"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#abf59e43f7b3141fb5c25565c92e3abdb" title="Empty the display panel and the text browser, and leave content search if its results were showing." alt="" coords="2130,214,2309,242"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2345,228,2310,230,2310,225,2351,228"/>
+<area shape="rect" id="Node000017" href="$class_main_window.html#ad3c41db78ea5f1d67d0ffbf7ade2d079" title=" " alt="" coords="1372,47,1550,75"/>
+<area shape="poly" id="edge42_Node000002_Node000017" title=" " alt="" coords="2367,200,2234,165,2081,129,1937,104,1791,86,1550,68,1550,62,1791,81,1937,99,2083,124,2235,160,2373,201"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2179,205,2134,184,2081,165,1968,140,1851,123,1734,112,1620,106,1415,105,1264,112,1263,107,1415,100,1620,101,1734,107,1852,118,1969,135,2083,160,2136,179,2185,206"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#ad4cf3e2c819cac398728a82f1cf05f3e" title="Clear the current tree view selection." alt="" coords="1906,243,2074,271"/>
+<area shape="poly" id="edge14_Node000003_Node000010" title=" " alt="" coords="2112,242,2074,249,2073,244,2118,241"/>
+<area shape="rect" id="Node000021" href="$class_main_window.html#af679b5f4773b48738fc67c5d5179751d" title="The search box changed (name filtering only): drop the pending decrypt and the panel,..." alt="" coords="1898,175,2082,219"/>
+<area shape="poly" id="edge32_Node000003_Node000021" title=" " alt="" coords="2112,214,2082,212,2082,207,2117,214"/>
+<area shape="rect" id="Node000022" href="$class_main_window.html#adc7d4b2b210efab401f0b14641f80464" title="Handle a click on an item in the tree view." alt="" coords="1364,492,1557,537"/>
+<area shape="poly" id="edge33_Node000003_Node000022" title=" " alt="" coords="2172,247,2083,285,1525,494,1524,489,2081,280,2167,249"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,178,483,206"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1094,112,983,111,841,113,686,122,532,144,471,160,420,180,417,175,470,155,530,139,685,117,841,107,983,106,1099,110"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,77,232,104"/>
+<area shape="poly" id="edge13_Node000004_Node000007" title=" " alt="" coords="1095,99,1029,93,808,81,587,79,388,82,233,87,231,82,388,77,587,74,808,76,1030,88,1100,98"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="835,153,1005,180"/>
+<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="1094,134,998,155,996,149,1099,132"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="428,163,414,159,385,157,357,159,342,163,338,169,345,177,340,178,333,169,339,159,356,153,385,151,415,154,433,162"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,178,239,206"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="269,202,240,203,238,198,273,199"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="330,174,161,108,160,102,335,170"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="253,180,289,182,284,185,255,185"/>
+<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="166,63,151,58,122,55,94,57,79,62,75,67,82,75,77,77,70,68,76,58,93,52,122,50,153,52,171,60"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,153,762,180"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="817,167,763,169,762,164,822,166"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="513,180,485,185,482,180,518,178"/>
+<area shape="poly" id="edge15_Node000010_Node000004" title=" " alt="" coords="1906,237,1896,234,1881,223,1872,211,1863,200,1849,190,1615,162,1264,126,1264,121,1616,157,1851,185,1867,196,1876,207,1885,219,1899,230,1911,238"/>
+<area shape="poly" id="edge16_Node000010_Node000005" title=" " alt="" coords="1888,260,1578,267,1189,270,919,270,786,264,655,248,538,228,448,209,447,204,539,223,656,243,786,259,919,265,1189,265,1578,262,1893,259"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1636,200,1837,245"/>
+<area shape="poly" id="edge17_Node000010_Node000011" title=" " alt="" coords="1888,244,1838,239,1837,234,1893,243"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a661b52ed29bc2ff2b16d973c8306fdca" title="searchTimer fired: filter the tree on the typed words (matched literally, in order,..." alt="" coords="1623,319,1850,347"/>
+<area shape="poly" id="edge21_Node000010_Node000013" title=" " alt="" coords="1932,276,1850,304,1790,321,1789,316,1849,299,1927,277"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="1349,203,1572,231"/>
+<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="1618,221,1573,222,1572,217,1623,220"/>
+<area shape="poly" id="edge19_Node000012_Node000004" title=" " alt="" coords="1393,198,1345,184,1221,133,1221,128,1347,179,1399,198"/>
+<area shape="poly" id="edge20_Node000012_Node000005" title=" " alt="" coords="1332,217,484,197,483,191,1335,212"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="810,526,1030,554"/>
+<area shape="poly" id="edge22_Node000013_Node000014" title=" " alt="" coords="1605,323,1468,317,1315,315,1176,323,1120,332,1079,346,1050,364,1024,385,981,437,949,488,929,528,926,523,944,485,976,434,1021,382,1047,359,1077,341,1119,327,1175,318,1315,310,1468,312,1610,322"/>
+<area shape="poly" id="edge27_Node000013_Node000017" title=" " alt="" coords="1694,311,1658,289,1621,259,1596,227,1573,193,1474,78,1476,73,1577,190,1600,224,1625,255,1661,285,1699,312"/>
+<area shape="rect" id="Node000018" href="$class_main_window.html#ab2b99c9e567185d95a27e0af01a2354a" title="Filter the tree now when the search delay is still running, so Return in the search box and Down out ..." alt="" coords="1346,355,1575,383"/>
+<area shape="poly" id="edge29_Node000013_Node000018" title=" " alt="" coords="1608,350,1572,357,1571,352,1613,349"/>
+<area shape="poly" id="edge23_Node000014_Node000005" title=" " alt="" coords="844,521,775,501,693,469,608,428,529,375,484,332,444,284,394,208,395,203,448,281,488,328,533,371,610,423,695,465,777,496,849,521"/>
+<area shape="rect" id="Node000015" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="531,526,762,554"/>
+<area shape="poly" id="edge24_Node000014_Node000015" title=" " alt="" coords="792,540,763,542,763,537,797,540"/>
+<area shape="rect" id="Node000016" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="358,526,412,554"/>
+<area shape="poly" id="edge25_Node000015_Node000016" title=" " alt="" coords="513,540,413,542,412,537,518,539"/>
+<area shape="poly" id="edge26_Node000016_Node000016" title=" " alt="" coords="424,524,431,517,428,512,413,507,385,505,353,507,339,514,338,517,341,520,360,533,355,532,337,524,333,517,335,511,352,502,385,499,414,502,431,508,436,518,427,528"/>
+<area shape="poly" id="edge28_Node000017_Node000005" title=" " alt="" coords="1353,51,1194,44,986,45,873,51,758,64,643,84,532,112,495,126,461,144,406,180,403,176,458,139,493,121,530,107,642,78,757,59,873,46,986,39,1194,39,1359,50"/>
+<area shape="rect" id="Node000019" href="$class_main_window.html#aa07eb275a856e189c141fde5b69a7166" title="Filter events from watched objects." alt="" coords="1097,355,1279,383"/>
+<area shape="poly" id="edge30_Node000018_Node000019" title=" " alt="" coords="1328,369,1280,372,1279,367,1333,369"/>
+<area shape="poly" id="edge31_Node000018_Node000020" title=" " alt="" coords="1382,386,1281,412,1280,406,1377,387"/>
+<area shape="poly" id="edge39_Node000022_Node000020" title=" " alt="" coords="1369,487,1261,455,1262,449,1375,487"/>
+<area shape="rect" id="Node000023" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="534,334,759,362"/>
+<area shape="poly" id="edge34_Node000022_Node000023" title=" " alt="" coords="1346,504,1218,490,1077,466,968,442,861,414,693,365,693,360,862,409,969,437,1078,461,1219,485,1351,504"/>
+<area shape="rect" id="Node000024" href="$class_main_window.html#a55ae3e0d4303334ccabae0a5050cfd88" title="Handle keyboard shortcuts." alt="" coords="816,615,1024,643"/>
+<area shape="poly" id="edge36_Node000022_Node000024" title=" " alt="" coords="1430,547,1373,598,1337,620,1299,637,1259,648,1218,655,1136,659,1058,655,992,646,992,641,1058,650,1136,654,1218,649,1258,643,1297,632,1335,616,1369,594,1425,549"/>
+<area shape="rect" id="Node000025" href="$class_main_window.html#a7cb8cceb6798c42b16f050462c37650f" title="A content&#45;search result was clicked: select the entry in the tree, show it, and go back to the tree (..." alt="" coords="1082,577,1294,622"/>
+<area shape="poly" id="edge37_Node000022_Node000025" title=" " alt="" coords="1375,542,1262,580,1261,574,1370,542"/>
+<area shape="rect" id="Node000026" href="$class_main_window.html#aa9c1d2737d74bd8b610e33ab6156771e" title="Makes index current and opens it, as a click on it would." alt="" coords="1078,526,1298,554"/>
+<area shape="poly" id="edge40_Node000022_Node000026" title=" " alt="" coords="1346,525,1299,532,1298,527,1351,525"/>
+<area shape="poly" id="edge35_Node000023_Node000005" title=" " alt="" coords="601,327,530,289,407,209,407,204,532,284,606,326"/>
+<area shape="poly" id="edge38_Node000025_Node000024" title=" " alt="" coords="1069,613,1024,620,1024,615,1064,613"/>
+<area shape="poly" id="edge41_Node000026_Node000014" title=" " alt="" coords="1059,540,1030,542,1030,537,1065,540"/>
 </map>

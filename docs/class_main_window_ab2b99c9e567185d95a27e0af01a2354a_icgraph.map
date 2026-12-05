@@ -1,0 +1,7 @@
+<map id="MainWindow::runPendingSearch" name="MainWindow::runPendingSearch">
+<area shape="rect" id="Node000001" title="Filter the tree now when the search delay is still running, so Return in the search box and Down out ..." alt="" coords="238,36,467,64"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#aa07eb275a856e189c141fde5b69a7166" title="Filter events from watched objects." alt="" coords="6,5,189,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,35,189,33,189,27,225,34"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a6ed67aa63c63c4867166cb21115d64f7" title="Enter in the search box: in content&#45;search mode start (or, for an empty query, cancel) the grep; othe..." alt="" coords="5,57,190,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,65,191,71,190,66,225,64"/>
+</map>

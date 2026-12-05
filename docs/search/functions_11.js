@@ -112,5 +112,6 @@ var searchData=
   ['runlabel_109',['runLabel',['../mainwindow_8cpp.html#a08472dd6b8876c7a7e0bb2e1daf0b2fa',1,'mainwindow.cpp']]],
   ['runningid_110',['runningId',['../class_executor.html#a78c8ba8bc37b3c67f606c2f96a4ebb0b',1,'Executor']]],
   ['runningprocess_111',['runningProcess',['../class_pass.html#a56556463ded1d88f2ea4cc53d5e7599c',1,'Pass']]],
-  ['runningserial_112',['runningSerial',['../class_executor.html#a55be45debf8d8f9b1b0fa24c11c59c4a',1,'Executor::runningSerial()'],['../class_pass.html#a9fbe2626c75359e1239f8089729faaf2',1,'Pass::runningSerial()']]]
+  ['runningserial_112',['runningSerial',['../class_executor.html#a55be45debf8d8f9b1b0fa24c11c59c4a',1,'Executor::runningSerial()'],['../class_pass.html#a9fbe2626c75359e1239f8089729faaf2',1,'Pass::runningSerial()']]],
+  ['runpendingsearch_113',['runPendingSearch',['../class_main_window.html#ab2b99c9e567185d95a27e0af01a2354a',1,'MainWindow']]]
 ];

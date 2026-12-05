@@ -87,6 +87,7 @@ var class_main_window =
     [ "renameFolder", "class_main_window.html#a0e788394d24c96b5c2e35126f0c2cc1a", null ],
     [ "renamePassword", "class_main_window.html#af58bd54fe790497dd1d8793619c94661", null ],
     [ "restoreWindow", "class_main_window.html#a9630f0fe0e0941a7996d68014f837ed5", null ],
+    [ "runPendingSearch", "class_main_window.html#ab2b99c9e567185d95a27e0af01a2354a", null ],
     [ "saveWindowState", "class_main_window.html#a1d5b5aae0498c5c573de7f00c47fac3a", null ],
     [ "selectFirstFile", "class_main_window.html#a7491c2974ab54018ac9a7d1738a4f654", null ],
     [ "setPassword", "class_main_window.html#a2b0351f339c894215610f1b3557c8630", null ],

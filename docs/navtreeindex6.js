@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"class_users_dialog.html#a5dab072f562c9a18ad7c68a25a552e78":[1,2,10,42],
 "class_users_dialog.html#a63e446d81e383b7ee8b21cb4ab5a8c8b":[1,2,10,45],
 "class_users_dialog.html#a6d7caab10693c9c45c0089c931f5843b":[1,2,10,34],
 "class_users_dialog.html#a72f07ae1b408688108f0855624c789d2":[1,2,10,23],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "group__secrets.html":[1,6],
 "group__settings.html":[1,4],
 "group__store.html":[1,3],
-"group__support.html":[1,7],
-"group__ui.html":[1,5]
+"group__support.html":[1,7]
 };
