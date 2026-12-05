@@ -1296,6 +1296,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   list such names, so the entry, or the folder with everything in it, was
   gone from QtPass with no way to rename it back there (scan
   ANT-2026-6JZX4S27).
+- A failed save in the password dialog shows the start and end of the
+  error, not all of it, as the error boxes do. Git's whole error went on
+  the status line, and a pushed `.gitattributes` with thousands of bad
+  lines made the dialog as tall as that (scan ANT-2026-J1OLDGTJ).
 - A `# secret:` mark in a template hides a field written with a colon in
   its name. `Card: PIN: 4821` is read as the field `Card`, but the mark
   `# secret: Card: PIN` named `Card: PIN`, so the PIN stayed visible. A

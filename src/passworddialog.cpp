@@ -12,6 +12,7 @@
 #include "pass.h"
 #include "passwordconfiguration.h"
 #include "pathvalidator.h"
+#include "plainmessagebox.h"
 #include "qtpasssettings.h"
 #include "secretlineedit.h"
 #include "secretplaintextedit.h"
@@ -50,6 +51,10 @@ constexpr const char *kOtpEditedProperty = "qtpassOtpEdited";
 /// Dynamic property holding a field row's verbatim source line, so
 /// getPassword() can write an untouched field back exactly as it was read.
 constexpr const char *kOriginalLineProperty = "qtpassOriginalLine";
+/// The most lines of an error showNotSaved() puts on the status label.
+constexpr qsizetype kNotSavedLines = 8;
+/// The most characters of an error showNotSaved() puts on the status label.
+constexpr qsizetype kNotSavedChars = 800;
 } // namespace
 
 PasswordDialog::PasswordDialog(PasswordConfiguration passConfig,
@@ -321,7 +326,14 @@ void PasswordDialog::showNotSaved(const QString &err) {
   if (!m_storeRoot.isEmpty()) {
     validateNewEntry(); // gates OK on the name again
   }
-  ui->statusLabel->setText(tr("Not saved: %1").arg(err.trimmed()));
+  // The label grows with its text: a pushed .gitattributes with many bad
+  // lines made git's error, and the dialog, as tall as that (scan
+  // ANT-2026-J1OLDGTJ). Its start and end, as the error boxes show: the
+  // end is where git says what went wrong.
+  ui->statusLabel->setText(
+      tr("Not saved: %1")
+          .arg(PlainMessageBox::abridged(Util::displayable(err.trimmed()),
+                                         kNotSavedLines, kNotSavedChars)));
 }
 
 void PasswordDialog::on_rejected() { setPassword(QString()); }

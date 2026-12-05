@@ -83,14 +83,18 @@ auto part(const QString &text, qsizetype lines, qsizetype chars, bool fromEnd)
  */
 auto bounded(const QString &text, bool *cut) -> QString {
   *cut = text.size() > kMaxChars || text.count(QLatin1Char('\n')) >= kMaxLines;
-  if (!*cut) {
-    return text;
-  }
-  return part(text, kMaxLines / 2, kMaxChars / 2, false) +
-         QStringLiteral("\n\u2026\n") +
-         part(text, kMaxLines / 2, kMaxChars / 2, true);
+  return *cut ? PlainMessageBox::abridged(text, kMaxLines, kMaxChars) : text;
 }
 } // namespace
+
+auto PlainMessageBox::abridged(const QString &text, qsizetype lines,
+                               qsizetype chars) -> QString {
+  if (text.size() <= chars && text.count(QLatin1Char('\n')) < lines) {
+    return text;
+  }
+  return part(text, lines / 2, chars / 2, false) +
+         QStringLiteral("\n\u2026\n") + part(text, lines / 2, chars / 2, true);
+}
 
 auto PlainMessageBox::show(QWidget *parent, QMessageBox::Icon icon,
                            const QString &title, const QString &text,
