@@ -209,6 +209,13 @@ void RealPass::Remove(QString file, bool isDir) {
     emit finishedRemove(QString(), QString());
     return;
   }
+  // The checks above saw the store as it is now. A pull still in flight
+  // can turn the folder into a link after them, and `pass rm -rf`, queued
+  // behind the pull, would then empty what the link points to.
+  if (refusePendingPull()) {
+    emit finishedRemove(QString(), QString());
+    return;
+  }
   executePass(PASS_REMOVE, {"rm", (isDir ? "-rf" : "-f"), "--", file});
 }
 

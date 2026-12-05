@@ -316,6 +316,11 @@ void ImitatePass::Remove(QString file, bool isDir) {
                       .arg(QDir(m_settings.passStore).relativeFilePath(file)));
     return;
   }
+  // The link checks here see the store as it is now; a pull still in flight
+  // can change what they saw.
+  if (refusePendingPull()) {
+    return;
+  }
   // A symbolic link found inside the store (one a `git pull` may have brought
   // in) is not a folder of the store. Never recurse through it: that would
   // empty whatever it points to outside the store. Remove the link itself only.

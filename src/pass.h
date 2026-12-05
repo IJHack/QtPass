@@ -437,6 +437,17 @@ public:
    * @return true when no command waits or runs.
    */
   [[nodiscard]] auto isIdle() const -> bool { return exec.isIdle(); }
+
+  /**
+   * @brief Refuse a delete while a Git pull is queued or running.
+   *
+   * A delete checks at call time that its target is no link and lies under
+   * none. A pull still in flight can make it one after that check, and the
+   * delete, queued behind the pull, would then run through the link. Says
+   * so (critical()) when it refuses; the caller ends its own operation.
+   * @return true when a pull is in flight and the delete must not go on.
+   */
+  [[nodiscard]] auto refusePendingPull() -> bool;
   /**
    * @brief Stop the queued command that is running now
    *        (Executor::stopRunning()); it then ends as a failed run.

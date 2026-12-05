@@ -31,6 +31,7 @@ private Q_SLOTS:
   void gitPullBlockingSaysWhenItFails();
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
   void theProbeHandsAddressesAsTheBackendEncrypts();
+  void removeIsRefusedWhileAPullIsInFlight();
 
 private:
   QTemporaryDir m_dir;
@@ -337,6 +338,69 @@ void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
   const int r = argv.indexOf(QStringLiteral("-r"));
   QVERIFY(r >= 0);
   QCOMPARE(argv.value(r + 1), QStringLiteral("bob@example.com"));
+#endif
+}
+
+/**
+ * @brief A delete asked for while a Git pull is queued or running is
+ *        refused: its link checks saw the store before the pull, which can
+ *        turn the folder into a link that `pass rm -rf` then follows (scan
+ *        finding ANT-2026-PME28PZX). After the pull it runs.
+ */
+void tst_realpass::removeIsRefusedWhileAPullIsInFlight() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store =
+      tmp.filePath(QStringLiteral("store")) + QLatin1Char('/');
+  QVERIFY(QDir().mkpath(store + QStringLiteral("team")));
+  const QString log = tmp.filePath(QStringLiteral("argv.log"));
+  const QString script = tmp.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    // A pull that takes a while; every call's arguments on one line.
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") + log.toUtf8() +
+            "'\nif [ \"$1 $2\" = 'git pull' ]; then sleep 1; fi\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto logged = [&log]() -> QStringList {
+    QFile f(log);
+    if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) {
+      return {};
+    }
+    return QString::fromUtf8(f.readAll())
+        .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+  };
+
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store;
+  s.usePass = true;
+  s.useGit = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy removeSpy(&pass, &Pass::finishedRemove);
+
+  pass.GitPull();
+  pass.Remove(QStringLiteral("team/"), true);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Update in progress"));
+  QCOMPARE(removeSpy.count(), 1);
+  QTRY_VERIFY_WITH_TIMEOUT(pass.isIdle(), 10000);
+  QCOMPARE(logged(), QStringList{QStringLiteral("git pull")});
+
+  pass.Remove(QStringLiteral("team/"), true);
+  QTRY_VERIFY_WITH_TIMEOUT(logged().size() == 2, 10000);
+  QCOMPARE(logged().at(1), QStringLiteral("rm -rf -- team/"));
+  QCOMPARE(criticalSpy.count(), 1);
 #endif
 }
 
