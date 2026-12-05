@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 23:34:20</td>
+            <td class="headerValue">2026-12-05 12:58:39</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -152,9 +152,9 @@
 <span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">         408 :   return resolved.mid(rootCanon.size() + 1);</span></span>
 <span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaGNC">         277 : }</span></span>
 <span id="L72"><span class="lineNum">      72</span>                 :             : </span>
-<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         604 : auto PathValidator::isTargetSpelled(const QString &amp;storeRoot,</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">         607 : auto PathValidator::isTargetSpelled(const QString &amp;storeRoot,</span></span>
 <span id="L74"><span class="lineNum">      74</span>                 :             :                                     const QString &amp;path) -&gt; bool {</span>
-<span id="L75"><span class="lineNum">      75</span>   [<span class="tlaGBC" title="Branch 0 was taken 604 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 602 times"> + </span>]:<span class="tlaGNC">        1208 :   if (storeRoot.isEmpty() || !QDir::isAbsolutePath(path)) {</span></span>
+<span id="L75"><span class="lineNum">      75</span>   [<span class="tlaGBC" title="Branch 0 was taken 607 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 605 times"> + </span>]:<span class="tlaGNC">        1214 :   if (storeRoot.isEmpty() || !QDir::isAbsolutePath(path)) {</span></span>
 <span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">           2 :     return false;</span></span>
 <span id="L77"><span class="lineNum">      77</span>                 :             :   }</span>
 <span id="L78"><span class="lineNum">      78</span>                 :             : #ifdef Q_OS_WIN</span>
@@ -162,10 +162,10 @@
 <span id="L80"><span class="lineNum">      80</span>                 :             : #else</span>
 <span id="L81"><span class="lineNum">      81</span>                 :             :   constexpr auto cs = Qt::CaseSensitive;</span>
 <span id="L82"><span class="lineNum">      82</span>                 :             : #endif</span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         602 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
-<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         602 :   const QString canonical = QDir(root).canonicalPath();</span></span>
-<span id="L85"><span class="lineNum">      85</span>   [<span class="tlaGBC" title="Branch 0 was taken 602 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 595 times"> + </span>]:<span class="tlaGNC">         602 :   if (canonical.isEmpty() || canonical.compare(root, cs) == 0) {</span></span>
-<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         595 :     return false;</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">         605 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         605 :   const QString canonical = QDir(root).canonicalPath();</span></span>
+<span id="L85"><span class="lineNum">      85</span>   [<span class="tlaGBC" title="Branch 0 was taken 605 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 598 times"> + </span>]:<span class="tlaGNC">         605 :   if (canonical.isEmpty() || canonical.compare(root, cs) == 0) {</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         598 :     return false;</span></span>
 <span id="L87"><span class="lineNum">      87</span>                 :             :   }</span>
 <span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">          12 :   const auto atOrUnder = [](const QString &amp;p, const QString &amp;dir) {</span></span>
 <span id="L89"><span class="lineNum">      89</span>                 :             :     const QString prefix =</span>

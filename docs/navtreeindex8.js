@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"struct_app_settings.html#ac69e7514bfb4ab78d83383ab8feb5049":[1,4,1,9],
 "struct_app_settings.html#ac73a141ef053548af932d5d6cc56e1b9":[1,4,1,47],
 "struct_app_settings.html#acde4fd8eb037e48e5185cf7e31fc6903":[1,4,1,1],
 "struct_app_settings.html#adcdcefd0f896681f9ec31ca33cb5232b":[1,4,1,50],

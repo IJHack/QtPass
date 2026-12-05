@@ -51,12 +51,13 @@ var searchData=
   ['gitready_48',['gitReady',['../class_imitate_pass.html#a667dcc58337f142307a3f98aaaed8219',1,'ImitatePass']]],
   ['gitstorevariables_49',['gitStoreVariables',['../class_util.html#a98271dbaefe09960e1eaded52fed2694',1,'Util']]],
   ['gittracks_50',['gitTracks',['../class_imitate_pass.html#a568cee878638fa0cbc4c862060ea35b3',1,'ImitatePass']]],
-  ['gpgenvironment_51',['gpgEnvironment',['../class_profile_init.html#aa5826d5206206e64edd2fce29d06b2af',1,'ProfileInit']]],
-  ['gpgerrormessage_52',['gpgErrorMessage',['../pass_8cpp.html#a388f8d7993f9747d0a97070d93faf6bc',1,'gpgErrorMessage(const QString &amp;err) -&gt; QString:&#160;pass.cpp'],['../pass_8h.html#afa8cf07459ecaebabd4662150f6aecaa',1,'gpgErrorMessage(const QString &amp;err):&#160;pass.cpp']]],
-  ['gpgidsigner_53',['GpgIdSigner',['../class_gpg_id_signer.html#a4861ba0784a1a7644ca697e3a72cd5b5',1,'GpgIdSigner']]],
-  ['gpgidsigner_54',['gpgIdSigner',['../class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588',1,'ImitatePass']]],
-  ['gpgidverdictin_55',['gpgIdVerdictIn',['../class_pass.html#a4fd58bb9b18c50cb6b92a6683bde18e2',1,'Pass']]],
-  ['gpgsupportsed25519_56',['gpgSupportsEd25519',['../class_pass.html#a57cc7915c4d3f4a795b0ec8ad4056482',1,'Pass']]],
-  ['grep_57',['Grep',['../class_imitate_pass.html#a4c18253700bd6127c546325448f14829',1,'ImitatePass::Grep()'],['../class_pass.html#a3d45abeffc8d61f58828959e74b26176',1,'Pass::Grep()'],['../class_real_pass.html#af2aa9ea3311b5a9470392759e20516b3',1,'RealPass::Grep()']]],
-  ['greplinefordisplay_58',['grepLineForDisplay',['../class_main_window.html#a46ed98f1afe90052e5eb3780d304e704',1,'MainWindow']]]
+  ['gittracksnothingat_51',['gitTracksNothingAt',['../class_imitate_pass.html#ad98e3afed2d5af04b6076d3784eaa938',1,'ImitatePass']]],
+  ['gpgenvironment_52',['gpgEnvironment',['../class_profile_init.html#aa5826d5206206e64edd2fce29d06b2af',1,'ProfileInit']]],
+  ['gpgerrormessage_53',['gpgErrorMessage',['../pass_8cpp.html#a388f8d7993f9747d0a97070d93faf6bc',1,'gpgErrorMessage(const QString &amp;err) -&gt; QString:&#160;pass.cpp'],['../pass_8h.html#afa8cf07459ecaebabd4662150f6aecaa',1,'gpgErrorMessage(const QString &amp;err):&#160;pass.cpp']]],
+  ['gpgidsigner_54',['GpgIdSigner',['../class_gpg_id_signer.html#a4861ba0784a1a7644ca697e3a72cd5b5',1,'GpgIdSigner']]],
+  ['gpgidsigner_55',['gpgIdSigner',['../class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588',1,'ImitatePass']]],
+  ['gpgidverdictin_56',['gpgIdVerdictIn',['../class_pass.html#a4fd58bb9b18c50cb6b92a6683bde18e2',1,'Pass']]],
+  ['gpgsupportsed25519_57',['gpgSupportsEd25519',['../class_pass.html#a57cc7915c4d3f4a795b0ec8ad4056482',1,'Pass']]],
+  ['grep_58',['Grep',['../class_imitate_pass.html#a4c18253700bd6127c546325448f14829',1,'ImitatePass::Grep()'],['../class_pass.html#a3d45abeffc8d61f58828959e74b26176',1,'Pass::Grep()'],['../class_real_pass.html#af2aa9ea3311b5a9470392759e20516b3',1,'RealPass::Grep()']]],
+  ['greplinefordisplay_59',['grepLineForDisplay',['../class_main_window.html#a46ed98f1afe90052e5eb3780d304e704',1,'MainWindow']]]
 ];

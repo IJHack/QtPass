@@ -105,6 +105,7 @@ var group__backend =
       [ "GitPush", "class_imitate_pass.html#ae61b400e69fcc32c4a80b94fb52107b9", null ],
       [ "gitReady", "class_imitate_pass.html#a667dcc58337f142307a3f98aaaed8219", null ],
       [ "gitTracks", "class_imitate_pass.html#a568cee878638fa0cbc4c862060ea35b3", null ],
+      [ "gitTracksNothingAt", "class_imitate_pass.html#ad98e3afed2d5af04b6076d3784eaa938", null ],
       [ "gpgIdSigner", "class_imitate_pass.html#aff483e62ab4ceede87aa3007c8f55588", null ],
       [ "Grep", "class_imitate_pass.html#a4c18253700bd6127c546325448f14829", null ],
       [ "holdForAgreement", "class_imitate_pass.html#a7ed2455a136670501e792fcad705abba", null ],

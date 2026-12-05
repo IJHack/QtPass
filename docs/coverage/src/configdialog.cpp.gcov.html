@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 23:34:20</td>
+            <td class="headerValue">2026-12-05 12:58:39</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
@@ -578,21 +578,21 @@
 <span id="L491"><span class="lineNum">     491</span>                 :<span class="tlaGNC">         187 :   return keys;</span></span>
 <span id="L492"><span class="lineNum">     492</span>                 :             : }</span>
 <span id="L493"><span class="lineNum">     493</span>                 :             : </span>
-<span id="L494"><span class="lineNum">     494</span>                 :<span class="tlaGNC">         107 : void ConfigDialog::changeEvent(QEvent *event) {</span></span>
-<span id="L495"><span class="lineNum">     495</span>                 :<span class="tlaGNC">         107 :   QDialog::changeEvent(event);</span></span>
-<span id="L496"><span class="lineNum">     496</span>         [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 90 times"> + </span>]:<span class="tlaGNC">         107 :   if (event-&gt;type() != QEvent::ActivationChange) {</span></span>
+<span id="L494"><span class="lineNum">     494</span>                 :<span class="tlaGNC">         106 : void ConfigDialog::changeEvent(QEvent *event) {</span></span>
+<span id="L495"><span class="lineNum">     495</span>                 :<span class="tlaGNC">         106 :   QDialog::changeEvent(event);</span></span>
+<span id="L496"><span class="lineNum">     496</span>         [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 90 times"> + </span>]:<span class="tlaGNC">         106 :   if (event-&gt;type() != QEvent::ActivationChange) {</span></span>
 <span id="L497"><span class="lineNum">     497</span>                 :             :     return;</span>
 <span id="L498"><span class="lineNum">     498</span>                 :             :   }</span>
 <span id="L499"><span class="lineNum">     499</span>                 :             :   // A key is imported somewhere else: a terminal, a key manager, or the</span>
 <span id="L500"><span class="lineNum">     500</span>                 :             :   // key generator this dialog opens. Whatever keyring gpg uses, the dialog</span>
 <span id="L501"><span class="lineNum">     501</span>                 :             :   // is in the background meanwhile, so a key gpg did not know is asked</span>
 <span id="L502"><span class="lineNum">     502</span>                 :             :   // about again on return.</span>
-<span id="L503"><span class="lineNum">     503</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span>]:<span class="tlaGNC">          17 :   if (!isActiveWindow()) {</span></span>
-<span id="L504"><span class="lineNum">     504</span>                 :<span class="tlaGNC">           7 :     const auto forgotten = m_primaryOf.removeIf(</span></span>
+<span id="L503"><span class="lineNum">     503</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span>]:<span class="tlaGNC">          16 :   if (!isActiveWindow()) {</span></span>
+<span id="L504"><span class="lineNum">     504</span>                 :<span class="tlaGNC">           6 :     const auto forgotten = m_primaryOf.removeIf(</span></span>
 <span id="L505"><span class="lineNum">     505</span>                 :             :         [](const std::pair&lt;const QString &amp;, QString &amp;&gt; &amp;lookup) {</span>
 <span id="L506"><span class="lineNum">     506</span>                 :             :           return lookup.second.isEmpty();</span>
 <span id="L507"><span class="lineNum">     507</span>                 :             :         });</span>
-<span id="L508"><span class="lineNum">     508</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 6 times"> + </span>]:<span class="tlaGNC">           8 :     m_recheckSigners = m_recheckSigners || forgotten &gt; 0;</span></span>
+<span id="L508"><span class="lineNum">     508</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 5 times"> + </span>]:<span class="tlaGNC">           7 :     m_recheckSigners = m_recheckSigners || forgotten &gt; 0;</span></span>
 <span id="L509"><span class="lineNum">     509</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">          10 :   } else if (m_recheckSigners) {</span></span>
 <span id="L510"><span class="lineNum">     510</span>                 :<span class="tlaGNC">           1 :     m_recheckSigners = false;</span></span>
 <span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC">           1 :     validate();</span></span>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"class_q_progress_indicator.html#a3228b3ca2a8a5a5de146a4ae29f259f7":[1,5,14,0],
 "class_q_progress_indicator.html#a47b1957d5839a55ce0ea7b25c15ec464":[1,5,14,4],
 "class_q_progress_indicator.html#a53aa626e870ee75390766c6044788d06":[1,5,14,11],
 "class_q_progress_indicator.html#a5ca2c2e3a6e271add0a72ab5b3609d30":[1,5,14,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "class_settings_constants.html#a87180f2fe03867a8e572ef9d62a655d2":[1,4,5,14],
 "class_settings_constants.html#a8c72bc930a606b9ee9480af305d18774":[1,4,5,16],
 "class_settings_constants.html#a8ed5c3840acb4b3ec4f80010bfc95752":[1,4,5,34],
-"class_settings_constants.html#a9c7045aeff7af88f92022091c76eab29":[1,4,5,23],
-"class_settings_constants.html#a9e22edd4aa2e9035ff7e92d4dd86738b":[1,4,5,19]
+"class_settings_constants.html#a9c7045aeff7af88f92022091c76eab29":[1,4,5,23]
 };

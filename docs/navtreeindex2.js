@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"class_key_wizard_page.html#ae56080c44a25f205f189e6cc0cfc7e89":[1,5,5,5],
 "class_key_wizard_page.html#af4836dab87ec18aaf72adfa7ab82ba4a":[1,5,5,0],
 "class_keygen_dialog.html":[1,2,8],
 "class_keygen_dialog.html#a085a87e910e15156b8cc113af5cd5d82":[1,2,8,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "class_pass.html#a296dba6b2dc144cdd95af8da86d2170a":[1,0,3,30],
 "class_pass.html#a2e0e5b18743a91c1b2cfe4372a4087c1":[1,0,3,14],
 "class_pass.html#a2e71b5174b4ef25a1e91d8c56177b772":[1,0,3,5],
-"class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f":[1,0,3,84],
-"class_pass.html#a3058d3741957dc2afd1d763f0a084d49":[1,0,3,16]
+"class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f":[1,0,3,84]
 };

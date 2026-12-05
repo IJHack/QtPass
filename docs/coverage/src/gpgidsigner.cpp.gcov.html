@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-03 23:34:20</td>
+            <td class="headerValue">2026-12-05 12:58:39</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -123,13 +123,13 @@
 <span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">         926 :   return keys;</span></span>
 <span id="L42"><span class="lineNum">      42</span>                 :             : }</span>
 <span id="L43"><span class="lineNum">      43</span>                 :             : </span>
-<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">        1059 : auto GpgIdSigner::settingOrExported(const QString &amp;passSigningKey) -&gt; QString {</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">        1061 : auto GpgIdSigner::settingOrExported(const QString &amp;passSigningKey) -&gt; QString {</span></span>
 <span id="L45"><span class="lineNum">      45</span>                 :             :   QString own = passSigningKey.trimmed();</span>
-<span id="L46"><span class="lineNum">      46</span>         [<span class="tlaGBC" title="Branch 0 was taken 53 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1006 times"> + </span>]:<span class="tlaGNC">        1059 :   if (!own.isEmpty()) {</span></span>
+<span id="L46"><span class="lineNum">      46</span>         [<span class="tlaGBC" title="Branch 0 was taken 53 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1008 times"> + </span>]:<span class="tlaGNC">        1061 :   if (!own.isEmpty()) {</span></span>
 <span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">          53 :     return own;</span></span>
 <span id="L48"><span class="lineNum">      48</span>                 :             :   }</span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">        1006 :   return QProcessEnvironment::systemEnvironment()</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">        2012 :       .value(QStringLiteral(&quot;PASSWORD_STORE_SIGNING_KEY&quot;))</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">        1008 :   return QProcessEnvironment::systemEnvironment()</span></span>
+<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">        2016 :       .value(QStringLiteral(&quot;PASSWORD_STORE_SIGNING_KEY&quot;))</span></span>
 <span id="L51"><span class="lineNum">      51</span>                 :             :       .trimmed();</span>
 <span id="L52"><span class="lineNum">      52</span>                 :             : }</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             : </span>
