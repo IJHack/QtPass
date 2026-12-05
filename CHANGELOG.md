@@ -61,7 +61,7 @@
   shows "Invalid OTP secret" in the edit dialog: correct the `algorithm`,
   or write the secret without the extra characters.
 
-### Security
+### Security <!-- markdownlint-disable-line MD024 -->
 
 - A gpg, Git or pass run that will not end can now be stopped. QtPass runs
   them one at a time and waited for each without limit, so a store entry
