@@ -253,7 +253,9 @@ public:
    * @brief List GPG keys matching patterns.
    * @param keystrings List of search patterns.
    * @param secret Include secret keys.
-   * @return List of matching keys.
+   * @return List of matching keys; nothing when gpg failed. Without a
+   *         pattern, a listing gpg ended with exit 2 is kept: one key it
+   *         could not handle does not hide the rest of the keyring.
    */
   auto listKeys(QStringList keystrings, bool secret = false) -> QList<UserInfo>;
   /**

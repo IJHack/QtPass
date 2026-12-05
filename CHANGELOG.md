@@ -51,6 +51,13 @@
 
 ### Bugfixes
 
+- The Users dialog and the key list of the first-run setup show the
+  keyring when one key holds something gpg cannot handle, such as a subkey
+  of an unknown algorithm. gpg then exits with an error after a complete
+  listing; the dialog said "Could not fetch list of available GPG keys"
+  and did not open, and setup offered no key. A search for named keys that
+  gpg ends with an error still gives nothing (scan finding
+  ANT-2026-S38OMDEL).
 - The edit dialog does not load an entry with a line longer than its fields
   hold (1 MiB of characters). 1.8.5 raised that limit and still cut a
   longer line without a word; OK then saved the cut value over the entry.
