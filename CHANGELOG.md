@@ -67,7 +67,8 @@
 - Return right after typing in the search box, and `qtpass NAME` handed to
   a running QtPass, open an entry that matches the text. Both acted before
   the search had run, on the tree as the previous text had left it, and
-  opened its first entry (scan finding ANT-2026-ROR8PEWK).
+  opened its first entry. Down and then Return did the same (scan finding
+  ANT-2026-ROR8PEWK).
 - The Users dialog and the key list of the first-run setup show the
   keyring when one key holds something gpg cannot handle, such as a subkey
   of an unknown algorithm. gpg then exits with an error after a complete
