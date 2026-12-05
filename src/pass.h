@@ -511,6 +511,8 @@ public:
    * filling QtPass's memory. Far above any real entry.
    */
   static constexpr qint64 kMaxPlaintextBytes = 64LL * 1024 * 1024;
+  static_assert(Executor::kMaxStdoutBytes > kMaxPlaintextBytes,
+                "the Executor must not cut a decryption gpg lets through");
 
   /**
    * @brief The status-bar text for a blocking pull stopped at its deadline.

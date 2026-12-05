@@ -40,6 +40,8 @@ Executor::Executor(QObject *parent) : QObject(parent) {
   connect(&m_process, &QProcess::readyReadStandardOutput, this, [this]() {
     if (m_discardStdout) {
       m_process.readAllStandardOutput();
+    } else if (m_process.bytesAvailable() > kMaxStdoutBytes) {
+      dropOverlongStdout();
     }
   });
 }
@@ -643,16 +645,30 @@ auto Executor::runBlockingRaw(QProcess &process, const QString &app,
   // Read as it arrives (QProcess emits these from inside its waitFor*()
   // calls too), so neither channel piles up in QProcess's buffers: stderr
   // into the cap, stdout nobody asked for into nothing. Wanted stdout is
-  // kept whole, as a decrypt must be lossless; gpg's --max-output bounds it.
+  // kept whole, as a decrypt must be lossless, up to kMaxStdoutBytes: past
+  // that the run is killed and fails with none.
   CappedOutput err;
   const QMetaObject::Connection errReader = QObject::connect(
       &process, &QProcess::readyReadStandardError,
       [&process, &err]() { err.append(process.readAllStandardError()); });
-  const QMetaObject::Connection outDropper =
-      process_out != nullptr
-          ? QMetaObject::Connection()
-          : QObject::connect(&process, &QProcess::readyReadStandardOutput,
-                             [&process]() { process.readAllStandardOutput(); });
+  bool outTooLong = false;
+  const QMetaObject::Connection outDropper = QObject::connect(
+      &process, &QProcess::readyReadStandardOutput,
+      [&process, &outTooLong, wanted = process_out != nullptr]() {
+        if (!wanted || outTooLong) {
+          process.readAllStandardOutput();
+        } else if (process.bytesAvailable() > kMaxStdoutBytes) {
+          outTooLong = true;
+          process.readAllStandardOutput();
+      // Not stopBlocking(): it waits, and this runs inside a wait.
+#ifdef Q_OS_UNIX
+          if (process.processId() > 0) {
+            ::kill(-static_cast<pid_t>(process.processId()), SIGKILL);
+          }
+#endif
+          process.kill();
+        }
+      });
   const auto disconnectReaders = qScopeGuard([&errReader, &outDropper]() {
     QObject::disconnect(errReader);
     QObject::disconnect(outDropper);
@@ -677,12 +693,17 @@ auto Executor::runBlockingRaw(QProcess &process, const QString &app,
   }
   // Read before judging the exit: a process that crashed may have said why,
   // as the queued path (onProcessFinished) keeps it too.
+  outTooLong = outTooLong || process.bytesAvailable() > kMaxStdoutBytes;
   if (process_out != nullptr) {
-    *process_out = process.readAllStandardOutput();
+    *process_out = outTooLong ? QByteArray() : process.readAllStandardOutput();
   }
   if (process_err != nullptr) {
     err.append(process.readAllStandardError());
     *process_err = decodeAssumingUtf8(err.take());
+  }
+  if (outTooLong) {
+    qCDebug(lcQtPass) << "stdout over" << kMaxStdoutBytes << "bytes:" << app;
+    return -1;
   }
   return process.exitStatus() == QProcess::NormalExit ? process.exitCode() : -1;
 }
@@ -734,6 +755,22 @@ void Executor::setEnvironment(const QProcessEnvironment &env) {
 
 auto Executor::environment() const -> QProcessEnvironment {
   return m_process.processEnvironment();
+}
+
+void Executor::dropOverlongStdout() {
+  // Not the queue's head: collectOutput() calls this after the item is
+  // dequeued.
+  qCDebug(lcQtPass) << "stdout over" << kMaxStdoutBytes
+                    << "bytes, stopping the run";
+  // Whole or not at all: a cut decryption saved back would lose the rest of
+  // the entry. The rest is dropped as it comes, and the run fails as a
+  // stopped one, also when it has already exited (then stopRunning() has
+  // nothing to stop).
+  m_discardStdout = true;
+  m_process.readAllStandardOutput();
+  if (!stopRunning()) {
+    m_stoppedRun = m_runSerial;
+  }
 }
 
 auto Executor::stopRunning() -> bool {
@@ -797,9 +834,11 @@ void Executor::onProcessFinished(int exitCode,
                                  QProcess::ExitStatus exitStatus) {
   ExecQueueItem i = m_execQueue.dequeue();
   running = false;
+  // First: collectOutput() stops a run whose last stdout went over the
+  // limit.
+  auto [output, err] = collectOutput(i, exitCode);
   const bool stopped = m_stoppedRun != 0 && m_stoppedRun == m_runSerial;
   m_stoppedRun = 0;
-  auto [output, err] = collectOutput(i, exitCode);
   if (stopped) {
     // A stopped run failed, also when it exited 0 on SIGTERM.
     if (err.trimmed().isEmpty()) {
@@ -856,7 +895,11 @@ auto Executor::collectOutput(const ExecQueueItem &item, int exitCode)
   QString output;
   QString err;
   m_outputLossless = true;
-  if (item.readStdout) {
+  if (item.readStdout && !m_discardStdout &&
+      m_process.bytesAvailable() > kMaxStdoutBytes) {
+    dropOverlongStdout();
+  }
+  if (item.readStdout && !m_discardStdout) {
     output = decodeAssumingUtf8(m_process.readAllStandardOutput(),
                                 &m_outputLossless);
   }

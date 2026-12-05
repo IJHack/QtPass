@@ -31,6 +31,8 @@ class tst_executor : public QObject {
 private Q_SLOTS:
   void stopRunningEndsTheRunAndTheQueueMovesOn();
   void aStoppedRunFailsEvenWhenItExitsZero();
+  void overlongStdoutFailsTheRun();
+  void stdoutUpToTheLimitIsWhole();
   void cappedOutputKeepsHeadAndTail();
   void cappedOutputCountsStatusRecordsWhole();
 #ifndef Q_OS_WIN
@@ -1946,6 +1948,74 @@ void tst_executor::aStoppedRunFailsEvenWhenItExitsZero() {
   exec.execute(2, QStringLiteral("sh"), {"-c", "exit 0"}, true, false);
   QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 5000);
   QCOMPARE(finished.first().at(1).toInt(), 0);
+#endif
+}
+
+/**
+ * @brief Scan ANT-2026-VQGRD45V, stdout: a run that prints more than
+ *        kMaxStdoutBytes is stopped and fails with no output, queued and
+ *        blocking. What gpg's --max-output does not count (what gpg says
+ *        about a crafted entry's packets, git's output) was kept whole,
+ *        however long.
+ */
+void tst_executor::overlongStdoutFailsTheRun() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and head");
+#else
+  const QString sh = QStandardPaths::findExecutable("sh");
+  if (sh.isEmpty())
+    QSKIP("sh not found in PATH");
+  const QString script = QStringLiteral("head -c %1 /dev/zero; exit 0")
+                             .arg(3 * Executor::kMaxStdoutBytes);
+
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  QSignalSpy errors(&exec, &Executor::error);
+  exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
+  QTRY_COMPARE_WITH_TIMEOUT(errors.count() + finished.count(), 1, 30000);
+  QCOMPARE(finished.count(), 0);
+  QCOMPARE(errors.first().at(1).toInt(), -1);
+  QVERIFY(errors.first().at(2).toString().isEmpty());
+  // The queue goes on.
+  exec.execute(2, sh, {QStringLiteral("-c"), QStringLiteral("echo next")}, true,
+               false);
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 5000);
+  QCOMPARE(finished.first().at(2).toString(), QStringLiteral("next\n"));
+
+  QString out = QStringLiteral("unset");
+  const int rc = Executor::executeBlocking(sh, {QStringLiteral("-c"), script},
+                                           QString(), &out, nullptr);
+  QCOMPARE(rc, -1);
+  QVERIFY(out.isEmpty());
+#endif
+}
+
+/**
+ * @brief A decryption of the most gpg's --max-output lets through comes
+ *        through whole: the stdout limit lies above it.
+ */
+void tst_executor::stdoutUpToTheLimitIsWhole() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and head");
+#else
+  const QString sh = QStandardPaths::findExecutable("sh");
+  if (sh.isEmpty())
+    QSKIP("sh not found in PATH");
+  const qint64 size = qint64{64} * 1024 * 1024;
+  const QString script =
+      QStringLiteral("head -c %1 /dev/zero | tr '\\000' a").arg(size);
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 30000);
+  QCOMPARE(finished.first().at(1).toInt(), 0);
+  QCOMPARE(finished.first().at(2).toString().size(), size);
+
+  QString out;
+  QCOMPARE(Executor::executeBlocking(sh, {QStringLiteral("-c"), script},
+                                     QString(), &out, nullptr),
+           0);
+  QCOMPARE(out.size(), size);
 #endif
 }
 

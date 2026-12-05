@@ -181,6 +181,18 @@ public:
   static constexpr qsizetype kMaxStderrBytes = qsizetype{64} * 1024;
 
   /**
+   * @brief Most bytes of a command's stdout taken in. A run that prints more
+   *        is stopped and fails, with no output.
+   *
+   * Above the plaintext limit gpg is given (Pass::kMaxPlaintextBytes, 64
+   * MiB, --max-output), so no decryption that limit lets through is cut;
+   * stdout must be whole or not at all. What that limit does not count
+   * (what gpg prints about a crafted entry's packets, git's output) was
+   * kept however long it was (scan ANT-2026-VQGRD45V).
+   */
+  static constexpr qsizetype kMaxStdoutBytes = qsizetype{65} * 1024 * 1024;
+
+  /**
    * @class CappedOutput
    * @brief A stream of bytes held as its first and last
    *        kMaxStderrBytes / 2 bytes, with its gpg status records counted
@@ -257,6 +269,12 @@ private:
   QHash<QString, qint64> m_lastStatus;
   /// The running queued command's stdout is not wanted: dropped as it comes.
   bool m_discardStdout = false;
+  /**
+   * @brief The running queued command printed more than kMaxStdoutBytes:
+   *        drop its stdout, the rest of it too, and fail the run as a
+   *        stopped one.
+   */
+  void dropOverlongStdout();
 
 public:
   /**
