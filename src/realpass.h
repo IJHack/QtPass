@@ -552,6 +552,18 @@ public:
    */
   RealPass();
   /**
+   * @brief Whether git refused a ref in a `pass git push`: pass ends with
+   * exit 0 whatever git did, so the exit code says nothing.
+   *
+   * Judged by the "!" in the first column of git's per-ref lines, with the
+   * bracket that follows it (` ! [rejected] main -> main (fetch first)`):
+   * the flag is not translated, where "rejected" and "error:" are.
+   * @param err git's standard error, where it writes those lines unless
+   *        asked for --porcelain (which QtPass does not use).
+   * @return true when a ref was rejected or failed to be pushed.
+   */
+  static auto pushRejected(const QString &err) -> bool;
+  /**
    * @brief Whether a `pass init`, `mv` or `cp` that exited 0 left entries
    * as they were: pass carries on past an entry gpg could not re-encrypt.
    *

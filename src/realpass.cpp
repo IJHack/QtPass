@@ -1305,7 +1305,23 @@ void RealPass::finished(int id, int exitCode, const QString &out,
       reportUnrecordedRemoval(removed);
     }
   }
+  if (pid == GIT_PUSH && exitCode == 0 && pushRejected(err)) {
+    // pass ends with exit 0 whatever git did. Handed on as the failure it
+    // is, so git's words are shown as an error and nothing that waits for
+    // a push that went through runs.
+    Pass::finished(id, 1, out, err);
+    return;
+  }
   Pass::finished(id, exitCode, out, err);
+}
+
+auto RealPass::pushRejected(const QString &err) -> bool {
+  // " ! [rejected]        main -> main (fetch first)": the flag, then the
+  // bracketed summary. Only that form, so a hook's own " ! ..." line on a
+  // push that went through does not count.
+  static const QRegularExpression flag(QStringLiteral("^[ \\t]*![ \\t]+\\["),
+                                       QRegularExpression::MultilineOption);
+  return flag.match(err).hasMatch();
 }
 
 /// Holds or releases the automatic push by how the run went, then hands

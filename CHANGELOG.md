@@ -1296,6 +1296,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   list such names, so the entry, or the folder with everything in it, was
   gone from QtPass with no way to rename it back there (scan
   ANT-2026-6JZX4S27).
+- With the `pass` backend, a push the remote rejected is reported as the
+  failure it is. `pass git push` ends with exit 0 whatever Git did, so
+  QtPass took it for done, and after a save the entry's refresh cleared
+  Git's "rejected" text from the output before you could read it (scan
+  ANT-2026-4PDU903C).
 - Enter in the search box opens the entry named exactly as typed: with
   folders sorted first, "bank" opened team/bank. Enter pressed before the
   search delay ran acts on the typed text, not on the tree as the previous
