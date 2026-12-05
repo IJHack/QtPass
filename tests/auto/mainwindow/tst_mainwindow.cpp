@@ -108,6 +108,7 @@ private Q_SLOTS:
   void staleContentSearchResultsAreNotListed();
   void emptyingTheSearchLeavesNothingCurrent();
   void returnInsideTheSearchDelayUsesTheTypedText();
+  void downInsideTheSearchDelayUsesTheTypedText();
   void profileGitFlagsDoNotReplaceTheGitPage();
 
 private:
@@ -1387,6 +1388,44 @@ void tst_mainwindow::returnInsideTheSearchDelayUsesTheTypedText() {
   box->clear();
   // The decrypts of this test fail later on the event loop; let them end.
   QTest::qWait(300);
+}
+
+/**
+ * @brief Scan ANT-2026-ROR8PEWK, by way of Down: it moves the focus from
+ *        the search box to the tree, where Return opens the current entry.
+ *        Within the search delay that was still the entry the previous
+ *        search or click had left current, whatever was typed since. Down
+ *        now runs the pending search first, which makes its first match
+ *        current.
+ */
+void tst_mainwindow::downInsideTheSearchDelayUsesTheTypedText() {
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("aaa"))
+              .isValid());
+  QVERIFY(
+      addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("delayed"))
+          .isValid());
+  auto *box = m_window->findChild<QLineEdit *>(QStringLiteral("lineEdit"));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  QVERIFY(box != nullptr && tree != nullptr);
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  m_window->activateWindow();
+  QVERIFY(QTest::qWaitForWindowActive(m_window.data()));
+  // The model lists the store from another thread; the focus relies on
+  // the rows the view has.
+  QTRY_VERIFY(tree->model()->rowCount(tree->rootIndex()) >= 2);
+  // The entry an earlier click left current.
+  QVERIFY(
+      selectEntry(m_window.data(), m_storeDir.path(), QStringLiteral("aaa")));
+  QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("aaa"));
+
+  // No onTimeoutSearch(): the search timer has not run yet.
+  box->setFocus();
+  box->setText(QStringLiteral("delay"));
+  QTest::keyClick(box, Qt::Key_Down);
+  QCOMPARE(QApplication::focusWidget(), tree);
+  QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("delayed"));
+  box->clear();
 }
 
 /**

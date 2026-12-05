@@ -1713,6 +1713,13 @@ auto MainWindow::eventFilter(QObject *obj, QEvent *event) -> bool {
   if (obj == ui->lineEdit && event->type() == QEvent::KeyPress) {
     auto *key = dynamic_cast<QKeyEvent *>(event);
     if (key != nullptr && key->key() == Qt::Key_Down) {
+      // Down within the search delay: filter first, or the focus makes the
+      // first entry of the tree as the previous text left it current, and
+      // Return opens that one.
+      if (searchTimer.isActive()) {
+        searchTimer.stop();
+        onTimeoutSearch();
+      }
       ui->treeView->setFocus();
     }
     // Return ends at the search box: QLineEdit emits returnPressed() and
