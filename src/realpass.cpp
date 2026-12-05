@@ -128,18 +128,21 @@ auto RealPass::refuseMisreadList(const QString &entry, const QString &tree,
     // pass as by getGpgIdPath(). It counts all the same: a rename in the
     // store (one this very move makes, or a pull) can give the link its
     // target, and pass then reads lines nobody checked.
-    const QString stop = QFileInfo(nearest).absolutePath();
-    QDir dir(QFileInfo(entry).absolutePath());
-    for (int depth = 0; depth < 256; ++depth) {
-      const QString candidate = dir.absoluteFilePath(QStringLiteral(".gpg-id"));
+    // The folders are walked as text: an insert may be about to make some
+    // of them, and QDir::cdUp() does not leave a folder that is not there.
+    const QString stop = QDir::cleanPath(QFileInfo(nearest).absolutePath());
+    QString dir = QDir::cleanPath(QFileInfo(entry).absolutePath());
+    for (;;) {
+      const QString candidate = dir + QStringLiteral("/.gpg-id");
       const QFileInfo info(candidate);
       if (info.isSymLink() && !info.exists()) {
         lists << candidate;
       }
-      if (QDir::cleanPath(dir.absolutePath()) == QDir::cleanPath(stop) ||
-          !dir.cdUp()) {
+      const qsizetype slash = dir.lastIndexOf(QLatin1Char('/'));
+      if (dir == stop || slash <= 0) {
         break;
       }
+      dir.truncate(slash);
     }
     lists << nearest;
   }

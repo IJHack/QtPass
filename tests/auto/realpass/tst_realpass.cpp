@@ -468,15 +468,22 @@ void tst_realpass::aListThatIsALinkToNothingIsRefused() {
            qPrintable(criticalSpy.first().at(1).toString()));
   QCOMPARE(failedSpy.count(), 1);
 
+  // Below folders the insert would make: the walk up must not stop at one
+  // that is not there yet.
+  pass.Insert(QStringLiteral("team/not/yet/new"), QStringLiteral("secret\n"),
+              false);
+  QCOMPARE(criticalSpy.count(), 2);
+  QCOMPARE(failedSpy.count(), 2);
+
   // The rename that would give the link its target.
   pass.Move(store + QStringLiteral("team/wifi.gpg"),
             store + QStringLiteral("team/wlan.gpg"), false);
-  QCOMPARE(criticalSpy.count(), 2);
+  QCOMPARE(criticalSpy.count(), 3);
 
   // A folder that holds the link.
   pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
             false);
-  QCOMPARE(criticalSpy.count(), 3);
+  QCOMPARE(criticalSpy.count(), 4);
 
   QTest::qWait(200);
   QVERIFY2(!QFile::exists(log), "pass must not run");
@@ -484,7 +491,7 @@ void tst_realpass::aListThatIsALinkToNothingIsRefused() {
   // Away from the link nothing is refused.
   pass.Insert(QStringLiteral("plain/new"), QStringLiteral("secret\n"), false);
   QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 10000);
-  QCOMPARE(criticalSpy.count(), 3);
+  QCOMPARE(criticalSpy.count(), 4);
 #endif
 }
 
