@@ -364,7 +364,7 @@ jobs:
         with:
           persist-credentials: false
       # The VM is new each run, and the build compiled every file. The
-      # compiler cache lives in the checkout (.ccache), which goes into the
+      # compiler cache lives in the checkout (.bsdcache), which goes into the
       # VM and comes back with it; it is saved after a run on main (or a
       # manual run), so a pull request starts from main's objects. A tag
       # builds without it.
@@ -372,7 +372,7 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .ccache
+          path: .bsdcache/out/ccache
           key: ccache-freebsd-14-${{ github.run_id }}
           restore-keys: ccache-freebsd-14-
       # The packages too (138 of them, llvm19 among them): a run has hung
@@ -383,9 +383,17 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .pkgcache
+          path: .bsdcache/out/pkg
           key: pkg-freebsd-14-
           restore-keys: pkg-freebsd-14-
+      # The VM action copies the checkout back without deleting: what pkg
+      # clean or ccache removed in the VM would stay here and be saved again.
+      # So the VM gets the restored caches as "in" and hands them back as
+      # "out", a folder that is not here yet when it comes back.
+      - name: Hand the restored caches to the VM
+        run: |
+          mkdir -p .bsdcache/out
+          mv .bsdcache/out .bsdcache/in
       - name: Build and run the test suites in a FreeBSD VM
         uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
@@ -402,14 +410,14 @@ jobs:
             # downloads, is in the VM by now. A download that stalls is
             # stopped after 7 minutes and tried once more; what the first
             # try fetched is kept.
-            mkdir -p "$src/.pkgcache"
+            mkdir -p "$src/.bsdcache/in/pkg"
             install_packages() {
-              timeout 420 pkg -o PKG_CACHEDIR="$src/.pkgcache" install -y \
+              timeout 420 pkg -o PKG_CACHEDIR="$src/.bsdcache/in/pkg" install -y \
                 qt6-base qt6-tools qt6-svg gnupg git ccache
             }
             install_packages || install_packages
             # Drop the downloads of versions the repository no longer has.
-            pkg -o PKG_CACHEDIR="$src/.pkgcache" clean -y
+            pkg -o PKG_CACHEDIR="$src/.bsdcache/in/pkg" clean -y
             freebsd-version
             qmake6 -v
             # the rsynced tree is owned by another uid inside the VM
@@ -418,7 +426,7 @@ jobs:
             # back from the VM. The compiler is known by its version line:
             # its timestamp belongs to the VM image, and hashing the binary
             # on every call cost more than the cache saved.
-            export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
+            export CCACHE_DIR="$src/.bsdcache/in/ccache" CCACHE_MAXSIZE=300M
             export CCACHE_BASEDIR="$src"
             CCACHE_COMPILERCHECK="string:$(c++ --version | head -1)"
             export CCACHE_COMPILERCHECK
@@ -427,6 +435,8 @@ jobs:
             qmake6 "$src/qtpass.pro"
             make -j3 CC="ccache cc" CXX="ccache c++"
             ccache --show-stats
+            # Back as a new folder: see the step before this one.
+            mv "$src/.bsdcache/in" "$src/.bsdcache/out"
             # The suites need a display; the offscreen QPA is enough.
             export QT_QPA_PLATFORM=offscreen
             make check
@@ -437,16 +447,16 @@ jobs:
           (github.ref == 'refs/heads/main' ||
           github.event_name == 'workflow_dispatch') &&
           steps.pkgcache.outputs.cache-matched-key !=
-          format('pkg-freebsd-14-{0}', hashFiles('.pkgcache/**'))
+          format('pkg-freebsd-14-{0}', hashFiles('.bsdcache/out/pkg/**'))
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .pkgcache
-          key: pkg-freebsd-14-${{ hashFiles('.pkgcache/**') }}
+          path: .bsdcache/out/pkg
+          key: pkg-freebsd-14-${{ hashFiles('.bsdcache/out/pkg/**') }}
       - name: Save the compiler cache
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .ccache
+          path: .bsdcache/out/ccache
           key: ccache-freebsd-14-${{ github.run_id }}
 
   openbsd:
@@ -472,7 +482,7 @@ jobs:
         with:
           persist-credentials: false
       # The VM is new each run, and the build compiled every file. The
-      # compiler cache lives in the checkout (.ccache), which goes into the
+      # compiler cache lives in the checkout (.bsdcache), which goes into the
       # VM and comes back with it; it is saved after a run on main (or a
       # manual run), so a pull request starts from main's objects. A tag
       # builds without it.
@@ -480,9 +490,17 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .ccache
+          path: .bsdcache/out/ccache
           key: ccache-openbsd-7.9-${{ github.run_id }}
           restore-keys: ccache-openbsd-7.9-
+      # The VM action copies the checkout back without deleting: what pkg
+      # clean or ccache removed in the VM would stay here and be saved again.
+      # So the VM gets the restored caches as "in" and hands them back as
+      # "out", a folder that is not here yet when it comes back.
+      - name: Hand the restored caches to the VM
+        run: |
+          mkdir -p .bsdcache/out
+          mv .bsdcache/out .bsdcache/in
       - name: Build and run the test suites in an OpenBSD VM
         uses: vmactions/openbsd-vm@f1ca8bc8ecc5b6ef7218e5b914836e067e1546d3 # v1.4.9
         with:
@@ -505,7 +523,7 @@ jobs:
             # its timestamp belongs to the VM image, and hashing the binary
             # on every call cost more than the cache saved.
             src="$(pwd)"
-            export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
+            export CCACHE_DIR="$src/.bsdcache/in/ccache" CCACHE_MAXSIZE=300M
             export CCACHE_BASEDIR="$src"
             CCACHE_COMPILERCHECK="string:$(c++ --version | head -1)"
             export CCACHE_COMPILERCHECK
@@ -514,6 +532,8 @@ jobs:
             qmake-qt6 "$src/qtpass.pro"
             gmake -j3 CC="ccache cc" CXX="ccache c++"
             ccache --show-stats
+            # Back as a new folder: see the step before this one.
+            mv "$src/.bsdcache/in" "$src/.bsdcache/out"
             # The suites need a display; the offscreen QPA is enough.
             export QT_QPA_PLATFORM=offscreen
             gmake check
@@ -521,5 +541,5 @@ jobs:
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .ccache
+          path: .bsdcache/out/ccache
           key: ccache-openbsd-7.9-${{ github.run_id }}
