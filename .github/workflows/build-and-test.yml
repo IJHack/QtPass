@@ -363,6 +363,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The VM is new each run, and the build compiled every file. The
+      # compiler cache lives in the checkout (.ccache), which goes into the
+      # VM and comes back with it; it is saved after a run on main (or a
+      # manual run), so a pull request starts from main's objects. A tag
+      # builds without it.
+      - name: Restore the compiler cache
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-freebsd-14-${{ github.run_id }}
+          restore-keys: ccache-freebsd-14-
       - name: Build and run the test suites in a FreeBSD VM
         uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
@@ -371,20 +383,35 @@ jobs:
           mem: 6144
           cpu: 3
           sync: rsync
-          copyback: false
+          copyback: true
           prepare: |
-            pkg install -y qt6-base qt6-tools qt6-svg gnupg git
+            pkg install -y qt6-base qt6-tools qt6-svg gnupg git ccache
           run: |
             set -e
             freebsd-version
             qmake6 -v
             # the rsynced tree is owned by another uid inside the VM
             git config --global --add safe.directory "$(pwd)"
-            qmake6 qtpass.pro
-            make -j3
+            # Built outside the checkout, so only the compiler cache comes
+            # back from the VM. The compiler is compared by content: its
+            # timestamp belongs to the VM image.
+            src="$(pwd)"
+            export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
+            export CCACHE_COMPILERCHECK=content CCACHE_BASEDIR="$src"
+            mkdir -p /tmp/build
+            cd /tmp/build
+            qmake6 "$src/qtpass.pro"
+            make -j3 CC="ccache cc" CXX="ccache c++"
+            ccache --show-stats
             # The suites need a display; the offscreen QPA is enough.
             export QT_QPA_PLATFORM=offscreen
             make check
+      - name: Save the compiler cache
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-freebsd-14-${{ github.run_id }}
 
   openbsd:
     name: OpenBSD 7.9 (Qt 6)
@@ -408,6 +435,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The VM is new each run, and the build compiled every file. The
+      # compiler cache lives in the checkout (.ccache), which goes into the
+      # VM and comes back with it; it is saved after a run on main (or a
+      # manual run), so a pull request starts from main's objects. A tag
+      # builds without it.
+      - name: Restore the compiler cache
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-openbsd-7.9-${{ github.run_id }}
+          restore-keys: ccache-openbsd-7.9-
       - name: Build and run the test suites in an OpenBSD VM
         uses: vmactions/openbsd-vm@f1ca8bc8ecc5b6ef7218e5b914836e067e1546d3 # v1.4.9
         with:
@@ -416,17 +455,32 @@ jobs:
           mem: 6144
           cpu: 3
           sync: rsync
-          copyback: false
+          copyback: true
           prepare: |
-            pkg_add -I qt6-qtbase qt6-qttools qt6-qtsvg gnupg git gmake
+            pkg_add -I qt6-qtbase qt6-qttools qt6-qtsvg gnupg git gmake ccache
           run: |
             set -e
             sysctl -n kern.version | head -1
             qmake-qt6 -v
             # the rsynced tree is owned by another uid inside the VM
             git config --global --add safe.directory "$(pwd)"
-            qmake-qt6 qtpass.pro
-            gmake -j3
+            # Built outside the checkout, so only the compiler cache comes
+            # back from the VM. The compiler is compared by content: its
+            # timestamp belongs to the VM image.
+            src="$(pwd)"
+            export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
+            export CCACHE_COMPILERCHECK=content CCACHE_BASEDIR="$src"
+            mkdir -p /tmp/build
+            cd /tmp/build
+            qmake-qt6 "$src/qtpass.pro"
+            gmake -j3 CC="ccache cc" CXX="ccache c++"
+            ccache --show-stats
             # The suites need a display; the offscreen QPA is enough.
             export QT_QPA_PLATFORM=offscreen
             gmake check
+      - name: Save the compiler cache
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-openbsd-7.9-${{ github.run_id }}
