@@ -130,6 +130,18 @@ public:
    * @brief Destructor.
    */
   ~RealPass() override = default;
+  /**
+   * @brief Whether git refused a ref in a `pass git push`: pass ends with
+   * exit 0 whatever git did, so the exit code says nothing.
+   *
+   * Judged by the "!" in the first column of git's per-ref lines, with the
+   * bracket that follows it (` ! [rejected] main -> main (fetch first)`):
+   * the flag is not translated, where "rejected" and "error:" are.
+   * @param err git's standard error, where it writes those lines unless
+   *        asked for --porcelain (which QtPass does not use).
+   * @return true when a ref was rejected or failed to be pushed.
+   */
+  static auto pushRejected(const QString &err) -> bool;
 
   // Git operations
   /**
@@ -231,6 +243,18 @@ public:
    * @param caseInsensitive true for case-insensitive search.
    */
   void Grep(QString pattern, bool caseInsensitive) override;
+
+protected:
+  /**
+   * @brief Hands a `pass git push` that git rejected on as failed, then
+   * does what Pass::finished() does.
+   * @param id Process identifier.
+   * @param exitCode Process exit code.
+   * @param out Standard output.
+   * @param err Standard error.
+   */
+  void finished(int id, int exitCode, const QString &out,
+                const QString &err) override;
 };
 
 #endif // SRC_REALPASS_H_

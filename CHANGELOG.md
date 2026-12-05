@@ -64,6 +64,11 @@
 
 ### Bugfixes
 
+- With the `pass` backend, a push the remote rejected is reported as the
+  failure it is. `pass git push` ends with exit 0 whatever Git did, so
+  QtPass took it for done, and after a save the entry's refresh cleared
+  Git's "rejected" text from the output before you could read it (scan
+  finding ANT-2026-4PDU903C).
 - Return right after typing in the search box, and `qtpass NAME` handed to
   a running QtPass, open an entry that matches the text. Both acted before
   the search had run, on the tree as the previous text had left it, and
