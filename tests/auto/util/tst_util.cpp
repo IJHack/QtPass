@@ -7152,7 +7152,22 @@ void tst_util::listKeysReturnsNothingWhenGpgFails() {
   s.gpgExecutable = gpg;
   pass.init(s);
   QVERIFY2(pass.listKeys(QStringList{QStringLiteral("alice")}, true).isEmpty(),
-           "a non-zero gpg exit discards its output");
+           "a non-zero gpg exit discards the output of a search");
+  // The whole keyring is another matter (scan finding ANT-2026-S38OMDEL):
+  // gpg exits 2 after a complete listing when it could not handle one key,
+  // and that key must not empty the Users dialog.
+  for (const bool secret : {false, true}) {
+    const QList<UserInfo> all = pass.listKeys(QString(), secret);
+    QCOMPARE(all.size(), 1);
+    QCOMPARE(all.first().key_id, QStringLiteral("0123456789ABCDEF"));
+  }
+  // Any other failure still lists nothing.
+  const QString broken =
+      writeScript(tmp.filePath(QStringLiteral("gpg-1")), listing + "exit 1\n");
+  QVERIFY(!broken.isEmpty());
+  s.gpgExecutable = broken;
+  pass.init(s);
+  QVERIFY(pass.listKeys().isEmpty());
 #endif
 }
 

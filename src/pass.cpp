@@ -773,13 +773,21 @@ auto Pass::listKeys(QStringList keystrings, bool secret) -> QList<UserInfo> {
   QStringList args = {"--no-tty", "--with-colons", "--with-fingerprint"};
   args.append(secret ? "--list-secret-keys" : "--list-keys");
 
+  bool wholeKeyring = true;
   for (const QString &keystring : std::as_const(keystrings)) {
     if (!keystring.isEmpty()) {
       args.append(keystring);
+      wholeKeyring = false;
     }
   }
   QString p_out;
-  if (Executor::executeBlocking(m_settings.gpgExecutable, args, &p_out) != 0) {
+  const int rc =
+      Executor::executeBlocking(m_settings.gpgExecutable, args, &p_out);
+  // Exit 2 is gpg's "an error occurred", also after a complete listing of
+  // the keyring in which one key could not be handled: that key must not
+  // hide all the others. With a search, exit 2 says a pattern found no key
+  // or could not be read, and callers rely on getting nothing then.
+  if (rc != 0 && !(wholeKeyring && rc == 2)) {
     return {};
   }
   return parseGpgColonOutput(p_out, secret);
