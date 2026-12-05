@@ -6242,12 +6242,14 @@ auto triggerShareAction(MainWindow *window, const QString &storeDir,
       }(),
       10000, false);
   bool found = false;
+  bool menuSeen = false;
   ModalDriver driver([&](QWidget *w) {
     auto *menu = qobject_cast<QMenu *>(w);
     if (menu == nullptr) {
       onDialog(w);
       return;
     }
+    menuSeen = true;
     QPointer<QMenu> keep(menu);
     if (QAction *share = actionByText(menu, QStringLiteral("Share"))) {
       if (QAction *action = actionByText(share->menu(), actionText)) {
@@ -6268,6 +6270,13 @@ auto triggerShareAction(MainWindow *window, const QString &storeDir,
   }
   if (boxTexts != nullptr) {
     *boxTexts = driver.boxTexts;
+  }
+  if (!found) {
+    // Closed before the driver saw it, or without the action: which one
+    // tells a timing problem from a menu that changed.
+    qWarning().noquote() << (menuSeen ? QStringLiteral("menu without Share > ")
+                                      : QStringLiteral("no menu seen for "))
+                         << actionText << "on" << folder;
   }
   return found;
 }
@@ -6293,6 +6302,7 @@ void tst_mainwindow::shareMenuExportsThePublicKey() {
 
   QStringList titles;
   QStringList texts;
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(m_window.data(), m_storeDir.path(),
                              QStringLiteral("export-folder"),
                              QStringLiteral("Export my public key..."),
@@ -6375,6 +6385,7 @@ void tst_mainwindow::reencryptQuestionKeepsItsWarning() {
                       folder + QStringLiteral("/inside")));
   QStringList titles;
   QStringList texts;
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(m_window.data(), m_storeDir.path(), folder,
                              QStringLiteral("Re-encrypt all passwords"),
                              answerBox(QMessageBox::No), &titles, &texts));
@@ -6406,6 +6417,7 @@ void tst_mainwindow::shareMenuReencryptAsksFirst() {
 
   QStringList titles;
   QStringList texts;
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(m_window.data(), m_storeDir.path(), folder,
                              QStringLiteral("Re-encrypt all passwords"),
                              answerBox(QMessageBox::No), &titles, &texts));
@@ -6434,6 +6446,10 @@ void tst_mainwindow::shareMenuReencryptAsksFirst() {
   const QString doomed = QStringLiteral("gone-folder");
   const QString doomedPath = QDir(m_storeDir.path()).filePath(doomed);
   QVERIFY(QDir(m_storeDir.path()).mkpath(doomed));
+  // A new folder sets off a reload of the tree. Swapped in while the menu
+  // is open, before the fresh model lists the folder, it closes the menu
+  // (StoreTree::currentEntryLost) before the action is found: wait for it.
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(m_window.data(), m_storeDir.path(), doomed,
                              QStringLiteral("Re-encrypt all passwords"),
                              answerBox(QMessageBox::Ok), &titles, &texts,
@@ -6447,6 +6463,7 @@ void tst_mainwindow::shareMenuReencryptAsksFirst() {
   // with its progress dialog, and ends with nothing to rewrite.
   const QString empty = QStringLiteral("reenc-empty");
   QVERIFY(QDir(m_storeDir.path()).mkpath(empty));
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(
       m_window.data(), m_storeDir.path(), empty,
       QStringLiteral("Re-encrypt all passwords"),
@@ -6474,6 +6491,7 @@ void tst_mainwindow::shareMenuReencryptAsksFirst() {
   QVERIFY(QFile::link(outside.path(), link));
   const auto cleanup = qScopeGuard([&link] { QFile::remove(link); });
   usersSeen = false;
+  QVERIFY(waitForQuietTree());
   QVERIFY(triggerShareAction(
       m_window.data(), m_storeDir.path(), QStringLiteral("share-link"),
       QStringLiteral("Add recipient..."),
