@@ -145,6 +145,8 @@ private Q_SLOTS:
   void reencryptTakesARotatedSubkeyForTheSameReader();
   void editNamesWhomTheListWouldAdd();
   void editQuestionAsksTheKeyringTheSaveUses();
+  void editQuestionFindsAnEntryNamedWithAColon();
+  void blockingGitRunsRefuseAPushedBareRepository();
   void aBareAddressIsMatchedExactly();
   void aRevokedOrTwiceHeldSigningKeyVouchesForNothing();
 };
@@ -1046,6 +1048,107 @@ void tst_imitatepass::editQuestionAsksTheKeyringTheSaveUses() {
   QVERIFY(!homes.isEmpty());
   for (const QString &h : homes) {
     QCOMPARE(h, home);
+  }
+#endif
+}
+
+/**
+ * @brief The question before an edit is asked for an entry whose name starts
+ *        with a colon too. Qt takes such a name for a resource path, so
+ *        QDir::filePath() left the store folder off, the entry was not
+ *        found, and the edit was saved to the wider list without a word
+ *        (scan finding ANT-2026-70DZK0Q9).
+ */
+void tst_imitatepass::editQuestionFindsAnEntryNamedWithAColon() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg; ':' is not a file name there");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString logPath = QDir(storeDir.path()).filePath("gpg-argv.log");
+  const QString listing =
+      QStringLiteral("pub:u:255:22:AAAAAAAAAAAAAAAA:1:::u::::\\n"
+                     "fpr:::::::::AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:\\n"
+                     "uid:u::::1::H::Alice <a@example.org>:\\n"
+                     "pub:u:255:22:BBBBBBBBBBBBBBBB:1:::u::::\\n"
+                     "fpr:::::::::BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB:\\n"
+                     "uid:u::::1::H::Bob <b@example.org>:\\n");
+  const QString gpg = writeListingGpg(storeDir.path(), logPath, listing);
+  QVERIFY(!gpg.isEmpty());
+  const auto write = [&storeDir](const QString &name, const QByteArray &bytes) {
+    // Joined by hand: QDir::filePath() is what mishandles the name.
+    QFile f(storeDir.path() + QLatin1Char('/') + name);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(write(".gpg-id", "AAAAAAAAAAAAAAAA\nBBBBBBBBBBBBBBBB\n"));
+  QVERIFY(write(":team.gpg", "AAAAAAAAAAAAAAAA\n"));
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), gpg));
+  const QStringList added = pass.readersAnEditWouldAdd(QStringLiteral(":team"));
+  QCOMPARE(added.size(), 1);
+  QVERIFY2(added.first().contains(QStringLiteral("BBBBBBBBBBBBBBBB")),
+           qPrintable(added.first()));
+#endif
+}
+
+/**
+ * @brief The git runs QtPass waits for carry safe.bareRepository=explicit,
+ *        as the queued ones do. They ran with QtPass's own environment, so
+ *        the guard against a repository pushed into the store did not
+ *        reach them (scan finding ANT-2026-HJOPH9D4).
+ */
+void tst_imitatepass::blockingGitRunsRefuseAPushedBareRepository() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QDir store(storeDir.path());
+  const QString log = store.filePath(QStringLiteral("git-env.log"));
+  const QString git = store.filePath(QStringLiteral("env-git.sh"));
+  {
+    QFile f(git);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    // One line per call: every GIT_CONFIG key=value pair it was given.
+    f.write(QByteArray("#!/bin/sh\n"
+                       "i=0; line=''\n"
+                       "while [ \"$i\" -lt \"${GIT_CONFIG_COUNT:-0}\" ]; do\n"
+                       "  eval \"k=\\$GIT_CONFIG_KEY_$i; "
+                       "v=\\$GIT_CONFIG_VALUE_$i\"\n"
+                       "  line=\"$line $k=$v\"; i=$((i+1))\n"
+                       "done\n"
+                       "echo \"call:$line\" >> '") +
+            log.toUtf8() + "'\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings settings =
+      settingsFor(storeDir.path(), QStringLiteral("/nonexistent/gpg"));
+  settings.gitExecutable = git;
+  // A GIT_CONFIG_COUNT of the caller's own would be kept by updateEnv(),
+  // with whatever it says about safe.bareRepository: test the default.
+  const bool hadCount = qEnvironmentVariableIsSet("GIT_CONFIG_COUNT");
+  const QByteArray oldCount = qgetenv("GIT_CONFIG_COUNT");
+  qunsetenv("GIT_CONFIG_COUNT");
+  const auto restoreCount = qScopeGuard([hadCount, oldCount]() {
+    if (hadCount) {
+      qputenv("GIT_CONFIG_COUNT", oldCount);
+    }
+  });
+  ImitatePass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QVERIFY(pass.gitTracks(store.filePath(QStringLiteral("entry.gpg"))));
+  pass.GitPull_b();
+  QFile seen(log);
+  QVERIFY(seen.open(QIODevice::ReadOnly));
+  const QStringList calls = QString::fromUtf8(seen.readAll())
+                                .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+  QCOMPARE(calls.size(), 2);
+  for (const QString &call : calls) {
+    QVERIFY2(call.contains(QStringLiteral("safe.bareRepository=explicit")),
+             qPrintable(call));
   }
 #endif
 }
