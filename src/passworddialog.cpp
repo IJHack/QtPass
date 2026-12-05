@@ -10,7 +10,6 @@
 #include "ui_passworddialog.h"
 #include "util.h"
 #include <algorithm>
-#include <limits>
 
 #include <QAction>
 #include <QDialogButtonBox>
@@ -684,12 +683,19 @@ void PasswordDialog::setPass(const QString &output) {
   // entry. Not loaded at all, so nothing can be saved from here. Every line
   // counts: a template switch can make a line of the notes a field. The CR
   // of a CRLF line end is not part of what a field holds.
-  qsizetype longest = 0;
-  for (QStringView line : QStringView(output).tokenize(u'\n')) {
-    if (line.endsWith(u'\r')) {
-      line.chop(1);
+  // Scanned by hand: QStringView::tokenize() is not in Qt 5.
+  int longest = 0;
+  for (int start = 0; start <= output.size();) {
+    int end = output.indexOf(QLatin1Char('\n'), start);
+    if (end < 0) {
+      end = output.size();
     }
-    longest = std::max(longest, line.size());
+    int length = end - start;
+    if (length > 0 && output.at(end - 1) == QLatin1Char('\r')) {
+      --length;
+    }
+    longest = std::max(longest, length);
+    start = end + 1;
   }
   if (longest > SecretLineEdit::kMaxLength) {
     // Also takes back an earlier load: a later answer says this entry is
@@ -697,11 +703,9 @@ void PasswordDialog::setPass(const QString &output) {
     m_contentLoaded = false;
     setEditorEnabled(false);
     ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
-    const int n = static_cast<int>(
-        std::min<qsizetype>(longest, std::numeric_limits<int>::max()));
     ui->statusLabel->setText(tr("This entry has a line of %n character(s), "
                                 "too long to edit here.",
-                                nullptr, n));
+                                nullptr, longest));
     return;
   }
   setPassword(output);
