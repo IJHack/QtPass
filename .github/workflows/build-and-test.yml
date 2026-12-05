@@ -375,6 +375,16 @@ jobs:
           path: .ccache
           key: ccache-freebsd-14-${{ github.run_id }}
           restore-keys: ccache-freebsd-14-
+      # The packages too (138 of them, llvm19 among them): a run has hung
+      # for a quarter of an hour on one download from the mirror. With the
+      # downloads kept, pkg fetches only what has a new version.
+      - name: Restore the downloaded packages
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pkgcache
+          key: pkg-freebsd-14-
+          restore-keys: pkg-freebsd-14-
       - name: Build and run the test suites in a FreeBSD VM
         uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
@@ -384,10 +394,21 @@ jobs:
           cpu: 3
           sync: rsync
           copyback: true
-          prepare: |
-            pkg install -y qt6-base qt6-tools qt6-svg gnupg git ccache
           run: |
             set -e
+            src="$(pwd)"
+            # Here and not in prepare: the checkout, with the kept
+            # downloads, is in the VM by now. A download that stalls is
+            # stopped after 7 minutes and tried once more; what the first
+            # try fetched is kept.
+            mkdir -p "$src/.pkgcache"
+            install_packages() {
+              timeout 420 pkg -o PKG_CACHEDIR="$src/.pkgcache" install -y \
+                qt6-base qt6-tools qt6-svg gnupg git ccache
+            }
+            install_packages || install_packages
+            # Drop the downloads of versions the repository no longer has.
+            pkg -o PKG_CACHEDIR="$src/.pkgcache" clean -y
             freebsd-version
             qmake6 -v
             # the rsynced tree is owned by another uid inside the VM
@@ -396,7 +417,6 @@ jobs:
             # back from the VM. The compiler is known by its version line:
             # its timestamp belongs to the VM image, and hashing the binary
             # on every call cost more than the cache saved.
-            src="$(pwd)"
             export CCACHE_DIR="$src/.ccache" CCACHE_MAXSIZE=300M
             export CCACHE_BASEDIR="$src"
             CCACHE_COMPILERCHECK="string:$(c++ --version | head -1)"
@@ -409,6 +429,13 @@ jobs:
             # The suites need a display; the offscreen QPA is enough.
             export QT_QPA_PLATFORM=offscreen
             make check
+      # Keyed by what is in it: the same set of packages is saved once.
+      - name: Save the downloaded packages
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .pkgcache
+          key: pkg-freebsd-14-${{ hashFiles('.pkgcache/**') }}
       - name: Save the compiler cache
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

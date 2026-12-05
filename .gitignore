@@ -64,3 +64,4 @@ dist/
 __pycache__/
 *.pyc
 .ccache/
+.pkgcache/
