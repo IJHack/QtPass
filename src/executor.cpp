@@ -28,6 +28,24 @@ constexpr int kBlockingCancelPollMs = 100;
 /// Grace between terminate() and kill() once a blocking run is cancelled;
 /// gpg and git exit on SIGTERM well within this.
 constexpr int kBlockingKillGraceMs = 1000;
+
+/**
+ * @brief Bytes of stdout @p process holds, whichever channel it reads.
+ *        bytesAvailable() counts the selected read channel only, so with
+ *        stderr selected a stdout of any length would pass the limit.
+ * @param process The process.
+ * @return The stdout bytes not read yet.
+ */
+auto stdoutBytes(QProcess &process) -> qint64 {
+  const QProcess::ProcessChannel selected = process.readChannel();
+  if (selected == QProcess::StandardOutput) {
+    return process.bytesAvailable();
+  }
+  process.setReadChannel(QProcess::StandardOutput);
+  const qint64 bytes = process.bytesAvailable();
+  process.setReadChannel(selected);
+  return bytes;
+}
 } // namespace
 
 Executor::Executor(QObject *parent) : QObject(parent) {
@@ -40,7 +58,7 @@ Executor::Executor(QObject *parent) : QObject(parent) {
   connect(&m_process, &QProcess::readyReadStandardOutput, this, [this]() {
     if (m_discardStdout) {
       m_process.readAllStandardOutput();
-    } else if (m_process.bytesAvailable() > kMaxStdoutBytes) {
+    } else if (stdoutBytes(m_process) > kMaxStdoutBytes) {
       dropOverlongStdout();
     }
   });
@@ -657,7 +675,7 @@ auto Executor::runBlockingRaw(QProcess &process, const QString &app,
       [&process, &outTooLong, wanted = process_out != nullptr]() {
         if (!wanted || outTooLong) {
           process.readAllStandardOutput();
-        } else if (process.bytesAvailable() > kMaxStdoutBytes) {
+        } else if (stdoutBytes(process) > kMaxStdoutBytes) {
           outTooLong = true;
           process.readAllStandardOutput();
       // Not stopBlocking(): it waits, and this runs inside a wait.
@@ -693,7 +711,7 @@ auto Executor::runBlockingRaw(QProcess &process, const QString &app,
   }
   // Read before judging the exit: a process that crashed may have said why,
   // as the queued path (onProcessFinished) keeps it too.
-  outTooLong = outTooLong || process.bytesAvailable() > kMaxStdoutBytes;
+  outTooLong = outTooLong || stdoutBytes(process) > kMaxStdoutBytes;
   if (process_out != nullptr) {
     *process_out = outTooLong ? QByteArray() : process.readAllStandardOutput();
   }
@@ -896,7 +914,7 @@ auto Executor::collectOutput(const ExecQueueItem &item, int exitCode)
   QString err;
   m_outputLossless = true;
   if (item.readStdout && !m_discardStdout &&
-      m_process.bytesAvailable() > kMaxStdoutBytes) {
+      stdoutBytes(m_process) > kMaxStdoutBytes) {
     dropOverlongStdout();
   }
   if (item.readStdout && !m_discardStdout) {

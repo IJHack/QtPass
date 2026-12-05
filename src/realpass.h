@@ -295,6 +295,17 @@ class RealPass : public Pass {
   auto storeGit(const QStringList &args, QString *out) -> bool override;
 
   /**
+   * @brief Run a git command in the store through `pass git`, blocking,
+   * whether Git is on or not.
+   * @param args The git arguments (without `git`).
+   * @param out Receives stdout; may be null.
+   * @return The exit code, or -1 for a run that did not finish (not
+   *         started, killed, or stopped for printing more than
+   *         Executor::kMaxStdoutBytes).
+   */
+  auto storeGitRun(const QStringList &args, QString *out) -> int;
+
+  /**
    * @brief The Git repository pass commits @p path in: the store's own, or
    * one a folder in it holds (pass looks for the repository from the
    * path's folder, as git does).
@@ -312,19 +323,25 @@ class RealPass : public Pass {
    *        to @p repository).
    * @param repository The repository to ask, as repositoryOf() gives it;
    *        its entries are named from the store.
+   * @param known Set to false when git status did not finish (its output
+   *        then says nothing); may be null.
    * @return The entries.
    */
   auto statusEntries(const QStringList &args,
-                     const QString &repository = QString()) -> QStringList;
+                     const QString &repository = QString(),
+                     bool *known = nullptr) -> QStringList;
 
   /**
    * @brief What git has not recorded at @p paths: `git status --porcelain`
    * lines, through `pass git`. Empty without Git, or when git cannot say.
    * @param paths Absolute paths in the store.
    * @param ignored Whether ignored files are listed too (as `!!`).
+   * @param known Set to false when a git status did not finish; may be
+   *        null.
    * @return The status entries, "XY name" each.
    */
-  auto unrecorded(const QStringList &paths, bool ignored) -> QStringList;
+  auto unrecorded(const QStringList &paths, bool ignored, bool *known = nullptr)
+      -> QStringList;
 
   /**
    * @brief Refuse a `pass init`, `mv`, `cp` or `insert` when @p paths hold

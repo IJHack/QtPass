@@ -1998,6 +1998,17 @@ void tst_executor::overlongStdoutFailsTheRun() {
                                            QString(), &out, nullptr);
   QCOMPARE(rc, -1);
   QVERIFY(out.isEmpty());
+
+  // Also when the caller's process reads stderr: bytesAvailable() counts
+  // only the selected channel.
+  QProcess process;
+  process.setReadChannel(QProcess::StandardError);
+  QByteArray raw("unset");
+  QCOMPARE(Executor::executeBlockingRaw(
+               process, sh, {QStringLiteral("-c"), script}, QByteArray(), &raw),
+           -1);
+  QVERIFY(raw.isEmpty());
+  QCOMPARE(process.readChannel(), QProcess::StandardError);
 #endif
 }
 

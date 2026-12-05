@@ -572,15 +572,16 @@ auto RealPass::refuseUnverifiedTree(const QString &dir, bool onlyListsWithin,
 }
 
 auto RealPass::storeGit(const QStringList &args, QString *out) -> bool {
-  if (!m_settings.useGit) {
-    return false;
-  }
+  return m_settings.useGit && storeGitRun(args, out) == 0;
+}
+
+auto RealPass::storeGitRun(const QStringList &args, QString *out) -> int {
   // `pass git` runs git in the store with PASSWORD_STORE_DIR set, as the
   // store's other quick lookups do; its exit code is git's own.
   QString err;
   return Executor::executeBlocking(
-             exec.environment(), m_settings.passExecutable,
-             QStringList{QStringLiteral("git")} + args, out, &err) == 0;
+      exec.environment(), m_settings.passExecutable,
+      QStringList{QStringLiteral("git")} + args, out, &err);
 }
 
 namespace {
@@ -635,20 +636,29 @@ auto RealPass::repositoryOf(const QString &path) -> QString {
   return repository;
 }
 
-auto RealPass::statusEntries(const QStringList &args, const QString &repository)
-    -> QStringList {
+auto RealPass::statusEntries(const QStringList &args, const QString &repository,
+                             bool *known) -> QStringList {
+  if (known != nullptr) {
+    *known = true;
+  }
   if (!m_settings.useGit) {
     return {};
   }
   QString out;
   // -z: names as they are, not quoted when they hold a non-ASCII letter.
   // `pass git` exits 0 whatever git did: the output decides, and a git
-  // that cannot say (no repository) prints nothing to it.
-  storeGit(inRepository(repository, QStringList{QStringLiteral("status"),
-                                                QStringLiteral("--porcelain"),
-                                                QStringLiteral("-z")} +
-                                        args),
-           &out);
+  // that cannot say (no repository) prints nothing to it. -1 is a run that
+  // did not finish: not started, killed, or stopped for printing more than
+  // the Executor takes in. Its empty output does not mean "nothing".
+  const int rc = storeGitRun(
+      inRepository(repository, QStringList{QStringLiteral("status"),
+                                           QStringLiteral("--porcelain"),
+                                           QStringLiteral("-z")} +
+                                   args),
+      &out);
+  if (rc < 0 && known != nullptr) {
+    *known = false;
+  }
   const QString place =
       repository.isEmpty() ? QString() : repository + QLatin1Char('/');
   QStringList entries;
@@ -669,8 +679,11 @@ auto RealPass::statusEntries(const QStringList &args, const QString &repository)
   return entries;
 }
 
-auto RealPass::unrecorded(const QStringList &paths, bool ignored)
+auto RealPass::unrecorded(const QStringList &paths, bool ignored, bool *known)
     -> QStringList {
+  if (known != nullptr) {
+    *known = true;
+  }
   if (paths.isEmpty()) {
     return {};
   }
@@ -691,7 +704,11 @@ auto RealPass::unrecorded(const QStringList &paths, bool ignored)
       args << QStringLiteral("--ignored");
     }
     args << QStringLiteral("--");
-    entries += statusEntries(args + it.value(), it.key());
+    bool here = true;
+    entries += statusEntries(args + it.value(), it.key(), &here);
+    if (!here && known != nullptr) {
+      *known = false;
+    }
   }
   return entries;
 }
@@ -781,7 +798,8 @@ auto exposedWhereLanded(const QStringList &moving, const QStringList &landed,
 
 auto RealPass::refuseUnrecordedChanges(const QStringList &paths,
                                        const QStringList &committing) -> bool {
-  QStringList changes = unrecorded(paths, false);
+  bool known = true;
+  QStringList changes = unrecorded(paths, false, &known);
   QStringList repositories;
   for (const QString &path : committing) {
     const QString repository = repositoryOf(path);
@@ -792,13 +810,27 @@ auto RealPass::refuseUnrecordedChanges(const QStringList &paths,
   // pass commits the whole index, not only what it staged: anything staged
   // elsewhere goes along.
   for (const QString &repository : std::as_const(repositories)) {
-    const QStringList tracked =
-        statusEntries({QStringLiteral("--untracked-files=no")}, repository);
+    bool here = true;
+    const QStringList tracked = statusEntries(
+        {QStringLiteral("--untracked-files=no")}, repository, &here);
+    known = known && here;
     for (const QString &entry : tracked) {
       if (entry.at(0) != QLatin1Char(' ') && !changes.contains(entry)) {
         changes << entry;
       }
     }
+  }
+  if (!known) {
+    // Not taken as "nothing": a status too long for the Executor (scan
+    // ANT-2026-VQGRD45V) or a git that did not finish says nothing about
+    // what pass would commit along. In the words the Executor already has,
+    // under this check's title.
+    const QString why =
+        Executor::tr("%1 was stopped").arg(QStringLiteral("git status"));
+    emit startingExecuteWrapper();
+    emit critical(tr("Changes Git has not recorded"), why);
+    emit processErrorExit(1, why);
+    return true;
   }
   if (changes.isEmpty()) {
     return false;
@@ -1351,8 +1383,11 @@ void RealPass::finishRecipientRun(PROCESS pid, int exitCode, const QString &out,
   // may be killed): held as well, until a clean init covers it. A move or
   // copy that failed before re-encrypting anything (the destination
   // exists, a mistyped name) changed no recipients: not held.
-  if (exitCode != 0 &&
-      (pid == PASS_INIT || out.contains(QLatin1String(": reencrypting to ")))) {
+  // -1 is a run that did not finish (killed, or stopped for printing more
+  // than the Executor takes in, which then drops all of its output): what
+  // it re-encrypted is not known, so it is held too.
+  if (exitCode != 0 && (pid == PASS_INIT || exitCode < 0 ||
+                        out.contains(QLatin1String(": reencrypting to ")))) {
     holdAutoPush(scope);
   }
   // pass init re-encrypts everything under its folder: a clean run
