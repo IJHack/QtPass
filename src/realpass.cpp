@@ -886,9 +886,24 @@ auto RealPass::refuseUnrecordedChanges(const QStringList &paths,
   return true;
 }
 
+void RealPass::reportUnrecordedStatusUnknown() {
+  // Not taken as "all recorded": a status too long for the Executor (scan
+  // ANT-2026-VQGRD45V) says nothing. In words that already exist, under the
+  // title of the check before a commit.
+  emit critical(
+      tr("Changes Git has not recorded"),
+      Executor::tr("%1 was stopped").arg(QStringLiteral("git status")));
+}
+
 void RealPass::reportUnrecorded(const QStringList &paths) {
   QStringList changes;
-  for (const QString &line : unrecorded(paths, true)) {
+  bool known = true;
+  const QStringList lines = unrecorded(paths, true, &known);
+  if (!known) {
+    reportUnrecordedStatusUnknown();
+    return;
+  }
+  for (const QString &line : lines) {
     // What pass writes: entries and recipient lists. Other ignored files in
     // a folder are the user's own business.
     if (isStoreFileName(QFileInfo(line.mid(3)).fileName())) {
@@ -907,7 +922,13 @@ void RealPass::reportUnrecorded(const QStringList &paths) {
 
 void RealPass::reportUnrecordedRemoval(const QString &path) {
   QStringList changes;
-  for (const QString &line : unrecorded({path}, false)) {
+  bool known = true;
+  const QStringList lines = unrecorded({path}, false, &known);
+  if (!known) {
+    reportUnrecordedStatusUnknown();
+    return;
+  }
+  for (const QString &line : lines) {
     // A removal git still has to hear of (" D"), or one it staged and did
     // not commit ("D "). What is left in a folder is not a removal.
     const bool removal =
@@ -993,13 +1014,24 @@ auto RealPass::refuseIgnoredThatMoves(const QString &src, const QString &dest)
   // ls-files names files relative to where git runs, where status names
   // them from the repository's root; both are that repository here.
   QString out;
-  storeGit(
+  const int rc = storeGitRun(
       inRepository(fromRepository,
                    {QStringLiteral("ls-files"), QStringLiteral("-z"),
                     QStringLiteral("--others"), QStringLiteral("--ignored"),
                     QStringLiteral("--exclude-standard"), QStringLiteral("--"),
                     from}),
       &out);
+  if (rc < 0) {
+    // A listing that did not finish (one too long for the Executor, scan
+    // ANT-2026-VQGRD45V) is not "nothing ignored": refused, in words that
+    // already exist.
+    const QString why =
+        Executor::tr("%1 was stopped").arg(QStringLiteral("git ls-files"));
+    emit startingExecuteWrapper();
+    emit critical(tr("Ignored files would be committed"), why);
+    emit processErrorExit(1, why);
+    return true;
+  }
   QStringList moving;
   QStringList landed;
   for (const QString &file : out.split(QChar(0), Qt::SkipEmptyParts)) {

@@ -153,6 +153,7 @@ private slots:
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void moveIsRefusedOverChangesGitHasNotRecorded();
   void anUnfinishedGitStatusRefusesTheInsert();
+  void unfinishedIgnoredListingsAreNotTakenAsNone();
   void unrecordedChangesNameTheGitignoreOfTheirOwnRepository();
   void insertSaysWhenGitIgnoresTheNewEntry();
   void moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand();
@@ -3324,6 +3325,75 @@ void tst_realpass::anUnfinishedGitStatusRefusesTheInsert() {
   const QByteArray ran = log.readAll();
   QVERIFY2(ran.contains("status"), ran.constData());
   QVERIFY2(!ran.contains("insert"), "pass must not have run the insert");
+#endif
+}
+
+/**
+ * @brief The other git listings the pass backend reads, when they do not
+ *        finish (here: more than the Executor takes in): the ignored files
+ *        a move takes along refuse the move, and the status after an insert
+ *        is reported as unknown instead of "all recorded" (scan
+ *        ANT-2026-VQGRD45V).
+ */
+void tst_realpass::unfinishedIgnoredListingsAreNotTakenAsNone() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  const QString calls =
+      QDir(m_dir.path()).filePath(QStringLiteral("calls-ignored.log"));
+  const QString gitPass =
+      QDir(m_dir.path()).filePath(QStringLiteral("pass-git-ignored"));
+  {
+    QFile f(gitPass);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\n");
+    f.write(
+        QStringLiteral("printf '%s\\n' \"$*\" >> '%1'\n").arg(calls).toUtf8());
+    f.write("flood() { dd if=/dev/zero bs=1048576 count=70 2>/dev/null | "
+            "tr '\\000' x; exit 0; }\n"
+            "case \" $* \" in *\" ls-files \"*) flood;; "
+            "*\" status \"*\" --ignored \"*) flood;; esac\n");
+    f.write("cat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const QString folder = m_store + QStringLiteral("moving");
+  QVERIFY(QDir().mkpath(folder));
+  const auto cleanup = qScopeGuard([&] {
+    QFile::remove(gitPass);
+    QFile::remove(calls);
+    QDir(folder).removeRecursively();
+  });
+  AppSettings withGit = m_settings;
+  withGit.useGit = true;
+  withGit.passExecutable = gitPass;
+  RealPass pass;
+  pass.init(withGit);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  pass.Move(folder, m_store + QStringLiteral("moved"), false);
+  QVERIFY(criticalSpy.count() == 1 || criticalSpy.wait(10000));
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Ignored files would be committed"));
+  {
+    QFile log(calls);
+    QVERIFY(log.open(QIODevice::ReadOnly));
+    const QByteArray ran = log.readAll();
+    QVERIFY2(ran.contains("ls-files"), ran.constData());
+    QVERIFY2(!ran.contains("\nmv "), "pass must not have run the move");
+  }
+
+  criticalSpy.clear();
+  QSignalSpy inserted(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("v"), false);
+  QVERIFY(criticalSpy.count() == 1 || criticalSpy.wait(10000));
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("git status")),
+           qPrintable(criticalSpy.first().at(1).toString()));
 #endif
 }
 

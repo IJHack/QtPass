@@ -365,6 +365,12 @@ class RealPass : public Pass {
                                const QStringList &committing) -> bool;
 
   /**
+   * @brief Tell the user that git status did not finish, so whether Git
+   * recorded the change is not known.
+   */
+  void reportUnrecordedStatusUnknown();
+
+  /**
    * @brief After a `pass insert`, `init`, `mv` or `cp` that exited 0, say
    * so when git did not record the entries it wrote: pass exits 0 whatever
    * its `git add` and commit did (an entry a .gitignore matches, say), and
