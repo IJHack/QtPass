@@ -4,6 +4,10 @@
 
 ### Security
 
+- "Copy Link Location" in the right-click menu of an entry, or of one of its
+  fields, copies the link as a secret: marked for clipboard history and
+  cleared with the autoclear. Qt's own action put it on the clipboard bare,
+  and a link can carry a token (scan finding ANT-2026-F6XDGDW8).
 - Ctrl+Insert (and F16) on a content search result copies it as a secret.
   Only Ctrl+C was taken over by QtPass, so the other Copy keys put the
   decrypted line on the clipboard without the hint that keeps it out of
