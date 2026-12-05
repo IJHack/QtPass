@@ -1496,9 +1496,9 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
   const QDir store(m_storeDir.path());
 
   // Answers each input dialog with the next name, records each message
-  // box, and turns away anything else (the password dialog).
+  // box's text (not its title: a message box on macOS has none), and turns
+  // away anything else (the password dialog).
   QStringList inputs;
-  QStringList titles;
   QStringList texts;
   bool otherDialog = false;
   QTimer driver;
@@ -1509,7 +1509,6 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
       input->setTextValue(inputs.isEmpty() ? QString() : inputs.takeFirst());
       input->accept();
     } else if (auto *box = qobject_cast<QMessageBox *>(modal)) {
-      titles << box->windowTitle();
       texts << box->text();
       box->done(QMessageBox::Ok);
     } else if (auto *dialog = qobject_cast<QDialog *>(modal)) {
@@ -1519,8 +1518,7 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
   });
   driver.start();
   const auto run = [&](const QString &name, void (MainWindow::*route)()) {
-    inputs = {name};
-    titles.clear();
+    inputs = QStringList{name};
     texts.clear();
     otherDialog = false;
     (m_window.data()->*route)();
@@ -1528,21 +1526,28 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
 
   tree->setCurrentIndex(QModelIndex());
   run(QStringLiteral(".hidden-entry"), &MainWindow::addPassword);
-  QCOMPARE(titles, QStringList{QStringLiteral("New file")});
-  QVERIFY2(texts.value(0).contains(QStringLiteral("starts with a dot")),
-           qPrintable(texts.value(0)));
+  const QString hiddenEntry =
+      QStringLiteral("A name or folder that starts with a dot would be "
+                     "hidden from the list.");
+  QCOMPARE(texts, QStringList{hiddenEntry});
   QVERIFY2(!otherDialog, "no password dialog for a hidden name");
 
   run(QStringLiteral(".hidden-folder"), &MainWindow::addFolder);
-  QCOMPARE(titles, QStringList{QStringLiteral("Hidden folder")});
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().startsWith(QStringLiteral("A folder that starts with "
+                                                   "a dot would be hidden")),
+           qPrintable(texts.first()));
   QVERIFY(!store.exists(QStringLiteral(".hidden-folder")));
   run(QStringLiteral("sub/.hidden"), &MainWindow::addFolder);
-  QCOMPARE(titles, QStringList{QStringLiteral("Hidden folder")});
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().startsWith(QStringLiteral("A folder that starts with "
+                                                   "a dot would be hidden")),
+           qPrintable(texts.first()));
 
   QVERIFY(
       selectEntry(m_window.data(), m_storeDir.path(), QStringLiteral("plain")));
   run(QStringLiteral(".plain"), &MainWindow::renamePassword);
-  QCOMPARE(titles, QStringList{QStringLiteral("Rename file")});
+  QCOMPARE(texts, QStringList{hiddenEntry});
   QVERIFY(store.exists(QStringLiteral("plain.gpg")));
   QVERIFY(!store.exists(QStringLiteral(".plain.gpg")));
 
@@ -1554,7 +1559,11 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
   tree->setCurrentIndex(inside.parent());
   QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("visible"));
   run(QStringLiteral(".visible"), &MainWindow::renameFolder);
-  QCOMPARE(titles, QStringList{QStringLiteral("Hidden folder")});
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().endsWith(
+               QStringLiteral(": ") +
+               QDir::cleanPath(store.filePath(QStringLiteral(".visible")))),
+           qPrintable(texts.first()));
   QVERIFY(store.exists(QStringLiteral("visible/inside.gpg")));
   QVERIFY(!store.exists(QStringLiteral(".visible")));
   driver.stop();
