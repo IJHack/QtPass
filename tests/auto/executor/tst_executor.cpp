@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QDir>
 #include <QElapsedTimer>
+#include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
 #include <QProcessEnvironment>
@@ -10,6 +11,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QTimer>
 #include <QtTest>
 #ifdef Q_OS_UNIX
 #include <csignal>
@@ -1960,19 +1962,28 @@ void tst_executor::aStoppedRunFailsEvenWhenItExitsZero() {
  */
 void tst_executor::overlongStdoutFailsTheRun() {
 #ifndef Q_OS_UNIX
-  QSKIP("uses sh and head");
+  QSKIP("uses sh and dd");
 #else
   const QString sh = QStandardPaths::findExecutable("sh");
   if (sh.isEmpty())
     QSKIP("sh not found in PATH");
-  const QString script = QStringLiteral("head -c %1 /dev/zero; exit 0")
-                             .arg(3 * Executor::kMaxStdoutBytes);
+  // dd, not head -c: OpenBSD's head has no -c.
+  const QString script =
+      QStringLiteral("dd if=/dev/zero bs=1048576 count=%1 2>/dev/null; exit 0")
+          .arg(3 * Executor::kMaxStdoutBytes / 1048576);
 
   Executor exec;
   QSignalSpy finished(&exec, &Executor::finished);
   QSignalSpy errors(&exec, &Executor::error);
+  // A running event loop, not QTRY: its waits between rounds let QProcess
+  // read one pipe buffer at a time, so 65 MiB took seconds.
+  QEventLoop loop;
+  connect(&exec, &Executor::error, &loop, &QEventLoop::quit);
+  connect(&exec, &Executor::finished, &loop, &QEventLoop::quit);
+  QTimer::singleShot(30000, &loop, &QEventLoop::quit);
   exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
-  QTRY_COMPARE_WITH_TIMEOUT(errors.count() + finished.count(), 1, 30000);
+  loop.exec();
+  QCOMPARE(errors.count() + finished.count(), 1);
   QCOMPARE(finished.count(), 0);
   QCOMPARE(errors.first().at(1).toInt(), -1);
   QVERIFY(errors.first().at(2).toString().isEmpty());
@@ -1996,18 +2007,20 @@ void tst_executor::overlongStdoutFailsTheRun() {
  */
 void tst_executor::stdoutUpToTheLimitIsWhole() {
 #ifndef Q_OS_UNIX
-  QSKIP("uses sh and head");
+  QSKIP("uses sh, dd and tr");
 #else
   const QString sh = QStandardPaths::findExecutable("sh");
   if (sh.isEmpty())
     QSKIP("sh not found in PATH");
   const qint64 size = qint64{64} * 1024 * 1024;
   const QString script =
-      QStringLiteral("head -c %1 /dev/zero | tr '\\000' a").arg(size);
+      QStringLiteral("dd if=/dev/zero bs=1048576 count=%1 2>/dev/null | "
+                     "tr '\\000' a")
+          .arg(size / 1048576);
   Executor exec;
   QSignalSpy finished(&exec, &Executor::finished);
   exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
-  QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 30000);
+  QVERIFY(finished.wait(30000));
   QCOMPARE(finished.first().at(1).toInt(), 0);
   QCOMPARE(finished.first().at(2).toString().size(), size);
 
