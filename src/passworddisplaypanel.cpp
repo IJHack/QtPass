@@ -231,6 +231,10 @@ void PasswordDisplayPanel::addField(int position, const QString &field,
     auto *contentTextBrowser = new SecretTextBrowser();
     connect(contentTextBrowser, &SecretTextBrowser::copied, this,
             &PasswordDisplayPanel::textCopied);
+    // "Copy Link Location" in a field's menu: copied as the copy button
+    // copies, with the secret hints and the autoclear.
+    connect(contentTextBrowser, &SecretTextBrowser::linkCopyRequested, this,
+            &PasswordDisplayPanel::copyRequested);
     contentTextBrowser->setOpenExternalLinks(true);
     contentTextBrowser->setOpenLinks(true);
     contentTextBrowser->setMaximumHeight(fieldHeight);

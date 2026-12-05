@@ -30,12 +30,14 @@
 #include <QKeySequence>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QMessageBox>
 #include <QMimeData>
 #include <QPalette>
 #include <QPushButton>
 #include <QScopeGuard>
 #include <QScopedPointer>
+#include <QScrollBar>
 #include <QSortFilterProxyModel>
 #include <QStandardPaths>
 #include <QStatusBar>
@@ -57,6 +59,7 @@
 #include "../../../src/mainwindow.h"
 #include "../../../src/passworddisplaypanel.h"
 #include "../../../src/qtpasssettings.h"
+#include "../../../src/secrettextbrowser.h"
 #include "../../../src/trayicon.h"
 #include "../../../src/util.h"
 #include "../testsettings.h"
@@ -85,6 +88,7 @@ private Q_SLOTS:
   void flashTextHtmlRenderedInBrowser();
   void entryTextKeepsItsWhiteSpace();
   void everyCopyKeyCopiesASearchResultAsASecret();
+  void copyLinkLocationCopiesAsASecret();
   void cancellingAContentSearchStopsIt();
   void showStatusMessageAppearsInStatusBar();
   void deselectDoesNotCrash();
@@ -362,6 +366,53 @@ void tst_mainwindow::entryTextKeepsItsWhiteSpace() {
   m_window->passShowHandler(QStringLiteral("pw\nsee https://example.org/x\n"));
   QVERIFY2(browser->toHtml().contains(QStringLiteral("<a href=")),
            qPrintable(browser->toHtml()));
+}
+
+/**
+ * @brief Scan ANT-2026-F6XDGDW8: "Copy Link Location" in the shown entry's
+ *        context menu copies the link as a secret, with the hints and the
+ *        autoclear. Qt's own action put it out bare, and the link can
+ *        carry a token. The menu is the one showBrowserContextMenu() shows.
+ */
+void tst_mainwindow::copyLinkLocationCopiesAsASecret() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *browser =
+      m_window->findChild<SecretTextBrowser *>(QStringLiteral("textBrowser"));
+  QVERIFY(browser != nullptr);
+  const QString url = QStringLiteral("https://example.org/reset?token=s3cret");
+  // The link below a page of text, scrolled into view: the menu must check
+  // the link, not the text that sits there unscrolled.
+  QString html;
+  for (int i = 0; i < 200; ++i) {
+    html += QStringLiteral("line %1<br>").arg(i);
+  }
+  browser->setHtml(html +
+                   QStringLiteral("<a href=\"%1\">reset link</a>").arg(url));
+  const auto cleanup = qScopeGuard([browser] { browser->clear(); });
+  QTextCursor cursor(browser->document());
+  cursor.movePosition(QTextCursor::End);
+  cursor.movePosition(QTextCursor::Left, QTextCursor::MoveAnchor, 2);
+  browser->setTextCursor(cursor);
+  browser->ensureCursorVisible();
+  QVERIFY(browser->verticalScrollBar()->value() > 0);
+  const QPoint pos = browser->cursorRect(cursor).center();
+  QCOMPARE(browser->anchorAt(pos), url);
+
+  const QScopedPointer<QMenu> menu(browser->menuAt(pos));
+  auto *copyLink = menu->findChild<QAction *>(QStringLiteral("link-copy"));
+  QVERIFY2(copyLink != nullptr, "Qt's menu names the action link-copy");
+  QVERIFY2(copyLink->isEnabled(), "the menu must see the link under pos");
+  QClipboard *clip = QApplication::clipboard();
+  clip->setText(QStringLiteral("sentinel"));
+  copyLink->trigger();
+  QCOMPARE(clip->text(), url);
+#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+  QVERIFY2(
+      clip->mimeData()->hasFormat(QStringLiteral("x-kde-passwordManagerHint")),
+      "copied as a secret");
+#endif
+  clip->clear();
 }
 
 /**

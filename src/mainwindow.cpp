@@ -155,6 +155,10 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
           &QtPass::trackCopied);
   connect(ui->textBrowser, &SecretTextBrowser::copied, m_qtPass,
           &QtPass::trackCopied);
+  // "Copy Link Location" in the entry's menu: copied as a secret, with the
+  // hints and the autoclear, where Qt's own action wrote it unmarked.
+  connect(ui->textBrowser, &SecretTextBrowser::linkCopyRequested, m_qtPass,
+          &QtPass::copyTextToClipboard);
   connect(m_displayPanel, &PasswordDisplayPanel::qrRequested, m_qtPass,
           &QtPass::showTextAsQRCode);
 
@@ -1888,7 +1892,8 @@ void MainWindow::showContextMenu(const QPoint &pos) {
  * @param pos
  */
 void MainWindow::showBrowserContextMenu(const QPoint &pos) {
-  QMenu *contextMenu = ui->textBrowser->createStandardContextMenu(pos);
+  // menuAt(): "Copy Link Location" goes through linkCopyRequested().
+  QMenu *contextMenu = ui->textBrowser->menuAt(pos);
   // createStandardContextMenu() parents the menu to textBrowser. A stylesheet
   // on the browser (it used to carry "background: palette(base)") cascades to
   // the child QMenu and breaks its opaque native background. Reparent to the
