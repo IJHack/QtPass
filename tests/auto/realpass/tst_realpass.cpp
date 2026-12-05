@@ -32,6 +32,7 @@ private Q_SLOTS:
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void removeIsRefusedWhileAPullIsInFlight();
+  void aListThatIsALinkToNothingIsRefused();
 
 private:
   QTemporaryDir m_dir;
@@ -401,6 +402,89 @@ void tst_realpass::removeIsRefusedWhileAPullIsInFlight() {
   QTRY_VERIFY_WITH_TIMEOUT(logged().size() == 2, 10000);
   QCOMPARE(logged().at(1), QStringLiteral("rm -rf -- team/"));
   QCOMPARE(criticalSpy.count(), 1);
+#endif
+}
+
+/**
+ * @brief A .gpg-id that is a symbolic link to a file that is not there is
+ *        refused, for an entry below it and for a folder that holds it.
+ *        pass and QtPass both pass over such a list, so the check agreed
+ *        with pass; a rename then gives the link its target, and pass reads
+ *        lines nobody checked (scan finding ANT-2026-MYROPA32, the "behind
+ *        a link" case).
+ */
+void tst_realpass::aListThatIsALinkToNothingIsRefused() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store =
+      tmp.filePath(QStringLiteral("store")) + QLatin1Char('/');
+  QVERIFY(QDir().mkpath(store + QStringLiteral("team/deep")));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("plain")));
+  const auto write = [](const QString &path, const QByteArray &bytes) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(write(store + QStringLiteral(".gpg-id"), "0123456789ABCDEF\n"));
+  QVERIFY(write(store + QStringLiteral("plain/a.gpg"), "x"));
+  QVERIFY(write(store + QStringLiteral("team/deep/b.gpg"), "x"));
+  // The link's target is to come from a rename of wifi.gpg.
+  QVERIFY(write(store + QStringLiteral("team/wifi.gpg"), "--some-option\n"));
+  QVERIFY(QFile::link(QStringLiteral("wlan.gpg"),
+                      store + QStringLiteral("team/.gpg-id")));
+  QVERIFY(!QFileInfo::exists(store + QStringLiteral("team/.gpg-id")));
+
+  const QString log = tmp.filePath(QStringLiteral("argv.log"));
+  const QString script = tmp.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") + log.toUtf8() +
+            "'\ncat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store;
+  s.usePass = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy failedSpy(&pass, &Pass::insertFailed);
+
+  // An entry below the link, two folders down.
+  pass.Insert(QStringLiteral("team/deep/new"), QStringLiteral("secret\n"),
+              false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Recipient list reads differently"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("a link to a file that is not there")),
+           qPrintable(criticalSpy.first().at(1).toString()));
+  QCOMPARE(failedSpy.count(), 1);
+
+  // The rename that would give the link its target.
+  pass.Move(store + QStringLiteral("team/wifi.gpg"),
+            store + QStringLiteral("team/wlan.gpg"), false);
+  QCOMPARE(criticalSpy.count(), 2);
+
+  // A folder that holds the link.
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
+            false);
+  QCOMPARE(criticalSpy.count(), 3);
+
+  QTest::qWait(200);
+  QVERIFY2(!QFile::exists(log), "pass must not run");
+
+  // Away from the link nothing is refused.
+  pass.Insert(QStringLiteral("plain/new"), QStringLiteral("secret\n"), false);
+  QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 10000);
+  QCOMPARE(criticalSpy.count(), 3);
 #endif
 }
 

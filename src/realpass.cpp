@@ -123,7 +123,25 @@ auto RealPass::refuseMisreadList(const QString &entry, const QString &tree,
                                  const QString &except) -> bool {
   QStringList lists;
   if (!entry.isEmpty()) {
-    lists << Pass::getGpgIdPath(entry, m_settings.passStore);
+    const QString nearest = Pass::getGpgIdPath(entry, m_settings.passStore);
+    // A .gpg-id that is a link to nothing is passed over on the way up, by
+    // pass as by getGpgIdPath(). It counts all the same: a rename in the
+    // store (one this very move makes, or a pull) can give the link its
+    // target, and pass then reads lines nobody checked.
+    const QString stop = QFileInfo(nearest).absolutePath();
+    QDir dir(QFileInfo(entry).absolutePath());
+    for (int depth = 0; depth < 256; ++depth) {
+      const QString candidate = dir.absoluteFilePath(QStringLiteral(".gpg-id"));
+      const QFileInfo info(candidate);
+      if (info.isSymLink() && !info.exists()) {
+        lists << candidate;
+      }
+      if (QDir::cleanPath(dir.absolutePath()) == QDir::cleanPath(stop) ||
+          !dir.cdUp()) {
+        break;
+      }
+    }
+    lists << nearest;
   }
   if (!tree.isEmpty() && QFileInfo(tree).isDir()) {
     // pass re-encrypts every entry below the folder to its own nearest list,
@@ -148,13 +166,15 @@ auto RealPass::refuseMisreadList(const QString &entry, const QString &tree,
     }
     // A link is read through, as pass reads it.
     const QFileInfo info(list);
-    if (!info.exists()) {
+    if (!info.exists() && !info.isSymLink()) {
       continue; // a missing list is pass's to report
     }
     QString why;
     QFile file(list);
-    if (!info.isFile() || info.size() > kMaxGpgIdBytes ||
-        !file.open(QIODevice::ReadOnly)) {
+    if (!info.exists()) {
+      why = tr("it is a link to a file that is not there");
+    } else if (!info.isFile() || info.size() > kMaxGpgIdBytes ||
+               !file.open(QIODevice::ReadOnly)) {
       why = tr("it is not a regular file of at most 64 KiB");
     } else {
       why = Pass::passReadsDifferently(file.read(kMaxGpgIdBytes + 1));
