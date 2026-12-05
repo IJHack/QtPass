@@ -84,9 +84,14 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
 
   // register shortcut ctrl/cmd + Q to close the main window
   new QShortcut(QKeySequence(Qt::CTRL | Qt::Key_Q), this, SLOT(close()));
-  // register shortcut ctrl/cmd + C to copy the currently selected password
-  new QShortcut(QKeySequence(QKeySequence::StandardKey::Copy), this,
-                SLOT(copySelectionOrPassword()));
+  // Every Copy binding, not only the first (Ctrl+C): Ctrl+Insert and F16
+  // otherwise reached the views' own copy, which put decrypted text on the
+  // clipboard bare, without the secret hint or the autoclear.
+  const QList<QKeySequence> copyKeys =
+      QKeySequence::keyBindings(QKeySequence::StandardKey::Copy);
+  for (const QKeySequence &keys : copyKeys) {
+    new QShortcut(keys, this, SLOT(copySelectionOrPassword()));
+  }
 
   model.setNameFilters(QStringList() << "*.gpg");
   model.setNameFilterDisables(false);
@@ -2014,7 +2019,8 @@ void MainWindow::renamePassword() {
  * The selected text when the focus is in a text view or a selectable label
  * with a selection, otherwise the password. The shortcut is window-wide, and
  * read-only text views and labels do not take Ctrl+C for themselves, so a
- * selected login or note was answered with the password.
+ * selected login or note was answered with the password. In the content
+ * search results it is the current line.
  */
 void MainWindow::copySelectionOrPassword() {
   QWidget *focus = QApplication::focusWidget();
@@ -2029,6 +2035,15 @@ void MainWindow::copySelectionOrPassword() {
   if (auto *label = qobject_cast<QLabel *>(focus);
       label != nullptr && label->hasSelectedText()) {
     m_qtPass->copyTextToClipboard(label->selectedText());
+    return;
+  }
+  // A line of the content search results is decrypted text: copied as a
+  // secret too, with the hint and the autoclear.
+  if (focus == ui->grepResultsList) {
+    if (const QTreeWidgetItem *item = ui->grepResultsList->currentItem();
+        item != nullptr && !item->text(0).isEmpty()) {
+      m_qtPass->copyTextToClipboard(item->text(0));
+    }
     return;
   }
   copyPasswordFromTreeview();
