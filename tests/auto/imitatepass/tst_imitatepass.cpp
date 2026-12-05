@@ -1126,6 +1126,16 @@ void tst_imitatepass::blockingGitRunsRefuseAPushedBareRepository() {
   AppSettings settings =
       settingsFor(storeDir.path(), QStringLiteral("/nonexistent/gpg"));
   settings.gitExecutable = git;
+  // A GIT_CONFIG_COUNT of the caller's own would be kept by updateEnv(),
+  // with whatever it says about safe.bareRepository: test the default.
+  const bool hadCount = qEnvironmentVariableIsSet("GIT_CONFIG_COUNT");
+  const QByteArray oldCount = qgetenv("GIT_CONFIG_COUNT");
+  qunsetenv("GIT_CONFIG_COUNT");
+  const auto restoreCount = qScopeGuard([hadCount, oldCount]() {
+    if (hadCount) {
+      qputenv("GIT_CONFIG_COUNT", oldCount);
+    }
+  });
   ImitatePass pass;
   pass.init(settings);
   pass.updateEnv();
