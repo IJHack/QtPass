@@ -3776,6 +3776,17 @@ void tst_util::copiedTextsKeepsWhereASelectionEnds() {
              QStringLiteral("1234"));
   QVERIFY(copied.contains(QStringLiteral("pin: 1234")));
   QVERIFY(copied.contains(QStringLiteral("1234")));
+
+  // Scan ANT-2026-4LOQS7PG: a PIN dragged over is the selection. Select All
+  // and Copy by keyboard put the whole text on the clipboard and leave the
+  // selection as it was, so the PIN must stay tracked beside the whole.
+  CopiedTexts held;
+  held.add(QStringLiteral("1234"), QString(), QStringLiteral("1234"));
+  held.add(QStringLiteral("pin: 1234"), QStringLiteral("pin: 1234"),
+           QStringLiteral("1234"));
+  QVERIFY2(held.contains(QStringLiteral("1234")),
+           "what is still in the selection stays tracked");
+  QVERIFY(held.contains(QStringLiteral("pin: 1234")));
 }
 
 /**
