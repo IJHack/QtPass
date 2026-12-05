@@ -4,6 +4,13 @@
 
 ### Security
 
+- Ctrl+Insert (and F16) on a content search result copies it as a secret.
+  Only Ctrl+C was taken over by QtPass, so the other Copy keys put the
+  decrypted line on the clipboard without the hint that keeps it out of
+  clipboard history, and without the autoclear. Every Copy key now copies
+  the current result line as a secret; Ctrl+C there used to copy the
+  password of the entry selected in the hidden tree (scan finding
+  ANT-2026-8O2CHMNT).
 - The autoclear also takes a secret left in the primary selection. Drag
   over a PIN, then Select All and Copy by keyboard: the whole text went to
   the clipboard and replaced the PIN in what QtPass tracks, while the PIN

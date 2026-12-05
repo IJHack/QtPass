@@ -27,9 +27,11 @@
 #include <QFileSystemModel>
 #include <QFrame>
 #include <QKeyEvent>
+#include <QKeySequence>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMessageBox>
+#include <QMimeData>
 #include <QPalette>
 #include <QPushButton>
 #include <QScopeGuard>
@@ -82,6 +84,7 @@ private Q_SLOTS:
   void flashTextErrorDoesNotCrash();
   void flashTextHtmlRenderedInBrowser();
   void entryTextKeepsItsWhiteSpace();
+  void everyCopyKeyCopiesASearchResultAsASecret();
   void cancellingAContentSearchStopsIt();
   void showStatusMessageAppearsInStatusBar();
   void deselectDoesNotCrash();
@@ -357,6 +360,53 @@ void tst_mainwindow::entryTextKeepsItsWhiteSpace() {
   m_window->passShowHandler(QStringLiteral("pw\nsee https://example.org/x\n"));
   QVERIFY2(browser->toHtml().contains(QStringLiteral("<a href=")),
            qPrintable(browser->toHtml()));
+}
+
+/**
+ * @brief Scan ANT-2026-8O2CHMNT: every Copy key (Ctrl+C, Ctrl+Insert, F16)
+ *        copies a content search result line as a secret. Only Ctrl+C was
+ *        taken over; Ctrl+Insert reached the list's own copy, which put the
+ *        decrypted line on the clipboard bare, and Ctrl+C copied the
+ *        password of the tree's entry.
+ */
+void tst_mainwindow::everyCopyKeyCopiesASearchResultAsASecret() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  m_window->activateWindow();
+  QVERIFY(QTest::qWaitForWindowActive(m_window.data()));
+  auto *results =
+      m_window->findChild<QTreeWidget *>(QStringLiteral("grepResultsList"));
+  QVERIFY(results != nullptr);
+  results->clear();
+  results->setVisible(true);
+  auto *entry = new QTreeWidgetItem(results, {QStringLiteral("bank")});
+  auto *line = new QTreeWidgetItem(entry, {QStringLiteral("pin: 4321")});
+  results->expandAll();
+  results->setCurrentItem(line);
+  results->setFocus();
+  QCOMPARE(QApplication::focusWidget(), results);
+  const auto cleanup = qScopeGuard([results] {
+    results->clear();
+    results->setVisible(false);
+  });
+
+  QClipboard *clip = QApplication::clipboard();
+  // Sent to the focused list, so its own handling of the key is in the way
+  // as it is for the user.
+  const QList<QKeySequence> copyKeys =
+      QKeySequence::keyBindings(QKeySequence::Copy);
+  QVERIFY(!copyKeys.isEmpty());
+  for (const QKeySequence &keys : copyKeys) {
+    clip->setText(QStringLiteral("sentinel"));
+    QTest::keySequence(results, keys);
+    QCOMPARE(clip->text(), QStringLiteral("pin: 4321"));
+#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+    QVERIFY2(clip->mimeData()->hasFormat(
+                 QStringLiteral("x-kde-passwordManagerHint")),
+             qPrintable(keys.toString()));
+#endif
+  }
+  clip->clear();
 }
 
 /**
