@@ -17,6 +17,16 @@
   pushed into the store did not reach them (scan finding
   ANT-2026-HJOPH9D4).
 
+### Bugfixes
+
+- Deleting a folder that Git holds nothing of works with Git on, in the
+  native backend. A folder just made and still empty, or one with only files
+  that were never committed, stayed in the tree: QtPass asked `git rm` to
+  remove it, and Git knows no such path. Such a folder is now removed as it
+  is without Git, and no commit is made
+  ([#181](https://github.com/IJHack/QtPass/issues/181), ported from
+  [#2506](https://github.com/IJHack/QtPass/pull/2506)).
+
 ### macOS
 
 - `scripts/release-mac.sh` can sign and notarize the `.dmg`. Set
