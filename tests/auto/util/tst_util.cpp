@@ -158,6 +158,8 @@ private Q_SLOTS:
   void createGpgIdFile();
   void createGpgIdFileEmptyKeys();
   void generateRandomPassword();
+  void generatePasswordPwgenFailureIsReported_data();
+  void generatePasswordPwgenFailureIsReported();
   void boundedRandom();
   void findBinaryInPath();
   void findPasswordStore();
@@ -3880,6 +3882,52 @@ void tst_util::updateEnvKeepsAnExportedSigningKey() {
 
   qunsetenv("PASSWORD_STORE_SIGNING_KEY");
   QVERIFY(Pass::signingKeyOrExported(QString()).isEmpty());
+}
+
+void tst_util::generatePasswordPwgenFailureIsReported_data() {
+  QTest::addColumn<QByteArray>("script");
+  QTest::addColumn<QString>("says");
+  QTest::newRow("fails") << QByteArray("echo notapassword\nexit 3\n")
+                         << QStringLiteral("Could not run pwgen");
+  QTest::newRow("prints nothing")
+      << QByteArray("printf '\\n'\n") << QStringLiteral("gave no password");
+}
+
+/**
+ * @brief Scan ANT-2026-XSIWQDME on 1.8: a pwgen that fails, or that exits
+ *        0 and prints nothing, gave an empty password without a word, so
+ *        Generate did nothing and OK saved an empty (on Edit, the old)
+ *        password. It is reported now, and no stray output is used.
+ */
+void tst_util::generatePasswordPwgenFailureIsReported() {
+#ifdef Q_OS_WIN
+  QSKIP("fake pwgen is a POSIX shell script");
+#else
+  QFETCH(QByteArray, script);
+  QFETCH(QString, says);
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString pwgen = tmp.filePath(QStringLiteral("pwgen"));
+  QFile file(pwgen);
+  QVERIFY(file.open(QIODevice::WriteOnly));
+  file.write(QByteArray("#!/bin/sh\n") + script);
+  file.close();
+  QVERIFY(file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+                              QFileDevice::ExeOwner));
+  TestPass pass;
+  QSignalSpy critical(&pass, &Pass::critical);
+  AppSettings s;
+  s.usePwgen = true;
+  s.pwgenExecutable = pwgen;
+  pass.init(s);
+  QVERIFY2(pass.generatePassword(16, QString()).isEmpty(),
+           "a failing pwgen must not hand out its output as a password");
+  QCOMPARE(critical.count(), 1);
+  QCOMPARE(critical.first().at(0).toString(),
+           QStringLiteral("Password generation failed"));
+  const QString text = critical.first().at(1).toString();
+  QVERIFY2(text.contains(says) && text.contains(pwgen), qPrintable(text));
+#endif
 }
 
 QTEST_MAIN(tst_util)
