@@ -154,6 +154,7 @@ private slots:
   void insertSaysWhenGitIgnoresTheNewEntry();
   void moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand();
   void initWithGitIsRefusedOverUnrecordedChangesAndReportsIgnoredEntries();
+  void removeSaysWhenGitDidNotRecordIt();
 
 private:
   struct Call {
@@ -261,6 +262,16 @@ auto tst_realpass::makeGitStore(const QString &root, AppSettings *settings,
                      "  cat > \"$name.gpg\"\n"
                      "  git add -- \"$name.gpg\" 2>/dev/null &&\n"
                      "    git commit -q -m \"Add $name\" 2>/dev/null\n"
+                     "  exit 0\n"
+                     "fi\n"
+                     "if [ \"$1\" = rm ]; then\n"
+                     "  for a in \"$@\"; do name=$a; done\n"
+                     "  rm -rf -- \"$name.gpg\" \"$name\"\n"
+                     "  if [ ! -e ../rm-without-git ]; then\n"
+                     "    git rm -qr --cached --ignore-unmatch -- "
+                     "\"$name.gpg\" \"$name\" 2>/dev/null &&\n"
+                     "      git commit -q -m \"Remove $name\" 2>/dev/null\n"
+                     "  fi\n"
                      "  exit 0\n"
                      "fi\n"
                      "cat > /dev/null\n"
@@ -3416,6 +3427,64 @@ void tst_realpass::moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand() {
                                            "mv -- team2/ moved2\n"),
                             15000);
   QCOMPARE(criticalSpy.count(), 1);
+#endif
+}
+
+/**
+ * @brief A `pass rm` that exits 0 while Git recorded nothing (pass exits 0
+ *        whatever its `git rm` and commit did) is reported: the entry is
+ *        gone here, and a pull or a teammate's copy still has it (scan
+ *        finding ANT-2026-V9DS85ER). A removal Git did record says nothing.
+ */
+void tst_realpass::removeSaysWhenGitDidNotRecordIt() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  if (QStandardPaths::findExecutable(QStringLiteral("git")).isEmpty()) {
+    QSKIP("git is not installed");
+  }
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(tmp.path(), &settings, &log));
+  const QString store = settings.passStore;
+  QVERIFY(writeFile(store + QStringLiteral("team/a.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("team/b.gpg")));
+  QVERIFY(writeFile(store + QStringLiteral("old/c.gpg")));
+  QVERIFY(commitAll(store));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy removeSpy(&pass, &Pass::finishedRemove);
+
+  // Recorded: nothing to say.
+  pass.Remove(QStringLiteral("team/a"), false);
+  QTRY_COMPARE_WITH_TIMEOUT(removeSpy.count(), 1, 15000);
+  QVERIFY(!QFile::exists(store + QStringLiteral("team/a.gpg")));
+  QCOMPARE(criticalSpy.count(), 0);
+
+  // From here the stand-in removes the files and leaves Git out.
+  QVERIFY(writeFile(QDir(tmp.path()).filePath("rm-without-git")));
+  pass.Remove(QStringLiteral("team/b"), false);
+  QTRY_COMPARE_WITH_TIMEOUT(removeSpy.count(), 2, 15000);
+  QVERIFY(!QFile::exists(store + QStringLiteral("team/b.gpg")));
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.last().at(0).toString(),
+           QStringLiteral("Deleted, not committed"));
+  QVERIFY2(criticalSpy.last().at(1).toString().contains(
+               QStringLiteral(" D team/b.gpg")),
+           qPrintable(criticalSpy.last().at(1).toString()));
+
+  // A folder: each entry it held is named.
+  pass.Remove(QStringLiteral("old/"), true);
+  QTRY_COMPARE_WITH_TIMEOUT(removeSpy.count(), 3, 15000);
+  QCOMPARE(criticalSpy.count(), 2);
+  QVERIFY2(criticalSpy.last().at(1).toString().contains(
+               QStringLiteral(" D old/c.gpg")),
+           qPrintable(criticalSpy.last().at(1).toString()));
 #endif
 }
 

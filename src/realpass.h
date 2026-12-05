@@ -355,6 +355,14 @@ class RealPass : public Pass {
    * @param paths Absolute paths the change wrote.
    */
   void reportUnrecorded(const QStringList &paths);
+  /**
+   * @brief After a `pass rm` that exited 0, say so when git did not record
+   * the removal: pass exits 0 whatever its `git rm` and commit did, and a
+   * removal git has not recorded is not pushed, so a pull or a teammate's
+   * clone still has the entry.
+   * @param path Absolute path of the entry or folder that was removed.
+   */
+  void reportUnrecordedRemoval(const QString &path);
 
   /**
    * @brief Refuse a `pass cp` of the folder @p src when anything in it is a
@@ -487,7 +495,8 @@ class RealPass : public Pass {
    * process's PASSWORD_STORE_GPG_OPTS, so finished() can tell whether every
    * entry was re-encrypted (reencryptFailed()), and move its scope from
    * m_reencryptScopes to m_reencryptPending (dropped when it does not
-   * complete).
+   * complete). A `pass rm` moves its path from m_removeQueue to
+   * m_removePending the same way.
    * @param id The item's process id.
    * @param completes Whether a completion follows (not for a dropped one).
    */
@@ -519,6 +528,11 @@ class RealPass : public Pass {
   QQueue<InsertRecord> m_insertPending;
   /// The insert whose completion is being handled.
   InsertRecord m_insertDone;
+  /// What each queued `pass rm` removes (absolute path), oldest first.
+  QQueue<QString> m_removeQueue;
+  /// The removals that left the queue and have yet to complete, in
+  /// completion order; a dropped one never gets here.
+  QQueue<QString> m_removePending;
   /// What each queued init, move or copy re-encrypts (its folder, or the
   /// destination), oldest first, for the push hold.
   QQueue<QString> m_reencryptScopes;
