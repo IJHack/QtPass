@@ -546,10 +546,12 @@ void CopiedTexts::add(const QString &text, const QString &onClipboard,
   }
   // A mouse selection reports itself on every change; a new text that
   // contains, or is contained in, the last one replaces it, unless that one
-  // is still on the clipboard proper (Ctrl+C'd).
+  // is still on the clipboard proper (Ctrl+C'd) or still the selection: a
+  // PIN dragged over stays in the selection when Select All and Copy follow
+  // by keyboard, and forgotten here it outlived the autoclear.
   const QString last = m_texts.isEmpty() ? QString() : m_texts.last();
   if (!last.isEmpty() && (text.contains(last) || last.contains(text)) &&
-      onClipboard != last) {
+      onClipboard != last && inSelection != last) {
     m_texts.last() = text;
     return;
   }

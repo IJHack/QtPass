@@ -4,6 +4,12 @@
 
 ### Security
 
+- The autoclear also takes a secret left in the primary selection. Drag
+  over a PIN, then Select All and Copy by keyboard: the whole text went to
+  the clipboard and replaced the PIN in what QtPass tracks, while the PIN
+  was still in the selection (middle-click paste on X11 and Wayland). It
+  stayed there past the autoclear. Both are tracked now (scan finding
+  ANT-2026-4LOQS7PG).
 - A shown password is never a link. With "Hide password" off, or with the
   entry shown as it is, a password that looks like a web address (a reset
   link, a URL with a token) was a link in the main window, and a click
