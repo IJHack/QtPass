@@ -4,6 +4,17 @@
 
 ### Security
 
+- A key's user ID is shown as one line of plain text. A line or paragraph
+  separator (U+2028, U+2029) in the user ID of a key drew a second line in
+  the Users dialog that read as the key's own details, and passed through
+  into messages that name a key. Those characters, control characters and
+  the bidirectional overrides are now shown as U+FFFD in the list, and left
+  out of messages (scan finding ANT-2026-L5TYQ24U).
+- A web address becomes a link only when it is plain ASCII. The link text
+  is the address as stored, so a right-to-left letter, a bidirectional
+  override or a look-alike letter in the host made a link read as another
+  address than the one it opens. Such an address now stays plain text (scan
+  findings ANT-2026-T20GJXZU and ANT-2026-OVE9IV9D).
 - The pass backend refuses a recipient list that is a symbolic link to a
   file that is not there. pass and QtPass both pass over such a `.gpg-id`,
   so the check of 1.8.5 for lists pass reads differently saw nothing wrong.

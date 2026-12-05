@@ -1594,8 +1594,12 @@ auto Pass::exactRecipientArg(const QString &line) -> QString {
 auto Pass::plainUserId(const QString &uid) -> QString {
   QString name;
   for (const QChar c : uid) {
+    // The line and paragraph separators too: they are no control or
+    // format character to Unicode, and break the line all the same.
     if (c.category() == QChar::Other_Control ||
-        c.category() == QChar::Other_Format) {
+        c.category() == QChar::Other_Format ||
+        c.category() == QChar::Separator_Line ||
+        c.category() == QChar::Separator_Paragraph) {
       continue;
     }
     name += c == QLatin1Char('<')   ? QChar(0x2039)

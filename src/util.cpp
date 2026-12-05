@@ -20,6 +20,7 @@
 #include <QFileInfo>
 #include <QHash>
 #include <QUrl>
+#include <algorithm>
 #ifdef Q_OS_WIN
 #include <windows.h>
 #else
@@ -365,6 +366,37 @@ auto Util::isLaunchableWebUrl(const QString &value) -> bool {
  * @param linked Set to true when at least one anchor was emitted.
  * @return HTML string safe to hand to QTextBrowser::setHtml().
  */
+namespace {
+/**
+ * @brief Whether a character would hide or reorder the text around it.
+ * @param u The UTF-16 code unit.
+ * @return True for C0 controls other than tab, DEL and the C1 controls, the
+ *         line and paragraph separators, and the bidirectional overrides
+ *         and isolates.
+ */
+auto isDeceptiveChar(char16_t u) -> bool {
+  return (u < 0x20 && u != u'\t') || (u >= 0x7f && u <= 0x9f) || u == 0x2028 ||
+         u == 0x2029 || (u >= 0x202a && u <= 0x202e) ||
+         (u >= 0x2066 && u <= 0x2069);
+}
+} // namespace
+
+auto Util::displayable(const QString &text, bool lineBreaks) -> QString {
+  QString shown = text;
+  for (int i = 0; i < shown.size(); ++i) {
+    const char16_t u = shown.at(i).unicode();
+    // A carriage return before a line feed is a Windows line end, not a
+    // character of its own.
+    const bool lineEnd =
+        lineBreaks && (u == u'\n' || (u == u'\r' && i + 1 < shown.size() &&
+                                      shown.at(i + 1) == QLatin1Char('\n')));
+    if (!lineEnd && isDeceptiveChar(u)) {
+      shown[i] = QChar(QChar::ReplacementCharacter);
+    }
+  }
+  return shown;
+}
+
 auto Util::linkifyUrls(const QString &text, bool *linked) -> QString {
   if (linked != nullptr) {
     *linked = false;
@@ -376,7 +408,14 @@ auto Util::linkifyUrls(const QString &text, bool *linked) -> QString {
   while (it.hasNext()) {
     const QRegularExpressionMatch match = it.next();
     const QString url = match.captured(0);
-    if (!isLaunchableWebUrl(url)) {
+    // Only plain ASCII becomes a link: the link text is the URL as stored,
+    // and a right-to-left letter, a bidi control or a look-alike host in it
+    // makes it read as another address than the one it opens. Such a URL
+    // stays plain text.
+    const bool plain = std::all_of(url.cbegin(), url.cend(), [](QChar c) {
+      return c.unicode() > 0x20 && c.unicode() < 0x7f;
+    });
+    if (!plain || !isLaunchableWebUrl(url)) {
       // Not a web URL (or it carries credentials): leave it in the escaped
       // plain-text run instead of making it clickable.
       continue;
