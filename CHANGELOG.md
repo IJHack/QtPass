@@ -4,6 +4,13 @@
 
 ### Security
 
+- The pass backend refuses a recipient list that is a symbolic link to a
+  file that is not there. pass and QtPass both pass over such a `.gpg-id`,
+  so the check of 1.8.5 for lists pass reads differently saw nothing wrong.
+  A rename in the store can then give the link its target, and pass reads
+  that file's lines as recipients, or as gpg options. A save below such a
+  list, and a move, copy or re-encryption of a folder that holds one, is
+  now refused (scan finding ANT-2026-MYROPA32).
 - A delete is refused while a Git pull is queued or running. QtPass checks
   that what you delete is no symbolic link and lies under none, but it
   checked when you asked: a pull still in flight could turn the folder into
