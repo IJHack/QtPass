@@ -49,6 +49,7 @@
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QUrl>
+#include <algorithm>
 #include <utility>
 
 // The output panel leaves a decrypt and a code without a label.
@@ -1347,6 +1348,37 @@ void MainWindow::setPassword(const QString &file, bool isNew) {
   }
 }
 
+namespace {
+/**
+ * @brief Whether a path has a part below the store that starts with a dot:
+ *        the tree, like `pass ls`, hides such a name.
+ * @param store The store folder.
+ * @param path A path in the store; cleaned here.
+ * @return True when a folder or the name itself would be hidden.
+ */
+auto hasHiddenPart(const QString &store, const QString &path) -> bool {
+  const QStringList parts =
+      QDir(store).relativeFilePath(QDir::cleanPath(path)).split(u'/');
+  return std::any_of(parts.cbegin(), parts.cend(), [](const QString &part) {
+    return part != QLatin1String(".") && part.startsWith(u'.');
+  });
+}
+
+/**
+ * @brief Warn in plain text: the text quotes a name the user typed.
+ * @param parent The window.
+ * @param title The window title.
+ * @param text The warning.
+ */
+void warnPlain(QWidget *parent, const QString &title, const QString &text) {
+  QMessageBox box(QMessageBox::Warning, title, QString(), QMessageBox::Ok,
+                  parent);
+  box.setTextFormat(Qt::PlainText);
+  box.setText(text);
+  box.exec();
+}
+} // namespace
+
 /**
  * @brief MainWindow::addPassword add a new password by showing a
  * number of dialogs.
@@ -1367,6 +1399,14 @@ void MainWindow::addPassword() {
   }
   file = dir + file;
   if (!confirmPathInStore(passStore + file)) {
+    return;
+  }
+  // The tree, like `pass ls`, hides names that start with a dot: such an
+  // entry would be saved but never listed.
+  if (hasHiddenPart(passStore, passStore + file)) {
+    warnPlain(this, tr("New file"),
+              PasswordDialog::tr("A name or folder that starts with a dot "
+                                 "would be hidden from the list."));
     return;
   }
   setPassword(file);
@@ -1937,6 +1977,14 @@ void MainWindow::addFolder() {
   if (!confirmPathInStore(newdir)) {
     return;
   }
+  // The tree, like `pass ls`, hides names that start with a dot.
+  if (hasHiddenPart(s.passStore, newdir)) {
+    warnPlain(this, tr("Hidden folder"),
+              tr("A folder that starts with a dot would be hidden from the "
+                 "list: %1")
+                  .arg(QDir::cleanPath(newdir)));
+    return;
+  }
   if (!QDir().mkdir(newdir)) {
     QMessageBox::warning(this, tr("Error"),
                          tr("Failed to create folder: %1").arg(newdir));
@@ -1966,6 +2014,15 @@ void MainWindow::renameFolder() {
   QString destDir = srcDir;
   destDir.replace(srcDir.lastIndexOf(srcDirName), srcDirName.length(), newName);
   if (!confirmPathInStore(destDir)) {
+    return;
+  }
+  // As "New folder" refuses it: renamed so, the folder and every entry in
+  // it would leave the tree, with no way to rename it back from here.
+  if (hasHiddenPart(QtPassSettings::getPassStore(), destDir)) {
+    warnPlain(this, tr("Hidden folder"),
+              tr("A folder that starts with a dot would be hidden from the "
+                 "list: %1")
+                  .arg(QDir::cleanPath(destDir)));
     return;
   }
   if (!PassRunQuestion::confirm(
@@ -2012,6 +2069,13 @@ void MainWindow::renamePassword() {
   }
   QString newFile = Util::joinPath(filePath, newName);
   if (!confirmPathInStore(newFile)) {
+    return;
+  }
+  // As a new entry is refused, in the same words.
+  if (hasHiddenPart(QtPassSettings::getPassStore(), newFile)) {
+    warnPlain(this, tr("Rename file"),
+              PasswordDialog::tr("A name or folder that starts with a dot "
+                                 "would be hidden from the list."));
     return;
   }
   if (!PassRunQuestion::confirm(

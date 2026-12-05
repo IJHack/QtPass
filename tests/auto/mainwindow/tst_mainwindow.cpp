@@ -26,6 +26,7 @@
 #include <QFile>
 #include <QFileSystemModel>
 #include <QFrame>
+#include <QInputDialog>
 #include <QKeyEvent>
 #include <QKeySequence>
 #include <QLabel>
@@ -113,6 +114,7 @@ private Q_SLOTS:
   void emptyingTheSearchLeavesNothingCurrent();
   void returnInsideTheSearchDelayUsesTheTypedText();
   void downInsideTheSearchDelayUsesTheTypedText();
+  void dotNamesAreRefusedOnEveryRoute();
   void profileGitFlagsDoNotReplaceTheGitPage();
 
 private:
@@ -1477,6 +1479,94 @@ void tst_mainwindow::downInsideTheSearchDelayUsesTheTypedText() {
   QCOMPARE(QApplication::focusWidget(), tree);
   QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("delayed"));
   box->clear();
+}
+
+/**
+ * @brief Scan ANT-2026-6JZX4S27 on 1.8: a name or folder that starts with
+ *        a dot is refused on all four routes (add and rename an entry, add
+ *        and rename a folder). The tree, like `pass ls`, never lists such a
+ *        name, so the entry, or the folder with everything in it, was gone
+ *        from QtPass with no way to rename it back there.
+ */
+void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  QVERIFY(tree != nullptr);
+  const QDir store(m_storeDir.path());
+
+  // Answers each input dialog with the next name, records each message
+  // box's text (not its title: a message box on macOS has none), and turns
+  // away anything else (the password dialog).
+  QStringList inputs;
+  QStringList texts;
+  bool otherDialog = false;
+  QTimer driver;
+  driver.setInterval(20);
+  connect(&driver, &QTimer::timeout, this, [&]() {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *input = qobject_cast<QInputDialog *>(modal)) {
+      input->setTextValue(inputs.isEmpty() ? QString() : inputs.takeFirst());
+      input->accept();
+    } else if (auto *box = qobject_cast<QMessageBox *>(modal)) {
+      texts << box->text();
+      box->done(QMessageBox::Ok);
+    } else if (auto *dialog = qobject_cast<QDialog *>(modal)) {
+      otherDialog = true;
+      dialog->reject();
+    }
+  });
+  driver.start();
+  const auto run = [&](const QString &name, void (MainWindow::*route)()) {
+    inputs = QStringList{name};
+    texts.clear();
+    otherDialog = false;
+    (m_window.data()->*route)();
+  };
+
+  tree->setCurrentIndex(QModelIndex());
+  run(QStringLiteral(".hidden-entry"), &MainWindow::addPassword);
+  const QString hiddenEntry =
+      QStringLiteral("A name or folder that starts with a dot would be "
+                     "hidden from the list.");
+  QCOMPARE(texts, QStringList{hiddenEntry});
+  QVERIFY2(!otherDialog, "no password dialog for a hidden name");
+
+  run(QStringLiteral(".hidden-folder"), &MainWindow::addFolder);
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().startsWith(QStringLiteral("A folder that starts with "
+                                                   "a dot would be hidden")),
+           qPrintable(texts.first()));
+  QVERIFY(!store.exists(QStringLiteral(".hidden-folder")));
+  run(QStringLiteral("sub/.hidden"), &MainWindow::addFolder);
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().startsWith(QStringLiteral("A folder that starts with "
+                                                   "a dot would be hidden")),
+           qPrintable(texts.first()));
+
+  QVERIFY(
+      selectEntry(m_window.data(), m_storeDir.path(), QStringLiteral("plain")));
+  run(QStringLiteral(".plain"), &MainWindow::renamePassword);
+  QCOMPARE(texts, QStringList{hiddenEntry});
+  QVERIFY(store.exists(QStringLiteral("plain.gpg")));
+  QVERIFY(!store.exists(QStringLiteral(".plain.gpg")));
+
+  QVERIFY(store.mkpath(QStringLiteral("visible")));
+  const QModelIndex inside =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("visible")),
+               QStringLiteral("inside"));
+  QVERIFY(inside.isValid());
+  tree->setCurrentIndex(inside.parent());
+  QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("visible"));
+  run(QStringLiteral(".visible"), &MainWindow::renameFolder);
+  QCOMPARE(texts.size(), 1);
+  QVERIFY2(texts.first().endsWith(
+               QStringLiteral(": ") +
+               QDir::cleanPath(store.filePath(QStringLiteral(".visible")))),
+           qPrintable(texts.first()));
+  QVERIFY(store.exists(QStringLiteral("visible/inside.gpg")));
+  QVERIFY(!store.exists(QStringLiteral(".visible")));
+  driver.stop();
 }
 
 /**
