@@ -1316,11 +1316,14 @@ void RealPass::finished(int id, int exitCode, const QString &out,
 }
 
 auto RealPass::pushRejected(const QString &err) -> bool {
-  // " ! [rejected]        main -> main (fetch first)": the flag, then the
-  // bracketed summary. Only that form, so a hook's own " ! ..." line on a
-  // push that went through does not count.
-  static const QRegularExpression flag(QStringLiteral("^[ \\t]*![ \\t]+\\["),
-                                       QRegularExpression::MultilineOption);
+  // " ! [rejected]        main -> main (fetch first)", or for a deletion
+  // " ! [remote rejected] gone (deletion prohibited)": the flag, one of the
+  // summaries git writes with it (in English in every locale), then a
+  // ref. A hook's own " ! [OK] checks passed" does not count.
+  static const QRegularExpression flag(
+      QStringLiteral("^[ \\t]*![ \\t]+\\[(?:rejected|remote rejected|remote "
+                     "failure)\\][ \\t]+\\S"),
+      QRegularExpression::MultilineOption);
   return flag.match(err).hasMatch();
 }
 

@@ -1452,9 +1452,17 @@ void tst_realpass::aRejectedPushIsAFailure() {
   QVERIFY(!RealPass::pushRejected(
       QStringLiteral("remote: ! check the review rules\n")));
   QVERIFY(!RealPass::pushRejected(QStringLiteral("remote: Done!\n")));
-  // A local hook's own line on a push that went through.
+  // A local hook's own lines on a push that went through.
   QVERIFY(!RealPass::pushRejected(QStringLiteral(" ! policy checks passed\n") +
                                   pushed));
+  QVERIFY(!RealPass::pushRejected(
+      QStringLiteral(" ! [OK] policy checks passed\n") + pushed));
+  // A deletion the remote refused has no "source ->".
+  QVERIFY(RealPass::pushRejected(
+      QStringLiteral(" ! [remote rejected] gone (deletion prohibited)\n")));
+  // What git prints for a forced push whose lease no longer holds.
+  QVERIFY(RealPass::pushRejected(
+      QStringLiteral(" ! [rejected]        main -> main (stale info)\n")));
   QVERIFY(!RealPass::pushRejected(QString()));
 
   QScopedPointer<RealPass> pass(makePass());
