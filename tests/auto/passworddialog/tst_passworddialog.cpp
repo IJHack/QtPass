@@ -196,6 +196,7 @@ private Q_SLOTS:
   void savingLocksTheDialogUntilTheResult();
   void anEarlierInsertsResultIsNotTaken();
   void anEarlierInsertsFailureIsNotTaken();
+  void aLongSaveErrorIsShortOnTheLabel();
   void newEntryWrittenBeforeAFailedGitStepCloses();
   void existingEntryWrittenBeforeAFailedGitStepCloses();
   void anotherWritersEntryIsNotThisOne();
@@ -1990,6 +1991,46 @@ void tst_passworddialog::anEarlierInsertsResultIsNotTaken() {
   // This dialog's own insert then reports and closes it.
   emit pass.finishedInsert(QString(), QString());
   QCOMPARE(accepted.size(), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-J1OLDGTJ, the dialog: a failed save put all of git's
+ *        stderr on the word-wrapped status label, and a pushed
+ *        .gitattributes with thousands of bad lines made the dialog as tall
+ *        as that. The label shows the start and the end, as the error boxes
+ *        do, with the characters that turn text around shown as U+FFFD.
+ */
+void tst_passworddialog::aLongSaveErrorIsShortOnTheLabel() {
+  QTemporaryDir store;
+  FakePass pass;
+  pass.holdResult = true;
+  PasswordDialog d(&pass, QtPassSettings::load(), QString(), true);
+  typeNewEntry(d, store.path());
+  auto *status = d.findChild<QLabel *>(QStringLiteral("statusLabel"));
+  QVERIFY(status != nullptr);
+  okButton(d)->click();
+
+  QStringList lines;
+  for (int i = 0; i < 5000; ++i) {
+    lines << QStringLiteral("warning: line %1 is not a valid attribute").arg(i);
+  }
+  lines << QStringLiteral("fatal: \u2028cannot add entry");
+  emit pass.insertFailed(lines.join(QLatin1Char('\n')), false);
+
+  const QString shown = status->text();
+  QVERIFY2(shown.startsWith(QStringLiteral("Not saved: warning: line 0 ")),
+           qPrintable(shown.left(200)));
+  QVERIFY2(shown.endsWith(QStringLiteral("fatal: \uFFFDcannot add entry")),
+           qPrintable(shown.right(200)));
+  QVERIFY2(shown.contains(QStringLiteral("\n\u2026\n")), "the cut is marked");
+  QVERIFY2(shown.count(QLatin1Char('\n')) <= 10, qPrintable(shown));
+  QVERIFY2(shown.size() <= 900, qPrintable(QString::number(shown.size())));
+  QVERIFY(okButton(d)->isEnabled());
+
+  // A short error is shown whole.
+  okButton(d)->click();
+  emit pass.insertFailed(QStringLiteral("gpg: no public key"), false);
+  QCOMPARE(status->text(), QStringLiteral("Not saved: gpg: no public key"));
 }
 
 /**

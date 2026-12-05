@@ -26,6 +26,19 @@
 namespace PlainMessageBox {
 
 /**
+ * @brief @p text whole up to @p lines lines and @p chars characters, else its
+ *        start and its end with an ellipsis line between. Tool output
+ *        quoted in a message can be any length; the end stays, as that is
+ *        where git puts what went wrong.
+ * @param text The text.
+ * @param lines The most lines to keep, start and end together.
+ * @param chars The most characters to keep, start and end together.
+ * @return The text to show.
+ */
+[[nodiscard]] auto abridged(const QString &text, qsizetype lines,
+                            qsizetype chars) -> QString;
+
+/**
  * @brief Show a modal message box with plain text and wait for it.
  * @param parent The parent widget.
  * @param icon The icon.
