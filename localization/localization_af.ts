@@ -680,73 +680,73 @@ email</translation>
         <translation type="vanished">Geen knipbord nie</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="156"/>
+        <location filename="../src/configdialog.cpp" line="160"/>
         <source>No clipboard</source>
         <translation>Geen knipbord nie</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="157"/>
+        <location filename="../src/configdialog.cpp" line="161"/>
         <source>Always copy to clipboard</source>
         <translation>Kopieer altyd na knipbord</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="158"/>
+        <location filename="../src/configdialog.cpp" line="162"/>
         <source>On-demand copy to clipboard</source>
         <translation>Op aanvraag kopieer na die knipbord</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="367"/>
-        <location filename="../src/configdialog.cpp" line="375"/>
+        <location filename="../src/configdialog.cpp" line="386"/>
+        <location filename="../src/configdialog.cpp" line="394"/>
         <source>This field is required</source>
         <translation>Hierdie veld is verpligtend</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="370"/>
+        <location filename="../src/configdialog.cpp" line="389"/>
         <source>A profile name cannot contain / or \</source>
         <translation>&apos;n Profielnaam mag nie / of \ bevat nie</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="372"/>
+        <location filename="../src/configdialog.cpp" line="391"/>
         <source>Another profile already has this name</source>
         <translation>&apos;n Ander profiel het reeds hierdie naam</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="381"/>
+        <location filename="../src/configdialog.cpp" line="400"/>
         <source>Full key fingerprints only (40 or 64 hexadecimal characters), separated by spaces</source>
         <translation>Slegs volledige sleutelvingerafdrukke (40 of 64 heksadesimale karakters), geskei deur spasies</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="529"/>
+        <location filename="../src/configdialog.cpp" line="548"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
         <translation>%1 teken met dieselfde sleutel vir &apos;n ander wagwoordstoor. &apos;n Ontvangerslys wat vir een van hierdie store geteken is, word in die ander aanvaar: gebruik &apos;n aparte ondertekeningsleutel vir elke stoor waarvan die ontvangers verskil.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="557"/>
+        <location filename="../src/configdialog.cpp" line="576"/>
         <source>pass commits changes in %1 to the Git repository in %2: with a colon in the store&apos;s path, pass cannot keep Git to the store. Run &quot;git init&quot; in the store, or use native Git/GPG.</source>
         <translation>pass neem veranderinge in %1 op in die Git-repositorie in %2: met &apos;n dubbelpunt in die stoor se pad kan pass Git nie tot die stoor beperk nie. Voer &quot;git init&quot; in die stoor uit, of gebruik Inheems Git/GPG.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="580"/>
+        <location filename="../src/configdialog.cpp" line="599"/>
         <source>The path does not exist.</source>
         <translation>Die pad bestaan nie.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="583"/>
+        <location filename="../src/configdialog.cpp" line="602"/>
         <source>The path is not readable.</source>
         <translation>Die pad is nie leesbaar nie.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="586"/>
+        <location filename="../src/configdialog.cpp" line="605"/>
         <source>The path is not a Unix domain socket.</source>
         <translation>Die pad is nie &apos;n Unix-domein-sok nie.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="590"/>
+        <location filename="../src/configdialog.cpp" line="609"/>
         <source>Potentially invalid SSH_AUTH_SOCK override</source>
         <translation>Moontlik ongeldige SSH_AUTH_SOCK-oorskryf</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="591"/>
+        <location filename="../src/configdialog.cpp" line="610"/>
         <source>The SSH_AUTH_SOCK override value may be invalid.
 
 %1
@@ -759,37 +759,37 @@ The value will still be saved as entered.</source>
 Die waarde sal steeds gestoor word soos ingevoer.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="857"/>
+        <location filename="../src/configdialog.cpp" line="870"/>
         <source>Create profile directory?</source>
         <translation>Skep profielgids?</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="858"/>
+        <location filename="../src/configdialog.cpp" line="871"/>
         <source>Would you like to create a password store at %1?</source>
         <translation>Wil jy &apos;n wagwoordstoor by %1 skep?</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="865"/>
+        <location filename="../src/configdialog.cpp" line="878"/>
         <source>Could not create profile directory: %1</source>
         <translation>Kon nie profielgids skep nie: %1</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="889"/>
+        <location filename="../src/configdialog.cpp" line="902"/>
         <source>Select recipients for %1</source>
         <translation>Kies ontvangers vir %1</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="905"/>
+        <location filename="../src/configdialog.cpp" line="918"/>
         <source>Could not initialise profile %1</source>
         <translation>Kon nie profiel %1 inisialiseer nie</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="908"/>
+        <location filename="../src/configdialog.cpp" line="921"/>
         <source>Profile %1</source>
         <translation>Profiel %1</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="931"/>
+        <location filename="../src/configdialog.cpp" line="944"/>
         <source>New profile</source>
         <translation>Nuwe Profiel</translation>
     </message>
@@ -798,12 +798,12 @@ Die waarde sal steeds gestoor word soos ingevoer.</translation>
         <translation type="vanished">Nuwe Profiel</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="952"/>
+        <location filename="../src/configdialog.cpp" line="965"/>
         <source>No profile selected</source>
         <translation>Geen profiel geselekteer nie</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="953"/>
+        <location filename="../src/configdialog.cpp" line="966"/>
         <source>No profile selected to delete</source>
         <translation>Geen profiel geselekteer om te verwyder nie</translation>
     </message>
@@ -824,7 +824,7 @@ Die waarde sal steeds gestoor word soos ingevoer.</translation>
         <translation type="vanished">Wil u &apos;n wagwoordberging skep by %1?</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="864"/>
+        <location filename="../src/configdialog.cpp" line="877"/>
         <source>Error</source>
         <translation>Fout</translation>
     </message>
@@ -846,17 +846,17 @@ Die waarde sal steeds gestoor word soos ingevoer.</translation>
         <translation type="vanished">Dit lyk nie asof die gids %1 &apos;n wagwoordberging is nie, of dat dit nog nie geïnisialiseer is nie.</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="1175"/>
+        <location filename="../src/configdialog.cpp" line="1202"/>
         <source>New profile: %1 at %2</source>
         <translation>Nuwe profiel: %1 by %2</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="1177"/>
+        <location filename="../src/configdialog.cpp" line="1204"/>
         <source>Profile: %1 at %2</source>
         <translation>Profiel: %1 by %2</translation>
     </message>
     <message>
-        <location filename="../src/configdialog.cpp" line="1180"/>
+        <location filename="../src/configdialog.cpp" line="1207"/>
         <source>Fill in all required fields</source>
         <translation>Vul al die vereiste velde in</translation>
     </message>
@@ -1028,22 +1028,22 @@ e-pos</translation>
 <context>
     <name>Executor</name>
     <message>
-        <location filename="../src/executor.cpp" line="369"/>
+        <location filename="../src/executor.cpp" line="388"/>
         <source>No executable configured for this command</source>
         <translation>Geen uitvoerbare lêer is vir hierdie opdrag opgestel nie</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="401"/>
+        <location filename="../src/executor.cpp" line="420"/>
         <source>Failed to start %1</source>
         <translation>Kon nie %1 begin nie</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="787"/>
+        <location filename="../src/executor.cpp" line="806"/>
         <source>%1 was stopped</source>
         <translation>%1 is gestop</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="803"/>
+        <location filename="../src/executor.cpp" line="822"/>
         <source>%1 crashed or was killed</source>
         <translation>%1 het ineengestort of is doodgemaak</translation>
     </message>
@@ -1200,23 +1200,23 @@ e-pos</translation>
 <context>
     <name>GpgIdGeneration</name>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="200"/>
+        <location filename="../src/gpgidgeneration.cpp" line="201"/>
         <source>The generation record of the recipient lists, %1, cannot be accessed.</source>
         <translation>Die generasierekord van die ontvangerslyste, %1, is nie toeganklik nie.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="209"/>
+        <location filename="../src/gpgidgeneration.cpp" line="210"/>
         <source>The generation record of the recipient lists, %1, is not readable. Signed recipient lists are not accepted until it is repaired or removed (which forgets what was accepted before).</source>
         <translation>Die generasierekord van die ontvangerslyste, %1, is nie leesbaar nie. Ondertekende ontvangerslyste word nie aanvaar totdat dit herstel of verwyder is nie (waardeur vergeet word wat voorheen aanvaar is).</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="231"/>
-        <location filename="../src/gpgidgeneration.cpp" line="244"/>
+        <location filename="../src/gpgidgeneration.cpp" line="232"/>
+        <location filename="../src/gpgidgeneration.cpp" line="245"/>
         <source>The generation record of the recipient lists, %1, cannot be written.</source>
         <translation>Die generasierekord van die ontvangerslyste, %1, kan nie geskryf word nie.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="298"/>
+        <location filename="../src/gpgidgeneration.cpp" line="299"/>
         <source>The generation record of the recipient lists, %1, could not be locked: another QtPass may be using it, or its folder cannot be written.</source>
         <translation>Die generasierekord van die ontvangerslyste, %1, kon nie vergrendel word nie: &apos;n ander QtPass gebruik dit moontlik, of daar kan nie in sy lêergids geskryf word nie.</translation>
     </message>
@@ -1229,32 +1229,32 @@ e-pos</translation>
         <translation type="vanished">Die stoorreël is misvorm: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="511"/>
+        <location filename="../src/gpgidgeneration.cpp" line="513"/>
         <source>The list carries more than one generation line.</source>
         <translation>Die lys bevat meer as een generasiereël.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="519"/>
+        <location filename="../src/gpgidgeneration.cpp" line="521"/>
         <source>The generation line is malformed: %1</source>
         <translation>Die generasiereël is misvorm: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="525"/>
+        <location filename="../src/gpgidgeneration.cpp" line="527"/>
         <source>The list carries more than one folder line.</source>
         <translation>Die lys bevat meer as een lêergidsreël.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="544"/>
+        <location filename="../src/gpgidgeneration.cpp" line="546"/>
         <source>The folder line is malformed: %1</source>
         <translation>Die lêergidsreël is misvorm: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="548"/>
+        <location filename="../src/gpgidgeneration.cpp" line="550"/>
         <source>The header line is malformed: %1</source>
         <translation>Die kopreël is misvorm: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="581"/>
+        <location filename="../src/gpgidgeneration.cpp" line="583"/>
         <source>The list carries a generation line but no folder line.</source>
         <translation>Die lys bevat &apos;n generasiereël, maar geen lêergidsreël nie.</translation>
     </message>
@@ -1263,50 +1263,50 @@ e-pos</translation>
         <translation type="vanished">Die lys bevat &apos;n stoorreël, maar geen generasiereël nie.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="768"/>
+        <location filename="../src/gpgidgeneration.cpp" line="770"/>
         <source>The signed recipient list %1 is not one to trust: %2</source>
         <translation>Die ondertekende ontvangerslys %1 is nie een om te vertrou nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="695"/>
+        <location filename="../src/gpgidgeneration.cpp" line="697"/>
         <source>The signed recipient list %1 was written for the folder &quot;%2&quot; of the store, not for &quot;%3&quot;, and is not used. It may have been copied here by someone else; if the folder was moved or renamed instead, a holder of the signing key opens Users on it and saves the recipients, which binds the list to where it is now.</source>
         <translation>Die ondertekende ontvangerslys %1 is vir die lêergids &quot;%2&quot; van die wagwoordstoor geskryf, nie vir &quot;%3&quot; nie, en word nie gebruik nie. Dit is moontlik deur iemand anders hierheen gekopieer; as die lêergids eerder verskuif of hernoem is, open &apos;n houer van die ondertekeningsleutel Gebruikers daarop en stoor die ontvangers, wat die lys bind aan waar dit nou is.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="494"/>
+        <location filename="../src/gpgidgeneration.cpp" line="496"/>
         <source>The list carries more than one store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
         <translation>Die lys bevat meer as een stoor-ID-reël.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="505"/>
+        <location filename="../src/gpgidgeneration.cpp" line="507"/>
         <source>The store ID line is malformed: %1</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
         <translation>Die stoor-ID-reël is misvorm: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="589"/>
+        <location filename="../src/gpgidgeneration.cpp" line="591"/>
         <source>The list carries a store ID line but no generation line.</source>
         <extracomment>The store ID line names the password store by its ID; see the other store ID line messages.</extracomment>
         <translation>Die lys bevat &apos;n stoor-ID-reël, maar geen generasiereël nie.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="708"/>
+        <location filename="../src/gpgidgeneration.cpp" line="710"/>
         <source>Generation %1 is the highest there is, so no newer list can be written here: removing %2 forgets what this device accepted before, after which a holder of the signing key gets through by opening Users and %3.</source>
         <translation>Generasie %1 is die hoogste wat daar is, so geen nuwer lys kan hier geskryf word nie: as %2 verwyder word, vergeet hierdie toestel wat dit voorheen aanvaar het, waarna &apos;n houer van die ondertekeningsleutel hier verbykom deur Gebruikers te open en %3.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="715"/>
+        <location filename="../src/gpgidgeneration.cpp" line="717"/>
         <source>A holder of the signing key gets through by opening Users and %1, which writes generation %2. Removing %3 forgets what this device accepted before.</source>
         <translation>&apos;n Houer van die ondertekeningsleutel kom hier verby deur Gebruikers te open en %1, wat generasie %2 skryf. As %3 verwyder word, vergeet hierdie toestel wat dit voorheen aanvaar het.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="732"/>
+        <location filename="../src/gpgidgeneration.cpp" line="734"/>
         <source>The signed recipient list %1 carries no generation line, while generation %2 was accepted here before. pass writes no generation line (also through QtPass&apos;s pass backend), nor did QtPass before 2.0; without one the list may also have been written for another folder of the store and copied here. %3</source>
         <translation>Die ondertekende ontvangerslys %1 bevat geen generasiereël nie, terwyl generasie %2 voorheen hier aanvaar is. pass skryf geen generasiereël nie (ook nie deur QtPass se pass-agterkant nie), en QtPass voor 2.0 ook nie; sonder een is die lys moontlik ook vir &apos;n ander lêergids van die wagwoordstoor geskryf en hierheen gekopieer. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="741"/>
+        <location filename="../src/gpgidgeneration.cpp" line="743"/>
         <source>selecting the recipients afresh and saving</source>
         <translation>die ontvangers opnuut te kies en te stoor</translation>
     </message>
@@ -1315,7 +1315,7 @@ e-pos</translation>
         <translation type="vanished">Die ondertekende ontvangerslys %1 bevat geen stoorreël nie, terwyl hierdie toestel hierdie stoor aan sy ID %2 ken: dit is moontlik vir &apos;n ander stoor geskryf en hierheen gekopieer, of deur &apos;n ouer QtPass geskryf. &apos;n Houer van die ondertekeningsleutel kom verby deur Gebruikers oop te maak, die ontvangers opnuut te kies en te stoor, wat die stoorreël skryf.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="964"/>
+        <location filename="../src/gpgidgeneration.cpp" line="966"/>
         <source>The generation record of the recipient lists, %1, has moved on to generation %2 while generation %3 was being written.</source>
         <translation>Die generasierekord van die ontvangerslyste, %1, het na generasie %2 aanbeweeg terwyl generasie %3 geskryf is.</translation>
     </message>
@@ -1328,38 +1328,38 @@ e-pos</translation>
         <translation type="obsolete">Die ondertekende ontvangerslys %1 bevat geen generasiereël nie, terwyl generasie %2 voorheen hier aanvaar is. pass skryf geen generasiereël nie (ook nie deur QtPass se pass-agterkant nie), en QtPass voor 2.0 ook nie. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="746"/>
+        <location filename="../src/gpgidgeneration.cpp" line="748"/>
         <source>The signed recipient list %1 is generation %2, older than generation %3, the last one QtPass accepted here. It may have been put back by someone else. %4</source>
         <translation>Die ondertekende ontvangerslys %1 is generasie %2, ouer as generasie %3, die laaste een wat QtPass hier aanvaar het. Dit is moontlik deur iemand anders teruggesit. %4</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="753"/>
+        <location filename="../src/gpgidgeneration.cpp" line="755"/>
         <source>saving the recipients: the preselected recipients there are this list&apos;s, so remove anyone who should no longer have access first</source>
         <translation>die ontvangers te stoor: die voorafgekose ontvangers daar is dié van hierdie lys, so verwyder eers enigiemand wat nie meer toegang behoort te hê nie</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="847"/>
+        <location filename="../src/gpgidgeneration.cpp" line="849"/>
         <source>The signed recipient list %1 is generation %2, the same generation as a different list this device accepted before. Either two devices saved recipients at the same time (Git will have shown the conflict), or an authentic list of that generation was swapped in. %3</source>
         <translation>Die ondertekende ontvangerslys %1 is generasie %2, dieselfde generasie as &apos;n ander lys wat hierdie toestel voorheen aanvaar het. Óf twee toestelle het gelyktydig ontvangers gestoor (Git sal die konflik gewys het), óf &apos;n egte lys van daardie generasie is in die plek daarvan geplaas. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="855"/>
+        <location filename="../src/gpgidgeneration.cpp" line="857"/>
         <source>checking the recipients and saving</source>
         <translation>die ontvangers te kontroleer en te stoor</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="870"/>
+        <location filename="../src/gpgidgeneration.cpp" line="872"/>
         <source>The signed recipient list %1 was written for another password store (store ID %2; this device knows this store as %3) and is not used. It may have been copied here from a store signed with the same key. If this store was set up again instead, removing %4 forgets the store IDs this device knows.</source>
         <translation>Die ondertekende ontvangerslys %1 is vir &apos;n ander wagwoordstoor geskryf (stoor-ID %2; hierdie toestel ken hierdie stoor as %3) en word nie gebruik nie. Dit is moontlik hierheen gekopieer uit &apos;n stoor wat met dieselfde sleutel onderteken is. As hierdie stoor eerder opnuut opgestel is, laat die verwydering van %4 hierdie toestel die stoor-ID&apos;s vergeet wat dit ken.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="888"/>
+        <location filename="../src/gpgidgeneration.cpp" line="890"/>
         <source>The signed recipient list %1 carries no store ID line, while this device knows this store by its ID %2: it may have been written for another store and copied here, or by an older QtPass. A holder of the signing key gets through by opening Users, selecting the recipients afresh and saving, which writes the store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list that names the password store by its ID (%2 here).</extracomment>
         <translation>Die ondertekende ontvangerslys %1 bevat geen stoor-ID-reël nie, terwyl hierdie toestel hierdie stoor aan sy ID %2 ken: dit is moontlik vir &apos;n ander stoor geskryf en hierheen gekopieer, of deur &apos;n ouer QtPass. &apos;n Houer van die ondertekeningsleutel kom hier verby deur Gebruikers te open, die ontvangers opnuut te kies en te stoor, wat die stoor-ID-reël skryf.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="932"/>
+        <location filename="../src/gpgidgeneration.cpp" line="934"/>
         <source>The recipient list %1 has reached generation %2, the highest there is; the list cannot be written.</source>
         <translation>Die ontvangerslys %1 het generasie %2 bereik, die hoogste wat daar is; die lys kan nie geskryf word nie.</translation>
     </message>
@@ -1390,15 +1390,15 @@ e-pos</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="628"/>
-        <location filename="../src/imitatepass.cpp" line="906"/>
+        <location filename="../src/imitatepass.cpp" line="635"/>
+        <location filename="../src/imitatepass.cpp" line="920"/>
         <location filename="../src/realpass.cpp" line="150"/>
         <source>Signature for %1 is invalid.</source>
         <translation>Handtekening vir %1 is ongeldig.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="274"/>
-        <location filename="../src/imitatepass.cpp" line="1381"/>
+        <location filename="../src/imitatepass.cpp" line="1395"/>
         <source>Can not edit</source>
         <translation>Kan nie redigeer nie</translation>
     </message>
@@ -1414,27 +1414,27 @@ e-pos</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="275"/>
-        <location filename="../src/imitatepass.cpp" line="1382"/>
+        <location filename="../src/imitatepass.cpp" line="1396"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>Kon nie die koderingsleutel lees om te gebruik nie .gpg-id lêer ontbreek of ongeldig.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1534"/>
+        <location filename="../src/pass.cpp" line="1551"/>
         <source>Cannot check the recipient list</source>
         <translation>Kan nie die ontvangerslys nagaan nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1536"/>
+        <location filename="../src/pass.cpp" line="1553"/>
         <source>%1 Whether %2 was removed cannot be told, so nothing was encrypted.</source>
         <translation>%1 Of %2 verwyder is, kan nie vasgestel word nie, dus is niks geënkripteer nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1543"/>
+        <location filename="../src/pass.cpp" line="1560"/>
         <source>Recipient list missing</source>
         <translation>Ontvangerslys ontbreek</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1544"/>
+        <location filename="../src/pass.cpp" line="1561"/>
         <source>The signed recipient list %1 is missing or is not a regular file. QtPass does not fall back to a parent folder&apos;s list for it: that list was not signed for this folder. If a link is under that name, remove it. Then open Users for that folder and save its recipients, which writes and signs a fresh list.</source>
         <translation>Die ondertekende ontvangerslys %1 ontbreek of is nie &apos;n gewone lêer nie. QtPass val daarvoor nie terug op die lys van &apos;n ouerlêergids nie: daardie lys is nie vir hierdie lêergids onderteken nie. As daar &apos;n skakel onder daardie naam is, verwyder dit. Open dan Gebruikers vir daardie lêergids en stoor sy ontvangers; dit skryf en onderteken &apos;n nuwe lys.</translation>
     </message>
@@ -1449,60 +1449,60 @@ e-pos</translation>
         <translation>Kan nie &apos;n tydelike gids skep nie: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="479"/>
+        <location filename="../src/imitatepass.cpp" line="486"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>Kon nie alles in %1 verwyder nie. Wat verwyder kon word, is weg; kyk wat daarin oorbly.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="488"/>
+        <location filename="../src/imitatepass.cpp" line="495"/>
         <source>Could not remove %1: %2</source>
         <translation>Kon nie %1 verwyder nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="512"/>
+        <location filename="../src/imitatepass.cpp" line="519"/>
         <source>%1 is not inside the password store, or a folder name on the way holds a line break or another control character, which a signed list cannot record.</source>
         <translation>%1 is nie in die wagwoordstoor nie, of &apos;n lêergids naam bevat &apos;n liniebreek of &apos;n ander beheerkarakter, wat &apos;n ondertekende lys nie kan registreer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="619"/>
+        <location filename="../src/imitatepass.cpp" line="626"/>
         <source>GPG signing failed!</source>
         <translation>GPG-ondertekening het misluk!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="621"/>
+        <location filename="../src/imitatepass.cpp" line="628"/>
         <source>Failed to sign %1.</source>
         <translation>Kon nie %1 teken nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="857"/>
-        <location filename="../src/imitatepass.cpp" line="875"/>
+        <location filename="../src/imitatepass.cpp" line="871"/>
+        <location filename="../src/imitatepass.cpp" line="889"/>
         <source>Recipients not changed</source>
         <translation>Ontvangers nie verander nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="858"/>
+        <location filename="../src/imitatepass.cpp" line="872"/>
         <source>A re-encryption is still running. Wait until it has finished, then save the recipients again.</source>
         <translation>&apos;n Herenkripsie is nog aan die gang. Wag totdat dit klaar is en stoor dan die ontvangers weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="863"/>
+        <location filename="../src/imitatepass.cpp" line="877"/>
         <source>No signing key!</source>
         <translation>Geen ondertekeningsleutel nie!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="864"/>
+        <location filename="../src/imitatepass.cpp" line="878"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Geen van die geheime handtekeningsleutels is beskikbaar nie.
 Jy sal nie die gebruikerslys kan verander nie!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="511"/>
-        <location filename="../src/imitatepass.cpp" line="538"/>
-        <location filename="../src/imitatepass.cpp" line="552"/>
-        <location filename="../src/imitatepass.cpp" line="558"/>
-        <location filename="../src/imitatepass.cpp" line="586"/>
-        <location filename="../src/imitatepass.cpp" line="720"/>
+        <location filename="../src/imitatepass.cpp" line="518"/>
+        <location filename="../src/imitatepass.cpp" line="545"/>
+        <location filename="../src/imitatepass.cpp" line="559"/>
+        <location filename="../src/imitatepass.cpp" line="565"/>
+        <location filename="../src/imitatepass.cpp" line="593"/>
+        <location filename="../src/imitatepass.cpp" line="734"/>
         <source>Cannot update</source>
         <translation>Kan nie opdateer nie</translation>
     </message>
@@ -1513,16 +1513,16 @@ Jy sal nie die gebruikerslys kan verander nie!</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="270"/>
-        <location filename="../src/imitatepass.cpp" line="627"/>
-        <location filename="../src/imitatepass.cpp" line="1088"/>
+        <location filename="../src/imitatepass.cpp" line="634"/>
+        <location filename="../src/imitatepass.cpp" line="1102"/>
         <location filename="../src/realpass.cpp" line="154"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Kontroleer die .gpg-id-lêerhandtekening!</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="452"/>
-        <location filename="../src/imitatepass.cpp" line="478"/>
-        <location filename="../src/imitatepass.cpp" line="487"/>
+        <location filename="../src/imitatepass.cpp" line="485"/>
+        <location filename="../src/imitatepass.cpp" line="494"/>
         <source>Delete failed</source>
         <translation>Verwydering het misluk</translation>
     </message>
@@ -1544,90 +1544,90 @@ Jy sal nie die gebruikerslys kan verander nie!</translation>
         <translation type="obsolete">Kon nie %1 skryf nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="600"/>
+        <location filename="../src/imitatepass.cpp" line="607"/>
         <source>Recipient list written, but not recorded</source>
         <translation>Ontvangerslys geskryf, maar nie aangeteken nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="601"/>
+        <location filename="../src/imitatepass.cpp" line="608"/>
         <source>%1 Save the recipients once more to get through.</source>
         <translation>%1 Stoor die ontvangers nog een keer om hier verby te kom.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="606"/>
+        <location filename="../src/imitatepass.cpp" line="613"/>
         <source>Check selected users!</source>
         <translation>Kies geselekteerde gebruikers!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="607"/>
+        <location filename="../src/imitatepass.cpp" line="614"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>Geen van die geselekteerde sleutels het &apos;n geheime sleutel beskikbaar nie.
 U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="622"/>
+        <location filename="../src/imitatepass.cpp" line="629"/>
         <source>Failed to sign %1: %2</source>
         <translation>Kon nie %1 onderteken nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="721"/>
+        <location filename="../src/imitatepass.cpp" line="735"/>
         <source>Failed to remove the old signature %1.</source>
         <translation>Kon nie die ou handtekening %1 verwyder nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="876"/>
+        <location filename="../src/imitatepass.cpp" line="890"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
         <translation>%1 is nie &apos;n gewone lêer nie, dus is die ontvangers nie verander nie. Skuif dit uit die pad en stoor dan die ontvangers weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="848"/>
+        <location filename="../src/imitatepass.cpp" line="862"/>
         <source>Git exited with code %1.</source>
         <translation>Git het met kode %1 afgesluit.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="930"/>
+        <location filename="../src/imitatepass.cpp" line="944"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2).</source>
         <translation>%1 kan nie as &apos;n ontvangerslys lees word (een gewone lêer van hoogstens %2).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1050"/>
+        <location filename="../src/imitatepass.cpp" line="1064"/>
         <source>Leftover from an earlier re-encryption</source>
         <translation>Oorblyfsel van &apos;n vorige herenkripsie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="945"/>
+        <location filename="../src/imitatepass.cpp" line="959"/>
         <source>%1 is not a regular file and was not restored. Look at it and remove it, then re-encrypt again.</source>
         <translation>%1 is nie &apos;n gewone lêer nie en is nie herstel nie. Kyk daarna en verwyder dit, en herenkripteer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="973"/>
+        <location filename="../src/imitatepass.cpp" line="987"/>
         <source>%1 exists next to %2. Both are encrypted copies of the entry; check which one you want and delete the other, then re-encrypt again.</source>
         <translation>%1 bestaan naas %2. Albei is geënkripteerde kopieë van die inskrywing; kyk watter een jy wil hou en verwyder die ander, en herenkripteer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="992"/>
+        <location filename="../src/imitatepass.cpp" line="1006"/>
         <source>Restored %1 from the backup an interrupted re-encryption left behind.</source>
         <translation>%1 is herstel uit die rugsteun wat &apos;n onderbroke herenkripsie agtergelaat het.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="986"/>
+        <location filename="../src/imitatepass.cpp" line="1000"/>
         <source>%1 is missing and its backup %2 could not be renamed back. Rename it by hand, then re-encrypt again.</source>
         <translation>%1 ontbreek en sy rugsteun %2 kon nie terug hernoem word nie. Hernoem dit met die hand en herenkripteer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1422"/>
+        <location filename="../src/imitatepass.cpp" line="1436"/>
         <source>%1 could not be re-encrypted: %2</source>
         <translation>%1 kon nie herenkripteer word nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1486"/>
+        <location filename="../src/imitatepass.cpp" line="1500"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
         <translation>Die Git-repositorie van die wagwoordstoor het onsaamgevoegde lêers. Los die konflik met Git op voordat jy herenkripteer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2201"/>
-        <location filename="../src/realpass.cpp" line="1375"/>
+        <location filename="../src/imitatepass.cpp" line="2215"/>
+        <location filename="../src/realpass.cpp" line="1431"/>
         <source>Re-encryption failed</source>
         <translation>Herenkripsie het misluk</translation>
     </message>
@@ -1644,100 +1644,100 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         <translation type="obsolete">Kon nie die rugsteun %1 na herenkripsie verwyder nie; dit kan veilig verwyder word.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1459"/>
+        <location filename="../src/imitatepass.cpp" line="1473"/>
         <source>Creating backup commit</source>
         <translation>Skep rugsteun-commit</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1473"/>
-        <location filename="../src/imitatepass.cpp" line="1501"/>
-        <location filename="../src/imitatepass.cpp" line="1511"/>
+        <location filename="../src/imitatepass.cpp" line="1487"/>
+        <location filename="../src/imitatepass.cpp" line="1515"/>
+        <location filename="../src/imitatepass.cpp" line="1525"/>
         <source>Backup commit failed</source>
         <translation>Rugsteuntoewyding het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1474"/>
-        <location filename="../src/imitatepass.cpp" line="1502"/>
+        <location filename="../src/imitatepass.cpp" line="1488"/>
+        <location filename="../src/imitatepass.cpp" line="1516"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Kon nie git-status inspekteer nie. Herenkripsie is gestaak.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1485"/>
-        <location filename="../src/imitatepass.cpp" line="1863"/>
+        <location filename="../src/imitatepass.cpp" line="1499"/>
+        <location filename="../src/imitatepass.cpp" line="1877"/>
         <source>Unfinished Git operation</source>
         <translation>Onvolledige Git-operasie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1512"/>
+        <location filename="../src/imitatepass.cpp" line="1526"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Herenkripsie is gestaak omdat &apos;n git-rugsteun nie geskep kon word nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1592"/>
-        <location filename="../src/imitatepass.cpp" line="2310"/>
+        <location filename="../src/imitatepass.cpp" line="1606"/>
+        <location filename="../src/imitatepass.cpp" line="2324"/>
         <source>A re-encryption is already running</source>
         <translation>&apos;n Herenkripsie is reeds aan die gang</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1599"/>
+        <location filename="../src/imitatepass.cpp" line="1613"/>
         <source>Not a folder of the store</source>
         <translation>Nie &apos;n lêergids van die stoor nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1600"/>
+        <location filename="../src/imitatepass.cpp" line="1614"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and was not re-encrypted.</source>
         <translation>%1 is, of lê agter, &apos;n simboliese skakel of junction. Waarna dit wys, is nie deel van die wagwoordstoor nie en is nie herenkripteer nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1617"/>
+        <location filename="../src/imitatepass.cpp" line="1631"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Herenkriptering van lêergids %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1618"/>
+        <location filename="../src/imitatepass.cpp" line="1632"/>
         <source>Re-encrypting %1</source>
         <translation>Herenkripteer %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1697"/>
-        <location filename="../src/imitatepass.cpp" line="2283"/>
+        <location filename="../src/imitatepass.cpp" line="1711"/>
+        <location filename="../src/imitatepass.cpp" line="2297"/>
         <source>Updating password-store</source>
         <translation>Opdatering van wagwoordberging</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1710"/>
-        <location filename="../src/imitatepass.cpp" line="1716"/>
-        <location filename="../src/imitatepass.cpp" line="1734"/>
+        <location filename="../src/imitatepass.cpp" line="1724"/>
+        <location filename="../src/imitatepass.cpp" line="1730"/>
+        <location filename="../src/imitatepass.cpp" line="1748"/>
         <source>Git pull failed</source>
         <translation>Git pull het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1711"/>
+        <location filename="../src/imitatepass.cpp" line="1725"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation>Kon nie ná die pull nagaan of die stoor onsamegevoegde lêers het nie. Kontroleer dit met git voordat jy herenkripteer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1717"/>
+        <location filename="../src/imitatepass.cpp" line="1731"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation>Die pull het die wagwoordstoor met onsaamgevoegde lêers gelaat. Los die konflik op voordat jy herenkripteer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1735"/>
+        <location filename="../src/imitatepass.cpp" line="1749"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation>Die pull het gestop voordat die stoor bygewerk was met sy remote, en het dalk lêers van die gehaalde commits daarin gelaat. Gaan die stoor met git na voordat jy herenkripteer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1741"/>
+        <location filename="../src/imitatepass.cpp" line="1755"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation>Git pull het misluk; die wagwoordstoor word herenkripteer soos dit is</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1769"/>
+        <location filename="../src/imitatepass.cpp" line="1783"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
         <translation>%1 kon nie gelees word nie: sy inskrywings is nie herenkripteer nie</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1773"/>
+        <location filename="../src/imitatepass.cpp" line="1787"/>
         <source>%n entr(y/ies) skipped: a symlink, junction or special file is not part of the store.</source>
         <translation>
             <numerusform>%n inskrywing oorgeslaan: &apos;n simboliese skakel, junction of spesiale lêer is nie deel van die stoor nie.</numerusform>
@@ -1745,38 +1745,38 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1794"/>
+        <location filename="../src/imitatepass.cpp" line="1808"/>
         <source>GPG ID verification failed</source>
         <translation>GPG ID-verifikasie het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1795"/>
+        <location filename="../src/imitatepass.cpp" line="1809"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Kon nie .gpg-id vir gids verifieer nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1872"/>
+        <location filename="../src/imitatepass.cpp" line="1886"/>
         <source>Not part of the store</source>
         <translation>Nie deel van die stoor nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1873"/>
+        <location filename="../src/imitatepass.cpp" line="1887"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
         <translation>%1 is, of lê agter, &apos;n simboliese skakel of kruispunt na die uittrek. Wat dit na wys, is nie deel van die wagwoordstoor nie en word onveranderd gelê.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1891"/>
+        <location filename="../src/imitatepass.cpp" line="1905"/>
         <source>Recipients changed by the pull</source>
         <translation>Ontvangers deur die pull verander</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1892"/>
+        <location filename="../src/imitatepass.cpp" line="1906"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
         <translation>Die pull het die ontvangers van %1 verander nadat jy hulle gestoor het, dus is niks herenkripteer nie: inskrywings daarin is dalk steeds na die vorige ontvangers geënkripteer, en enigiemand wat jy pas verwyder het, kan hulle dalk steeds lees. Open Gebruikers weer vir daardie lêergids, kontroleer die ontvangers en stoor.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1056"/>
-        <location filename="../src/imitatepass.cpp" line="2199"/>
+        <location filename="../src/imitatepass.cpp" line="1070"/>
+        <location filename="../src/imitatepass.cpp" line="2213"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... en %n meer</numerusform>
@@ -1784,7 +1784,7 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2202"/>
+        <location filename="../src/imitatepass.cpp" line="2216"/>
         <source>%n file(s) could not be re-encrypted:</source>
         <translation>
             <numerusform>%n lêer kon nie herenkripteer word nie:</numerusform>
@@ -1792,13 +1792,13 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2250"/>
+        <location filename="../src/imitatepass.cpp" line="2264"/>
         <source>Re-encryption cancelled: %1 of %2 files checked, %3 re-encrypted, %4 failed</source>
         <translation>Herenkripsie gekanselleer: %1 van %2 lêers nagegaan, %3 herenkripteer, %4 misluk</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="191"/>
-        <location filename="../src/imitatepass.cpp" line="2279"/>
+        <location filename="../src/imitatepass.cpp" line="2293"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation>Push word oorgeslaan: &apos;n vorige herenkripsie in hierdie stoor is nie voltooi nie</translation>
     </message>
@@ -1808,12 +1808,12 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         <translation>enigiemand op die lys: die inskrywing se ontvangers kan nie vasgestel word nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1059"/>
+        <location filename="../src/imitatepass.cpp" line="1073"/>
         <source>Leftovers from an earlier re-encryption</source>
         <translation>Oorblyfsels van &apos;n vorige herenkripsie</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1060"/>
+        <location filename="../src/imitatepass.cpp" line="1074"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation>
             <numerusform>%n oorblyfsel van &apos;n vorige herenkripsie moet nagegaan word voordat die lopie kan begin:</numerusform>
@@ -1821,63 +1821,63 @@ U kan geen wagwoorde wat bygevoeg is ontsyfer nie!</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1292"/>
+        <location filename="../src/imitatepass.cpp" line="1306"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
         <translation>%1 is nie meer &apos;n gewone lêer nie, of is te groot, en is nie herenkripteer nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2098"/>
+        <location filename="../src/imitatepass.cpp" line="2112"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
         <translation>%1 is nie meer &apos;n gewone lêer nie, of lê agter &apos;n skakel, en is nie herenkripteer nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2023"/>
+        <location filename="../src/imitatepass.cpp" line="2037"/>
         <source>a recipient gpg does not name</source>
         <translation>&apos;n ontvanger wat gpg nie noem nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2043"/>
+        <location filename="../src/imitatepass.cpp" line="2057"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
         <translation>%1 is nie herenkripteer nie: dit sou leesbaar word vir %2, en dit kan nie gelees word om jou daaroor te vra nie (te groot, of nie &apos;n gewone lêer nie).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2062"/>
+        <location filename="../src/imitatepass.cpp" line="2076"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
         <translation>sy ontvangers kan nie vasgestel word nie (versteekte sleutel-ID&apos;s); dit sou leesbaar word vir %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2065"/>
+        <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>would become readable by %1</source>
         <translation>sou leesbaar word vir %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2077"/>
+        <location filename="../src/imitatepass.cpp" line="2091"/>
         <source>may still be readable by someone taken off the list</source>
         <translation>is dalk steeds leesbaar vir iemand wat van die lys verwyder is</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2079"/>
+        <location filename="../src/imitatepass.cpp" line="2093"/>
         <source>still readable by %1, who was removed</source>
         <translation>steeds leesbaar vir %1, wat verwyder is</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2274"/>
+        <location filename="../src/imitatepass.cpp" line="2288"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
         <translation>Geen push nie: &apos;n inskrywing wat gelaat is soos dit is, is steeds leesbaar vir &apos;n verwyderde ontvanger</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2324"/>
+        <location filename="../src/imitatepass.cpp" line="2338"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
         <translation>Niks om te herenkripteer nie: daardie inskrywings is nie deur die laaste lopie genoem nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2363"/>
-        <location filename="../src/imitatepass.cpp" line="2372"/>
+        <location filename="../src/imitatepass.cpp" line="2377"/>
+        <location filename="../src/imitatepass.cpp" line="2386"/>
         <source>Recipients not committed</source>
         <translation>Ontvangers nie gecommit nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2364"/>
+        <location filename="../src/imitatepass.cpp" line="2378"/>
         <source>The recipients of %1 were changed and its entries were re-encrypted to them, but the Git commit failed:
 
 %2
@@ -1890,7 +1890,7 @@ The change is not committed or pushed yet. Fix the Git problem, then commit the 
 Die verandering is nog nie gecommit of gepush nie. Los die Git-probleem op en commit dan die veranderinge, of stoor die ontvangers weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2373"/>
+        <location filename="../src/imitatepass.cpp" line="2387"/>
         <source>The recipients of %1 were changed, but the Git commit failed:
 
 %2
@@ -1903,32 +1903,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 Die herenkripsie is nie voltooi nie, dus is sommige of alle inskrywings nog na die vorige ontvangers geënkripteer, wat hulle steeds kan lees. Niks is gecommit of gepush nie. Los die Git-probleem op en stoor dan die ontvangers weer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2512"/>
+        <location filename="../src/imitatepass.cpp" line="2526"/>
         <source>Move failed</source>
         <translation>Skuif het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2513"/>
+        <location filename="../src/imitatepass.cpp" line="2527"/>
         <source>Could not move %1 to %2.</source>
         <translation>Kon nie %1 na %2 skuif nie.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2544"/>
+        <location filename="../src/imitatepass.cpp" line="2558"/>
         <source>Move not started</source>
         <translation>Skuif nie begin nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2545"/>
+        <location filename="../src/imitatepass.cpp" line="2559"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
         <translation>%1 word nog geskuif of herenkripteer. Skuif dit weer sodra dit klaar is.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2685"/>
+        <location filename="../src/imitatepass.cpp" line="2699"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Uitvoerbare git-lêer is nie opgestel nie; git word oorgeslaan</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2782"/>
+        <location filename="../src/imitatepass.cpp" line="2796"/>
         <source>gpg wrote no ciphertext for %1.</source>
         <translation>gpg het geen syferteks vir %1 geskryf nie.</translation>
     </message>
@@ -1957,17 +1957,17 @@ Die herenkripsie is nie voltooi nie, dus is sommige of alle inskrywings nog na d
         <translation type="vanished">Kon nie %1 herenkripteer nie</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2259"/>
+        <location filename="../src/imitatepass.cpp" line="2273"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Herenkripsie voltooi: %1 het geslaag, %2 het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2264"/>
+        <location filename="../src/imitatepass.cpp" line="2278"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Herenkripsie voltooi: %1 lêers herenkripteer</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2288"/>
+        <location filename="../src/imitatepass.cpp" line="2302"/>
         <source>Not pushing: %n file(s) failed to re-encrypt</source>
         <translation>
             <numerusform>Push word oorgeslaan: %n lêer kon nie herenkripteer word nie</numerusform>
@@ -1975,14 +1975,14 @@ Die herenkripsie is nie voltooi nie, dus is sommige of alle inskrywings nog na d
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2589"/>
-        <location filename="../src/imitatepass.cpp" line="2639"/>
+        <location filename="../src/imitatepass.cpp" line="2603"/>
+        <location filename="../src/imitatepass.cpp" line="2653"/>
         <source>Copy failed</source>
         <translation>Kopiëring het misluk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2590"/>
-        <location filename="../src/imitatepass.cpp" line="2640"/>
+        <location filename="../src/imitatepass.cpp" line="2604"/>
+        <location filename="../src/imitatepass.cpp" line="2654"/>
         <source>Could not copy %1 to %2.</source>
         <translation>Kon nie %1 na %2 kopieer nie.</translation>
     </message>
@@ -2274,59 +2274,59 @@ Expire-Date: 0
         <translation>Raadpleeg vir kundige opsies die &lt;a href=&quot;https://www.gnupg.org/documentation/manuals/gnupg/Unattended-GPG-key-generation.html&quot;&gt; GnuPG handleiding&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="234"/>
-        <location filename="../src/keygendialog.cpp" line="245"/>
-        <location filename="../src/keygendialog.cpp" line="255"/>
+        <location filename="../src/keygendialog.cpp" line="233"/>
+        <location filename="../src/keygendialog.cpp" line="244"/>
+        <location filename="../src/keygendialog.cpp" line="254"/>
         <source>Invalid input</source>
         <translation>Ongeldige invoer</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="235"/>
+        <location filename="../src/keygendialog.cpp" line="234"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
         <translation>Die naam en die wagwoordfrase mag geen lynbreke bevat nie.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="246"/>
+        <location filename="../src/keygendialog.cpp" line="245"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
         <translation>Die naam of die wagwoordfrase bevat &apos;n halwe karakter, soos &apos;n gebreekte emoji. Tik dit weer.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="256"/>
+        <location filename="../src/keygendialog.cpp" line="255"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
         <translation>Die wagwoordfrase mag nie met &apos;n spasie of &apos;n oortjie begin of eindig nie.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="260"/>
+        <location filename="../src/keygendialog.cpp" line="259"/>
         <source>Invalid name</source>
         <translation>Ongeldige naam</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="261"/>
+        <location filename="../src/keygendialog.cpp" line="260"/>
         <source>Name must be at least 5 characters long.</source>
         <translation>Die naam moet minstens vyf karakters lank wees.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="271"/>
+        <location filename="../src/keygendialog.cpp" line="270"/>
         <source>Invalid email</source>
         <translation>Ongeldige e-pos</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="272"/>
+        <location filename="../src/keygendialog.cpp" line="271"/>
         <source>The email address you typed is not a valid email address.</source>
         <translation>Die e-posadres wat u ingevoer het, is nie &apos;n geldige e-posadres nie.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="294"/>
+        <location filename="../src/keygendialog.cpp" line="293"/>
         <source>This operation can take some minutes.&lt;br /&gt;We need to generate a lot of random bytes. It is a good idea to perform some other action (type on the keyboard, move the mouse, utilize the disks) during the prime generation; this gives the random number generator a better chance to gain enough entropy.</source>
         <translation>Dit kan &apos;n paar minute duur. &lt;br /&gt; Ons moet baie willekeurige grepe opwek. Dit is &apos;n goeie idee om &apos;n ander aksie uit te voer (tik op die sleutelbord, beweeg die muis, gebruik die skywe) tydens die eerste generasie; dit gee die ewekansige getalgenerator &apos;n beter kans om genoeg entropie te kry.</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="315"/>
+        <location filename="../src/keygendialog.cpp" line="314"/>
         <source>No password store backend available</source>
         <translation>Geen wagwoordstoor-agterkant beskikbaar nie</translation>
     </message>
     <message>
-        <location filename="../src/keygendialog.cpp" line="349"/>
+        <location filename="../src/keygendialog.cpp" line="348"/>
         <source>Key generation failed: %1</source>
         <translation>Sleutelgenerering het misluk: %1</translation>
     </message>
@@ -2345,14 +2345,14 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="446"/>
         <location filename="../src/mainwindow.ui" line="449"/>
-        <location filename="../src/mainwindow.cpp" line="2048"/>
+        <location filename="../src/mainwindow.cpp" line="2061"/>
         <source>Edit</source>
         <translation>Wysig</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="454"/>
         <location filename="../src/mainwindow.ui" line="457"/>
-        <location filename="../src/mainwindow.cpp" line="2057"/>
+        <location filename="../src/mainwindow.cpp" line="2070"/>
         <source>Delete</source>
         <translation>Verwyder</translation>
     </message>
@@ -2440,7 +2440,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="489"/>
-        <location filename="../src/mainwindow.cpp" line="2046"/>
+        <location filename="../src/mainwindow.cpp" line="2059"/>
         <source>Users</source>
         <translation>Gebruikers</translation>
     </message>
@@ -2470,8 +2470,8 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="973"/>
-        <location filename="../src/mainwindow.cpp" line="1172"/>
+        <location filename="../src/mainwindow.cpp" line="975"/>
+        <location filename="../src/mainwindow.cpp" line="1178"/>
         <source>Search password</source>
         <translation>Soek wagwoord</translation>
     </message>
@@ -2672,7 +2672,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">qtpass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="526"/>
+        <location filename="../src/mainwindow.cpp" line="528"/>
         <source>Welcome to QtPass %1</source>
         <translation>Welkom by QtPass %1</translation>
     </message>
@@ -2711,9 +2711,9 @@ p, li { white-space: pre-wrap; }
 </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="742"/>
-        <location filename="../src/mainwindow.cpp" line="752"/>
-        <location filename="../src/mainwindow.cpp" line="759"/>
+        <location filename="../src/mainwindow.cpp" line="744"/>
+        <location filename="../src/mainwindow.cpp" line="754"/>
+        <location filename="../src/mainwindow.cpp" line="761"/>
         <source>Updating password-store</source>
         <translation>Opdatering van wagwoordberging</translation>
     </message>
@@ -2730,8 +2730,8 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Password hidden</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="859"/>
-        <location filename="../src/mainwindow.cpp" line="1260"/>
+        <location filename="../src/mainwindow.cpp" line="861"/>
+        <location filename="../src/mainwindow.cpp" line="1266"/>
         <source>Content hidden</source>
         <translation>Inhoud versteek</translation>
     </message>
@@ -2780,12 +2780,12 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">QProcess::UnknownError</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1077"/>
+        <location filename="../src/mainwindow.cpp" line="1079"/>
         <source>Looking for: %1</source>
         <translation>Op soek na: %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1277"/>
+        <location filename="../src/mainwindow.cpp" line="1283"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>%n passing gevind</numerusform>
@@ -2815,17 +2815,17 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Is jy seker jy wil %1%2 verwyder?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1562"/>
+        <location filename="../src/mainwindow.cpp" line="1568"/>
         <source>Delete password?</source>
         <translation>Verwyder wagwoord?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1563"/>
+        <location filename="../src/mainwindow.cpp" line="1569"/>
         <source>Are you sure you want to delete %1?</source>
         <translation>Is jy seker jy wil %1 verwyder?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1609"/>
+        <location filename="../src/mainwindow.cpp" line="1615"/>
         <source>Delete folder?</source>
         <translation>Verwyder lêergids?</translation>
     </message>
@@ -2850,26 +2850,26 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Generating GPG key pair</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1812"/>
+        <location filename="../src/mainwindow.cpp" line="1818"/>
         <source>Profile changed to %1</source>
         <translation>Profiel verander na %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2043"/>
+        <location filename="../src/mainwindow.cpp" line="2056"/>
         <source>Open folder with file manager</source>
         <translation>Open lêergids met Lêerbestuurder</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
         <location filename="../src/mainwindow.ui" line="441"/>
-        <location filename="../src/mainwindow.cpp" line="2044"/>
+        <location filename="../src/mainwindow.cpp" line="2057"/>
         <source>Add folder</source>
         <translation>Voeg lêergids by</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="427"/>
         <location filename="../src/mainwindow.ui" line="430"/>
-        <location filename="../src/mainwindow.cpp" line="2045"/>
+        <location filename="../src/mainwindow.cpp" line="2058"/>
         <source>Add password</source>
         <translation>Voeg wagwoord by</translation>
     </message>
@@ -2884,40 +2884,40 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">copied to clipboard</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="905"/>
-        <location filename="../src/mainwindow.cpp" line="924"/>
-        <location filename="../src/mainwindow.cpp" line="1692"/>
+        <location filename="../src/mainwindow.cpp" line="907"/>
+        <location filename="../src/mainwindow.cpp" line="926"/>
+        <location filename="../src/mainwindow.cpp" line="1698"/>
         <source>OTP code copied to clipboard</source>
         <translation>OTP-kode na knipbord gekopieer</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="928"/>
-        <location filename="../src/mainwindow.cpp" line="1680"/>
+        <location filename="../src/mainwindow.cpp" line="930"/>
+        <location filename="../src/mainwindow.cpp" line="1686"/>
         <source>No OTP code found in this password entry</source>
         <translation>Geen OTP-kode in hierdie wagwoordinskrywing gevind nie</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1044"/>
+        <location filename="../src/mainwindow.cpp" line="1046"/>
         <source>Settings not opened</source>
         <translation>Instellings nie geopen nie</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1045"/>
+        <location filename="../src/mainwindow.cpp" line="1047"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
         <translation>&apos;n gpg-, Git- of pass-opdrag loop of wag nog. Open die instellings weer sodra dit klaar is. As dit nie klaarmaak nie, beantwoord of kanselleer die PIN- of wagwoordversoek waarvoor dit wag, of herbegin QtPass. &apos;n Herbegin vergeet watter lêergidse nog herenkripteer moet word: herenkripteer elke lêergids waarvan die herenkripsie nie klaargemaak het nie, of waarin jy inskrywings geskuif het, voordat enigiets gepush word.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1121"/>
+        <location filename="../src/mainwindow.cpp" line="1123"/>
         <source>Searching…</source>
         <translation>Besig om te soek…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1153"/>
+        <location filename="../src/mainwindow.cpp" line="1159"/>
         <source>Search content (regex)</source>
         <translation>Soek inhoud (regex)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1234"/>
+        <location filename="../src/mainwindow.cpp" line="1240"/>
         <source>No matches found.</source>
         <translation>Geen ooreenstemmings gevind nie.</translation>
     </message>
@@ -2929,7 +2929,7 @@ p, li { white-space: pre-wrap; }
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1279"/>
+        <location filename="../src/mainwindow.cpp" line="1285"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>in %n inskrywing.</numerusform>
@@ -2937,18 +2937,18 @@ p, li { white-space: pre-wrap; }
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1675"/>
+        <location filename="../src/mainwindow.cpp" line="1681"/>
         <source>No password selected for OTP generation</source>
         <translation>Geen wagwoord gekies vir OTP-generering nie</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2053"/>
-        <location filename="../src/mainwindow.cpp" line="2162"/>
+        <location filename="../src/mainwindow.cpp" line="2066"/>
+        <location filename="../src/mainwindow.cpp" line="2170"/>
         <source>Rename folder</source>
         <translation>Hernoem lêergids</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2055"/>
+        <location filename="../src/mainwindow.cpp" line="2068"/>
         <source>Rename password</source>
         <translation>Hernoem wagwoord</translation>
     </message>
@@ -2957,7 +2957,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Herenkripteer</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="286"/>
+        <location filename="../src/mainwindow.cpp" line="288"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation>Bewerking het uitgetel; koppelvlak word heraktiveer.</translation>
     </message>
@@ -2966,22 +2966,22 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Prosesuitset</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="894"/>
+        <location filename="../src/mainwindow.cpp" line="896"/>
         <source>Could not decrypt this password entry</source>
         <translation>Kon nie hierdie wagwoordinskrywing dekripteer nie</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="947"/>
+        <location filename="../src/mainwindow.cpp" line="949"/>
         <source>Password and content hidden</source>
         <translation>Wagwoord en inhoud versteek</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1059"/>
+        <location filename="../src/mainwindow.cpp" line="1061"/>
         <source>About QtPass</source>
         <translation>Oor QtPass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1060"/>
+        <location filename="../src/mainwindow.cpp" line="1062"/>
         <source>&lt;h3&gt;QtPass %1&lt;/h3&gt;&lt;p&gt;A multi-platform GUI for &lt;a href=&quot;https://www.passwordstore.org/&quot;&gt;pass&lt;/a&gt;, the standard Unix password manager.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://qtpass.org/&quot;&gt;qtpass.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://github.com/IJHack/QtPass&quot;&gt;Source and issues&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2014&amp;ndash;%2 IJhack. Licensed under the &lt;a href=&quot;https://www.gnu.org/licenses/gpl-3.0.html&quot;&gt;GNU GPL version 3&lt;/a&gt; or later.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;QtPass %1&lt;/h3&gt;&lt;p&gt;&apos;n Multiplatform grafiese koppelvlak vir &lt;a href=&quot;https://www.passwordstore.org/&quot;&gt;pass&lt;/a&gt;, die standaard Unix-wagwoordbestuurder.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://qtpass.org/&quot;&gt;qtpass.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://github.com/IJHack/QtPass&quot;&gt;Bronkode en kwessies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Kopiereg &amp;copy; 2014&amp;ndash;%2 IJhack. Gelisensieer onder die &lt;a href=&quot;https://www.gnu.org/licenses/gpl-3.0.html&quot;&gt;GNU GPL weergawe 3&lt;/a&gt; of later.&lt;/p&gt;</translation>
     </message>
@@ -3000,28 +3000,28 @@ p, li { white-space: pre-wrap; }
         <translation>opdrag</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="292"/>
-        <location filename="../src/mainwindow.cpp" line="364"/>
+        <location filename="../src/mainwindow.cpp" line="294"/>
+        <location filename="../src/mainwindow.cpp" line="366"/>
         <source>Stop %1, which is still running</source>
         <translation>Stop die %1 wat nog loop</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="532"/>
+        <location filename="../src/mainwindow.cpp" line="534"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="535"/>
+        <location filename="../src/mainwindow.cpp" line="537"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation>Stop die gpg-, git- of pass-proses wat nog loop</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="552"/>
+        <location filename="../src/mainwindow.cpp" line="554"/>
         <source>Stop %1?</source>
         <translation>Stop die %1?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="553"/>
+        <location filename="../src/mainwindow.cpp" line="555"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -3030,42 +3030,42 @@ Stop it anyway?</source>
 Tog stop?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="568"/>
+        <location filename="../src/mainwindow.cpp" line="570"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation>Die %1 is gestop voordat dit klaar was; die stoor is dalk gedeeltelik verander.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="571"/>
+        <location filename="../src/mainwindow.cpp" line="573"/>
         <source>Stopped %1.</source>
         <translation>Die %1 is gestop.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1157"/>
+        <location filename="../src/mainwindow.cpp" line="1163"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation>Inhoudssoektog gebruik Perl-versoenbare regulêre uitdrukkings (PCRE).</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1191"/>
+        <location filename="../src/mainwindow.cpp" line="1197"/>
         <source>hidden</source>
         <translation>versteek</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1193"/>
+        <location filename="../src/mainwindow.cpp" line="1199"/>
         <source>One-time password secret: %1</source>
         <translation>Geheim van eenmalige wagwoord: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1199"/>
+        <location filename="../src/mainwindow.cpp" line="1205"/>
         <source>Password: %1</source>
         <translation>Wagwoord: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1258"/>
+        <location filename="../src/mainwindow.cpp" line="1264"/>
         <source>… more matches in this entry</source>
         <translation>… meer oorenn in hierdie inskrywing</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1272"/>
+        <location filename="../src/mainwindow.cpp" line="1278"/>
         <source>Showing the first %n match(es); search for something narrower to see the rest.</source>
         <translation>
             <numerusform>Wys die eerste %n resultaat; soek meer spesifiek om die res te sien.</numerusform>
@@ -3073,33 +3073,33 @@ Tog stop?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1497"/>
+        <location filename="../src/mainwindow.cpp" line="1503"/>
         <source>Invalid name</source>
         <translation>Ongeldige naam</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1498"/>
+        <location filename="../src/mainwindow.cpp" line="1504"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>Daardie naam sal buite die wagwoordstoor oplos. Kies asseblief ‘n ander naam.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1570"/>
+        <location filename="../src/mainwindow.cpp" line="1576"/>
         <source>Are you sure you want to delete %1 and the whole content?</source>
         <translation>Is jy seker jy wil %1 en al die inhoud verwyder?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1586"/>
+        <location filename="../src/mainwindow.cpp" line="1592"/>
         <source>Attention: there are unexpected files in the given folder, check them before continuing.</source>
         <translation>Let op: daar is onverwagte lêers in die gegewe lêergids; kontroleer hulle voordat jy voortgaan.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1594"/>
+        <location filename="../src/mainwindow.cpp" line="1600"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
         <translation>%1 kon nie gelees word nie, dus is die inhoud daarvan onbekend.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1604"/>
+        <location filename="../src/mainwindow.cpp" line="1610"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation>
@@ -3108,75 +3108,77 @@ Tog stop?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1616"/>
+        <location filename="../src/mainwindow.cpp" line="1622"/>
         <source>Delete link?</source>
         <translation>Verwyder skakel?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1617"/>
+        <location filename="../src/mainwindow.cpp" line="1623"/>
         <source>%1 is a symbolic link or junction. Remove the link? What it points to is left alone.</source>
         <translation>%1 is &apos;n simboliese skakel of junction. Verwyder die skakel? Waarna dit wys, word nie aangeraak nie.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1953"/>
+        <location filename="../src/mainwindow.cpp" line="1966"/>
         <source>Share</source>
         <translation>Deel</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1963"/>
+        <location filename="../src/mainwindow.cpp" line="1976"/>
         <source>Re-encrypt all passwords</source>
         <translation>Hersleutel alle wagwoorde</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1968"/>
+        <location filename="../src/mainwindow.cpp" line="1981"/>
         <source>Export my public key...</source>
         <translation>Voer my openbare sleutel uit…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1972"/>
+        <location filename="../src/mainwindow.cpp" line="1985"/>
         <source>Add recipient...</source>
         <translation>Voeg ontvanger by…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1977"/>
+        <location filename="../src/mainwindow.cpp" line="1990"/>
         <source>What is this?</source>
         <translation>Wat is dit?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2003"/>
+        <location filename="../src/mainwindow.cpp" line="2016"/>
         <source>%1 is no longer in the list.</source>
         <translation>%1 is nie meer in die lys nie.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2114"/>
+        <location filename="../src/mainwindow.cpp" line="2126"/>
         <source>New folder</source>
         <translation>Nuwe lêergids</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2115"/>
+        <location filename="../src/mainwindow.cpp" line="2127"/>
         <source>New folder: 
 (Will be placed in %1 )</source>
         <translation>Nuwe lêergids: 
 (Sal in %1 geplaas word)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2139"/>
+        <location filename="../src/mainwindow.cpp" line="2147"/>
+        <location filename="../src/mainwindow.cpp" line="2183"/>
         <source>Hidden folder</source>
         <translation>Versteekte lêergids</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2140"/>
+        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2184"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
         <translation>&apos;n Lêergids wat met &apos;n punt begin, sou uit die lys versteek word: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
-        <location filename="../src/mainwindow.cpp" line="2302"/>
+        <location filename="../src/mainwindow.cpp" line="2155"/>
+        <location filename="../src/mainwindow.cpp" line="2327"/>
         <source>Error</source>
         <translation>Fout</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2156"/>
         <source>Failed to create folder: %1</source>
         <translation>Kon nie vouer skep nie: %1</translation>
     </message>
@@ -3185,22 +3187,23 @@ Tog stop?</translation>
         <translation type="vanished">Kon nie .gpg-id-lêer skep in: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2162"/>
+        <location filename="../src/mainwindow.cpp" line="2170"/>
         <source>Rename folder to: </source>
         <translation>Hernoem lêergids na: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2208"/>
+        <location filename="../src/mainwindow.cpp" line="2225"/>
+        <location filename="../src/mainwindow.cpp" line="2237"/>
         <source>Rename file</source>
         <translation>Hernoem lêer</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2208"/>
+        <location filename="../src/mainwindow.cpp" line="2225"/>
         <source>Rename file to: </source>
         <translation>Hernoem lêer na: </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2412"/>
+        <location filename="../src/mainwindow.cpp" line="2437"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... en %n meer</numerusform>
@@ -3208,12 +3211,12 @@ Tog stop?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2417"/>
+        <location filename="../src/mainwindow.cpp" line="2442"/>
         <source>Re-encrypt these too?</source>
         <translation>Herenkripteer hierdie ook?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2418"/>
+        <location filename="../src/mainwindow.cpp" line="2443"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation>
             <numerusform>%n inskrywing hier sou leesbaar word vir mense op hierdie lêergids se lys wat dit nou nie kan lees nie, en wat jy nie pas bygevoeg het nie, dus is dit gelaat soos dit is. Iemand wat hierdie lêergids kan lees, het dit dalk hierheen gekopieer uit &apos;n lêergids wat hulle nie kan lees nie.</numerusform>
@@ -3221,24 +3224,24 @@ Tog stop?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2425"/>
+        <location filename="../src/mainwindow.cpp" line="2450"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
         <translation>Herenkripteer hulle vir hierdie lêergids se ontvangers? Indien nie, bly hulle slegs leesbaar vir wie hulle ook al nou na geënkripteer is.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2439"/>
-        <location filename="../src/mainwindow.cpp" line="2460"/>
-        <location filename="../src/mainwindow.cpp" line="2479"/>
+        <location filename="../src/mainwindow.cpp" line="2464"/>
+        <location filename="../src/mainwindow.cpp" line="2485"/>
+        <location filename="../src/mainwindow.cpp" line="2504"/>
         <source>Export public key</source>
         <translation>Voer openbare sleutel uit</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2440"/>
+        <location filename="../src/mainwindow.cpp" line="2465"/>
         <source>&lt;h3&gt;Export your public key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Voer jou openbare sleutel uit&lt;/h3&gt;&lt;p&gt;Geen tekensleutel is opgestel nie. Stel een in onder QtPass-instellings &amp;gt; GPG-sleutels, of voer dit uit in &apos;n terminaal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Stuur dan die lêer aan jou spanmaats.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2461"/>
+        <location filename="../src/mainwindow.cpp" line="2486"/>
         <source>Your key cannot be exported on its own:
 
 %1</source>
@@ -3247,22 +3250,22 @@ Tog stop?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2508"/>
+        <location filename="../src/mainwindow.cpp" line="2533"/>
         <source>Not a folder of the store</source>
         <translation>Nie &apos;n lêergids van die stoor nie</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2509"/>
+        <location filename="../src/mainwindow.cpp" line="2534"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation>%1 is, of lê agter, &apos;n simboliese skakel of junction. Waarna dit wys, is nie deel van die wagwoordstoor nie en word nie aangeraak nie.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2517"/>
+        <location filename="../src/mainwindow.cpp" line="2542"/>
         <source>Sharing passwords with GPG</source>
         <translation>Wagwoorde deel met GPG</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2518"/>
+        <location filename="../src/mainwindow.cpp" line="2543"/>
         <source>&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Wagwoorde deel met GPG&lt;/h3&gt;&lt;p&gt;Om wagwoorde met ander gebruikers te deel:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Voer jou openbare sleutel uit&lt;/b&gt; en stuur dit aan jou spanmaats&lt;/li&gt;&lt;li&gt;&lt;b&gt;Voer die openbare sleutels van jou spanmaats in&lt;/b&gt; in jou GPG-sleutelring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Hersleutel die wagwoorde&lt;/b&gt; sodat alle ontvangers dit kan ontsleutel&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Slegs mense met &apos;n ooreenstemmende geheime sleutel kan die wagwoorde ontsleutel.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Wenk:&lt;/b&gt; Gebruik dieselfde GPG-sleutel vir alle gedeelde gidse.&lt;/p&gt;&lt;p&gt;Sien die FAQ vir meer besonderhede.&lt;/p&gt;</translation>
     </message>
@@ -3275,7 +3278,7 @@ Tog stop?</translation>
         <translation type="vanished">Hernoem lêer na: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2289"/>
+        <location filename="../src/mainwindow.cpp" line="2314"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>Hierdie inskrywing bevat &apos;n OTP-geheim, nie &apos;n wagwoord nie</translation>
     </message>
@@ -3284,18 +3287,18 @@ Tog stop?</translation>
         <translation type="obsolete">Maak %1 in die blaaier oop</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2303"/>
+        <location filename="../src/mainwindow.cpp" line="2328"/>
         <source>Directory does not exist: %1</source>
         <translation>Gids bestaan nie: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2311"/>
-        <location filename="../src/mainwindow.cpp" line="2346"/>
+        <location filename="../src/mainwindow.cpp" line="2336"/>
+        <location filename="../src/mainwindow.cpp" line="2371"/>
         <source>Re-encrypt passwords</source>
         <translation>Herenkripteer wagwoorde</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2312"/>
+        <location filename="../src/mainwindow.cpp" line="2337"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -3312,22 +3315,22 @@ Dit kan baie lêers herskryf en kan nie maklik ongedaan gemaak word nie.
 Gaan voort?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2344"/>
+        <location filename="../src/mainwindow.cpp" line="2369"/>
         <source>Re-encrypting passwords...</source>
         <translation>Wagwoorde word herenkripteer...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2345"/>
+        <location filename="../src/mainwindow.cpp" line="2370"/>
         <source>Cancel</source>
         <translation>Kanselleer</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2353"/>
+        <location filename="../src/mainwindow.cpp" line="2378"/>
         <source>Cancelling re-encryption</source>
         <translation>Herenkripsie word gekanselleer</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2365"/>
+        <location filename="../src/mainwindow.cpp" line="2390"/>
         <source>Re-encrypting passwords: %1 of %2</source>
         <translation>Wagwoorde word herenkripteer: %1 van %2</translation>
     </message>
@@ -3340,7 +3343,7 @@ Gaan voort?</translation>
         <translation type="vanished">&lt;h3&gt;Voer jou openbare sleutel uit&lt;/h3&gt;&lt;p&gt;Geen tekensleutel is opgestel nie. Stel een in onder QtPass-instellings &amp;gt; GPG-sleutels, of voer dit uit in &apos;n terminaal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Stuur dan die lêer aan jou spanmaats.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2480"/>
+        <location filename="../src/mainwindow.cpp" line="2505"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -3349,7 +3352,7 @@ Gaan voort?</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2482"/>
+        <location filename="../src/mainwindow.cpp" line="2507"/>
         <source>No output from gpg.</source>
         <translation>Geen uitset van gpg nie.</translation>
     </message>
@@ -3403,92 +3406,98 @@ Gaan voort?</translation>
         <translation>Kan nie wagwoord met nul lengte genereer nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="275"/>
+        <location filename="../src/pass.cpp" line="272"/>
+        <location filename="../src/pass.cpp" line="284"/>
         <source>Password generation failed</source>
         <translation>Wagwoordgenerering het misluk</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="276"/>
+        <location filename="../src/pass.cpp" line="273"/>
+        <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="285"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
         <translation>Kon nie pwgen (&quot;%1&quot;) laat loop nie. Kyk na die pwgen-program in die instellings, of skakel &quot;Gebruik pwgen&quot; af.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="290"/>
+        <location filename="../src/pass.cpp" line="299"/>
         <source>No characters chosen</source>
         <translation>Geen karakters gekies nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="291"/>
+        <location filename="../src/pass.cpp" line="300"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>Kan nie wagwoord genereer nie, daar is geen karakters om van te kies wat in die konfigurasie gestel is nie!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="430"/>
-        <location filename="../src/pass.cpp" line="431"/>
+        <location filename="../src/pass.cpp" line="439"/>
+        <location filename="../src/pass.cpp" line="440"/>
         <source>No GPG executable configured</source>
         <translation>Geen uitvoerbare GPG-lêer is opgestel nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="574"/>
+        <location filename="../src/pass.cpp" line="583"/>
         <source>A recipient key is held twice</source>
         <translation>&apos;n Ontvangersleutel pas by meer as een sleutel</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="575"/>
+        <location filename="../src/pass.cpp" line="584"/>
         <source>Cannot check the recipient keys</source>
         <translation>Kan nie die ontvangersleutels nagaan nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="646"/>
+        <location filename="../src/pass.cpp" line="655"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation>gpg kon nie die sleutelring lys nie, dus kan QtPass nie bepaal of elke sleutel-ID en vingerafdruk in die ontvangerlys presies een sleutel aandui nie. Niks is geënkripteer nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="654"/>
+        <location filename="../src/pass.cpp" line="663"/>
         <source>%1 is held by more than one key: %2</source>
         <translation>%1 kom in meer as een sleutel voor: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="658"/>
+        <location filename="../src/pass.cpp" line="667"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>gpg kan na enigeen daarvan enkripteer, dus word niks na hierdie lys geënkripteer nie. &apos;n Sleutel wat iemand anders se sleutel as subsleutel bevat, is doelbewus so gemaak: kyk daarna en verwyder dit as jy dit nie verwag het nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="812"/>
-        <location filename="../src/pass.cpp" line="831"/>
+        <location filename="../src/pass.cpp" line="829"/>
+        <location filename="../src/pass.cpp" line="848"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>Enkripsie het misluk: GPG-sleutel het verval. Hernu of vervang dit asseblief.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="817"/>
-        <location filename="../src/pass.cpp" line="836"/>
+        <location filename="../src/pass.cpp" line="834"/>
+        <location filename="../src/pass.cpp" line="853"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>Enkripsie het misluk: GPG-sleutel is herroep.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="821"/>
-        <location filename="../src/pass.cpp" line="850"/>
+        <location filename="../src/pass.cpp" line="838"/>
+        <location filename="../src/pass.cpp" line="867"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>Enkripsie het misluk: ontvanger se GPG-sleutel nie gevind nie of is ongeldig. Kontroleer dat die sleutel-ID in .gpg-id korrek en ingevoer is.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="825"/>
-        <location filename="../src/pass.cpp" line="854"/>
+        <location filename="../src/pass.cpp" line="842"/>
+        <location filename="../src/pass.cpp" line="871"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>Enkripsie het misluk. Maak seker dat jou GPG-sleutel geldig is.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="844"/>
+        <location filename="../src/pass.cpp" line="861"/>
         <source>Encryption failed: a recipient&apos;s GPG key cannot be used. It may have expired or been revoked, have no encryption subkey, or not be trusted; gpg&apos;s message below says which.</source>
         <translation>Enkripsie het misluk: ’n ontvanger se GPG-sleutel kan nie gebruik word nie. Dit kan verval of herroep wees, geen enkripsie-subsleutel hê nie, of nie vertrou word nie; gpg se boodskap hieronder sê watter een.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="911"/>
+        <location filename="../src/pass.cpp" line="928"/>
         <source>Saved, not committed</source>
         <translation>Gestoor, nie gecommit nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="912"/>
+        <location filename="../src/pass.cpp" line="929"/>
         <source>The entry is saved in the store, but recording it in git failed. What was reported:
 
 %1</source>
@@ -3497,156 +3506,156 @@ Gaan voort?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1340"/>
+        <location filename="../src/pass.cpp" line="1357"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation>%1 is, of lê agter, &apos;n simboliese skakel of junction. Waarna dit wys, is nie deel van die wagwoordstoor nie en word nie aangeraak nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1357"/>
+        <location filename="../src/pass.cpp" line="1374"/>
         <source>%1 is not inside the password store. Recipients are set for the store or a folder in it.</source>
         <translation>%1 is nie in die wagwoordstoor nie. Ontvangers is ingestel vir die stoor of &apos;n lêergids daarin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1376"/>
-        <location filename="../src/pass.cpp" line="1379"/>
+        <location filename="../src/pass.cpp" line="1393"/>
+        <location filename="../src/pass.cpp" line="1396"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation>rebase</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1382"/>
+        <location filename="../src/pass.cpp" line="1399"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation>merge</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1385"/>
+        <location filename="../src/pass.cpp" line="1402"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation>cherry-pick</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1388"/>
+        <location filename="../src/pass.cpp" line="1405"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation>revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1395"/>
+        <location filename="../src/pass.cpp" line="1412"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
         <translation>cherry-pick of revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1419"/>
+        <location filename="../src/pass.cpp" line="1436"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
         <translation>Die Git-repositorie van die wagwoordstoor is in die middel van &apos;n %1. Voltooi of staak dit met Git voordat jy die wagwoordstoor verander, anders kan jou veranderinge verlore gaan.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1432"/>
+        <location filename="../src/pass.cpp" line="1449"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
         <translation>Die wagwoordstoor word tans opgedateer (&apos;n Git pull is aan die gang). Wag totdat dit klaar is en probeer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1437"/>
+        <location filename="../src/pass.cpp" line="1454"/>
         <source>Update in progress</source>
         <translation>Opdatering aan die gang</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1465"/>
+        <location filename="../src/pass.cpp" line="1482"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
         <translation>Die ontvangerslys van hierdie lêergids het verander nadat die gebruikersdialoog dit gelees het, byvoorbeeld deur &apos;n bywerking vanaf Git. Niks is geskryf nie. Open die dialoog weer om die nuwe lys te sien.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1470"/>
-        <location filename="../src/pass.cpp" line="1484"/>
+        <location filename="../src/pass.cpp" line="1487"/>
+        <location filename="../src/pass.cpp" line="1501"/>
         <source>Recipients not changed</source>
         <translation>Ontvangers nie verander nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1480"/>
+        <location filename="../src/pass.cpp" line="1497"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
         <translation>&apos;n Ander bewerking is nog aan die gang. Wag totdat dit klaar is en stoor dan die ontvangers weer.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1498"/>
+        <location filename="../src/pass.cpp" line="1515"/>
         <source>Unfinished Git operation</source>
         <translation>Onvolledige Git-operasie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1507"/>
+        <location filename="../src/pass.cpp" line="1524"/>
         <source>Not part of the store</source>
         <translation>Nie deel van die stoor nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1599"/>
+        <location filename="../src/pass.cpp" line="1616"/>
         <source>The generation record of the recipient lists cannot be read.</source>
         <translation>Die generasierekord van die ontvangerslyste kan nie gelees word nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1770"/>
+        <location filename="../src/pass.cpp" line="1787"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2), so nothing is preselected. Check it before choosing recipients here: OK writes a new list over it.</source>
         <translation>%1 kan nie as &apos;n ontvangerslys lees word (een gewone lêer van hoogstens %2), dus is niks vooraf geselekteer nie. Kyk dit na voor jy ontvangers hier kies: OK skryf &apos;n nuwe lys oor die vorige.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1783"/>
+        <location filename="../src/pass.cpp" line="1800"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation>pass lees %1 anders as hierdie dialoog (%2), dus kan dit na ontvangers enkripteer wat nie hier gewys word nie. QtPass sal nie daarmee deur pass enkripteer nie: gaan die ontvangers na, dan skryf OK die lys opnuut.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1801"/>
+        <location filename="../src/pass.cpp" line="1818"/>
         <source>The recipient list %1 is missing or is not a regular file, so nothing is preselected: the list of a parent folder was not signed for this one. Select this folder&apos;s recipients yourself; OK writes and signs a fresh list.</source>
         <translation>Die ontvangerslys %1 ontbreek of is nie &apos;n gewone lêer nie, so niks is vooraf gekies nie: die lys van &apos;n ouerlêergids is nie vir hierdie een onderteken nie. Kies self hierdie lêergids se ontvangers; OK skryf en onderteken &apos;n nuwe lys.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1806"/>
+        <location filename="../src/pass.cpp" line="1823"/>
         <source>%1 Nothing is preselected: whether %2 was removed cannot be told.</source>
         <translation>%1 Niks is vooraf gekies nie: of %2 verwyder is, kan nie vasgestel word nie.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1821"/>
+        <location filename="../src/pass.cpp" line="1838"/>
         <source>The recipient list %1 does not verify against the signing key, so nothing is preselected: saving would sign whatever is in it. Select the recipients yourself; OK writes and signs a fresh list.</source>
         <translation>Die ontvangerslys %1 verifieer nie teen die ondertekeningsleutel nie, so niks is vooraf gekies nie: stoor sou onderteken wat ook al daarin staan. Kies self die ontvangers; OK skryf en onderteken &apos;n nuwe lys.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1871"/>
+        <location filename="../src/pass.cpp" line="1888"/>
         <source>it starts with a byte-order mark</source>
         <translation>dit begin met &apos;n greepvolgordemerk (BOM)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1874"/>
+        <location filename="../src/pass.cpp" line="1891"/>
         <source>it holds a NUL byte</source>
         <translation>dit bevat &apos;n NUL-greep</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1877"/>
+        <location filename="../src/pass.cpp" line="1894"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation>dit het Windows-reëleindes (&apos;n karretjie-terugkeer)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1881"/>
+        <location filename="../src/pass.cpp" line="1898"/>
         <source>it is not valid UTF-8</source>
         <translation>dit is nie geldige UTF-8 nie</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1890"/>
+        <location filename="../src/pass.cpp" line="1907"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation>reël %1 bevat ander witspasie as spasies en tabs</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1896"/>
+        <location filename="../src/pass.cpp" line="1913"/>
         <source>line %1 starts with a dash</source>
         <translation>reël %1 begin met &apos;n koppelteken</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1901"/>
+        <location filename="../src/pass.cpp" line="1918"/>
         <source>its last line has no line end</source>
         <translation>die laaste reël het geen reëleinde nie</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/pass.cpp" line="1944"/>
+        <location filename="../src/pass.cpp" line="1961"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation>
             <numerusform>Git pull het nie binne %n sekonde klaargemaak nie; die inskrywing word geredigeer soos dit hier is.</numerusform>
@@ -3654,7 +3663,7 @@ Gaan voort?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1735"/>
+        <location filename="../src/pass.cpp" line="1752"/>
         <source>%1 Nothing is preselected: saving would sign whatever is in it. Select the recipients yourself.</source>
         <translation>%1 Niks is vooraf gekies nie: stoor sou onderteken wat ook al daarin staan. Kies self die ontvangers.</translation>
     </message>
@@ -3822,6 +3831,7 @@ As jy nie verander het wie hierdie lêergids mag lees nie, is sy ontvangerslys d
         <translation>Daardie naam sou buite die wagwoordstoor uitkom.</translation>
     </message>
     <message>
+        <location filename="../src/mainwindow.cpp" line="2238"/>
         <location filename="../src/passworddialog.cpp" line="391"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
         <translation>&apos;n Naam of lêergids wat met &apos;n punt begin, sou uit die lys versteek word.</translation>
@@ -3947,17 +3957,17 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 <context>
     <name>ProfileInit</name>
     <message>
-        <location filename="../src/profileinit.cpp" line="177"/>
+        <location filename="../src/profileinit.cpp" line="178"/>
         <source>Could not create %1.</source>
         <translation>Kon nie %1 skep nie.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="229"/>
+        <location filename="../src/profileinit.cpp" line="230"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
         <translation>Die geheime sleutel van die ondertekeningsleutel %1 is nie beskikbaar nie, dus is geen ontvangerslys geskryf nie.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/profileinit.cpp" line="216"/>
+        <location filename="../src/profileinit.cpp" line="217"/>
         <source>%1 already contains %n encrypted file(s); they were not re-encrypted. Switch to the profile and open Users to do that.</source>
         <translation>
             <numerusform>%1 bevat reeds %n geënkripteerde lêer; dit is nie herenkripteer nie. Skakel oor na die profiel en maak Gebruikers oop om dit te doen.</numerusform>
@@ -3965,22 +3975,22 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         </translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="320"/>
+        <location filename="../src/profileinit.cpp" line="321"/>
         <source>No recipient selected; %1 was not written.</source>
         <translation>Geen ontvanger gekies nie; %1 is nie geskryf nie.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="374"/>
+        <location filename="../src/profileinit.cpp" line="375"/>
         <source>Could not sign %1 with %2.</source>
         <translation>Kon nie %1 met %2 onderteken nie.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="428"/>
+        <location filename="../src/profileinit.cpp" line="429"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
         <translation>%1 is &apos;n Git-repositorie binne die stoor. Skuif dit uit die stoor en probeer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="431"/>
+        <location filename="../src/profileinit.cpp" line="432"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
         <translation>%1 is nie &apos;n gewone lêer nie, en Git kan vir altyd daarop wag. Verwyder dit of maak dit &apos;n gewone lêer en probeer dan weer.</translation>
     </message>
@@ -3989,23 +3999,23 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation type="obsolete">Kon nie %1 skryf nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="376"/>
+        <location filename="../src/profileinit.cpp" line="377"/>
         <source>Could not sign %1 with %2: %3</source>
         <translation>Kon nie %1 met %2 onderteken nie: %3</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="237"/>
-        <location filename="../src/profileinit.cpp" line="386"/>
+        <location filename="../src/profileinit.cpp" line="238"/>
+        <location filename="../src/profileinit.cpp" line="387"/>
         <source>The configured GPG home %1 does not exist.</source>
         <translation>Die gekonfigureerde GPG-tuisverfolder %1 bestaan nie.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="410"/>
+        <location filename="../src/profileinit.cpp" line="411"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
         <translation>git %1 het nie binne %2 minute in %3 klaargemaak nie en is gestop.</translation>
     </message>
     <message>
-        <location filename="../src/profileinit.cpp" line="416"/>
+        <location filename="../src/profileinit.cpp" line="417"/>
         <source>git %1 failed in %2: %3</source>
         <translation>git %1 het misluk in %2: %3</translation>
     </message>
@@ -4077,7 +4087,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation>LTR</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1198"/>
+        <location filename="../src/mainwindow.cpp" line="1204"/>
         <location filename="../src/passworddisplaypanel.cpp" line="95"/>
         <location filename="../src/passworddisplaypanel.cpp" line="222"/>
         <location filename="../src/passworddisplaypanel.cpp" line="258"/>
@@ -4092,8 +4102,8 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation>Maak %1 in die blaaier oop</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="407"/>
-        <location filename="../src/passworddisplaypanel.cpp" line="423"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="411"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="427"/>
         <source>OTP code</source>
         <translation>OTP Kode</translation>
     </message>
@@ -4102,7 +4112,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
         <translation type="vanished">OTP Kode</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="409"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="413"/>
         <source>No OTP code found in this password entry</source>
         <translation>Geen OTP-kode in hierdie wagwoordinskrywing gevind nie</translation>
     </message>
@@ -4377,23 +4387,35 @@ Commit, verwyder of ignoreer hulle eers met Git en probeer dan weer.</translatio
 %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="905"/>
+        <location filename="../src/realpass.cpp" line="890"/>
+        <source>Deleted, not committed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="891"/>
+        <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="926"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
         <translation>%1 bevat &apos;n naam wat QtPass nie kan lees nie, dus kan QtPass nie bepaal of die kopiëring van die lêergids iets van buite die stoor sou kopieer nie. Niks is gekopieer nie.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="909"/>
+        <location filename="../src/realpass.cpp" line="930"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation>%1 is &apos;n simboliese skakel of junction. Om die lêergids wat dit bevat te kopieer, sou op sommige stelsels kopieer waarna dit wys, in die stoor in. Niks is gekopieer nie; verwyder eers die skakel.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="914"/>
-        <location filename="../src/realpass.cpp" line="1620"/>
+        <location filename="../src/realpass.cpp" line="935"/>
+        <location filename="../src/realpass.cpp" line="1676"/>
         <source>Not copied</source>
         <translation>Nie gekopieer nie</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="982"/>
+        <location filename="../src/realpass.cpp" line="1003"/>
         <source>Git ignores these files only where they are now, and pass would commit and push them where they land:
 
 %1
@@ -4406,33 +4428,33 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
 Skuif hulle uit die lêergids, of laat Git hulle ook daar ignoreer, en probeer dan weer.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="987"/>
+        <location filename="../src/realpass.cpp" line="1008"/>
         <source>Ignored files would be committed</source>
         <translation>Geïgnoreerde lêers sou gecommit word</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1166"/>
+        <location filename="../src/realpass.cpp" line="1198"/>
         <source>Could not remove the link %1.</source>
         <translation>Kon nie die skakel %1 verwyder nie.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1167"/>
+        <location filename="../src/realpass.cpp" line="1199"/>
         <source>Delete failed</source>
         <translation>Verwydering het misluk</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1217"/>
+        <location filename="../src/realpass.cpp" line="1249"/>
         <source>The link %1 was removed, but git could not record it: %2</source>
         <translation>Die skakel %1 is verwyder, maar git kon dit nie aanteken nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1219"/>
-        <location filename="../src/realpass.cpp" line="1402"/>
+        <location filename="../src/realpass.cpp" line="1251"/>
+        <location filename="../src/realpass.cpp" line="1458"/>
         <source>Delete incomplete</source>
         <translation>Skrapping onvolledig</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1361"/>
+        <location filename="../src/realpass.cpp" line="1417"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
         <translation>Die ontvangers is verander, maar sommige inskrywings kon nie vir hulle herenkripteer word nie: daardie inskrywings is nog na die vorige ontvangers geënkripteer, wat hulle steeds kan lees. Met Git is die verandering plaaslik gecommit en nie gepush nie: QtPass push hierdie stoor nie outomaties nie totdat &apos;n herenkripsie slaag, en &apos;n push met die hand stuur dit.</translation>
     </message>
@@ -4441,22 +4463,22 @@ Skuif hulle uit die lêergids, of laat Git hulle ook daar ignoreer, en probeer d
         <translation type="obsolete">Die ontvangers is verander, maar sommige inskrywings kon nie vir hulle herenkripteer word nie: dié is nog na die vorige ontvangers geënkripteer, wat hulle steeds kan lees. Met Git is die verandering plaaslik gecommit en nie nou gepush nie; die volgende push stuur dit.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1399"/>
+        <location filename="../src/realpass.cpp" line="1455"/>
         <source>The link %1 was removed and git no longer tracks it, but the commit failed: %2</source>
         <translation>Die skakel %1 is verwyder en git spoor dit nie meer op nie, maar die committe het misluk: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1616"/>
+        <location filename="../src/realpass.cpp" line="1672"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation>%1 bestaan reeds en pass sou dit vervang. Niks is verander nie; hernoem eers een van hulle.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1620"/>
+        <location filename="../src/realpass.cpp" line="1676"/>
         <source>Not moved</source>
         <translation>Nie geskuif nie</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1676"/>
+        <location filename="../src/realpass.cpp" line="1732"/>
         <source>Search needs the GPG executable to be configured.</source>
         <translation>Soektog vereis dat die uitvoerbare GPG-lêer opgestel is.</translation>
     </message>
@@ -4785,27 +4807,27 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <translation>Die ontvangerslys van hierdie lêergids het verander terwyl hierdie dialoog oop was, byvoorbeeld deur &apos;n bywerking vanaf Git. OK sou die ou lys teruggeskryf het. Maak hierdie dialoog toe en open dit weer om die nuwe lys te sien.</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="786"/>
+        <location filename="../src/usersdialog.cpp" line="789"/>
         <source>created</source>
         <translation>geskep</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="790"/>
+        <location filename="../src/usersdialog.cpp" line="793"/>
         <source>expires</source>
         <translation>verstryk</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="813"/>
+        <location filename="../src/usersdialog.cpp" line="816"/>
         <source>[INVALID] </source>
         <translation>[ONGELDIGE] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="809"/>
+        <location filename="../src/usersdialog.cpp" line="812"/>
         <source>[EXPIRED] </source>
         <translation>[VERVAL] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="817"/>
+        <location filename="../src/usersdialog.cpp" line="820"/>
         <source>[PARTIAL] </source>
         <translation>[GEDEELTELIK] </translation>
     </message>
@@ -4813,34 +4835,34 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
 <context>
     <name>Util</name>
     <message>
-        <location filename="../src/util.cpp" line="1664"/>
+        <location filename="../src/util.cpp" line="1813"/>
         <source>Cannot create a temporary file next to %1: %2</source>
         <translation>Kan nie &apos;n tydelike lêer langs %1 skep nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1676"/>
-        <location filename="../src/util.cpp" line="1768"/>
-        <location filename="../src/util.cpp" line="1798"/>
+        <location filename="../src/util.cpp" line="1825"/>
+        <location filename="../src/util.cpp" line="1917"/>
+        <location filename="../src/util.cpp" line="1947"/>
         <source>Cannot write %1: %2</source>
         <translation>Kan nie %1 skryf nie: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1701"/>
+        <location filename="../src/util.cpp" line="1850"/>
         <source>Failed to replace %1.</source>
         <translation>Kon nie %1 vervang nie.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1706"/>
+        <location filename="../src/util.cpp" line="1855"/>
         <source>%1 already exists.</source>
         <translation>%1 bestaan reeds.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1708"/>
+        <location filename="../src/util.cpp" line="1857"/>
         <source>Failed to write %1.</source>
         <translation>Kon nie %1 skryf nie.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1755"/>
+        <location filename="../src/util.cpp" line="1904"/>
         <source>%1 was swapped for another file while it was written.</source>
         <translation>%1 is vir &apos;n ander lêer omgeruil terwyl dit geskryf is.</translation>
     </message>
@@ -4849,12 +4871,12 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
         <translation type="obsolete">%1 is deur &apos;n skakel vervang terwyl dit geskryf is.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1781"/>
+        <location filename="../src/util.cpp" line="1930"/>
         <source>Cannot read %1.</source>
         <translation>Kan nie %1 lees nie.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1791"/>
+        <location filename="../src/util.cpp" line="1940"/>
         <source>Cannot read %1: %2</source>
         <translation>Kan nie %1 lees nie: %2</translation>
     </message>
