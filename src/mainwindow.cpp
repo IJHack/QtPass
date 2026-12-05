@@ -2101,6 +2101,23 @@ void MainWindow::openFolder() {
   QDesktopServices::openUrl(QUrl::fromLocalFile(path));
 }
 
+namespace {
+/**
+ * @brief Whether a path has a part below the store that starts with a dot:
+ *        the tree, like `pass ls`, hides such a name.
+ * @param store The store folder.
+ * @param path A path in the store; cleaned here.
+ * @return True when a folder or the name itself would be hidden.
+ */
+auto hasHiddenPart(const QString &store, const QString &path) -> bool {
+  const QStringList parts =
+      QDir(store).relativeFilePath(QDir::cleanPath(path)).split(u'/');
+  return std::any_of(parts.cbegin(), parts.cend(), [](const QString &part) {
+    return part != u'.' && part.startsWith(u'.');
+  });
+}
+} // namespace
+
 void MainWindow::addFolder() {
   const AppSettings s = QtPassSettings::load();
   bool ok;
@@ -2126,11 +2143,7 @@ void MainWindow::addFolder() {
     return;
   }
   // The tree, like `pass ls`, hides names that start with a dot.
-  const QStringList parts =
-      QDir(s.passStore).relativeFilePath(newdir).split(u'/');
-  if (std::any_of(parts.cbegin(), parts.cend(), [](const QString &part) {
-        return part != u'.' && part.startsWith(u'.');
-      })) {
+  if (hasHiddenPart(s.passStore, newdir)) {
     PlainMessageBox::warning(this, tr("Hidden folder"),
                              tr("A folder that starts with a dot would be "
                                 "hidden from the list: %1")
@@ -2162,6 +2175,15 @@ void MainWindow::renameFolder() {
   QString destDir = srcDir;
   destDir.replace(srcDir.lastIndexOf(srcDirName), srcDirName.length(), newName);
   if (!confirmPathInStore(destDir)) {
+    return;
+  }
+  // As "New folder" refuses it: renamed so, the folder and every entry in
+  // it would leave the tree, with no way to rename it back from here.
+  if (hasHiddenPart(QtPassSettings::getPassStore(), destDir)) {
+    PlainMessageBox::warning(this, tr("Hidden folder"),
+                             tr("A folder that starts with a dot would be "
+                                "hidden from the list: %1")
+                                 .arg(QDir::cleanPath(destDir)));
     return;
   }
   if (!PlainMessageBox::confirmPassRun(
@@ -2207,6 +2229,14 @@ void MainWindow::renamePassword() {
   }
   QString newFile = Util::joinPath(filePath, newName);
   if (!confirmPathInStore(newFile)) {
+    return;
+  }
+  // As the password dialog refuses it for a new entry, in its words.
+  if (hasHiddenPart(QtPassSettings::getPassStore(), newFile)) {
+    PlainMessageBox::warning(
+        this, tr("Rename file"),
+        PasswordDialog::tr("A name or folder that starts with a dot would "
+                           "be hidden from the list."));
     return;
   }
   if (!PlainMessageBox::confirmPassRun(

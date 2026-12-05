@@ -6668,6 +6668,20 @@ void tst_mainwindow::renameFolderMovesIt() {
   QVERIFY(!QFileInfo::exists(
       QDir::cleanPath(store.filePath(QStringLiteral("../ren-escape")))));
 
+  // A name that starts with a dot would take the folder and its entries
+  // out of the tree, as "New folder" refuses it (ANT-2026-6JZX4S27).
+  for (const QString &hidden :
+       {QStringLiteral(".ren-hidden"), QStringLiteral("sub/.ren-hidden")}) {
+    QVERIFY(selectPath(store.filePath(QStringLiteral("ren-src"))));
+    ModalDriver driver(typeIntoInputDialog(hidden));
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "renameFolder",
+                                      Qt::DirectConnection));
+    COMPARE_BOX_TITLES(driver.boxTitles,
+                       QStringList{QStringLiteral("Hidden folder")});
+    QVERIFY(QFileInfo(store.filePath(QStringLiteral("ren-src"))).isDir());
+    QVERIFY(!QFileInfo::exists(store.filePath(hidden)));
+  }
+
   QVERIFY(selectPath(store.filePath(QStringLiteral("ren-src"))));
   {
     ModalDriver driver(typeIntoInputDialog(QStringLiteral("ren-dst")));
@@ -6733,6 +6747,22 @@ void tst_mainwindow::renamePasswordMovesIt() {
                        QStringList{QStringLiteral("Invalid name")});
   }
   QVERIFY(QFileInfo::exists(store.filePath(QStringLiteral("ren-file.gpg"))));
+
+  // A name that starts with a dot would hide the entry from the tree, as
+  // the password dialog refuses it for a new one (ANT-2026-6JZX4S27).
+  {
+    QVERIFY(selectPath(store.filePath(QStringLiteral("ren-file.gpg"))));
+    ModalDriver hiddenName(typeIntoInputDialog(QStringLiteral(".ren-file")));
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "renamePassword",
+                                      Qt::DirectConnection));
+    COMPARE_BOX_TITLES(hiddenName.boxTitles,
+                       QStringList{QStringLiteral("Rename file")});
+    QVERIFY(hiddenName.boxTexts.join(QChar(u' '))
+                .contains(QStringLiteral("starts with a dot")));
+    QVERIFY(QFileInfo::exists(store.filePath(QStringLiteral("ren-file.gpg"))));
+    QVERIFY(
+        !QFileInfo::exists(store.filePath(QStringLiteral(".ren-file.gpg"))));
+  }
 
   QVERIFY(selectPath(store.filePath(QStringLiteral("ren-file.gpg"))));
   ModalDriver driver(typeIntoInputDialog(QStringLiteral("ren-file-2")));
