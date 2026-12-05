@@ -43,12 +43,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">107</td>
-            <td class="headerCovTableEntry">107</td>
+            <td class="headerCovTableEntry">108</td>
+            <td class="headerCovTableEntry">108</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 21:32:35</td>
+            <td class="headerValue">2026-12-05 22:29:50</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -193,116 +193,118 @@
 <span id="L110"><span class="lineNum">     110</span>                 :             :   return result;</span>
 <span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">           8 : }</span></span>
 <span id="L112"><span class="lineNum">     112</span>                 :             : </span>
-<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">           9 : auto TemplateIO::secretFieldsIn(const QString &amp;templateText) -&gt; QStringList {</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">          10 : auto TemplateIO::secretFieldsIn(const QString &amp;templateText) -&gt; QStringList {</span></span>
 <span id="L114"><span class="lineNum">     114</span>                 :             :   static const QRegularExpression marker(</span>
 <span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">           2 :       QStringLiteral(&quot;^#\\s*secret\\s*:(.*)$&quot;),</span></span>
-<span id="L116"><span class="lineNum">     116</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          11 :       QRegularExpression::CaseInsensitiveOption);</span></span>
+<span id="L116"><span class="lineNum">     116</span>   [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          12 :       QRegularExpression::CaseInsensitiveOption);</span></span>
 <span class="lineNum">        </span>             <span class="tlaGBC" title="Branch 4 was taken 2 times"> + </span>]
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">           9 :   QStringList names;</span></span>
-<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">           9 :   const QStringList lines = templateText.split(QLatin1Char('\n'));</span></span>
-<span id="L119"><span class="lineNum">     119</span>         [<span class="tlaGBC" title="Branch 0 was taken 38 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">          47 :   for (const QString &amp;line : lines) {</span></span>
-<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">          38 :     const QRegularExpressionMatch match = marker.match(line.trimmed());</span></span>
-<span id="L121"><span class="lineNum">     121</span>      [<span class="tlaGBC" title="Branch 0 was taken 38 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 27 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 11 times"> + </span>]:<span class="tlaGNC">          38 :     if (!match.hasMatch()) {</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">          10 :   QStringList names;</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">          10 :   const QStringList lines = templateText.split(QLatin1Char('\n'));</span></span>
+<span id="L119"><span class="lineNum">     119</span>         [<span class="tlaGBC" title="Branch 0 was taken 42 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span>]:<span class="tlaGNC">          52 :   for (const QString &amp;line : lines) {</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">          42 :     const QRegularExpressionMatch match = marker.match(line.trimmed());</span></span>
+<span id="L121"><span class="lineNum">     121</span>      [<span class="tlaGBC" title="Branch 0 was taken 42 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 29 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 13 times"> + </span>]:<span class="tlaGNC">          42 :     if (!match.hasMatch()) {</span></span>
 <span id="L122"><span class="lineNum">     122</span>                 :             :       continue;</span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :     }</span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">          11 :     const QStringList listed = match.captured(1).split(QLatin1Char(','));</span></span>
-<span id="L125"><span class="lineNum">     125</span>         [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 11 times"> + </span>]:<span class="tlaGNC">          26 :     for (const QString &amp;name : listed) {</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :             :       const QString trimmed = name.trimmed();</span>
-<span id="L127"><span class="lineNum">     127</span>         [<span class="tlaGBC" title="Branch 0 was taken 12 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">          15 :       if (!trimmed.isEmpty()) {</span></span>
-<span id="L128"><span class="lineNum">     128</span>                 :             :         names &lt;&lt; trimmed;</span>
-<span id="L129"><span class="lineNum">     129</span>                 :             :       }</span>
-<span id="L130"><span class="lineNum">     130</span>                 :             :     }</span>
-<span id="L131"><span class="lineNum">     131</span>                 :<span class="tlaGNC">          38 :   }</span></span>
-<span id="L132"><span class="lineNum">     132</span>                 :<span class="tlaGNC">           9 :   return names;</span></span>
-<span id="L133"><span class="lineNum">     133</span>                 :             : }</span>
-<span id="L134"><span class="lineNum">     134</span>                 :             : </span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">           6 : auto TemplateIO::readSecretFields(const QString &amp;storePath) -&gt; QStringList {</span></span>
-<span id="L136"><span class="lineNum">     136</span>                 :             :   const std::optional&lt;QString&gt; contents =</span>
-<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">          12 :       readTemplateFile(QDir(storePath).filePath(&quot;.templates&quot;));</span></span>
-<span id="L138"><span class="lineNum">     138</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span>]:<span class="tlaGNC">          12 :   return contents ? secretFieldsIn(*contents) : QStringList();</span></span>
-<span id="L139"><span class="lineNum">     139</span>                 :             : }</span>
-<span id="L140"><span class="lineNum">     140</span>                 :             : </span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">         161 : auto TemplateIO::fieldsIn(const QString &amp;templateText) -&gt; QStringList {</span></span>
-<span id="L142"><span class="lineNum">     142</span>                 :             :   // Every field becomes a row of widgets in the password dialog, built with</span>
-<span id="L143"><span class="lineNum">     143</span>                 :             :   // a focus chain that grows quadratically: a store's 64 KiB .templates of</span>
-<span id="L144"><span class="lineNum">     144</span>                 :             :   // one-letter lines froze Add password for half a minute. A template gets</span>
-<span id="L145"><span class="lineNum">     145</span>                 :             :   // as many fields as an entry may have.</span>
-<span id="L146"><span class="lineNum">     146</span>                 :<span class="tlaGNC">         161 :   QStringList fields;</span></span>
-<span id="L147"><span class="lineNum">     147</span>                 :             :   int named = 0;</span>
-<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">         161 :   const QStringList lines = templateText.split(QLatin1Char('\n'));</span></span>
-<span id="L149"><span class="lineNum">     149</span>         [<span class="tlaGBC" title="Branch 0 was taken 4190 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 159 times"> + </span>]:<span class="tlaGNC">        4349 :   for (const QString &amp;line : lines) {</span></span>
-<span id="L150"><span class="lineNum">     150</span>      [<span class="tlaGBC" title="Branch 0 was taken 4190 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 4182 times"> + </span>]:<span class="tlaGNC">        4190 :     if (line.trimmed().startsWith(QLatin1Char('#'))) {</span></span>
-<span id="L151"><span class="lineNum">     151</span>                 :<span class="tlaGNC">           8 :       continue;</span></span>
-<span id="L152"><span class="lineNum">     152</span>                 :             :     }</span>
-<span id="L153"><span class="lineNum">     153</span>                 :             :     // Counted as setTemplate() builds rows: for every line not empty, a</span>
-<span id="L154"><span class="lineNum">     154</span>                 :             :     // line of blanks too.</span>
-<span id="L155"><span class="lineNum">     155</span>         [<span class="tlaGBC" title="Branch 0 was taken 3090 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1092 times"> + </span>]:<span class="tlaGNC">        4182 :     if (!line.isEmpty()) {</span></span>
-<span id="L156"><span class="lineNum">     156</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3088 times"> + </span>]:<span class="tlaGNC">        3090 :       if (named == FileContent::kMaxNamedFields) {</span></span>
-<span id="L157"><span class="lineNum">     157</span>                 :<span class="tlaGNC">           4 :         qWarning() &lt;&lt; &quot;Template has more than&quot; &lt;&lt; FileContent::kMaxNamedFields</span></span>
-<span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaGNC">           2 :                    &lt;&lt; &quot;fields; ignoring the rest&quot;;</span></span>
-<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">           2 :         break;</span></span>
-<span id="L160"><span class="lineNum">     160</span>                 :             :       }</span>
-<span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaGNC">        3088 :       ++named;</span></span>
-<span id="L162"><span class="lineNum">     162</span>                 :             :     }</span>
-<span id="L163"><span class="lineNum">     163</span>                 :             :     fields.append(line);</span>
-<span id="L164"><span class="lineNum">     164</span>                 :             :   }</span>
-<span id="L165"><span class="lineNum">     165</span>                 :<span class="tlaGNC">         161 :   return fields;</span></span>
-<span id="L166"><span class="lineNum">     166</span>                 :             : }</span>
-<span id="L167"><span class="lineNum">     167</span>                 :             : </span>
-<span id="L168"><span class="lineNum">     168</span>                 :<span class="tlaGNC">           3 : auto TemplateIO::writeTemplates(const QString &amp;storePath,</span></span>
-<span id="L169"><span class="lineNum">     169</span>                 :             :                                 const QHash&lt;QString, QStringList&gt; &amp;templates)</span>
-<span id="L170"><span class="lineNum">     170</span>                 :             :     -&gt; bool {</span>
-<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">           6 :   QSaveFile saveFile(QDir(storePath).filePath(&quot;.templates&quot;));</span></span>
-<span id="L172"><span class="lineNum">     172</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (!saveFile.open(QIODevice::WriteOnly | QIODevice::Text)) {</span></span>
-<span id="L173"><span class="lineNum">     173</span>                 :             :     return false;</span>
-<span id="L174"><span class="lineNum">     174</span>                 :             :   }</span>
-<span id="L175"><span class="lineNum">     175</span>                 :<span class="tlaGNC">           3 :   QTextStream out(&amp;saveFile);</span></span>
-<span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">           3 :   out.setEncoding(QStringConverter::Utf8);</span></span>
-<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# QtPass templates configuration\n&quot;;</span></span>
-<span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# Format: INI-style with [template_name] sections,\n&quot;;</span></span>
-<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# followed by field names (one per line)\n\n&quot;;</span></span>
-<span id="L180"><span class="lineNum">     180</span>                 :             : </span>
-<span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">           3 :   QStringList sortedKeys = templates.keys();</span></span>
-<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">           6 :   std::sort(sortedKeys.begin(), sortedKeys.end());</span></span>
-<span id="L183"><span class="lineNum">     183</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           7 :   for (const QString &amp;key : std::as_const(sortedKeys)) {</span></span>
-<span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">           4 :     out &lt;&lt; &quot;[&quot; &lt;&lt; key &lt;&lt; &quot;]\n&quot;;</span></span>
-<span id="L185"><span class="lineNum">     185</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">          14 :     for (const QString &amp;field : templates.value(key)) {</span></span>
-<span id="L186"><span class="lineNum">     186</span>                 :<span class="tlaGNC">           6 :       out &lt;&lt; field &lt;&lt; &quot;\n&quot;;</span></span>
-<span id="L187"><span class="lineNum">     187</span>                 :             :     }</span>
-<span id="L188"><span class="lineNum">     188</span>                 :<span class="tlaGNC">           4 :     out &lt;&lt; &quot;\n&quot;;</span></span>
-<span id="L189"><span class="lineNum">     189</span>                 :             :   }</span>
-<span id="L190"><span class="lineNum">     190</span>                 :<span class="tlaGNC">           3 :   out.flush();</span></span>
-<span id="L191"><span class="lineNum">     191</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (out.status() != QTextStream::Ok) {</span></span>
-<span id="L192"><span class="lineNum">     192</span>                 :             :     return false;</span>
-<span id="L193"><span class="lineNum">     193</span>                 :             :   }</span>
-<span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">           3 :   return saveFile.commit();</span></span>
-<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">           3 : }</span></span>
-<span id="L196"><span class="lineNum">     196</span>                 :             : </span>
-<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">           9 : auto TemplateIO::getFolderTemplate(const QString &amp;folderPath,</span></span>
-<span id="L198"><span class="lineNum">     198</span>                 :             :                                    const QString &amp;storePath) -&gt; QString {</span>
-<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">          18 :   const QString store = QDir::cleanPath(QDir(storePath).absolutePath());</span></span>
-<span id="L200"><span class="lineNum">     200</span>                 :             :   // Only the store root and its descendants are probed for</span>
-<span id="L201"><span class="lineNum">     201</span>                 :             :   // .default_template; a path outside the store opens nothing.</span>
-<span id="L202"><span class="lineNum">     202</span>                 :<span class="tlaGNC">          15 :   const auto inStore = [&amp;store](const QString &amp;path) {</span></span>
-<span id="L203"><span class="lineNum">     203</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          25 :     return path == store ||</span></span>
-<span id="L204"><span class="lineNum">     204</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          20 :            (path.startsWith(store) &amp;&amp; path.length() &gt; store.length() &amp;&amp;</span></span>
-<span id="L205"><span class="lineNum">     205</span>                 :<span class="tlaGNC">          15 :             path.at(store.length()) == QChar('/'));</span></span>
-<span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaGNC">           9 :   };</span></span>
-<span id="L207"><span class="lineNum">     207</span>                 :<span class="tlaGNC">           9 :   QDir dir(folderPath);</span></span>
-<span id="L208"><span class="lineNum">     208</span>   [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 15 times"> + </span> :<span class="tlaGNC">          30 :   while (inStore(QDir::cleanPath(dir.absolutePath()))) {</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">          13 :     const QStringList listed = match.captured(1).split(QLatin1Char(','));</span></span>
+<span id="L125"><span class="lineNum">     125</span>         [<span class="tlaGBC" title="Branch 0 was taken 18 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          31 :     for (const QString &amp;name : listed) {</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :       // Up to its first colon, as an entry line is read: &quot;Card: PIN: 4821&quot;</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             :       // is the field &quot;Card&quot;, so &quot;# secret: Card: PIN&quot; marks &quot;Card&quot;.</span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          36 :       const QString trimmed = name.section(QLatin1Char(':'), 0, 0).trimmed();</span></span>
+<span id="L129"><span class="lineNum">     129</span>         [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          18 :       if (!trimmed.isEmpty()) {</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :             :         names &lt;&lt; trimmed;</span>
+<span id="L131"><span class="lineNum">     131</span>                 :             :       }</span>
+<span id="L132"><span class="lineNum">     132</span>                 :             :     }</span>
+<span id="L133"><span class="lineNum">     133</span>                 :<span class="tlaGNC">          42 :   }</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">          10 :   return names;</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :             : }</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             : </span>
+<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">           6 : auto TemplateIO::readSecretFields(const QString &amp;storePath) -&gt; QStringList {</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :   const std::optional&lt;QString&gt; contents =</span>
+<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">          12 :       readTemplateFile(QDir(storePath).filePath(&quot;.templates&quot;));</span></span>
+<span id="L140"><span class="lineNum">     140</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span>]:<span class="tlaGNC">          12 :   return contents ? secretFieldsIn(*contents) : QStringList();</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :             : }</span>
+<span id="L142"><span class="lineNum">     142</span>                 :             : </span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">         161 : auto TemplateIO::fieldsIn(const QString &amp;templateText) -&gt; QStringList {</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :             :   // Every field becomes a row of widgets in the password dialog, built with</span>
+<span id="L145"><span class="lineNum">     145</span>                 :             :   // a focus chain that grows quadratically: a store's 64 KiB .templates of</span>
+<span id="L146"><span class="lineNum">     146</span>                 :             :   // one-letter lines froze Add password for half a minute. A template gets</span>
+<span id="L147"><span class="lineNum">     147</span>                 :             :   // as many fields as an entry may have.</span>
+<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">         161 :   QStringList fields;</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :   int named = 0;</span>
+<span id="L150"><span class="lineNum">     150</span>                 :<span class="tlaGNC">         161 :   const QStringList lines = templateText.split(QLatin1Char('\n'));</span></span>
+<span id="L151"><span class="lineNum">     151</span>         [<span class="tlaGBC" title="Branch 0 was taken 4190 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 159 times"> + </span>]:<span class="tlaGNC">        4349 :   for (const QString &amp;line : lines) {</span></span>
+<span id="L152"><span class="lineNum">     152</span>      [<span class="tlaGBC" title="Branch 0 was taken 4190 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 4182 times"> + </span>]:<span class="tlaGNC">        4190 :     if (line.trimmed().startsWith(QLatin1Char('#'))) {</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaGNC">           8 :       continue;</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :             :     }</span>
+<span id="L155"><span class="lineNum">     155</span>                 :             :     // Counted as setTemplate() builds rows: for every line not empty, a</span>
+<span id="L156"><span class="lineNum">     156</span>                 :             :     // line of blanks too.</span>
+<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaGBC" title="Branch 0 was taken 3090 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1092 times"> + </span>]:<span class="tlaGNC">        4182 :     if (!line.isEmpty()) {</span></span>
+<span id="L158"><span class="lineNum">     158</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3088 times"> + </span>]:<span class="tlaGNC">        3090 :       if (named == FileContent::kMaxNamedFields) {</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">           4 :         qWarning() &lt;&lt; &quot;Template has more than&quot; &lt;&lt; FileContent::kMaxNamedFields</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :<span class="tlaGNC">           2 :                    &lt;&lt; &quot;fields; ignoring the rest&quot;;</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaGNC">           2 :         break;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :             :       }</span>
+<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">        3088 :       ++named;</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :             :     }</span>
+<span id="L165"><span class="lineNum">     165</span>                 :             :     fields.append(line);</span>
+<span id="L166"><span class="lineNum">     166</span>                 :             :   }</span>
+<span id="L167"><span class="lineNum">     167</span>                 :<span class="tlaGNC">         161 :   return fields;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :             : }</span>
+<span id="L169"><span class="lineNum">     169</span>                 :             : </span>
+<span id="L170"><span class="lineNum">     170</span>                 :<span class="tlaGNC">           3 : auto TemplateIO::writeTemplates(const QString &amp;storePath,</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :             :                                 const QHash&lt;QString, QStringList&gt; &amp;templates)</span>
+<span id="L172"><span class="lineNum">     172</span>                 :             :     -&gt; bool {</span>
+<span id="L173"><span class="lineNum">     173</span>                 :<span class="tlaGNC">           6 :   QSaveFile saveFile(QDir(storePath).filePath(&quot;.templates&quot;));</span></span>
+<span id="L174"><span class="lineNum">     174</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (!saveFile.open(QIODevice::WriteOnly | QIODevice::Text)) {</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :             :     return false;</span>
+<span id="L176"><span class="lineNum">     176</span>                 :             :   }</span>
+<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">           3 :   QTextStream out(&amp;saveFile);</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">           3 :   out.setEncoding(QStringConverter::Utf8);</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# QtPass templates configuration\n&quot;;</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# Format: INI-style with [template_name] sections,\n&quot;;</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">           3 :   out &lt;&lt; &quot;# followed by field names (one per line)\n\n&quot;;</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :             : </span>
+<span id="L183"><span class="lineNum">     183</span>                 :<span class="tlaGNC">           3 :   QStringList sortedKeys = templates.keys();</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">           6 :   std::sort(sortedKeys.begin(), sortedKeys.end());</span></span>
+<span id="L185"><span class="lineNum">     185</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           7 :   for (const QString &amp;key : std::as_const(sortedKeys)) {</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :<span class="tlaGNC">           4 :     out &lt;&lt; &quot;[&quot; &lt;&lt; key &lt;&lt; &quot;]\n&quot;;</span></span>
+<span id="L187"><span class="lineNum">     187</span>      [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 4 times"> + </span>]:<span class="tlaGNC">          14 :     for (const QString &amp;field : templates.value(key)) {</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :<span class="tlaGNC">           6 :       out &lt;&lt; field &lt;&lt; &quot;\n&quot;;</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :             :     }</span>
+<span id="L190"><span class="lineNum">     190</span>                 :<span class="tlaGNC">           4 :     out &lt;&lt; &quot;\n&quot;;</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :             :   }</span>
+<span id="L192"><span class="lineNum">     192</span>                 :<span class="tlaGNC">           3 :   out.flush();</span></span>
+<span id="L193"><span class="lineNum">     193</span>      [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 3 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">           3 :   if (out.status() != QTextStream::Ok) {</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :             :     return false;</span>
+<span id="L195"><span class="lineNum">     195</span>                 :             :   }</span>
+<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">           3 :   return saveFile.commit();</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">           3 : }</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :             : </span>
+<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">           9 : auto TemplateIO::getFolderTemplate(const QString &amp;folderPath,</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :             :                                    const QString &amp;storePath) -&gt; QString {</span>
+<span id="L201"><span class="lineNum">     201</span>                 :<span class="tlaGNC">          18 :   const QString store = QDir::cleanPath(QDir(storePath).absolutePath());</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :   // Only the store root and its descendants are probed for</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :   // .default_template; a path outside the store opens nothing.</span>
+<span id="L204"><span class="lineNum">     204</span>                 :<span class="tlaGNC">          15 :   const auto inStore = [&amp;store](const QString &amp;path) {</span></span>
+<span id="L205"><span class="lineNum">     205</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          25 :     return path == store ||</span></span>
+<span id="L206"><span class="lineNum">     206</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          20 :            (path.startsWith(store) &amp;&amp; path.length() &gt; store.length() &amp;&amp;</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :<span class="tlaGNC">          15 :             path.at(store.length()) == QChar('/'));</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">           9 :   };</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :<span class="tlaGNC">           9 :   QDir dir(folderPath);</span></span>
+<span id="L210"><span class="lineNum">     210</span>   [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 15 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 15 times"> + </span> :<span class="tlaGNC">          30 :   while (inStore(QDir::cleanPath(dir.absolutePath()))) {</span></span>
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
-<span id="L209"><span class="lineNum">     209</span>                 :<span class="tlaGNC">          15 :     const QString name = defaultTemplateIn(dir);</span></span>
-<span id="L210"><span class="lineNum">     210</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          15 :     if (!name.isEmpty()) {</span></span>
-<span id="L211"><span class="lineNum">     211</span>                 :             :       return name;</span>
-<span id="L212"><span class="lineNum">     212</span>                 :             :     }</span>
-<span id="L213"><span class="lineNum">     213</span>   [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 5 times"> + </span> :<span class="tlaGNC">          22 :     if (QDir::cleanPath(dir.absolutePath()) == store || !dir.cdUp()) {</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :<span class="tlaGNC">          15 :     const QString name = defaultTemplateIn(dir);</span></span>
+<span id="L212"><span class="lineNum">     212</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          15 :     if (!name.isEmpty()) {</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :             :       return name;</span>
+<span id="L214"><span class="lineNum">     214</span>                 :             :     }</span>
+<span id="L215"><span class="lineNum">     215</span>   [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 11 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 5 times"> + </span> :<span class="tlaGNC">          22 :     if (QDir::cleanPath(dir.absolutePath()) == store || !dir.cdUp()) {</span></span>
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 6 times"> + </span><span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;11&quot; was taken 5 times"> + </span> 
 <span class="lineNum">        </span>    <span class="tlaUNC" title="Branch &quot;12&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;13&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;14&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;15&quot; was not taken"> - </span>]
-<span id="L214"><span class="lineNum">     214</span>                 :             :       break;</span>
-<span id="L215"><span class="lineNum">     215</span>                 :             :     }</span>
-<span id="L216"><span class="lineNum">     216</span>                 :             :   }</span>
-<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaGNC">           5 :   return {};</span></span>
-<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">           9 : }</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :       break;</span>
+<span id="L217"><span class="lineNum">     217</span>                 :             :     }</span>
+<span id="L218"><span class="lineNum">     218</span>                 :             :   }</span>
+<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">           5 :   return {};</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">           9 : }</span></span>
         </pre>
               </td>
             </tr>
