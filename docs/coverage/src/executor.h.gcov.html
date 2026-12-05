@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 19:00:33</td>
+            <td class="headerValue">2026-12-05 20:02:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -272,7 +272,7 @@
 <span id="L190"><span class="lineNum">     190</span>                 :             :    * run by its status records (RealPass counting END_ENCRYPTION against the</span>
 <span id="L191"><span class="lineNum">     191</span>                 :             :    * entries pass re-encrypted) reads statusCounts(), not the capped text.</span>
 <span id="L192"><span class="lineNum">     192</span>                 :             :    */</span>
-<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         578 :   class CappedOutput {</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         579 :   class CappedOutput {</span></span>
 <span id="L194"><span class="lineNum">     194</span>                 :             :   public:</span>
 <span id="L195"><span class="lineNum">     195</span>                 :             :     /**</span>
 <span id="L196"><span class="lineNum">     196</span>                 :             :      * @brief Add what the process wrote next.</span>
@@ -702,7 +702,7 @@
 <span id="L617"><span class="lineNum">     617</span>                 :             :    * @brief Whether no command is running and nothing is queued.</span>
 <span id="L618"><span class="lineNum">     618</span>                 :             :    * @return true when the executor has nothing in flight.</span>
 <span id="L619"><span class="lineNum">     619</span>                 :             :    */</span>
-<span id="L620"><span class="lineNum">     620</span>   [<span class="tlaGBC" title="Branch 0 was taken 376 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 236 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 372 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 4 times"> + </span>]:<span class="tlaGNC">        1200 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
+<span id="L620"><span class="lineNum">     620</span>   [<span class="tlaGBC" title="Branch 0 was taken 376 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 235 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 372 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 4 times"> + </span>]:<span class="tlaGNC">        1199 :   auto isIdle() const -&gt; bool { return !running &amp;&amp; m_execQueue.isEmpty(); }</span></span>
 <span class="lineNum">        </span>   [<span class="tlaGBC" title="Branch 0 was taken 319 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 319 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> 
 <span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 197 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 50 times"> + </span><span class="tlaGBC" title="Branch 6 was taken 197 times"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span>]
 <span class="lineNum">        </span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> 

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 19:00:33</td>
+            <td class="headerValue">2026-12-05 20:02:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
@@ -511,14 +511,14 @@
 <span id="L426"><span class="lineNum">     426</span>                 :<span class="tlaGNC">          84 :   m_firstShowCompleted = true;</span></span>
 <span id="L427"><span class="lineNum">     427</span>                 :             : }</span>
 <span id="L428"><span class="lineNum">     428</span>                 :             : </span>
-<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">        9726 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9715 times"> + </span>]:<span class="tlaGNC">        9726 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L429"><span class="lineNum">     429</span>                 :<span class="tlaGNC">        9719 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9708 times"> + </span>]:<span class="tlaGNC">        9719 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L431"><span class="lineNum">     431</span>                 :<span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L432"><span class="lineNum">     432</span>                 :             :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L433"><span class="lineNum">     433</span>                 :             :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L434"><span class="lineNum">     434</span>                 :<span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L435"><span class="lineNum">     435</span>                 :             :   }</span>
-<span id="L436"><span class="lineNum">     436</span>                 :<span class="tlaGNC">        9726 :   return QMainWindow::event(event);</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 :<span class="tlaGNC">        9719 :   return QMainWindow::event(event);</span></span>
 <span id="L437"><span class="lineNum">     437</span>                 :             : }</span>
 <span id="L438"><span class="lineNum">     438</span>                 :             : </span>
 <span id="L439"><span class="lineNum">     439</span>                 :<span class="tlaGNC">         279 : void MainWindow::changeEvent(QEvent *event) {</span></span>
@@ -1966,8 +1966,8 @@
 <span id="L1859"><span class="lineNum">    1859</span>                 :             :   }</span>
 <span id="L1860"><span class="lineNum">    1860</span>                 :<span class="tlaGNC">           4 : }</span></span>
 <span id="L1861"><span class="lineNum">    1861</span>                 :             : </span>
-<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">        8908 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
-<span id="L1863"><span class="lineNum">    1863</span>   [<span class="tlaGBC" title="Branch 0 was taken 3608 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5300 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1499 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2109 times"> + </span> :<span class="tlaGNC">        8908 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
+<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">        8902 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
+<span id="L1863"><span class="lineNum">    1863</span>   [<span class="tlaGBC" title="Branch 0 was taken 3602 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5300 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1499 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2103 times"> + </span> :<span class="tlaGNC">        8902 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 36 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 6763 times"> + </span>]
 <span id="L1864"><span class="lineNum">    1864</span>                 :             :       event-&gt;type() == QEvent::PaletteChange) {</span>
 <span id="L1865"><span class="lineNum">    1865</span>                 :             :     // Breeze gives these bars a &quot;header&quot; palette and, after a runtime</span>
@@ -1976,7 +1976,7 @@
 <span id="L1868"><span class="lineNum">    1868</span>                 :             :     // re-enter the style while it is still applying its palette.</span>
 <span id="L1869"><span class="lineNum">    1869</span>                 :<span class="tlaGNC">          36 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L1870"><span class="lineNum">    1870</span>                 :             :   }</span>
-<span id="L1871"><span class="lineNum">    1871</span>   [<span class="tlaGBC" title="Branch 0 was taken 2109 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6799 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2103 times"> + </span>]:<span class="tlaGNC">        8908 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
+<span id="L1871"><span class="lineNum">    1871</span>   [<span class="tlaGBC" title="Branch 0 was taken 2103 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6799 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2097 times"> + </span>]:<span class="tlaGNC">        8902 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
 <span id="L1872"><span class="lineNum">    1872</span>                 :<span class="tlaGNC">           6 :     auto *key = dynamic_cast&lt;QKeyEvent *&gt;(event);</span></span>
 <span id="L1873"><span class="lineNum">    1873</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :     if (key != nullptr &amp;&amp; key-&gt;key() == Qt::Key_Down) {</span></span>
 <span id="L1874"><span class="lineNum">    1874</span>                 :             :       // Into whichever list is in sight: the tree, or content search results.</span>
@@ -2002,7 +2002,7 @@
 <span id="L1894"><span class="lineNum">    1894</span>                 :<span class="tlaGNC">           3 :       return true;</span></span>
 <span id="L1895"><span class="lineNum">    1895</span>                 :             :     }</span>
 <span id="L1896"><span class="lineNum">    1896</span>                 :             :   }</span>
-<span id="L1897"><span class="lineNum">    1897</span>                 :<span class="tlaGNC">        8905 :   return QObject::eventFilter(obj, event);</span></span>
+<span id="L1897"><span class="lineNum">    1897</span>                 :<span class="tlaGNC">        8899 :   return QObject::eventFilter(obj, event);</span></span>
 <span id="L1898"><span class="lineNum">    1898</span>                 :             : }</span>
 <span id="L1899"><span class="lineNum">    1899</span>                 :             : </span>
 <span id="L1900"><span class="lineNum">    1900</span>                 :             : // Only once the application palette changed (see m_themeSwitched): a bar</span>
@@ -2021,13 +2021,13 @@
 <span id="L1913"><span class="lineNum">    1913</span>                 :<span class="tlaGNC">          27 :                                .lightness();</span></span>
 <span id="L1914"><span class="lineNum">    1914</span>                 :<span class="tlaGNC">         108 :   for (QWidget *bar : {static_cast&lt;QWidget *&gt;(ui-&gt;toolBar),</span></span>
 <span id="L1915"><span class="lineNum">    1915</span>         [<span class="tlaGBC" title="Branch 0 was taken 54 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 27 times"> + </span>]:<span class="tlaGNC">          81 :                        static_cast&lt;QWidget *&gt;(menuBar())}) {</span></span>
-<span id="L1916"><span class="lineNum">    1916</span>         [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">          54 :     if (!bar-&gt;testAttribute(Qt::WA_SetPalette)) {</span></span>
-<span id="L1917"><span class="lineNum">    1917</span>                 :<span class="tlaGNC">          45 :       continue;</span></span>
+<span id="L1916"><span class="lineNum">    1916</span>         [<span class="tlaGBC" title="Branch 0 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">          54 :     if (!bar-&gt;testAttribute(Qt::WA_SetPalette)) {</span></span>
+<span id="L1917"><span class="lineNum">    1917</span>                 :<span class="tlaGNC">          48 :       continue;</span></span>
 <span id="L1918"><span class="lineNum">    1918</span>                 :             :     }</span>
 <span id="L1919"><span class="lineNum">    1919</span>                 :             :     const int barLightness =</span>
-<span id="L1920"><span class="lineNum">    1920</span>                 :<span class="tlaGNC">          18 :         bar-&gt;palette().color(QPalette::Active, QPalette::Window).lightness();</span></span>
-<span id="L1921"><span class="lineNum">    1921</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           9 :     if (qAbs(barLightness - appLightness) &lt;= kStaleToolsAreaLightness) {</span></span>
-<span id="L1922"><span class="lineNum">    1922</span>                 :<span class="tlaGNC">           5 :       continue;</span></span>
+<span id="L1920"><span class="lineNum">    1920</span>                 :<span class="tlaGNC">          12 :         bar-&gt;palette().color(QPalette::Active, QPalette::Window).lightness();</span></span>
+<span id="L1921"><span class="lineNum">    1921</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           6 :     if (qAbs(barLightness - appLightness) &lt;= kStaleToolsAreaLightness) {</span></span>
+<span id="L1922"><span class="lineNum">    1922</span>                 :<span class="tlaGNC">           2 :       continue;</span></span>
 <span id="L1923"><span class="lineNum">    1923</span>                 :             :     }</span>
 <span id="L1924"><span class="lineNum">    1924</span>                 :<span class="tlaGNC">           4 :     bar-&gt;setPalette(QPalette());</span></span>
 <span id="L1925"><span class="lineNum">    1925</span>                 :             :     // Both bars are transparent and the style paints the tools area from the</span>

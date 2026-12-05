@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"group__support.html":[1,7],
 "group__ui.html":[1,5],
 "hierarchy.html":[3,2],
 "imitatepass_8cpp.html":[4,0,1,29],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "struct_app_settings.html#a95d05280efb398eb31e2440b1fcd1444":[1,4,1,41],
 "struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8":[1,4,1,31],
 "struct_app_settings.html#aa43f917a7f85275ec1cb6c579e9963e7":[1,4,1,2],
-"struct_app_settings.html#aa601ce5267fa1142a0a5691d5c722c35":[1,4,1,10],
-"struct_app_settings.html#aabdfa02b57b39c9724e7e5a7beee165f":[1,4,1,17]
+"struct_app_settings.html#aa601ce5267fa1142a0a5691d5c722c35":[1,4,1,10]
 };
