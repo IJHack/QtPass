@@ -192,6 +192,9 @@ private Q_SLOTS:
   void isLaunchableWebUrlRejects();
   void linkifyUrlsLinksLaunchableWebUrls();
   void linkifyUrlsLeavesNonWebUrlsAsText();
+  void linkifyUrlsLeavesNonAsciiUrlsAsText();
+  void displayableShowsWhatTurnsTheTextAround();
+  void plainUserIdDropsLineSeparators();
   void boundSpaceRunsCutsOnlyLongRuns();
   void utilRegexNewLines();
   void reencryptPathNormalization();
@@ -1744,6 +1747,74 @@ void tst_util::isLaunchableWebUrlRejects() {
   QVERIFY2(
       !Util::isLaunchableWebUrl(QString("https://e.com") + QChar(0) + ".com"),
       "NUL");
+}
+
+/**
+ * @brief A URL with anything but plain ASCII in it stays text: the link
+ *        text is the URL as stored, and a right-to-left letter, a bidi
+ *        control or a look-alike host makes it read as another address
+ *        than the one it opens (scan findings ANT-2026-T20GJXZU and
+ *        ANT-2026-OVE9IV9D).
+ */
+void tst_util::linkifyUrlsLeavesNonAsciiUrlsAsText() {
+  const QStringList urls = {
+      QStringLiteral("https://example.com/") + QChar(0x202E) +
+          QStringLiteral("gro.live"),
+      QStringLiteral("https://ex") + QChar(0x0430) + QStringLiteral("mple.com"),
+      QStringLiteral("https://example.com/") + QChar(0x05D0),
+  };
+  for (const QString &url : urls) {
+    bool linked = true;
+    const QString html = Util::linkifyUrls(url, &linked);
+    QVERIFY2(!linked, qPrintable(url));
+    QVERIFY2(!html.contains(QStringLiteral("<a ")), qPrintable(html));
+  }
+  bool linked = false;
+  QVERIFY(
+      Util::linkifyUrls(QStringLiteral("https://example.com/a?b=c"), &linked)
+          .contains(QStringLiteral("<a href=")));
+  QVERIFY(linked);
+}
+
+/**
+ * @brief displayable() shows as U+FFFD what would hide or reorder the text
+ *        around it, and keeps what a name may hold (scan finding
+ *        ANT-2026-L5TYQ24U: a U+2028 in a key's user ID drew a fake second
+ *        line in the Users dialog).
+ */
+void tst_util::displayableShowsWhatTurnsTheTextAround() {
+  const QChar fffd(QChar::ReplacementCharacter);
+  for (const char16_t u :
+       {char16_t(0x01), char16_t(0x1b), char16_t(0x7f), char16_t(0x85),
+        char16_t(0x9c), char16_t(0x2028), char16_t(0x2029), char16_t(0x202a),
+        char16_t(0x202e), char16_t(0x2066), char16_t(0x2069)}) {
+    const QString in = QStringLiteral("a") + QChar(u) + QStringLiteral("b");
+    QCOMPARE(Util::displayable(in),
+             QStringLiteral("a") + fffd + QStringLiteral("b"));
+  }
+  // Tab, the direction marks and letters of any script stay.
+  const QString kept = QStringLiteral("a\tb") + QChar(0x200E) + QChar(0x200F) +
+                       QChar(0x05D0) + QChar(0x00E9);
+  QCOMPARE(Util::displayable(kept), kept);
+  QCOMPARE(Util::displayable(QStringLiteral("one\ntwo")),
+           QStringLiteral("one\ntwo"));
+  QCOMPARE(Util::displayable(QStringLiteral("one\r\ntwo")),
+           QStringLiteral("one\r\ntwo"));
+  // One line: a line feed is shown, not obeyed.
+  QCOMPARE(Util::displayable(QStringLiteral("one\ntwo"), false),
+           QStringLiteral("one") + fffd + QStringLiteral("two"));
+}
+
+/**
+ * @brief plainUserId() drops U+2028 and U+2029 as it drops control
+ *        characters: Unicode files them under separators, and a message
+ *        box breaks the line on them.
+ */
+void tst_util::plainUserIdDropsLineSeparators() {
+  const QString uid = QStringLiteral("Alice") + QChar(0x2028) +
+                      QStringLiteral("0123ABCD") + QChar(0x2029) +
+                      QStringLiteral("x");
+  QCOMPARE(Pass::plainUserId(uid), QStringLiteral("Alice0123ABCDx"));
 }
 
 void tst_util::linkifyUrlsLinksLaunchableWebUrls() {

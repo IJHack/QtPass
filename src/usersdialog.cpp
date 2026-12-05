@@ -6,6 +6,7 @@
 #include "passrunquestion.h"
 #include "qtpasssettings.h"
 #include "ui_usersdialog.h"
+#include "util.h"
 #include <QApplication>
 #include <QCloseEvent>
 #include <QDateTime>
@@ -379,7 +380,10 @@ auto UsersDialog::isUserExpired(const UserInfo &user) const -> bool {
  * @return Formatted user text
  */
 QString UsersDialog::buildUserText(const UserInfo &user) const {
-  QString text = user.name + "\n" + user.key_id;
+  // A name comes from the key, which anyone can make: a line or paragraph
+  // separator in it drew a second line that read as the key's own.
+  QString text = Util::displayable(user.name, false) + "\n" +
+                 Util::displayable(user.key_id, false);
   if (user.created.toSecsSinceEpoch() > 0) {
     text += " " + tr("created") + " " +
             QLocale::system().toString(user.created, QLocale::ShortFormat);
