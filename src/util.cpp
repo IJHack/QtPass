@@ -354,18 +354,6 @@ auto Util::isLaunchableWebUrl(const QString &value) -> bool {
   return true;
 }
 
-/**
- * @brief Escape text as HTML and link only launchable http(s) URLs.
- *
- * See util.h for the contract. Detection uses protocolRegex() so that the
- * URL text is delimited the same way everywhere; the decision whether a
- * match becomes an anchor is isLaunchableWebUrl(), the same predicate that
- * gates the "open in browser" button.
- *
- * @param text Plain text, not yet HTML-escaped.
- * @param linked Set to true when at least one anchor was emitted.
- * @return HTML string safe to hand to QTextBrowser::setHtml().
- */
 namespace {
 /**
  * @brief Whether a character would hide or reorder the text around it.
@@ -397,6 +385,18 @@ auto Util::displayable(const QString &text, bool lineBreaks) -> QString {
   return shown;
 }
 
+/**
+ * @brief Escape text as HTML and link only launchable http(s) URLs.
+ *
+ * See util.h for the contract. Detection uses protocolRegex() so that the
+ * URL text is delimited the same way everywhere; the decision whether a
+ * match becomes an anchor is isLaunchableWebUrl(), the same predicate that
+ * gates the "open in browser" button.
+ *
+ * @param text Plain text, not yet HTML-escaped.
+ * @param linked Set to true when at least one anchor was emitted.
+ * @return HTML string safe to hand to QTextBrowser::setHtml().
+ */
 auto Util::linkifyUrls(const QString &text, bool *linked) -> QString {
   if (linked != nullptr) {
     *linked = false;

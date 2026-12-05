@@ -247,8 +247,13 @@ void PasswordDisplayPanel::addField(int position, const QString &field,
       // Both branches keep white space, which can hang Qt's layout on a run
       // of 65536 spaces; the copy button still gets the value itself.
       const QString shown = Util::boundSpaceRuns(displayValue);
+      // The password is never a link, also when shown: a click on a
+      // URL-shaped one handed it to the browser, its history and the
+      // command line of the URL handler.
+      const bool secret = trimmedField == QObject::tr("Password");
       bool linked = false;
-      const QString linkedText = Util::linkifyUrls(shown, &linked);
+      const QString linkedText =
+          secret ? QString() : Util::linkifyUrls(shown, &linked);
       if (!linked) {
         // Nothing to link, so show the value as-is. Escaping it and calling
         // setText() only rendered as rich text when the value happened to

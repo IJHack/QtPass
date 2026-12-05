@@ -4,6 +4,13 @@
 
 ### Security
 
+- A shown password is never a link. With "Hide password" off, or with the
+  entry shown as it is, a password that looks like a web address (a reset
+  link, a URL with a token) was a link in the main window, and a click
+  handed it to the browser, its history and the command line of the URL
+  handler. The password row and the as-is view now show plain text; a web
+  address in a field or in the notes is still a link (scan finding
+  ANT-2026-BSMYXPM7).
 - A key's user ID is shown as one line of plain text. A line or paragraph
   separator (U+2028, U+2029) in the user ID of a key drew a second line in
   the Users dialog that read as the key's own details, and passed through
