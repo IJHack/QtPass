@@ -195,6 +195,7 @@ private Q_SLOTS:
   void linkifyUrlsLeavesNonAsciiUrlsAsText();
   void displayableShowsWhatTurnsTheTextAround();
   void plainUserIdDropsLineSeparators();
+  void listKeysKeepsAWholeListingOnExitTwo();
   void boundSpaceRunsCutsOnlyLongRuns();
   void utilRegexNewLines();
   void reencryptPathNormalization();
@@ -1815,6 +1816,56 @@ void tst_util::plainUserIdDropsLineSeparators() {
                       QStringLiteral("0123ABCD") + QChar(0x2029) +
                       QStringLiteral("x");
   QCOMPARE(Pass::plainUserId(uid), QStringLiteral("Alice0123ABCDx"));
+}
+
+/**
+ * @brief Scan ANT-2026-S38OMDEL: gpg exits 2 after a complete listing when
+ *        it could not handle one key. listKeys() dropped the whole listing,
+ *        so the Users dialog and first-run setup had no keys. The listing
+ *        of the whole keyring is kept on exit 2; a search is not.
+ */
+void tst_util::listKeysKeepsAWholeListingOnExitTwo() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in gpg is a POSIX shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const auto standIn = [&tmp](const QString &name, int rc) {
+    const QString path = tmp.filePath(name);
+    QFile f(path);
+    if (!f.open(QIODevice::WriteOnly)) {
+      return QString();
+    }
+    f.write("#!/bin/sh\n"
+            "echo 'pub:u:2048:1:0123456789ABCDEF:1::::::scESC:'\n"
+            "echo 'uid:u::::1::0::Alice <alice@example.com>:'\n"
+            "exit " +
+            QByteArray::number(rc) + "\n");
+    f.close();
+    QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner |
+                                    QFile::ExeOwner);
+    return path;
+  };
+  TestPass pass;
+  AppSettings s;
+  s.gpgExecutable = standIn(QStringLiteral("gpg-0"), 0);
+  pass.init(s);
+  QCOMPARE(pass.listKeys(QStringLiteral("alice")).size(), 1);
+
+  s.gpgExecutable = standIn(QStringLiteral("gpg-2"), 2);
+  pass.init(s);
+  QVERIFY2(pass.listKeys(QStringLiteral("alice")).isEmpty(),
+           "a search gpg ended with an error gives nothing");
+  for (const bool secret : {false, true}) {
+    const QList<UserInfo> all = pass.listKeys(QString(), secret);
+    QCOMPARE(all.size(), 1);
+    QCOMPARE(all.first().key_id, QStringLiteral("0123456789ABCDEF"));
+  }
+
+  s.gpgExecutable = standIn(QStringLiteral("gpg-1"), 1);
+  pass.init(s);
+  QVERIFY(pass.listKeys().isEmpty());
+#endif
 }
 
 void tst_util::linkifyUrlsLinksLaunchableWebUrls() {
