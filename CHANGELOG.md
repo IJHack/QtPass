@@ -68,6 +68,10 @@
 
 ### Bugfixes
 
+- Add password, Add folder and both Rename actions refuse a name or folder
+  that starts with a dot. The list, like `pass ls`, never shows such a name,
+  so the entry, or the folder with everything in it, was gone from QtPass
+  with no way to rename it back (scan ANT-2026-6JZX4S27).
 - Generate says so when pwgen fails, or exits without printing a password.
   The password field was left as it was without a word, so OK saved an
   empty password, or on Edit the old one (scan finding ANT-2026-XSIWQDME).
