@@ -10,6 +10,7 @@
 #include "ui_passworddialog.h"
 #include "util.h"
 #include <algorithm>
+#include <limits>
 
 #include <QAction>
 #include <QDialogButtonBox>
@@ -677,6 +678,32 @@ void PasswordDialog::setPass(const QString &output) {
   // selected entry, so its own Show is the result that matters, and we cannot
   // safely disconnect on the first signal because finishedShow carries no
   // request identity — a stale queued Show could otherwise be consumed as ours.
+  //
+  // A line the fields cannot hold: QLineEdit drops what is past its
+  // maxLength without a word, and OK would save the cut value over the
+  // entry. Not loaded at all, so nothing can be saved from here. Every line
+  // counts: a template switch can make a line of the notes a field. The CR
+  // of a CRLF line end is not part of what a field holds.
+  qsizetype longest = 0;
+  for (QStringView line : QStringView(output).tokenize(u'\n')) {
+    if (line.endsWith(u'\r')) {
+      line.chop(1);
+    }
+    longest = std::max(longest, line.size());
+  }
+  if (longest > SecretLineEdit::kMaxLength) {
+    // Also takes back an earlier load: a later answer says this entry is
+    // not one the dialog can save.
+    m_contentLoaded = false;
+    setEditorEnabled(false);
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
+    const int n = static_cast<int>(
+        std::min<qsizetype>(longest, std::numeric_limits<int>::max()));
+    ui->statusLabel->setText(tr("This entry has a line of %n character(s), "
+                                "too long to edit here.",
+                                nullptr, n));
+    return;
+  }
   setPassword(output);
   m_contentLoaded = true;
   // The decrypt landed: unlock the editor and Ok, and drop the "Decrypting…"

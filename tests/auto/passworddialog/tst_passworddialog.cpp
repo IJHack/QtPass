@@ -125,6 +125,7 @@ private Q_SLOTS:
   void newEntryWrittenBeforeAFailedGitStepCloses();
   void contentLoadUnlocksEditorAndOk();
   void aLineLongerThanQLineEditsDefaultIsKeptWhole();
+  void aLineTooLongForTheFieldsIsNotLoaded();
   void decryptErrorKeepsDialogOpenWithReason();
   void lateErrorAfterContentLoadIsIgnored();
   void newEntryStartsEditable();
@@ -179,6 +180,45 @@ void tst_passworddialog::contentLoadUnlocksEditorAndOk() {
   auto *status = d.findChild<QLabel *>(QStringLiteral("statusLabel"));
   QVERIFY2(status->text().isEmpty(),
            "the status label must be cleared once the content has loaded");
+}
+
+/**
+ * @brief Scan ANT-2026-0OJ00WWX, the rest of it: a line longer than the
+ *        fields hold (1 MiB of characters) was loaded cut, and OK saved the
+ *        cut value over the entry. Such an entry is not loaded: the editor
+ *        and OK stay locked and the dialog says why. A long line in the
+ *        notes counts too, and a later long answer takes an earlier load
+ *        back.
+ */
+void tst_passworddialog::aLineTooLongForTheFieldsIsNotLoaded() {
+  const QString tooLong(SecretLineEdit::kMaxLength + 1, QLatin1Char('a'));
+  const QString fits(SecretLineEdit::kMaxLength, QLatin1Char('a'));
+  const AppSettings s = QtPassSettings::load();
+  {
+    FakePass pass;
+    PasswordDialog d(&pass, s, QStringLiteral("entry.gpg"), false);
+    pass.deliverShow(tooLong + QStringLiteral("\nurl: example.com\n"));
+    QVERIFY2(!okButton(d)->isEnabled(), "Ok must stay locked");
+    auto *pw = d.findChild<QLineEdit *>(QStringLiteral("lineEditPassword"));
+    QVERIFY(pw != nullptr);
+    QVERIFY2(!pw->isEnabled(), "the editor must stay locked");
+    QVERIFY2(pw->text().isEmpty(), "nothing of the entry must be loaded");
+    auto *status = d.findChild<QLabel *>(QStringLiteral("statusLabel"));
+    QVERIFY2(status->text().contains(QStringLiteral("too long to edit")),
+             qPrintable(status->text()));
+  }
+  {
+    // In the notes, with a CRLF end: the CR is not counted.
+    FakePass pass;
+    PasswordDialog d(&pass, s, QStringLiteral("entry.gpg"), false);
+    pass.deliverShow(QStringLiteral("secret\r\n") + fits +
+                     QStringLiteral("\r\n"));
+    QVERIFY2(okButton(d)->isEnabled(), "a line of the limit itself loads");
+    pass.deliverShow(QStringLiteral("secret\n") + tooLong +
+                     QStringLiteral("\n"));
+    QVERIFY2(!okButton(d)->isEnabled(),
+             "a later answer that is too long takes the load back");
+  }
 }
 
 /**

@@ -33,6 +33,12 @@
 
 ### Bugfixes
 
+- The edit dialog does not load an entry with a line longer than its fields
+  hold (1 MiB of characters). 1.8.5 raised that limit and still cut a
+  longer line without a word; OK then saved the cut value over the entry.
+  The dialog now says the entry is too long to edit and keeps OK locked.
+  Showing and copying such an entry are unchanged (scan finding
+  ANT-2026-0OJ00WWX).
 - Deleting a folder that Git holds nothing of works with Git on, in the
   native backend. A folder just made and still empty, or one with only files
   that were never committed, stayed in the tree: QtPass asked `git rm` to
