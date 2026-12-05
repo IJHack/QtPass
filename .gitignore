@@ -63,3 +63,4 @@ dist/
 # Python bytecode from the repository scripts
 __pycache__/
 *.pyc
+.bsdcache/
