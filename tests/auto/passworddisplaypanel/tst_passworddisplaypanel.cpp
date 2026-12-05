@@ -2,14 +2,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QtTest>
 
+#include <QApplication>
+#include <QClipboard>
+#include <QContextMenuEvent>
 #include <QDrag>
 #include <QElapsedTimer>
 #include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPointer>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QSignalSpy>
 #include <QTextBrowser>
 #include <QTextDocument>
 #include <QVBoxLayout>
@@ -77,6 +82,9 @@ private Q_SLOTS:
   void fieldValueWithNonWebUrlGetsNoAnchor_data();
   void fieldValueWithNonWebUrlGetsNoAnchor();
   void fieldValueLinksOnlyTheLaunchableUrl();
+  void fieldLinkCopyGoesThroughCopyRequested();
+  void browserMenuFindsTheLinkInsideAFrame_data();
+  void browserMenuFindsTheLinkInsideAFrame();
   void urlButtonToolTipShowsUrlVerbatim_data();
   void urlButtonToolTipShowsUrlVerbatim();
 
@@ -1029,6 +1037,97 @@ void tst_passworddisplaypanel::fieldValueLinksOnlyTheLaunchableUrl() {
       !html.contains(QStringLiteral("<a href=\"ssh://")),
       qPrintable(QStringLiteral("ssh URL must not be an anchor: ") + html));
   QCOMPARE(html.count(QStringLiteral("<a href=")), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-F6XDGDW8, the field rows: "Copy Link Location" in a
+ *        field's context menu was Qt's own action, which writes the link to
+ *        the clipboard without the secret hints and without telling the
+ *        clipboard manager. It now asks through copyRequested(), as the
+ *        copy button does, and Qt's action writes nothing.
+ */
+void tst_passworddisplaypanel::fieldLinkCopyGoesThroughCopyRequested() {
+  const QString url = QStringLiteral("https://example.org/reset?token=s3cr3t");
+  AppSettings s;
+  m_panel->displayFields(QStringLiteral("secret"), NamedValues{{"url", url}},
+                         s);
+  auto *browser = qobject_cast<SecretTextBrowser *>(browserAt(1));
+  QVERIFY(browser != nullptr);
+  m_parent->resize(900, 200);
+  m_parent->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_parent));
+
+  QTextCursor cursor = browser->textCursor();
+  cursor.setPosition(4);
+  const QPoint pos = browser->cursorRect(cursor).center();
+  QCOMPARE(browser->anchorAt(pos), url);
+
+  QSignalSpy asked(m_panel, &PasswordDisplayPanel::copyRequested);
+  QClipboard *clip = QApplication::clipboard();
+  clip->setText(QStringLiteral("sentinel"));
+  const QScopedPointer<QMenu> menu(browser->menuAt(pos));
+  auto *copyLink = menu->findChild<QAction *>(QStringLiteral("link-copy"));
+  QVERIFY2(copyLink != nullptr, "Qt's menu names the action link-copy");
+  QVERIFY2(copyLink->isEnabled(), "the menu must see the link under pos");
+  copyLink->trigger();
+  QCOMPARE(asked.count(), 1);
+  QCOMPARE(asked.first().first().toString(), url);
+  QCOMPARE(clip->text(), QStringLiteral("sentinel"));
+}
+
+void tst_passworddisplaypanel::browserMenuFindsTheLinkInsideAFrame_data() {
+  QTest::addColumn<bool>("mouse");
+  QTest::newRow("mouse") << true;
+  QTest::newRow("keyboard") << false;
+}
+
+/**
+ * @brief The context menu event itself, for a browser whose viewport sits
+ *        inside a wide frame. From the mouse the event reaches the browser
+ *        by way of the viewport, with a viewport position. From the
+ *        keyboard it is sent to the browser, and arrives with the place of
+ *        the text cursor in the viewport. Either way the menu must find
+ *        the link there.
+ */
+void tst_passworddisplaypanel::browserMenuFindsTheLinkInsideAFrame() {
+  QFETCH(bool, mouse);
+  const QString url = QStringLiteral("https://example.org/x");
+  SecretTextBrowser browser;
+  browser.setStyleSheet(QStringLiteral("QTextBrowser { border: 30px solid; }"));
+  browser.setHtml(QStringLiteral("<a href=\"%1\">%1</a>").arg(url));
+  browser.resize(500, 200);
+  browser.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&browser));
+  QVERIFY2(browser.viewport()->pos().y() >= 30, "the frame offsets the view");
+
+  QTextCursor cursor = browser.textCursor();
+  cursor.setPosition(4);
+  browser.setTextCursor(cursor);
+  const QPoint inViewport = browser.cursorRect(cursor).center();
+  QCOMPARE(browser.anchorAt(inViewport), url);
+  // The frame is wider than a line is high: off by it, there is no link.
+  QVERIFY(browser.anchorAt(inViewport - browser.viewport()->pos()).isEmpty());
+
+  QSignalSpy asked(&browser, &SecretTextBrowser::linkCopyRequested);
+  if (mouse) {
+    QContextMenuEvent event(QContextMenuEvent::Mouse, inViewport,
+                            browser.viewport()->mapToGlobal(inViewport));
+    QApplication::sendEvent(browser.viewport(), &event);
+  } else {
+    const QPoint inWidget = browser.viewport()->mapTo(&browser, inViewport);
+    QContextMenuEvent event(QContextMenuEvent::Keyboard, inWidget,
+                            browser.mapToGlobal(inWidget));
+    QApplication::sendEvent(&browser, &event);
+  }
+  auto *menu = browser.findChild<QMenu *>();
+  QVERIFY2(menu != nullptr, "the event shows a menu");
+  auto *copyLink = menu->findChild<QAction *>(QStringLiteral("link-copy"));
+  QVERIFY(copyLink != nullptr);
+  QVERIFY2(copyLink->isEnabled(), "the menu must see the link under pos");
+  copyLink->trigger();
+  QCOMPARE(asked.count(), 1);
+  QCOMPARE(asked.first().first().toString(), url);
+  menu->close();
 }
 
 auto tst_passworddisplaypanel::urlButtonAt(int row) const -> QPushButton * {

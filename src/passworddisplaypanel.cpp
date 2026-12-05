@@ -324,6 +324,10 @@ void PasswordDisplayPanel::addField(int position, const QString &field,
         valueBrowser(trimmedField, displayValue, lineStyle, !secret);
     connect(browser, &SecretTextBrowser::copied, this,
             &PasswordDisplayPanel::textCopied);
+    // "Copy Link Location" in a field's menu: copied as the copy button
+    // copies, with the secret hints and the autoclear.
+    connect(browser, &SecretTextBrowser::linkCopyRequested, this,
+            &PasswordDisplayPanel::copyRequested);
     frame->layout()->addWidget(browser);
   }
   // Plain text before the name is set: a field name comes from the entry,

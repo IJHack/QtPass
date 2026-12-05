@@ -10,6 +10,8 @@
 
 #include <QTextBrowser>
 
+class QMenu;
+
 /**
  * @class SecretTextBrowser
  * @ingroup secrets
@@ -33,7 +35,21 @@ public:
    */
   explicit SecretTextBrowser(QWidget *parent = nullptr);
 
+  /**
+   * @brief The standard context menu for a place in the viewport, with
+   * "Copy Link Location" asking through linkCopyRequested() where Qt's own
+   * action writes the link to the clipboard unmarked and untracked.
+   * @param viewportPos Where the menu was asked for, in viewport coordinates.
+   * @return The menu; the caller owns it.
+   */
+  [[nodiscard]] auto menuAt(const QPoint &viewportPos) -> QMenu *;
+
 signals:
+  /**
+   * @brief "Copy Link Location" was chosen in the context menu.
+   * @param link The link's address, to be copied as a secret.
+   */
+  void linkCopyRequested(const QString &link);
   /**
    * @brief Selected text was copied out of the browser.
    * @param text The text, as put on the clipboard or in the drag.
@@ -41,6 +57,11 @@ signals:
   void copied(const QString &text);
 
 protected:
+  /**
+   * @brief Shows menuAt() where Qt would show its standard menu.
+   * @param event The request.
+   */
+  void contextMenuEvent(QContextMenuEvent *event) override;
   /**
    * @brief The selection as secret-marked plain text.
    * @return MIME data from buildClipboardMimeData(); the caller owns it.
