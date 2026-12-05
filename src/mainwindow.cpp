@@ -1138,13 +1138,17 @@ void MainWindow::on_lineEdit_returnPressed() {
 
   // Return within the search delay acts on the text as typed, not on the
   // tree as the previous text filtered it.
-  if (searchTimer.isActive()) {
-    searchTimer.stop();
-    onTimeoutSearch();
-  }
+  runPendingSearch();
   if (m_tree->proxy().rowCount() > 0) {
     selectFirstFile();
     on_treeView_clicked(ui->treeView->currentIndex());
+  }
+}
+
+void MainWindow::runPendingSearch() {
+  if (searchTimer.isActive()) {
+    searchTimer.stop();
+    onTimeoutSearch();
   }
 }
 
@@ -1872,6 +1876,10 @@ auto MainWindow::eventFilter(QObject *obj, QEvent *event) -> bool {
       if (ui->treeView->isHidden()) {
         ui->grepResultsList->setFocus();
       } else {
+        // Down within the search delay: filter first, or the focus makes
+        // the first entry of the tree as the previous text left it current
+        // and Return opens that one.
+        runPendingSearch();
         ui->treeView->setFocus();
       }
     }
@@ -1938,6 +1946,9 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
       }
       break;
     }
+    // No runPendingSearch() here: an entry chosen in the tree after the
+    // box changed (Escape, then a click) is the one to open, and the
+    // pending search of an emptied box would deselect it.
     if (m_tree->proxy().rowCount() > 0) {
       on_treeView_clicked(ui->treeView->currentIndex());
     }
