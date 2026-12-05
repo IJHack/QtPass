@@ -33,6 +33,7 @@ private Q_SLOTS:
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void removeIsRefusedWhileAPullIsInFlight();
   void aListThatIsALinkToNothingIsRefused();
+  void aRejectedPushIsAFailure();
 
 private:
   QTemporaryDir m_dir;
@@ -493,6 +494,62 @@ void tst_realpass::aListThatIsALinkToNothingIsRefused() {
   QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 10000);
   QCOMPARE(criticalSpy.count(), 4);
 #endif
+}
+
+/**
+ * @brief Scan ANT-2026-4PDU903C, the pass backend: `pass git push` ends
+ *        with exit 0 when git rejected the push, so it was reported as
+ *        done and the refresh that waits for a push emptied git's error
+ *        text. A rejected ref in git's output now makes it a failure.
+ */
+void tst_realpass::aRejectedPushIsAFailure() {
+  // What git 2.x prints, as `pass git push` handed it on with exit 0.
+  const QString rejected = QStringLiteral(
+      "To example.org:store.git\n"
+      " ! [rejected]        main -> main (fetch first)\n"
+      "error: failed to push some refs to 'example.org:store.git'\n"
+      "hint: Updates were rejected because the remote contains work that "
+      "you do not\n");
+  const QString pushed = QStringLiteral("To example.org:store.git\n"
+                                        "   1a2b3c4..5d6e7f8  main -> main\n");
+  QVERIFY(RealPass::pushRejected(rejected));
+  QVERIFY(RealPass::pushRejected(QStringLiteral(
+      " ! [remote rejected] main -> main (pre-receive hook declined)\n")));
+  QVERIFY(!RealPass::pushRejected(pushed));
+  QVERIFY(!RealPass::pushRejected(QStringLiteral("Everything up-to-date\n")));
+  // Not a ref line: a message from the remote, or a "!" inside one.
+  QVERIFY(!RealPass::pushRejected(
+      QStringLiteral("remote: ! check the review rules\n")));
+  QVERIFY(!RealPass::pushRejected(QStringLiteral("remote: Done!\n")));
+  // A local hook's own lines on a push that went through.
+  QVERIFY(!RealPass::pushRejected(QStringLiteral(" ! policy checks passed\n") +
+                                  pushed));
+  QVERIFY(!RealPass::pushRejected(
+      QStringLiteral(" ! [OK] policy checks passed\n") + pushed));
+  // A deletion the remote refused has no "source ->".
+  QVERIFY(RealPass::pushRejected(
+      QStringLiteral(" ! [remote rejected] gone (deletion prohibited)\n")));
+  // What git prints for a forced push whose lease no longer holds.
+  QVERIFY(RealPass::pushRejected(
+      QStringLiteral(" ! [rejected]        main -> main (stale info)\n")));
+  QVERIFY(!RealPass::pushRejected(QString()));
+
+  RealPass pass;
+  QSignalSpy done(&pass, &Pass::finishedGitPush);
+  QSignalSpy failed(&pass, &Pass::processErrorExit);
+  const auto deliver = [&pass](const QString &err) {
+    return QMetaObject::invokeMethod(
+        &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PUSH),
+        Q_ARG(int, 0), Q_ARG(QString, QString()), Q_ARG(QString, err));
+  };
+  QVERIFY(deliver(rejected));
+  QCOMPARE(done.count(), 0);
+  QCOMPARE(failed.count(), 1);
+  QCOMPARE(failed.first().at(1).toString(), rejected);
+
+  QVERIFY(deliver(pushed));
+  QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 1);
 }
 
 QTEST_MAIN(tst_realpass)
