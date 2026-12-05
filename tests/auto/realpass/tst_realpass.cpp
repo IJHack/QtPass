@@ -1445,13 +1445,16 @@ void tst_realpass::aRejectedPushIsAFailure() {
                                         "   1a2b3c4..5d6e7f8  main -> main\n");
   QVERIFY(RealPass::pushRejected(rejected));
   QVERIFY(RealPass::pushRejected(QStringLiteral(
-      "!\trefs/heads/main:refs/heads/main\t[rejected] (fetch first)\n")));
+      " ! [remote rejected] main -> main (pre-receive hook declined)\n")));
   QVERIFY(!RealPass::pushRejected(pushed));
   QVERIFY(!RealPass::pushRejected(QStringLiteral("Everything up-to-date\n")));
   // Not a ref line: a message from the remote, or a "!" inside one.
   QVERIFY(!RealPass::pushRejected(
       QStringLiteral("remote: ! check the review rules\n")));
   QVERIFY(!RealPass::pushRejected(QStringLiteral("remote: Done!\n")));
+  // A local hook's own line on a push that went through.
+  QVERIFY(!RealPass::pushRejected(QStringLiteral(" ! policy checks passed\n") +
+                                  pushed));
   QVERIFY(!RealPass::pushRejected(QString()));
 
   QScopedPointer<RealPass> pass(makePass());

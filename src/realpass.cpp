@@ -1316,9 +1316,10 @@ void RealPass::finished(int id, int exitCode, const QString &out,
 }
 
 auto RealPass::pushRejected(const QString &err) -> bool {
-  // " ! [rejected]        main -> main (fetch first)", and with
-  // --porcelain "!<tab>refs/heads/main:refs/heads/main<tab>[rejected]".
-  static const QRegularExpression flag(QStringLiteral("^[ \\t]*![ \\t]+\\S"),
+  // " ! [rejected]        main -> main (fetch first)": the flag, then the
+  // bracketed summary. Only that form, so a hook's own " ! ..." line on a
+  // push that went through does not count.
+  static const QRegularExpression flag(QStringLiteral("^[ \\t]*![ \\t]+\\["),
                                        QRegularExpression::MultilineOption);
   return flag.match(err).hasMatch();
 }
