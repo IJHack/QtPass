@@ -134,10 +134,11 @@ public:
    * @brief Whether git refused a ref in a `pass git push`: pass ends with
    * exit 0 whatever git did, so the exit code says nothing.
    *
-   * Judged by git's per-ref line as a whole: the "!" in the first column,
-   * the bracketed summary and "source -> destination"
-   * (` ! [rejected] main -> main (fetch first)`):
-   * the flag is not translated, where "rejected" and "error:" are.
+   * Judged by git's per-ref line: the "!" in the first column, one of the
+   * summaries git writes with it ("[rejected]", "[remote rejected]",
+   * "[remote failure]"), then a ref
+   * (` ! [rejected] main -> main (fetch first)`). git writes these in
+   * English in every locale, where "error:" is translated.
    * @param err git's standard error, where it writes those lines unless
    *        asked for --porcelain (which QtPass does not use).
    * @return true when a ref was rejected or failed to be pushed.
