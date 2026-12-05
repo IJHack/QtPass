@@ -375,9 +375,10 @@ jobs:
           path: .bsdcache/out/ccache
           key: ccache-freebsd-14-${{ github.run_id }}
           restore-keys: ccache-freebsd-14-
-      # The packages too (138 of them, llvm19 among them): a run has hung
-      # for a quarter of an hour on one download from the mirror. With the
-      # downloads kept, pkg fetches only what has a new version.
+      # The packages too (138 of them, 420 MiB, most of it llvm19): the
+      # mirror is at times so slow that one download takes a quarter of an
+      # hour. With the downloads kept, pkg fetches only what has a new
+      # version.
       - name: Restore the downloaded packages
         id: pkgcache
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
@@ -407,15 +408,17 @@ jobs:
             set -e
             src="$(pwd)"
             # Here and not in prepare: the checkout, with the kept
-            # downloads, is in the VM by now. A download that stalls is
-            # stopped after 7 minutes and tried once more; what the first
-            # try fetched is kept.
+            # downloads, is in the VM by now. The mirror can be very slow
+            # (llvm19 at 8 tenths after 7 minutes), and pkg starts a file
+            # anew after a stop, so the first try gets 25 minutes; a second
+            # one follows for a download that did stop. What a try fetched
+            # whole is kept.
             mkdir -p "$src/.bsdcache/in/pkg"
             install_packages() {
-              timeout 420 pkg -o PKG_CACHEDIR="$src/.bsdcache/in/pkg" install -y \
-                qt6-base qt6-tools qt6-svg gnupg git ccache
+              timeout "$1" pkg -o PKG_CACHEDIR="$src/.bsdcache/in/pkg" \
+                install -y qt6-base qt6-tools qt6-svg gnupg git ccache
             }
-            install_packages || install_packages
+            install_packages 1500 || install_packages 900
             # Drop the downloads of versions the repository no longer has.
             pkg -o PKG_CACHEDIR="$src/.bsdcache/in/pkg" clean -y
             freebsd-version
