@@ -1203,6 +1203,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   the wizard said "no secret key yet" and could not finish. It now shows
   what gpg reported, also when the listing failed altogether (scan
   ANT-2026-S38OMDEL).
+- The Users dialog lists the keyring in that case too. It said "Could not
+  fetch list of available GPG keys" and did not open, so one such key in
+  the keyring kept you from changing who can read a folder. A search for
+  named keys that gpg ends with an error still gives nothing (scan
+  ANT-2026-S38OMDEL).
 - The first-run wizard keeps the backend and Git choices you saved. It
   also opens again when the store lost its recipient list, and then ticked
   **Use pass** whenever `pass` was found and **Use Git** for any repository,
