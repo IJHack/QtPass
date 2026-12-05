@@ -39,9 +39,11 @@ auto SecretTextBrowser::menuAt(const QPoint &viewportPos) -> QMenu * {
 }
 
 void SecretTextBrowser::contextMenuEvent(QContextMenuEvent *event) {
-  // The event's position is the widget's; the viewport may sit inside a
-  // frame.
-  QMenu *menu = menuAt(viewport()->mapFrom(this, event->pos()));
+  // The position is the viewport's, as QTextEdit's own handler takes it:
+  // from the mouse the event comes by way of the viewport, and from the
+  // keyboard it arrives with the place of the text cursor in the viewport.
+  // Mapped from the widget once more, the menu looked a frame's width off.
+  QMenu *menu = menuAt(event->pos());
   menu->setAttribute(Qt::WA_DeleteOnClose);
   menu->popup(event->globalPos());
 }
