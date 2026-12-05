@@ -467,7 +467,9 @@ void ImitatePass::Remove(QString file, bool isDir) {
   // files that were never committed): git rm fails on the pathspec and
   // leaves it, so it is removed as without Git, and there is no commit to
   // make. An entry is left to git rm either way: its error names the file.
-  const bool unknownToGit = isDir && gitReady() && !gitTracks(file);
+  // Only on git's own word: a probe that failed (a damaged or locked index)
+  // says nothing, and the folder then goes to git rm, which reports it.
+  const bool unknownToGit = isDir && gitReady() && gitTracksNothingAt(file);
   if (gitReady() && !unknownToGit) {
     TransactionHelper trans(&m_transaction, PASS_REMOVE);
     executeGit(GIT_RM, {"rm", (isDir ? "-rf" : "-f"), "--", pgit(file)});
@@ -687,6 +689,13 @@ auto ImitatePass::gitTracks(const QString &file) -> bool {
   return execBlocking(m_settings.gitExecutable,
                       {"-C", pgit(m_settings.passStore), "ls-files",
                        "--error-unmatch", "--", pgit(file)}) == 0;
+}
+
+auto ImitatePass::gitTracksNothingAt(const QString &file) -> bool {
+  // Exit 1 is git's "no such tracked path"; 128 and the rest are failures.
+  return execBlocking(m_settings.gitExecutable,
+                      {"-C", pgit(m_settings.passStore), "ls-files",
+                       "--error-unmatch", "--", pgit(file)}) == 1;
 }
 
 auto ImitatePass::refuseLinkedGpgIdFolder(const QString &path) -> bool {
