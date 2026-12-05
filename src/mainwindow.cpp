@@ -1109,6 +1109,13 @@ void MainWindow::on_lineEdit_returnPressed() {
     return;
   }
 
+  // Return within the search delay, and a name handed over by a second
+  // instance, act on the text as typed, not on the tree as the previous
+  // text filtered it.
+  if (searchTimer.isActive()) {
+    searchTimer.stop();
+    onTimeoutSearch();
+  }
   if (proxyModel.rowCount() > 0) {
     selectFirstFile();
     on_treeView_clicked(ui->treeView->currentIndex());
