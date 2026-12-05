@@ -1237,6 +1237,20 @@ auto Pass::maxOutputArgs() -> QStringList {
 }
 
 /**
+ * @brief Pass::refusePendingPull refuse a delete while a pull is in flight.
+ */
+auto Pass::refusePendingPull() -> bool {
+  if (!m_settings.useGit || !exec.hasQueued(GIT_PULL)) {
+    return false;
+  }
+  emit critical(
+      tr("Update in progress"),
+      tr("The password store is being updated (a Git pull is in progress). "
+         "Wait until it has finished, then try again."));
+  return true;
+}
+
+/**
  * @brief Pass::getGpgIdPath return gpgid file path for some file (folder).
  * @param for_file which file (folder) would you like the gpgid file path for.
  * @return path to the gpgid file.

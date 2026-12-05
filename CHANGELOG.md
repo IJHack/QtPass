@@ -4,6 +4,13 @@
 
 ### Security
 
+- A delete is refused while a Git pull is queued or running. QtPass checks
+  that what you delete is no symbolic link and lies under none, but it
+  checked when you asked: a pull still in flight could turn the folder into
+  a link after that, and `pass rm -rf`, queued behind the pull, then emptied
+  what the link points to. Delete now says "Update in progress" and does
+  nothing until the pull has finished, in both backends (scan finding
+  ANT-2026-PME28PZX).
 - The question before an edit is asked for an entry whose name starts with
   `:` too. 1.8.5 made such a name a name in the store, but this one check
   still built the path the old way, did not find the entry, and let the edit

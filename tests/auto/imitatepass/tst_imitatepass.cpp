@@ -134,6 +134,7 @@ private Q_SLOTS:
   void everyDecryptionCapsItsOutput();
   void removeWithoutGitReportsWhatItCannotRemove();
   void removeFolderGitDoesNotKnowWithGitOn();
+  void removeIsRefusedWhileAPullIsInFlight();
   void moveWithoutGitReportsAFailedMove();
   void aFailedForcedMoveWithoutGitKeepsTheDestination();
   void moveAndCopyCleanDotDotBeforeTheyLook();
@@ -389,6 +390,58 @@ void tst_imitatepass::removeFolderGitDoesNotKnowWithGitOn() {
   QVERIFY2(calls.at(1).contains(QStringLiteral("rm")) &&
                calls.at(1).contains(QStringLiteral("-rf")),
            qPrintable(calls.at(1).join(' ')));
+#endif
+}
+
+/**
+ * @brief The native backend refuses a delete while a Git pull is queued or
+ *        running, as the pass backend does: the entry stays, and Git is
+ *        asked for the pull alone.
+ */
+void tst_imitatepass::removeIsRefusedWhileAPullIsInFlight() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QDir root(storeDir.path());
+  {
+    QFile f(root.filePath(QStringLiteral("entry.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("x");
+  }
+  const QString gitLog = root.filePath("git-argv.log");
+  const QString git = root.filePath(QStringLiteral("slow-git.sh"));
+  {
+    QFile f(git);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") +
+            gitLog.toUtf8() +
+            "'\ncase \"$*\" in\n  *pull*) sleep 1;;\nesac\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings s =
+      settingsFor(storeDir.path(), QStringLiteral("/nonexistent/gpg"));
+  s.useGit = true;
+  s.gitExecutable = git;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  pass.GitPull();
+  pass.Remove(QStringLiteral("entry"), false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Update in progress"));
+  QTRY_VERIFY_WITH_TIMEOUT(pass.isIdle(), 10000);
+  QVERIFY2(QFileInfo::exists(root.filePath(QStringLiteral("entry.gpg"))),
+           "the entry must still be there");
+  const QList<QStringList> calls = loggedCalls(gitLog);
+  QCOMPARE(calls.size(), 1);
+  QVERIFY2(calls.at(0).contains(QStringLiteral("pull")),
+           qPrintable(calls.at(0).join(' ')));
 #endif
 }
 
