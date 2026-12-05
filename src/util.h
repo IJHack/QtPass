@@ -102,11 +102,31 @@ public:
    */
   static auto isLaunchableWebUrl(const QString &value) -> bool;
   /**
+   * @brief @p text with the characters that change how the text around them
+   * reads replaced by U+FFFD, for showing text that comes from the store or
+   * a key (a key's user ID) as plain text.
+   *
+   * Replaced: C0 controls (but tab and, with @p lineBreaks, line feed and
+   * a carriage return right before one), DEL, C1 controls, the line and
+   * paragraph separators U+2028 and U+2029, and the bidi embedding,
+   * override and isolate controls (U+202A to U+202E, U+2066 to U+2069). A
+   * line separator in a user ID drew a fake second line. The left-to-right
+   * and right-to-left marks stay: right-to-left names use them as they
+   * should.
+   * @param text Text to show.
+   * @param lineBreaks Keep line feeds (a message of several lines).
+   * @return @p text with those characters shown as U+FFFD.
+   */
+  [[nodiscard]] static auto displayable(const QString &text,
+                                        bool lineBreaks = true) -> QString;
+  /**
    * @brief Turn plain text into HTML with clickable links for safe web URLs.
    *
    * The single rule for every place a value is rendered into an
    * `<a href>`: the text is HTML-escaped, and only the protocolRegex()
-   * matches that also pass isLaunchableWebUrl() become anchors. Everything
+   * matches that are plain ASCII and also pass isLaunchableWebUrl() become
+   * anchors (a right-to-left letter, a bidi control or a look-alike host
+   * makes a link read as another address than the one it opens). Everything
    * else (ssh://, ftp://, URLs carrying user:pass\@ credentials, ...) stays
    * escaped plain text, so a click can never hand a non-web scheme or a
    * secret to the OS URL handler via QTextBrowser::setOpenExternalLinks().
