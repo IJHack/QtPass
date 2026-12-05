@@ -107,6 +107,7 @@ private Q_SLOTS:
   void returnOnAContentSearchResultOpensIt();
   void staleContentSearchResultsAreNotListed();
   void emptyingTheSearchLeavesNothingCurrent();
+  void returnInsideTheSearchDelayUsesTheTypedText();
   void profileGitFlagsDoNotReplaceTheGitPage();
 
 private:
@@ -1350,6 +1351,42 @@ void tst_mainwindow::emptyingTheSearchLeavesNothingCurrent() {
   QVERIFY2(!tree->currentIndex().isValid(),
            "no hidden entry left for Users, Add password or Add folder");
   QVERIFY(!tree->selectionModel()->hasSelection());
+}
+
+/**
+ * @brief Scan ANT-2026-ROR8PEWK: Return within the 350 ms search delay, and
+ *        a name handed over by a second instance (qtpass NAME), opened the
+ *        first entry of the tree as the previous text had filtered it. Both
+ *        now run the pending search first.
+ */
+void tst_mainwindow::returnInsideTheSearchDelayUsesTheTypedText() {
+  QVERIFY(addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("aaa"))
+              .isValid());
+  QVERIFY(
+      addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("delayed"))
+          .isValid());
+  auto *box = m_window->findChild<QLineEdit *>(QStringLiteral("lineEdit"));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  QVERIFY(box != nullptr && tree != nullptr);
+  const auto opened = [tree] { return tree->currentIndex().data().toString(); };
+
+  // No onTimeoutSearch(): the search timer has not run yet.
+  tree->setCurrentIndex(QModelIndex());
+  box->setText(QStringLiteral("delay"));
+  QVERIFY(QMetaObject::invokeMethod(
+      m_window.data(), "on_lineEdit_returnPressed", Qt::DirectConnection));
+  QCOMPARE(opened(), QStringLiteral("delayed"));
+
+  // The same through a second instance's message.
+  box->clear();
+  QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onTimeoutSearch",
+                                    Qt::DirectConnection));
+  QVERIFY(!tree->currentIndex().isValid());
+  m_window->messageAvailable(QStringLiteral("delay"));
+  QCOMPARE(opened(), QStringLiteral("delayed"));
+  box->clear();
+  // The decrypts of this test fail later on the event loop; let them end.
+  QTest::qWait(300);
 }
 
 /**
