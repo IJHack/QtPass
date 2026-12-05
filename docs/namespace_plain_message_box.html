@@ -124,6 +124,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespace_plai
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ad9cdaa3568a2dfda8cace7213134741c" id="r_ad9cdaa3568a2dfda8cace7213134741c"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ad9cdaa3568a2dfda8cace7213134741c">abridged</a> (const QString &amp;text, qsizetype lines, qsizetype chars) -&gt; QString</td></tr>
+<tr class="memdesc:ad9cdaa3568a2dfda8cace7213134741c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code class="param">text</code> whole up to <code class="param">lines</code> lines and <code class="param">chars</code> characters, else its start and its end with an ellipsis line between. Tool output quoted in a message can be any length; the end stays, as that is where git puts what went wrong.  <br /></td></tr>
 <tr class="memitem:a36ac74290030890f3f598053cc220071" id="r_a36ac74290030890f3f598053cc220071"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a36ac74290030890f3f598053cc220071">show</a> (QWidget *parent, QMessageBox::Icon icon, const QString &amp;title, const QString &amp;text, QMessageBox::StandardButtons buttons=QMessageBox::Ok) -&gt; QMessageBox::StandardButton</td></tr>
 <tr class="memdesc:a36ac74290030890f3f598053cc220071"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show a modal message box with plain text and wait for it.  <br /></td></tr>
 <tr class="memitem:a8318c464158a9aa6772cc33831c8842d" id="r_a8318c464158a9aa6772cc33831c8842d"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8318c464158a9aa6772cc33831c8842d">askYes</a> (QWidget *parent, const QString &amp;title, const QString &amp;text) -&gt; bool</td></tr>
@@ -141,6 +143,59 @@ Functions</h2></td></tr>
 <div class="textblock"><p>Message boxes whose text is shown as the text it is. </p>
 <p>QMessageBox's static helpers read their text as rich text when it looks like it (Qt::AutoText). A message quoting a name from the store would then be markup that other writers of a shared store control: a folder named <span class="tt">&lt;img src="</span> with <span class="tt">dev/zero"&gt;.gpg</span> beneath it has Qt read /dev/zero without end. These set Qt::PlainText before the text, for every message that quotes a path, a field or anything else from the store. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ad9cdaa3568a2dfda8cace7213134741c" name="ad9cdaa3568a2dfda8cace7213134741c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9cdaa3568a2dfda8cace7213134741c">&#9670;&#160;</a></span>abridged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto PlainMessageBox::abridged </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">qsizetype</td>          <td class="paramname"><span class="paramname"><em>lines</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">qsizetype</td>          <td class="paramname"><span class="paramname"><em>chars</em></span>&#160;) -&gt; QString</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><code class="param">text</code> whole up to <code class="param">lines</code> lines and <code class="param">chars</code> characters, else its start and its end with an ellipsis line between. Tool output quoted in a message can be any length; the end stays, as that is where git puts what went wrong. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">text</td><td>The text. </td></tr>
+    <tr><td class="paramname">lines</td><td>The most lines to keep, start and end together. </td></tr>
+    <tr><td class="paramname">chars</td><td>The most characters to keep, start and end together. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The text to show. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00090">90</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ad9cdaa3568a2dfda8cace7213134741c_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="ab1743eaecaf7e80fa4d279467f8b8cfa" name="ab1743eaecaf7e80fa4d279467f8b8cfa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1743eaecaf7e80fa4d279467f8b8cfa">&#9670;&#160;</a></span>askToGiveNewReaders()</h2>
 
@@ -176,17 +231,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether to go on. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00142">142</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-0-summary" class="dynsummary">
-</div>
-<div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ab1743eaecaf7e80fa4d279467f8b8cfa_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00146">146</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary">
 </div>
 <div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ab1743eaecaf7e80fa4d279467f8b8cfa_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
+</div>
+<div id="dynsection-2-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ab1743eaecaf7e80fa4d279467f8b8cfa_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -227,17 +282,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether Yes was clicked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00126">126</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
-</div>
-<div id="dynsection-2-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00130">130</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
 <div id="dynsection-3-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
+</div>
+<div id="dynsection-4-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a8318c464158a9aa6772cc33831c8842d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -278,17 +333,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether to go on: nothing found, or the user agreed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00169">169</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
-</div>
-<div id="dynsection-4-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a18ae60a1d409f292e2f90c7fab41ecbc_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00173">173</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
 <div id="dynsection-5-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a18ae60a1d409f292e2f90c7fab41ecbc_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
+</div>
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a18ae60a1d409f292e2f90c7fab41ecbc_icgraph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -328,17 +383,17 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00137">137</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
-</div>
-<div id="dynsection-6-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ae9796117699b84c7f457dcfa9cdc4335_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00141">141</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
 <div id="dynsection-7-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ae9796117699b84c7f457dcfa9cdc4335_cgraph.svg" width="602" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
+</div>
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_ae9796117699b84c7f457dcfa9cdc4335_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -391,17 +446,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The button clicked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00095">95</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
-</div>
-<div id="dynsection-8-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a36ac74290030890f3f598053cc220071_cgraph.svg" width="364" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00099">99</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
 <div id="dynsection-9-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a36ac74290030890f3f598053cc220071_cgraph.svg" width="364" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
+</div>
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_a36ac74290030890f3f598053cc220071_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -441,17 +496,17 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00132">132</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
-<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-10-summary" class="dynsummary">
-</div>
-<div id="dynsection-10-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_aadbbbc27060fbd8854115dd8d7aa4849_cgraph.svg" width="610" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="plainmessagebox_8cpp_source.html#l00136">136</a> of file <a class="el" href="plainmessagebox_8cpp_source.html">plainmessagebox.cpp</a>.</p>
+<div id="dynsection-11" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-11-summary" class="dynsummary">
 </div>
 <div id="dynsection-11-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_aadbbbc27060fbd8854115dd8d7aa4849_cgraph.svg" width="610" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-12-summary" class="dynsummary">
+</div>
+<div id="dynsection-12-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespace_plain_message_box_aadbbbc27060fbd8854115dd8d7aa4849_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

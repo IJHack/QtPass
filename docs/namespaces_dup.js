@@ -2,6 +2,7 @@ var namespaces_dup =
 [
     [ "Enums", "namespace_enums.html", "namespace_enums" ],
     [ "PlainMessageBox", "namespace_plain_message_box.html", [
+      [ "abridged", "namespace_plain_message_box.html#ad9cdaa3568a2dfda8cace7213134741c", null ],
       [ "askToGiveNewReaders", "namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa", null ],
       [ "askYes", "namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d", null ],
       [ "confirmPassRun", "namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc", null ],

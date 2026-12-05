@@ -61,12 +61,13 @@ var NAVTREEINDEX7 =
 "namespace_enums.html#ac8b64f00258db4fec59578fddbe8ea69ae9f6db885f59f7594cb420d7b4ed5c40":[2,0,0,2,5],
 "namespace_enums.html#ad33195b2ca21f0ffd9b33b76bf09a03e":[2,0,0,3],
 "namespace_plain_message_box.html":[1,5,0],
-"namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc":[2,0,1,2],
-"namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071":[2,0,1,4],
-"namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d":[2,0,1,1],
-"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,5],
-"namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa":[2,0,1,0],
-"namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335":[2,0,1,3],
+"namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc":[2,0,1,3],
+"namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071":[2,0,1,5],
+"namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d":[2,0,1,2],
+"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,6],
+"namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa":[2,0,1,1],
+"namespace_plain_message_box.html#ad9cdaa3568a2dfda8cace7213134741c":[2,0,1,0],
+"namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335":[2,0,1,4],
 "namespace_window_state_store.html":[1,4,0],
 "namespace_window_state_store.html#a12847c28255482a7c0105efb4f788987":[2,0,2,3],
 "namespace_window_state_store.html#a33978c57279f86bfb1a416ad199858e8":[2,0,2,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "struct_app_settings.html#a93f7cb2526fc655789315eca6f5590a4":[1,4,1,48],
 "struct_app_settings.html#a95d05280efb398eb31e2440b1fcd1444":[1,4,1,41],
 "struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8":[1,4,1,31],
-"struct_app_settings.html#aa43f917a7f85275ec1cb6c579e9963e7":[1,4,1,2],
-"struct_app_settings.html#aa601ce5267fa1142a0a5691d5c722c35":[1,4,1,10]
+"struct_app_settings.html#aa43f917a7f85275ec1cb6c579e9963e7":[1,4,1,2]
 };
