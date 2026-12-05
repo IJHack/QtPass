@@ -677,6 +677,37 @@ void PasswordDialog::setPass(const QString &output) {
   // selected entry, so its own Show is the result that matters, and we cannot
   // safely disconnect on the first signal because finishedShow carries no
   // request identity — a stale queued Show could otherwise be consumed as ours.
+  //
+  // A line the fields cannot hold: QLineEdit drops what is past its
+  // maxLength without a word, and OK would save the cut value over the
+  // entry. Not loaded at all, so nothing can be saved from here. Every line
+  // counts: a template switch can make a line of the notes a field. The CR
+  // of a CRLF line end is not part of what a field holds.
+  // Scanned by hand: QStringView::tokenize() is not in Qt 5.
+  int longest = 0;
+  for (int start = 0; start <= output.size();) {
+    int end = output.indexOf(QLatin1Char('\n'), start);
+    if (end < 0) {
+      end = output.size();
+    }
+    int length = end - start;
+    if (length > 0 && output.at(end - 1) == QLatin1Char('\r')) {
+      --length;
+    }
+    longest = std::max(longest, length);
+    start = end + 1;
+  }
+  if (longest > SecretLineEdit::kMaxLength) {
+    // Also takes back an earlier load: a later answer says this entry is
+    // not one the dialog can save.
+    m_contentLoaded = false;
+    setEditorEnabled(false);
+    ui->buttonBox->button(QDialogButtonBox::Ok)->setEnabled(false);
+    ui->statusLabel->setText(tr("This entry has a line of %n character(s), "
+                                "too long to edit here.",
+                                nullptr, longest));
+    return;
+  }
   setPassword(output);
   m_contentLoaded = true;
   // The decrypt landed: unlock the editor and Ok, and drop the "Decrypting…"
