@@ -463,7 +463,12 @@ void ImitatePass::Remove(QString file, bool isDir) {
     }
     return;
   }
-  if (gitReady()) {
+  // A folder Git holds nothing of (just made and still empty, or with only
+  // files that were never committed): git rm fails on the pathspec and
+  // leaves it, so it is removed as without Git, and there is no commit to
+  // make. An entry is left to git rm either way: its error names the file.
+  const bool unknownToGit = isDir && gitReady() && !gitTracks(file);
+  if (gitReady() && !unknownToGit) {
     TransactionHelper trans(&m_transaction, PASS_REMOVE);
     executeGit(GIT_RM, {"rm", (isDir ? "-rf" : "-f"), "--", pgit(file)});
     gitCommit(file, "Remove for " + path + " using QtPass.");
