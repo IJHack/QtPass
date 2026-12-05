@@ -1291,6 +1291,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   into its row, any other stays a field row of its own. The rows used to be
   rebuilt empty, and with a single template Ctrl+T did nothing but empty
   them; it now leaves them alone.
+- Renaming an entry or a folder to a name that starts with a dot is
+  refused, as adding one already was. The tree, like `pass ls`, does not
+  list such names, so the entry, or the folder with everything in it, was
+  gone from QtPass with no way to rename it back there (scan
+  ANT-2026-6JZX4S27).
 - Enter in the search box opens the entry named exactly as typed: with
   folders sorted first, "bank" opened team/bank. Enter pressed before the
   search delay ran acts on the typed text, not on the tree as the previous
