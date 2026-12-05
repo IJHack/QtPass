@@ -328,7 +328,15 @@ void ImitatePass::Remove(QString file, bool isDir) {
   if (!isDir) {
     file += ".gpg";
   }
-  if (gitReady()) {
+  // A folder Git holds nothing of (just made and still empty, or with only
+  // files that were never committed): git rm fails on the pathspec and
+  // leaves it, so it is removed as without Git, and there is no commit to
+  // make. Only on git's own word: a probe that failed (a damaged or locked
+  // index) says nothing, and the folder then goes to git rm, which reports
+  // it.
+  const bool unknownToGit =
+      isDir && !isLink && gitReady() && gitTracksNothingAt(file);
+  if (gitReady() && !unknownToGit) {
     executeGit(GIT_RM, {"rm", (isDir && !isLink ? "-rf" : "-f"), pgit(file)});
     // Normalize path the same way as add/edit operations
     QString path = QDir(m_settings.passStore).relativeFilePath(file);
@@ -546,6 +554,18 @@ auto ImitatePass::gitTracks(const QString &file) -> bool {
                                    {"-C", pgit(m_settings.passStore),
                                     "ls-files", "--error-unmatch", "--",
                                     pgit(file)}) == 0;
+}
+
+/**
+ * @brief ImitatePass::gitTracksNothingAt whether git answered that it
+ *        tracks nothing at or under a path.
+ */
+auto ImitatePass::gitTracksNothingAt(const QString &file) -> bool {
+  // Exit 1 is git's "no such tracked path"; 128 and the rest are failures.
+  return Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
+                                   {"-C", pgit(m_settings.passStore),
+                                    "ls-files", "--error-unmatch", "--",
+                                    pgit(file)}) == 1;
 }
 
 /**

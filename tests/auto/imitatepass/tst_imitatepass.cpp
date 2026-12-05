@@ -133,6 +133,7 @@ private Q_SLOTS:
   void reencryptEncryptArgvCarriesNoEncryptTo();
   void everyDecryptionCapsItsOutput();
   void removeWithoutGitReportsWhatItCannotRemove();
+  void removeFolderGitDoesNotKnowWithGitOn();
   void moveWithoutGitReportsAFailedMove();
   void aFailedForcedMoveWithoutGitKeepsTheDestination();
   void moveAndCopyCleanDotDotBeforeTheyLook();
@@ -305,6 +306,89 @@ void tst_imitatepass::reencryptEncryptArgvCarriesNoEncryptTo() {
     const int r = argv.indexOf(QStringLiteral("-r"));
     QCOMPARE(argv.value(r + 1), QStringLiteral("0123456789ABCDEF"));
   }
+#endif
+}
+
+/**
+ * @brief With Git on, a folder Git holds nothing of (new and empty, or with
+ *        only files never committed) is removed all the same. `git rm -rf`
+ *        fails on such a folder ("pathspec did not match any files") and
+ *        left it in the tree (issue 181). A probe that fails (exit 128) is
+ *        no answer: the folder stays on disk and git rm is asked.
+ */
+void tst_imitatepass::removeFolderGitDoesNotKnowWithGitOn() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake git");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("fresh")));
+  QVERIFY(root.mkpath(QStringLiteral("drafts/deeper")));
+  QVERIFY(root.mkpath(QStringLiteral("unsure")));
+  {
+    QFile f(root.filePath(QStringLiteral("drafts/deeper/never-added.gpg")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("x");
+  }
+  const QString gitLog = root.filePath("git-argv.log");
+  // Logs argv; ls-files exits with the code in the file "ls-files-code".
+  const QString git = root.filePath(QStringLiteral("probe-git.sh"));
+  {
+    QFile f(git);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") +
+            gitLog.toUtf8() +
+            "'\ncase \"$*\" in\n  *' ls-files '*) exit \"$(cat '" +
+            root.filePath(QStringLiteral("ls-files-code")).toUtf8() +
+            "')\";;\nesac\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto setCode = [&root](const QByteArray &code) {
+    QFile f(root.filePath(QStringLiteral("ls-files-code")));
+    return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+           f.write(code) == code.size();
+  };
+  AppSettings s =
+      settingsFor(storeDir.path(), QStringLiteral("/nonexistent/gpg"));
+  s.useGit = true;
+  s.gitExecutable = git;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  // Exit 1: Git tracks nothing there.
+  QVERIFY(setCode("1"));
+  pass.Remove(QStringLiteral("fresh/"), true);
+  pass.Remove(QStringLiteral("drafts/"), true);
+  QTest::qWait(200);
+  QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("fresh"))),
+           "the empty folder must be gone");
+  QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("drafts"))),
+           "the folder of uncommitted files must be gone");
+  QCOMPARE(criticalSpy.count(), 0);
+  QList<QStringList> calls = loggedCalls(gitLog);
+  QCOMPARE(calls.size(), 2);
+  for (const QStringList &call : std::as_const(calls)) {
+    QVERIFY2(call.contains(QStringLiteral("ls-files")),
+             qPrintable(call.join(' ')));
+  }
+
+  // Exit 128: no answer. Not removed from disk; git rm is asked.
+  QVERIFY(setCode("128"));
+  QFile::remove(gitLog);
+  pass.Remove(QStringLiteral("unsure/"), true);
+  QTRY_VERIFY_WITH_TIMEOUT(loggedCalls(gitLog).size() >= 3, 5000);
+  QVERIFY2(QFileInfo::exists(root.filePath(QStringLiteral("unsure"))),
+           "a failed probe must not remove the folder from disk");
+  calls = loggedCalls(gitLog);
+  QVERIFY2(calls.at(0).contains(QStringLiteral("ls-files")),
+           qPrintable(calls.at(0).join(' ')));
+  QVERIFY2(calls.at(1).contains(QStringLiteral("rm")) &&
+               calls.at(1).contains(QStringLiteral("-rf")),
+           qPrintable(calls.at(1).join(' ')));
 #endif
 }
 
