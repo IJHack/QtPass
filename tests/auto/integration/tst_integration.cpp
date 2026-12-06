@@ -4339,7 +4339,10 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   pin(outer + QStringLiteral("/plain"), false);
   pin(outer + QStringLiteral("/own"), true, false);
   const QByteArray ceilingBefore = qgetenv("GIT_CEILING_DIRECTORIES");
-  qputenv("GIT_CEILING_DIRECTORIES", QFile::encodeName(outer));
+  // Named through a link, as Git resolves it.
+  const QString outerLink = tmp.filePath(QStringLiteral("outer-link"));
+  QVERIFY(QFile::link(outer, outerLink));
+  qputenv("GIT_CEILING_DIRECTORIES", QFile::encodeName(outerLink));
   pin(outer + QStringLiteral("/ceiled"));
   if (ceilingBefore.isEmpty()) {
     qunsetenv("GIT_CEILING_DIRECTORIES");
@@ -4349,6 +4352,39 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   QVERIFY(attr.open(QIODevice::ReadOnly));
   QCOMPARE(attr.readAll(), once);
   attr.close();
+
+  // A linked store root is pinned where git, started in it, commits: in
+  // the target's repository, not one around the link.
+  const QString decoy = tmp.filePath(QStringLiteral("decoy"));
+  QVERIFY(QDir().mkpath(decoy));
+  QVERIFY2(initGitRepo(decoy, gitExe), "git repo setup should work");
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/real")));
+  QVERIFY(QFile::link(outer + QStringLiteral("/real"),
+                      decoy + QStringLiteral("/link")));
+  pin(decoy + QStringLiteral("/link"));
+  const QString linked = git(outer, {"check-attr", "text", "--", "real/x.gpg"});
+  QVERIFY2(linked.contains("real/x.gpg: text: unset"), qPrintable(linked));
+  {
+    QFile decoyAttr(decoy + QStringLiteral("/.git/info/attributes"));
+    QVERIFY(!decoyAttr.open(QIODevice::ReadOnly) ||
+            !decoyAttr.readAll().contains("QtPass"));
+  }
+
+  // Two folder names that differ in a character a marker cannot hold on
+  // one line keep a block each.
+  const QString odd = outer + QStringLiteral("/team?x");
+  const QString odder = outer + QStringLiteral("/team\nx");
+  QVERIFY(QDir().mkpath(odd));
+  if (QDir().mkpath(odder)) {
+    pin(odd);
+    pin(odder);
+    QVERIFY(attr.open(QIODevice::ReadOnly));
+    const QByteArray both = attr.readAll();
+    attr.close();
+    QVERIFY2(both.contains("byte-for-byte in /team?x\n") &&
+                 both.contains("byte-for-byte in /team\\nx\n"),
+             both.constData());
+  }
 
   // A store that is a worktree: the pin goes to the shared repository,
   // which Git reads for every worktree.

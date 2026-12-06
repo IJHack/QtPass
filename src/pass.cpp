@@ -1092,17 +1092,35 @@ const QLatin1String kPinFlags(" -text -filter -ident -working-tree-encoding");
  * @return true when Git goes on to @p parent.
  */
 auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
-  const QStringList ceilings =
-      qEnvironmentVariable("GIT_CEILING_DIRECTORIES")
-          .split(QDir::listSeparator(), Qt::SkipEmptyParts);
-  for (const QString &ceiling : ceilings) {
-    if (QDir::isAbsolutePath(ceiling) &&
-        QDir::cleanPath(ceiling) == QDir::cleanPath(parent)) {
+  // Git resolves each entry (links and all) until an empty one, and takes
+  // the entries after that as written.
+  bool resolve = true;
+  for (const QString &ceiling : qEnvironmentVariable("GIT_CEILING_DIRECTORIES")
+                                    .split(QDir::listSeparator())) {
+    if (ceiling.isEmpty()) {
+      resolve = false;
+      continue;
+    }
+    if (!QDir::isAbsolutePath(ceiling)) {
+      continue;
+    }
+    QString path = resolve ? QFileInfo(ceiling).canonicalFilePath() : QString();
+    if (path.isEmpty()) {
+      path = QDir::cleanPath(ceiling);
+    }
+    if (path == QDir::cleanPath(parent)) {
       return false;
     }
   }
 #ifdef Q_OS_UNIX
-  if (qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").isEmpty()) {
+  // A boolean as Git reads one: only a true value lets the search cross.
+  const QString across =
+      qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").toLower();
+  bool number = false;
+  const long long count = across.toLongLong(&number);
+  const bool crosses = (number && count != 0) || across == u"true" ||
+                       across == u"yes" || across == u"on";
+  if (!crosses) {
     struct stat here{};
     struct stat above{};
     if (::stat(QFile::encodeName(dir).constData(), &here) != 0 ||
@@ -1131,7 +1149,13 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
  */
 auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     -> QString {
-  QDir dir(QDir::cleanPath(QDir(store).absolutePath()));
+  // Resolved, as git started in the store sees it (its working directory
+  // has no links): a linked store root names the repository of its target.
+  QString start = QFileInfo(store).canonicalFilePath();
+  if (start.isEmpty()) {
+    start = QDir::cleanPath(QDir(store).absolutePath());
+  }
+  QDir dir(start);
   QStringList below;
   for (;;) {
     const QString dotGit = dir.absoluteFilePath(QStringLiteral(".git"));
@@ -1291,9 +1315,19 @@ void Pass::pinStoreGitAttributes() {
   QString marker =
       QStringLiteral("# QtPass: keep encrypted store files byte-for-byte");
   if (!prefix.isEmpty()) {
-    QString where = prefix;
-    where.replace(QLatin1Char('\n'), QLatin1Char('?'))
-        .replace(QLatin1Char('\r'), QLatin1Char('?'));
+    // One line, and two folder names never give one marker.
+    QString where;
+    for (const QChar c : prefix) {
+      if (c == u'\\') {
+        where += QStringLiteral("\\\\");
+      } else if (c == u'\n') {
+        where += QStringLiteral("\\n");
+      } else if (c == u'\r') {
+        where += QStringLiteral("\\r");
+      } else {
+        where += c;
+      }
+    }
     marker += QStringLiteral(" in /") + where;
   }
   QString block = marker + QLatin1Char('\n');
