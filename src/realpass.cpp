@@ -93,7 +93,9 @@ void RealPass::GitPull_b(int timeoutMs) {
     result = 1;
     err = pullReport(out, err);
   }
-  if (result != 0 && timer.elapsed() >= timeoutMs) {
+  // Out of time, whether in the pull or in the lookups after it: an
+  // unfinished check is no clean result.
+  if (timeoutMs >= 0 && timer.elapsed() >= timeoutMs) {
     emit statusMsg(pullTimedOut(timeoutMs), 5000);
   } else if (result != 0) {
     qCDebug(lcQtPass) << "Git pull failed with code:" << result;

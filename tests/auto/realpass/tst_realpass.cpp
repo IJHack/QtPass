@@ -1668,6 +1668,25 @@ void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
   QVERIFY(deliver(QString()));
   QCOMPARE(done.count(), 2);
   QCOMPARE(failed.count(), 3);
+
+  // The pull before an edit, done in time, with a lookup after it that
+  // runs out of what is left: no clean result, the timeout is said.
+  {
+    QFile f(settings.passExecutable);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\ncase \"$*\" in\n"
+            "  'git ls-files --unmerged') exec sleep 5 ;;\n"
+            "esac\nexit 0\n");
+  }
+  status.clear();
+  QElapsedTimer timer;
+  timer.start();
+  pass.GitPull_b(1500);
+  QVERIFY2(timer.elapsed() < 4500, "the lookup is held to the time limit");
+  QCOMPARE(status.count(), 1);
+  QVERIFY2(!status.first().at(0).toString().contains(
+               QStringLiteral("Git pull failed")),
+           qPrintable(status.first().at(0).toString()));
 #endif
 }
 
