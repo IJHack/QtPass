@@ -1513,12 +1513,16 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
   }
   QString tips;
   for (const QString &ref : refs.split(u'\n', Qt::SkipEmptyParts)) {
+    // A ref without a reflog lists nothing and succeeds; a failure leaves
+    // out what may be the only way to the leftover's version.
     QString seen;
     if (execBlocking(git,
                      {"-C", store, "reflog", "show", "--format=%H", ref, "--"},
-                     &seen) == 0) {
-      tips += seen;
+                     &seen) != 0) {
+      *known = false;
+      return false;
     }
+    tips += seen;
   }
   // Every version and removal those have had at the paths: merges
   // included (-m), and both sides of each (--full-history), as a merge
