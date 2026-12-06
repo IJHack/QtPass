@@ -531,6 +531,14 @@ private slots:
    */
   void focusInput();
   /**
+   * @brief Ask whether the store just opened is the one this device knows by
+   *        the same store ID (Pass::storeIdKnownForAnotherStore()): a store
+   *        moved or copied by the user, or another store's signed lists
+   *        copied in. Yes takes the ID for this store; No leaves the lists
+   *        refused. Nothing for any other store.
+   */
+  void askAboutSharedStoreId();
+  /**
    * @brief Ctrl+C on the tree: decrypt the current entry and let
    *        passwordFromFileToClipboard() copy its first line. The newest
    *        request wins (m_copyRequestFile). Does nothing while content
@@ -592,6 +600,8 @@ private:
    *        later show events leave the focus alone.
    */
   bool m_firstShowCompleted = false;
+  /// Whether askAboutSharedStoreId() has its question open.
+  bool m_askingAboutStoreId = false;
   /// Whether the application palette changed in this window's lifetime. A
   /// header palette a style stamps on the bars is only suspect after that:
   /// at startup the style's colours are fresh, however far from the window

@@ -2110,6 +2110,54 @@ auto Pass::recipientsForEditing(const QString &dir, const QString &passStore)
   return judgedRecipients(verdict, contents, gpgIdPath, why);
 }
 
+auto Pass::storeIdKnownForAnotherStore() -> std::optional<QString> {
+  const QString store = m_settings.passStore;
+  GpgIdSigner signer(m_settings.gpgExecutable,
+                     GpgIdSigner::keysFromSetting(m_settings.passSigningKey));
+  signer.setStoreRoot(store);
+  if (!signer.enabled() || store.isEmpty()) {
+    return std::nullopt;
+  }
+  const QString gpgIdFile = QDir(store).filePath(QStringLiteral(".gpg-id"));
+  // The record first, on the bytes as they are: gpg runs only for the rare
+  // store that will be asked about.
+  const std::optional<QByteArray> bytes =
+      Util::readRegularFileInStore(store, gpgIdFile, Util::kMaxGpgIdBytes);
+  if (!bytes) {
+    return std::nullopt;
+  }
+  const auto idOf =
+      [&store](const QByteArray &contents) -> std::optional<QString> {
+    const std::optional<GpgIdGeneration::Header> header =
+        GpgIdGeneration::parse(contents);
+    if (!header || !header->store ||
+        !GpgIdGeneration::storeIdOfAnotherStore(store, *header->store)) {
+      return std::nullopt;
+    }
+    return header->store;
+  };
+  if (!idOf(*bytes)) {
+    return std::nullopt;
+  }
+  // Asked about only what the signing key vouches for.
+  QByteArray verified;
+  if (!signer.verifyFile(gpgIdFile, &verified)) {
+    return std::nullopt;
+  }
+  return idOf(verified);
+}
+
+auto Pass::adoptStoreId(const QString &id) -> bool {
+  QString why;
+  if (GpgIdGeneration::adoptStoreId(m_settings.passStore, id, &why)) {
+    return true;
+  }
+  if (!why.isEmpty()) {
+    emit critical(tr("Cannot update"), why);
+  }
+  return false;
+}
+
 auto Pass::getRecipientList(const QString &for_file, const QString &passStore)
     -> QStringList {
   const QString gpgIdPath = getGpgIdPath(for_file, passStore);

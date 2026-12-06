@@ -677,6 +677,27 @@ public:
   auto recipientsForEditing(const QString &dir, const QString &passStore)
       -> RecipientsForEditing;
   /**
+   * @brief The store ID of this store's top recipient list, when it is
+   * validly signed, this device knows no ID for this store yet, and it
+   * knows another store by that ID.
+   *
+   * So when the store was moved or copied to this folder, and also when
+   * another store's signed lists were copied into it. Lists carrying the ID
+   * are refused until adoptStoreId(); the main window asks when a store is
+   * opened.
+   * @return The ID to ask about; nothing otherwise, also without a signing
+   *         key.
+   */
+  auto storeIdKnownForAnotherStore() -> std::optional<QString>;
+  /**
+   * @brief Take @p id as this store's ID: the user said this store is the
+   * one this device knows by it, moved or copied. Reports a record that
+   * could not be written through critical().
+   * @param id The ID storeIdKnownForAnotherStore() returned.
+   * @return Whether the store is now known by it.
+   */
+  auto adoptStoreId(const QString &id) -> bool;
+  /**
    * @brief Init(), but only while the list of @p dir still reads as the
    *        caller read it with recipientsForEditing().
    *

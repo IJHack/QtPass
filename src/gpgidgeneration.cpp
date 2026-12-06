@@ -358,6 +358,19 @@ struct Transaction {
     return it.value();
   }
 
+  /// Whether @p id is what this device knows a store other than the one
+  /// with @p key by.
+  [[nodiscard]] auto heldByAnotherStore(const QString &key,
+                                        const QString &id) const -> bool {
+    const Stores &stores = record().stores;
+    for (auto it = stores.constBegin(); it != stores.constEnd(); ++it) {
+      if (it.key() != key && it.value() == id) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /// Remember @p id for the store with @p key, through to disk.
   auto pinStore(const QString &key, const QString &id, QString *error) -> bool {
     Stores updated = record().stores;
@@ -802,6 +815,21 @@ auto GpgIdGeneration::acceptAgainstRecord(const QString &gpgIdFile,
                    t.storesFile, error)) {
     return Verdict::WrongStore;
   }
+  // Before any first-sight pin below: an id this device knows another
+  // store by is that store's list copied in, or that store moved or
+  // copied here. Which, the user says (adoptStoreId()).
+  if (!pinned && header.store &&
+      t.heldByAnotherStore(storeKey, *header.store)) {
+    if (error)
+      *error = tr("The signed recipient list %1 carries the store ID %2, "
+                  "which this device knows another password store by, and is "
+                  "not used. It may have been copied here from that store. "
+                  "If this store is that store, moved or copied to this "
+                  "folder, open it again (switch profiles or restart) and "
+                  "answer the question about it.")
+                   .arg(gpgIdFile, *header.store);
+    return Verdict::WrongStore;
+  }
   if (generation < last) {
     return staleList(gpgIdFile, header, last, t.path, error);
   }
@@ -909,14 +937,42 @@ auto GpgIdGeneration::storeIdFor(const QString &storeRoot,
     return pinned;
   }
   // Joining a store that has an id already: take it over, rather than
-  // giving the store a second one every other device would refuse.
-  QString id = onDisk && isStoreId(onDisk->toLatin1())
+  // giving the store a second one every other device would refuse. Not
+  // one this device knows another store by: accept() refuses its lists.
+  QString id = onDisk && isStoreId(onDisk->toLatin1()) &&
+                       !t.heldByAnotherStore(storeKey, *onDisk)
                    ? *onDisk
                    : QUuid::createUuid().toString(QUuid::Id128).toLower();
   if (!t.pinStore(storeKey, id, error)) {
     return std::nullopt;
   }
   return id;
+}
+
+auto GpgIdGeneration::storeIdOfAnotherStore(const QString &storeRoot,
+                                            const QString &id) -> bool {
+  Transaction t;
+  if (!t.ok(nullptr)) {
+    return false;
+  }
+  const QString storeKey = key(storeRoot);
+  return !t.store(storeKey) && t.heldByAnotherStore(storeKey, id);
+}
+
+auto GpgIdGeneration::adoptStoreId(const QString &storeRoot, const QString &id,
+                                   QString *error) -> bool {
+  Transaction t;
+  if (!t.ok(error)) {
+    return false;
+  }
+  if (!isStoreId(id.toLatin1())) {
+    return false;
+  }
+  const QString storeKey = key(storeRoot);
+  if (const std::optional<QString> pinned = t.store(storeKey)) {
+    return *pinned == id;
+  }
+  return t.pinStore(storeKey, id, error);
 }
 
 auto GpgIdGeneration::reserveNext(const QString &gpgIdFile,

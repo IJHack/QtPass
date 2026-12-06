@@ -131,6 +131,29 @@ public:
                          QString *error = nullptr) -> std::optional<QString>;
 
   /**
+   * @brief Whether this device knows no id for @p storeRoot yet and knows
+   * another store by @p id: a list carrying it is refused by accept()
+   * until the user says this is that store (adoptStoreId()).
+   * @param storeRoot The configured store.
+   * @param id A store id, as a list's store line carries it.
+   * @return false also when the record cannot be read.
+   */
+  static auto storeIdOfAnotherStore(const QString &storeRoot, const QString &id)
+      -> bool;
+
+  /**
+   * @brief Take @p id as the id of @p storeRoot although this device knows
+   * another store by it: the user said this store is that one, moved or
+   * copied. Does nothing for a store that has an id.
+   * @param storeRoot The configured store.
+   * @param id The store id to remember for it.
+   * @param error Receives why the record could not be read or written.
+   * @return Whether @p storeRoot is now known by @p id.
+   */
+  static auto adoptStoreId(const QString &storeRoot, const QString &id,
+                           QString *error = nullptr) -> bool;
+
+  /**
    * @brief The store-relative folder of @p gpgIdFile, as written in and
    * compared against the folder line: `.` for the store root, `/`-separated,
    * from canonical paths, lower-cased on Windows.

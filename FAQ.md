@@ -252,6 +252,13 @@ Do not press **Save** by habit. Check the names. If the folder should have its o
 
 The question is not a check on every save. A new entry in a folder that holds one entry this device knows is saved without it, whoever the list names, and the `pass` backend does not ask at all.
 
+### Opening a store asks "Same password store?"
+
+With a signing key, each store has an ID that its signed recipient lists carry, and QtPass remembers which folder it knows each ID for. The question comes when the store you open carries the ID of a store this device knows in another folder.
+
+- You moved the store, or cloned or copied it a second time: answer **Yes**. QtPass then knows this folder by the same ID.
+- You did nothing of the kind: answer **No**. Someone may have copied the other store's signed lists into this one. The lists stay refused until a holder of the signing key opens **Users**, selects the recipients afresh and saves; the store then gets an ID of its own.
+
 ### Users lists "Key not found in keyring" or "Not looked up in keyring"
 
 The **Users** dialog ticks every key that a line in `.gpg-id` names, by fingerprint, key ID (of the key, or of one of its subkeys when the line ends in `!`), email address or any of its user IDs.
