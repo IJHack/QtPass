@@ -1008,22 +1008,25 @@ e-mail</translation>
 <context>
     <name>Executor</name>
     <message>
-        <location filename="../src/executor.cpp" line="388"/>
+        <location filename="../src/executor.cpp" line="408"/>
         <source>No executable configured for this command</source>
         <translation>Nenhum executável configurado para este comando</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="420"/>
+        <location filename="../src/executor.cpp" line="440"/>
         <source>Failed to start %1</source>
         <translation>Falha ao iniciar %1</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="806"/>
+        <location filename="../src/executor.cpp" line="863"/>
+        <location filename="../src/realpass.cpp" line="898"/>
+        <location filename="../src/realpass.cpp" line="964"/>
+        <location filename="../src/realpass.cpp" line="1098"/>
         <source>%1 was stopped</source>
         <translation type="unfinished">%1 foi interrompido</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="822"/>
+        <location filename="../src/executor.cpp" line="879"/>
         <source>%1 crashed or was killed</source>
         <translation>%1 terminou inesperadamente ou foi morto</translation>
     </message>
@@ -1372,7 +1375,7 @@ e-mail</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="635"/>
         <location filename="../src/imitatepass.cpp" line="920"/>
-        <location filename="../src/realpass.cpp" line="150"/>
+        <location filename="../src/realpass.cpp" line="219"/>
         <source>Signature for %1 is invalid.</source>
         <translation>Assinatura para %1 é inválida.</translation>
     </message>
@@ -1399,22 +1402,22 @@ e-mail</translation>
         <translation>Não foi possível ler a chave de cifragem a ser utilizada, o ficheiro .gpg-id não existe ou é inválido.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1551"/>
+        <location filename="../src/pass.cpp" line="1776"/>
         <source>Cannot check the recipient list</source>
         <translation type="unfinished">Não é possível verificar a lista de destinatários</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1553"/>
+        <location filename="../src/pass.cpp" line="1778"/>
         <source>%1 Whether %2 was removed cannot be told, so nothing was encrypted.</source>
         <translation type="unfinished">%1 Não é possível saber se %2 foi removido, por isso nada foi cifrado.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1560"/>
+        <location filename="../src/pass.cpp" line="1785"/>
         <source>Recipient list missing</source>
         <translation type="unfinished">Lista de destinatários em falta</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1561"/>
+        <location filename="../src/pass.cpp" line="1786"/>
         <source>The signed recipient list %1 is missing or is not a regular file. QtPass does not fall back to a parent folder&apos;s list for it: that list was not signed for this folder. If a link is under that name, remove it. Then open Users for that folder and save its recipients, which writes and signs a fresh list.</source>
         <translation type="unfinished">A lista de destinatários assinada %1 não existe ou não é um ficheiro normal. O QtPass não recorre à lista de uma pasta superior em vez dela: essa lista não foi assinada para esta pasta. Se existir uma ligação com esse nome, remova-a. Depois abra Utilizadores para essa pasta e guarde os respetivos destinatários, o que escreve e assina uma lista nova.</translation>
     </message>
@@ -1495,7 +1498,7 @@ Não poderá alterar a lista de utilizadores!</translation>
         <location filename="../src/imitatepass.cpp" line="270"/>
         <location filename="../src/imitatepass.cpp" line="634"/>
         <location filename="../src/imitatepass.cpp" line="1102"/>
-        <location filename="../src/realpass.cpp" line="154"/>
+        <location filename="../src/realpass.cpp" line="223"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Verifique a assinatura do ficheiro .gpg-id!</translation>
     </message>
@@ -1601,13 +1604,13 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         <translation>Não foi possível recifrar %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1500"/>
+        <location filename="../src/imitatepass.cpp" line="1654"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
         <translation type="unfinished">O repositório Git das palavras-passe tem ficheiros por fundir. Resolva o conflito com o Git antes de recifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2215"/>
-        <location filename="../src/realpass.cpp" line="1431"/>
+        <location filename="../src/imitatepass.cpp" line="2389"/>
+        <location filename="../src/realpass.cpp" line="1591"/>
         <source>Re-encryption failed</source>
         <translation>Falha na recifragem</translation>
     </message>
@@ -1624,100 +1627,104 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         <translation type="obsolete">Não foi possível remover a cópia de segurança %1 após a recifragem; pode ser apagada em segurança.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1473"/>
+        <location filename="../src/imitatepass.cpp" line="1627"/>
         <source>Creating backup commit</source>
         <translation>Criando commit de backup</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1487"/>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1525"/>
+        <location filename="../src/imitatepass.cpp" line="1641"/>
+        <location filename="../src/imitatepass.cpp" line="1669"/>
+        <location filename="../src/imitatepass.cpp" line="1681"/>
+        <location filename="../src/imitatepass.cpp" line="1687"/>
+        <location filename="../src/imitatepass.cpp" line="1699"/>
         <source>Backup commit failed</source>
         <translation>Commit de backup falhou</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1488"/>
-        <location filename="../src/imitatepass.cpp" line="1516"/>
+        <location filename="../src/imitatepass.cpp" line="1642"/>
+        <location filename="../src/imitatepass.cpp" line="1670"/>
+        <location filename="../src/imitatepass.cpp" line="1682"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Não foi possível inspecionar o estado do git. A recifragem foi abortada.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1499"/>
-        <location filename="../src/imitatepass.cpp" line="1877"/>
+        <location filename="../src/imitatepass.cpp" line="1653"/>
+        <location filename="../src/imitatepass.cpp" line="2051"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Operação Git incompleta</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1526"/>
+        <location filename="../src/imitatepass.cpp" line="1700"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>A recifragem foi abortada porque não foi possível criar uma cópia de segurança git.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1606"/>
-        <location filename="../src/imitatepass.cpp" line="2324"/>
+        <location filename="../src/imitatepass.cpp" line="1780"/>
+        <location filename="../src/imitatepass.cpp" line="2498"/>
         <source>A re-encryption is already running</source>
         <translation>Já está uma recifragem em curso</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1787"/>
         <source>Not a folder of the store</source>
         <translation type="unfinished">Não é uma pasta do repositório</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1788"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and was not re-encrypted.</source>
         <translation type="unfinished">%1 é uma ligação simbólica ou junção, ou está por detrás de uma. O destino dessa ligação não faz parte do repositório de palavras-passe e não foi recifrado.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1631"/>
+        <location filename="../src/imitatepass.cpp" line="1805"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Recifrar a partir da pasta %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1632"/>
+        <location filename="../src/imitatepass.cpp" line="1806"/>
         <source>Re-encrypting %1</source>
         <translation type="unfinished">A recifrar %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1711"/>
-        <location filename="../src/imitatepass.cpp" line="2297"/>
+        <location filename="../src/imitatepass.cpp" line="1885"/>
+        <location filename="../src/imitatepass.cpp" line="2471"/>
         <source>Updating password-store</source>
         <translation type="unfinished">A atualizar o repositório de palavras-passe</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1724"/>
-        <location filename="../src/imitatepass.cpp" line="1730"/>
-        <location filename="../src/imitatepass.cpp" line="1748"/>
+        <location filename="../src/imitatepass.cpp" line="1898"/>
+        <location filename="../src/imitatepass.cpp" line="1904"/>
+        <location filename="../src/imitatepass.cpp" line="1922"/>
         <source>Git pull failed</source>
         <translation>O Git pull falhou</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1725"/>
+        <location filename="../src/imitatepass.cpp" line="1899"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation type="unfinished">Não foi possível verificar se o repositório tem ficheiros por fundir após o pull. Verifique-o com o git antes de recifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1731"/>
+        <location filename="../src/imitatepass.cpp" line="1905"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation type="unfinished">O pull deixou o repositório com ficheiros por fundir. Resolva o conflito antes de recifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1749"/>
+        <location filename="../src/imitatepass.cpp" line="1688"/>
+        <location filename="../src/imitatepass.cpp" line="1923"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation type="unfinished">O pull parou antes de o armazém estar atualizado com o remoto e pode ter deixado nele ficheiros dos commits recebidos. Verifique o armazém com o git antes de recifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1755"/>
+        <location filename="../src/imitatepass.cpp" line="1929"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation type="unfinished">O Git pull falhou, a recifrar o repositório tal como está</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1783"/>
+        <location filename="../src/imitatepass.cpp" line="1957"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
         <translation type="unfinished">Não foi possível ler %1: as suas entradas não foram recifradas</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1787"/>
+        <location filename="../src/imitatepass.cpp" line="1961"/>
         <source>%n entr(y/ies) skipped: a symlink, junction or special file is not part of the store.</source>
         <translation type="unfinished">
             <numerusform>%n entrada ignorada: uma ligação simbólica, junção ou ficheiro especial não faz parte do repositório.</numerusform>
@@ -1725,38 +1732,38 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1808"/>
+        <location filename="../src/imitatepass.cpp" line="1982"/>
         <source>GPG ID verification failed</source>
         <translation>Falha na verificação do ID GPG</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1809"/>
+        <location filename="../src/imitatepass.cpp" line="1983"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Não foi possível verificar .gpg-id para o diretório.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1886"/>
+        <location filename="../src/imitatepass.cpp" line="2060"/>
         <source>Not part of the store</source>
         <translation type="unfinished">Não faz parte do repositório</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1887"/>
+        <location filename="../src/imitatepass.cpp" line="2061"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">%1 é uma ligação simbólica ou junção, ou está por detrás de uma, após o pull. O destino dessa ligação não faz parte do repositório de palavras-passe e fica intacto.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1905"/>
+        <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>Recipients changed by the pull</source>
         <translation type="unfinished">Destinatários alterados pelo pull</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1906"/>
+        <location filename="../src/imitatepass.cpp" line="2080"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
         <translation type="unfinished">O pull alterou os destinatários de %1 depois de os ter guardado, pelo que nada foi recifrado: as entradas nela podem continuar cifradas para os destinatários anteriores, e quem acabou de remover pode ainda conseguir lê-las. Abra novamente a janela Utilizadores para essa pasta, verifique os destinatários e guarde.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1070"/>
-        <location filename="../src/imitatepass.cpp" line="2213"/>
+        <location filename="../src/imitatepass.cpp" line="2387"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... e mais %n</numerusform>
@@ -1764,7 +1771,7 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2216"/>
+        <location filename="../src/imitatepass.cpp" line="2390"/>
         <source>%n file(s) could not be re-encrypted:</source>
         <translation>
             <numerusform>Não foi possível recifrar %n ficheiro:</numerusform>
@@ -1772,13 +1779,13 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2264"/>
+        <location filename="../src/imitatepass.cpp" line="2438"/>
         <source>Re-encryption cancelled: %1 of %2 files checked, %3 re-encrypted, %4 failed</source>
         <translation>Recifragem cancelada: %1 de %2 ficheiros verificados, %3 recifrados, %4 falharam</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="191"/>
-        <location filename="../src/imitatepass.cpp" line="2293"/>
+        <location filename="../src/imitatepass.cpp" line="2467"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation type="unfinished">Não será feito push: uma recifragem anterior neste repositório não terminou</translation>
     </message>
@@ -1806,58 +1813,58 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         <translation type="unfinished">%1 já não é um ficheiro normal, ou é demasiado grande, e não foi recifrado.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2112"/>
+        <location filename="../src/imitatepass.cpp" line="2286"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
         <translation type="unfinished">%1 já não é um ficheiro normal, ou está atrás de uma ligação, e não foi recifrado.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2037"/>
+        <location filename="../src/imitatepass.cpp" line="2211"/>
         <source>a recipient gpg does not name</source>
         <translation type="unfinished">um destinatário que o gpg não identifica</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2057"/>
+        <location filename="../src/imitatepass.cpp" line="2231"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
         <translation type="unfinished">%1 não foi recifrado: passaria a ser legível por %2, e não pode ser lido para perguntar sobre isso (demasiado grande, ou não é um ficheiro normal).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2076"/>
+        <location filename="../src/imitatepass.cpp" line="2250"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
         <translation type="unfinished">não é possível saber quem são os destinatários (IDs de chave ocultos); passaria a ser legível por %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2079"/>
+        <location filename="../src/imitatepass.cpp" line="2253"/>
         <source>would become readable by %1</source>
         <translation type="unfinished">passaria a ser legível por %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2091"/>
+        <location filename="../src/imitatepass.cpp" line="2265"/>
         <source>may still be readable by someone taken off the list</source>
         <translation type="unfinished">pode ainda ser legível por alguém retirado da lista</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2093"/>
+        <location filename="../src/imitatepass.cpp" line="2267"/>
         <source>still readable by %1, who was removed</source>
         <translation type="unfinished">ainda legível por %1, que já não está na lista</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2288"/>
+        <location filename="../src/imitatepass.cpp" line="2462"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
         <translation type="unfinished">Sem push: uma entrada deixada como está ainda é legível por um destinatário removido</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2338"/>
+        <location filename="../src/imitatepass.cpp" line="2512"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
         <translation type="unfinished">Nada a recifrar: essas entradas não foram indicadas pela última execução</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2377"/>
-        <location filename="../src/imitatepass.cpp" line="2386"/>
+        <location filename="../src/imitatepass.cpp" line="2551"/>
+        <location filename="../src/imitatepass.cpp" line="2560"/>
         <source>Recipients not committed</source>
         <translation type="unfinished">Destinatários sem commit</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2378"/>
+        <location filename="../src/imitatepass.cpp" line="2552"/>
         <source>The recipients of %1 were changed and its entries were re-encrypted to them, but the Git commit failed:
 
 %2
@@ -1870,7 +1877,7 @@ The change is not committed or pushed yet. Fix the Git problem, then commit the 
 A alteração ainda não teve commit nem push. Corrija o problema do Git e depois faça o commit das alterações ou guarde novamente os destinatários.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2387"/>
+        <location filename="../src/imitatepass.cpp" line="2561"/>
         <source>The recipients of %1 were changed, but the Git commit failed:
 
 %2
@@ -1883,32 +1890,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 A recifragem não foi concluída, por isso algumas ou todas as entradas continuam cifradas para os destinatários anteriores, que ainda as conseguem ler. Nada teve commit nem push. Corrija o problema do Git e depois guarde novamente os destinatários.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2526"/>
+        <location filename="../src/imitatepass.cpp" line="2700"/>
         <source>Move failed</source>
         <translation type="unfinished">Falha ao mover</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2527"/>
+        <location filename="../src/imitatepass.cpp" line="2701"/>
         <source>Could not move %1 to %2.</source>
         <translation type="unfinished">Não foi possível mover %1 para %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2558"/>
+        <location filename="../src/imitatepass.cpp" line="2732"/>
         <source>Move not started</source>
         <translation type="unfinished">Movimentação não iniciada</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2559"/>
+        <location filename="../src/imitatepass.cpp" line="2733"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
         <translation type="unfinished">%1 ainda está a ser movido ou recifrado. Mova-o novamente quando isso terminar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2699"/>
+        <location filename="../src/imitatepass.cpp" line="2873"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Executável do Git não configurado, a ignorar o git</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2796"/>
+        <location filename="../src/imitatepass.cpp" line="2970"/>
         <source>gpg wrote no ciphertext for %1.</source>
         <translation>O gpg não escreveu nenhum texto cifrado para %1.</translation>
     </message>
@@ -1937,17 +1944,17 @@ A recifragem não foi concluída, por isso algumas ou todas as entradas continua
         <translation type="vanished">Falha ao recifrar %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2273"/>
+        <location filename="../src/imitatepass.cpp" line="2447"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Recifragem concluída: %1 bem-sucedida, %2 falhou</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2278"/>
+        <location filename="../src/imitatepass.cpp" line="2452"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Recifragem concluída: %1 ficheiros re-cifrados</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2302"/>
+        <location filename="../src/imitatepass.cpp" line="2476"/>
         <source>Not pushing: %n file(s) failed to re-encrypt</source>
         <translation>
             <numerusform>Não será feito push: falha ao recifrar %n ficheiro</numerusform>
@@ -1955,14 +1962,14 @@ A recifragem não foi concluída, por isso algumas ou todas as entradas continua
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2603"/>
-        <location filename="../src/imitatepass.cpp" line="2653"/>
+        <location filename="../src/imitatepass.cpp" line="2777"/>
+        <location filename="../src/imitatepass.cpp" line="2827"/>
         <source>Copy failed</source>
         <translation>Falha ao copiar</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2604"/>
-        <location filename="../src/imitatepass.cpp" line="2654"/>
+        <location filename="../src/imitatepass.cpp" line="2778"/>
+        <location filename="../src/imitatepass.cpp" line="2828"/>
         <source>Could not copy %1 to %2.</source>
         <translation>Não foi possível copiar %1 para %2.</translation>
     </message>
@@ -2320,14 +2327,14 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="446"/>
         <location filename="../src/mainwindow.ui" line="449"/>
-        <location filename="../src/mainwindow.cpp" line="2061"/>
+        <location filename="../src/mainwindow.cpp" line="2063"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="454"/>
         <location filename="../src/mainwindow.ui" line="457"/>
-        <location filename="../src/mainwindow.cpp" line="2070"/>
+        <location filename="../src/mainwindow.cpp" line="2072"/>
         <source>Delete</source>
         <translation>Remover</translation>
     </message>
@@ -2356,7 +2363,7 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="489"/>
-        <location filename="../src/mainwindow.cpp" line="2059"/>
+        <location filename="../src/mainwindow.cpp" line="2061"/>
         <source>Users</source>
         <translation>Utilizadores</translation>
     </message>
@@ -2555,7 +2562,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">De certeza que deseja remover %1%2?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1615"/>
+        <location filename="../src/mainwindow.cpp" line="1617"/>
         <source>Delete folder?</source>
         <translation>Remover pasta?</translation>
     </message>
@@ -2574,7 +2581,7 @@ p, li { white-space: pre-wrap; }
         <translation>Não foi possível decifrar esta entrada de palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1568"/>
+        <location filename="../src/mainwindow.cpp" line="1570"/>
         <source>Delete password?</source>
         <translation type="unfinished">Remover palavra-passe?</translation>
     </message>
@@ -2599,21 +2606,21 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Nenhum código OTP encontrado nesta entrada de senha</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1818"/>
+        <location filename="../src/mainwindow.cpp" line="1820"/>
         <source>Profile changed to %1</source>
         <translation>Perfil mudou para %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
         <location filename="../src/mainwindow.ui" line="441"/>
-        <location filename="../src/mainwindow.cpp" line="2057"/>
+        <location filename="../src/mainwindow.cpp" line="2059"/>
         <source>Add folder</source>
         <translation>Adicionar pasta</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="427"/>
         <location filename="../src/mainwindow.ui" line="430"/>
-        <location filename="../src/mainwindow.cpp" line="2058"/>
+        <location filename="../src/mainwindow.cpp" line="2060"/>
         <source>Add password</source>
         <translation type="unfinished">Adicionar palavra-passe</translation>
     </message>
@@ -2829,13 +2836,13 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/mainwindow.cpp" line="907"/>
         <location filename="../src/mainwindow.cpp" line="926"/>
-        <location filename="../src/mainwindow.cpp" line="1698"/>
+        <location filename="../src/mainwindow.cpp" line="1700"/>
         <source>OTP code copied to clipboard</source>
         <translation>Código OTP copiado para a área de transferência</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="930"/>
-        <location filename="../src/mainwindow.cpp" line="1686"/>
+        <location filename="../src/mainwindow.cpp" line="1688"/>
         <source>No OTP code found in this password entry</source>
         <translation>Nenhum código OTP encontrado nesta entrada de palavra-passe</translation>
     </message>
@@ -2887,12 +2894,12 @@ p, li { white-space: pre-wrap; }
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1503"/>
+        <location filename="../src/mainwindow.cpp" line="1508"/>
         <source>Invalid name</source>
         <translation>Nome inválido</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1504"/>
+        <location filename="../src/mainwindow.cpp" line="1509"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation type="unfinished">Esse nome apontaria para fora do repositório de palavras-passe. Escolha outro nome.</translation>
     </message>
@@ -2901,12 +2908,12 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished"> e todo o conteúdo?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1622"/>
+        <location filename="../src/mainwindow.cpp" line="1624"/>
         <source>Delete link?</source>
         <translation>Remover ligação?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1623"/>
+        <location filename="../src/mainwindow.cpp" line="1625"/>
         <source>%1 is a symbolic link or junction. Remove the link? What it points to is left alone.</source>
         <translation>%1 é uma ligação simbólica ou junção. Remover a ligação? O destino da ligação fica intacto.</translation>
     </message>
@@ -2915,28 +2922,28 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished"> e todo o conteúdo? &lt;br&gt;&lt;strong&gt;Atenção: há ficheiros inesperados na pasta dada, verificá-los antes de continuar.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1681"/>
+        <location filename="../src/mainwindow.cpp" line="1683"/>
         <source>No password selected for OTP generation</source>
         <translation>Nenhuma palavra-passe selecionada para geração OTP</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2056"/>
+        <location filename="../src/mainwindow.cpp" line="2058"/>
         <source>Open folder with file manager</source>
         <translation>Abrir pasta com gestor de ficheiros</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2066"/>
-        <location filename="../src/mainwindow.cpp" line="2170"/>
+        <location filename="../src/mainwindow.cpp" line="2068"/>
+        <location filename="../src/mainwindow.cpp" line="2172"/>
         <source>Rename folder</source>
         <translation>Renomear pasta</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2068"/>
+        <location filename="../src/mainwindow.cpp" line="2070"/>
         <source>Rename password</source>
         <translation>Renomear palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1966"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>Share</source>
         <translation>Partilhar</translation>
     </message>
@@ -3029,28 +3036,28 @@ Parar mesmo assim?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1569"/>
+        <location filename="../src/mainwindow.cpp" line="1571"/>
         <source>Are you sure you want to delete %1?</source>
         <translation>Tem a certeza de que pretende eliminar %1?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1576"/>
+        <location filename="../src/mainwindow.cpp" line="1578"/>
         <source>Are you sure you want to delete %1 and the whole content?</source>
         <translation>Tem a certeza de que pretende eliminar %1 e todo o seu conteúdo?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1592"/>
+        <location filename="../src/mainwindow.cpp" line="1594"/>
         <source>Attention: there are unexpected files in the given folder, check them before continuing.</source>
         <translation>Atenção: existem ficheiros inesperados na pasta indicada; verifique-os antes de continuar.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1600"/>
+        <location filename="../src/mainwindow.cpp" line="1602"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
         <translation type="unfinished">Não foi possível ler %1, pelo que o seu conteúdo é desconhecido.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1610"/>
+        <location filename="../src/mainwindow.cpp" line="1612"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation type="unfinished">
@@ -3059,91 +3066,91 @@ Parar mesmo assim?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1976"/>
+        <location filename="../src/mainwindow.cpp" line="1978"/>
         <source>Re-encrypt all passwords</source>
         <translation>Cifrar novamente todas as palavras-passe</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1981"/>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
         <source>Export my public key...</source>
         <translation>Exportar a minha chave pública…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1985"/>
+        <location filename="../src/mainwindow.cpp" line="1987"/>
         <source>Add recipient...</source>
         <translation>Adicionar destinatário…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1990"/>
+        <location filename="../src/mainwindow.cpp" line="1992"/>
         <source>What is this?</source>
         <translation>O que é isto?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2016"/>
+        <location filename="../src/mainwindow.cpp" line="2018"/>
         <source>%1 is no longer in the list.</source>
         <translation type="unfinished">%1 já não está na lista.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2126"/>
+        <location filename="../src/mainwindow.cpp" line="2128"/>
         <source>New folder</source>
         <translation>Nova pasta</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2127"/>
+        <location filename="../src/mainwindow.cpp" line="2129"/>
         <source>New folder: 
 (Will be placed in %1 )</source>
         <translation>Nova pasta:
 (Será posta em %1 )</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
-        <location filename="../src/mainwindow.cpp" line="2183"/>
+        <location filename="../src/mainwindow.cpp" line="2149"/>
+        <location filename="../src/mainwindow.cpp" line="2185"/>
         <source>Hidden folder</source>
         <translation type="unfinished">Pasta oculta</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
-        <location filename="../src/mainwindow.cpp" line="2184"/>
+        <location filename="../src/mainwindow.cpp" line="2150"/>
+        <location filename="../src/mainwindow.cpp" line="2186"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
         <translation type="unfinished">Uma pasta que comece com um ponto ficaria oculta na lista: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2170"/>
+        <location filename="../src/mainwindow.cpp" line="2172"/>
         <source>Rename folder to: </source>
         <translation>Renomeie pasta para: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2225"/>
+        <location filename="../src/mainwindow.cpp" line="2227"/>
         <source>Rename file to: </source>
         <translation>Renome ficheiro para: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2314"/>
+        <location filename="../src/mainwindow.cpp" line="2316"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>Esta entrada contém um segredo OTP, não uma palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2369"/>
+        <location filename="../src/mainwindow.cpp" line="2371"/>
         <source>Re-encrypting passwords...</source>
         <translation>A recifrar palavras-passe...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2370"/>
+        <location filename="../src/mainwindow.cpp" line="2372"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2378"/>
+        <location filename="../src/mainwindow.cpp" line="2380"/>
         <source>Cancelling re-encryption</source>
         <translation>A cancelar a recifragem</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2390"/>
+        <location filename="../src/mainwindow.cpp" line="2392"/>
         <source>Re-encrypting passwords: %1 of %2</source>
         <translation>A recifrar palavras-passe: %1 de %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2437"/>
+        <location filename="../src/mainwindow.cpp" line="2439"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... e mais %n</numerusform>
@@ -3151,12 +3158,12 @@ Parar mesmo assim?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2442"/>
+        <location filename="../src/mainwindow.cpp" line="2444"/>
         <source>Re-encrypt these too?</source>
         <translation type="unfinished">Recifrar também estas?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2443"/>
+        <location filename="../src/mainwindow.cpp" line="2445"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
             <numerusform>%n entrada aqui passaria a ser legível por pessoas da lista desta pasta que agora não a podem ler e que não acabou de adicionar, pelo que foi deixada como estava. Alguém que pode ler esta pasta pode tê-la copiado de uma pasta que não pode ler.</numerusform>
@@ -3164,24 +3171,24 @@ Parar mesmo assim?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2450"/>
+        <location filename="../src/mainwindow.cpp" line="2452"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
         <translation type="unfinished">Recifrá-las para os destinatários desta pasta? Caso contrário, continuam legíveis apenas por aqueles para quem estão cifradas agora.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2464"/>
-        <location filename="../src/mainwindow.cpp" line="2485"/>
-        <location filename="../src/mainwindow.cpp" line="2504"/>
+        <location filename="../src/mainwindow.cpp" line="2466"/>
+        <location filename="../src/mainwindow.cpp" line="2487"/>
+        <location filename="../src/mainwindow.cpp" line="2506"/>
         <source>Export public key</source>
         <translation>Exportar chave pública</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2465"/>
+        <location filename="../src/mainwindow.cpp" line="2467"/>
         <source>&lt;h3&gt;Export your public key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Exportar a sua chave pública&lt;/h3&gt;&lt;p&gt;Não está configurada nenhuma chave de assinatura. Defina uma em Definições do QtPass &amp;gt; chaves GPG, ou execute o seguinte num terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;De seguida envie o ficheiro aos seus colegas de equipa.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2486"/>
+        <location filename="../src/mainwindow.cpp" line="2488"/>
         <source>Your key cannot be exported on its own:
 
 %1</source>
@@ -3190,22 +3197,22 @@ Parar mesmo assim?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2533"/>
+        <location filename="../src/mainwindow.cpp" line="2535"/>
         <source>Not a folder of the store</source>
         <translation type="unfinished">Não é uma pasta do repositório</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2534"/>
+        <location filename="../src/mainwindow.cpp" line="2536"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">%1 é uma ligação simbólica ou junção, ou está por detrás de uma. O destino dessa ligação não faz parte do repositório de palavras-passe e fica intacto.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2542"/>
+        <location filename="../src/mainwindow.cpp" line="2544"/>
         <source>Sharing passwords with GPG</source>
         <translation>Partilhar palavras-passe com GPG</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2543"/>
+        <location filename="../src/mainwindow.cpp" line="2545"/>
         <source>&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Partilhar palavras-passe com GPG&lt;/h3&gt;&lt;p&gt;Para partilhar palavras-passe com outros utilizadores:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Exporte a sua chave pública&lt;/b&gt; e envie-a aos seus colegas de equipa&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importe as chaves públicas dos colegas de equipa&lt;/b&gt; para o seu chaveiro GPG&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cifre novamente as palavras-passe&lt;/b&gt; para que todos os destinatários as possam decifrar&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Apenas pessoas com uma chave secreta correspondente podem decifrar as palavras-passe.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Sugestão:&lt;/b&gt; Use a mesma chave GPG para todas as pastas partilhadas.&lt;/p&gt;&lt;p&gt;Consulte as FAQ para mais detalhes.&lt;/p&gt;</translation>
     </message>
@@ -3218,7 +3225,7 @@ Parar mesmo assim?</translation>
         <translation type="vanished">&lt;h3&gt;Exportar a sua chave pública&lt;/h3&gt;&lt;p&gt;Não está configurada nenhuma chave de assinatura. Defina uma em Definições do QtPass &amp;gt; chaves GPG, ou execute o seguinte num terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;De seguida envie o ficheiro aos seus colegas de equipa.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2505"/>
+        <location filename="../src/mainwindow.cpp" line="2507"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -3227,7 +3234,7 @@ Parar mesmo assim?</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2507"/>
+        <location filename="../src/mainwindow.cpp" line="2509"/>
         <source>No output from gpg.</source>
         <translation>Sem saída do gpg.</translation>
     </message>
@@ -3244,13 +3251,13 @@ Parar mesmo assim?</translation>
         <translation type="vanished">Reencriptar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2155"/>
-        <location filename="../src/mainwindow.cpp" line="2327"/>
+        <location filename="../src/mainwindow.cpp" line="2157"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2156"/>
+        <location filename="../src/mainwindow.cpp" line="2158"/>
         <source>Failed to create folder: %1</source>
         <translation>Falha ao criar a pasta: %1</translation>
     </message>
@@ -3259,8 +3266,8 @@ Parar mesmo assim?</translation>
         <translation type="vanished">Falha ao criar o ficheiro .gpg-id em: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2225"/>
-        <location filename="../src/mainwindow.cpp" line="2237"/>
+        <location filename="../src/mainwindow.cpp" line="2227"/>
+        <location filename="../src/mainwindow.cpp" line="2239"/>
         <source>Rename file</source>
         <translation>Renomear ficheiro</translation>
     </message>
@@ -3273,18 +3280,18 @@ Parar mesmo assim?</translation>
         <translation type="vanished">Renome ficheiro para: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2328"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>Directory does not exist: %1</source>
         <translation>O diretório não existe: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2336"/>
-        <location filename="../src/mainwindow.cpp" line="2371"/>
+        <location filename="../src/mainwindow.cpp" line="2338"/>
+        <location filename="../src/mainwindow.cpp" line="2373"/>
         <source>Re-encrypt passwords</source>
         <translation>Recifrar palavras-passe</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2337"/>
+        <location filename="../src/mainwindow.cpp" line="2339"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -3322,118 +3329,118 @@ Continua?</translation>
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="218"/>
+        <location filename="../src/pass.cpp" line="221"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>O diretório GPG configurado %1 não existe, a utilizar o chaveiro predefinido</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="226"/>
+        <location filename="../src/pass.cpp" line="229"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>O diretório GPG configurado %1 não existe, a utilizar o GNUPGHOME %2 do ambiente</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="246"/>
+        <location filename="../src/pass.cpp" line="249"/>
         <source>Invalid password length</source>
         <translation>Comprimento de palavra-passe inválido</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="247"/>
+        <location filename="../src/pass.cpp" line="250"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>Não é possível gerar uma palavra-passe de comprimento zero.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="272"/>
-        <location filename="../src/pass.cpp" line="284"/>
+        <location filename="../src/pass.cpp" line="275"/>
+        <location filename="../src/pass.cpp" line="287"/>
         <source>Password generation failed</source>
         <translation type="unfinished">Falhou a geração da palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="273"/>
+        <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">O pwgen (&quot;%1&quot;) não gerou nenhuma palavra-passe. Verifique o programa pwgen nas configurações, ou desative a opção &quot;Usar pwgen&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="285"/>
+        <location filename="../src/pass.cpp" line="288"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
         <translation type="unfinished">Não foi possível executar o pwgen (&quot;%1&quot;). Verifique o programa pwgen nas configurações, ou desative a opção &quot;Usar pwgen&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="299"/>
+        <location filename="../src/pass.cpp" line="302"/>
         <source>No characters chosen</source>
         <translation>Nenhum caracter escolhido</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="300"/>
+        <location filename="../src/pass.cpp" line="303"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation type="unfinished">Não foi possível gerar a palavra-passe. Não existem caracteres para escolher no conjunto definido na configuração!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="439"/>
-        <location filename="../src/pass.cpp" line="440"/>
+        <location filename="../src/pass.cpp" line="442"/>
+        <location filename="../src/pass.cpp" line="443"/>
         <source>No GPG executable configured</source>
         <translation>Nenhum executável GPG configurado</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="583"/>
+        <location filename="../src/pass.cpp" line="586"/>
         <source>A recipient key is held twice</source>
         <translation type="unfinished">Uma chave de destinatário corresponde a várias chaves</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="584"/>
+        <location filename="../src/pass.cpp" line="587"/>
         <source>Cannot check the recipient keys</source>
         <translation type="unfinished">Não é possível verificar as chaves dos destinatários</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="655"/>
+        <location filename="../src/pass.cpp" line="658"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation type="unfinished">O gpg não conseguiu listar o porta-chaves, pelo que o QtPass não pode saber se cada ID de chave e cada impressão digital na lista de destinatários designa uma única chave. Nada foi cifrado.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="663"/>
+        <location filename="../src/pass.cpp" line="666"/>
         <source>%1 is held by more than one key: %2</source>
         <translation type="unfinished">%1 corresponde a mais do que uma chave: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="667"/>
+        <location filename="../src/pass.cpp" line="670"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation type="unfinished">O gpg pode cifrar para qualquer uma delas, pelo que nada é cifrado para esta lista. Uma chave que contém como subchave a chave de outra pessoa foi criada para isso: examine-a e remova-a se não a esperava.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="829"/>
-        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="832"/>
+        <location filename="../src/pass.cpp" line="851"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>A cifragem falhou: a chave GPG expirou. Por favor renove ou substitua a chave.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="834"/>
-        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="837"/>
+        <location filename="../src/pass.cpp" line="856"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>A cifragem falhou: a chave GPG foi revogada.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="838"/>
-        <location filename="../src/pass.cpp" line="867"/>
+        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="870"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>A cifragem falhou: chave GPG do destinatário não encontrada ou inválida. Verifique que o ID da chave em .gpg-id está correcto e foi importado.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="842"/>
-        <location filename="../src/pass.cpp" line="871"/>
+        <location filename="../src/pass.cpp" line="845"/>
+        <location filename="../src/pass.cpp" line="874"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>A cifragem falhou. Verifique que a sua chave GPG é válida.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="864"/>
         <source>Encryption failed: a recipient&apos;s GPG key cannot be used. It may have expired or been revoked, have no encryption subkey, or not be trusted; gpg&apos;s message below says which.</source>
         <translation type="unfinished">A cifragem falhou: a chave GPG de um destinatário não pode ser usada. Pode ter expirado ou sido revogada, não ter subchave de cifragem ou não ser de confiança; a mensagem do gpg abaixo indica qual.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="928"/>
+        <location filename="../src/pass.cpp" line="931"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Guardado, mas sem commit</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="929"/>
+        <location filename="../src/pass.cpp" line="932"/>
         <source>The entry is saved in the store, but recording it in git failed. What was reported:
 
 %1</source>
@@ -3442,156 +3449,156 @@ Continua?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1357"/>
+        <location filename="../src/pass.cpp" line="1582"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">%1 é uma ligação simbólica ou junção, ou está por detrás de uma. O destino dessa ligação não faz parte do repositório de palavras-passe e fica intacto.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1374"/>
+        <location filename="../src/pass.cpp" line="1599"/>
         <source>%1 is not inside the password store. Recipients are set for the store or a folder in it.</source>
         <translation type="unfinished">%1 não está dentro do repositório de palavras-passe. Os destinatários estão definidos para o repositório ou uma pasta nele.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1393"/>
-        <location filename="../src/pass.cpp" line="1396"/>
+        <location filename="../src/pass.cpp" line="1618"/>
+        <location filename="../src/pass.cpp" line="1621"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">rebase</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1399"/>
+        <location filename="../src/pass.cpp" line="1624"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">merge</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1402"/>
+        <location filename="../src/pass.cpp" line="1627"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1405"/>
+        <location filename="../src/pass.cpp" line="1630"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1412"/>
+        <location filename="../src/pass.cpp" line="1637"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
         <translation type="unfinished">cherry-pick ou revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1436"/>
+        <location filename="../src/pass.cpp" line="1661"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
         <translation type="unfinished">O repositório Git das palavras-passe está a meio de um %1. Conclua-o ou cancele-o com o Git antes de alterar o repositório de palavras-passe; caso contrário, o que alterar pode perder-se.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1449"/>
+        <location filename="../src/pass.cpp" line="1674"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
         <translation type="unfinished">O repositório de palavras-passe está a ser atualizado (está em curso um Git pull). Aguarde até que termine e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1454"/>
+        <location filename="../src/pass.cpp" line="1679"/>
         <source>Update in progress</source>
         <translation type="unfinished">Atualização em curso</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1482"/>
+        <location filename="../src/pass.cpp" line="1707"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
         <translation type="unfinished">A lista de destinatários desta pasta mudou depois de a caixa de diálogo de utilizadores a ter lido, por exemplo devido a uma atualização a partir do Git. Nada foi escrito. Abra novamente a caixa de diálogo para ver a nova lista.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1487"/>
-        <location filename="../src/pass.cpp" line="1501"/>
+        <location filename="../src/pass.cpp" line="1712"/>
+        <location filename="../src/pass.cpp" line="1726"/>
         <source>Recipients not changed</source>
         <translation type="unfinished">Destinatários não alterados</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1497"/>
+        <location filename="../src/pass.cpp" line="1722"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
         <translation type="unfinished">Outra operação ainda está em curso. Aguarde até que termine e depois guarde novamente os destinatários.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1515"/>
+        <location filename="../src/pass.cpp" line="1740"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Operação Git incompleta</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1524"/>
+        <location filename="../src/pass.cpp" line="1749"/>
         <source>Not part of the store</source>
         <translation type="unfinished">Não faz parte do repositório</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1616"/>
+        <location filename="../src/pass.cpp" line="1841"/>
         <source>The generation record of the recipient lists cannot be read.</source>
         <translation type="unfinished">O registo de gerações das listas de destinatários não pode ser lido.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1787"/>
+        <location filename="../src/pass.cpp" line="2012"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2), so nothing is preselected. Check it before choosing recipients here: OK writes a new list over it.</source>
         <translation type="unfinished">%1 não pode ser lido como uma lista de destinatários (um ficheiro regular com no máximo %2), portanto, nada é pré-selecionado. Verifique-o antes de escolher os destinatários aqui: OK escreve uma nova lista por cima dele.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1800"/>
+        <location filename="../src/pass.cpp" line="2025"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished">O pass lê %1 de forma diferente desta caixa de diálogo (%2), pelo que pode cifrar para destinatários que não são mostrados aqui. O QtPass não vai cifrar com ela através do pass: verifique os destinatários e depois OK escreve a lista de novo.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1818"/>
+        <location filename="../src/pass.cpp" line="2043"/>
         <source>The recipient list %1 is missing or is not a regular file, so nothing is preselected: the list of a parent folder was not signed for this one. Select this folder&apos;s recipients yourself; OK writes and signs a fresh list.</source>
         <translation type="unfinished">A lista de destinatários %1 não existe ou não é um ficheiro normal, por isso nada está pré-selecionado: a lista de uma pasta superior não foi assinada para esta. Selecione manualmente os destinatários desta pasta; OK escreve e assina uma lista nova.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1823"/>
+        <location filename="../src/pass.cpp" line="2048"/>
         <source>%1 Nothing is preselected: whether %2 was removed cannot be told.</source>
         <translation type="unfinished">%1 Nada está pré-selecionado: não é possível saber se %2 foi removido.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1838"/>
+        <location filename="../src/pass.cpp" line="2063"/>
         <source>The recipient list %1 does not verify against the signing key, so nothing is preselected: saving would sign whatever is in it. Select the recipients yourself; OK writes and signs a fresh list.</source>
         <translation>A lista de destinatários %1 não passa a verificação com a chave de assinatura, por isso nada está pré-selecionado: guardar assinaria o que quer que lá esteja. Selecione os destinatários manualmente; OK escreve e assina uma lista nova.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1888"/>
+        <location filename="../src/pass.cpp" line="2113"/>
         <source>it starts with a byte-order mark</source>
         <translation type="unfinished">começa por uma marca de ordem de bytes</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1891"/>
+        <location filename="../src/pass.cpp" line="2116"/>
         <source>it holds a NUL byte</source>
         <translation type="unfinished">contém um byte NUL</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1894"/>
+        <location filename="../src/pass.cpp" line="2119"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation type="unfinished">tem finais de linha do Windows (um retorno de carro)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1898"/>
+        <location filename="../src/pass.cpp" line="2123"/>
         <source>it is not valid UTF-8</source>
         <translation type="unfinished">não é UTF-8 válido</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1907"/>
+        <location filename="../src/pass.cpp" line="2132"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation type="unfinished">a linha %1 contém espaços em branco que não são espaços nem tabulações</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1913"/>
+        <location filename="../src/pass.cpp" line="2138"/>
         <source>line %1 starts with a dash</source>
         <translation type="unfinished">a linha %1 começa por um hífen</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1918"/>
+        <location filename="../src/pass.cpp" line="2143"/>
         <source>its last line has no line end</source>
         <translation type="unfinished">a última linha não tem final de linha</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/pass.cpp" line="1961"/>
+        <location filename="../src/pass.cpp" line="2186"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
             <numerusform>O Git pull não terminou em %n segundo; a editar a entrada tal como está aqui.</numerusform>
@@ -3599,7 +3606,7 @@ Continua?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1752"/>
+        <location filename="../src/pass.cpp" line="1977"/>
         <source>%1 Nothing is preselected: saving would sign whatever is in it. Select the recipients yourself.</source>
         <translation>%1 Nada está pré-selecionado: guardar assinaria o que quer que lá esteja. Selecione os destinatários manualmente.</translation>
     </message>
@@ -3609,7 +3616,7 @@ Continua?</translation>
     <message>
         <location filename="../src/passworddialog.ui" line="14"/>
         <location filename="../src/passworddialog.ui" line="120"/>
-        <location filename="../src/passworddialog.cpp" line="492"/>
+        <location filename="../src/passworddialog.cpp" line="504"/>
         <source>Password</source>
         <translation>Palavra-passe</translation>
     </message>
@@ -3620,7 +3627,7 @@ Continua?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.ui" line="82"/>
-        <location filename="../src/passworddialog.cpp" line="462"/>
+        <location filename="../src/passworddialog.cpp" line="474"/>
         <source>The folder of the password store the new entry goes into</source>
         <translation type="unfinished">A pasta do repositório de palavras-passe onde a nova entrada será colocada</translation>
     </message>
@@ -3698,17 +3705,17 @@ Continua?</translation>
         <translation type="unfinished">Modelo de campos do ficheiro .templates do repositório. Ctrl+T muda para o seguinte.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="97"/>
+        <location filename="../src/passworddialog.cpp" line="102"/>
         <source>New password</source>
         <translation>Nova palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="118"/>
+        <location filename="../src/passworddialog.cpp" line="123"/>
         <source>Decrypting…</source>
         <translation>A decifrar…</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="189"/>
+        <location filename="../src/passworddialog.cpp" line="194"/>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
@@ -3717,7 +3724,7 @@ If you did not expect this folder here, it may have been renamed or moved, and i
 Se não esperava esta pasta aqui, pode ter sido renomeada ou movida, e a sua própria lista de destinatários removida. Guardar mesmo assim?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="195"/>
+        <location filename="../src/passworddialog.cpp" line="200"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
@@ -3726,84 +3733,84 @@ If you did not change who may read this folder, its recipient list may have been
 Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sido alterada ou a pasta movida. Guardar mesmo assim?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="201"/>
+        <location filename="../src/passworddialog.cpp" line="206"/>
         <source>Give this entry new readers?</source>
         <translation type="unfinished">Dar novos leitores a esta entrada?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="247"/>
+        <location filename="../src/passworddialog.cpp" line="252"/>
         <source>Saving…</source>
         <translation type="unfinished">A guardar…</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="306"/>
+        <location filename="../src/passworddialog.cpp" line="311"/>
         <source>Still saving</source>
         <translation type="unfinished">Ainda a guardar</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="307"/>
+        <location filename="../src/passworddialog.cpp" line="312"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
         <translation type="unfinished">A entrada ainda está a ser guardada. Fechar o diálogo mesmo assim? Se depois a gravação falhar, o que escreveu será perdido.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="324"/>
+        <location filename="../src/passworddialog.cpp" line="334"/>
         <source>Not saved: %1</source>
         <translation type="unfinished">Não guardado: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="418"/>
+        <location filename="../src/passworddialog.cpp" line="430"/>
         <source>Give the entry a name.</source>
         <translation>Dê um nome à entrada.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="422"/>
+        <location filename="../src/passworddialog.cpp" line="434"/>
         <source>A name cannot end in /.</source>
         <translation>Um nome não pode terminar em /.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="438"/>
-        <location filename="../src/passworddialog.cpp" line="447"/>
+        <location filename="../src/passworddialog.cpp" line="450"/>
+        <location filename="../src/passworddialog.cpp" line="459"/>
         <source>That name would resolve outside the password store.</source>
         <translation type="unfinished">Esse nome apontaria para fora do repositório de palavras-passe.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2238"/>
-        <location filename="../src/passworddialog.cpp" line="391"/>
+        <location filename="../src/mainwindow.cpp" line="2240"/>
+        <location filename="../src/passworddialog.cpp" line="403"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
         <translation type="unfinished">Um nome ou pasta que comece com um ponto ficaria oculto na lista.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="397"/>
+        <location filename="../src/passworddialog.cpp" line="409"/>
         <source>%1 lies behind a symbolic link or junction, outside the password store.</source>
         <translation type="unfinished">%1 está por detrás de uma ligação simbólica ou junção, fora do repositório de palavras-passe.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="402"/>
+        <location filename="../src/passworddialog.cpp" line="414"/>
         <source>An entry called %1 already exists.</source>
         <translation>Já existe uma entrada chamada %1.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="405"/>
+        <location filename="../src/passworddialog.cpp" line="417"/>
         <source>%1 is a folder.</source>
         <translation>%1 é uma pasta.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="466"/>
+        <location filename="../src/passworddialog.cpp" line="478"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
         <translation type="unfinished">O caminho da pasta está abreviado acima; mantenha o ponteiro sobre ele para o ler por inteiro antes de guardar.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="488"/>
+        <location filename="../src/passworddialog.cpp" line="500"/>
         <source>Could not create the folder %1.</source>
         <translation>Não foi possível criar a pasta %1.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="868"/>
+        <location filename="../src/passworddialog.cpp" line="888"/>
         <source>Remove field</source>
         <translation>Remover campo</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1043"/>
+        <location filename="../src/passworddialog.cpp" line="1063"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
             <numerusform>Esta entrada tem uma linha de %n caráter, demasiado longa para editar aqui.</numerusform>
@@ -3811,27 +3818,27 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
         </translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="559"/>
+        <location filename="../src/passworddialog.cpp" line="573"/>
         <source>A field called %1 already exists.</source>
         <translation>Já existe um campo chamado %1.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="645"/>
+        <location filename="../src/passworddialog.cpp" line="659"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>URI otpauth:// ou segredo base32</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="686"/>
+        <location filename="../src/passworddialog.cpp" line="700"/>
         <source>Invalid OTP secret</source>
         <translation>Segredo OTP inválido</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="1000"/>
+        <location filename="../src/passworddialog.cpp" line="1020"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
         <translation type="unfinished">Esta entrada contém bytes que o QtPass não consegue guardar sem alterações, por isso não pode ser editada aqui.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1026"/>
+        <location filename="../src/passworddialog.cpp" line="1046"/>
         <source>This entry has %n line(s), too many to edit here.</source>
         <translation type="unfinished">
             <numerusform>Esta entrada tem %n linha, demasiadas para editar aqui.</numerusform>
@@ -3842,7 +3849,7 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
 <context>
     <name>PlainMessageBox</name>
     <message numerus="yes">
-        <location filename="../src/plainmessagebox.cpp" line="152"/>
+        <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... e mais %n</numerusform>
@@ -3850,12 +3857,12 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
         </translation>
     </message>
     <message>
-        <location filename="../src/plainmessagebox.cpp" line="158"/>
+        <location filename="../src/plainmessagebox.cpp" line="162"/>
         <source>Give these entries new readers?</source>
         <translation type="unfinished">Dar novos leitores a estas entradas?</translation>
     </message>
     <message>
-        <location filename="../src/plainmessagebox.cpp" line="160"/>
+        <location filename="../src/plainmessagebox.cpp" line="164"/>
         <source>pass re-encrypts every entry here, and these would become readable by someone on their recipient list who cannot read them now:
 
 %1
@@ -4194,87 +4201,87 @@ Uma entrada copiada de outra pasta pode acabar aqui desta forma. Continuar mesmo
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="73"/>
+        <location filename="../src/realpass.cpp" line="104"/>
         <source>Git pull failed: %1</source>
         <translation type="unfinished">O Git pull falhou: %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="100"/>
+        <location filename="../src/realpass.cpp" line="169"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation type="unfinished">Não será feito push: uma recifragem anterior neste repositório não terminou</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="548"/>
+        <location filename="../src/realpass.cpp" line="617"/>
         <source>Checking the recipient lists under %1…</source>
         <translation type="unfinished">A verificar as listas de destinatários em %1…</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="507"/>
+        <location filename="../src/realpass.cpp" line="576"/>
         <source>Cannot check the recipient lists</source>
         <translation type="unfinished">Não é possível verificar as listas de destinatários</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="179"/>
+        <location filename="../src/realpass.cpp" line="248"/>
         <source>Recipient list is a link</source>
         <translation type="unfinished">A lista de destinatários é uma ligação</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="180"/>
+        <location filename="../src/realpass.cpp" line="249"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
         <translation type="unfinished">%1 é uma ligação. O pass cifraria para os destinatários do ficheiro para onde ela aponta, enquanto o QtPass mostra a lista de uma pasta acima, pelo que nada foi cifrado. Substitua a ligação por uma cópia da lista, ou remova-a.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="207"/>
+        <location filename="../src/realpass.cpp" line="276"/>
         <source>Recipient list cannot be read</source>
         <translation type="unfinished">Não é possível ler a lista de destinatários</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="209"/>
+        <location filename="../src/realpass.cpp" line="278"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
         <translation type="unfinished">%1 não é um ficheiro normal com no máximo %2, pelo que o QtPass não pode mostrar para quem o pass cifraria. Nada foi cifrado. Verifique os destinatários dessa pasta em Utilizadores e prima OK para escrever a lista de novo.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="223"/>
+        <location filename="../src/realpass.cpp" line="292"/>
         <source>Recipient list reads differently</source>
         <translation type="unfinished">A lista de destinatários é lida de forma diferente</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="225"/>
+        <location filename="../src/realpass.cpp" line="294"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished">O pass lê %1 de forma diferente da caixa de diálogo Utilizadores (%2), pelo que poderia cifrar para destinatários que a caixa de diálogo não mostra. Nada foi cifrado. Verifique os destinatários dessa pasta em Utilizadores e prima OK para escrever a lista de novo.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="311"/>
+        <location filename="../src/realpass.cpp" line="380"/>
         <source>Not a password file</source>
         <translation type="unfinished">Não é um ficheiro de palavra-passe</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="314"/>
+        <location filename="../src/realpass.cpp" line="383"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
         <translation type="unfinished">%1 tem nome de palavra-passe, mas não é um ficheiro normal (por exemplo, um pipe com nome). O pass ficaria à espera dele para sempre, pelo que nada foi alterado. Remova-o e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="330"/>
+        <location filename="../src/realpass.cpp" line="399"/>
         <source>Name holds a line break</source>
         <translation type="unfinished">O nome contém uma quebra de linha</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="333"/>
+        <location filename="../src/realpass.cpp" line="402"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
         <translation type="unfinished">&quot;%1&quot; contém uma quebra de linha. O pass leria para ele a lista de destinatários de outra pasta, pelo que nada foi alterado. Mova-o ou mude-lhe o nome primeiro.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="579"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
         <translation type="unfinished">%1 contém um ficheiro ou pasta cujo nome não é UTF-8 válido. O QtPass não consegue ver o que está por trás desse nome, enquanto o pass o recifraria, pelo que nada foi alterado. Mude-lhe o nome e tente novamente.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/realpass.cpp" line="752"/>
+        <location filename="../src/realpass.cpp" line="838"/>
         <source>and %n more</source>
         <translation type="unfinished">
             <numerusform>e mais %n</numerusform>
@@ -4282,7 +4289,7 @@ Uma entrada copiada de outra pasta pode acabar aqui desta forma. Continuar mesmo
         </translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="807"/>
+        <location filename="../src/realpass.cpp" line="908"/>
         <source>The folder holds changes Git has not recorded, and pass would commit and push them along with this one:
 
 %1
@@ -4295,7 +4302,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
 Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="841"/>
+        <location filename="../src/realpass.cpp" line="942"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
@@ -4304,17 +4311,19 @@ Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.
 %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="852"/>
+        <location filename="../src/realpass.cpp" line="900"/>
+        <location filename="../src/realpass.cpp" line="953"/>
+        <location filename="../src/realpass.cpp" line="963"/>
         <source>Changes Git has not recorded</source>
         <translation type="unfinished">Alterações que o Git não registou</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="869"/>
+        <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Guardado, mas sem commit</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="870"/>
+        <location filename="../src/realpass.cpp" line="986"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
@@ -4323,35 +4332,37 @@ Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="890"/>
+        <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Eliminado, mas sem commit</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="891"/>
+        <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Isto desapareceu do armazém, mas o Git não registou a remoção, pelo que não é feito push dela, e um pull ou a cópia de um colega ainda o tem:
+
+%1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="926"/>
+        <location filename="../src/realpass.cpp" line="1048"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
         <translation type="unfinished">%1 contém um nome que o QtPass não consegue ler, pelo que não é possível saber se copiar a pasta copiaria algo de fora do armazém. Nada foi copiado.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="930"/>
+        <location filename="../src/realpass.cpp" line="1052"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation type="unfinished">%1 é uma ligação simbólica ou junção. Copiar a pasta que a contém copiaria, em alguns sistemas, aquilo para onde ela aponta para dentro do armazém. Nada foi copiado; remova primeiro a ligação.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="935"/>
-        <location filename="../src/realpass.cpp" line="1676"/>
+        <location filename="../src/realpass.cpp" line="1057"/>
+        <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not copied</source>
         <translation type="unfinished">Não copiado</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1003"/>
+        <location filename="../src/realpass.cpp" line="1136"/>
         <source>Git ignores these files only where they are now, and pass would commit and push them where they land:
 
 %1
@@ -4364,33 +4375,34 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
 Retire-os da pasta, ou faça com que o Git também os ignore lá, e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1008"/>
+        <location filename="../src/realpass.cpp" line="1100"/>
+        <location filename="../src/realpass.cpp" line="1141"/>
         <source>Ignored files would be committed</source>
         <translation type="unfinished">Ficheiros ignorados entrariam no commit</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1198"/>
+        <location filename="../src/realpass.cpp" line="1331"/>
         <source>Could not remove the link %1.</source>
         <translation>Não foi possível remover a ligação %1.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1199"/>
+        <location filename="../src/realpass.cpp" line="1332"/>
         <source>Delete failed</source>
         <translation>Falha ao remover</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1249"/>
+        <location filename="../src/realpass.cpp" line="1382"/>
         <source>The link %1 was removed, but git could not record it: %2</source>
         <translation type="unfinished">A ligação %1 foi removida, mas o git não conseguiu registá-la: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1251"/>
-        <location filename="../src/realpass.cpp" line="1458"/>
+        <location filename="../src/realpass.cpp" line="1384"/>
+        <location filename="../src/realpass.cpp" line="1618"/>
         <source>Delete incomplete</source>
         <translation type="unfinished">Eliminação incompleta</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1417"/>
+        <location filename="../src/realpass.cpp" line="1577"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
         <translation type="unfinished">Os destinatários foram alterados, mas não foi possível recifrar algumas entradas para eles: essas continuam cifradas para os destinatários anteriores, que ainda as podem ler. Com o Git, a alteração é registada num commit local e não é enviada (push): o QtPass não faz push deste repositório automaticamente até uma recifragem ser bem-sucedida, e um push feito manualmente envia-a.</translation>
     </message>
@@ -4399,22 +4411,22 @@ Retire-os da pasta, ou faça com que o Git também os ignore lá, e tente novame
         <translation type="obsolete">Os destinatários foram alterados, mas não foi possível recifrar algumas entradas para eles: essas continuam cifradas para os destinatários anteriores, que ainda as podem ler. Com o Git, a alteração foi registada num commit local e não foi enviada (push) agora; o próximo push irá enviá-la.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1455"/>
+        <location filename="../src/realpass.cpp" line="1615"/>
         <source>The link %1 was removed and git no longer tracks it, but the commit failed: %2</source>
         <translation type="unfinished">A ligação %1 foi removida e o git já não a acompanha, mas o commit falhou: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1672"/>
+        <location filename="../src/realpass.cpp" line="1832"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation type="unfinished">%1 já existe e o pass substituí-lo-ia. Nada foi alterado; mude primeiro o nome de um deles.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1676"/>
+        <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not moved</source>
         <translation type="unfinished">Não movido</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1732"/>
+        <location filename="../src/realpass.cpp" line="1892"/>
         <source>Search needs the GPG executable to be configured.</source>
         <translation>A pesquisa requer que o executável do GPG esteja configurado.</translation>
     </message>
@@ -4771,34 +4783,34 @@ Os elementos a vermelho não são válidos. Não será possível desencriptar ut
 <context>
     <name>Util</name>
     <message>
-        <location filename="../src/util.cpp" line="1813"/>
+        <location filename="../src/util.cpp" line="1859"/>
         <source>Cannot create a temporary file next to %1: %2</source>
         <translation>Não foi possível criar um ficheiro temporário junto a %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1825"/>
-        <location filename="../src/util.cpp" line="1917"/>
-        <location filename="../src/util.cpp" line="1947"/>
+        <location filename="../src/util.cpp" line="1871"/>
+        <location filename="../src/util.cpp" line="1963"/>
+        <location filename="../src/util.cpp" line="1993"/>
         <source>Cannot write %1: %2</source>
         <translation>Não foi possível escrever %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1850"/>
+        <location filename="../src/util.cpp" line="1896"/>
         <source>Failed to replace %1.</source>
         <translation>Falha ao substituir %1.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1855"/>
+        <location filename="../src/util.cpp" line="1901"/>
         <source>%1 already exists.</source>
         <translation>%1 já existe.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1857"/>
+        <location filename="../src/util.cpp" line="1903"/>
         <source>Failed to write %1.</source>
         <translation>Falha ao escrever %1.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1904"/>
+        <location filename="../src/util.cpp" line="1950"/>
         <source>%1 was swapped for another file while it was written.</source>
         <translation>%1 foi trocado por outro ficheiro enquanto era escrito.</translation>
     </message>
@@ -4807,12 +4819,12 @@ Os elementos a vermelho não são válidos. Não será possível desencriptar ut
         <translation type="obsolete">%1 foi substituído por uma ligação enquanto era escrito.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1930"/>
+        <location filename="../src/util.cpp" line="1976"/>
         <source>Cannot read %1.</source>
         <translation>Não foi possível ler %1.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1940"/>
+        <location filename="../src/util.cpp" line="1986"/>
         <source>Cannot read %1: %2</source>
         <translation>Não foi possível ler %1: %2</translation>
     </message>

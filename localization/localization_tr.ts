@@ -988,22 +988,25 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
 <context>
     <name>Executor</name>
     <message>
-        <location filename="../src/executor.cpp" line="388"/>
+        <location filename="../src/executor.cpp" line="408"/>
         <source>No executable configured for this command</source>
         <translation>Bu komut için yapılandırılmış çalıştırılabilir dosya yok</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="420"/>
+        <location filename="../src/executor.cpp" line="440"/>
         <source>Failed to start %1</source>
         <translation>%1 başlatılamadı</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="806"/>
+        <location filename="../src/executor.cpp" line="863"/>
+        <location filename="../src/realpass.cpp" line="898"/>
+        <location filename="../src/realpass.cpp" line="964"/>
+        <location filename="../src/realpass.cpp" line="1098"/>
         <source>%1 was stopped</source>
         <translation type="unfinished">%1 durduruldu</translation>
     </message>
     <message>
-        <location filename="../src/executor.cpp" line="822"/>
+        <location filename="../src/executor.cpp" line="879"/>
         <source>%1 crashed or was killed</source>
         <translation>%1 çöktü veya sonlandırıldı</translation>
     </message>
@@ -1351,7 +1354,7 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="635"/>
         <location filename="../src/imitatepass.cpp" line="920"/>
-        <location filename="../src/realpass.cpp" line="150"/>
+        <location filename="../src/realpass.cpp" line="219"/>
         <source>Signature for %1 is invalid.</source>
         <translation>%1 için imza geçersiz.</translation>
     </message>
@@ -1378,22 +1381,22 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
         <translation>Kullanılacak şifreleme anahtarı okunamadı, .gpg-id dosyası eksik veya geçersiz.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1551"/>
+        <location filename="../src/pass.cpp" line="1776"/>
         <source>Cannot check the recipient list</source>
         <translation type="unfinished">Alıcı listesi denetlenemiyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1553"/>
+        <location filename="../src/pass.cpp" line="1778"/>
         <source>%1 Whether %2 was removed cannot be told, so nothing was encrypted.</source>
         <translation type="unfinished">%1 %2 dosyasının kaldırılıp kaldırılmadığı anlaşılamıyor, bu nedenle hiçbir şey şifrelenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1560"/>
+        <location filename="../src/pass.cpp" line="1785"/>
         <source>Recipient list missing</source>
         <translation type="unfinished">Alıcı listesi eksik</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1561"/>
+        <location filename="../src/pass.cpp" line="1786"/>
         <source>The signed recipient list %1 is missing or is not a regular file. QtPass does not fall back to a parent folder&apos;s list for it: that list was not signed for this folder. If a link is under that name, remove it. Then open Users for that folder and save its recipients, which writes and signs a fresh list.</source>
         <translation type="unfinished">İmzalı alıcı listesi %1 eksik ya da normal bir dosya değil. QtPass bunun yerine üst klasörün listesini kullanmaz: o liste bu klasör için imzalanmadı. Bu adda bir bağlantı varsa kaldırın. Ardından o klasör için Kullanıcılar&apos;ı açın ve alıcılarını kaydedin; bu, yeni bir liste yazıp imzalar.</translation>
     </message>
@@ -1474,7 +1477,7 @@ Kullanıcı listesini değiştiremeyeceksiniz!</translation>
         <location filename="../src/imitatepass.cpp" line="270"/>
         <location filename="../src/imitatepass.cpp" line="634"/>
         <location filename="../src/imitatepass.cpp" line="1102"/>
-        <location filename="../src/realpass.cpp" line="154"/>
+        <location filename="../src/realpass.cpp" line="223"/>
         <source>Check .gpg-id file signature!</source>
         <translation>.gpg-id dosyasının imzasını gözden geçirin!</translation>
     </message>
@@ -1580,13 +1583,13 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
         <translation>%1 yeniden şifrelenemedi: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1500"/>
+        <location filename="../src/imitatepass.cpp" line="1654"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
         <translation type="unfinished">Parola deposunun Git deposunda birleştirilmemiş dosyalar var. Yeniden şifrelemeden önce çakışmayı Git ile çözün.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2215"/>
-        <location filename="../src/realpass.cpp" line="1431"/>
+        <location filename="../src/imitatepass.cpp" line="2389"/>
+        <location filename="../src/realpass.cpp" line="1591"/>
         <source>Re-encryption failed</source>
         <translation>Şifreleme başarısız oldu</translation>
     </message>
@@ -1603,158 +1606,162 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
         <translation type="obsolete">Yeniden şifrelemeden sonra %1 yedeği kaldırılamadı; güvenle silinebilir.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1473"/>
+        <location filename="../src/imitatepass.cpp" line="1627"/>
         <source>Creating backup commit</source>
         <translation>Yedek commit oluşturuluyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1487"/>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1525"/>
+        <location filename="../src/imitatepass.cpp" line="1641"/>
+        <location filename="../src/imitatepass.cpp" line="1669"/>
+        <location filename="../src/imitatepass.cpp" line="1681"/>
+        <location filename="../src/imitatepass.cpp" line="1687"/>
+        <location filename="../src/imitatepass.cpp" line="1699"/>
         <source>Backup commit failed</source>
         <translation>Yedek commit başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1488"/>
-        <location filename="../src/imitatepass.cpp" line="1516"/>
+        <location filename="../src/imitatepass.cpp" line="1642"/>
+        <location filename="../src/imitatepass.cpp" line="1670"/>
+        <location filename="../src/imitatepass.cpp" line="1682"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Git durumu kontrol edilemedi. Yeniden şifreleme iptal edildi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1499"/>
-        <location filename="../src/imitatepass.cpp" line="1877"/>
+        <location filename="../src/imitatepass.cpp" line="1653"/>
+        <location filename="../src/imitatepass.cpp" line="2051"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Tamamlanmamış Git işlemi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1526"/>
+        <location filename="../src/imitatepass.cpp" line="1700"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Yeniden şifreleme iptal edildi çünkü bir git yedek oluşturulamadı.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1606"/>
-        <location filename="../src/imitatepass.cpp" line="2324"/>
+        <location filename="../src/imitatepass.cpp" line="1780"/>
+        <location filename="../src/imitatepass.cpp" line="2498"/>
         <source>A re-encryption is already running</source>
         <translation>Zaten bir yeniden şifreleme işlemi sürüyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1787"/>
         <source>Not a folder of the store</source>
         <translation>Depoya ait bir klasör değil</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1788"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and was not re-encrypted.</source>
         <translation>%1 bir sembolik bağlantı ya da birleşim noktasıdır veya böyle bir bağlantının arkasında bulunuyor. Bağlantının işaret ettiği hedef parola deposunun parçası değildir ve yeniden şifrelenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1631"/>
+        <location filename="../src/imitatepass.cpp" line="1805"/>
         <source>Re-encrypting from folder %1</source>
         <translation>%1 klasöründen yeniden şifreleniyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1632"/>
+        <location filename="../src/imitatepass.cpp" line="1806"/>
         <source>Re-encrypting %1</source>
         <translation type="unfinished">%1 yeniden şifreleniyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1711"/>
-        <location filename="../src/imitatepass.cpp" line="2297"/>
+        <location filename="../src/imitatepass.cpp" line="1885"/>
+        <location filename="../src/imitatepass.cpp" line="2471"/>
         <source>Updating password-store</source>
         <translation>Parola deposu güncelleniyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1724"/>
-        <location filename="../src/imitatepass.cpp" line="1730"/>
-        <location filename="../src/imitatepass.cpp" line="1748"/>
+        <location filename="../src/imitatepass.cpp" line="1898"/>
+        <location filename="../src/imitatepass.cpp" line="1904"/>
+        <location filename="../src/imitatepass.cpp" line="1922"/>
         <source>Git pull failed</source>
         <translation>Git pull başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1725"/>
+        <location filename="../src/imitatepass.cpp" line="1899"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation>Pull sonrasında depoda birleştirilmemiş dosya olup olmadığı denetlenemedi. Yeniden şifrelemeden önce git ile denetleyin.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1731"/>
+        <location filename="../src/imitatepass.cpp" line="1905"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation>Pull işlemi depoda birleştirilmemiş dosyalar bıraktı. Yeniden şifrelemeden önce çakışmayı çözün.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1749"/>
+        <location filename="../src/imitatepass.cpp" line="1688"/>
+        <location filename="../src/imitatepass.cpp" line="1923"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation type="unfinished">Pull, depo uzak depoyla güncel hale gelmeden durdu ve çekilen commit&apos;lere ait dosyaları depoda bırakmış olabilir. Yeniden şifrelemeden önce depoyu git ile kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1755"/>
+        <location filename="../src/imitatepass.cpp" line="1929"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation>Git pull başarısız oldu, depo olduğu gibi yeniden şifreleniyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1783"/>
+        <location filename="../src/imitatepass.cpp" line="1957"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
         <translation type="unfinished">%1 okunamadı: içindeki girdiler yeniden şifrelenmedi</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1787"/>
+        <location filename="../src/imitatepass.cpp" line="1961"/>
         <source>%n entr(y/ies) skipped: a symlink, junction or special file is not part of the store.</source>
         <translation>
             <numerusform>%n girdi atlandı: sembolik bağlantı, birleşim noktası veya özel dosya deponun parçası değildir.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1808"/>
+        <location filename="../src/imitatepass.cpp" line="1982"/>
         <source>GPG ID verification failed</source>
         <translation>GPG ID doğrulama başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1809"/>
+        <location filename="../src/imitatepass.cpp" line="1983"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Dizin için .gpg-id doğrulanamadı.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1886"/>
+        <location filename="../src/imitatepass.cpp" line="2060"/>
         <source>Not part of the store</source>
         <translation type="unfinished">Deponun parçası değil</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1887"/>
+        <location filename="../src/imitatepass.cpp" line="2061"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">%1, pull sonrasında bir sembolik bağlantı ya da birleşim noktasıdır veya böyle bir bağlantının arkasında bulunuyor. Bağlantının işaret ettiği hedef parola deposunun parçası değildir ve olduğu gibi bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1905"/>
+        <location filename="../src/imitatepass.cpp" line="2079"/>
         <source>Recipients changed by the pull</source>
         <translation type="unfinished">Alıcılar pull ile değişti</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1906"/>
+        <location filename="../src/imitatepass.cpp" line="2080"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
         <translation type="unfinished">Pull işlemi, siz kaydettikten sonra %1 klasörünün alıcılarını değiştirdi, bu nedenle hiçbir şey yeniden şifrelenmedi: içindeki girdiler hâlâ önceki alıcılar için şifrelenmiş olabilir ve az önce kaldırdığınız kişiler bunları hâlâ okuyabilir. O klasör için Kullanıcılar penceresini yeniden açın, alıcıları kontrol edin ve kaydedin.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1070"/>
-        <location filename="../src/imitatepass.cpp" line="2213"/>
+        <location filename="../src/imitatepass.cpp" line="2387"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... ve %n tane daha</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2216"/>
+        <location filename="../src/imitatepass.cpp" line="2390"/>
         <source>%n file(s) could not be re-encrypted:</source>
         <translation>
             <numerusform>%n dosya yeniden şifrelenemedi:</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2264"/>
+        <location filename="../src/imitatepass.cpp" line="2438"/>
         <source>Re-encryption cancelled: %1 of %2 files checked, %3 re-encrypted, %4 failed</source>
         <translation>Yeniden şifreleme iptal edildi: %2 dosyadan %1 tanesi denetlendi, %3 yeniden şifrelendi, %4 başarısız oldu</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="191"/>
-        <location filename="../src/imitatepass.cpp" line="2293"/>
+        <location filename="../src/imitatepass.cpp" line="2467"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation type="unfinished">Git push yapılmıyor: bu depodaki önceki bir yeniden şifreleme tamamlanmadı</translation>
     </message>
@@ -1781,58 +1788,58 @@ Yeni eklenen parolaların hiçbirinin şifresini çözemeyeceksiniz!</translatio
         <translation type="unfinished">%1 artık normal bir dosya değil ya da çok büyük; yeniden şifrelenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2112"/>
+        <location filename="../src/imitatepass.cpp" line="2286"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
         <translation type="unfinished">%1 artık normal bir dosya değil ya da bir bağlantının arkasında; yeniden şifrelenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2037"/>
+        <location filename="../src/imitatepass.cpp" line="2211"/>
         <source>a recipient gpg does not name</source>
         <translation type="unfinished">gpg&apos;nin adlandırmadığı bir alıcı</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2057"/>
+        <location filename="../src/imitatepass.cpp" line="2231"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
         <translation type="unfinished">%1 yeniden şifrelenmedi: %2 tarafından okunabilir hale gelecekti ve bunu sormak için okunamıyor (çok büyük ya da normal bir dosya değil).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2076"/>
+        <location filename="../src/imitatepass.cpp" line="2250"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
         <translation type="unfinished">alıcıları belirlenemiyor (gizli anahtar kimlikleri); %1 tarafından okunabilir hale gelecekti</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2079"/>
+        <location filename="../src/imitatepass.cpp" line="2253"/>
         <source>would become readable by %1</source>
         <translation type="unfinished">%1 tarafından okunabilir hale gelecekti</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2091"/>
+        <location filename="../src/imitatepass.cpp" line="2265"/>
         <source>may still be readable by someone taken off the list</source>
         <translation type="unfinished">listeden çıkarılan biri tarafından hâlâ okunabilir olabilir</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2093"/>
+        <location filename="../src/imitatepass.cpp" line="2267"/>
         <source>still readable by %1, who was removed</source>
         <translation type="unfinished">listeden çıkarılan %1 tarafından hâlâ okunabilir</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2288"/>
+        <location filename="../src/imitatepass.cpp" line="2462"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
         <translation type="unfinished">Push yapılmıyor: olduğu gibi bırakılan bir girdi, çıkarılan bir alıcı tarafından hâlâ okunabilir</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2338"/>
+        <location filename="../src/imitatepass.cpp" line="2512"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
         <translation type="unfinished">Yeniden şifrelenecek bir şey yok: bu girdiler son çalıştırmada adlandırılmamıştı</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2377"/>
-        <location filename="../src/imitatepass.cpp" line="2386"/>
+        <location filename="../src/imitatepass.cpp" line="2551"/>
+        <location filename="../src/imitatepass.cpp" line="2560"/>
         <source>Recipients not committed</source>
         <translation type="unfinished">Alıcılar commit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2378"/>
+        <location filename="../src/imitatepass.cpp" line="2552"/>
         <source>The recipients of %1 were changed and its entries were re-encrypted to them, but the Git commit failed:
 
 %2
@@ -1845,7 +1852,7 @@ The change is not committed or pushed yet. Fix the Git problem, then commit the 
 Değişiklik henüz commit edilmedi ve gönderilmedi. Git sorununu giderin, ardından değişiklikleri commit edin ya da alıcıları yeniden kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2387"/>
+        <location filename="../src/imitatepass.cpp" line="2561"/>
         <source>The recipients of %1 were changed, but the Git commit failed:
 
 %2
@@ -1858,32 +1865,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü hâlâ önceki alıcılar için şifreli ve bu alıcılar onları hâlâ okuyabilir. Hiçbir şey commit edilmedi veya gönderilmedi. Git sorununu giderin, ardından alıcıları yeniden kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2526"/>
+        <location filename="../src/imitatepass.cpp" line="2700"/>
         <source>Move failed</source>
         <translation type="unfinished">Taşıma başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2527"/>
+        <location filename="../src/imitatepass.cpp" line="2701"/>
         <source>Could not move %1 to %2.</source>
         <translation type="unfinished">%1, %2 konumuna taşınamadı.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2558"/>
+        <location filename="../src/imitatepass.cpp" line="2732"/>
         <source>Move not started</source>
         <translation type="unfinished">Taşıma başlatılmadı</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2559"/>
+        <location filename="../src/imitatepass.cpp" line="2733"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
         <translation type="unfinished">%1 hâlâ taşınıyor ya da yeniden şifreleniyor. Bu işlem bittikten sonra yeniden taşıyın.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2699"/>
+        <location filename="../src/imitatepass.cpp" line="2873"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Git çalıştırılabilir dosyası yapılandırılmamış, git atlanıyor</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2796"/>
+        <location filename="../src/imitatepass.cpp" line="2970"/>
         <source>gpg wrote no ciphertext for %1.</source>
         <translation>gpg, %1 için hiç şifreli metin yazmadı.</translation>
     </message>
@@ -1912,31 +1919,31 @@ Yeniden şifreleme tamamlanmadı, bu nedenle girdilerin bir kısmı ya da tümü
         <translation type="vanished">%1 yeniden şifrelenemedi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2273"/>
+        <location filename="../src/imitatepass.cpp" line="2447"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Şifreleme tamamlandı: %1 başarılı oldu, %2 başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2278"/>
+        <location filename="../src/imitatepass.cpp" line="2452"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Şifreleme tamamlandı: %1 dosyaları yeniden şifrelendi</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2302"/>
+        <location filename="../src/imitatepass.cpp" line="2476"/>
         <source>Not pushing: %n file(s) failed to re-encrypt</source>
         <translation>
             <numerusform>Git push yapılmıyor: %n dosya yeniden şifrelenemedi</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2603"/>
-        <location filename="../src/imitatepass.cpp" line="2653"/>
+        <location filename="../src/imitatepass.cpp" line="2777"/>
+        <location filename="../src/imitatepass.cpp" line="2827"/>
         <source>Copy failed</source>
         <translation>Kopyalama başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2604"/>
-        <location filename="../src/imitatepass.cpp" line="2654"/>
+        <location filename="../src/imitatepass.cpp" line="2778"/>
+        <location filename="../src/imitatepass.cpp" line="2828"/>
         <source>Could not copy %1 to %2.</source>
         <translation>%1, %2&apos;ye kopyalanamadı.</translation>
     </message>
@@ -2539,7 +2546,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="427"/>
         <location filename="../src/mainwindow.ui" line="430"/>
-        <location filename="../src/mainwindow.cpp" line="2058"/>
+        <location filename="../src/mainwindow.cpp" line="2060"/>
         <source>Add password</source>
         <translation>Parola ekle</translation>
     </message>
@@ -2551,21 +2558,21 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
         <location filename="../src/mainwindow.ui" line="441"/>
-        <location filename="../src/mainwindow.cpp" line="2057"/>
+        <location filename="../src/mainwindow.cpp" line="2059"/>
         <source>Add folder</source>
         <translation>Klasör ekle</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="446"/>
         <location filename="../src/mainwindow.ui" line="449"/>
-        <location filename="../src/mainwindow.cpp" line="2061"/>
+        <location filename="../src/mainwindow.cpp" line="2063"/>
         <source>Edit</source>
         <translation>Düzenle</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="454"/>
         <location filename="../src/mainwindow.ui" line="457"/>
-        <location filename="../src/mainwindow.cpp" line="2070"/>
+        <location filename="../src/mainwindow.cpp" line="2072"/>
         <source>Delete</source>
         <translation>Sil</translation>
     </message>
@@ -2614,7 +2621,7 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="489"/>
-        <location filename="../src/mainwindow.cpp" line="2059"/>
+        <location filename="../src/mainwindow.cpp" line="2061"/>
         <source>Users</source>
         <translation>Kullanıcılar</translation>
     </message>
@@ -2664,13 +2671,13 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="907"/>
         <location filename="../src/mainwindow.cpp" line="926"/>
-        <location filename="../src/mainwindow.cpp" line="1698"/>
+        <location filename="../src/mainwindow.cpp" line="1700"/>
         <source>OTP code copied to clipboard</source>
         <translation>OTP kodu pano&apos;a kopyalandı</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="930"/>
-        <location filename="../src/mainwindow.cpp" line="1686"/>
+        <location filename="../src/mainwindow.cpp" line="1688"/>
         <source>No OTP code found in this password entry</source>
         <translation>Bu parola girişinde OTP kodu bulunamadı</translation>
     </message>
@@ -2753,12 +2760,12 @@ Expire-Date: 0
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1503"/>
+        <location filename="../src/mainwindow.cpp" line="1508"/>
         <source>Invalid name</source>
         <translation>Geçersiz ad</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1504"/>
+        <location filename="../src/mainwindow.cpp" line="1509"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>Bu ad, parola deposu dışında çözümlenecektir. Lütfen farklı bir ad seçin.</translation>
     </message>
@@ -2777,12 +2784,12 @@ Expire-Date: 0
         <translation type="vanished"> ve tüm içerik?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1622"/>
+        <location filename="../src/mainwindow.cpp" line="1624"/>
         <source>Delete link?</source>
         <translation>Bağlantı silinsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1623"/>
+        <location filename="../src/mainwindow.cpp" line="1625"/>
         <source>%1 is a symbolic link or junction. Remove the link? What it points to is left alone.</source>
         <translation>%1 bir sembolik bağlantı veya birleşim noktası. Bağlantı kaldırılsın mı? İşaret ettiği hedefe dokunulmayacaktır.</translation>
     </message>
@@ -2791,12 +2798,12 @@ Expire-Date: 0
         <translation type="vanished"> ve tüm içerik? &lt;br&gt;&lt;strong&gt;Dikkat: belirtilen klasörde beklenmeyen dosyalar var, devam etmeden önce bunları gözden geçirin.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1615"/>
+        <location filename="../src/mainwindow.cpp" line="1617"/>
         <source>Delete folder?</source>
         <translation>Klasör silinsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1568"/>
+        <location filename="../src/mainwindow.cpp" line="1570"/>
         <source>Delete password?</source>
         <translation>Parola silinsin mi?</translation>
     </message>
@@ -2805,33 +2812,33 @@ Expire-Date: 0
         <translation type="vanished">%1%2&apos;yi silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1681"/>
+        <location filename="../src/mainwindow.cpp" line="1683"/>
         <source>No password selected for OTP generation</source>
         <translation>OTP oluşturma için parola seçilmedi</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1818"/>
+        <location filename="../src/mainwindow.cpp" line="1820"/>
         <source>Profile changed to %1</source>
         <translation>Profil %1 olarak değiştirildi</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2056"/>
+        <location filename="../src/mainwindow.cpp" line="2058"/>
         <source>Open folder with file manager</source>
         <translation>Klasörü dosya yöneticisi ile aç</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2066"/>
-        <location filename="../src/mainwindow.cpp" line="2170"/>
+        <location filename="../src/mainwindow.cpp" line="2068"/>
+        <location filename="../src/mainwindow.cpp" line="2172"/>
         <source>Rename folder</source>
         <translation>Klasörü yeniden adlandır</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2068"/>
+        <location filename="../src/mainwindow.cpp" line="2070"/>
         <source>Rename password</source>
         <translation>Parolayı yeniden adlandır</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1966"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>Share</source>
         <translation>Paylaş</translation>
     </message>
@@ -2923,28 +2930,28 @@ Yine de durdurulsun mu?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1569"/>
+        <location filename="../src/mainwindow.cpp" line="1571"/>
         <source>Are you sure you want to delete %1?</source>
         <translation>%1 öğesini silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1576"/>
+        <location filename="../src/mainwindow.cpp" line="1578"/>
         <source>Are you sure you want to delete %1 and the whole content?</source>
         <translation>%1 öğesini ve tüm içeriğini silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1592"/>
+        <location filename="../src/mainwindow.cpp" line="1594"/>
         <source>Attention: there are unexpected files in the given folder, check them before continuing.</source>
         <translation>Dikkat: belirtilen klasörde beklenmeyen dosyalar var, devam etmeden önce bunları kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1600"/>
+        <location filename="../src/mainwindow.cpp" line="1602"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
         <translation type="unfinished">%1 okunamadı, bu yüzden içinde ne olduğu bilinmiyor.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1610"/>
+        <location filename="../src/mainwindow.cpp" line="1612"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation type="unfinished">
@@ -2952,127 +2959,127 @@ Yine de durdurulsun mu?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1976"/>
+        <location filename="../src/mainwindow.cpp" line="1978"/>
         <source>Re-encrypt all passwords</source>
         <translation>Tüm parolaları yeniden şifrele</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1981"/>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
         <source>Export my public key...</source>
         <translation>Açık anahtarımı dışa aktar...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1985"/>
+        <location filename="../src/mainwindow.cpp" line="1987"/>
         <source>Add recipient...</source>
         <translation>Alıcı ekle...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1990"/>
+        <location filename="../src/mainwindow.cpp" line="1992"/>
         <source>What is this?</source>
         <translation>Bu nedir?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2016"/>
+        <location filename="../src/mainwindow.cpp" line="2018"/>
         <source>%1 is no longer in the list.</source>
         <translation type="unfinished">%1 artık listede değil.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2126"/>
+        <location filename="../src/mainwindow.cpp" line="2128"/>
         <source>New folder</source>
         <translation>Yeni klasör</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2127"/>
+        <location filename="../src/mainwindow.cpp" line="2129"/>
         <source>New folder: 
 (Will be placed in %1 )</source>
         <translation>Yeni Klasör: 
 (%1 içine konulacak)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
-        <location filename="../src/mainwindow.cpp" line="2183"/>
+        <location filename="../src/mainwindow.cpp" line="2149"/>
+        <location filename="../src/mainwindow.cpp" line="2185"/>
         <source>Hidden folder</source>
         <translation type="unfinished">Gizli klasör</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
-        <location filename="../src/mainwindow.cpp" line="2184"/>
+        <location filename="../src/mainwindow.cpp" line="2150"/>
+        <location filename="../src/mainwindow.cpp" line="2186"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
         <translation type="unfinished">Nokta ile başlayan bir klasör listede gizlenir: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2170"/>
+        <location filename="../src/mainwindow.cpp" line="2172"/>
         <source>Rename folder to: </source>
         <translation>Klasörü Yeniden Adlandır: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2225"/>
+        <location filename="../src/mainwindow.cpp" line="2227"/>
         <source>Rename file to: </source>
         <translation>Dosyayı Yeniden Adlandır: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2314"/>
+        <location filename="../src/mainwindow.cpp" line="2316"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>Bu girdi bir parola değil, bir OTP şifresi içerir</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2369"/>
+        <location filename="../src/mainwindow.cpp" line="2371"/>
         <source>Re-encrypting passwords...</source>
         <translation>Parolalar yeniden şifreleniyor...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2370"/>
+        <location filename="../src/mainwindow.cpp" line="2372"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2378"/>
+        <location filename="../src/mainwindow.cpp" line="2380"/>
         <source>Cancelling re-encryption</source>
         <translation>Yeniden şifreleme iptal ediliyor</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2390"/>
+        <location filename="../src/mainwindow.cpp" line="2392"/>
         <source>Re-encrypting passwords: %1 of %2</source>
         <translation>Parolalar yeniden şifreleniyor: %1 / %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2437"/>
+        <location filename="../src/mainwindow.cpp" line="2439"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... ve %n tane daha</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2442"/>
+        <location filename="../src/mainwindow.cpp" line="2444"/>
         <source>Re-encrypt these too?</source>
         <translation type="unfinished">Bunlar da yeniden şifrelensin mi?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2443"/>
+        <location filename="../src/mainwindow.cpp" line="2445"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
             <numerusform>Buradaki %n girdi, bu klasörün listesinde olup şu anda onları okuyamayan ve sizin az önce eklemediğiniz kişiler tarafından okunabilir hale gelecekti, bu yüzden olduğu gibi bırakıldı. Bu klasörü okuyabilen biri, onları okuyamadığı bir klasörden buraya kopyalamış olabilir.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2450"/>
+        <location filename="../src/mainwindow.cpp" line="2452"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
         <translation type="unfinished">Bunlar bu klasörün alıcıları için yeniden şifrelensin mi? Hayır derseniz, yalnızca şu anda şifrelendikleri kişiler tarafından okunabilir kalırlar.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2464"/>
-        <location filename="../src/mainwindow.cpp" line="2485"/>
-        <location filename="../src/mainwindow.cpp" line="2504"/>
+        <location filename="../src/mainwindow.cpp" line="2466"/>
+        <location filename="../src/mainwindow.cpp" line="2487"/>
+        <location filename="../src/mainwindow.cpp" line="2506"/>
         <source>Export public key</source>
         <translation>Açık Anahtarı Dışa Aktar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2465"/>
+        <location filename="../src/mainwindow.cpp" line="2467"/>
         <source>&lt;h3&gt;Export your public key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Genel Anahtarınızı Dışa Aktarın&lt;/h3&gt;&lt;p&gt;Yapılandırılmış bir imzalama anahtarı yok. QtPass Ayarları &amp;gt; GPG anahtarları içinden bir tane ayarlayın veya bunu bir terminalde çalıştırın:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Ardından dosyayı takım arkadaşlarınıza gönderin.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2486"/>
+        <location filename="../src/mainwindow.cpp" line="2488"/>
         <source>Your key cannot be exported on its own:
 
 %1</source>
@@ -3081,22 +3088,22 @@ Yine de durdurulsun mu?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2533"/>
+        <location filename="../src/mainwindow.cpp" line="2535"/>
         <source>Not a folder of the store</source>
         <translation>Depoya ait bir klasör değil</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2534"/>
+        <location filename="../src/mainwindow.cpp" line="2536"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation>%1 bir sembolik bağlantı ya da birleşim noktasıdır veya böyle bir bağlantının arkasında bulunuyor. Bağlantının işaret ettiği hedef parola deposunun parçası değildir ve olduğu gibi bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2542"/>
+        <location filename="../src/mainwindow.cpp" line="2544"/>
         <source>Sharing passwords with GPG</source>
         <translation>GPG ile Parola Paylaşımı</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2543"/>
+        <location filename="../src/mainwindow.cpp" line="2545"/>
         <source>&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;GPG ile Parolaları Paylaşma&lt;/h3&gt;&lt;p&gt;Diğer kullanıcılarla parolaları paylaşmak için:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Genel anahtarınızı dışa aktarın&lt;/b&gt; ve takım arkadaşlarınıza gönderin&lt;/li&gt;&lt;li&gt;&lt;b&gt;Takım arkadaşlarınızın genel anahtarlarını içe aktarın&lt;/b&gt; GPG anahtarlık halkanıza&lt;/li&gt;&lt;li&gt;&lt;b&gt;Parolaları yeniden şifreleyin&lt;/b&gt; böylece tüm alıcılar şifresini çözebilir&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Yalnızca eşleşen gizli anahtara sahip kişiler parolaların şifresini çözebilir.&lt;/p&gt;&lt;p&gt;&lt;b&gt;İpucu:&lt;/b&gt; Tüm paylaşılan klasörler için aynı GPG anahtarını kullanın.&lt;/p&gt;&lt;p&gt;Daha fazla ayrıntı için SSS sayfasına bakın.&lt;/p&gt;</translation>
     </message>
@@ -3109,7 +3116,7 @@ Yine de durdurulsun mu?</translation>
         <translation type="vanished">&lt;h3&gt;Genel Anahtarınızı Dışa Aktarın&lt;/h3&gt;&lt;p&gt;Yapılandırılmış bir imzalama anahtarı yok. QtPass Ayarları &amp;gt; GPG anahtarları içinden bir tane ayarlayın veya bunu bir terminalde çalıştırın:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Ardından dosyayı takım arkadaşlarınıza gönderin.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2505"/>
+        <location filename="../src/mainwindow.cpp" line="2507"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -3118,7 +3125,7 @@ Yine de durdurulsun mu?</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2507"/>
+        <location filename="../src/mainwindow.cpp" line="2509"/>
         <source>No output from gpg.</source>
         <translation>gpg&apos;den çıktı yok.</translation>
     </message>
@@ -3157,13 +3164,13 @@ Yine de durdurulsun mu?</translation>
 (%1 içine konulacak)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2155"/>
-        <location filename="../src/mainwindow.cpp" line="2327"/>
+        <location filename="../src/mainwindow.cpp" line="2157"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Error</source>
         <translation>Hata</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2156"/>
+        <location filename="../src/mainwindow.cpp" line="2158"/>
         <source>Failed to create folder: %1</source>
         <translation>Klasör oluşturulamadı: %1</translation>
     </message>
@@ -3172,8 +3179,8 @@ Yine de durdurulsun mu?</translation>
         <translation type="vanished">.gpg-id dosyası oluşturmak için başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2225"/>
-        <location filename="../src/mainwindow.cpp" line="2237"/>
+        <location filename="../src/mainwindow.cpp" line="2227"/>
+        <location filename="../src/mainwindow.cpp" line="2239"/>
         <source>Rename file</source>
         <translation>Dosyayı yeniden adlandır</translation>
     </message>
@@ -3186,18 +3193,18 @@ Yine de durdurulsun mu?</translation>
         <translation type="vanished">Dosyayı Yeniden Adlandır: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2328"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>Directory does not exist: %1</source>
         <translation>Dizin mevcut değil: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2336"/>
-        <location filename="../src/mainwindow.cpp" line="2371"/>
+        <location filename="../src/mainwindow.cpp" line="2338"/>
+        <location filename="../src/mainwindow.cpp" line="2373"/>
         <source>Re-encrypt passwords</source>
         <translation>Parolaları yeniden şifrele</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2337"/>
+        <location filename="../src/mainwindow.cpp" line="2339"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -3225,118 +3232,118 @@ Devam edilsin mi?</translation>
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="218"/>
+        <location filename="../src/pass.cpp" line="221"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>Yapılandırılan GPG ana dizini %1 mevcut değil, varsayılan anahtarlık kullanılıyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="226"/>
+        <location filename="../src/pass.cpp" line="229"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>Yapılandırılan GPG ana dizini %1 mevcut değil, ortamdaki GNUPGHOME %2 kullanılıyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="246"/>
+        <location filename="../src/pass.cpp" line="249"/>
         <source>Invalid password length</source>
         <translation>Geçersiz parola uzunluğu</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="247"/>
+        <location filename="../src/pass.cpp" line="250"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>Sıfır uzunlukta parola oluşturulamıyor.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="272"/>
-        <location filename="../src/pass.cpp" line="284"/>
+        <location filename="../src/pass.cpp" line="275"/>
+        <location filename="../src/pass.cpp" line="287"/>
         <source>Password generation failed</source>
         <translation type="unfinished">Parola oluşturma işlemi başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="273"/>
+        <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) hiç parola vermedi. Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="285"/>
+        <location filename="../src/pass.cpp" line="288"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
         <translation type="unfinished">pwgen çalıştırılamadı (&quot;%1&quot;). Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="299"/>
+        <location filename="../src/pass.cpp" line="302"/>
         <source>No characters chosen</source>
         <translation>Hiçbir karakter seçilmedi</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="300"/>
+        <location filename="../src/pass.cpp" line="303"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>Parola oluşturulamıyor, yapılandırmadaki küme içinden seçim yapabileceğiniz karakter yok!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="439"/>
-        <location filename="../src/pass.cpp" line="440"/>
+        <location filename="../src/pass.cpp" line="442"/>
+        <location filename="../src/pass.cpp" line="443"/>
         <source>No GPG executable configured</source>
         <translation>GPG programı yapılandırılmadı</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="583"/>
+        <location filename="../src/pass.cpp" line="586"/>
         <source>A recipient key is held twice</source>
         <translation type="unfinished">Bir alıcı anahtarı birden fazla anahtarla eşleşiyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="584"/>
+        <location filename="../src/pass.cpp" line="587"/>
         <source>Cannot check the recipient keys</source>
         <translation type="unfinished">Alıcı anahtarları kontrol edilemiyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="655"/>
+        <location filename="../src/pass.cpp" line="658"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation type="unfinished">gpg anahtarlığı listeleyemedi, bu yüzden QtPass alıcı listesindeki her anahtar kimliğinin ve parmak izinin tek bir anahtarı gösterip göstermediğini anlayamıyor. Hiçbir şey şifrelenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="663"/>
+        <location filename="../src/pass.cpp" line="666"/>
         <source>%1 is held by more than one key: %2</source>
         <translation type="unfinished">%1 birden fazla anahtarda bulunuyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="667"/>
+        <location filename="../src/pass.cpp" line="670"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation type="unfinished">gpg bunlardan herhangi birine şifreleyebilir, bu yüzden bu listeye hiçbir şey şifrelenmez. Başka birinin anahtarını alt anahtar olarak içeren bir anahtar bilerek böyle yapılmıştır: inceleyin ve beklemiyorsanız silin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="829"/>
-        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="832"/>
+        <location filename="../src/pass.cpp" line="851"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>Şifreleme başarısız oldu: GPG anahtarının süresi dolmuş. Lütfen anahtarı yenileyin veya değiştirin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="834"/>
-        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="837"/>
+        <location filename="../src/pass.cpp" line="856"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>Şifreleme başarısız oldu: GPG anahtarı iptal edilmiş.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="838"/>
-        <location filename="../src/pass.cpp" line="867"/>
+        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="870"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>Şifreleme başarısız oldu: Alıcının GPG anahtarı bulunamadı veya geçersiz. .gpg-id içindeki anahtar kimliğinin doğru olduğundan ve içe aktarıldığından emin olun.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="842"/>
-        <location filename="../src/pass.cpp" line="871"/>
+        <location filename="../src/pass.cpp" line="845"/>
+        <location filename="../src/pass.cpp" line="874"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>Şifreleme başarısız oldu. GPG anahtarınızın geçerli olduğunu kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="864"/>
         <source>Encryption failed: a recipient&apos;s GPG key cannot be used. It may have expired or been revoked, have no encryption subkey, or not be trusted; gpg&apos;s message below says which.</source>
         <translation>Şifreleme başarısız: bir alıcının GPG anahtarı kullanılamıyor. Süresi dolmuş veya iptal edilmiş, şifreleme alt anahtarı olmayan ya da güvenilmeyen bir anahtar olabilir; aşağıdaki gpg iletisi hangisi olduğunu söyler.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="928"/>
+        <location filename="../src/pass.cpp" line="931"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Kaydedildi, ancak commit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="929"/>
+        <location filename="../src/pass.cpp" line="932"/>
         <source>The entry is saved in the store, but recording it in git failed. What was reported:
 
 %1</source>
@@ -3345,163 +3352,163 @@ Devam edilsin mi?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1357"/>
+        <location filename="../src/pass.cpp" line="1582"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation>%1 bir sembolik bağlantı ya da birleşim noktasıdır veya böyle bir bağlantının arkasında bulunuyor. Bağlantının işaret ettiği hedef parola deposunun parçası değildir ve olduğu gibi bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1374"/>
+        <location filename="../src/pass.cpp" line="1599"/>
         <source>%1 is not inside the password store. Recipients are set for the store or a folder in it.</source>
         <translation type="unfinished">%1 parola deposunun içinde değil. Alıcılar depo ya da depodaki bir klasör için ayarlanır.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1393"/>
-        <location filename="../src/pass.cpp" line="1396"/>
+        <location filename="../src/pass.cpp" line="1618"/>
+        <location filename="../src/pass.cpp" line="1621"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">rebase</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1399"/>
+        <location filename="../src/pass.cpp" line="1624"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">merge</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1402"/>
+        <location filename="../src/pass.cpp" line="1627"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1405"/>
+        <location filename="../src/pass.cpp" line="1630"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1412"/>
+        <location filename="../src/pass.cpp" line="1637"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
         <translation type="unfinished">cherry-pick veya revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1436"/>
+        <location filename="../src/pass.cpp" line="1661"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
         <translation type="unfinished">Parola deposunun Git deposu bir %1 işleminin ortasında. Parola deposunu değiştirmeden önce bu işlemi Git ile tamamlayın veya iptal edin; aksi takdirde yaptığınız değişiklikler kaybolabilir.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1449"/>
+        <location filename="../src/pass.cpp" line="1674"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
         <translation type="unfinished">Parola deposu güncelleniyor (bir Git çekme işlemi devam ediyor). Tamamlanana kadar bekleyin, ardından tekrar deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1454"/>
+        <location filename="../src/pass.cpp" line="1679"/>
         <source>Update in progress</source>
         <translation type="unfinished">Güncelleme işlemi devam ediyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1482"/>
+        <location filename="../src/pass.cpp" line="1707"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
         <translation type="unfinished">Bu klasörün alıcı listesi, kullanıcılar penceresi onu okuduktan sonra değişti; örneğin Git&apos;ten gelen bir güncellemeyle. Hiçbir şey yazılmadı. Yeni listeyi görmek için pencereyi yeniden açın.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1487"/>
-        <location filename="../src/pass.cpp" line="1501"/>
+        <location filename="../src/pass.cpp" line="1712"/>
+        <location filename="../src/pass.cpp" line="1726"/>
         <source>Recipients not changed</source>
         <translation type="unfinished">Alıcılar değiştirilmedi</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1497"/>
+        <location filename="../src/pass.cpp" line="1722"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
         <translation type="unfinished">Başka bir işlem hâlâ çalışıyor. Bitmesini bekleyin, ardından alıcıları yeniden kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1515"/>
+        <location filename="../src/pass.cpp" line="1740"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Tamamlanmamış Git işlemi</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1524"/>
+        <location filename="../src/pass.cpp" line="1749"/>
         <source>Not part of the store</source>
         <translation>Deponun parçası değil</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1616"/>
+        <location filename="../src/pass.cpp" line="1841"/>
         <source>The generation record of the recipient lists cannot be read.</source>
         <translation type="unfinished">Alıcı listelerinin nesil kaydı okunamıyor.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1787"/>
+        <location filename="../src/pass.cpp" line="2012"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2), so nothing is preselected. Check it before choosing recipients here: OK writes a new list over it.</source>
         <translation type="unfinished">%1, alıcı listesi olarak okunamaz (en fazla %2 boyutundaki normal bir dosya), bu nedenle hiçbir şey önceden seçilmemiştir. Alıcıları burada seçmeden önce kontrol edin: &quot;OK&quot;, mevcut listeyi yeni bir liste ile değiştirir.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1800"/>
+        <location filename="../src/pass.cpp" line="2025"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished">pass, %1 dosyasını bu pencereden farklı okuyor (%2), bu yüzden burada gösterilmeyen alıcılara şifreleyebilir. QtPass onunla pass üzerinden şifreleme yapmaz: alıcıları kontrol edin, ardından OK listeyi yeniden yazar.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1818"/>
+        <location filename="../src/pass.cpp" line="2043"/>
         <source>The recipient list %1 is missing or is not a regular file, so nothing is preselected: the list of a parent folder was not signed for this one. Select this folder&apos;s recipients yourself; OK writes and signs a fresh list.</source>
         <translation type="unfinished">Alıcı listesi %1 eksik ya da normal bir dosya değil, bu nedenle hiçbir şey önceden seçilmedi: üst klasörün listesi bu klasör için imzalanmadı. Bu klasörün alıcılarını kendiniz seçin; OK yeni bir liste yazıp imzalar.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1823"/>
+        <location filename="../src/pass.cpp" line="2048"/>
         <source>%1 Nothing is preselected: whether %2 was removed cannot be told.</source>
         <translation type="unfinished">%1 Hiçbir şey önceden seçilmedi: %2 dosyasının kaldırılıp kaldırılmadığı anlaşılamıyor.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1838"/>
+        <location filename="../src/pass.cpp" line="2063"/>
         <source>The recipient list %1 does not verify against the signing key, so nothing is preselected: saving would sign whatever is in it. Select the recipients yourself; OK writes and signs a fresh list.</source>
         <translation>Alıcı listesi %1 imzalama anahtarıyla doğrulanamıyor; bu nedenle hiçbir şey önceden seçilmedi: kaydedilirse listede ne varsa o imzalanır. Alıcıları kendiniz seçin; OK yeni bir liste yazıp imzalar.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1888"/>
+        <location filename="../src/pass.cpp" line="2113"/>
         <source>it starts with a byte-order mark</source>
         <translation type="unfinished">bayt sırası işaretiyle başlıyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1891"/>
+        <location filename="../src/pass.cpp" line="2116"/>
         <source>it holds a NUL byte</source>
         <translation type="unfinished">bir NUL baytı içeriyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1894"/>
+        <location filename="../src/pass.cpp" line="2119"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation type="unfinished">Windows satır sonları (satır başı karakteri) içeriyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1898"/>
+        <location filename="../src/pass.cpp" line="2123"/>
         <source>it is not valid UTF-8</source>
         <translation type="unfinished">geçerli UTF-8 değil</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1907"/>
+        <location filename="../src/pass.cpp" line="2132"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation type="unfinished">%1. satır boşluk ve sekme dışında boşluk karakterleri içeriyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1913"/>
+        <location filename="../src/pass.cpp" line="2138"/>
         <source>line %1 starts with a dash</source>
         <translation type="unfinished">%1. satır tire ile başlıyor</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1918"/>
+        <location filename="../src/pass.cpp" line="2143"/>
         <source>its last line has no line end</source>
         <translation type="unfinished">son satırın satır sonu yok</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/pass.cpp" line="1961"/>
+        <location filename="../src/pass.cpp" line="2186"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
             <numerusform>Git pull %n saniye içinde bitmedi; girdi buradaki haliyle düzenleniyor.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1752"/>
+        <location filename="../src/pass.cpp" line="1977"/>
         <source>%1 Nothing is preselected: saving would sign whatever is in it. Select the recipients yourself.</source>
         <translation>%1 Hiçbir şey önceden seçilmedi: kaydedilirse listede ne varsa o imzalanır. Alıcıları kendiniz seçin.</translation>
     </message>
@@ -3511,7 +3518,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/passworddialog.ui" line="14"/>
         <location filename="../src/passworddialog.ui" line="120"/>
-        <location filename="../src/passworddialog.cpp" line="492"/>
+        <location filename="../src/passworddialog.cpp" line="504"/>
         <source>Password</source>
         <translation>Parola</translation>
     </message>
@@ -3522,7 +3529,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.ui" line="82"/>
-        <location filename="../src/passworddialog.cpp" line="462"/>
+        <location filename="../src/passworddialog.cpp" line="474"/>
         <source>The folder of the password store the new entry goes into</source>
         <translation>Yeni girdinin ekleneceği parola deposu klasörü</translation>
     </message>
@@ -3600,17 +3607,17 @@ Devam edilsin mi?</translation>
         <translation>Deponun .templates dosyasındaki alan şablonu. Ctrl+T bir sonrakine geçer.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="97"/>
+        <location filename="../src/passworddialog.cpp" line="102"/>
         <source>New password</source>
         <translation>Yeni parola</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="118"/>
+        <location filename="../src/passworddialog.cpp" line="123"/>
         <source>Decrypting…</source>
         <translation>Şifre çözülüyor…</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="189"/>
+        <location filename="../src/passworddialog.cpp" line="194"/>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
@@ -3619,7 +3626,7 @@ If you did not expect this folder here, it may have been renamed or moved, and i
 Bu klasörü burada beklemiyorsanız, yeniden adlandırılmış ya da taşınmış ve kendi alıcı listesi kaldırılmış olabilir. Yine de kaydedilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="195"/>
+        <location filename="../src/passworddialog.cpp" line="200"/>
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
@@ -3628,111 +3635,111 @@ If you did not change who may read this folder, its recipient list may have been
 Bu klasörü kimlerin okuyabileceğini siz değiştirmediyseniz, alıcı listesi değiştirilmiş ya da klasör taşınmış olabilir. Yine de kaydedilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="201"/>
+        <location filename="../src/passworddialog.cpp" line="206"/>
         <source>Give this entry new readers?</source>
         <translation type="unfinished">Bu girdiye yeni okuyucular verilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="247"/>
+        <location filename="../src/passworddialog.cpp" line="252"/>
         <source>Saving…</source>
         <translation>Kaydediliyor…</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="306"/>
+        <location filename="../src/passworddialog.cpp" line="311"/>
         <source>Still saving</source>
         <translation>Hâlâ kaydediliyor</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="307"/>
+        <location filename="../src/passworddialog.cpp" line="312"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
         <translation>Girdi hâlâ kaydediliyor. Yine de pencere kapatılsın mı? Kaydetme sonra başarısız olursa yazdıklarınız kaybolur.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="324"/>
+        <location filename="../src/passworddialog.cpp" line="334"/>
         <source>Not saved: %1</source>
         <translation>Kaydedilmedi: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="418"/>
+        <location filename="../src/passworddialog.cpp" line="430"/>
         <source>Give the entry a name.</source>
         <translation>Girdiye bir ad verin.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="422"/>
+        <location filename="../src/passworddialog.cpp" line="434"/>
         <source>A name cannot end in /.</source>
         <translation>Bir ad / ile bitemez.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="438"/>
-        <location filename="../src/passworddialog.cpp" line="447"/>
+        <location filename="../src/passworddialog.cpp" line="450"/>
+        <location filename="../src/passworddialog.cpp" line="459"/>
         <source>That name would resolve outside the password store.</source>
         <translation>Bu ad parola deposunun dışını gösterir.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2238"/>
-        <location filename="../src/passworddialog.cpp" line="391"/>
+        <location filename="../src/mainwindow.cpp" line="2240"/>
+        <location filename="../src/passworddialog.cpp" line="403"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
         <translation type="unfinished">Nokta ile başlayan bir ad veya klasör listede gizlenir.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="397"/>
+        <location filename="../src/passworddialog.cpp" line="409"/>
         <source>%1 lies behind a symbolic link or junction, outside the password store.</source>
         <translation type="unfinished">%1, parola deposunun dışında, bir sembolik bağlantının veya birleşim noktasının arkasında bulunuyor.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="402"/>
+        <location filename="../src/passworddialog.cpp" line="414"/>
         <source>An entry called %1 already exists.</source>
         <translation>%1 adlı bir girdi zaten var.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="405"/>
+        <location filename="../src/passworddialog.cpp" line="417"/>
         <source>%1 is a folder.</source>
         <translation>%1 bir klasör.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="466"/>
+        <location filename="../src/passworddialog.cpp" line="478"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
         <translation type="unfinished">Klasörün yolu yukarıda kısaltıldı; kaydetmeden önce tamamını okumak için işaretçiyi üzerinde tutun.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="488"/>
+        <location filename="../src/passworddialog.cpp" line="500"/>
         <source>Could not create the folder %1.</source>
         <translation>%1 klasörü oluşturulamadı.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="868"/>
+        <location filename="../src/passworddialog.cpp" line="888"/>
         <source>Remove field</source>
         <translation>Alanı kaldır</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1043"/>
+        <location filename="../src/passworddialog.cpp" line="1063"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
             <numerusform>Bu girdide %n karakterlik bir satır var; burada düzenlenemeyecek kadar uzun.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="559"/>
+        <location filename="../src/passworddialog.cpp" line="573"/>
         <source>A field called %1 already exists.</source>
         <translation>%1 adında bir alan zaten var.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="645"/>
+        <location filename="../src/passworddialog.cpp" line="659"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>otpauth:// URI veya base32 şifresi</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="686"/>
+        <location filename="../src/passworddialog.cpp" line="700"/>
         <source>Invalid OTP secret</source>
         <translation>Geçersiz OTP şifresi</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="1000"/>
+        <location filename="../src/passworddialog.cpp" line="1020"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
         <translation type="unfinished">Bu girdi, QtPass&apos;in değiştirmeden kaydedemeyeceği baytlar içeriyor; bu yüzden burada düzenlenemez.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1026"/>
+        <location filename="../src/passworddialog.cpp" line="1046"/>
         <source>This entry has %n line(s), too many to edit here.</source>
         <translation type="unfinished">
             <numerusform>Bu girdi %n satır içeriyor; burada düzenlenemeyecek kadar çok.</numerusform>
@@ -3742,19 +3749,19 @@ Bu klasörü kimlerin okuyabileceğini siz değiştirmediyseniz, alıcı listesi
 <context>
     <name>PlainMessageBox</name>
     <message numerus="yes">
-        <location filename="../src/plainmessagebox.cpp" line="152"/>
+        <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... ve %n tane daha</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/plainmessagebox.cpp" line="158"/>
+        <location filename="../src/plainmessagebox.cpp" line="162"/>
         <source>Give these entries new readers?</source>
         <translation type="unfinished">Bu girdilere yeni okuyucular verilsin mi?</translation>
     </message>
     <message>
-        <location filename="../src/plainmessagebox.cpp" line="160"/>
+        <location filename="../src/plainmessagebox.cpp" line="164"/>
         <source>pass re-encrypts every entry here, and these would become readable by someone on their recipient list who cannot read them now:
 
 %1
@@ -4092,94 +4099,94 @@ Başka bir klasörden kopyalanan bir girdi bu şekilde buraya gelebilir. Yine de
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="73"/>
+        <location filename="../src/realpass.cpp" line="104"/>
         <source>Git pull failed: %1</source>
         <translation type="unfinished">Git pull başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="100"/>
+        <location filename="../src/realpass.cpp" line="169"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation type="unfinished">Git push yapılmıyor: bu depodaki önceki bir yeniden şifreleme tamamlanmadı</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="548"/>
+        <location filename="../src/realpass.cpp" line="617"/>
         <source>Checking the recipient lists under %1…</source>
         <translation type="unfinished">%1 altındaki alıcı listeleri denetleniyor…</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="507"/>
+        <location filename="../src/realpass.cpp" line="576"/>
         <source>Cannot check the recipient lists</source>
         <translation type="unfinished">Alıcı listeleri denetlenemiyor</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="179"/>
+        <location filename="../src/realpass.cpp" line="248"/>
         <source>Recipient list is a link</source>
         <translation type="unfinished">Alıcı listesi bir bağlantı</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="180"/>
+        <location filename="../src/realpass.cpp" line="249"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
         <translation type="unfinished">%1 bir bağlantı. pass, gösterdiği dosyadaki alıcılara şifreler, QtPass ise üstteki bir klasörün listesini gösterir; bu yüzden hiçbir şey şifrelenmedi. Bağlantıyı listenin bir kopyasıyla değiştirin ya da kaldırın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="207"/>
+        <location filename="../src/realpass.cpp" line="276"/>
         <source>Recipient list cannot be read</source>
         <translation type="unfinished">Alıcı listesi okunamıyor</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="209"/>
+        <location filename="../src/realpass.cpp" line="278"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
         <translation type="unfinished">%1 en fazla %2 boyutunda normal bir dosya değil, bu yüzden QtPass pass&apos;in kime şifreleyeceğini gösteremiyor. Hiçbir şey şifrelenmedi. O klasör için Kullanıcılar&apos;daki alıcıları kontrol edin ve listeyi yeniden yazmak için OK&apos;e basın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="223"/>
+        <location filename="../src/realpass.cpp" line="292"/>
         <source>Recipient list reads differently</source>
         <translation type="unfinished">Alıcı listesi farklı okunuyor</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="225"/>
+        <location filename="../src/realpass.cpp" line="294"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished">pass, %1 dosyasını Kullanıcılar penceresinden farklı okuyor (%2), bu yüzden pencerenin göstermediği alıcılara şifreleyebilir. Hiçbir şey şifrelenmedi. O klasör için Kullanıcılar&apos;daki alıcıları kontrol edin ve listeyi yeniden yazmak için OK&apos;e basın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="311"/>
+        <location filename="../src/realpass.cpp" line="380"/>
         <source>Not a password file</source>
         <translation type="unfinished">Parola dosyası değil</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="314"/>
+        <location filename="../src/realpass.cpp" line="383"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
         <translation type="unfinished">%1 bir parola gibi adlandırılmış ama normal bir dosya değil (örneğin adlandırılmış bir kanal). pass onu sonsuza kadar bekler, bu yüzden hiçbir şey değiştirilmedi. Kaldırın, ardından yeniden deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="330"/>
+        <location filename="../src/realpass.cpp" line="399"/>
         <source>Name holds a line break</source>
         <translation type="unfinished">Ad bir satır sonu içeriyor</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="333"/>
+        <location filename="../src/realpass.cpp" line="402"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
         <translation type="unfinished">&quot;%1&quot; bir satır sonu içeriyor. pass onun için başka bir klasörün alıcı listesini okur, bu yüzden hiçbir şey değiştirilmedi. Önce taşıyın ya da yeniden adlandırın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="579"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
         <translation type="unfinished">%1, adı geçerli UTF-8 olmayan bir dosya veya klasör içeriyor. QtPass bu adın ardında ne olduğunu göremiyor, pass ise onu yeniden şifrelerdi; bu nedenle hiçbir şey değiştirilmedi. Yeniden adlandırın, ardından tekrar deneyin.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/realpass.cpp" line="752"/>
+        <location filename="../src/realpass.cpp" line="838"/>
         <source>and %n more</source>
         <translation type="unfinished">
             <numerusform>ve %n tane daha</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="807"/>
+        <location filename="../src/realpass.cpp" line="908"/>
         <source>The folder holds changes Git has not recorded, and pass would commit and push them along with this one:
 
 %1
@@ -4192,7 +4199,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
 Önce bunları Git ile commit edin, kaldırın ya da yok sayın, ardından yeniden deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="841"/>
+        <location filename="../src/realpass.cpp" line="942"/>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
@@ -4201,17 +4208,19 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="852"/>
+        <location filename="../src/realpass.cpp" line="900"/>
+        <location filename="../src/realpass.cpp" line="953"/>
+        <location filename="../src/realpass.cpp" line="963"/>
         <source>Changes Git has not recorded</source>
         <translation type="unfinished">Git&apos;in kaydetmediği değişiklikler</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="869"/>
+        <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Kaydedildi, ancak commit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="870"/>
+        <location filename="../src/realpass.cpp" line="986"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
@@ -4220,35 +4229,37 @@ Commit, remove or ignore them with Git first, then try again.</source>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="890"/>
+        <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Silindi, ancak commit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="891"/>
+        <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Bu artık depoda yok, ancak Git silme işlemini kaydetmedi; bu yüzden push edilmedi ve bir pull ya da bir ekip arkadaşının kopyası onu hâlâ içeriyor:
+
+%1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="926"/>
+        <location filename="../src/realpass.cpp" line="1048"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
         <translation type="unfinished">%1, QtPass&apos;in okuyamadığı bir ad içeriyor; bu yüzden klasörü kopyalamanın depo dışından bir şey kopyalayıp kopyalamayacağını anlayamıyor. Hiçbir şey kopyalanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="930"/>
+        <location filename="../src/realpass.cpp" line="1052"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation type="unfinished">%1 bir sembolik bağlantı veya bağlantı noktası (junction). Onu içeren klasörü kopyalamak, bazı sistemlerde gösterdiği şeyi depoya kopyalayabilir. Hiçbir şey kopyalanmadı; önce bağlantıyı kaldırın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="935"/>
-        <location filename="../src/realpass.cpp" line="1676"/>
+        <location filename="../src/realpass.cpp" line="1057"/>
+        <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not copied</source>
         <translation type="unfinished">Kopyalanmadı</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1003"/>
+        <location filename="../src/realpass.cpp" line="1136"/>
         <source>Git ignores these files only where they are now, and pass would commit and push them where they land:
 
 %1
@@ -4261,33 +4272,34 @@ Move them out of the folder, or have Git ignore them there too, then try again.<
 Onları klasörün dışına taşıyın ya da Git&apos;in orada da yok saymasını sağlayın, ardından yeniden deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1008"/>
+        <location filename="../src/realpass.cpp" line="1100"/>
+        <location filename="../src/realpass.cpp" line="1141"/>
         <source>Ignored files would be committed</source>
         <translation type="unfinished">Yok sayılan dosyalar commit edilecek</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1198"/>
+        <location filename="../src/realpass.cpp" line="1331"/>
         <source>Could not remove the link %1.</source>
         <translation>%1 bağlantısı kaldırılamadı.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1199"/>
+        <location filename="../src/realpass.cpp" line="1332"/>
         <source>Delete failed</source>
         <translation>Silme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1249"/>
+        <location filename="../src/realpass.cpp" line="1382"/>
         <source>The link %1 was removed, but git could not record it: %2</source>
         <translation>%1 bağlantısı kaldırıldı, ancak git bunu kaydedemedi: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1251"/>
-        <location filename="../src/realpass.cpp" line="1458"/>
+        <location filename="../src/realpass.cpp" line="1384"/>
+        <location filename="../src/realpass.cpp" line="1618"/>
         <source>Delete incomplete</source>
         <translation>Silme tamamlanmadı</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1417"/>
+        <location filename="../src/realpass.cpp" line="1577"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
         <translation type="unfinished">Alıcılar değiştirildi, ancak bazı girdiler onlar için yeniden şifrelenemedi: bunlar hâlâ önceki alıcılar için şifreli ve bu alıcılar onları hâlâ okuyabilir. Git ile değişiklik yerel olarak commit edildi ve gönderilmedi (push): QtPass, bir yeniden şifreleme başarılı olana kadar bu depoyu otomatik olarak göndermez; elle yapılan bir push değişikliği gönderir.</translation>
     </message>
@@ -4296,22 +4308,22 @@ Onları klasörün dışına taşıyın ya da Git&apos;in orada da yok saymasın
         <translation type="obsolete">Alıcılar değiştirildi, ancak bazı girdiler onlar için yeniden şifrelenemedi: bunlar hâlâ önceki alıcılar için şifreli ve bu alıcılar onları hâlâ okuyabilir. Git ile değişiklik yerel olarak commit edildi ve şimdi gönderilmedi (push); bir sonraki push onu gönderecek.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1455"/>
+        <location filename="../src/realpass.cpp" line="1615"/>
         <source>The link %1 was removed and git no longer tracks it, but the commit failed: %2</source>
         <translation type="unfinished">%1 bağlantısı kaldırıldı ve git artık onu izlemiyor, ancak commit başarısız oldu: %2</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1672"/>
+        <location filename="../src/realpass.cpp" line="1832"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation type="unfinished">%1 zaten var ve pass onun yerine yazacaktı. Hiçbir şey değiştirilmedi; önce birini yeniden adlandırın.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1676"/>
+        <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not moved</source>
         <translation type="unfinished">Taşınmadı</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="1732"/>
+        <location filename="../src/realpass.cpp" line="1892"/>
         <source>Search needs the GPG executable to be configured.</source>
         <translation>Arama için GPG çalıştırılabilir dosyasının yapılandırılmış olması gerekir.</translation>
     </message>
@@ -4643,34 +4655,34 @@ Normal girdilerin güvenilir bir şifreleme anahtarı vardır; başkalarının �
 <context>
     <name>Util</name>
     <message>
-        <location filename="../src/util.cpp" line="1813"/>
+        <location filename="../src/util.cpp" line="1859"/>
         <source>Cannot create a temporary file next to %1: %2</source>
         <translation>%1&apos;in yanında geçici dosya oluşturulamıyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1825"/>
-        <location filename="../src/util.cpp" line="1917"/>
-        <location filename="../src/util.cpp" line="1947"/>
+        <location filename="../src/util.cpp" line="1871"/>
+        <location filename="../src/util.cpp" line="1963"/>
+        <location filename="../src/util.cpp" line="1993"/>
         <source>Cannot write %1: %2</source>
         <translation>%1 yazılamıyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1850"/>
+        <location filename="../src/util.cpp" line="1896"/>
         <source>Failed to replace %1.</source>
         <translation>%1 yenisiyle değiştirilemedi.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1855"/>
+        <location filename="../src/util.cpp" line="1901"/>
         <source>%1 already exists.</source>
         <translation>%1 zaten var.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1857"/>
+        <location filename="../src/util.cpp" line="1903"/>
         <source>Failed to write %1.</source>
         <translation>%1 yazılamadı.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1904"/>
+        <location filename="../src/util.cpp" line="1950"/>
         <source>%1 was swapped for another file while it was written.</source>
         <translation>%1 yazılırken yerine başka bir dosya konuldu.</translation>
     </message>
@@ -4679,12 +4691,12 @@ Normal girdilerin güvenilir bir şifreleme anahtarı vardır; başkalarının �
         <translation type="obsolete">%1 yazılırken yerine bir bağlantı konuldu.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1930"/>
+        <location filename="../src/util.cpp" line="1976"/>
         <source>Cannot read %1.</source>
         <translation>%1 okunamıyor.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1940"/>
+        <location filename="../src/util.cpp" line="1986"/>
         <source>Cannot read %1: %2</source>
         <translation>%1 okunamıyor: %2</translation>
     </message>
