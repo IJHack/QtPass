@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99":[1,2,10,11],
+"class_users_dialog.html#a50a8ee7a2dbd27672249f0c8d109beb8":[1,2,10,41],
+"class_users_dialog.html#a50e207112771a8c69d73a326f8efb0e2":[1,2,10,49],
+"class_users_dialog.html#a56e762c68f4ae6faf7e50c227598e0f1":[1,2,10,7],
 "class_users_dialog.html#a5b102b0beca4cd35f90e68dab491eda0":[1,2,10,28],
 "class_users_dialog.html#a5dab072f562c9a18ad7c68a25a552e78":[1,2,10,42],
 "class_users_dialog.html#a63e446d81e383b7ee8b21cb4ab5a8c8b":[1,2,10,45],
@@ -245,9 +249,5 @@ var NAVTREEINDEX6 =
 "grepsearchcontroller_8h.html":[4,0,1,28],
 "grepsearchcontroller_8h_source.html":[4,0,1,28],
 "group__backend.html":[1,0],
-"group__keys.html":[1,2],
-"group__process.html":[1,1],
-"group__secrets.html":[1,6],
-"group__settings.html":[1,4],
-"group__store.html":[1,3]
+"group__keys.html":[1,2]
 };

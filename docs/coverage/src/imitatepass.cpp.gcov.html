@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-05 22:53:49</td>
+            <td class="headerValue">2026-12-06 00:29:14</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -2908,12 +2908,12 @@
 <span id="L2736"><span class="lineNum">    2736</span>                 :<span class="tlaGNC">         310 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
 <span id="L2737"><span class="lineNum">    2737</span>                 :<span class="tlaGNC">         310 :   m_transactionOutput.append(out);</span></span>
 <span id="L2738"><span class="lineNum">    2738</span>                 :             : </span>
-<span id="L2739"><span class="lineNum">    2739</span>         [<span class="tlaGBC" title="Branch 0 was taken 263 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span>]:<span class="tlaGNC">         310 :   if (exitCode == 0) {</span></span>
-<span id="L2740"><span class="lineNum">    2740</span>         [<span class="tlaGBC" title="Branch 0 was taken 204 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 59 times"> + </span>]:<span class="tlaGNC">         263 :     if (pid == INVALID) {</span></span>
+<span id="L2739"><span class="lineNum">    2739</span>         [<span class="tlaGBC" title="Branch 0 was taken 262 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span>]:<span class="tlaGNC">         310 :   if (exitCode == 0) {</span></span>
+<span id="L2740"><span class="lineNum">    2740</span>         [<span class="tlaGBC" title="Branch 0 was taken 203 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 59 times"> + </span>]:<span class="tlaGNC">         262 :     if (pid == INVALID) {</span></span>
 <span id="L2741"><span class="lineNum">    2741</span>                 :             :       return;</span>
 <span id="L2742"><span class="lineNum">    2742</span>                 :             :     }</span>
 <span id="L2743"><span class="lineNum">    2743</span>                 :             :   } else {</span>
-<span id="L2744"><span class="lineNum">    2744</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span>]:<span class="tlaGNC">          54 :     while (pid == INVALID) {</span></span>
+<span id="L2744"><span class="lineNum">    2744</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span>]:<span class="tlaGNC">          55 :     while (pid == INVALID) {</span></span>
 <span id="L2745"><span class="lineNum">    2745</span>                 :<span class="tlaGNC">           7 :       id = exec.cancelNext();</span></span>
 <span id="L2746"><span class="lineNum">    2746</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :       if (id == -1) {</span></span>
 <span id="L2747"><span class="lineNum">    2747</span>                 :             :         //  this is probably irrecoverable and shall not happen</span>

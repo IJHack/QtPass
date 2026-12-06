@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="git status &#45;&#45;porcelain &#45;z through pass git, read: one &quot;XY name&quot; per entry, a rename&#39;s old name droppe..." alt="" coords="1146,148,1318,176"/>
 <area shape="rect" id="Node000002" href="$class_real_pass.html#a133e32f08f41de37b18f3aefa3953846" title="Refuse a pass init, mv, cp or insert when paths hold changes git has not recorded,..." alt="" coords="686,109,890,154"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1128,155,890,141,890,135,1133,155"/>
-<area shape="rect" id="Node000009" href="$class_real_pass.html#a1bc6a926665e62752e23f2f46efc2c90" title="What git has not recorded at paths: git status &#45;&#45;porcelain lines, through pass git...." alt="" coords="938,173,1098,201"/>
+<area shape="rect" id="Node000009" href="$class_real_pass.html#af9cdce3099b372872b1becfc164e9712" title="What git has not recorded at paths: git status &#45;&#45;porcelain lines, through pass git...." alt="" coords="938,173,1098,201"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1133,174,1099,180,1098,175,1128,174"/>
 <area shape="rect" id="Node000003" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="478,5,586,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="738,100,691,74,637,48,587,32,587,27,639,43,693,69,743,100"/>

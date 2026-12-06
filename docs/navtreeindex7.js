@@ -1,5 +1,9 @@
 var NAVTREEINDEX7 =
 {
+"group__process.html":[1,1],
+"group__secrets.html":[1,6],
+"group__settings.html":[1,4],
+"group__store.html":[1,3],
 "group__support.html":[1,7],
 "group__ui.html":[1,5],
 "hierarchy.html":[3,2],
@@ -245,9 +249,5 @@ var NAVTREEINDEX7 =
 "struct_app_settings.html#a7cb6dcad3fce49e715f4d8873f98c3ed":[1,4,1,14],
 "struct_app_settings.html#a7ddbf59d84bf56daae2dc267833fa25d":[1,4,1,24],
 "struct_app_settings.html#a8cc6fc41d08e175473fa5b004c5a2178":[1,4,1,8],
-"struct_app_settings.html#a92b8e71fe0eb104d6f8f91a53db04f6d":[1,4,1,5],
-"struct_app_settings.html#a93f7cb2526fc655789315eca6f5590a4":[1,4,1,48],
-"struct_app_settings.html#a95d05280efb398eb31e2440b1fcd1444":[1,4,1,41],
-"struct_app_settings.html#a9e7cafe6c28a37b4d186bb3156f98ca8":[1,4,1,31],
-"struct_app_settings.html#aa43f917a7f85275ec1cb6c579e9963e7":[1,4,1,2]
+"struct_app_settings.html#a92b8e71fe0eb104d6f8f91a53db04f6d":[1,4,1,5]
 };

@@ -1,42 +1,46 @@
 <map id="Executor::onProcessFinished" name="Executor::onProcessFinished">
-<area shape="rect" id="Node000001" title="Finish the running item when its process exits." alt="" coords="5,250,211,278"/>
-<area shape="rect" id="Node000002" href="$class_executor.html#a676362a1d54d7bce3bced4abd3e65944" title="Read what a finished process produced, according to the queue item&#39;s readStdout/readStderr flags; std..." alt="" coords="486,83,659,111"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,247,185,211,258,175,369,137,477,113,473,116,370,142,260,179,188,216,131,251"/>
-<area shape="rect" id="Node000007" href="$class_executor.html#a9c450bcba881197a3e10eb1bf59b3a88" title="Emitted instead of finished() when a queued process could not be started, had no executable configure..." alt="" coords="514,135,631,163"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="148,247,258,212,385,182,502,160,497,163,386,187,259,217,150,252"/>
-<area shape="rect" id="Node000008" href="$class_executor.html#ae71c92047b8337f770294e84211d850f" title="Start the head of the queue unless something runs or the queue is empty." alt="" coords="259,250,426,278"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="210,261,245,263,241,265,212,266"/>
-<area shape="rect" id="Node000011" href="$class_executor.html#a0dc059529757ca423bde0b74fe0129c2" title=" " alt="" coords="474,363,671,391"/>
-<area shape="poly" id="edge22_Node000001_Node000011" title=" " alt="" coords="171,275,427,337,504,359,498,359,425,342,170,281"/>
-<area shape="rect" id="Node000018" href="$class_executor.html#ace810a6d93c74dec7188038210c5a731" title="Emitted when a queued process exits normally, whatever its exit code; a non&#45;zero code is the receiver..." alt="" coords="274,351,410,379"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="139,275,260,331,291,345,286,345,258,335,138,281"/>
-<area shape="rect" id="Node000003" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="739,5,918,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="625,80,731,54,726,56,627,85"/>
-<area shape="rect" id="Node000005" href="$class_executor_1_1_capped_output.html#aacc1668889e01a2a7a668e104f187c34" title="How many complete lines of each gpg status keyword came by since the last take(), the left&#45;out ones i..." alt="" coords="739,75,918,119"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="659,94,726,96,721,98,660,100"/>
-<area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="739,144,918,189"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="626,109,731,139,726,140,627,114"/>
-<area shape="rect" id="Node000004" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="986,75,1164,119"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="911,48,981,70,976,70,911,53"/>
-<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="910,141,981,123,976,125,911,146"/>
-<area shape="poly" id="edge12_Node000008_Node000007" title=" " alt="" coords="359,247,408,210,473,172,502,164,497,166,475,177,411,214,362,252"/>
-<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="303,249,297,241,302,231,317,225,342,223,369,226,386,234,380,235,368,231,342,228,318,230,305,235,302,241,308,250"/>
-<area shape="rect" id="Node000009" href="$class_executor_1_1_capped_output.html#a0640374003c36588ab07cad0a1d70935" title="Drop everything, counts included, for the next command." alt="" coords="484,187,662,231"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="403,247,471,233,466,235,404,252"/>
-<area shape="rect" id="Node000010" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="496,255,649,283"/>
-<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="426,263,483,266,477,267,427,268"/>
-<area shape="poly" id="edge14_Node000008_Node000011" title=" " alt="" coords="391,275,427,293,443,307,452,320,461,332,475,344,498,357,492,357,473,349,457,336,448,323,439,310,425,298,391,281"/>
-<area shape="rect" id="Node000014" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="490,307,655,335"/>
-<area shape="poly" id="edge17_Node000008_Node000014" title=" " alt="" coords="401,275,502,302,497,303,401,281"/>
-<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="662,192,727,183,722,184,663,197"/>
-<area shape="rect" id="Node000012" href="$class_executor.html#a987e7227ac1932bbb59cea5cbc82d483" title="Emitted once the last queued item is done and nothing runs or waits any more (isIdle()),..." alt="" coords="761,420,896,448"/>
-<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="638,389,751,417,746,416,638,394"/>
-<area shape="rect" id="Node000013" href="$class_executor.html#a3c5acbcdb1b3be56c5ef7082678698af" title="Whether no command is running and nothing is queued." alt="" coords="768,368,889,396"/>
-<area shape="poly" id="edge16_Node000011_Node000013" title=" " alt="" coords="672,376,755,381,750,381,672,382"/>
-<area shape="rect" id="Node000015" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="719,316,938,344"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="656,321,707,326,701,326,656,327"/>
-<area shape="rect" id="Node000016" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="722,212,935,240"/>
-<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="641,304,670,292,684,282,693,272,703,261,718,251,733,247,738,245,721,255,707,265,697,275,688,286,673,297,643,309"/>
-<area shape="rect" id="Node000017" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="726,264,931,292"/>
-<area shape="poly" id="edge20_Node000014_Node000017" title=" " alt="" coords="655,305,729,295,724,296,656,310"/>
+<area shape="rect" id="Node000001" title="Finish the running item when its process exits." alt="" coords="5,280,211,308"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a676362a1d54d7bce3bced4abd3e65944" title="Read what a finished process produced, according to the queue item&#39;s readStdout/readStderr flags; std..." alt="" coords="486,113,659,141"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,278,185,241,258,205,369,168,477,143,473,146,370,173,260,210,188,246,131,282"/>
+<area shape="rect" id="Node000009" href="$class_executor.html#a9c450bcba881197a3e10eb1bf59b3a88" title="Emitted instead of finished() when a queued process could not be started, had no executable configure..." alt="" coords="514,165,631,193"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="148,277,258,242,385,212,502,191,497,193,386,217,259,247,150,282"/>
+<area shape="rect" id="Node000010" href="$class_executor.html#ae71c92047b8337f770294e84211d850f" title="Start the head of the queue unless something runs or the queue is empty." alt="" coords="259,280,426,308"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="210,291,245,293,241,295,212,296"/>
+<area shape="rect" id="Node000013" href="$class_executor.html#a0dc059529757ca423bde0b74fe0129c2" title=" " alt="" coords="474,393,671,421"/>
+<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="171,306,427,367,504,389,498,389,425,372,171,311"/>
+<area shape="rect" id="Node000020" href="$class_executor.html#ace810a6d93c74dec7188038210c5a731" title="Emitted when a queued process exits normally, whatever its exit code; a non&#45;zero code is the receiver..." alt="" coords="274,381,410,409"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="139,306,260,361,291,375,286,375,258,366,139,311"/>
+<area shape="rect" id="Node000003" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="739,57,918,102"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="649,110,727,98,722,100,651,115"/>
+<area shape="rect" id="Node000005" href="$class_executor.html#a54674dd1d554870ee266dfd2de75a275" title="The running queued command printed more than kMaxStdoutBytes: drop its stdout, the rest of it too,..." alt="" coords="721,5,936,33"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="593,111,648,76,718,42,741,37,736,39,720,47,651,81,596,115"/>
+<area shape="rect" id="Node000007" href="$class_executor_1_1_capped_output.html#aacc1668889e01a2a7a668e104f187c34" title="How many complete lines of each gpg status keyword came by since the last take(), the left&#45;out ones i..." alt="" coords="739,126,918,171"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="659,132,727,139,721,140,660,137"/>
+<area shape="rect" id="Node000008" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="739,196,918,240"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="637,139,672,151,697,166,721,181,737,190,732,190,718,186,694,171,670,156,637,144"/>
+<area shape="rect" id="Node000004" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="986,126,1164,171"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="911,99,981,121,976,122,911,105"/>
+<area shape="rect" id="Node000006" href="$class_executor.html#a262c7cd623a736a911bc7194a54c706c" title="Stop the command that is running, if any: terminate it (its whole process group on Unix),..." alt="" coords="992,5,1158,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="936,17,979,19,974,20,937,22"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="910,192,981,175,976,176,911,197"/>
+<area shape="poly" id="edge14_Node000010_Node000009" title=" " alt="" coords="359,277,408,240,473,202,502,194,497,196,475,207,411,245,362,282"/>
+<area shape="poly" id="edge15_Node000010_Node000010" title=" " alt="" coords="303,279,297,271,302,261,317,255,342,253,369,256,386,264,380,265,368,261,342,259,318,261,305,265,302,271,308,280"/>
+<area shape="rect" id="Node000011" href="$class_executor_1_1_capped_output.html#a0640374003c36588ab07cad0a1d70935" title="Drop everything, counts included, for the next command." alt="" coords="484,217,662,262"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="403,277,471,263,466,265,404,282"/>
+<area shape="rect" id="Node000012" href="$class_executor.html#a22b5633f6b06f7f15be77370b5bd2871" title="Emitted, synchronously, when the queue&#39;s head leaves it: just before it is started,..." alt="" coords="496,285,649,313"/>
+<area shape="poly" id="edge13_Node000010_Node000012" title=" " alt="" coords="426,293,483,296,477,298,427,298"/>
+<area shape="poly" id="edge16_Node000010_Node000013" title=" " alt="" coords="391,306,427,324,443,337,452,350,461,362,475,374,498,387,492,387,473,379,457,366,448,353,439,341,425,328,391,311"/>
+<area shape="rect" id="Node000016" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="490,337,655,365"/>
+<area shape="poly" id="edge19_Node000010_Node000016" title=" " alt="" coords="401,306,502,333,497,334,401,311"/>
+<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="662,229,727,226,722,227,663,234"/>
+<area shape="rect" id="Node000014" href="$class_executor.html#a987e7227ac1932bbb59cea5cbc82d483" title="Emitted once the last queued item is done and nothing runs or waits any more (isIdle()),..." alt="" coords="761,420,896,448"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="672,415,748,425,743,425,672,420"/>
+<area shape="rect" id="Node000015" href="$class_executor.html#a3c5acbcdb1b3be56c5ef7082678698af" title="Whether no command is running and nothing is queued." alt="" coords="768,472,889,500"/>
+<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="611,419,720,457,756,469,751,468,719,462,610,424"/>
+<area shape="rect" id="Node000017" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="719,264,938,292"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="631,334,670,322,718,302,744,297,750,295,720,307,672,327,632,339"/>
+<area shape="rect" id="Node000018" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="722,316,935,344"/>
+<area shape="poly" id="edge21_Node000016_Node000018" title=" " alt="" coords="655,342,710,340,704,340,656,347"/>
+<area shape="rect" id="Node000019" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="726,368,931,396"/>
+<area shape="poly" id="edge22_Node000016_Node000019" title=" " alt="" coords="656,358,714,368,709,368,656,364"/>
 </map>

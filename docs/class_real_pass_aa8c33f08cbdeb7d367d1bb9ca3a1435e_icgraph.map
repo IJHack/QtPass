@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1202,108,1131,91,1131,86,1207,108"/>
 <area shape="rect" id="Node000007" href="$class_real_pass.html#a133e32f08f41de37b18f3aefa3953846" title="Refuse a pass init, mv, cp or insert when paths hold changes git has not recorded,..." alt="" coords="686,104,890,148"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="1174,126,890,128,890,123,1179,125"/>
-<area shape="rect" id="Node000010" href="$class_real_pass.html#a1bc6a926665e62752e23f2f46efc2c90" title="What git has not recorded at paths: git status &#45;&#45;porcelain lines, through pass git...." alt="" coords="961,167,1121,194"/>
+<area shape="rect" id="Node000010" href="$class_real_pass.html#af9cdce3099b372872b1becfc164e9712" title="What git has not recorded at paths: git status &#45;&#45;porcelain lines, through pass git...." alt="" coords="961,167,1121,194"/>
 <area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1202,143,1104,169,1103,163,1196,144"/>
 <area shape="rect" id="Node000003" href="$class_real_pass.html#a504c98c8acd00f248f47668297c8efe6" title="Whether a move or copy is refused for what pass would do along the way: re&#45;encrypt to an unverified l..." alt="" coords="426,22,638,67"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="919,62,639,52,639,46,925,60"/>

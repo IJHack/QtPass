@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="1161" data-view-height="171" data-section-id="dynsection-81">
+<svg id="graph" class="graph" data-view-width="1320" data-view-height="171" data-section-id="dynsection-83">
 <g id="viewport">
 <title>RealPass::repositoryOf</title>
 <!-- Node1 -->
@@ -80,9 +80,9 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="class_executor.html#a4e210af42a76029683ded3210cf7bce2" target="_top" xlink:title="Run a command synchronously and return its exit code.">
-<polygon fill="white" stroke="#666666" points="447,-104.75 302.75,-104.75 302.75,-84 447,-84 447,-104.75"/>
-<text xml:space="preserve" text-anchor="middle" x="374.88" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::executeBlocking</text>
+<g id="a_Node000003"><a xlink:href="class_real_pass.html#a991cde52d7f5f54c19c47ee518797ecf" target="_top" xlink:title="Run a git command in the store through pass git, blocking, whether Git is on or not.">
+<polygon fill="white" stroke="#666666" points="426,-104.75 302.75,-104.75 302.75,-84 426,-84 426,-104.75"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::storeGitRun</text>
 </a>
 </g>
 </g>
@@ -90,17 +90,17 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M266.92,-94.38C274.59,-94.38 282.67,-94.38 290.79,-94.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.77,-97.88 300.77,-94.38 290.77,-90.88 290.77,-97.88"/>
+<path fill="none" stroke="#63b8ff" d="M267.22,-94.38C274.92,-94.38 282.97,-94.38 291,-94.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="290.78,-97.88 300.78,-94.38 290.78,-90.88 290.78,-97.88"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" target="_top" xlink:title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr....">
-<polygon fill="white" stroke="#666666" points="604.75,-104.75 483,-104.75 483,-84 604.75,-84 604.75,-104.75"/>
-<text xml:space="preserve" text-anchor="middle" x="543.88" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::runBlocking</text>
+<g id="a_Node000004"><a xlink:href="class_executor.html#a4e210af42a76029683ded3210cf7bce2" target="_top" xlink:title="Run a command synchronously and return its exit code.">
+<polygon fill="white" stroke="#666666" points="606.25,-104.75 462,-104.75 462,-84 606.25,-84 606.25,-104.75"/>
+<text xml:space="preserve" text-anchor="middle" x="534.12" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::executeBlocking</text>
 </a>
 </g>
 </g>
@@ -108,17 +108,17 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M447.18,-94.38C455.1,-94.38 463.18,-94.38 471.1,-94.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="471.07,-97.88 481.07,-94.38 471.07,-90.88 471.07,-97.88"/>
+<path fill="none" stroke="#63b8ff" d="M426.41,-94.38C434.18,-94.38 442.23,-94.38 450.27,-94.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="450.08,-97.88 460.08,-94.38 450.08,-90.88 450.08,-97.88"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" target="_top" xlink:title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en...">
-<polygon fill="white" stroke="#666666" points="783.5,-104.75 640.75,-104.75 640.75,-84 783.5,-84 783.5,-104.75"/>
-<text xml:space="preserve" text-anchor="middle" x="712.12" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::runBlockingRaw</text>
+<g id="a_Node000005"><a xlink:href="class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" target="_top" xlink:title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr....">
+<polygon fill="white" stroke="#666666" points="764,-104.75 642.25,-104.75 642.25,-84 764,-84 764,-104.75"/>
+<text xml:space="preserve" text-anchor="middle" x="703.12" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::runBlocking</text>
 </a>
 </g>
 </g>
@@ -126,18 +126,17 @@
 <g id="edge4_Node000004_Node000005" class="edge">
 <title>Node4&#45;&gt;Node5</title>
 <g id="a_edge4_Node000004_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M604.9,-94.38C612.73,-94.38 620.87,-94.38 628.99,-94.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="628.93,-97.88 638.93,-94.38 628.93,-90.88 628.93,-97.88"/>
+<path fill="none" stroke="#63b8ff" d="M606.43,-94.38C614.35,-94.38 622.43,-94.38 630.35,-94.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="630.32,-97.88 640.32,-94.38 630.32,-90.88 630.32,-97.88"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" target="_top" xlink:title="Add what the process wrote next.">
-<polygon fill="white" stroke="#666666" points="953.25,-163.12 819.5,-163.12 819.5,-129.62 953.25,-129.62 953.25,-163.12"/>
-<text xml:space="preserve" text-anchor="start" x="827.5" y="-149.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
-<text xml:space="preserve" text-anchor="middle" x="886.38" y="-136.88" font-family="Helvetica,sans-Serif" font-size="10.00">::append</text>
+<g id="a_Node000006"><a xlink:href="class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" target="_top" xlink:title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en...">
+<polygon fill="white" stroke="#666666" points="942.75,-104.75 800,-104.75 800,-84 942.75,-84 942.75,-104.75"/>
+<text xml:space="preserve" text-anchor="middle" x="871.38" y="-91.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::runBlockingRaw</text>
 </a>
 </g>
 </g>
@@ -145,55 +144,18 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M748.82,-105.15C768.64,-111.13 793.96,-118.78 817.4,-125.86"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="816.34,-129.19 826.92,-128.73 818.36,-122.49 816.34,-129.19"/>
-</a>
-</g>
-</g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" target="_top" xlink:title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path.">
-<polygon fill="white" stroke="#666666" points="948.38,-59.75 824.38,-59.75 824.38,-39 948.38,-39 948.38,-59.75"/>
-<text xml:space="preserve" text-anchor="middle" x="886.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::startProcess</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node8 -->
-<g id="edge7_Node000005_Node000008" class="edge">
-<title>Node5&#45;&gt;Node8</title>
-<g id="a_edge7_Node000005_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M754.38,-83.6C777.97,-77.44 807.77,-69.65 833,-63.06"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="833.6,-66.52 842.39,-60.6 831.83,-59.75 833.6,-66.52"/>
-</a>
-</g>
-</g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" target="_top" xlink:title="Everything kept, and start over.">
-<polygon fill="white" stroke="#666666" points="953.25,-111.12 819.5,-111.12 819.5,-77.62 953.25,-77.62 953.25,-111.12"/>
-<text xml:space="preserve" text-anchor="start" x="827.5" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
-<text xml:space="preserve" text-anchor="middle" x="886.38" y="-84.88" font-family="Helvetica,sans-Serif" font-size="10.00">::take</text>
-</a>
-</g>
-</g>
-<!-- Node5&#45;&gt;Node12 -->
-<g id="edge11_Node000005_Node000012" class="edge">
-<title>Node5&#45;&gt;Node12</title>
-<g id="a_edge11_Node000005_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M783.68,-94.38C791.64,-94.38 799.78,-94.38 807.82,-94.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="807.58,-97.88 817.57,-94.38 807.57,-90.88 807.58,-97.88"/>
+<path fill="none" stroke="#63b8ff" d="M764.15,-94.38C771.98,-94.38 780.12,-94.38 788.24,-94.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="788.18,-97.88 798.18,-94.38 788.18,-90.88 788.18,-97.88"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" target="_top" xlink:title="Count line if it is a status record.">
-<polygon fill="white" stroke="#666666" points="1138,-157.12 1004.25,-157.12 1004.25,-123.62 1138,-123.62 1138,-157.12"/>
-<text xml:space="preserve" text-anchor="start" x="1012.25" y="-143.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
-<text xml:space="preserve" text-anchor="middle" x="1071.12" y="-130.88" font-family="Helvetica,sans-Serif" font-size="10.00">::countStatus</text>
+<g id="a_Node000007"><a xlink:href="class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" target="_top" xlink:title="Add what the process wrote next.">
+<polygon fill="white" stroke="#666666" points="1112.5,-163.12 978.75,-163.12 978.75,-129.62 1112.5,-129.62 1112.5,-163.12"/>
+<text xml:space="preserve" text-anchor="start" x="986.75" y="-149.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
+<text xml:space="preserve" text-anchor="middle" x="1045.62" y="-136.88" font-family="Helvetica,sans-Serif" font-size="10.00">::append</text>
 </a>
 </g>
 </g>
@@ -201,71 +163,127 @@
 <g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M953.61,-144.2C966.25,-143.79 979.59,-143.35 992.55,-142.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="992.42,-146.43 1002.3,-142.6 992.19,-139.43 992.42,-146.43"/>
+<path fill="none" stroke="#63b8ff" d="M908.07,-105.15C927.89,-111.13 953.21,-118.78 976.65,-125.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="975.59,-129.19 986.17,-128.73 977.61,-122.49 975.59,-129.19"/>
 </a>
 </g>
 </g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" target="_top" xlink:title="Make process start its child without a controlling terminal.">
-<polygon fill="white" stroke="#666666" points="1153,-98.75 989.25,-98.75 989.25,-78 1153,-78 1153,-98.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1071.12" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::detachFromTerminal</text>
+<g id="a_Node000009"><a xlink:href="class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" target="_top" xlink:title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path.">
+<polygon fill="white" stroke="#666666" points="1107.62,-59.75 983.62,-59.75 983.62,-39 1107.62,-39 1107.62,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1045.62" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::startProcess</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node9 -->
-<g id="edge8_Node000008_Node000009" class="edge">
-<title>Node8&#45;&gt;Node9</title>
-<g id="a_edge8_Node000008_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M938.28,-60.24C959.87,-64.85 985.25,-70.26 1007.94,-75.1"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1007.18,-78.52 1017.7,-77.19 1008.65,-71.68 1007.18,-78.52"/>
+<!-- Node6&#45;&gt;Node9 -->
+<g id="edge8_Node000006_Node000009" class="edge">
+<title>Node6&#45;&gt;Node9</title>
+<g id="a_edge8_Node000006_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M913.63,-83.6C937.22,-77.44 967.02,-69.65 992.25,-63.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="992.85,-66.52 1001.64,-60.6 991.08,-59.75 992.85,-66.52"/>
+</a>
+</g>
+</g>
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" target="_top" xlink:title="Everything kept, and start over.">
+<polygon fill="white" stroke="#666666" points="1112.5,-111.12 978.75,-111.12 978.75,-77.62 1112.5,-77.62 1112.5,-111.12"/>
+<text xml:space="preserve" text-anchor="start" x="986.75" y="-97.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
+<text xml:space="preserve" text-anchor="middle" x="1045.62" y="-84.88" font-family="Helvetica,sans-Serif" font-size="10.00">::take</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node13 -->
+<g id="edge12_Node000006_Node000013" class="edge">
+<title>Node6&#45;&gt;Node13</title>
+<g id="a_edge12_Node000006_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M942.93,-94.38C950.89,-94.38 959.03,-94.38 967.07,-94.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="966.83,-97.88 976.82,-94.38 966.82,-90.88 966.83,-97.88"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" target="_top" xlink:title="Count line if it is a status record.">
+<polygon fill="white" stroke="#666666" points="1297.25,-157.12 1163.5,-157.12 1163.5,-123.62 1297.25,-123.62 1297.25,-157.12"/>
+<text xml:space="preserve" text-anchor="start" x="1171.5" y="-143.62" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::CappedOutput</text>
+<text xml:space="preserve" text-anchor="middle" x="1230.38" y="-130.88" font-family="Helvetica,sans-Serif" font-size="10.00">::countStatus</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node8 -->
+<g id="edge7_Node000007_Node000008" class="edge">
+<title>Node7&#45;&gt;Node8</title>
+<g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1112.86,-144.2C1125.5,-143.79 1138.84,-143.35 1151.8,-142.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1151.67,-146.43 1161.55,-142.6 1151.44,-139.43 1151.67,-146.43"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" target="_top" xlink:title="Parse a configured executable as a WSL command.">
-<polygon fill="white" stroke="#666666" points="1150.75,-59.75 991.5,-59.75 991.5,-39 1150.75,-39 1150.75,-59.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1071.12" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::parseWslCommand</text>
+<g id="a_Node000010"><a xlink:href="class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" target="_top" xlink:title="Make process start its child without a controlling terminal.">
+<polygon fill="white" stroke="#666666" points="1312.25,-98.75 1148.5,-98.75 1148.5,-78 1312.25,-78 1312.25,-98.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1230.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::detachFromTerminal</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node10 -->
-<g id="edge9_Node000008_Node000010" class="edge">
-<title>Node8&#45;&gt;Node10</title>
-<g id="a_edge9_Node000008_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M948.74,-49.38C958.71,-49.38 969.22,-49.38 979.72,-49.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="979.56,-52.88 989.56,-49.38 979.56,-45.88 979.56,-52.88"/>
+<!-- Node9&#45;&gt;Node10 -->
+<g id="edge9_Node000009_Node000010" class="edge">
+<title>Node9&#45;&gt;Node10</title>
+<g id="a_edge9_Node000009_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1097.53,-60.24C1119.12,-64.85 1144.5,-70.26 1167.19,-75.1"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1166.43,-78.52 1176.95,-77.19 1167.9,-71.68 1166.43,-78.52"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="class_executor.html#a96a40ee14be47ac090dea92e621d7be7" target="_top" xlink:title="The one rule for turning a configured executable into what runs.">
-<polygon fill="white" stroke="#666666" points="1147.75,-20.75 994.5,-20.75 994.5,0 1147.75,0 1147.75,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="1071.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::resolveExecutable</text>
+<g id="a_Node000011"><a xlink:href="class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" target="_top" xlink:title="Parse a configured executable as a WSL command.">
+<polygon fill="white" stroke="#666666" points="1310,-59.75 1150.75,-59.75 1150.75,-39 1310,-39 1310,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1230.38" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::parseWslCommand</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node11 -->
-<g id="edge10_Node000008_Node000011" class="edge">
-<title>Node8&#45;&gt;Node11</title>
-<g id="a_edge10_Node000008_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M938.28,-38.51C959.87,-33.9 985.25,-28.49 1007.94,-23.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1008.65,-27.07 1017.7,-21.56 1007.18,-20.23 1008.65,-27.07"/>
+<!-- Node9&#45;&gt;Node11 -->
+<g id="edge10_Node000009_Node000011" class="edge">
+<title>Node9&#45;&gt;Node11</title>
+<g id="a_edge10_Node000009_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1107.99,-49.38C1117.96,-49.38 1128.47,-49.38 1138.97,-49.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1138.81,-52.88 1148.81,-49.38 1138.81,-45.88 1138.81,-52.88"/>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node7 -->
-<g id="edge12_Node000012_Node000007" class="edge">
-<title>Node12&#45;&gt;Node7</title>
-<g id="a_edge12_Node000012_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M953.61,-111.05C966.38,-114.26 979.86,-117.65 992.94,-120.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="991.79,-124.27 1002.34,-123.31 993.5,-117.48 991.79,-124.27"/>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="class_executor.html#a96a40ee14be47ac090dea92e621d7be7" target="_top" xlink:title="The one rule for turning a configured executable into what runs.">
+<polygon fill="white" stroke="#666666" points="1307,-20.75 1153.75,-20.75 1153.75,0 1307,0 1307,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="1230.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Executor::resolveExecutable</text>
+</a>
+</g>
+</g>
+<!-- Node9&#45;&gt;Node12 -->
+<g id="edge11_Node000009_Node000012" class="edge">
+<title>Node9&#45;&gt;Node12</title>
+<g id="a_edge11_Node000009_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1097.53,-38.51C1119.12,-33.9 1144.5,-28.49 1167.19,-23.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1167.9,-27.07 1176.95,-21.56 1166.43,-20.23 1167.9,-27.07"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node8 -->
+<g id="edge13_Node000013_Node000008" class="edge">
+<title>Node13&#45;&gt;Node8</title>
+<g id="a_edge13_Node000013_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1112.86,-111.05C1125.63,-114.26 1139.11,-117.65 1152.19,-120.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1151.04,-124.27 1161.59,-123.31 1152.75,-117.48 1151.04,-124.27"/>
 </a>
 </g>
 </g>

@@ -1,0 +1,13 @@
+<map id="RealPass::reportUnrecordedStatusUnknown" name="RealPass::reportUnrecordedStatusUnknown">
+<area shape="rect" id="Node000001" title="Tell the user that git status did not finish, so whether Git recorded the change is not known." alt="" coords="697,45,899,89"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#a696202ddae3220f4da5f416fdd350d74" title="After a pass insert, init, mv or cp that exited 0, say so when git did not record the entries it wrot..." alt="" coords="448,24,649,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="679,53,650,52,650,47,684,53"/>
+<area shape="rect" id="Node000005" href="$class_real_pass.html#a706ff7fb2cead3753a8f94fc8ac6888d" title="After a pass rm that exited 0, say so when git did not record the removal: pass exits 0 whatever its ..." alt="" coords="195,75,396,120"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="679,74,397,94,397,89,684,74"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,24,144,51"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="460,21,400,15,296,8,192,15,131,26,129,21,191,10,296,3,400,10,466,20"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,24,400,51"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="429,38,401,40,400,35,435,37"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="174,38,144,40,143,35,179,37"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="194,72,128,55,129,49,199,70"/>
+</map>

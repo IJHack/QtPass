@@ -1,0 +1,10 @@
+<map id="Executor::dropOverlongStdout" name="Executor::dropOverlongStdout">
+<area shape="rect" id="Node000001" title="The running queued command printed more than kMaxStdoutBytes: drop its stdout, the rest of it too,..." alt="" coords="668,31,884,58"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a676362a1d54d7bce3bced4abd3e65944" title="Read what a finished process produced, according to the queue item&#39;s readStdout/readStderr flags; std..." alt="" coords="448,5,620,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="650,32,621,31,621,26,655,32"/>
+<area shape="rect" id="Node000004" href="$class_executor.html#aa15bf32ce5a10a04dce8fe549247ac7d" title="Construct an Executor with an optional parent QObject." alt="" coords="5,31,147,58"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="653,47,147,47,147,42,653,42"/>
+<area shape="rect" id="Node000003" href="$class_executor.html#a5bb1a5d03be735f01c38aebd04b5c36c" title="Finish the running item when its process exits." alt="" coords="195,5,400,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="430,19,401,22,400,17,435,19"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="177,33,147,39,147,34,182,32"/>
+</map>
