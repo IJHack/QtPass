@@ -554,6 +554,7 @@ public:
    */
   void Insert(QString file, QString newValue, bool overwrite) override;
   auto readersAnEditWouldAdd(const QString &file) -> EditReaders override;
+  auto readersANewEntryWouldGet(const QString &file) -> QStringList override;
   /**
    * @brief Remove password.
    * @param file Path to the file or directory to remove.

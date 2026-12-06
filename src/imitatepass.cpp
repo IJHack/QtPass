@@ -279,6 +279,28 @@ auto ImitatePass::recipientsForEntry(const QString &file,
   return true;
 }
 
+/**
+ * @brief The keys @p fprs as a question names them, sorted.
+ *
+ * With each key's ID: two keys can carry the same name, and a list that
+ * swapped one for the other while the question was open must not read as
+ * unchanged.
+ * @param fprs Fingerprints of the keys.
+ * @param names Each key's name by fingerprint, where known.
+ * @return "name (key ID)", or the key ID alone for a key without a name.
+ */
+static auto readerNames(const QSet<QString> &fprs,
+                        const QHash<QString, QString> &names) -> QStringList {
+  QStringList who;
+  for (const QString &fpr : fprs) {
+    who << (names.contains(fpr)
+                ? QStringLiteral("%1 (%2)").arg(names.value(fpr), fpr.right(16))
+                : fpr.right(16));
+  }
+  who.sort();
+  return who;
+}
+
 auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   // The path Insert() writes, read as decryptEntry() reads it; anything
   // that cannot be told is left to Insert() to refuse or carry out.
@@ -302,19 +324,6 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   if (!now || now->contains(kUnknownReader)) {
     return {};
   }
-  // With each key's ID: two keys can carry the same name, and a list that
-  // swapped one for the other while the question was open must not read
-  // as unchanged.
-  const auto named = [&names](const QSet<QString> &fprs) {
-    QStringList who;
-    for (const QString &fpr : fprs) {
-      who << (names.contains(fpr) ? QStringLiteral("%1 (%2)").arg(
-                                        names.value(fpr), fpr.right(16))
-                                  : fpr.right(16));
-    }
-    who.sort();
-    return who;
-  };
   // The entry's recipient IDs are written by whoever can push. With signed
   // lists, an entry whose folder takes a parent's list, at a path this
   // device never saved, may be a folder renamed past its own list with an
@@ -325,7 +334,7 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   // Never seeded here: what the check finds may be the pusher's renamed
   // folder. A store not seeded yet knows nothing, so it asks.
   if (gpgIdSigner().enabled() && inherited && !EntryRecord::known(path)) {
-    return {named(*now), true};
+    return {readerNames(*now, names), true};
   }
   const QStringList ids = getKeysFromFile(path);
   if (ids.isEmpty()) {
@@ -341,7 +350,61 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> EditReaders {
   }
   QSet<QString> gaining = *now;
   gaining.subtract(primaryKeysOf(ids, primaries, names));
-  return {named(gaining), false};
+  return {readerNames(gaining, names), false};
+}
+
+auto ImitatePass::readersANewEntryWouldGet(const QString &file) -> QStringList {
+  if (!gpgIdSigner().enabled()) {
+    return {};
+  }
+  const QString path =
+      QDir::cleanPath(Util::joinPath(m_settings.passStore, file) + ".gpg");
+  const QFileInfo entry(path);
+  if (entry.exists() || entry.isSymLink()) {
+    return {};
+  }
+  const QString gpgIdPath = Pass::getGpgIdPath(path, m_settings.passStore);
+  const QString listFolder = QDir::cleanPath(QFileInfo(gpgIdPath).path());
+  // The folders between the entry and the list it takes. One that holds
+  // entries, none of them saved here or there when the store was first
+  // opened, appeared under its name since: a folder renamed past its own
+  // list moves every entry to a path this device never saw. A folder of
+  // no entries (one just made for this entry) says nothing.
+  bool unseen = false;
+  for (QString folder = QDir::cleanPath(entry.absolutePath());
+       !unseen && folder != listFolder &&
+       folder.startsWith(listFolder + QLatin1Char('/'));
+       folder = QDir::cleanPath(QFileInfo(folder).path())) {
+    const QFileInfoList entries = QDir(folder).entryInfoList(
+        {QStringLiteral("*.gpg")}, QDir::Files | QDir::NoDotAndDotDot);
+    QStringList held;
+    for (const QFileInfo &info : entries) {
+      if (!info.isSymLink()) {
+        held << info.absoluteFilePath();
+      }
+    }
+    unseen = !held.isEmpty() &&
+             std::none_of(held.cbegin(), held.cend(), [](const QString &f) {
+               return EntryRecord::known(f);
+             });
+  }
+  if (!unseen) {
+    return {};
+  }
+  QStringList recipients;
+  QString why;
+  if (!loadVerifiedRecipients(gpgIdPath, &recipients, &why) ||
+      recipients.isEmpty()) {
+    return {};
+  }
+  QHash<QString, QString> primaries;
+  QHash<QString, QString> names;
+  const std::optional<QSet<QString>> now =
+      keysEncryptedTo(recipients, primaries, names);
+  if (!now || now->contains(kUnknownReader)) {
+    return {};
+  }
+  return readerNames(*now, names);
 }
 
 void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {

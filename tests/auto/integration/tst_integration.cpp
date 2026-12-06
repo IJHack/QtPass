@@ -2071,7 +2071,9 @@ void tst_integration::imitatePass_editNamesWhoWouldGainTheEntry() {
  *        Even when the entry was also given a recipient ID for someone on
  *        that list, as a pusher can write, the save is asked about: the path
  *        was never saved from this device (scan finding ANT-2026-VO6BE4T0,
- *        Henk's crafted case on #2382).
+ *        Henk's crafted case on #2382). A new entry in that folder is asked
+ *        about too; one in a folder holding an entry saved here, or none,
+ *        is not.
  */
 void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QTemporaryDir storeDir;
@@ -2154,6 +2156,22 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
                              QStringLiteral("QtPass Second Key"));
                        }),
            qPrintable(gain.names.join(',')));
+  // A new entry there, or in a folder made below it, is asked about too:
+  // the folder holds only entries this device never saw.
+  for (const QString &fresh : {QStringLiteral("admins.gpg/new-pw"),
+                               QStringLiteral("admins.gpg/sub/x")}) {
+    QVERIFY(QDir(storeDir.path()).mkpath(QFileInfo(fresh).path()));
+    const QStringList readers = pass.readersANewEntryWouldGet(fresh);
+    QVERIFY2(std::any_of(readers.cbegin(), readers.cend(),
+                         [](const QString &name) {
+                           return name.contains(
+                               QStringLiteral("QtPass Second Key"));
+                         }),
+             qPrintable(fresh + QStringLiteral(": ") + readers.join(',')));
+  }
+  QVERIFY2(pass.readersANewEntryWouldGet(QStringLiteral("admins.gpg/root-pw"))
+               .isEmpty(),
+           "an entry that exists is the edit question's");
 
   // Checked only after the rename above, as a user would: the first check
   // must not record what it finds. An entry saved from this device in a
@@ -2166,6 +2184,17 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(
       pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
       "an entry saved from this device is not asked about");
+  // An entry this device never saw beside it (a colleague's, pulled in)
+  // does not make the folder a stranger.
+  QVERIFY(QFile::copy(entry, QDir(storeDir.path()).filePath("web/pulled.gpg")));
+  QVERIFY2(pass.readersANewEntryWouldGet(QStringLiteral("web/other")).isEmpty(),
+           "a folder holding an entry saved here is not asked about");
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("empty")));
+  QVERIFY2(
+      pass.readersANewEntryWouldGet(QStringLiteral("empty/first")).isEmpty(),
+      "a folder of no entries is not asked about");
+  QVERIFY2(pass.readersANewEntryWouldGet(QStringLiteral("top")).isEmpty(),
+           "an entry beside its own list is not asked about");
 
   // A device opening this store for the first time takes the entries it
   // holds then as saved: an entry already there, in a folder that takes
@@ -2205,6 +2234,9 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(
       reopened.readersAnEditWouldAdd(QStringLiteral("web/old")).names.isEmpty(),
       "an entry the store held when first opened is not asked about");
+  QVERIFY2(
+      reopened.readersANewEntryWouldGet(QStringLiteral("web/new")).isEmpty(),
+      "a folder the store held when first opened is not asked about");
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {

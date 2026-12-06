@@ -8932,6 +8932,15 @@ void tst_imitatepass::editReadersAskNothingWhenTheyCannotBeTold() {
 
   QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("new-one")), none);
   QCOMPARE(pass.readersAnEditWouldAdd(QStringLiteral("folder")), none);
+  // Without a signing key a pusher could change the list itself: a folder
+  // of entries never saved here asks nothing for a new entry either.
+  {
+    QFile unseen(root.filePath(QStringLiteral("folder.gpg/old.gpg")));
+    QVERIFY(unseen.open(QIODevice::WriteOnly));
+  }
+  QVERIFY(pass.readersANewEntryWouldGet(QStringLiteral("folder.gpg/new"))
+              .isEmpty());
+  QVERIFY(QFile::remove(root.filePath(QStringLiteral("folder.gpg/old.gpg"))));
   {
     QFile marker(probeFails);
     QVERIFY(marker.open(QIODevice::WriteOnly));

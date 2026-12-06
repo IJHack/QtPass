@@ -294,9 +294,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   saved (a store's entries count from the first time this version sees it):
   with signed lists, an edit of an entry at a path never saved here, in a
   folder that takes a parent's list, is asked about, naming everyone it
-  would be encrypted to. Lost convenience: the first edit of an entry a
-  teammate created in such a folder asks once. Native backend; a new entry
-  and the pass backend are not covered (scan finding ANT-2026-VO6BE4T0).
+  would be encrypted to. So is a new entry in such a folder when the folder
+  holds entries but none this device saved or found there (or in a folder
+  made below one). Lost convenience: the first edit of an entry a teammate
+  created in such a folder asks once, and so does a new entry in a folder a
+  teammate made and filled. Native backend; the pass backend is not
+  covered (scan finding ANT-2026-VO6BE4T0).
 - A recipient key that another key also holds is refused instead of
   encrypted to. gpg looks a `.gpg-id` fingerprint up among subkeys too, and
   anyone can bind another person's public key to their own as a subkey:
