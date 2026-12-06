@@ -112,6 +112,18 @@ public:
             false};
   }
 
+  /// What readersANewEntryWouldGet() answers, one per call; the last one
+  /// stays once the list is used up.
+  QList<QStringList> newGets;
+  int newGetsAsked = 0;
+  auto readersANewEntryWouldGet(const QString &) -> QStringList override {
+    ++newGetsAsked;
+    if (newGets.isEmpty()) {
+      return {};
+    }
+    return newGets.size() > 1 ? newGets.takeFirst() : newGets.first();
+  }
+
   /// Count one insert as already queued and not yet reported, standing in for
   /// an earlier dialog's save that a hanging queue let close while pending.
   void pretendInsertAhead() { queueInsert(); }
@@ -165,6 +177,7 @@ private Q_SLOTS:
   void longFieldAndTemplateNamesAreShownShort();
   void copiesOutOfTheEditorAreReported();
   void savingOverAnEntryAsksWhenItWouldGainReaders();
+  void savingANewEntryAsksInAFolderNeverSeenHere();
   void aFieldRenamedAwayFromOtpStillReportsCopies();
   void aCopyOutOfTheNameEditorIsMarkedAndReported();
   void leavingTheNameEditorKeepsThePassword_data();
@@ -2218,6 +2231,48 @@ void tst_passworddialog::savingOverAnEntryAsksWhenItWouldGainReaders() {
   okButton(d)->click();
   QCOMPARE(pass.wouldAddAsked, 0);
   QVERIFY(!pass.inserted.isEmpty());
+}
+
+/**
+ * @brief A new entry in a folder that may have been renamed past its own
+ *        signed list (the backend names who would read it) asks first:
+ *        Cancel saves nothing, a list that changed while the question was
+ *        open is asked about again, and Save goes ahead. Saving over an
+ *        entry does not ask this (scan finding ANT-2026-VO6BE4T0).
+ */
+void tst_passworddialog::savingANewEntryAsksInAFolderNeverSeenHere() {
+  QTemporaryDir store;
+  FakePass pass;
+  {
+    PasswordDialog d(&pass, QtPassSettings::load(), QString(), true);
+    typeNewEntry(d, store.path());
+    pass.newGets = {{QStringLiteral("Mallory")}};
+    answerNextQuestion(QMessageBox::Cancel);
+    okButton(d)->click();
+    QVERIFY2(pass.inserted.isEmpty(), "Cancel must save nothing");
+
+    pass.newGets = {{QStringLiteral("Mallory")},
+                    {QStringLiteral("Eve"), QStringLiteral("Mallory")}};
+    answerNextQuestion(QMessageBox::Save);
+    QTimer::singleShot(300, [] { answerNextQuestion(QMessageBox::Cancel); });
+    okButton(d)->click();
+    QVERIFY2(pass.inserted.isEmpty(), "a changed list is asked about again");
+
+    pass.newGets = {{QStringLiteral("Mallory")}};
+    answerNextQuestion(QMessageBox::Save);
+    okButton(d)->click();
+    QCOMPARE(pass.inserted, QStringLiteral("mail"));
+  }
+  pass.inserted.clear();
+  pass.newGetsAsked = 0;
+  PasswordDialog d(&pass, QtPassSettings::load(), QStringLiteral("entry"),
+                   false);
+  d.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&d));
+  pass.deliverShow(QStringLiteral("hunter2\n"));
+  okButton(d)->click();
+  QCOMPARE(pass.newGetsAsked, 0);
+  QCOMPARE(pass.inserted, QStringLiteral("entry"));
 }
 
 /**

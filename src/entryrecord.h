@@ -40,6 +40,13 @@ public:
    */
   static auto known(const QString &entryFile) -> bool;
   /**
+   * @brief Whether known() holds for at least one of @p entryFiles, with
+   *        the record read once.
+   * @param entryFiles Absolute paths of `.gpg` entries.
+   * @return false also for no entries, and when the record cannot be read.
+   */
+  static auto anyKnown(const QStringList &entryFiles) -> bool;
+  /**
    * @brief Record entries this device has just written.
    * @param paths Absolute paths of entries, or of folders whose entries
    *        (`*.gpg`, links and hidden folders left out) are all recorded.

@@ -209,6 +209,28 @@ void PasswordDialog::save() {
         return;
       }
     }
+  } else {
+    // A new entry in a folder that takes a parent's list and holds only
+    // entries this device never saw may be in a folder renamed past its own
+    // signed list: asked, as an edit there is.
+    QStringList shown;
+    for (QStringList readers = m_pass->readersANewEntryWouldGet(m_file);
+         !readers.isEmpty() && readers != shown;
+         readers = m_pass->readersANewEntryWouldGet(m_file)) {
+      shown = readers;
+      const QString text =
+          tr("The folder of %1 takes its recipients from a folder above it, "
+             "and holds entries that were not saved from this device. "
+             "Saving encrypts the new entry to: %2.\n\nIf you did not expect "
+             "this folder here, it may have been renamed or moved, and its "
+             "own recipient list removed. Save anyway?")
+              .arg(m_file, readers.join(QStringLiteral(", ")));
+      if (QMessageBox::question(this, tr("Give this entry new readers?"), text,
+                                QMessageBox::Save | QMessageBox::Cancel,
+                                QMessageBox::Cancel) != QMessageBox::Save) {
+        return;
+      }
+    }
   }
 
   setSaving(true);
