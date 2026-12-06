@@ -50,9 +50,10 @@
   protect a store that is a Git worktree, or a folder inside a larger
   repository. They were only written when the store had a `.git` folder of
   its own, so in those layouts a pushed `.gitattributes` could still make
-  Git rewrite the files QtPass commits until they no longer decrypt. In a
-  larger repository the lines name only the store's folder (scan finding
-  ANT-2026-JWPWADT4).
+  Git rewrite the files QtPass commits until they no longer decrypt. A
+  larger repository is used only with Git on in QtPass, found where Git
+  itself would look, and its lines name only the store's folder (scan
+  finding ANT-2026-JWPWADT4).
 - With the `pass` backend and Git on, a save that Git did not record is
   reported ("Saved, not committed"). pass stages a new entry with a plain
   `git add`, which a pushed `.gitignore` rule such as `*.gpg` turns into

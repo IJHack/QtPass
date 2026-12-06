@@ -1334,9 +1334,10 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
     }
     return QString::fromUtf8(p.readAllStandardOutput());
   };
-  const auto pin = [](const QString &store) {
+  const auto pin = [](const QString &store, bool useGit = true) {
     AppSettings s;
     s.passStore = store;
+    s.useGit = useGit;
     ImitatePass pass;
     pass.init(s);
     pass.updateEnv();
@@ -1372,6 +1373,24 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   const QByteArray once = attr.readAll();
   attr.close();
   pin(outer + QStringLiteral("/team"));
+  QVERIFY(attr.open(QIODevice::ReadOnly));
+  QCOMPARE(attr.readAll(), once);
+  attr.close();
+
+  // With Git off in QtPass, or above a GIT_CEILING_DIRECTORIES entry (where
+  // Git stops looking too), a larger repository is left alone: a store
+  // without a repository of its own under a dotfiles repository in $HOME.
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/plain")));
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/ceiled")));
+  pin(outer + QStringLiteral("/plain"), false);
+  const QByteArray ceilingBefore = qgetenv("GIT_CEILING_DIRECTORIES");
+  qputenv("GIT_CEILING_DIRECTORIES", QFile::encodeName(outer));
+  pin(outer + QStringLiteral("/ceiled"));
+  if (ceilingBefore.isEmpty()) {
+    qunsetenv("GIT_CEILING_DIRECTORIES");
+  } else {
+    qputenv("GIT_CEILING_DIRECTORIES", ceilingBefore);
+  }
   QVERIFY(attr.open(QIODevice::ReadOnly));
   QCOMPARE(attr.readAll(), once);
   attr.close();

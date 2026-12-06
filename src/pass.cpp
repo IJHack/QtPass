@@ -17,6 +17,9 @@
 #include <QTextStream>
 #include <algorithm>
 #include <utility>
+#ifdef Q_OS_UNIX
+#include <sys/stat.h>
+#endif
 
 #ifdef QT_DEBUG
 #include "debughelper.h"
@@ -1179,16 +1182,54 @@ namespace {
 const QLatin1String kPinFlags(" -text -filter -ident -working-tree-encoding");
 
 /**
+ * @brief Whether Git, looking for a repository, would go up from @p dir to
+ *        @p parent: not into a folder named in GIT_CEILING_DIRECTORIES, and
+ *        not onto another file system (GIT_DISCOVERY_ACROSS_FILESYSTEM is
+ *        off by default).
+ * @param dir The folder looked in.
+ * @param parent The folder above it.
+ * @return true when Git goes on to @p parent.
+ */
+auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
+  const QStringList ceilings =
+      qEnvironmentVariable("GIT_CEILING_DIRECTORIES")
+          .split(QDir::listSeparator(), Qt::SkipEmptyParts);
+  for (const QString &ceiling : ceilings) {
+    if (QDir::isAbsolutePath(ceiling) &&
+        QDir::cleanPath(ceiling) == QDir::cleanPath(parent)) {
+      return false;
+    }
+  }
+#ifdef Q_OS_UNIX
+  if (qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").isEmpty()) {
+    struct stat here{};
+    struct stat above{};
+    if (::stat(QFile::encodeName(dir).constData(), &here) != 0 ||
+        ::stat(QFile::encodeName(parent).constData(), &above) != 0 ||
+        here.st_dev != above.st_dev) {
+      return false;
+    }
+  }
+#else
+  Q_UNUSED(dir);
+#endif
+  return true;
+}
+
+/**
  * @brief The repository that holds @p store, found the way Git finds it:
  *        a `.git` directory, or a `.git` file (a worktree or submodule),
- *        in the store or in a folder above it.
+ *        in the store or, when @p searchUp is set, in a folder above it,
+ *        stopping where Git stops (gitGoesUp()).
  * @param store The password store.
+ * @param searchUp Whether to look in the folders above the store.
  * @param prefix Set to the store's path inside that repository's work
  *        tree, with '/' separators; empty when the store is its top.
  * @return The repository's common directory, where `info/attributes` is
  *         read for every worktree; empty when there is none.
  */
-auto storeRepository(const QString &store, QString *prefix) -> QString {
+auto storeRepository(const QString &store, bool searchUp, QString *prefix)
+    -> QString {
   QDir dir(QDir::cleanPath(QDir(store).absolutePath()));
   QStringList below;
   for (;;) {
@@ -1226,8 +1267,12 @@ auto storeRepository(const QString &store, QString *prefix) -> QString {
       *prefix = below.join(QLatin1Char('/'));
       return common;
     }
+    if (!searchUp) {
+      return {};
+    }
+    const QString here = dir.absolutePath();
     below << dir.dirName();
-    if (!dir.cdUp()) {
+    if (!dir.cdUp() || !gitGoesUp(here, dir.absolutePath())) {
       return {};
     }
   }
@@ -1287,9 +1332,12 @@ void Pass::pinStoreGitAttributes() {
   }
   // The repository Git commits the store's files into: the store's own, a
   // worktree's shared one, or a larger repository the store lies in. In the
-  // last case the lines are anchored to the store's folder.
+  // last case the lines are anchored to the store's folder, and only with
+  // Git on: a store without a repository of its own, under a dotfiles
+  // repository in the home folder, leaves that repository alone.
   QString prefix;
-  const QString gitDir = storeRepository(m_settings.passStore, &prefix);
+  const QString gitDir =
+      storeRepository(m_settings.passStore, m_settings.useGit, &prefix);
   if (gitDir.isEmpty()) {
     return;
   }
