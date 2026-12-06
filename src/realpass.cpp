@@ -35,10 +35,6 @@ RealPass::RealPass() = default;
  */
 void RealPass::GitInit() { executePass(GIT_INIT, {"git", "init"}); }
 
-/**
- * @brief RealPass::GitInit pass git pull wrapper which blocks until process
- *                          finishes
- */
 namespace {
 /**
  * @brief What a pull that left the remote's changes out told: git writes
@@ -58,6 +54,10 @@ auto pullReport(const QString &out, const QString &err) -> QString {
 }
 } // namespace
 
+/**
+ * @brief RealPass::GitInit pass git pull wrapper which blocks until process
+ *                          finishes
+ */
 void RealPass::GitPull_b() {
   // In the store's environment, as every queued pass call: pass picks its
   // store from PASSWORD_STORE_DIR alone, so without it the pull before an
