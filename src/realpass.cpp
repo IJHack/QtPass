@@ -684,7 +684,7 @@ void RealPass::finished(int id, int exitCode, const QString &out,
     reportUnrecordedInsert();
   }
   if (static_cast<PROCESS>(id) == GIT_PUSH && exitCode == 0 &&
-      pushRejected(err)) {
+      (pushRejected(err) || pushLeftCommits())) {
     // pass ends with exit 0 whatever git did. Handed on as the failure it
     // is, so git's words are shown as an error and nothing that waits for
     // a push that went through runs.
@@ -692,6 +692,25 @@ void RealPass::finished(int id, int exitCode, const QString &out,
     return;
   }
   Pass::finished(id, exitCode, out, err);
+}
+
+auto RealPass::pushLeftCommits() -> bool {
+  if (!m_settings.useGit) {
+    return false;
+  }
+  QString out;
+  QString err;
+  if (Executor::executeBlocking(
+          exec.environment(), m_settings.passExecutable,
+          {QStringLiteral("git"), QStringLiteral("rev-list"),
+           QStringLiteral("--count"), QStringLiteral("@{push}..HEAD")},
+          &out, &err) != 0) {
+    return false;
+  }
+  // Without a place to push to git prints only to stderr: no number.
+  bool known = false;
+  const int ahead = out.trimmed().toInt(&known);
+  return known && ahead > 0;
 }
 
 void RealPass::reportUnrecordedInsert() {

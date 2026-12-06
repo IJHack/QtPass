@@ -94,10 +94,11 @@
   The password field was left as it was without a word, so OK saved an
   empty password, or on Edit the old one (scan finding ANT-2026-XSIWQDME).
 - With the `pass` backend, a push the remote rejected is reported as the
-  failure it is. `pass git push` ends with exit 0 whatever Git did, so
-  QtPass took it for done, and after a save the entry's refresh cleared
-  Git's "rejected" text from the output before you could read it (scan
-  finding ANT-2026-4PDU903C).
+  failure it is, and so is one that left your commits where they were (the
+  remote unreachable, a login refused). `pass git push` ends with exit 0
+  whatever Git did, so QtPass took it for done, and after a save the
+  entry's refresh cleared Git's error from the output before you could
+  read it (scan finding ANT-2026-4PDU903C).
 - Return right after typing in the search box, and `qtpass NAME` handed to
   a running QtPass, open an entry that matches the text. Both acted before
   the search had run, on the tree as the previous text had left it, and

@@ -253,6 +253,20 @@ private:
    * staged), as pass exits 0 all the same.
    */
   void reportUnrecordedInsert();
+  /**
+   * @brief Whether a `pass git push` that exited 0 left the branch's
+   * commits where they were: the place it pushes to (`@{push}`) is still
+   * behind HEAD.
+   *
+   * A push that failed before any ref line (the remote unreachable, a
+   * login refused) has no "[rejected]" for pushRejected() to see, and
+   * git's own "fatal:" is in the user's language. This asks git instead,
+   * in a way no locale changes.
+   * @return true when Git is on, `@{push}` is known and HEAD is ahead of
+   *         it; false when it is not ahead, or when there is nothing to
+   *         compare with (no upstream, push.default=nothing).
+   */
+  auto pushLeftCommits() -> bool;
 
 protected:
   /**
