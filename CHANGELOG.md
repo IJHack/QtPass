@@ -46,6 +46,11 @@
   that file's lines as recipients, or as gpg options. A save below such a
   list, and a move, copy or re-encryption of a folder that holds one, is
   now refused (scan finding ANT-2026-MYROPA32).
+- With the `pass` backend, Users (pass init) and moving or copying a folder
+  are refused when the folder holds a file or folder whose name is not
+  valid UTF-8. QtPass cannot see what lies behind such a name, a recipient
+  list that gives gpg an option included, while pass re-encrypts there
+  (scan finding ANT-2026-MYROPA32).
 - A delete is refused while a Git pull is queued or running. QtPass checks
   that what you delete is no symbolic link and lies under none, but it
   checked when you asked: a pull still in flight could turn the folder into

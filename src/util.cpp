@@ -24,6 +24,7 @@
 #ifdef Q_OS_WIN
 #include <windows.h>
 #else
+#include <dirent.h>
 #include <sys/time.h>
 #endif
 
@@ -535,4 +536,28 @@ auto Util::joinPath(const QString &dir, const QString &name) -> QString {
 
 auto Util::isAbsoluteFsPath(const QString &path) -> bool {
   return QDir::isAbsolutePath(path) && !path.startsWith(QLatin1Char(':'));
+}
+
+auto Util::hasUnreadableName(const QString &dir) -> bool {
+#ifdef Q_OS_WIN
+  Q_UNUSED(dir);
+  return false;
+#else
+  // The names as bytes, as readdir() gives them; Qt's own listing has
+  // already dropped or changed the ones this is looking for.
+  DIR *listing = ::opendir(QFile::encodeName(dir).constData());
+  if (listing == nullptr) {
+    return false;
+  }
+  bool found = false;
+  while (const dirent *entry = ::readdir(listing)) {
+    const QByteArray name(entry->d_name);
+    if (QFile::encodeName(QFile::decodeName(name)) != name) {
+      found = true;
+      break;
+    }
+  }
+  ::closedir(listing);
+  return found;
+#endif
 }
