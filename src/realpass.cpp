@@ -52,6 +52,25 @@ RealPass::~RealPass() { m_grep.cancel(); }
 
 void RealPass::GitInit() { executePass(GIT_INIT, {"git", "init"}); }
 
+namespace {
+/**
+ * @brief What a pull that left the remote's changes out told: git writes
+ *        fetch progress to stderr and a conflict to stdout, so both.
+ * @param out The pull's standard output.
+ * @param err The pull's standard error.
+ * @return stderr, then stdout, each only when it has text.
+ */
+auto pullReport(const QString &out, const QString &err) -> QString {
+  if (err.trimmed().isEmpty()) {
+    return out;
+  }
+  if (out.trimmed().isEmpty()) {
+    return err;
+  }
+  return err.trimmed() + QLatin1Char('\n') + out;
+}
+} // namespace
+
 void RealPass::GitPull_b(int timeoutMs) {
   // In the store's environment, as every queued pass call: pass picks its
   // store from PASSWORD_STORE_DIR alone, so without it the pull before an
@@ -65,12 +84,14 @@ void RealPass::GitPull_b(int timeoutMs) {
   int result = Executor::executeBlocking(process, m_settings.passExecutable,
                                          {"git", "pull"}, QString(), &out, &err,
                                          nullptr, timeoutMs);
-  if (result == 0 && pullLeftChanges()) {
+  const int left =
+      timeoutMs < 0
+          ? -1
+          : std::max(0, timeoutMs - static_cast<int>(timer.elapsed()));
+  if (result == 0 && pullLeftChanges(left)) {
     // pass exits 0 whatever git did. A conflict is told on stdout.
     result = 1;
-    if (err.trimmed().isEmpty()) {
-      err = out;
-    }
+    err = pullReport(out, err);
   }
   if (result != 0 && timer.elapsed() >= timeoutMs) {
     emit statusMsg(pullTimedOut(timeoutMs), 5000);
@@ -84,20 +105,36 @@ void RealPass::GitPull_b(int timeoutMs) {
 
 void RealPass::GitPull() { executePass(GIT_PULL, {"git", "pull"}); }
 
-auto RealPass::pullLeftChanges() -> bool {
+auto RealPass::pullLeftChanges(int timeoutMs) -> bool {
   if (!m_settings.useGit) {
     return false;
   }
+  QElapsedTimer timer;
+  timer.start();
+  // Each lookup gets what is left of the time; none left, nothing found.
+  const auto git = [&](const QStringList &args, QString *out) {
+    const int left =
+        timeoutMs < 0 ? -1 : timeoutMs - static_cast<int>(timer.elapsed());
+    if (timeoutMs >= 0 && left <= 0) {
+      return -1;
+    }
+    QProcess process;
+    process.setProcessEnvironment(exec.environment());
+    QString err;
+    return Executor::executeBlocking(process, m_settings.passExecutable,
+                                     QStringList{QStringLiteral("git")} + args,
+                                     QString(), out, &err, nullptr, left);
+  };
   QString unmerged;
-  if (storeGitRun({QStringLiteral("ls-files"), QStringLiteral("--unmerged")},
-                  &unmerged) == 0 &&
+  if (git({QStringLiteral("ls-files"), QStringLiteral("--unmerged")},
+          &unmerged) == 0 &&
       !unmerged.trimmed().isEmpty()) {
     return true;
   }
   QString out;
-  if (storeGitRun({QStringLiteral("rev-list"), QStringLiteral("--count"),
-                   QStringLiteral("HEAD..@{u}")},
-                  &out) != 0) {
+  if (git({QStringLiteral("rev-list"), QStringLiteral("--count"),
+           QStringLiteral("HEAD..@{u}")},
+          &out) != 0) {
     return false;
   }
   // Without an upstream git prints only to stderr: no number.
@@ -1401,8 +1438,8 @@ void RealPass::finished(int id, int exitCode, const QString &out,
   }
   if (pid == GIT_PULL && exitCode == 0 && pullLeftChanges()) {
     // As a push: pass exits 0 whatever git did. A conflict is told on
-    // stdout, so that is the error shown when stderr has nothing.
-    Pass::finished(id, 1, out, err.trimmed().isEmpty() ? out : err);
+    // stdout, fetch progress on stderr: both are the error shown.
+    Pass::finished(id, 1, out, pullReport(out, err));
     return;
   }
   if (pid == GIT_PUSH && exitCode == 0 &&
