@@ -5444,6 +5444,52 @@ void tst_util::createBackupCommitRefusesWhatThePullLeft() {
   QVERIFY(runGit(gitExe, store, {"pull", "-q", "--ff-only"}));
   QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
   QVERIFY(refusedUnchanged());
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+
+  // A merge that keeps this side's version still brought the other's.
+  QVERIFY(runGit(gitExe, other, {"checkout", "-q", "-b", "side"}));
+  QVERIFY(write(other + QStringLiteral("/tracked.gpg"), "merged in\n"));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-am", "side"}));
+  QVERIFY(runGit(gitExe, other, {"checkout", "-q", "-"}));
+  QVERIFY(runGit(gitExe, other,
+                 {"merge", "-q", "-s", "ours", "--no-edit", "side"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(runGit(gitExe, store, {"pull", "-q", "--ff-only"}));
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+  QVERIFY(write(tracked, "merged in\n"));
+  QVERIFY(refusedUnchanged());
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+
+  // A version the remote had until a force-push took it out again.
+  QVERIFY(write(other + QStringLiteral("/tracked.gpg"), "forced out\n"));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-am", "forced"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(runGit(gitExe, store, {"fetch", "-q"}));
+  QVERIFY(runGit(gitExe, other, {"reset", "-q", "--hard", "HEAD~1"}));
+  QVERIFY(write(other + QStringLiteral("/more.gpg"), "more\n"));
+  QVERIFY(runGit(gitExe, other, {"add", "more.gpg"}));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-m", "more"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q", "-f"}));
+  QVERIFY(write(tracked, "forced out\n"));
+  QVERIFY(runGit(gitExe, store, {"pull", "-q", "--ff-only"}));
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+  QVERIFY(refusedUnchanged());
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+
+#ifndef Q_OS_WIN
+  // A link the pull made: what `add -u` records is its text.
+  QVERIFY(QFile::remove(other + QStringLiteral("/tracked.gpg")));
+  QVERIFY(QFile::link(QStringLiteral("more.gpg"),
+                      other + QStringLiteral("/tracked.gpg")));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-am", "link"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(runGit(gitExe, store, {"fetch", "-q"}));
+  QVERIFY(QFile::remove(tracked));
+  QVERIFY(QFile::link(QStringLiteral("more.gpg"), tracked));
+  QVERIFY(refusedUnchanged());
+  QVERIFY(QFile::remove(tracked));
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+#endif
   const int refusals = critical.count();
 
   // An entry the user wrote is backed up, as before.
@@ -5452,6 +5498,25 @@ void tst_util::createBackupCommitRefusesWhatThePullLeft() {
   QCOMPARE(critical.count(), refusals);
   QString subject;
   QVERIFY(runGit(gitExe, store, {"log", "-1", "--format=%s"}, &subject));
+  QCOMPARE(subject.trimmed(), QStringLiteral("Backup before re-encryption"));
+
+  // A repository with no commit yet: its staged entries are backed up as
+  // before, the first commit.
+  const QString fresh = tmp.filePath(QStringLiteral("fresh"));
+  QVERIFY(QDir().mkpath(fresh));
+  QVERIFY(runGit(gitExe, fresh, {"init", "-q"}));
+  QVERIFY(runGit(gitExe, fresh, {"config", "user.name", "Test User"}));
+  QVERIFY(runGit(gitExe, fresh, {"config", "user.email", "t@example.com"}));
+  QVERIFY(runGit(gitExe, fresh, {"config", "commit.gpgsign", "false"}));
+  QVERIFY(write(fresh + QStringLiteral("/first.gpg"), "first\n"));
+  QVERIFY(runGit(gitExe, fresh, {"add", "first.gpg"}));
+  QVERIFY(write(fresh + QStringLiteral("/first.gpg"), "first, edited\n"));
+  TestPass freshPass;
+  AppSettings f = s;
+  f.passStore = fresh;
+  freshPass.init(f);
+  QVERIFY(freshPass.callCreateBackupCommit());
+  QVERIFY(runGit(gitExe, fresh, {"log", "-1", "--format=%s"}, &subject));
   QCOMPARE(subject.trimmed(), QStringLiteral("Backup before re-encryption"));
 }
 

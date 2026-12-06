@@ -1470,6 +1470,12 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
   *known = true;
   const QString git = m_settings.gitExecutable;
   const QString store = pgit(m_settings.passStore);
+  // No commit yet: nothing was checked out over, and a pull that stopped
+  // leaves its files untracked, which `add -u` does not take.
+  if (execBlocking(git, {"-C", store, "rev-parse", "--verify", "-q", "HEAD"}) !=
+      0) {
+    return false;
+  }
   // What the commit would record, against HEAD, paths relative to the
   // store (git runs with -C the store).
   QString diff;
@@ -1494,16 +1500,38 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
   if (modified.isEmpty() && removed.isEmpty()) {
     return false;
   }
-  // Every version and removal the remote-tracking branches have had at
-  // those paths, merges included (-m): a merge can bring a version too.
+  // Every tip the remote-tracking branches have had, from their reflogs:
+  // a force-push takes the version the pull left out of what they reach
+  // now.
+  QString refs;
+  if (execBlocking(
+          git,
+          {"-C", store, "for-each-ref", "--format=%(refname)", "refs/remotes"},
+          &refs) != 0) {
+    *known = false;
+    return false;
+  }
+  QString tips;
+  for (const QString &ref : refs.split(u'\n', Qt::SkipEmptyParts)) {
+    QString seen;
+    if (execBlocking(git,
+                     {"-C", store, "reflog", "show", "--format=%H", ref, "--"},
+                     &seen) == 0) {
+      tips += seen;
+    }
+  }
+  // Every version and removal those have had at the paths: merges
+  // included (-m), and both sides of each (--full-history), as a merge
+  // that keeps one side's version still brought the other's.
   QString history;
   if (execBlocking(git,
                    QStringList{"--literal-pathspecs", "-C", store, "log",
-                               "--remotes", "-m", "--format=", "--raw",
+                               "--remotes", "--stdin", "--ignore-missing",
+                               "--full-history", "-m", "--format=", "--raw",
                                "--no-abbrev", "-z", "--no-renames",
                                "--relative", "--"} +
                        modified + removed,
-                   &history) != 0) {
+                   tips, &history) != 0) {
     *known = false;
     return false;
   }
@@ -1541,21 +1569,23 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
   if (candidates.isEmpty()) {
     return false;
   }
-  // The bytes as `add -u` would record them.
-  QString blobs;
-  if (execBlocking(git,
-                   QStringList{"-C", store, "hash-object", "--"} + candidates,
-                   &blobs) != 0) {
-    *known = false;
-    return false;
-  }
-  const QStringList hashes = blobs.split(u'\n', Qt::SkipEmptyParts);
-  if (hashes.size() != candidates.size()) {
-    *known = false;
-    return false;
-  }
-  for (qsizetype i = 0; i < candidates.size(); ++i) {
-    if (versions.value(candidates.at(i)).contains(hashes.at(i).trimmed())) {
+  // The bytes as `add -u` would record them: a link's text, not what it
+  // points to, which `hash-object <path>` would read.
+  const QDir root(QDir::cleanPath(m_settings.passStore));
+  for (const QString &path : std::as_const(candidates)) {
+    const QFileInfo info(root.filePath(path));
+    QString blob;
+    const int rc =
+        info.isSymLink()
+            ? execBlocking(git, {"-C", store, "hash-object", "--stdin"},
+                           info.readSymLink(), &blob)
+            : execBlocking(git, {"-C", store, "hash-object", "--", path},
+                           &blob);
+    if (rc != 0) {
+      *known = false;
+      return false;
+    }
+    if (versions.value(path).contains(blob.trimmed())) {
       return true;
     }
   }
