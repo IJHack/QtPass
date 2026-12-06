@@ -1572,7 +1572,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 - With the native backend, re-encryption stops when the pull before it
   failed half-way through updating the store (the branch is still behind
   its upstream): those pulled files were committed as the backup, as the
-  user's own (scan finding ANT-2026-K22L035R)
+  user's own. The backup commit also refuses what an earlier pull left
+  behind (auto-pull off, or a later pull that went through): a change
+  that is a version, or a removal, from the remote's history is not the
+  user's (scan finding ANT-2026-K22L035R)
 - With the `pass` backend and Git, Users (`pass init`), move and copy are
   refused while the folder holds changes Git has not recorded: pass commits
   the whole folder, so a plaintext file lying in the store, or files a

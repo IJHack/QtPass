@@ -1466,6 +1466,160 @@ auto listsUnmergedPath(const QString &porcelain) -> bool {
 }
 } // namespace
 
+auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
+  *known = true;
+  const QString git = m_settings.gitExecutable;
+  const QString store = pgit(m_settings.passStore);
+  // No commit yet: nothing was checked out over, and a pull that stopped
+  // leaves its files untracked, which `add -u` does not take.
+  if (execBlocking(git, {"-C", store, "rev-parse", "--verify", "-q", "HEAD"}) !=
+      0) {
+    return false;
+  }
+  // What the commit would record, against HEAD, paths relative to the
+  // store (git runs with -C the store).
+  QString diff;
+  if (execBlocking(git,
+                   {"-C", store, "diff", "HEAD", "--name-status", "-z",
+                    "--no-renames", "--relative", "--", "."},
+                   &diff) != 0) {
+    *known = false;
+    return false;
+  }
+  QStringList modified;
+  QStringList removed;
+  const QStringList fields = diff.split(QChar(u'\0'), Qt::SkipEmptyParts);
+  for (qsizetype i = 0; i + 1 < fields.size(); i += 2) {
+    const QString status = fields.at(i).trimmed();
+    if (status == QLatin1String("M") || status == QLatin1String("T")) {
+      modified << fields.at(i + 1);
+    } else if (status == QLatin1String("D")) {
+      removed << fields.at(i + 1);
+    }
+  }
+  if (modified.isEmpty() && removed.isEmpty()) {
+    return false;
+  }
+  // Every tip the remote-tracking branches have had, from their reflogs:
+  // a force-push takes the version the pull left out of what they reach
+  // now.
+  QString refs;
+  if (execBlocking(
+          git,
+          {"-C", store, "for-each-ref", "--format=%(refname)", "refs/remotes"},
+          &refs) != 0) {
+    *known = false;
+    return false;
+  }
+  QString tips;
+  for (const QString &ref : refs.split(u'\n', Qt::SkipEmptyParts)) {
+    // A ref without a reflog lists nothing and succeeds; a failure leaves
+    // out what may be the only way to the leftover's version.
+    QString seen;
+    if (execBlocking(git,
+                     {"-C", store, "reflog", "show", "--format=%H", ref, "--"},
+                     &seen) != 0) {
+      *known = false;
+      return false;
+    }
+    tips += seen;
+  }
+  // Every version and removal those have had at the paths: merges
+  // included (-m), and both sides of each (--full-history), as a merge
+  // that keeps one side's version still brought the other's.
+  QString history;
+  if (execBlocking(git,
+                   QStringList{"--literal-pathspecs", "-C", store, "log",
+                               "--remotes", "--stdin", "--ignore-missing",
+                               "--full-history", "-m", "--format=", "--raw",
+                               "--no-abbrev", "-z", "--no-renames",
+                               "--relative", "--"} +
+                       modified + removed,
+                   tips, &history) != 0) {
+    *known = false;
+    return false;
+  }
+  QHash<QString, QSet<QString>> versions;
+  // Per path, the versions a remote commit removed.
+  QHash<QString, QSet<QString>> removedThere;
+  const QStringList records = history.split(QChar(u'\0'));
+  for (qsizetype i = 0; i + 1 < records.size(); ++i) {
+    // ":<mode> <mode> <blob> <blob> <status>", then the path.
+    const QString meta = records.at(i).trimmed();
+    if (!meta.startsWith(u':')) {
+      continue;
+    }
+    const QStringList parts = meta.split(u' ', Qt::SkipEmptyParts);
+    const QString &path = records.at(++i);
+    if (parts.size() < 5) {
+      continue;
+    }
+    if (parts.at(4).startsWith(u'D')) {
+      removedThere[path].insert(parts.at(2));
+    } else {
+      versions[path].insert(parts.at(3));
+    }
+  }
+  // A removal counts when the remote removed the version HEAD has: an
+  // entry removed once and added back since is the user's to remove.
+  QStringList gone;
+  for (const QString &path : std::as_const(removed)) {
+    if (removedThere.contains(path)) {
+      gone << path;
+    }
+  }
+  if (!gone.isEmpty()) {
+    QString tree;
+    if (execBlocking(git,
+                     QStringList{"--literal-pathspecs", "-C", store, "ls-tree",
+                                 "-z", "HEAD", "--"} +
+                         gone,
+                     &tree) != 0) {
+      *known = false;
+      return false;
+    }
+    // "<mode> <type> <blob>\t<path>", relative to the store.
+    for (const QString &line : tree.split(QChar(u'\0'), Qt::SkipEmptyParts)) {
+      const qsizetype tab = line.indexOf(u'\t');
+      const QStringList parts = line.left(tab).split(u' ', Qt::SkipEmptyParts);
+      if (tab > 0 && parts.size() == 3 &&
+          removedThere.value(line.mid(tab + 1)).contains(parts.at(2))) {
+        return true;
+      }
+    }
+  }
+  QStringList candidates;
+  for (const QString &path : std::as_const(modified)) {
+    if (versions.contains(path)) {
+      candidates << path;
+    }
+  }
+  if (candidates.isEmpty()) {
+    return false;
+  }
+  // The bytes as `add -u` would record them: a link's text, not what it
+  // points to, which `hash-object <path>` would read.
+  const QDir root(QDir::cleanPath(m_settings.passStore));
+  for (const QString &path : std::as_const(candidates)) {
+    const QFileInfo info(root.filePath(path));
+    QString blob;
+    const int rc =
+        info.isSymLink()
+            ? execBlocking(git, {"-C", store, "hash-object", "--stdin"},
+                           info.readSymLink(), &blob)
+            : execBlocking(git, {"-C", store, "hash-object", "--", path},
+                           &blob);
+    if (rc != 0) {
+      *known = false;
+      return false;
+    }
+    if (versions.value(path).contains(blob.trimmed())) {
+      return true;
+    }
+  }
+  return false;
+}
+
 auto ImitatePass::createBackupCommit() -> bool {
   if (!reencryptUsesGit()) {
     return true;
@@ -1517,6 +1671,26 @@ auto ImitatePass::createBackupCommit() -> bool {
     return false;
   }
   if (!storeStatus.trimmed().isEmpty()) {
+    // Scan ANT-2026-K22L035R: what an earlier pull left half checked out
+    // would go into this commit as the user's own, signed with their key.
+    bool known = true;
+    const bool fromRemote = changesFromTheRemote(&known);
+    if (!known) {
+      if (!m_reencryptCancel.load())
+        emit critical(
+            tr("Backup commit failed"),
+            tr("Could not inspect git status. Re-encryption was aborted."));
+      return false;
+    }
+    if (fromRemote) {
+      if (!m_reencryptCancel.load())
+        emit critical(tr("Backup commit failed"),
+                      tr("The pull stopped before the store was up to date "
+                         "with its remote, and may have left files of the "
+                         "pulled commits in it. Check the store with git "
+                         "before re-encrypting."));
+      return false;
+    }
     if (execBlocking(git, {"-C", store, "add", "-u", "--", "."}) != 0 ||
         execBlocking(git, QStringList{"-C", store} + commitArgs() +
                               QStringList{"-m", "Backup before re-encryption",

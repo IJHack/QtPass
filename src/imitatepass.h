@@ -212,6 +212,22 @@ protected:
    */
   auto createBackupCommit() -> bool;
   /**
+   * @brief Whether a change the backup commit would record came from the
+   * remote rather than from the user: an entry whose bytes are a version
+   * some remote-tracking branch has had at that path, or whose removal
+   * one of them made.
+   *
+   * A pull that stopped mid-checkout writes such files and leaves HEAD
+   * where it was; pullBeforeReencrypt() sees that in its own run, but not
+   * the leftovers of an earlier pull (auto-pull off, or a later pull that
+   * went through). An entry the user wrote is encrypted afresh, so its
+   * bytes are in no commit.
+   * @param known Set to false when git could not answer; the result is
+   *        then false and says nothing.
+   * @return true when at least one such change is in the store.
+   */
+  auto changesFromTheRemote(bool *known) -> bool;
+  /**
    * @brief Read recipients from file.
    * @param fileName Path to file.
    * @return List of key IDs.
