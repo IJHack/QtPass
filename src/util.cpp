@@ -1218,10 +1218,16 @@ auto Util::newEntryFolders(const QString &storePath, const QString &current,
     qCDebug(lcQtPass) << "New-entry folder list cut at" << folders.size()
                       << "folders";
   }
+  // Only a folder the walk would have listed: real, visible, and not
+  // under a link or junction (one would write the entry outside the store).
   const QString here = QDir::cleanPath(current);
   if (here != QStringLiteral(".") && !here.isEmpty() &&
+      !here.startsWith(u'.') && !here.contains(QStringLiteral("/.")) &&
       !folders.contains(here)) {
-    folders << here;
+    const QString path = store.filePath(here);
+    if (isStoreDirectory(QFileInfo(path)) && !isUnderLink(path, store.path())) {
+      folders << here;
+    }
   }
   std::sort(folders.begin(), folders.end());
   folders.prepend(QString());

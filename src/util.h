@@ -478,7 +478,9 @@ public:
    * @param storePath The store folder.
    * @param current The folder to preselect, relative to the store ("." for
    *        the store itself); added when the walk did not reach it, so the
-   *        entry is never put in another folder with other recipients.
+   *        entry is never put in another folder with other recipients, but
+   *        only when the walk would have listed it (a real, visible folder
+   *        not under a link).
    * @param maxFolders The most folders listed by the walk.
    * @param maxChars The most characters of relative path listed by the walk.
    * @return The folders, relative to the store.

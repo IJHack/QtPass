@@ -5912,6 +5912,27 @@ void tst_util::newEntryFoldersStopAtTheirLimits() {
       Util::newEntryFolders(storeDir.path(), QStringLiteral("a/b/c/d"), 1,
                             1000),
       (QStringList{QString(), QStringLiteral("a"), QStringLiteral("a/b/c/d")}));
+  // But not one the walk would have kept out: a hidden folder, one that
+  // is not there, or (where links can be made) a linked one.
+  QCOMPARE(
+      Util::newEntryFolders(storeDir.path(), QStringLiteral(".git"), 1, 1000),
+      (QStringList{QString(), QStringLiteral("a")}));
+  QCOMPARE(
+      Util::newEntryFolders(storeDir.path(), QStringLiteral("nope"), 1, 1000),
+      (QStringList{QString(), QStringLiteral("a")}));
+#ifndef Q_OS_WIN
+  QTemporaryDir outsideDir;
+  QVERIFY(outsideDir.isValid());
+  QVERIFY(QDir(outsideDir.path()).mkpath(QStringLiteral("inner")));
+  QVERIFY(
+      QFile::link(outsideDir.path(), root.filePath(QStringLiteral("shared"))));
+  QCOMPARE(
+      Util::newEntryFolders(storeDir.path(), QStringLiteral("shared"), 1, 1000),
+      (QStringList{QString(), QStringLiteral("a")}));
+  QCOMPARE(Util::newEntryFolders(storeDir.path(),
+                                 QStringLiteral("shared/inner"), 1, 1000),
+           (QStringList{QString(), QStringLiteral("a")}));
+#endif
 }
 
 /**
