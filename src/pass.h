@@ -677,9 +677,9 @@ public:
   auto recipientsForEditing(const QString &dir, const QString &passStore)
       -> RecipientsForEditing;
   /**
-   * @brief The store ID of this store's top recipient list, when it is
-   * validly signed, this device knows no ID for this store yet, and it
-   * knows another store by that ID.
+   * @brief The store ID of this store's first validly signed recipient
+   * list (the top one first, then the folders'), when this device knows no
+   * ID for this store yet and knows another store by that ID.
    *
    * So when the store was moved or copied to this folder, and also when
    * another store's signed lists were copied into it. Lists carrying the ID

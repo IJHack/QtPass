@@ -959,6 +959,11 @@ auto GpgIdGeneration::storeIdOfAnotherStore(const QString &storeRoot,
   return !t.store(storeKey) && t.heldByAnotherStore(storeKey, id);
 }
 
+auto GpgIdGeneration::knowsStore(const QString &storeRoot) -> bool {
+  Transaction t;
+  return t.ok(nullptr) && t.store(key(storeRoot)).has_value();
+}
+
 auto GpgIdGeneration::adoptStoreId(const QString &storeRoot, const QString &id,
                                    QString *error) -> bool {
   Transaction t;

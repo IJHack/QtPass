@@ -2306,12 +2306,50 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
              qPrintable(critical.isEmpty() ? QString()
                                            : critical.last().at(1).toString()));
     QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
+    QVERIFY(QDir(first.path()).mkpath(QStringLiteral("team")));
+    QSignalSpy teamEnd(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(first.path() + QStringLiteral("/team/"),
+              {enabledUser(m_keyFingerprint)});
+    QVERIFY(waitForSignal(teamEnd, 60000));
+    QVERIFY2(critical.isEmpty(),
+             qPrintable(critical.isEmpty() ? QString()
+                                           : critical.last().at(1).toString()));
   }
   for (const QString &name :
        {QStringLiteral(".gpg-id"), QStringLiteral(".gpg-id.sig")}) {
     QVERIFY2(QFile::copy(QDir(first.path()).filePath(name),
                          QDir(copy.path()).filePath(name)),
              qPrintable(name));
+  }
+  // A store with lists in folders only (`pass init -p`) is asked about too:
+  // its lists are refused just the same, and there is no top list to find
+  // the ID in.
+  {
+    QTemporaryDir foldersOnly;
+    QVERIFY(foldersOnly.isValid());
+    QVERIFY(QDir(foldersOnly.path()).mkpath(QStringLiteral("team")));
+    for (const QString &name :
+         {QStringLiteral("team/.gpg-id"), QStringLiteral("team/.gpg-id.sig")}) {
+      QVERIFY2(QFile::copy(QDir(first.path()).filePath(name),
+                           QDir(foldersOnly.path()).filePath(name)),
+               qPrintable(name));
+    }
+    QtPassSettings::setPassStore(foldersOnly.path());
+    ImitatePass pass;
+    pass.init(QtPassSettings::load());
+    pass.updateEnv();
+    QCOMPARE(
+        pass.recipientsForEditing(QStringLiteral("team"), foldersOnly.path())
+            .state,
+        Pass::RecipientsForEditing::State::Rejected);
+    const std::optional<QString> id = pass.storeIdKnownForAnotherStore();
+    QVERIFY(id.has_value());
+    QVERIFY(pass.adoptStoreId(*id));
+    QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
+    QCOMPARE(
+        pass.recipientsForEditing(QStringLiteral("team"), foldersOnly.path())
+            .state,
+        Pass::RecipientsForEditing::State::Verified);
   }
   // A list carrying the ID without a signature that verifies is nothing to
   // ask about: only what the signing key vouches for is.

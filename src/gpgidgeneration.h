@@ -142,6 +142,13 @@ public:
       -> bool;
 
   /**
+   * @brief Whether this device has a store id for @p storeRoot.
+   * @param storeRoot The configured store.
+   * @return false also when the record cannot be read.
+   */
+  static auto knowsStore(const QString &storeRoot) -> bool;
+
+  /**
    * @brief Take @p id as the id of @p storeRoot although this device knows
    * another store by it: the user said this store is that one, moved or
    * copied. Does nothing for a store that has an id.
