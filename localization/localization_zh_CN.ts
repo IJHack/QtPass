@@ -729,214 +729,241 @@ e-mail</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="785"/>
+        <location filename="../src/imitatepass.cpp" line="863"/>
         <source>Signature for %1 is invalid.</source>
         <translation>%1 签名无效。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="241"/>
-        <location filename="../src/imitatepass.cpp" line="919"/>
+        <location filename="../src/imitatepass.cpp" line="293"/>
+        <location filename="../src/imitatepass.cpp" line="997"/>
         <source>Can not edit</source>
         <translation>无法编辑</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="242"/>
-        <location filename="../src/imitatepass.cpp" line="920"/>
+        <location filename="../src/imitatepass.cpp" line="294"/>
+        <location filename="../src/imitatepass.cpp" line="998"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>无法读取加密密钥，.gpg-id 文件丢失或无效.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="460"/>
+        <location filename="../src/imitatepass.cpp" line="525"/>
         <source>GPG signing failed!</source>
         <translation>GPG 签名失败！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="461"/>
+        <location filename="../src/imitatepass.cpp" line="526"/>
         <source>Failed to sign %1.</source>
         <translation>签署 %1 失败。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="574"/>
+        <location filename="../src/imitatepass.cpp" line="652"/>
         <source>No signing key!</source>
         <translation>无签名密钥！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="575"/>
+        <location filename="../src/imitatepass.cpp" line="653"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>没有一个私密签名密钥可用。
 你将无法更改用户列表！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="401"/>
+        <location filename="../src/imitatepass.cpp" line="466"/>
         <source>Cannot update</source>
         <translation>无法更新</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="234"/>
-        <location filename="../src/imitatepass.cpp" line="465"/>
-        <location filename="../src/imitatepass.cpp" line="806"/>
+        <location filename="../src/imitatepass.cpp" line="211"/>
+        <location filename="../src/imitatepass.cpp" line="217"/>
+        <location filename="../src/imitatepass.cpp" line="231"/>
+        <source>Git pull failed</source>
+        <translation type="unfinished">Git 拉取失败</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="212"/>
+        <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
+        <translation type="unfinished">拉取之后无法检查密码库中是否有未合并的文件。请在重新加密之前用 git 检查。</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="218"/>
+        <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
+        <translation type="unfinished">拉取后密码库中存在未合并的文件。请先解决冲突，再重新加密。</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="232"/>
+        <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
+        <translation type="unfinished">拉取在密码库与其远程仓库同步之前就停止了，可能在其中留下了所拉取提交的文件。重新加密之前，请用 git 检查密码库。</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="238"/>
+        <source>Git pull failed, re-encrypting the store as it is</source>
+        <translation type="unfinished">Git 拉取失败，按原样重新加密存储</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="286"/>
+        <location filename="../src/imitatepass.cpp" line="530"/>
+        <location filename="../src/imitatepass.cpp" line="884"/>
         <source>Check .gpg-id file signature!</source>
         <translation>检查 .gpg-id 文件签名！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="312"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
         <source>Refusing to delete through a link</source>
         <translation>拒绝通过链接删除</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="313"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>“%1”位于符号链接之下，因此不在密码库中，未被删除。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="343"/>
-        <location filename="../src/imitatepass.cpp" line="352"/>
+        <location filename="../src/imitatepass.cpp" line="408"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>Delete failed</source>
         <translation>删除失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="344"/>
+        <location filename="../src/imitatepass.cpp" line="409"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>无法完全删除 %1。能删除的部分已删除；请检查其中剩余的内容。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="353"/>
+        <location filename="../src/imitatepass.cpp" line="418"/>
         <source>Could not remove %1: %2</source>
         <translation>无法删除 %1：%2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="402"/>
+        <location filename="../src/imitatepass.cpp" line="467"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>.gpg-id 无法写入.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="421"/>
+        <location filename="../src/imitatepass.cpp" line="486"/>
         <source>Check selected users!</source>
         <translation>请核对所选用户！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="422"/>
+        <location filename="../src/imitatepass.cpp" line="487"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>警告：所选密钥都没有私钥可用。
 任何新添加的密码将无法解密！</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="773"/>
+        <location filename="../src/imitatepass.cpp" line="851"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>签名密钥 %1 匹配多个密钥：%2。gpg 可能依据其中任何一个来判断签名，因此不接受任何已签名的接收者列表。将他人的签名密钥作为子密钥的密钥是被刻意制作成这样的：请检查该密钥，如果你并不知情，请将其删除。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="987"/>
-        <location filename="../src/imitatepass.cpp" line="1185"/>
-        <location filename="../src/imitatepass.cpp" line="1263"/>
+        <location filename="../src/imitatepass.cpp" line="1065"/>
+        <location filename="../src/imitatepass.cpp" line="1276"/>
+        <location filename="../src/imitatepass.cpp" line="1362"/>
         <source>Re-encryption failed</source>
         <translation>重新加密失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="988"/>
+        <location filename="../src/imitatepass.cpp" line="1066"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>替换 %1 失败。已恢复原来密码。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1018"/>
+        <location filename="../src/imitatepass.cpp" line="1096"/>
         <source>Creating backup commit</source>
         <translation>正在创建备份提交</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1033"/>
-        <location filename="../src/imitatepass.cpp" line="1041"/>
+        <location filename="../src/imitatepass.cpp" line="1112"/>
+        <location filename="../src/imitatepass.cpp" line="1122"/>
         <source>Backup commit failed</source>
         <translation>备份提交失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1034"/>
+        <location filename="../src/imitatepass.cpp" line="1113"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>无法检视 git 状态。重新加密被终止。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1042"/>
+        <location filename="../src/imitatepass.cpp" line="1123"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>重新加密被终止，因无法创建 git 备份。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1092"/>
+        <location filename="../src/imitatepass.cpp" line="1175"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>列表中的任何人：无法确定谁能读取此条目</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1127"/>
+        <location filename="../src/imitatepass.cpp" line="1210"/>
         <source>Re-encrypting from folder %1</source>
         <translation>重新从文件夹 %1 加密</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1130"/>
-        <location filename="../src/imitatepass.cpp" line="1290"/>
+        <location filename="../src/imitatepass.cpp" line="197"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
         <source>Updating password-store</source>
         <translation>正在更新密码库</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1196"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>GPG ID verification failed</source>
         <translation>GPG ID 验证失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1197"/>
+        <location filename="../src/imitatepass.cpp" line="1296"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>无法验证目录的 .gpg-id。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1594"/>
+        <location filename="../src/imitatepass.cpp" line="1693"/>
         <source>Git executable not configured, skipping git</source>
         <translation>未配置 Git 可执行文件，跳过 git</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1186"/>
-        <location filename="../src/imitatepass.cpp" line="1264"/>
+        <location filename="../src/imitatepass.cpp" line="1277"/>
+        <location filename="../src/imitatepass.cpp" line="1363"/>
         <source>Failed to re-encrypt %1</source>
         <translation>重新加密 %1 失败</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1270"/>
+        <location filename="../src/imitatepass.cpp" line="1369"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>重新加密使 %n 个条目保持原样：否则它们会增加读者。不上传。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1275"/>
+        <location filename="../src/imitatepass.cpp" line="1374"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>重新加密已完成: %1 个成功，%2 个失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1281"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>重新加密已完成: 重新加密了 %1 个文件</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1450"/>
+        <location filename="../src/imitatepass.cpp" line="1549"/>
         <source>Move failed</source>
         <translation>移动失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1451"/>
+        <location filename="../src/imitatepass.cpp" line="1550"/>
         <source>Could not move %1 to %2.</source>
         <translation>无法将 %1 移动到 %2。</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1514"/>
-        <location filename="../src/imitatepass.cpp" line="1522"/>
-        <location filename="../src/imitatepass.cpp" line="1529"/>
-        <location filename="../src/imitatepass.cpp" line="1539"/>
+        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1621"/>
+        <location filename="../src/imitatepass.cpp" line="1628"/>
+        <location filename="../src/imitatepass.cpp" line="1638"/>
         <source>Copy failed</source>
         <translation>复制失败</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1523"/>
-        <location filename="../src/imitatepass.cpp" line="1530"/>
-        <location filename="../src/imitatepass.cpp" line="1540"/>
+        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1622"/>
+        <location filename="../src/imitatepass.cpp" line="1629"/>
+        <location filename="../src/imitatepass.cpp" line="1639"/>
         <source>Could not copy %1 to %2.</source>
         <translation>无法复制 %1 到 %2。</translation>
     </message>
@@ -1205,14 +1232,14 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="395"/>
         <location filename="../src/mainwindow.ui" line="398"/>
-        <location filename="../src/mainwindow.cpp" line="1811"/>
+        <location filename="../src/mainwindow.cpp" line="1876"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="403"/>
         <location filename="../src/mainwindow.ui" line="406"/>
-        <location filename="../src/mainwindow.cpp" line="1825"/>
+        <location filename="../src/mainwindow.cpp" line="1890"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -1241,7 +1268,7 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
-        <location filename="../src/mainwindow.cpp" line="1805"/>
+        <location filename="../src/mainwindow.cpp" line="1870"/>
         <source>Users</source>
         <translation>用户</translation>
     </message>
@@ -1272,8 +1299,8 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="943"/>
-        <location filename="../src/mainwindow.cpp" line="1142"/>
+        <location filename="../src/mainwindow.cpp" line="955"/>
+        <location filename="../src/mainwindow.cpp" line="1161"/>
         <source>Search Password</source>
         <translation>搜索密码库</translation>
     </message>
@@ -1282,7 +1309,7 @@ Expire-Date: 0
         <translation type="vanished">qtpass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="368"/>
+        <location filename="../src/mainwindow.cpp" line="378"/>
         <source>Welcome to QtPass %1</source>
         <translation>欢迎使用 QtPass %1</translation>
     </message>
@@ -1321,8 +1348,8 @@ Expire-Date: 0
 </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="654"/>
-        <location filename="../src/mainwindow.cpp" line="667"/>
+        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="677"/>
         <source>Updating password-store</source>
         <translation>正在更新密码库</translation>
     </message>
@@ -1339,8 +1366,8 @@ Expire-Date: 0
         <translation type="vanished">密码已隐藏</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="833"/>
-        <location filename="../src/mainwindow.cpp" line="1193"/>
+        <location filename="../src/mainwindow.cpp" line="843"/>
+        <location filename="../src/mainwindow.cpp" line="1212"/>
         <source>Content hidden</source>
         <translation>内容已隐藏</translation>
     </message>
@@ -1357,7 +1384,7 @@ Expire-Date: 0
         <translation type="vanished">剪贴板未清除</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="947"/>
+        <location filename="../src/mainwindow.cpp" line="959"/>
         <source>Password and Content hidden</source>
         <translation>密码和内容已隐藏</translation>
     </message>
@@ -1386,37 +1413,38 @@ Expire-Date: 0
         <translation type="vanished">系统错误：未知错误 QProcess::UnknownError</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1037"/>
+        <location filename="../src/mainwindow.cpp" line="1049"/>
         <source>Looking for: %1</source>
         <translation>搜索：%1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1203"/>
+        <location filename="../src/mainwindow.cpp" line="1222"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>找到了 %n 个匹配</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1342"/>
-        <location filename="../src/mainwindow.cpp" line="1902"/>
+        <location filename="../src/mainwindow.cpp" line="1392"/>
+        <location filename="../src/mainwindow.cpp" line="1407"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>New file</source>
         <translation>新文件</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1343"/>
+        <location filename="../src/mainwindow.cpp" line="1393"/>
         <source>New password file: 
 (Will be placed in %1 )</source>
         <translation>新建密码：
 （将被放在 %1 )</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1403"/>
+        <location filename="../src/mainwindow.cpp" line="1461"/>
         <source>Are you sure you want to delete %1%2?</source>
         <translation>确定删除 %1%2?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete password?</source>
         <translation>删除密码？</translation>
     </message>
@@ -1425,7 +1453,7 @@ Expire-Date: 0
         <translation type="vanished">确定删除 %1 ？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete folder?</source>
         <translation>删除文件夹？</translation>
     </message>
@@ -1446,26 +1474,26 @@ Expire-Date: 0
         <translation type="vanished">正在生成 GPG 密钥对</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1619"/>
+        <location filename="../src/mainwindow.cpp" line="1677"/>
         <source>Profile changed to %1</source>
         <translation>配置文件已更改为 %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="387"/>
         <location filename="../src/mainwindow.ui" line="390"/>
-        <location filename="../src/mainwindow.cpp" line="1803"/>
+        <location filename="../src/mainwindow.cpp" line="1868"/>
         <source>Add folder</source>
         <translation>新文件夹</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="376"/>
         <location filename="../src/mainwindow.ui" line="379"/>
-        <location filename="../src/mainwindow.cpp" line="1804"/>
+        <location filename="../src/mainwindow.cpp" line="1869"/>
         <source>Add password</source>
         <translation>添加密码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1903"/>
+        <location filename="../src/mainwindow.cpp" line="1969"/>
         <source>New Folder: 
 (Will be placed in %1 )</source>
         <translation>新建文件夹：
@@ -1526,12 +1554,12 @@ Expire-Date: 0
         <translation>结果</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="456"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Clear output</source>
         <translation>清除输出</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="455"/>
+        <location filename="../src/mainwindow.cpp" line="465"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -1560,30 +1588,30 @@ Expire-Date: 0
         <translation type="vanished">OTP码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="894"/>
-        <location filename="../src/mainwindow.cpp" line="912"/>
-        <location filename="../src/mainwindow.cpp" line="1471"/>
+        <location filename="../src/mainwindow.cpp" line="906"/>
+        <location filename="../src/mainwindow.cpp" line="924"/>
+        <location filename="../src/mainwindow.cpp" line="1529"/>
         <source>OTP code copied to clipboard</source>
         <translation>OTP 码已复制到剪贴板</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="914"/>
-        <location filename="../src/mainwindow.cpp" line="1454"/>
+        <location filename="../src/mainwindow.cpp" line="926"/>
+        <location filename="../src/mainwindow.cpp" line="1512"/>
         <source>No OTP code found in this password entry</source>
         <translation>此密码条目中未找到 OTP 码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1088"/>
+        <location filename="../src/mainwindow.cpp" line="1100"/>
         <source>Searching…</source>
         <translation>搜索中…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1118"/>
+        <location filename="../src/mainwindow.cpp" line="1137"/>
         <source>Search content (regex)</source>
         <translation>搜索内容（正则表达式）</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1179"/>
+        <location filename="../src/mainwindow.cpp" line="1198"/>
         <source>No matches found.</source>
         <translation>未找到匹配。</translation>
     </message>
@@ -1594,39 +1622,39 @@ Expire-Date: 0
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1204"/>
+        <location filename="../src/mainwindow.cpp" line="1223"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>，共 %n 项。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1383"/>
+        <location filename="../src/mainwindow.cpp" line="1441"/>
         <source> and the whole content?</source>
         <translation> 和全部内容？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1393"/>
+        <location filename="../src/mainwindow.cpp" line="1451"/>
         <source> and the whole content? &lt;br&gt;&lt;strong&gt;Attention: there are unexpected files in the given folder, check them before continue.&lt;/strong&gt;</source>
         <translation> 和整个内容？&lt;br&gt;&lt;strong&gt;注意：给定文件夹中有意外文件，请在继续之前检查它们 &lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1449"/>
+        <location filename="../src/mainwindow.cpp" line="1507"/>
         <source>No password selected for OTP generation</source>
         <translation>未选中密码用于生成 OTP</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1802"/>
+        <location filename="../src/mainwindow.cpp" line="1867"/>
         <source>Open folder with file manager</source>
         <translation>使用文件管理器打开文件夹</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1817"/>
+        <location filename="../src/mainwindow.cpp" line="1882"/>
         <source>Rename folder</source>
         <translation>重命名文件夹</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1821"/>
+        <location filename="../src/mainwindow.cpp" line="1886"/>
         <source>Rename password</source>
         <translation>重命名密码</translation>
     </message>
@@ -1635,43 +1663,43 @@ Expire-Date: 0
         <translation type="vanished">重新加密</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="57"/>
+        <location filename="../src/mainwindow.cpp" line="58"/>
         <source>a decrypt</source>
         <translation>解密操作</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="64"/>
+        <location filename="../src/mainwindow.cpp" line="65"/>
         <source>a command</source>
         <translation>命令</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="175"/>
+        <location filename="../src/mainwindow.cpp" line="185"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation>操作超时；正重新启用接口。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="181"/>
-        <location filename="../src/mainwindow.cpp" line="428"/>
+        <location filename="../src/mainwindow.cpp" line="191"/>
+        <location filename="../src/mainwindow.cpp" line="438"/>
         <source>Stop %1, which is still running</source>
         <translation>停止仍在运行的 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="374"/>
+        <location filename="../src/mainwindow.cpp" line="384"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="377"/>
+        <location filename="../src/mainwindow.cpp" line="387"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation>停止仍在运行的 gpg、git 或 pass 操作</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="395"/>
+        <location filename="../src/mainwindow.cpp" line="405"/>
         <source>Stop %1?</source>
         <translation>要停止 %1 吗？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="396"/>
+        <location filename="../src/mainwindow.cpp" line="406"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -1680,78 +1708,90 @@ Stop it anyway?</source>
 仍要停止吗？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="412"/>
+        <location filename="../src/mainwindow.cpp" line="422"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation>已在 %1 完成前将其停止；密码库可能已被部分更改。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="425"/>
         <source>Stopped %1.</source>
         <translation>已停止 %1。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="464"/>
+        <location filename="../src/mainwindow.cpp" line="474"/>
         <source>Process Output</source>
         <translation>处理输出</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="881"/>
+        <location filename="../src/mainwindow.cpp" line="893"/>
         <source>Could not decrypt this password entry</source>
         <translation>无法解密此密码条目</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1123"/>
+        <location filename="../src/mainwindow.cpp" line="1142"/>
         <source>Content search uses POSIX basic regular expressions (pass grep).</source>
         <translation>内容搜索使用 POSIX 基本正则表达式（pass grep）。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1125"/>
+        <location filename="../src/mainwindow.cpp" line="1144"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation>内容搜索使用兼容 Perl 的正则表达式（PCRE）.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1294"/>
+        <location filename="../src/mainwindow.cpp" line="1313"/>
         <source>Invalid name</source>
         <translation>无效名称</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1295"/>
+        <location filename="../src/mainwindow.cpp" line="1314"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>此名称会在密码存储库外解析。请选择不同的名称。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1831"/>
+        <location filename="../src/mainwindow.cpp" line="1896"/>
         <source>Share</source>
         <translation>分享</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1841"/>
+        <location filename="../src/mainwindow.cpp" line="1906"/>
         <source>Re-encrypt all passwords</source>
         <translation>重新加密所有密码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1846"/>
+        <location filename="../src/mainwindow.cpp" line="1911"/>
         <source>Export my public key...</source>
         <translation>导出我的公钥…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1852"/>
+        <location filename="../src/mainwindow.cpp" line="1917"/>
         <source>Add recipient...</source>
         <translation>添加接收者…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1857"/>
+        <location filename="../src/mainwindow.cpp" line="1922"/>
         <source>What is this?</source>
         <translation>这是什么？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1915"/>
-        <location filename="../src/mainwindow.cpp" line="2098"/>
+        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2022"/>
+        <source>Hidden folder</source>
+        <translation type="unfinished">隐藏文件夹</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
+        <location filename="../src/mainwindow.cpp" line="2023"/>
+        <source>A folder that starts with a dot would be hidden from the list: %1</source>
+        <translation type="unfinished">以点号开头的文件夹会在列表中隐藏：%1</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1989"/>
+        <location filename="../src/mainwindow.cpp" line="2198"/>
         <source>Error</source>
         <translation>出错</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1916"/>
+        <location filename="../src/mainwindow.cpp" line="1990"/>
         <source>Failed to create folder: %1</source>
         <translation>未能创建文件夹：%1</translation>
     </message>
@@ -1760,23 +1800,24 @@ Stop it anyway?</source>
         <translation type="vanished">在下列位置创建 .gpg-id 文件失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
+        <location filename="../src/mainwindow.cpp" line="2076"/>
         <source>Rename file</source>
         <translation>重命名文件</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
         <source>Rename Folder To: </source>
         <translation>重命名文件夹为： </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
         <source>Rename File To: </source>
         <translation>将文件重命名为： </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2075"/>
+        <location filename="../src/mainwindow.cpp" line="2175"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>此条目为 OTP secret 不是密码</translation>
     </message>
@@ -1785,17 +1826,17 @@ Stop it anyway?</source>
         <translation type="vanished">在浏览器打开 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2099"/>
+        <location filename="../src/mainwindow.cpp" line="2199"/>
         <source>Directory does not exist: %1</source>
         <translation>目录不存在：%1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2104"/>
+        <location filename="../src/mainwindow.cpp" line="2204"/>
         <source>Re-encrypt passwords</source>
         <translation>重新加密密码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2105"/>
+        <location filename="../src/mainwindow.cpp" line="2205"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -1812,19 +1853,19 @@ Continue?</source>
 要继续吗？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2144"/>
+        <location filename="../src/mainwindow.cpp" line="2244"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... 以及另外 %n 项</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
+        <location filename="../src/mainwindow.cpp" line="2247"/>
         <source>Give these entries new readers?</source>
         <translation>要让新的读者能够读取这些条目吗？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2248"/>
         <source>Re-encrypting would make these entries readable by someone on the folder&apos;s recipient list who cannot read them now:
 
 %1
@@ -1837,18 +1878,18 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 从其他文件夹复制进来的条目可能会以这种方式出现在这里。仍要重新加密吗？</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2180"/>
-        <location filename="../src/mainwindow.cpp" line="2199"/>
+        <location filename="../src/mainwindow.cpp" line="2280"/>
+        <location filename="../src/mainwindow.cpp" line="2299"/>
         <source>Export Public Key</source>
         <translation>导出公钥</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2181"/>
+        <location filename="../src/mainwindow.cpp" line="2281"/>
         <source>&lt;h3&gt;Export Your Public Key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;导出公钥&lt;/h3&gt;&lt;p&gt;未配置签名 key。在 QtPass 设置 &amp;gt; GPG keys 中设置一个，或在终端中运行这个：&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;然后将文件发送给队友。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2200"/>
+        <location filename="../src/mainwindow.cpp" line="2300"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -1857,17 +1898,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2202"/>
+        <location filename="../src/mainwindow.cpp" line="2302"/>
         <source>No output from gpg.</source>
         <translation>没有来自 gpg 的输出。</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2229"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Sharing Passwords with GPG</source>
         <translation>用 GPG 分享密码</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2230"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>&lt;h3&gt;Sharing Passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;用 GPG 分享密码&lt;/h3&gt;&lt;p&gt;如何与其他用户分享密码：&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;导出你的公钥&lt;/b&gt;并发送给队友&lt;/li&gt;&lt;li&gt;&lt;b&gt;将队友的公钥导入&lt;/b&gt; 你的 GPG 密钥环&lt;/li&gt;&lt;li&gt;&lt;b&gt;重新加密密码&lt;/b&gt; 这样所有接受者均可解密它们&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;只有有匹配私钥的人可以解密密码。&lt;/p&gt;&lt;p&gt;&lt;b&gt;小提示：&lt;/b&gt; 对所有的共享文件夹使用相同的 GPG key。&lt;/p&gt;&lt;p&gt;更多详情见 FAQ。&lt;/p&gt;</translation>
     </message>
@@ -1898,121 +1939,147 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="185"/>
+        <location filename="../src/pass.cpp" line="188"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>配置的 GPG 主目录 %1 不存在，使用默认密钥环</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="193"/>
+        <location filename="../src/pass.cpp" line="196"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>配置的 GPG 主目录 %1 不存在，使用环境变量中的 GNUPGHOME %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="213"/>
+        <location filename="../src/pass.cpp" line="216"/>
         <source>Invalid password length</source>
         <translation>密码长度无效</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="214"/>
+        <location filename="../src/pass.cpp" line="217"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>无法生成零长度密码。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="255"/>
+        <location filename="../src/pass.cpp" line="243"/>
+        <location filename="../src/pass.cpp" line="258"/>
+        <source>Password generation failed</source>
+        <translation type="unfinished">生成密码失败</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="244"/>
+        <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">pwgen（&quot;%1&quot;）没有生成密码。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="259"/>
+        <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">无法运行 pwgen（&quot;%1&quot;）。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="273"/>
         <source>No characters chosen</source>
         <translation>未选择任何字符</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="256"/>
+        <location filename="../src/pass.cpp" line="274"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>未选择任何字符，无法生成密码！</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="512"/>
+        <location filename="../src/pass.cpp" line="530"/>
         <source>No GPG executable configured</source>
         <translation>未配置 GPG 可执行文件</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="645"/>
+        <location filename="../src/pass.cpp" line="663"/>
         <source>A recipient key is held twice</source>
         <translation>某个接收者密钥匹配多个密钥</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="646"/>
+        <location filename="../src/pass.cpp" line="664"/>
         <source>Cannot check the recipient keys</source>
         <translation>无法检查接收者密钥</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="720"/>
+        <location filename="../src/pass.cpp" line="738"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation>gpg 无法列出密钥环，因此 QtPass 无法判断接收者列表中的每个密钥 ID 和指纹是否只对应一个密钥。未加密任何内容。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="728"/>
+        <location filename="../src/pass.cpp" line="746"/>
         <source>%1 is held by more than one key: %2</source>
         <translation>%1 匹配多个密钥：%2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="732"/>
+        <location filename="../src/pass.cpp" line="750"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>gpg 可能会加密给其中任何一个，因此不会对此列表加密任何内容。将他人的密钥作为子密钥的密钥是被刻意制作成这样的：请检查该密钥，如果你并不知情，请将其删除。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="822"/>
-        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="867"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>加密失败：GPG 密钥已过期。请更新或替换它。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="827"/>
-        <location filename="../src/pass.cpp" line="846"/>
+        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="872"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>加密失败：GPG 密钥已被撤销。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="831"/>
-        <location filename="../src/pass.cpp" line="851"/>
+        <location filename="../src/pass.cpp" line="857"/>
+        <location filename="../src/pass.cpp" line="877"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>加密失败：收件人GPG 密钥未找到或无效。检查 .gpg-id 中的 key ID 是否正确且已导入。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="835"/>
-        <location filename="../src/pass.cpp" line="855"/>
+        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="881"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>加密失败。检查你的 GPG 密钥是否有效。</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1277"/>
+        <location filename="../src/pass.cpp" line="1498"/>
+        <source>Update in progress</source>
+        <translation type="unfinished">正在更新</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1499"/>
+        <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
+        <translation type="unfinished">密码库正在更新（正在执行 Git pull）。请等待完成后再试。</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1542"/>
         <source>it starts with a byte-order mark</source>
         <translation>它以字节顺序标记开头</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1280"/>
+        <location filename="../src/pass.cpp" line="1545"/>
         <source>it holds a NUL byte</source>
         <translation>它包含 NUL 字节</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1283"/>
+        <location filename="../src/pass.cpp" line="1548"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation>它使用 Windows 换行符（回车符）</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1287"/>
+        <location filename="../src/pass.cpp" line="1552"/>
         <source>it is not valid UTF-8</source>
         <translation>它不是有效的 UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1296"/>
+        <location filename="../src/pass.cpp" line="1561"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation>第 %1 行包含空格和制表符以外的空白字符</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1302"/>
+        <location filename="../src/pass.cpp" line="1567"/>
         <source>line %1 starts with a dash</source>
         <translation>第 %1 行以短横线开头</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1307"/>
+        <location filename="../src/pass.cpp" line="1572"/>
         <source>its last line has no line end</source>
         <translation>它的最后一行没有换行符</translation>
     </message>
@@ -2133,14 +2200,27 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>未保存：%1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="416"/>
+        <location filename="../src/passworddialog.cpp" line="418"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>otpauth:// URI 或 base32 secret</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="449"/>
+        <location filename="../src/passworddialog.cpp" line="451"/>
         <source>Invalid OTP secret</source>
         <translation>无效的 OTP secret</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/passworddialog.cpp" line="714"/>
+        <source>This entry has a line of %n character(s), too long to edit here.</source>
+        <translation type="unfinished">
+            <numerusform>此条目有一行长达 %n 个字符，过长，无法在此编辑。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1408"/>
+        <location filename="../src/mainwindow.cpp" line="2077"/>
+        <source>A name or folder that starts with a dot would be hidden from the list.</source>
+        <translation type="unfinished">以点号开头的名称或文件夹会在列表中隐藏。</translation>
     </message>
 </context>
 <context>
@@ -2156,6 +2236,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddisplaypanel.cpp" line="130"/>
         <location filename="../src/passworddisplaypanel.cpp" line="169"/>
         <location filename="../src/passworddisplaypanel.cpp" line="212"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="257"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
@@ -2165,13 +2246,13 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>在浏览器打开 %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="343"/>
-        <location filename="../src/passworddisplaypanel.cpp" line="356"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="352"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="365"/>
         <source>OTP Code</source>
         <translation>OTP 码</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="344"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="353"/>
         <source>No OTP code found in this password entry</source>
         <translation>此密码条目中未找到 OTP 码</translation>
     </message>
@@ -2255,37 +2336,37 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>成功生成了 GPG 密钥对</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="514"/>
+        <location filename="../src/qtpass.cpp" line="518"/>
         <source>Clipboard cleared</source>
         <translation>剪贴板已清除</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="516"/>
+        <location filename="../src/qtpass.cpp" line="520"/>
         <source>Clipboard not cleared</source>
         <translation>剪贴板未清除</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="612"/>
+        <location filename="../src/qtpass.cpp" line="618"/>
         <source>Copied to clipboard</source>
         <translation>复制到剪贴板</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="635"/>
+        <location filename="../src/qtpass.cpp" line="641"/>
         <source>Could not start qrencode: %1</source>
         <translation>无法启动 qrencode：%1</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="643"/>
+        <location filename="../src/qtpass.cpp" line="649"/>
         <source>qrencode did not finish in time</source>
         <translation>qrencode 未及时完成</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="655"/>
+        <location filename="../src/qtpass.cpp" line="661"/>
         <source>qrencode crashed</source>
         <translation>qrencode 已崩溃</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="656"/>
+        <location filename="../src/qtpass.cpp" line="662"/>
         <source>qrencode exited with code %1</source>
         <translation>qrencode 退出，代码为 %1</translation>
     </message>
@@ -2293,81 +2374,125 @@ If you did not change who may read this folder, its recipient list may have been
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="55"/>
+        <location filename="../src/realpass.cpp" line="80"/>
         <source>Git pull failed: %1</source>
         <translation>Git pull 失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="103"/>
+        <location filename="../src/realpass.cpp" line="156"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
         <translation>此条目的接收者列表在 pass 中的读取结果不同。未保存任何内容。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="158"/>
+        <location filename="../src/realpass.cpp" line="219"/>
+        <source>Cannot check the recipient lists</source>
+        <translation type="unfinished">无法检查接收者列表</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="221"/>
+        <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
+        <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
+        <translation type="unfinished">%1 中有名称不是有效 UTF-8 的文件或文件夹。QtPass 无法看到该名称背后的内容，而 pass 会重新加密它，因此未做任何更改。请重命名后重试。</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="257"/>
+        <source>it is a link to a file that is not there</source>
+        <translation type="unfinished">它是指向不存在文件的链接</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="260"/>
         <source>it is not a regular file of at most 64 KiB</source>
         <translation>它不是不超过 64 KiB 的普通文件</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="165"/>
+        <location filename="../src/realpass.cpp" line="267"/>
         <source>Recipient list reads differently</source>
         <translation>接收者列表读取结果不同</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="167"/>
+        <location filename="../src/realpass.cpp" line="269"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation>pass 对 %1 的读取结果与 QtPass 不同（%2），因此它可能会加密给“用户”对话框中未显示的接收者，或使用列表中的选项运行 gpg。未加密任何内容。请在“用户”中检查该文件夹的接收者，然后按“确定”重新写入列表。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="193"/>
+        <location filename="../src/realpass.cpp" line="295"/>
         <source>Refusing to delete a link</source>
         <translation>拒绝删除链接</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="194"/>
+        <location filename="../src/realpass.cpp" line="296"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
         <translation>“%1”是符号链接，而不是密码库中的文件夹，因此未被删除。如果你确实想删除，请在 QtPass 之外删除该链接。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="205"/>
+        <location filename="../src/realpass.cpp" line="307"/>
         <source>Refusing to delete through a link</source>
         <translation>拒绝通过链接删除</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="206"/>
+        <location filename="../src/realpass.cpp" line="308"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>“%1”位于符号链接之下，因此不在密码库中，未被删除。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="622"/>
         <source>Refusing to move or copy through a link</source>
         <translation>拒绝通过链接移动或复制</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="511"/>
+        <location filename="../src/realpass.cpp" line="623"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
         <translation>源或目标位于密码库之外，或位于指向密码库之外的符号链接之后，因此未执行该操作。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="533"/>
+        <location filename="../src/realpass.cpp" line="645"/>
         <source>Not moved</source>
         <translation>未移动</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="534"/>
-        <location filename="../src/realpass.cpp" line="558"/>
+        <location filename="../src/realpass.cpp" line="646"/>
+        <location filename="../src/realpass.cpp" line="670"/>
         <source>Not copied</source>
         <translation>未复制</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="535"/>
+        <location filename="../src/realpass.cpp" line="647"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation>%1 已存在，pass 会将其替换。未做任何更改；请先重命名其中之一。</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="559"/>
+        <location filename="../src/realpass.cpp" line="671"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation>%1 是符号链接。在某些系统上，复制包含它的文件夹会把它所指向的内容复制到密码库中。未复制任何内容；请先删除该链接。</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="846"/>
+        <source>Deleted, not committed</source>
+        <translation type="unfinished">已删除，但未提交</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="847"/>
+        <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+
+%1</source>
+        <translation type="unfinished">此项已从密码库中移除，但 Git 未记录这次删除，因此删除不会被推送，拉取的内容或队友的副本中仍有此项：
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="853"/>
+        <source>Saved, not committed</source>
+        <translation type="unfinished">已保存，但未提交</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="854"/>
+        <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
+
+%1</source>
+        <translation type="unfinished">更改已在密码库中，但 Git 未记录它，因此它不会被推送，并且拉取可能会覆盖它（“!!”标记 Git 忽略的文件）：
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -2493,52 +2618,52 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
         <translation type="vanished">无法获取可用的 GPG 密钥列表</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="85"/>
+        <location filename="../src/usersdialog.cpp" line="86"/>
         <source>Keylist missing</source>
         <translation>缺少密钥列表</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="86"/>
+        <location filename="../src/usersdialog.cpp" line="87"/>
         <source>Could not fetch list of available GPG keys</source>
         <translation>无法获取可用GPG密钥的列表</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="217"/>
+        <location filename="../src/usersdialog.cpp" line="218"/>
         <source>Matches more than one key; kept as written</source>
         <translation>匹配多个密钥；按原样保留</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="226"/>
+        <location filename="../src/usersdialog.cpp" line="227"/>
         <source>Not matched exactly; kept as written</source>
         <translation>未精确匹配；按原样保留</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="227"/>
+        <location filename="../src/usersdialog.cpp" line="228"/>
         <source>Key not found in keyring</source>
         <translation>所选密钥未找到</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="384"/>
+        <location filename="../src/usersdialog.cpp" line="388"/>
         <source>created</source>
         <translation>创建于</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="388"/>
+        <location filename="../src/usersdialog.cpp" line="392"/>
         <source>expires</source>
         <translation>过期于</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="411"/>
+        <location filename="../src/usersdialog.cpp" line="415"/>
         <source>[INVALID] </source>
         <translation>[无效] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="414"/>
+        <location filename="../src/usersdialog.cpp" line="418"/>
         <source>[EXPIRED] </source>
         <translation>[已过期] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="418"/>
+        <location filename="../src/usersdialog.cpp" line="422"/>
         <source>[PARTIAL] </source>
         <translation>[不完整] </translation>
     </message>

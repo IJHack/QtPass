@@ -697,171 +697,198 @@ e-mail</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="785"/>
+        <location filename="../src/imitatepass.cpp" line="863"/>
         <source>Signature for %1 is invalid.</source>
         <translation>Signatur för %1 är ogiltig.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="241"/>
-        <location filename="../src/imitatepass.cpp" line="919"/>
+        <location filename="../src/imitatepass.cpp" line="293"/>
+        <location filename="../src/imitatepass.cpp" line="997"/>
         <source>Can not edit</source>
         <translation>Kan inte ändra</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="242"/>
-        <location filename="../src/imitatepass.cpp" line="920"/>
+        <location filename="../src/imitatepass.cpp" line="294"/>
+        <location filename="../src/imitatepass.cpp" line="998"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>Kunde inte läsa krypteringsnyckel, .gpg-id fil saknas eller är ogiltig.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="460"/>
+        <location filename="../src/imitatepass.cpp" line="525"/>
         <source>GPG signing failed!</source>
         <translation>GPG signering misslyckades!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="461"/>
+        <location filename="../src/imitatepass.cpp" line="526"/>
         <source>Failed to sign %1.</source>
         <translation>Misslyckades att signera %1.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="574"/>
+        <location filename="../src/imitatepass.cpp" line="652"/>
         <source>No signing key!</source>
         <translation>Ingen signeringsnyckel!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="575"/>
+        <location filename="../src/imitatepass.cpp" line="653"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Ingen av de hemliga signeringsnycklarna är tillgänglig.
 Du kommer inte att kunna ändra användarlista!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="401"/>
+        <location filename="../src/imitatepass.cpp" line="466"/>
         <source>Cannot update</source>
         <translation>Kan inte uppdatera</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="234"/>
-        <location filename="../src/imitatepass.cpp" line="465"/>
-        <location filename="../src/imitatepass.cpp" line="806"/>
+        <location filename="../src/imitatepass.cpp" line="211"/>
+        <location filename="../src/imitatepass.cpp" line="217"/>
+        <location filename="../src/imitatepass.cpp" line="231"/>
+        <source>Git pull failed</source>
+        <translation type="unfinished">Git pull misslyckades</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="212"/>
+        <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
+        <translation type="unfinished">Kunde inte kontrollera om lagret har osammanfogade filer efter pull. Kontrollera det med git innan du krypterar om.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="218"/>
+        <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
+        <translation type="unfinished">Efter pull finns det osammanfogade filer i lösenordsutrymmet. Lös konflikten innan du omkrypterar.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="232"/>
+        <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
+        <translation type="unfinished">pull avbröts innan lagringsplatsen var synkroniserad med fjärrarkivet, vilket kan ha lämnat kvar filer från de hämtade incheckningarna. Kontrollera lagringsplatsen med git innan du krypterar det på nytt.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="238"/>
+        <source>Git pull failed, re-encrypting the store as it is</source>
+        <translation type="unfinished">Git pull misslyckades, omkrypterar lösenordsutrymmet som det är</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="286"/>
+        <location filename="../src/imitatepass.cpp" line="530"/>
+        <location filename="../src/imitatepass.cpp" line="884"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Kontrollera .gpg-id-filsignatur!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="312"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
         <source>Refusing to delete through a link</source>
         <translation>Vägrar att radera via en länk</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="313"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>&quot;%1&quot; ligger under en symbolisk länk; den finns därför inte i lagret och raderades inte.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="343"/>
-        <location filename="../src/imitatepass.cpp" line="352"/>
+        <location filename="../src/imitatepass.cpp" line="408"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>Delete failed</source>
         <translation>Borttagning misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="344"/>
+        <location filename="../src/imitatepass.cpp" line="409"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>Det gick inte att ta bort allt i %1. Det som kunde tas bort är borta; kontrollera vad som finns kvar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="353"/>
+        <location filename="../src/imitatepass.cpp" line="418"/>
         <source>Could not remove %1: %2</source>
         <translation>Kunde inte ta bort %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="402"/>
+        <location filename="../src/imitatepass.cpp" line="467"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>Kunde inte skriva till .gpg-id.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="421"/>
+        <location filename="../src/imitatepass.cpp" line="486"/>
         <source>Check selected users!</source>
         <translation>Kolla valda användare!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="422"/>
+        <location filename="../src/imitatepass.cpp" line="487"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>Ingen av de valda nycklarna har en tillgänglig hemlig nyckel.
 Du kommer inte att kunna avkryptera några nyligen tillagda lösenord!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="773"/>
+        <location filename="../src/imitatepass.cpp" line="851"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>Signeringsnyckeln %1 finns i mer än en nyckel: %2. gpg kan komma att använda vilken som helst av dessa för att bedöma en signatur, och därför godtas ingen signerad mottagarlista. En nyckel som innehåller någon annans signeringsnyckel som en undernyckel har skapats för att göra detta – granska den och ta bort den om du inte förväntade dig att den skulle finnas där.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="987"/>
-        <location filename="../src/imitatepass.cpp" line="1185"/>
-        <location filename="../src/imitatepass.cpp" line="1263"/>
+        <location filename="../src/imitatepass.cpp" line="1065"/>
+        <location filename="../src/imitatepass.cpp" line="1276"/>
+        <location filename="../src/imitatepass.cpp" line="1362"/>
         <source>Re-encryption failed</source>
         <translation>Återkryptering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="988"/>
+        <location filename="../src/imitatepass.cpp" line="1066"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>Misslyckades att ersätta %1. Originalet har återställts.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1018"/>
+        <location filename="../src/imitatepass.cpp" line="1096"/>
         <source>Creating backup commit</source>
         <translation>Skapar säkerhetskopieringscommit</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1033"/>
-        <location filename="../src/imitatepass.cpp" line="1041"/>
+        <location filename="../src/imitatepass.cpp" line="1112"/>
+        <location filename="../src/imitatepass.cpp" line="1122"/>
         <source>Backup commit failed</source>
         <translation>Säkerhetskopieringscommit misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1034"/>
+        <location filename="../src/imitatepass.cpp" line="1113"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Kunde inte inspektera git-status. Omkrypteringen avbröts.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1042"/>
+        <location filename="../src/imitatepass.cpp" line="1123"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Omkrypteringen avbröts eftersom en git säkerhetskopia inte kunde skapas.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1092"/>
+        <location filename="../src/imitatepass.cpp" line="1175"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>vem som helst på listan: vem som kan läsa denna post kan inte sägas</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1130"/>
-        <location filename="../src/imitatepass.cpp" line="1290"/>
+        <location filename="../src/imitatepass.cpp" line="197"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
         <source>Updating password-store</source>
         <translation>Uppdaterar lösenordsutrymmet</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1196"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>GPG ID verification failed</source>
         <translation>GPG ID-verifiering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1197"/>
+        <location filename="../src/imitatepass.cpp" line="1296"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Kunde inte verifiera .gpg-id för katalog.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1594"/>
+        <location filename="../src/imitatepass.cpp" line="1693"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Git exekverbar fil är inte konfigurerad, hoppar över git</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1186"/>
-        <location filename="../src/imitatepass.cpp" line="1264"/>
+        <location filename="../src/imitatepass.cpp" line="1277"/>
+        <location filename="../src/imitatepass.cpp" line="1363"/>
         <source>Failed to re-encrypt %1</source>
         <translation>Misslyckades med att omkryptera %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1270"/>
+        <location filename="../src/imitatepass.cpp" line="1369"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>Omkryptering lämnade %n post oförändrad: de skulle få läsare. Skickas inte vidare.</numerusform>
@@ -869,43 +896,43 @@ Du kommer inte att kunna avkryptera några nyligen tillagda lösenord!</translat
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1275"/>
+        <location filename="../src/imitatepass.cpp" line="1374"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Omkryptering slutförd: %1 lyckades, %2 misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1281"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Omkryptering klar: %1 filer omkrypterade</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1450"/>
+        <location filename="../src/imitatepass.cpp" line="1549"/>
         <source>Move failed</source>
         <translation>Flytt misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1451"/>
+        <location filename="../src/imitatepass.cpp" line="1550"/>
         <source>Could not move %1 to %2.</source>
         <translation>Kunde inte flytta %1 till %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1514"/>
-        <location filename="../src/imitatepass.cpp" line="1522"/>
-        <location filename="../src/imitatepass.cpp" line="1529"/>
-        <location filename="../src/imitatepass.cpp" line="1539"/>
+        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1621"/>
+        <location filename="../src/imitatepass.cpp" line="1628"/>
+        <location filename="../src/imitatepass.cpp" line="1638"/>
         <source>Copy failed</source>
         <translation>Kopiering misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1523"/>
-        <location filename="../src/imitatepass.cpp" line="1530"/>
-        <location filename="../src/imitatepass.cpp" line="1540"/>
+        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1622"/>
+        <location filename="../src/imitatepass.cpp" line="1629"/>
+        <location filename="../src/imitatepass.cpp" line="1639"/>
         <source>Could not copy %1 to %2.</source>
         <translation>Kunde inte kopiera %1 till %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1127"/>
+        <location filename="../src/imitatepass.cpp" line="1210"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Återkrypterar från mappen %1</translation>
     </message>
@@ -1170,14 +1197,14 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="395"/>
         <location filename="../src/mainwindow.ui" line="398"/>
-        <location filename="../src/mainwindow.cpp" line="1811"/>
+        <location filename="../src/mainwindow.cpp" line="1876"/>
         <source>Edit</source>
         <translation>Ändra</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="403"/>
         <location filename="../src/mainwindow.ui" line="406"/>
-        <location filename="../src/mainwindow.cpp" line="1825"/>
+        <location filename="../src/mainwindow.cpp" line="1890"/>
         <source>Delete</source>
         <translation>Ta bort</translation>
     </message>
@@ -1203,7 +1230,7 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
-        <location filename="../src/mainwindow.cpp" line="1805"/>
+        <location filename="../src/mainwindow.cpp" line="1870"/>
         <source>Users</source>
         <translation>Användare</translation>
     </message>
@@ -1222,8 +1249,8 @@ Expire-Date: 0
         <translation type="vanished">qtpass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="654"/>
-        <location filename="../src/mainwindow.cpp" line="667"/>
+        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="677"/>
         <source>Updating password-store</source>
         <translation>Uppdaterar lösenordsutrymmet</translation>
     </message>
@@ -1232,7 +1259,7 @@ Expire-Date: 0
         <translation type="vanished">Urklippet rensat</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1403"/>
+        <location filename="../src/mainwindow.cpp" line="1461"/>
         <source>Are you sure you want to delete %1%2?</source>
         <translation>Vill du verkligen ta bort %1%2?</translation>
     </message>
@@ -1264,8 +1291,8 @@ Expire-Date: 0
         <translation type="vanished">Gömt lösenord</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="833"/>
-        <location filename="../src/mainwindow.cpp" line="1193"/>
+        <location filename="../src/mainwindow.cpp" line="843"/>
+        <location filename="../src/mainwindow.cpp" line="1212"/>
         <source>Content hidden</source>
         <translation>Gömt innehåll</translation>
     </message>
@@ -1278,7 +1305,7 @@ Expire-Date: 0
         <translation type="vanished">Urklippet ej rensat</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="947"/>
+        <location filename="../src/mainwindow.cpp" line="959"/>
         <source>Password and Content hidden</source>
         <translation>Gömt lösenord och innehåll</translation>
     </message>
@@ -1289,29 +1316,29 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="387"/>
         <location filename="../src/mainwindow.ui" line="390"/>
-        <location filename="../src/mainwindow.cpp" line="1803"/>
+        <location filename="../src/mainwindow.cpp" line="1868"/>
         <source>Add folder</source>
         <translation>Lägg till mapp</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="376"/>
         <location filename="../src/mainwindow.ui" line="379"/>
-        <location filename="../src/mainwindow.cpp" line="1804"/>
+        <location filename="../src/mainwindow.cpp" line="1869"/>
         <source>Add password</source>
         <translation>Lägg till lösenord</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="368"/>
+        <location filename="../src/mainwindow.cpp" line="378"/>
         <source>Welcome to QtPass %1</source>
         <translation>Välkommen till QtPass %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="464"/>
+        <location filename="../src/mainwindow.cpp" line="474"/>
         <source>Process Output</source>
         <translation>Processutdata</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1037"/>
+        <location filename="../src/mainwindow.cpp" line="1049"/>
         <source>Looking for: %1</source>
         <translation>Söker efter: %1</translation>
     </message>
@@ -1320,13 +1347,14 @@ Expire-Date: 0
         <translation type="vanished">Kan inte ändra</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1342"/>
-        <location filename="../src/mainwindow.cpp" line="1902"/>
+        <location filename="../src/mainwindow.cpp" line="1392"/>
+        <location filename="../src/mainwindow.cpp" line="1407"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>New file</source>
         <translation>Ny fil</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete password?</source>
         <translation>Ta bort lösenord?</translation>
     </message>
@@ -1335,7 +1363,7 @@ Expire-Date: 0
         <translation type="vanished">Vill du verkligen ta bort %1?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete folder?</source>
         <translation>Ta bort mapp?</translation>
     </message>
@@ -1360,7 +1388,7 @@ Expire-Date: 0
         <translation type="vanished">Skapar GPG nyckelpar</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1619"/>
+        <location filename="../src/mainwindow.cpp" line="1677"/>
         <source>Profile changed to %1</source>
         <translation>Profil ändrad till %1</translation>
     </message>
@@ -1376,8 +1404,8 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="943"/>
-        <location filename="../src/mainwindow.cpp" line="1142"/>
+        <location filename="../src/mainwindow.cpp" line="955"/>
+        <location filename="../src/mainwindow.cpp" line="1161"/>
         <source>Search Password</source>
         <translation>Sök lösenord</translation>
     </message>
@@ -1432,12 +1460,12 @@ Expire-Date: 0
         <translation>Välkommen till QtPass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="456"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Clear output</source>
         <translation>Rensa utdata</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="455"/>
+        <location filename="../src/mainwindow.cpp" line="465"/>
         <source>Clear</source>
         <translation>Rensa</translation>
     </message>
@@ -1479,30 +1507,30 @@ Expire-Date: 0
         <translation type="vanished">OTP-kod</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="894"/>
-        <location filename="../src/mainwindow.cpp" line="912"/>
-        <location filename="../src/mainwindow.cpp" line="1471"/>
+        <location filename="../src/mainwindow.cpp" line="906"/>
+        <location filename="../src/mainwindow.cpp" line="924"/>
+        <location filename="../src/mainwindow.cpp" line="1529"/>
         <source>OTP code copied to clipboard</source>
         <translation>engångslösenord-kod kopierad till urklipp</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="914"/>
-        <location filename="../src/mainwindow.cpp" line="1454"/>
+        <location filename="../src/mainwindow.cpp" line="926"/>
+        <location filename="../src/mainwindow.cpp" line="1512"/>
         <source>No OTP code found in this password entry</source>
         <translation>Ingen engångslösenord-kod hittades i den här lösenordsposten</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1088"/>
+        <location filename="../src/mainwindow.cpp" line="1100"/>
         <source>Searching…</source>
         <translation>Söker…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1118"/>
+        <location filename="../src/mainwindow.cpp" line="1137"/>
         <source>Search content (regex)</source>
         <translation>Sök innehåll (regex)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1179"/>
+        <location filename="../src/mainwindow.cpp" line="1198"/>
         <source>No matches found.</source>
         <translation>Inga träffar hittades.</translation>
     </message>
@@ -1514,7 +1542,7 @@ Expire-Date: 0
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1203"/>
+        <location filename="../src/mainwindow.cpp" line="1222"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>Hittade %n träff</numerusform>
@@ -1522,7 +1550,7 @@ Expire-Date: 0
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1204"/>
+        <location filename="../src/mainwindow.cpp" line="1223"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>i %n post.</numerusform>
@@ -1530,49 +1558,49 @@ Expire-Date: 0
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1294"/>
+        <location filename="../src/mainwindow.cpp" line="1313"/>
         <source>Invalid name</source>
         <translation>Ogiltigt namn</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1295"/>
+        <location filename="../src/mainwindow.cpp" line="1314"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>Det namnet skulle tolkas utanför lösenordslagret. Välj ett annat namn.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1343"/>
+        <location filename="../src/mainwindow.cpp" line="1393"/>
         <source>New password file: 
 (Will be placed in %1 )</source>
         <translation>Ny lösenordsfil: 
 (Kommer att placeras i %1)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1383"/>
+        <location filename="../src/mainwindow.cpp" line="1441"/>
         <source> and the whole content?</source>
         <translation> och hela innehållet?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1393"/>
+        <location filename="../src/mainwindow.cpp" line="1451"/>
         <source> and the whole content? &lt;br&gt;&lt;strong&gt;Attention: there are unexpected files in the given folder, check them before continue.&lt;/strong&gt;</source>
         <translation> och hela innehållet? &lt;br&gt; &lt;strong&gt; Uppmärksamhet: det finns oväntade filer i den givna mappen, kolla dem innan du fortsätter. &lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1449"/>
+        <location filename="../src/mainwindow.cpp" line="1507"/>
         <source>No password selected for OTP generation</source>
         <translation>Inget lösenord valt för generering av engångslösenord</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1802"/>
+        <location filename="../src/mainwindow.cpp" line="1867"/>
         <source>Open folder with file manager</source>
         <translation>Öppna mapp med filhanterare</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1817"/>
+        <location filename="../src/mainwindow.cpp" line="1882"/>
         <source>Rename folder</source>
         <translation>Byt namn på mapp</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1821"/>
+        <location filename="../src/mainwindow.cpp" line="1886"/>
         <source>Rename password</source>
         <translation>Byt namn på lösenord</translation>
     </message>
@@ -1581,65 +1609,65 @@ Expire-Date: 0
         <translation type="vanished">Kryptera om</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="175"/>
+        <location filename="../src/mainwindow.cpp" line="185"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation>Åtgärd har nått tidsgränsen; återaktiver gränssnittet.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="881"/>
+        <location filename="../src/mainwindow.cpp" line="893"/>
         <source>Could not decrypt this password entry</source>
         <translation>Kunde inte dekryptera den här lösenordsposten</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1123"/>
+        <location filename="../src/mainwindow.cpp" line="1142"/>
         <source>Content search uses POSIX basic regular expressions (pass grep).</source>
         <translation>Innehållssökning använder grundläggande reguljära uttryck i POSIX (pass grep).</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1125"/>
+        <location filename="../src/mainwindow.cpp" line="1144"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation>Innehållssök använder Perl-kompatibla reguljära uttryck (PCRE).</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1831"/>
+        <location filename="../src/mainwindow.cpp" line="1896"/>
         <source>Share</source>
         <translation>Dela</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1841"/>
+        <location filename="../src/mainwindow.cpp" line="1906"/>
         <source>Re-encrypt all passwords</source>
         <translation>Kryptera alla lösenord igen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1846"/>
+        <location filename="../src/mainwindow.cpp" line="1911"/>
         <source>Export my public key...</source>
         <translation>Exportera min publika nyckel...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1852"/>
+        <location filename="../src/mainwindow.cpp" line="1917"/>
         <source>Add recipient...</source>
         <translation>Lägg till mottagare...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1857"/>
+        <location filename="../src/mainwindow.cpp" line="1922"/>
         <source>What is this?</source>
         <translation>Vad är det här?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1903"/>
+        <location filename="../src/mainwindow.cpp" line="1969"/>
         <source>New Folder: 
 (Will be placed in %1 )</source>
         <translation>Ny mapp: 
 (Kommer att placeras i %1)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1915"/>
-        <location filename="../src/mainwindow.cpp" line="2098"/>
+        <location filename="../src/mainwindow.cpp" line="1989"/>
+        <location filename="../src/mainwindow.cpp" line="2198"/>
         <source>Error</source>
         <translation>Fel</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1916"/>
+        <location filename="../src/mainwindow.cpp" line="1990"/>
         <source>Failed to create folder: %1</source>
         <translation>Misslyckades att skapa mapp: %1</translation>
     </message>
@@ -1648,38 +1676,38 @@ Expire-Date: 0
         <translation type="vanished">Misslyckades att skapa .gpg-id fil på: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="57"/>
+        <location filename="../src/mainwindow.cpp" line="58"/>
         <source>a decrypt</source>
         <translation>en dekryptering</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="64"/>
+        <location filename="../src/mainwindow.cpp" line="65"/>
         <source>a command</source>
         <translation>ett kommando</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="181"/>
-        <location filename="../src/mainwindow.cpp" line="428"/>
+        <location filename="../src/mainwindow.cpp" line="191"/>
+        <location filename="../src/mainwindow.cpp" line="438"/>
         <source>Stop %1, which is still running</source>
         <translation>Stoppa %1, som fortfarande körs</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="374"/>
+        <location filename="../src/mainwindow.cpp" line="384"/>
         <source>Stop</source>
         <translation>Stoppa</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="377"/>
+        <location filename="../src/mainwindow.cpp" line="387"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation>Stoppa gpg, git eller pass-körningen som fortfarande pågår</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="395"/>
+        <location filename="../src/mainwindow.cpp" line="405"/>
         <source>Stop %1?</source>
         <translation>Stoppa %1?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="396"/>
+        <location filename="../src/mainwindow.cpp" line="406"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -1688,48 +1716,61 @@ Stop it anyway?</source>
 Stoppa det ändå?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="412"/>
+        <location filename="../src/mainwindow.cpp" line="422"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation>Stoppade %1 innan den hann slutföras; lagret kan vara delvis ändrat.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="425"/>
         <source>Stopped %1.</source>
         <translation>Stoppade %1.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
         <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2022"/>
+        <source>Hidden folder</source>
+        <translation type="unfinished">Dold mapp</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
+        <location filename="../src/mainwindow.cpp" line="2023"/>
+        <source>A folder that starts with a dot would be hidden from the list: %1</source>
+        <translation type="unfinished">En mapp som börjar med en punkt ska döljas från listan: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
+        <location filename="../src/mainwindow.cpp" line="2076"/>
         <source>Rename file</source>
         <translation>Byt namn på fil</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
         <source>Rename Folder To: </source>
         <translation>Byt namn på mapp till: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
         <source>Rename File To: </source>
         <translation>Byt namn på fil till: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2075"/>
+        <location filename="../src/mainwindow.cpp" line="2175"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>Den här posten innehåller en engångslösenordshemlighet, inte ett lösenord</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2099"/>
+        <location filename="../src/mainwindow.cpp" line="2199"/>
         <source>Directory does not exist: %1</source>
         <translation>Katalogen finns inte: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2104"/>
+        <location filename="../src/mainwindow.cpp" line="2204"/>
         <source>Re-encrypt passwords</source>
         <translation>Kryptera lösenord på nytt</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2105"/>
+        <location filename="../src/mainwindow.cpp" line="2205"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -1746,7 +1787,7 @@ Detta kan skriva om många filer och kan inte enkelt ångras.
 Fortsätta?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2144"/>
+        <location filename="../src/mainwindow.cpp" line="2244"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... och %n mer</numerusform>
@@ -1754,12 +1795,12 @@ Fortsätta?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
+        <location filename="../src/mainwindow.cpp" line="2247"/>
         <source>Give these entries new readers?</source>
         <translation>Ge dessa poster nya läsare?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2248"/>
         <source>Re-encrypting would make these entries readable by someone on the folder&apos;s recipient list who cannot read them now:
 
 %1
@@ -1772,18 +1813,18 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 En post som kopierats in från en annan mapp kan hamna här på det här sättet. Vill du kryptera om dem ändå?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2180"/>
-        <location filename="../src/mainwindow.cpp" line="2199"/>
+        <location filename="../src/mainwindow.cpp" line="2280"/>
+        <location filename="../src/mainwindow.cpp" line="2299"/>
         <source>Export Public Key</source>
         <translation>Exportera publik nyckel</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2181"/>
+        <location filename="../src/mainwindow.cpp" line="2281"/>
         <source>&lt;h3&gt;Export Your Public Key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Exportera din publika nyckel&lt;/h3&gt;&lt;p&gt;Ingen signeringsnyckel är konfigurerad. Ställ in en i QtPass-inställningar &gt; GPG-nycklar, eller kör detta i en terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;ditt-nyckel-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Skicka sedan filen till dina lagkamrater.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2200"/>
+        <location filename="../src/mainwindow.cpp" line="2300"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -1792,17 +1833,17 @@ En post som kopierats in från en annan mapp kan hamna här på det här sättet
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2202"/>
+        <location filename="../src/mainwindow.cpp" line="2302"/>
         <source>No output from gpg.</source>
         <translation>Ingen utdata från gpg.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2229"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Sharing Passwords with GPG</source>
         <translation>Dela lösenord med GPG</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2230"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>&lt;h3&gt;Sharing Passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Dela lösenord med GPG&lt;/h3&gt;&lt;p&gt;för att dela lösenord med andra användare:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Exportera din publika nyckel&lt;/b&gt; och skicka den till lagkamraterna&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importera lagkamraternas offentliga nycklar&lt;/b&gt; till din GPG nyckelring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Kryptera lösenord på nytt&lt;/b&gt; så att alla mottagare kan dekryptera dem&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Endast personer som har en matchande hemliga nyckeln kan dekryptera lösenorden.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tips:&lt;/b&gt; Använd samma GPG-nyckel för alla delade mappar.&lt;/p&gt;&lt;p&gt;Se FAQ för mer detaljer.&lt;/p&gt;</translation>
     </message>
@@ -1829,121 +1870,147 @@ En post som kopierats in från en annan mapp kan hamna här på det här sättet
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="185"/>
+        <location filename="../src/pass.cpp" line="188"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>Den konfigurerade GPG-hemkatalogen %1 finns inte; standardnyckelringen används</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="193"/>
+        <location filename="../src/pass.cpp" line="196"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>Den konfigurerade GPG-hemkatalogen %1 finns inte; använder GNUPGHOME %2 från miljön</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="213"/>
+        <location filename="../src/pass.cpp" line="216"/>
         <source>Invalid password length</source>
         <translation>Ogiltig lösenordslängd</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="214"/>
+        <location filename="../src/pass.cpp" line="217"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>Kan inte generera lösenord med längden noll.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="255"/>
+        <location filename="../src/pass.cpp" line="243"/>
+        <location filename="../src/pass.cpp" line="258"/>
+        <source>Password generation failed</source>
+        <translation type="unfinished">Lösenordsgenerering misslyckades</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="244"/>
+        <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) gav inget lösenord. Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="259"/>
+        <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">Kunde inte köra pwgen (&quot;%1&quot;). Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="273"/>
         <source>No characters chosen</source>
         <translation>Inga valda tecken</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="256"/>
+        <location filename="../src/pass.cpp" line="274"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>Kan inte skapa lösenord. Konfigurationen saknar tecken att välja från!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="512"/>
+        <location filename="../src/pass.cpp" line="530"/>
         <source>No GPG executable configured</source>
         <translation>Ingen körbar GPG-fil har konfigurerats</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="645"/>
+        <location filename="../src/pass.cpp" line="663"/>
         <source>A recipient key is held twice</source>
         <translation>En mottagarnyckel finns lagrad två gånger</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="646"/>
+        <location filename="../src/pass.cpp" line="664"/>
         <source>Cannot check the recipient keys</source>
         <translation>Kan inte kontrollera mottagarnycklarna</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="720"/>
+        <location filename="../src/pass.cpp" line="738"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation>gpg kunde inte lista nyckelringen, så QtPass kan inte avgöra om varje nyckel-ID och fingeravtryck i mottagarlistan namnger en nyckel. Ingenting krypterades.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="728"/>
+        <location filename="../src/pass.cpp" line="746"/>
         <source>%1 is held by more than one key: %2</source>
         <translation>%1 innehas av mer än en nyckel: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="732"/>
+        <location filename="../src/pass.cpp" line="750"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>gpg kan kryptera till vilken som helst av dem, så ingenting krypteras till den här listan. En nyckel som innehåller någon annans nyckel som en undernyckel är skapad för att göra just detta: granska den och ta bort den om du inte väntade dig att den skulle finnas där.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="822"/>
-        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="867"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>Kryptering misslyckades: GPG-nyckeln har gått ut. Förnya eller ersätt den.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="827"/>
-        <location filename="../src/pass.cpp" line="846"/>
+        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="872"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>Kryptering misslyckades: GPG-nyckeln har återkallats.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="831"/>
-        <location filename="../src/pass.cpp" line="851"/>
+        <location filename="../src/pass.cpp" line="857"/>
+        <location filename="../src/pass.cpp" line="877"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>Kryptering misslyckades: mottagarens GPG-nyckel hittades inte eller är ogiltig. Kontrollera att nyckel-ID:t i .gpg-id är korrekt och importerat.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="835"/>
-        <location filename="../src/pass.cpp" line="855"/>
+        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="881"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>Kryptering misslyckades. Kontrollera att din GPG-nyckel är giltig.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1277"/>
+        <location filename="../src/pass.cpp" line="1498"/>
+        <source>Update in progress</source>
+        <translation type="unfinished">Uppdatering pågår</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1499"/>
+        <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
+        <translation type="unfinished">Lösenordsarkivet uppdateras (en Git-pull pågår). Vänta tills det är klart och försök sedan igen.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1542"/>
         <source>it starts with a byte-order mark</source>
         <translation>det börjar med en byteordningsmarkör</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1280"/>
+        <location filename="../src/pass.cpp" line="1545"/>
         <source>it holds a NUL byte</source>
         <translation>den innehåller en NUL-byte</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1283"/>
+        <location filename="../src/pass.cpp" line="1548"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation>den har radslut i Windows-format (ett vagnreturtecken)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1287"/>
+        <location filename="../src/pass.cpp" line="1552"/>
         <source>it is not valid UTF-8</source>
         <translation>det är inte giltig UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1296"/>
+        <location filename="../src/pass.cpp" line="1561"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation>Rad %1 innehåller blanktecken som inte är mellanslag eller tabulatorer</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1302"/>
+        <location filename="../src/pass.cpp" line="1567"/>
         <source>line %1 starts with a dash</source>
         <translation>rad %1 börjar med ett bindestreck</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1307"/>
+        <location filename="../src/pass.cpp" line="1572"/>
         <source>its last line has no line end</source>
         <translation>dess sista rad saknar radslut</translation>
     </message>
@@ -2065,14 +2132,28 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <translation>Inte sparat: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="416"/>
+        <location filename="../src/passworddialog.cpp" line="418"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>otpauth:// URI eller base32 hemlighet</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="449"/>
+        <location filename="../src/passworddialog.cpp" line="451"/>
         <source>Invalid OTP secret</source>
         <translation>Ogiltig OTP hemlighet</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/passworddialog.cpp" line="714"/>
+        <source>This entry has a line of %n character(s), too long to edit here.</source>
+        <translation type="unfinished">
+            <numerusform>Denna post innehåller en rad med %n-tecken som är för lång för att redigeras här.</numerusform>
+            <numerusform>Denna post innehåller flera rader med %n-tecken som är för lång för att redigeras här.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1408"/>
+        <location filename="../src/mainwindow.cpp" line="2077"/>
+        <source>A name or folder that starts with a dot would be hidden from the list.</source>
+        <translation type="unfinished">Ett namn eller en mapp som börjar med en punkt ska vara dold i listan.</translation>
     </message>
 </context>
 <context>
@@ -2088,6 +2169,7 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <location filename="../src/passworddisplaypanel.cpp" line="130"/>
         <location filename="../src/passworddisplaypanel.cpp" line="169"/>
         <location filename="../src/passworddisplaypanel.cpp" line="212"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="257"/>
         <source>Password</source>
         <translation>Lösenord</translation>
     </message>
@@ -2097,13 +2179,13 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <translation>Öppna %1 i webbläsare</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="343"/>
-        <location filename="../src/passworddisplaypanel.cpp" line="356"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="352"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="365"/>
         <source>OTP Code</source>
         <translation>OTP kod</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="344"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="353"/>
         <source>No OTP code found in this password entry</source>
         <translation>Ingen engångskod hittades i den här lösenordsposten</translation>
     </message>
@@ -2157,37 +2239,37 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <translation>GPG-nyckelparet genererades framgångsrikt</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="514"/>
+        <location filename="../src/qtpass.cpp" line="518"/>
         <source>Clipboard cleared</source>
         <translation>Urklippet rensat</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="516"/>
+        <location filename="../src/qtpass.cpp" line="520"/>
         <source>Clipboard not cleared</source>
         <translation>Urklippet ej rensat</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="612"/>
+        <location filename="../src/qtpass.cpp" line="618"/>
         <source>Copied to clipboard</source>
         <translation>kopieras till Urklipp</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="635"/>
+        <location filename="../src/qtpass.cpp" line="641"/>
         <source>Could not start qrencode: %1</source>
         <translation>Kunde inte starta qrencode: %1</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="643"/>
+        <location filename="../src/qtpass.cpp" line="649"/>
         <source>qrencode did not finish in time</source>
         <translation>qrencode blev inte klart i tid</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="655"/>
+        <location filename="../src/qtpass.cpp" line="661"/>
         <source>qrencode crashed</source>
         <translation>qrencode kraschade</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="656"/>
+        <location filename="../src/qtpass.cpp" line="662"/>
         <source>qrencode exited with code %1</source>
         <translation>qrencode avslutades med kod %1</translation>
     </message>
@@ -2225,81 +2307,125 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="55"/>
+        <location filename="../src/realpass.cpp" line="80"/>
         <source>Git pull failed: %1</source>
         <translation>Git pull misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="103"/>
+        <location filename="../src/realpass.cpp" line="156"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
         <translation>Mottagarlistan för denna post ser annorlunda ut i pass. Ingenting sparades.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="158"/>
+        <location filename="../src/realpass.cpp" line="219"/>
+        <source>Cannot check the recipient lists</source>
+        <translation type="unfinished">Kan inte kontrollera mottagarlistorna</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="221"/>
+        <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
+        <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
+        <translation type="unfinished">%1 innehåller en fil eller mapp med ett namn som inte är giltig UTF-8. QtPass kan inte se vad som finns bakom det namnet, medan pass skulle omkryptera det, så inget ändrades. Byt namn på det och försök sedan igen.</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="257"/>
+        <source>it is a link to a file that is not there</source>
+        <translation type="unfinished">den är en länk till en fil som inte finns</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="260"/>
         <source>it is not a regular file of at most 64 KiB</source>
         <translation>Det är inte en vanlig fil på högst 64 KiB</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="165"/>
+        <location filename="../src/realpass.cpp" line="267"/>
         <source>Recipient list reads differently</source>
         <translation>Mottagarlistan ser annorlunda ut</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="167"/>
+        <location filename="../src/realpass.cpp" line="269"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation>pass läser %1 annorlunda än QtPass (%2), så den kan kryptera till mottagare som användardialogrutan inte visar, eller köra gpg med ett alternativ från listan. Ingen kryptering utfördes. Kontrollera mottagarna under Användare för den aktuella mappen och klicka på OK för att skriva om listan.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="193"/>
+        <location filename="../src/realpass.cpp" line="295"/>
         <source>Refusing to delete a link</source>
         <translation>Vägrar att ta bort en länk</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="194"/>
+        <location filename="../src/realpass.cpp" line="296"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
         <translation>&quot;%1&quot; är en symbolisk länk, inte en mapp i lagret, och togs därför inte bort. Ta bort länken utanför QtPass om det var din avsikt.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="205"/>
+        <location filename="../src/realpass.cpp" line="307"/>
         <source>Refusing to delete through a link</source>
         <translation>Vägrar att radera via en länk</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="206"/>
+        <location filename="../src/realpass.cpp" line="308"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>&quot;%1&quot; ligger under en symbolisk länk; den finns därför inte i lagret och raderades inte.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="622"/>
         <source>Refusing to move or copy through a link</source>
         <translation>Vägrar att flytta eller kopiera via en länk</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="511"/>
+        <location filename="../src/realpass.cpp" line="623"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
         <translation>Källan eller målet ligger utanför lagringsplatsen, eller bakom en symbolisk länk som pekar utanför den, så åtgärden utfördes inte.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="533"/>
+        <location filename="../src/realpass.cpp" line="645"/>
         <source>Not moved</source>
         <translation>Inte flyttat</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="534"/>
-        <location filename="../src/realpass.cpp" line="558"/>
+        <location filename="../src/realpass.cpp" line="646"/>
+        <location filename="../src/realpass.cpp" line="670"/>
         <source>Not copied</source>
         <translation>Inte kopierat</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="535"/>
+        <location filename="../src/realpass.cpp" line="647"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation>%1 existerar redan, och pass skulle ersätta den. Ingenting ändrades; döp om en av dem först.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="559"/>
+        <location filename="../src/realpass.cpp" line="671"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation>%1 är en symbolisk länk. Att kopiera mappen som innehåller den skulle, på vissa system, innebära att det den pekar på kopieras in i lagret. Ingenting kopierades; ta bort länken först.</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="846"/>
+        <source>Deleted, not committed</source>
+        <translation type="unfinished">Borttaget, inte incheckat</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="847"/>
+        <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+
+%1</source>
+        <translation type="unfinished">Detta finns inte längre i lagringsområdet, men Git har inte registrerat borttagningen; den har därför inte skickats vidare (push), och en hämtning (pull) eller en kollegas kopia har det fortfarande kvar:
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="853"/>
+        <source>Saved, not committed</source>
+        <translation type="unfinished">Sparad, inte incheckat</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="854"/>
+        <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
+
+%1</source>
+        <translation type="unfinished">Ändringen finns i lagringsområdet, men Git har inte registrerat den; den har därför inte skickats vidare (push), och en hämtning (pull) kan komma att skriva över den (”!!” markerar en fil som Git ignorerar):
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -2422,52 +2548,52 @@ Röd färg betyder att nyckeln är ogiltig. Du kan inte använda någon av dessa
         <translation type="vanished">Kunde inte hämta gpgnycklar</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="85"/>
+        <location filename="../src/usersdialog.cpp" line="86"/>
         <source>Keylist missing</source>
         <translation>Keylist saknas</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="86"/>
+        <location filename="../src/usersdialog.cpp" line="87"/>
         <source>Could not fetch list of available GPG keys</source>
         <translation>Det gick inte att hämta listan över tillgängliga GPG-nycklar</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="217"/>
+        <location filename="../src/usersdialog.cpp" line="218"/>
         <source>Matches more than one key; kept as written</source>
         <translation>Matchar mer än en nyckel; behålls som den är skriven</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="226"/>
+        <location filename="../src/usersdialog.cpp" line="227"/>
         <source>Not matched exactly; kept as written</source>
         <translation>Inte exakt matchad; behölls som det står skrivet</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="227"/>
+        <location filename="../src/usersdialog.cpp" line="228"/>
         <source>Key not found in keyring</source>
         <translation>Kunde inte hitta nyckel i nyckelring</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="384"/>
+        <location filename="../src/usersdialog.cpp" line="388"/>
         <source>created</source>
         <translation>skapad</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="388"/>
+        <location filename="../src/usersdialog.cpp" line="392"/>
         <source>expires</source>
         <translation>utgår</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="411"/>
+        <location filename="../src/usersdialog.cpp" line="415"/>
         <source>[INVALID] </source>
         <translation>[OGILTIG] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="414"/>
+        <location filename="../src/usersdialog.cpp" line="418"/>
         <source>[EXPIRED] </source>
         <translation>[UTGÅTT] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="418"/>
+        <location filename="../src/usersdialog.cpp" line="422"/>
         <source>[PARTIAL] </source>
         <translation>[DELVIS] </translation>
     </message>
