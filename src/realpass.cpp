@@ -680,6 +680,9 @@ void RealPass::executePass(PROCESS id, const QStringList &args, QString input,
 
 void RealPass::finished(int id, int exitCode, const QString &out,
                         const QString &err) {
+  if (static_cast<PROCESS>(id) == PASS_INSERT && exitCode == 0) {
+    reportUnrecordedInsert();
+  }
   if (static_cast<PROCESS>(id) == GIT_PUSH && exitCode == 0 &&
       pushRejected(err)) {
     // pass ends with exit 0 whatever git did. Handed on as the failure it
@@ -689,6 +692,53 @@ void RealPass::finished(int id, int exitCode, const QString &out,
     return;
   }
   Pass::finished(id, exitCode, out, err);
+}
+
+void RealPass::reportUnrecordedInsert() {
+  if (!m_settings.useGit || m_insertTarget.isEmpty()) {
+    return;
+  }
+  const QDir store(QDir::cleanPath(m_settings.passStore));
+  const QString rel = store.relativeFilePath(m_insertTarget);
+  if (rel.startsWith(QLatin1String("../")) || QDir::isAbsolutePath(rel)) {
+    return;
+  }
+  // pass stages the entry with a plain `git add`, which a pushed rule in a
+  // .gitignore (`*.gpg`) turns into nothing: the entry is saved but not
+  // committed, not pushed, and a pull can delete it (scan finding
+  // ANT-2026-L2LXMCPM). pass exits 0 all the same; the status says.
+  // -z: names as they are. `pass git` runs git in the store.
+  QString out;
+  QString err;
+  Executor::executeBlocking(
+      exec.environment(), m_settings.passExecutable,
+      {QStringLiteral("git"), QStringLiteral("status"),
+       QStringLiteral("--porcelain"), QStringLiteral("-z"),
+       QStringLiteral("--untracked-files=all"), QStringLiteral("--ignored"),
+       QStringLiteral("--"), rel},
+      &out, &err);
+  QStringList changes;
+  const QStringList fields = out.split(QChar(0), Qt::SkipEmptyParts);
+  for (int i = 0; i < fields.size(); ++i) {
+    const QString &field = fields.at(i);
+    if (field.size() < 4 || field.at(2) != QLatin1Char(' ')) {
+      continue;
+    }
+    changes << field;
+    // A rename or copy is followed by its old name.
+    if (field.at(0) == QLatin1Char('R') || field.at(0) == QLatin1Char('C') ||
+        field.at(1) == QLatin1Char('R') || field.at(1) == QLatin1Char('C')) {
+      ++i;
+    }
+  }
+  if (changes.isEmpty()) {
+    return;
+  }
+  emit critical(tr("Saved, not committed"),
+                tr("The change is in the store, but Git did not record it, "
+                   "so it is not pushed, and a pull may overwrite it "
+                   "(\"!!\" marks a file Git ignores):\n\n%1")
+                    .arg(changes.join(QLatin1Char('\n'))));
 }
 
 auto RealPass::pushRejected(const QString &err) -> bool {

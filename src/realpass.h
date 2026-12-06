@@ -246,6 +246,14 @@ public:
    */
   void Grep(QString pattern, bool caseInsensitive) override;
 
+private:
+  /**
+   * @brief After a `pass insert` that exited 0, with Git on: warn when Git
+   * did not record the entry (ignored by a rule, or left untracked or
+   * staged), as pass exits 0 all the same.
+   */
+  void reportUnrecordedInsert();
+
 protected:
   /**
    * @brief Hands a `pass git push` that git rejected on as failed, then

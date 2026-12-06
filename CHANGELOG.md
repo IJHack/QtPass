@@ -46,6 +46,11 @@
   that file's lines as recipients, or as gpg options. A save below such a
   list, and a move, copy or re-encryption of a folder that holds one, is
   now refused (scan finding ANT-2026-MYROPA32).
+- With the `pass` backend and Git on, a save that Git did not record is
+  reported ("Saved, not committed"). pass stages a new entry with a plain
+  `git add`, which a pushed `.gitignore` rule such as `*.gpg` turns into
+  nothing, and exits 0: the entry was not committed or pushed, and a pull
+  could delete it, without a word (scan finding ANT-2026-L2LXMCPM).
 - With the `pass` backend, Users (pass init) and moving or copying a folder
   are refused when the folder holds a file or folder whose name is not
   valid UTF-8. QtPass cannot see what lies behind such a name, a recipient
