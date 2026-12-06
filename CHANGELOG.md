@@ -129,6 +129,13 @@
   is without Git, and no commit is made
   ([#181](https://github.com/IJHack/QtPass/issues/181), ported from
   [#2506](https://github.com/IJHack/QtPass/pull/2506)).
+- With the native backend and "Automatically pull" on, the pull before an
+  edit and before a re-encryption runs in the store. It ran in the folder
+  QtPass was started from, so it pulled another repository or none. A
+  re-encryption also stops when the pull before it stopped in a merge, or
+  part way with the store behind its remote: the backup commit took the
+  pulled files as your own change (scan finding ANT-2026-K22L035R, ported
+  from [#2261](https://github.com/IJHack/QtPass/pull/2261)).
 
 ### macOS
 

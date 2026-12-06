@@ -106,6 +106,7 @@ private:
       Pass::finished(id, exitCode, out, err);
     }
     bool callCreateBackupCommit() { return createBackupCommit(); }
+    bool callPullBeforeReencrypt() { return pullBeforeReencrypt(); }
     bool written() const { return insertWritten(); }
   };
 
@@ -320,6 +321,8 @@ private Q_SLOTS:
   // ImitatePass::createBackupCommit must not sweep up untracked files (#1682)
   void createBackupCommitLeavesUntrackedFilesAlone();
   void createBackupCommitSkipsWhenOnlyUntrackedFiles();
+  // Scan ANT-2026-K22L035R on 1.8: a failed pull stops the re-encryption
+  void aFailedPullBeforeReencryptStopsIt();
   // ImitatePass::Init must stage a .gpg-id that exists on disk but is not
   // tracked by git yet (follow-up to #1685)
   void initStagesUntrackedGpgId();
@@ -3437,6 +3440,91 @@ void tst_util::createBackupCommitLeavesUntrackedFilesAlone() {
            qPrintable(QStringLiteral("tracked change must be committed, "
                                      "status: %1")
                           .arg(status.trimmed())));
+}
+
+/**
+ * @brief Scan ANT-2026-K22L035R on 1.8: the pull before a re-encryption
+ *        went unchecked (and ran in QtPass's launch directory), so what a
+ *        pull that stopped left in the store went into the backup commit
+ *        as the user's own. A pull that stopped in a merge, or with HEAD
+ *        still behind its upstream, stops the re-encryption; one that did
+ *        not reach the remote, or went through, does not.
+ */
+void tst_util::aFailedPullBeforeReencryptStopsIt() {
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store = tmp.filePath(QStringLiteral("store"));
+  const QString remote = tmp.filePath(QStringLiteral("remote.git"));
+  const QString other = tmp.filePath(QStringLiteral("other"));
+  QVERIFY(QDir().mkpath(store));
+  QString gitExe;
+  const QString tracked = setUpBackupRepo(store, &gitExe);
+  if (gitExe.isEmpty())
+    QSKIP("git not installed - skipping the pull test");
+  QVERIFY2(!tracked.isEmpty(), "git repo setup should succeed");
+  const auto write = [](const QString &path, const QByteArray &bytes) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(runGit(gitExe, store, {"config", "pull.rebase", "false"}));
+  QVERIFY(runGit(gitExe, tmp.path(), {"init", "-q", "--bare", remote}));
+  QVERIFY(runGit(gitExe, store, {"remote", "add", "origin", remote}));
+  QVERIFY(runGit(gitExe, store, {"push", "-q", "-u", "origin", "HEAD"}));
+  QVERIFY(runGit(gitExe, tmp.path(), {"clone", "-q", remote, other}));
+  QVERIFY(runGit(gitExe, other, {"config", "user.name", "Writer"}));
+  QVERIFY(runGit(gitExe, other, {"config", "user.email", "w@example.org"}));
+  QVERIFY(runGit(gitExe, other, {"config", "commit.gpgsign", "false"}));
+  const auto push = [&](const QByteArray &bytes) {
+    return write(other + QStringLiteral("/tracked.gpg"), bytes) &&
+           runGit(gitExe, other, {"commit", "-q", "-am", "theirs"}) &&
+           runGit(gitExe, other, {"push", "-q"});
+  };
+
+  TestPass pass;
+  AppSettings s;
+  s.useGit = true;
+  s.autoPull = true;
+  s.gitExecutable = gitExe;
+  s.passStore = store;
+  pass.init(s);
+  QSignalSpy critical(&pass, &Pass::critical);
+
+  // Local changes in the way: git fetches, then will not merge. HEAD is
+  // behind its upstream.
+  QVERIFY(push("theirs 1\n"));
+  QVERIFY(write(tracked, "mine, not committed\n"));
+  QVERIFY(!pass.callPullBeforeReencrypt());
+  QCOMPARE(critical.count(), 1);
+  QVERIFY(critical.last().at(1).toString().contains(
+      QStringLiteral("pulled commits")));
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+  QVERIFY(pass.callPullBeforeReencrypt());
+  QCOMPARE(critical.count(), 1);
+
+  // A merge that stopped on a conflict.
+  QVERIFY(push("theirs 2\n"));
+  QVERIFY(write(tracked, "mine 2\n"));
+  QVERIFY(runGit(gitExe, store, {"commit", "-q", "-am", "mine"}));
+  QVERIFY(!pass.callPullBeforeReencrypt());
+  QCOMPARE(critical.count(), 2);
+  QVERIFY(
+      critical.last().at(1).toString().contains(QStringLiteral("unmerged")));
+  QVERIFY(runGit(gitExe, store, {"merge", "--abort"}));
+  QVERIFY(runGit(gitExe, store, {"reset", "-q", "--hard", "@{upstream}"}));
+
+  // The pull before an edit runs in the store, not where QtPass started.
+  QVERIFY(push("theirs 3\n"));
+  pass.GitPull_b();
+  QString head;
+  QString pushed;
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+  QVERIFY(runGit(gitExe, other, {"rev-parse", "HEAD"}, &pushed));
+  QCOMPARE(head, pushed);
+
+  // The remote out of reach: the store is as it was, re-encrypted as is.
+  QVERIFY(QDir(remote).removeRecursively());
+  QVERIFY(pass.callPullBeforeReencrypt());
+  QCOMPARE(critical.count(), 2);
 }
 
 /**

@@ -140,6 +140,18 @@ protected:
    */
   auto createBackupCommit() -> bool;
   /**
+   * @brief The pull before a re-encryption, with "Automatically pull" on.
+   *
+   * A pull that stopped in a merge (unmerged files), or after it fetched
+   * and wrote some of the pulled files (HEAD still behind its upstream),
+   * would have the backup commit's `add -u` record that as the user's
+   * own change. Either stops the re-encryption, with a dialog. A pull that
+   * did not reach the remote leaves the store as it was: re-encrypted as
+   * it is.
+   * @return true to go on with the re-encryption.
+   */
+  auto pullBeforeReencrypt() -> bool;
+  /**
    * @brief Read recipients from file.
    * @param fileName Path to file.
    * @return List of key IDs.
