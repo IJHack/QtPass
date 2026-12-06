@@ -3456,7 +3456,7 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nevrátil žiadne heslo. Skontrolujte program pwgen v nastaveniach alebo vypnite &quot;Použiť pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4439,16 +4439,14 @@ Najprv ich pomocou Gitu zapíšte, odstráňte alebo ignorujte a skúste to znov
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Odstránené, nezapísané do commitu</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Toto zmizlo z úložiska, ale Git odstránenie nezaznamenal, takže nie je odoslané a stiahnutie (pull) alebo kópia kolegu z tímu to stále obsahuje:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
