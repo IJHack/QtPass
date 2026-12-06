@@ -147,6 +147,32 @@ auto RealPass::refuseMisreadList(const QString &entry, const QString &tree,
     lists << nearest;
   }
   if (!tree.isEmpty() && QFileInfo(tree).isDir()) {
+    // A name Qt cannot read hides what is behind it, a list included, while
+    // pass's find walks into it and re-encrypts there: the walk must be
+    // complete (scan ANT-2026-MYROPA32). Every folder of the tree, links
+    // not followed, as pass's find does not follow them.
+    QStringList folders{tree};
+    QDirIterator dirs(tree, QDir::Dirs | QDir::Hidden | QDir::NoDotAndDotDot,
+                      QDirIterator::Subdirectories);
+    while (dirs.hasNext()) {
+      const QString folder = dirs.next();
+      if (!QFileInfo(folder).isSymLink()) {
+        folders << folder;
+      }
+    }
+    for (const QString &folder : std::as_const(folders)) {
+      if (Util::hasUnreadableName(folder)) {
+        emit critical(
+            tr("Cannot check the recipient lists"),
+            //: %1 is a folder. "UTF-8" is the text encoding; keep it as is.
+            tr("%1 holds a file or folder whose name is not valid UTF-8. "
+               "QtPass cannot see what is behind that name, while pass would "
+               "re-encrypt it, so nothing was changed. Rename it, then try "
+               "again.")
+                .arg(QDir::toNativeSeparators(folder)));
+        return true;
+      }
+    }
     // pass re-encrypts every entry below the folder to its own nearest list,
     // so each list in the tree counts. Links are not followed: pass's find
     // does not follow them either.

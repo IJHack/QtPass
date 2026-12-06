@@ -199,6 +199,18 @@ public:
   static auto isBehindLink(const QString &path, const QString &storeRoot)
       -> bool;
 
+  /**
+   * @brief Whether @p dir holds an entry whose name Qt cannot read: one
+   * that does not come back as the same bytes through QFile::decodeName()
+   * and encodeName() (a name that is not valid UTF-8 on Linux). Qt's own
+   * listings drop or mangle such names, so a walk does not see what is
+   * behind them, while pass's find does. Always false on Windows, whose
+   * names are UTF-16.
+   * @param dir The folder to look in.
+   * @return true when such a name is there.
+   */
+  static auto hasUnreadableName(const QString &dir) -> bool;
+
 private:
   static void initialiseEnvironment();
   static QProcessEnvironment _env;

@@ -17,6 +17,9 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QtTest>
+#ifdef Q_OS_UNIX
+#include <sys/stat.h>
+#endif
 
 #include "../../../src/imitatepass.h"
 #include "../../../src/realpass.h"
@@ -33,6 +36,7 @@ private Q_SLOTS:
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void removeIsRefusedWhileAPullIsInFlight();
   void aListThatIsALinkToNothingIsRefused();
+  void aFolderNamedOutsideUtf8IsRefused();
   void aRejectedPushIsAFailure();
 
 private:
@@ -493,6 +497,72 @@ void tst_realpass::aListThatIsALinkToNothingIsRefused() {
   pass.Insert(QStringLiteral("plain/new"), QStringLiteral("secret\n"), false);
   QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 10000);
   QCOMPARE(criticalSpy.count(), 4);
+#endif
+}
+
+/**
+ * @brief Scan finding ANT-2026-MYROPA32 on 1.8, the unreadable-name case: a
+ *        folder whose name is not valid UTF-8 hides from Qt's walk what
+ *        lies behind it (a recipient list that gives gpg an option), while
+ *        pass's find walks into it and re-encrypts there. Init and Move of
+ *        a tree that holds such a name are refused before pass runs.
+ */
+void tst_realpass::aFolderNamedOutsideUtf8IsRefused() {
+#ifndef Q_OS_UNIX
+  QSKIP("names are UTF-16 there");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store =
+      tmp.filePath(QStringLiteral("store")) + QLatin1Char('/');
+  QVERIFY(QDir().mkpath(store + QStringLiteral("team")));
+  const QByteArray hidden =
+      QFile::encodeName(store + QStringLiteral("team/")) + "bad\xff";
+  if (::mkdir(hidden.constData(), 0700) != 0) {
+    QSKIP("the file system takes only valid UTF-8 names");
+  }
+  {
+    // Written by bytes: the decoded name is not the folder's.
+    FILE *f = ::fopen((hidden + "/.gpg-id").constData(), "w");
+    QVERIFY(f != nullptr);
+    ::fputs("--some-option\n", f);
+    ::fclose(f);
+  }
+  const QString log = tmp.filePath(QStringLiteral("argv.log"));
+  const QString script = tmp.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") + log.toUtf8() +
+            "'\ncat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store;
+  s.usePass = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  UserInfo alice;
+  alice.key_id = QStringLiteral("0123456789ABCDEF");
+  alice.enabled = true;
+  pass.Init(store + QStringLiteral("team"), {alice});
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Cannot check the recipient lists"));
+
+  pass.Move(store + QStringLiteral("team"), store + QStringLiteral("moved"),
+            false);
+  QCOMPARE(criticalSpy.count(), 2);
+  QCOMPARE(criticalSpy.at(1).at(0).toString(),
+           QStringLiteral("Cannot check the recipient lists"));
+  QTest::qWait(200);
+  QVERIFY2(!QFileInfo::exists(log), "pass must not have run");
 #endif
 }
 
