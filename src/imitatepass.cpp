@@ -1241,25 +1241,36 @@ void ImitatePass::reencryptPath(const QString &dir) {
       unreadable << folder;
     }
   };
+  // Dot-named entries (.env.gpg) and entries in hidden folders
+  // (.aws/credentials.gpg) too, as `pass init` walks them: left out, they
+  // stayed encrypted to a recipient just removed while the run reported
+  // success (scan ANT-2026-4DLI3Z4U). Only .git and .extensions stay closed,
+  // as pass prunes them; QDirIterator still lists what is below them, so
+  // each path is checked.
+  const QDir walkRoot(dir);
+  const auto pruned = [&walkRoot](const QString &path) {
+    const QStringList parts = walkRoot.relativeFilePath(path).split(
+        QLatin1Char('/'), Qt::SkipEmptyParts);
+    return std::any_of(parts.cbegin(), parts.cend(), [](const QString &part) {
+      return part == QLatin1String(".git") ||
+             part == QLatin1String(".extensions");
+    });
+  };
   checkReadable(dir);
-  QDirIterator folders(dir,
-                       QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks,
-                       QDirIterator::Subdirectories);
+  QDirIterator folders(
+      dir, QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks | QDir::Hidden,
+      QDirIterator::Subdirectories);
   while (folders.hasNext()) {
-    checkReadable(folders.next());
+    const QString folder = folders.next();
+    if (!pruned(folder)) {
+      checkReadable(folder);
+    }
   }
 
   QDir currentDir;
-  // Dot-named entries (.env.gpg) too, as `pass init` re-encrypts them:
-  // left out, they stayed encrypted to a recipient just removed while the
-  // run reported success (scan ANT-2026-4DLI3Z4U). QDir::Hidden also opens
-  // hidden folders to the walk; those stay closed (below), as on main:
-  // their copies (.git, a sync tool's .stversions) have no list of their
-  // own and would be re-encrypted to the store root's recipients.
   QDirIterator gpgFiles(dir, QStringList() << "*.gpg",
                         QDir::Files | QDir::Hidden,
                         QDirIterator::Subdirectories);
-  const QDir walkRoot(dir);
   QStringList gpgIdFilesVerified;
   QStringList gpgId;
   int successCount = 0;
@@ -1278,12 +1289,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
   }
   while (gpgFiles.hasNext()) {
     QString fileName = gpgFiles.next();
-    const QStringList folders =
-        walkRoot.relativeFilePath(gpgFiles.fileInfo().path())
-            .split(QLatin1Char('/'), Qt::SkipEmptyParts);
-    if (std::any_of(folders.cbegin(), folders.cend(), [](const QString &f) {
-          return f.startsWith(QLatin1Char('.')) && f != QLatin1String(".");
-        })) {
+    if (pruned(gpgFiles.fileInfo().path())) {
       continue;
     }
     if (gpgFiles.fileInfo().path() != currentDir.path()) {

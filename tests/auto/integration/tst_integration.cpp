@@ -2034,7 +2034,8 @@ void tst_integration::imitatePass_reencryptIgnoresGpgConfEncryptTo() {
  * @brief Scan ANT-2026-4DLI3Z4U on 1.8 (main: #2267): an entry whose name
  *        starts with a dot (.env) is re-encrypted with the rest, as
  *        `pass init` does; it was left encrypted to the previous
- *        recipients. A hidden folder stays closed.
+ *        recipients. So is an entry in a hidden folder (.stash); only .git
+ *        (and .extensions) stay closed, as pass prunes them.
  */
 void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   QTemporaryDir storeDir;
@@ -2051,6 +2052,7 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   QVERIFY(writeGpgId(m_keyFingerprint));
   QVERIFY(store.mkpath("team"));
   QVERIFY(store.mkpath(".stash"));
+  QVERIFY(store.mkpath(".git"));
 
   ImitatePass pass;
   {
@@ -2067,6 +2069,8 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   }
   QVERIFY(QFile::copy(store.filePath("plain.gpg"),
                       store.filePath(".stash/kept.gpg")));
+  QVERIFY(QFile::copy(store.filePath("plain.gpg"),
+                      store.filePath(".git/kept.gpg")));
 
   // The recipients change from the first key to the second: Users, OK.
   UserInfo second;
@@ -2092,8 +2096,12 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   }
   const QStringList stashed =
       recipientKeyIds(m_gnupgHome.path(), store.filePath(".stash/kept.gpg"));
-  QVERIFY2(stashed.contains(sub1) && !stashed.contains(sub2),
+  QVERIFY2(stashed.contains(sub2) && !stashed.contains(sub1),
            qPrintable(stashed.join(',')));
+  const QStringList inGit =
+      recipientKeyIds(m_gnupgHome.path(), store.filePath(".git/kept.gpg"));
+  QVERIFY2(inGit.contains(sub1) && !inGit.contains(sub2),
+           qPrintable(inGit.join(',')));
 }
 
 void tst_integration::imitatePass_reencryptPreservesPerFolderRecipients() {
