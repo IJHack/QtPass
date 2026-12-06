@@ -215,7 +215,7 @@
 <area shape="poly" id="edge122_Node000075_Node000076" title=" " alt="" coords="2388,80,2437,92,2485,109,2532,124,2527,126,2483,114,2436,97,2390,85"/>
 <area shape="rect" id="Node000077" href="$class_native_grep.html#aebc3ffea28a2a5a324a90562c1043641" title="Decrypt one .gpg file and return its trimmed lines matching rx." alt="" coords="2515,29,2682,56"/>
 <area shape="poly" id="edge123_Node000075_Node000077" title=" " alt="" coords="2401,58,2501,50,2497,53,2404,63"/>
-<area shape="rect" id="Node000078" href="$class_util.html#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="2515,2278,2682,2306"/>
+<area shape="rect" id="Node000078" href="$class_util.html#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="2515,2278,2682,2306"/>
 <area shape="poly" id="edge125_Node000075_Node000078" title=" " alt="" coords="2401,70,2422,79,2438,93,2445,108,2451,133,2460,211,2468,460,2468,798,2463,1180,2459,1562,2458,1900,2466,2149,2475,2226,2480,2250,2486,2264,2504,2279,2498,2279,2482,2267,2475,2252,2469,2227,2461,2149,2453,1900,2453,1562,2458,1180,2462,798,2463,460,2455,211,2446,134,2440,110,2434,96,2419,83,2403,75"/>
 <area shape="poly" id="edge124_Node000077_Node000073" title=" " alt="" coords="2682,40,2791,41,2786,44,2684,45"/>
 <area shape="rect" id="Node000082" href="$class_imitate_pass.html#ad1c00346251a8ed6ea08bf7a27401660" title="The entries under dir a run considers, telling the user about anything skipped for not being a regula..." alt="" coords="2203,2166,2433,2194"/>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 12:01:11</td>
+            <td class="headerValue">2026-12-06 19:28:35</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span>              :  * This is used as a fallback when RealPass cannot be initialized.</span>
 <span id="L40"><span class="lineNum">      40</span>              :  */</span>
 <span id="L41"><span class="lineNum">      41</span>              : class ImitatePass : public Pass {</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         941 :   Q_OBJECT</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         950 :   Q_OBJECT</span></span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              :   friend class tst_util;</span>
 <span id="L45"><span class="lineNum">      45</span>              :   friend class tst_imitatepass;</span>
@@ -1142,7 +1142,7 @@
 <span id="L1069"><span class="lineNum">    1069</span>              :    * @brief The `.gpg-id` Init() wrote for the run it starts: the recipients</span>
 <span id="L1070"><span class="lineNum">    1070</span>              :    * the user ticked, as written.</span>
 <span id="L1071"><span class="lineNum">    1071</span>              :    */</span>
-<span id="L1072"><span class="lineNum">    1072</span> <span class="tlaGNC">          40 :   struct WrittenGpgId {</span></span>
+<span id="L1072"><span class="lineNum">    1072</span> <span class="tlaGNC">          41 :   struct WrittenGpgId {</span></span>
 <span id="L1073"><span class="lineNum">    1073</span>              :     QString file;     ///&lt; The list's path.</span>
 <span id="L1074"><span class="lineNum">    1074</span>              :     QByteArray bytes; ///&lt; What Init() wrote there.</span>
 <span id="L1075"><span class="lineNum">    1075</span>              :   };</span>
@@ -1219,7 +1219,7 @@
 <span id="L1146"><span class="lineNum">    1146</span>              :   /// runs.</span>
 <span id="L1147"><span class="lineNum">    1147</span>              :   QStringList m_reencryptTrusted;</span>
 <span id="L1148"><span class="lineNum">    1148</span>              :   /// What the user was shown for an entry: its bytes and its folder's keys.</span>
-<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">          14 :   struct Agreed {</span></span>
+<span id="L1149"><span class="lineNum">    1149</span> <span class="tlaGNC">          15 :   struct Agreed {</span></span>
 <span id="L1150"><span class="lineNum">    1150</span>              :     QByteArray hash;       ///&lt; SHA-256 of the entry's bytes.</span>
 <span id="L1151"><span class="lineNum">    1151</span>              :     QSet&lt;QString&gt; readers; ///&lt; The primary keys its list encrypted to.</span>
 <span id="L1152"><span class="lineNum">    1152</span>              :   };</span>

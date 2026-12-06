@@ -126,6 +126,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_util.htm
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
+<tr class="memitem:a2fda25c467d5b09a6b7852680e0d4fc9" id="r_a2fda25c467d5b09a6b7852680e0d4fc9"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9">HiddenEntries</a> { <a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c">Skip</a>
+, <a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9a91f3a2c0e4424c87689525da44c4db11">Files</a>
+, <a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9a09a1caedcd4fd423710c19c497e9194d">FilesAndFolders</a>
+ }</td></tr>
+<tr class="memdesc:a2fda25c467d5b09a6b7852680e0d4fc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which hidden entries (a name starting with a dot, or the hidden attribute) <a class="el" href="#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a> lists and enters.  <a href="#a2fda25c467d5b09a6b7852680e0d4fc9">More...</a><br /></td></tr>
 <tr class="memitem:acaa1adf59bd6ad4b1bae548134ea7f76" id="r_acaa1adf59bd6ad4b1bae548134ea7f76"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#acaa1adf59bd6ad4b1bae548134ea7f76">Filler</a> = std::function&lt;QString(QFileDevice &amp;)&gt;</td></tr>
 <tr class="memdesc:acaa1adf59bd6ad4b1bae548134ea7f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the temporary of <a class="el" href="#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (...">stageFileReplacing()</a> through its open handle; returns why it could not (translated, for the user), or an empty string.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -192,10 +197,10 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:aba7296e41ef990d5d945d5ed8cd99bd5" id="r_aba7296e41ef990d5d945d5ed8cd99bd5"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aba7296e41ef990d5d945d5ed8cd99bd5">isValidKeyId</a> (const QString &amp;keyId) -&gt; bool</td></tr>
 <tr class="memdesc:aba7296e41ef990d5d945d5ed8cd99bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a <span class="tt">.gpg-id</span> token may be passed to gpg as a key selector. Accepts any non-empty token that does not start with <span class="tt">-</span>, exactly as <span class="tt">pass</span> does: key IDs and fingerprints of every version, emails, <span class="tt">=Exact
 User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes.  <br /></td></tr>
-<tr class="memitem:a6416bfebddfbc3dbfee2d66d5204964b" id="r_a6416bfebddfbc3dbfee2d66d5204964b"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a6416bfebddfbc3dbfee2d66d5204964b">regularFilesUnder</a> (const QString &amp;dir, const QStringList &amp;nameFilters, QStringList *skipped=nullptr, bool hiddenFiles=false, QStringList *unlisted=nullptr) -&gt; QStringList</td></tr>
-<tr class="memdesc:a6416bfebddfbc3dbfee2d66d5204964b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Regular files under <code class="param">dir</code> whose name matches one of <code class="param">nameFilters</code>, found by walking only real directories.  <br /></td></tr>
+<tr class="memitem:a96a37521700585a786166f0ae5be6d31" id="r_a96a37521700585a786166f0ae5be6d31"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a96a37521700585a786166f0ae5be6d31">regularFilesUnder</a> (const QString &amp;dir, const QStringList &amp;nameFilters, QStringList *skipped=nullptr, <a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9">HiddenEntries</a> hidden=<a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c">HiddenEntries::Skip</a>, QStringList *unlisted=nullptr) -&gt; QStringList</td></tr>
+<tr class="memdesc:a96a37521700585a786166f0ae5be6d31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Regular files under <code class="param">dir</code> whose name matches one of <code class="param">nameFilters</code>, found by walking only real directories.  <br /></td></tr>
 <tr class="memitem:aea1468816a5747a7b3421d9966689202" id="r_aea1468816a5747a7b3421d9966689202"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aea1468816a5747a7b3421d9966689202">directoriesUnder</a> (const QString &amp;dir) -&gt; QStringList</td></tr>
-<tr class="memdesc:aea1468816a5747a7b3421d9966689202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every real, visible directory under <code class="param">dir</code>, walked by the same rules as <a class="el" href="#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a>: links, junctions and hidden directories are neither listed nor entered.  <br /></td></tr>
+<tr class="memdesc:aea1468816a5747a7b3421d9966689202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every real, visible directory under <code class="param">dir</code>, walked by the same rules as <a class="el" href="#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a>: links, junctions and hidden directories are neither listed nor entered.  <br /></td></tr>
 <tr class="memitem:a836b2ce5be7963499c1e97bed9031092" id="r_a836b2ce5be7963499c1e97bed9031092"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a836b2ce5be7963499c1e97bed9031092">newEntryFolders</a> (const QString &amp;storePath, const QString &amp;current, qsizetype maxFolders, qsizetype maxChars) -&gt; QStringList</td></tr>
 <tr class="memdesc:a836b2ce5be7963499c1e97bed9031092"><td class="mdescLeft">&#160;</td><td class="mdescRight">The folders the new-entry dialog offers: "" for the store, then every real, visible folder under <code class="param">storePath</code> (as <a class="el" href="#aea1468816a5747a7b3421d9966689202" title="Every real, visible directory under dir, walked by the same rules as regularFilesUnder(): links,...">directoriesUnder()</a> walks them) relative to it, sorted, with <code class="param">current</code> always among them.  <br /></td></tr>
 <tr class="memitem:aa9ae92951eb0e849c1e4f35d10c4192d" id="r_aa9ae92951eb0e849c1e4f35d10c4192d"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aa9ae92951eb0e849c1e4f35d10c4192d">isLinkedFolder</a> (const QString &amp;path) -&gt; bool</td></tr>
@@ -267,7 +272,42 @@ Static Private Attributes</h2></td></tr>
 
 <p>Fills the temporary of <a class="el" href="#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (...">stageFileReplacing()</a> through its open handle; returns why it could not (translated, for the user), or an empty string. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00644">644</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00658">658</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<a id="a2fda25c467d5b09a6b7852680e0d4fc9" name="a2fda25c467d5b09a6b7852680e0d4fc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fda25c467d5b09a6b7852680e0d4fc9">&#9670;&#160;</a></span>HiddenEntries</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9">Util::HiddenEntries</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which hidden entries (a name starting with a dot, or the hidden attribute) <a class="el" href="#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a> lists and enters. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c" name="a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c"></a>Skip&#160;</td><td class="fielddoc"><p>Neither hidden files nor hidden directories. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2fda25c467d5b09a6b7852680e0d4fc9a91f3a2c0e4424c87689525da44c4db11" name="a2fda25c467d5b09a6b7852680e0d4fc9a91f3a2c0e4424c87689525da44c4db11"></a>Files&#160;</td><td class="fielddoc"><p>Hidden files (<span class="tt">.gpg-id</span>, <span class="tt">.env.gpg</span>); hidden directories stay closed. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2fda25c467d5b09a6b7852680e0d4fc9a09a1caedcd4fd423710c19c497e9194d" name="a2fda25c467d5b09a6b7852680e0d4fc9a09a1caedcd4fd423710c19c497e9194d"></a>FilesAndFolders&#160;</td><td class="fielddoc"><p>Hidden files, and hidden directories entered too, as <span class="tt">pass init</span> walks them: all but <span class="tt">.git</span> and <span class="tt">.extensions</span>, which pass prunes. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00046">46</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -454,7 +494,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">dst</code> now holds a copy of <code class="param">src</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01971">1971</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01982">1982</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
@@ -493,7 +533,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Every real, visible directory under <code class="param">dir</code>, walked by the same rules as <a class="el" href="#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a>: links, junctions and hidden directories are neither listed nor entered. </p>
+<p>Every real, visible directory under <code class="param">dir</code>, walked by the same rules as <a class="el" href="#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories...">regularFilesUnder()</a>: links, junctions and hidden directories are neither listed nor entered. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dir</td><td>Directory to walk. </td></tr>
@@ -502,7 +542,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Absolute paths, parents before children. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01180">1180</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01191">1191</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 
 </div>
 </div>
@@ -938,7 +978,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when a listing of <code class="param">dir</code> is incomplete for that reason. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01238">1238</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01249">1249</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-18" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-18-summary" class="dynsummary">
 </div>
@@ -1108,7 +1148,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true for a link or junction. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01259">1259</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01270">1270</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-22" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-22-summary" class="dynsummary">
 </div>
@@ -1203,7 +1243,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when something on the way is a link. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01263">1263</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01274">1274</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
@@ -1460,7 +1500,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The folders, relative to the store. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01192">1192</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01203">1203</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-32" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-32-summary" class="dynsummary">
 </div>
@@ -1586,7 +1626,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">file</code> is open on a regular file. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01575">1575</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01586">1586</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-35" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-35-summary" class="dynsummary">
 </div>
@@ -1759,7 +1799,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The contents; nothing when the file is missing, not a regular file (a link, FIFO or device included), unreadable or larger. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01601">1601</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01612">1612</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-40" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-40-summary" class="dynsummary">
 </div>
@@ -1818,7 +1858,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The contents; nothing when <code class="param">path</code> is under neither spelling of the store, or <a class="el" href="#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it.">readRegularFileUnder()</a> refuses it. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01610">1610</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01621">1621</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-42" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-42-summary" class="dynsummary">
 </div>
@@ -1877,7 +1917,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The contents; nothing when <code class="param">path</code> is not under <code class="param">root</code>, a part of the way is a link or not a folder, or <a class="el" href="#a8e427903937505b5e19ebbea7050494e" title="Read path whole, as the regular file it is (openRegularFile()), when it holds at most maxBytes.">readRegularFile()</a> would refuse the file. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01754">1754</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01765">1765</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-44" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-44-summary" class="dynsummary">
 </div>
@@ -1893,8 +1933,8 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 
 </div>
 </div>
-<a id="a6416bfebddfbc3dbfee2d66d5204964b" name="a6416bfebddfbc3dbfee2d66d5204964b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6416bfebddfbc3dbfee2d66d5204964b">&#9670;&#160;</a></span>regularFilesUnder()</h2>
+<a id="a96a37521700585a786166f0ae5be6d31" name="a96a37521700585a786166f0ae5be6d31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96a37521700585a786166f0ae5be6d31">&#9670;&#160;</a></span>regularFilesUnder()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1920,7 +1960,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hiddenFiles</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>, </td>
+          <td class="paramtype"><a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9">HiddenEntries</a></td>          <td class="paramname"><span class="paramname"><em>hidden</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c">HiddenEntries::Skip</a></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1936,26 +1976,26 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </div><div class="memdoc">
 
 <p>Regular files under <code class="param">dir</code> whose name matches one of <code class="param">nameFilters</code>, found by walking only real directories. </p>
-<p>Symbolic links and NTFS junctions are never entered and never listed: either can point outside the tree, and QDirIterator's own recursion treats a junction as an ordinary directory (Qt marks it JunctionType, not LinkType, so QDir::NoSymLinks does not see it). Hidden directories (<span class="tt">.git</span>, a sync tool's version folder) are not entered either, as with QDirIterator without QDir::Hidden.</p>
+<p>Symbolic links and NTFS junctions are never entered and never listed: either can point outside the tree, and QDirIterator's own recursion treats a junction as an ordinary directory (Qt marks it JunctionType, not LinkType, so QDir::NoSymLinks does not see it). Hidden directories (<span class="tt">.git</span>, a sync tool's version folder) are not entered either, as with QDirIterator without QDir::Hidden, unless <code class="param">hidden</code> says so.</p>
 <p><code class="param">dir</code> itself is followed whatever it is: the configured store root is commonly a symlink (<span class="tt">~/.password-store</span> to a synced folder), and it is the user's choice, not something found inside the store. A caller that gets its folder from the store tree decides with <a class="el" href="#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul...">isLinkedFolder()</a> first.</p>
 <p>The walk is a listing, not a lock: what is a regular file when listed can be replaced before it is opened. That is the store's trust boundary (SECURITY.md), not something a walk can close. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dir</td><td>Directory to walk. </td></tr>
     <tr><td class="paramname">nameFilters</td><td>Wildcards, as for QDir::setNameFilters(). </td></tr>
     <tr><td class="paramname">skipped</td><td>Receives what was left out although it is in the way: every linked directory, and every link or special file (FIFO, socket, device) whose name matches <code class="param">nameFilters</code>. Null to not care. </td></tr>
-    <tr><td class="paramname">hiddenFiles</td><td>List hidden files too (<span class="tt">.gpg-id</span>); hidden directories stay closed regardless. </td></tr>
+    <tr><td class="paramname">hidden</td><td>Which hidden files and directories to list and enter. </td></tr>
     <tr><td class="paramname">unlisted</td><td>Receives every directory the walk could not read (no read permission, or a name in it that is not valid UTF-8, see <a class="el" href="#a4313266763fb44f8b3d11df30dab21c7" title="Whether dir holds an entry whose name is not valid UTF-8.">hasUnreadableName()</a>): what is in it is missing from the result, not absent. Null to not care. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Absolute paths, sorted by name within each directory, a directory's files before its subdirectories. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01149">1149</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01157">1157</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-46" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-46-summary" class="dynsummary">
 </div>
 <div id="dynsection-46-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_util_a6416bfebddfbc3dbfee2d66d5204964b_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_util_a96a37521700585a786166f0ae5be6d31_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1992,7 +2032,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true when <code class="param">dir</code> is gone. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l02031">2031</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l02042">2042</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-47" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-47-summary" class="dynsummary">
 </div>
@@ -2051,7 +2091,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">to</code> is now that file. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01379">1379</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01390">1390</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-49" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-49-summary" class="dynsummary">
 </div>
@@ -2316,7 +2356,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">path</code> now holds what <code class="param">fill</code> wrote. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01931">1931</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01942">1942</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-54" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-54-summary" class="dynsummary">
 </div>
@@ -2364,7 +2404,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether the data is on the device. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01768">1768</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01779">1779</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 
 </div>
 </div>
@@ -2465,7 +2505,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Whether <code class="param">path</code> now holds <code class="param">bytes</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01957">1957</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8cpp_source.html#l01968">1968</a> of file <a class="el" href="util_8cpp_source.html">util.cpp</a>.</p>
 <div id="dynsection-58" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-58-summary" class="dynsummary">
 </div>
@@ -2503,7 +2543,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 </div><div class="memdoc">
 <p>The environment <a class="el" href="#aee9122a528c60168a0c105bfbed062d5" title="Locate an executable by searching the process PATH and (on Windows) falling back to WSL.">findBinaryInPath()</a> and <a class="el" href="#a503abb6ccbf2aa18056c220b9b45284e" title="Locate the password store directory.">findPasswordStore()</a> read, as <a class="el" href="#ae448351f44d5e8f0d03eeff8ef3e54b2" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG...">initialiseEnvironment()</a> built it. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00721">721</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00735">735</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -2529,7 +2569,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 
 <p>Whether <a class="el" href="#ae448351f44d5e8f0d03eeff8ef3e54b2" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG...">initialiseEnvironment()</a> has run. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00723">723</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00737">737</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -2556,7 +2596,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 <p>Most bytes of a .gpg-id <a class="el" href="class_qt_pass.html" title="Application-level glue between the pass backends and whatever shows their results: turns the backends...">QtPass</a> reads. </p>
 <p>A recipient list is a few lines; a shared store's other writers could otherwise hand it a sparse file of gigabytes to read before the signature is even checked. Far beyond any real list. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00585">585</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00599">599</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -2582,7 +2622,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 
 <p>Longest name <a class="el" href="#ad56543fef6f716ae7acb2e201cdf965e" title="A name or path from the store, as a label or list shows it: one line, at most max characters.">shownName()</a> leaves whole. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00321">321</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00336">336</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -2608,7 +2648,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 
 <p>Longest run of white space <a class="el" href="#a57fa6e612f022589f609d8b463111a48" title="text with every run of white space other than tabs and line feeds cut to kMaxSpaceRun characters,...">boundSpaceRuns()</a> leaves. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00306">306</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00321">321</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>
@@ -2634,7 +2674,7 @@ User ID</span>, plain name substrings and the @, /, #, &amp; routing prefixes. <
 
 <p>Longest run without white space <a class="el" href="#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n...">hasLongUnbrokenRun()</a> allows. </p>
 
-<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00354">354</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="util_8h_source.html#l00369">369</a> of file <a class="el" href="util_8h_source.html">util.h</a>.</p>
 
 </div>
 </div>

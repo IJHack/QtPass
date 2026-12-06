@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['itemkind_0',['ItemKind',['../struct_store_drag_item.html#a6f0117fb57988969a4954b64c60e11d4',1,'StoreDragItem']]]
+  ['hiddenentries_0',['HiddenEntries',['../class_util.html#a2fda25c467d5b09a6b7852680e0d4fc9',1,'Util']]]
 ];

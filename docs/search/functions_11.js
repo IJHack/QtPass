@@ -59,7 +59,7 @@ var searchData=
   ['refuseunrecordedchanges_56',['refuseUnrecordedChanges',['../class_real_pass.html#a133e32f08f41de37b18f3aefa3953846',1,'RealPass']]],
   ['refuseunverifiedlist_57',['refuseUnverifiedList',['../class_real_pass.html#a9bab556e0fa41d6cd8d5f9564760e629',1,'RealPass']]],
   ['refuseunverifiedtree_58',['refuseUnverifiedTree',['../class_real_pass.html#af496429ebd2607ddb2c7c1f6c897d3fa',1,'RealPass']]],
-  ['regularfilesunder_59',['regularFilesUnder',['../class_util.html#a6416bfebddfbc3dbfee2d66d5204964b',1,'Util']]],
+  ['regularfilesunder_59',['regularFilesUnder',['../class_util.html#a96a37521700585a786166f0ae5be6d31',1,'Util']]],
   ['reject_60',['reject',['../class_password_dialog.html#a7316201e5b7ea4caf1a5dfb6f36799f2',1,'PasswordDialog']]],
   ['releaseautopush_61',['releaseAutoPush',['../class_pass.html#a281b40eaf38860243a3ffaf73c2fd815',1,'Pass']]],
   ['reload_62',['reload',['../class_key_wizard_page.html#a42f52524e4dae186f78a6ef00b2546b4',1,'KeyWizardPage::reload()'],['../class_store_tree.html#acfad6eb534eb0d38decff720e83fdef6',1,'StoreTree::reload()']]],

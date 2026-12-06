@@ -1,6 +1,11 @@
 var class_util =
 [
     [ "Filler", "class_util.html#acaa1adf59bd6ad4b1bae548134ea7f76", null ],
+    [ "HiddenEntries", "class_util.html#a2fda25c467d5b09a6b7852680e0d4fc9", [
+      [ "Skip", "class_util.html#a2fda25c467d5b09a6b7852680e0d4fc9a72ef2b9b6965d078e3c7f95487a82d1c", null ],
+      [ "Files", "class_util.html#a2fda25c467d5b09a6b7852680e0d4fc9a91f3a2c0e4424c87689525da44c4db11", null ],
+      [ "FilesAndFolders", "class_util.html#a2fda25c467d5b09a6b7852680e0d4fc9a09a1caedcd4fd423710c19c497e9194d", null ]
+    ] ],
     [ "applyPassProcessDefaults", "class_util.html#ab16f1ac58307067ced38315c49f6fcba", null ],
     [ "boundSpaceRuns", "class_util.html#a57fa6e612f022589f609d8b463111a48", null ],
     [ "configIsValid", "class_util.html#a5507d9913a6b54a0a1c12f1dc2704cbc", null ],
@@ -36,7 +41,7 @@ var class_util =
     [ "readRegularFile", "class_util.html#a8e427903937505b5e19ebbea7050494e", null ],
     [ "readRegularFileInStore", "class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b", null ],
     [ "readRegularFileUnder", "class_util.html#ab22e866d6db73831a0414056d34f6027", null ],
-    [ "regularFilesUnder", "class_util.html#a6416bfebddfbc3dbfee2d66d5204964b", null ],
+    [ "regularFilesUnder", "class_util.html#a96a37521700585a786166f0ae5be6d31", null ],
     [ "removeTree", "class_util.html#a1fb5c7c915c11a832a9d5a338f8d6b8c", null ],
     [ "replaceFile", "class_util.html#ab0e1c40d3ccc706e0d74d246361a2640", null ],
     [ "repositoryPassClimbsTo", "class_util.html#a158b1927cee3cffacaec8d583fbf72ad", null ],

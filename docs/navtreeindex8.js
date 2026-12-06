@@ -1,5 +1,11 @@
 var NAVTREEINDEX8 =
 {
+"struct_app_settings.html#a5dbc9ec5be7876610b987a0d221c28a8":[1,4,1,4],
+"struct_app_settings.html#a610eb03686814827c70c12e01489ac77":[1,4,1,21],
+"struct_app_settings.html#a61d0d4c9f61852bac9fe3be71a9b1814":[1,4,1,35],
+"struct_app_settings.html#a663732cc2174f4adeadc4244bbfbe7e2":[1,4,1,37],
+"struct_app_settings.html#a6c2e2a0291def634f07ab1608386676a":[1,4,1,46],
+"struct_app_settings.html#a7489ac000e265da73e55da7e94f313cc":[1,4,1,51],
 "struct_app_settings.html#a7cb6dcad3fce49e715f4d8873f98c3ed":[1,4,1,14],
 "struct_app_settings.html#a7ddbf59d84bf56daae2dc267833fa25d":[1,4,1,24],
 "struct_app_settings.html#a8cc6fc41d08e175473fa5b004c5a2178":[1,4,1,8],
@@ -243,10 +249,5 @@ var NAVTREEINDEX8 =
 "util_8cpp.html#aad0da0cf823d706ca735e7b968c93eeb":[4,0,1,110,0],
 "util_8cpp_source.html":[4,0,1,110],
 "util_8h.html":[4,0,1,111],
-"util_8h.html#a6e21cb4edfdc8220e9e3916caaff71f8":[4,0,1,111,0],
-"util_8h_source.html":[4,0,1,111],
-"windowstatestore_8cpp.html":[4,0,1,112],
-"windowstatestore_8cpp_source.html":[4,0,1,112],
-"windowstatestore_8h.html":[4,0,1,113],
-"windowstatestore_8h_source.html":[4,0,1,113]
+"util_8h.html#a6e21cb4edfdc8220e9e3916caaff71f8":[4,0,1,111,0]
 };

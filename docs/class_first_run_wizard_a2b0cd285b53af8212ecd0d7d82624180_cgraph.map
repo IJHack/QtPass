@@ -29,7 +29,7 @@
 <area shape="poly" id="edge22_Node000006_Node000021" title=" " alt="" coords="407,380,480,394,475,396,408,386"/>
 <area shape="rect" id="Node000008" href="$class_profile_init.html#a21a8281b13a960c70a69723d0b46c13b" title="Whether staging files in dir is refused because git could wait on something there for good: a ...." alt="" coords="1037,343,1216,370"/>
 <area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="910,395,1037,373,1032,375,912,400"/>
-<area shape="rect" id="Node000009" href="$class_util.html#a6416bfebddfbc3dbfee2d66d5204964b" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="1043,447,1210,474"/>
+<area shape="rect" id="Node000009" href="$class_util.html#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="1043,447,1210,474"/>
 <area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="910,419,1033,443,1028,444,911,424"/>
 <area shape="rect" id="Node000010" href="$class_profile_init.html#a9d0e4d0f6fd056a9a16fbbd2e3a51e43" title="Run one set&#45;up git command on git and wait for it: init and add, which read what lies in the folder,..." alt="" coords="1061,395,1192,422"/>
 <area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="910,407,1048,408,1043,410,911,412"/>
