@@ -1191,17 +1191,43 @@ const QLatin1String kPinFlags(" -text -filter -ident -working-tree-encoding");
  * @return true when Git goes on to @p parent.
  */
 auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
-  const QStringList ceilings =
-      qEnvironmentVariable("GIT_CEILING_DIRECTORIES")
-          .split(QDir::listSeparator(), Qt::SkipEmptyParts);
-  for (const QString &ceiling : ceilings) {
-    if (QDir::isAbsolutePath(ceiling) &&
-        QDir::cleanPath(ceiling) == QDir::cleanPath(parent)) {
+  // Git resolves each entry (links and all) until an empty one, and takes
+  // the entries after that as written.
+  bool resolve = true;
+  for (const QString &ceiling : qEnvironmentVariable("GIT_CEILING_DIRECTORIES")
+                                    .split(QDir::listSeparator())) {
+    if (ceiling.isEmpty()) {
+      resolve = false;
+      continue;
+    }
+    if (!QDir::isAbsolutePath(ceiling)) {
+      continue;
+    }
+    // After an empty entry Git compares the entry as written, less one
+    // trailing slash: "/repo/child/.." is not "/repo" there.
+    QString path = ceiling;
+    if (resolve) {
+      // One Git cannot resolve (not there) it leaves out.
+      path = QFileInfo(ceiling).canonicalFilePath();
+      if (path.isEmpty()) {
+        continue;
+      }
+    } else if (path.size() > 1 && path.endsWith(QLatin1Char('/'))) {
+      path.chop(1);
+    }
+    if (path == QDir::cleanPath(parent)) {
       return false;
     }
   }
 #ifdef Q_OS_UNIX
-  if (qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").isEmpty()) {
+  // A boolean as Git reads one: only a true value lets the search cross.
+  const QString across =
+      qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").toLower();
+  bool number = false;
+  const qint64 count = across.toLongLong(&number);
+  const bool crosses = (number && count != 0) || across == u"true" ||
+                       across == u"yes" || across == u"on";
+  if (!crosses) {
     struct stat here{};
     struct stat above{};
     if (::stat(QFile::encodeName(dir).constData(), &here) != 0 ||
@@ -1214,6 +1240,20 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
   Q_UNUSED(dir);
 #endif
   return true;
+}
+
+/**
+ * @brief The first line of a file Git wrote, as Git reads it: only the line
+ *        ending is dropped, white space in a path is kept.
+ * @param file The open file.
+ * @return The line, its bytes decoded as a file name.
+ */
+auto gitFileLine(QFile &file) -> QString {
+  QByteArray line = file.readLine(4096);
+  while (line.endsWith('\n') || line.endsWith('\r')) {
+    line.chop(1);
+  }
+  return QFile::decodeName(line);
 }
 
 /**
@@ -1230,39 +1270,52 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
  */
 auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     -> QString {
-  QDir dir(QDir::cleanPath(QDir(store).absolutePath()));
+  // Resolved, as git started in the store sees it (its working directory
+  // has no links): a linked store root names the repository of its target.
+  QString start = QFileInfo(store).canonicalFilePath();
+  if (start.isEmpty()) {
+    start = QDir::cleanPath(QDir(store).absolutePath());
+  }
+  QDir dir(start);
   QStringList below;
   for (;;) {
     const QString dotGit = dir.absoluteFilePath(QStringLiteral(".git"));
     const QFileInfo info(dotGit);
     QString gitDir;
+    QString common;
     if (info.isDir()) {
       gitDir = dotGit;
     } else if (info.isFile()) {
       // "gitdir: <path>", relative to the folder that holds the file.
       QFile file(dotGit);
       if (file.open(QIODevice::ReadOnly)) {
-        const QString line = QString::fromUtf8(file.readLine(4096)).trimmed();
-        if (line.startsWith(QLatin1String("gitdir:"))) {
-          gitDir = dir.absoluteFilePath(line.mid(7).trimmed());
+        const QString line = gitFileLine(file);
+        if (line.startsWith(QLatin1String("gitdir: "))) {
+          gitDir = dir.absoluteFilePath(line.mid(8));
         }
       }
     }
     if (!gitDir.isEmpty()) {
       // A worktree's own git directory names the shared one in commondir.
-      QString common = gitDir;
+      common = gitDir;
       QFile commonDir(gitDir + QStringLiteral("/commondir"));
       if (commonDir.open(QIODevice::ReadOnly)) {
-        const QString rel =
-            QString::fromUtf8(commonDir.readLine(4096)).trimmed();
+        const QString rel = gitFileLine(commonDir);
         if (!rel.isEmpty()) {
           common = QDir(gitDir).absoluteFilePath(rel);
         }
       }
       common = QDir::cleanPath(common);
       if (!QFileInfo::exists(common + QStringLiteral("/HEAD"))) {
-        return {};
+        // A .git folder that is no repository (empty, say) Git passes
+        // over and looks further up; a .git file it cannot follow stops it.
+        if (!info.isDir()) {
+          return {};
+        }
+        gitDir.clear();
       }
+    }
+    if (!gitDir.isEmpty()) {
       std::reverse(below.begin(), below.end());
       *prefix = below.join(QLatin1Char('/'));
       return common;
@@ -1352,16 +1405,28 @@ void Pass::pinStoreGitAttributes() {
   QString marker =
       QStringLiteral("# QtPass: keep encrypted store files byte-for-byte");
   if (!prefix.isEmpty()) {
-    QString where = prefix;
-    where.replace(QLatin1Char('\n'), QLatin1Char('?'))
-        .replace(QLatin1Char('\r'), QLatin1Char('?'));
+    // One line, and two folder names never give one marker.
+    QString where;
+    for (const QChar c : prefix) {
+      if (c == u'\\') {
+        where += QStringLiteral("\\\\");
+      } else if (c == u'\n') {
+        where += QStringLiteral("\\n");
+      } else if (c == u'\r') {
+        where += QStringLiteral("\\r");
+      } else {
+        where += c;
+      }
+    }
     marker += QStringLiteral(" in /") + where;
   }
   QString block = marker + QLatin1Char('\n');
+  QStringList rules;
   for (const QString &name :
        {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id"),
         QStringLiteral(".gpg-id.sig")}) {
-    block += pinPattern(prefix, name) + kPinFlags + QLatin1Char('\n');
+    rules << pinPattern(prefix, name) + kPinFlags;
+    block += rules.constLast() + QLatin1Char('\n');
   }
 
   const QString infoDir = gitDir + QStringLiteral("/info");
@@ -1394,7 +1459,9 @@ void Pass::pinStoreGitAttributes() {
         continue;
       }
       if (inBlock) {
-        if (line.endsWith(kPinFlags)) {
+        // Only the block's own lines: a user's rule after a cut-short
+        // block stays.
+        if (rules.contains(line)) {
           continue;
         }
         inBlock = false;

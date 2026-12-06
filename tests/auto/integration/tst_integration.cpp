@@ -1384,7 +1384,10 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   QVERIFY(QDir().mkpath(outer + QStringLiteral("/ceiled")));
   pin(outer + QStringLiteral("/plain"), false);
   const QByteArray ceilingBefore = qgetenv("GIT_CEILING_DIRECTORIES");
-  qputenv("GIT_CEILING_DIRECTORIES", QFile::encodeName(outer));
+  // Named through a link, as Git resolves it.
+  const QString outerLink = tmp.filePath(QStringLiteral("outer-link"));
+  QVERIFY(QFile::link(outer, outerLink));
+  qputenv("GIT_CEILING_DIRECTORIES", QFile::encodeName(outerLink));
   pin(outer + QStringLiteral("/ceiled"));
   if (ceilingBefore.isEmpty()) {
     qunsetenv("GIT_CEILING_DIRECTORIES");
@@ -1394,6 +1397,106 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   QVERIFY(attr.open(QIODevice::ReadOnly));
   QCOMPARE(attr.readAll(), once);
   attr.close();
+
+  // A linked store root is pinned where git, started in it, commits: in
+  // the target's repository, not one around the link.
+  const QString decoy = tmp.filePath(QStringLiteral("decoy"));
+  QVERIFY(QDir().mkpath(decoy));
+  QVERIFY2(initGitRepo(decoy, gitExe), "git repo setup should work");
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/real")));
+  QVERIFY(QFile::link(outer + QStringLiteral("/real"),
+                      decoy + QStringLiteral("/link")));
+  pin(decoy + QStringLiteral("/link"));
+  const QString linked = git(outer, {"check-attr", "text", "--", "real/x.gpg"});
+  QVERIFY2(linked.contains("real/x.gpg: text: unset"), qPrintable(linked));
+  {
+    QFile decoyAttr(decoy + QStringLiteral("/.git/info/attributes"));
+    QVERIFY(!decoyAttr.open(QIODevice::ReadOnly) ||
+            !decoyAttr.readAll().contains("QtPass"));
+  }
+
+  // Two folder names that differ in a character a marker cannot hold on
+  // one line keep a block each.
+  const QString odd = outer + QStringLiteral("/team?x");
+  const QString odder = outer + QStringLiteral("/team\nx");
+  QVERIFY(QDir().mkpath(odd));
+  if (QDir().mkpath(odder)) {
+    pin(odd);
+    pin(odder);
+    QVERIFY(attr.open(QIODevice::ReadOnly));
+    const QByteArray both = attr.readAll();
+    attr.close();
+    QVERIFY2(both.contains("byte-for-byte in /team?x\n") &&
+                 both.contains("byte-for-byte in /team\\nx\n"),
+             both.constData());
+  }
+
+  // After an empty entry Git takes a ceiling as written: "outer/ceiled/.."
+  // is not "outer", so Git, and the pin, go on up to outer's repository.
+  qputenv("GIT_CEILING_DIRECTORIES",
+          QFile::encodeName(QDir::listSeparator() + outer +
+                            QStringLiteral("/ceiled/..")));
+  pin(outer + QStringLiteral("/ceiled"));
+  if (ceilingBefore.isEmpty()) {
+    qunsetenv("GIT_CEILING_DIRECTORIES");
+  } else {
+    qputenv("GIT_CEILING_DIRECTORIES", ceilingBefore);
+  }
+  const QString literal =
+      git(outer, {"check-attr", "text", "--", "ceiled/x.gpg"});
+  QVERIFY2(literal.contains("ceiled/x.gpg: text: unset"), qPrintable(literal));
+
+  // A user's rule right after a cut-short QtPass block is not taken for
+  // part of it when the block is written again.
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/extra")));
+  {
+    QFile cut(outer + QStringLiteral("/.git/info/attributes"));
+    QVERIFY(cut.open(QIODevice::Append));
+    QVERIFY(cut.write("# QtPass: keep encrypted store files byte-for-byte in "
+                      "/extra\n/other/** -text -filter -ident "
+                      "-working-tree-encoding\n") > 0);
+  }
+  pin(outer + QStringLiteral("/extra"));
+  QVERIFY(attr.open(QIODevice::ReadOnly));
+  const QByteArray kept = attr.readAll();
+  attr.close();
+  QVERIFY2(kept.contains("\n/other/** -text -filter -ident "
+                         "-working-tree-encoding\n") &&
+               kept.contains("\n/extra/**/*.gpg -text"),
+           kept.constData());
+
+  // A separate git directory whose name ends in a space: Git keeps the
+  // space when it reads the .git file, and so does the pin.
+  const QString spacedDir = tmp.filePath(QStringLiteral("gitdir-space "));
+  const QString spaced = tmp.filePath(QStringLiteral("spaced"));
+  const QString made =
+      git(tmp.path(), {"init", "-q", "--separate-git-dir", spacedDir, spaced});
+  QVERIFY2(!made.startsWith("FAILED"), qPrintable(made));
+  pin(spaced);
+  QFile spacedPin(spacedDir + QStringLiteral("/info/attributes"));
+  QVERIFY2(spacedPin.open(QIODevice::ReadOnly) &&
+               spacedPin.readAll().contains("*.gpg -text"),
+           "the pin should be in the separate git directory");
+
+  // A ceiling Git cannot resolve ("outer/missing/..") it leaves out, so it
+  // does not stop the search at outer; and an empty .git folder in the
+  // store is no repository, so Git, and the pin, go on to outer's.
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/unresolved")));
+  qputenv("GIT_CEILING_DIRECTORIES",
+          QFile::encodeName(outer + QStringLiteral("/missing/..")));
+  pin(outer + QStringLiteral("/unresolved"));
+  if (ceilingBefore.isEmpty()) {
+    qunsetenv("GIT_CEILING_DIRECTORIES");
+  } else {
+    qputenv("GIT_CEILING_DIRECTORIES", ceilingBefore);
+  }
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/hollow/.git")));
+  pin(outer + QStringLiteral("/hollow"));
+  const QString passedOver = git(
+      outer, {"check-attr", "text", "--", "unresolved/x.gpg", "hollow/x.gpg"});
+  QVERIFY2(passedOver.contains("unresolved/x.gpg: text: unset") &&
+               passedOver.contains("hollow/x.gpg: text: unset"),
+           qPrintable(passedOver));
 
   // A store that is a worktree: the pin goes to the shared repository,
   // which Git reads for every worktree.
