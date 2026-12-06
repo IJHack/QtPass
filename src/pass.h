@@ -1049,10 +1049,12 @@ protected:
    * store repository's private `info/attributes`, which outranks any in-tree
    * `.gitattributes` a co-writer may push (`*.gpg text`, a
    * working-tree-encoding or a filter) that would otherwise make Git rewrite
-   * the ciphertext QtPass commits so it no longer decrypts. Written only when
-   * the store is its own Git repository (a `.git` directory); a worktree `.git`
-   * file or a store nested in a larger repository is left untouched.
-   * Idempotent: marked and rewritten only when absent or changed.
+   * the ciphertext QtPass commits so it no longer decrypts. Written into the
+   * repository Git commits the store into: the store's own, the shared one
+   * of a worktree, or, with Git on and the parent repository in use, a
+   * larger repository the store lies in, where the lines name only the
+   * store's folder. Idempotent: marked and rewritten only when absent or
+   * changed.
    */
   void pinStoreGitAttributes();
 
