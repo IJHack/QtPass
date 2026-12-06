@@ -3374,7 +3374,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) මුරපදයක් ලබා දුන්නේ නැත. සැකසුම් තුළ pwgen වැඩසටහන පරීක්ෂා කරන්න, නැතහොත් &quot;pwgen භාවිතා කරන්න&quot; අක්‍රිය කරන්න.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4351,16 +4351,14 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">මකා දමන ලදී, කමිට් කර නැත</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">මෙය ගබඩාවෙන් ඉවත් වී ඇත, නමුත් Git ඉවත් කිරීම වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමක හෝ කණ්ඩායම් සගයෙකුගේ පිටපතක එය තවමත් ඇත:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
