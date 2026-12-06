@@ -98,7 +98,9 @@
   remote unreachable, a login refused). `pass git push` ends with exit 0
   whatever Git did, so QtPass took it for done, and after a save the
   entry's refresh cleared Git's error from the output before you could
-  read it (scan finding ANT-2026-4PDU903C).
+  read it. A pull that stopped on a conflict, or did not merge the
+  remote's changes at all, is reported as failed too, also the one before
+  an edit (scan finding ANT-2026-4PDU903C).
 - Return right after typing in the search box, and `qtpass NAME` handed to
   a running QtPass, open an entry that matches the text. Both acted before
   the search had run, on the tree as the previous text had left it, and

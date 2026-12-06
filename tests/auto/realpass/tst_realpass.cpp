@@ -42,6 +42,7 @@ private Q_SLOTS:
   void aFolderNamedOutsideUtf8IsRefused();
   void aRejectedPushIsAFailure();
   void aPushThatLeftCommitsIsAFailure();
+  void aPullThatLeftChangesOutIsAFailure();
 
 private:
   QTemporaryDir m_dir;
@@ -383,8 +384,17 @@ void tst_realpass::removeIsRefusedWhileAPullIsInFlight() {
     if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) {
       return {};
     }
-    return QString::fromUtf8(f.readAll())
-        .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    // Without the lookups after a pull (did it merge?).
+    QStringList calls;
+    for (const QString &line :
+         QString::fromUtf8(f.readAll())
+             .split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+      if (!line.startsWith(QLatin1String("git ls-files --unmerged")) &&
+          !line.startsWith(QLatin1String("git rev-list --count"))) {
+        calls << line;
+      }
+    }
+    return calls;
   };
 
   AppSettings s;
@@ -791,6 +801,121 @@ void tst_realpass::aPushThatLeftCommitsIsAFailure() {
   QVERIFY(deliver(QString()));
   QCOMPARE(done.count(), 2);
   QCOMPARE(failed.count(), 1);
+#endif
+}
+
+/**
+ * @brief Scan ANT-2026-4PDU903C, the pull for the pass backend on 1.8:
+ *        `pass git pull` exits 0 whatever git did, so a pull that stopped
+ *        on a conflict, or would not merge at all, was taken for done.
+ *        Files left unmerged, or upstream commits HEAD does not have, make
+ *        it a failure, in the queued pull and in the one before an edit.
+ */
+void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  const QString gitExe = QStandardPaths::findExecutable(QStringLiteral("git"));
+  if (gitExe.isEmpty()) {
+    QSKIP("git not installed");
+  }
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const auto git = [&gitExe](const QString &dir, const QStringList &args) {
+    QProcess p;
+    p.setWorkingDirectory(dir);
+    p.start(gitExe, args);
+    return p.waitForFinished() && p.exitStatus() == QProcess::NormalExit &&
+           p.exitCode() == 0;
+  };
+  const auto identity = [&git](const QString &dir) {
+    return git(dir, {"config", "user.name", "t"}) &&
+           git(dir, {"config", "user.email", "t@example.org"}) &&
+           git(dir, {"config", "commit.gpgsign", "false"});
+  };
+  const auto commit = [&git](const QString &dir, const QByteArray &bytes) {
+    QFile entry(dir + QStringLiteral("/a.gpg"));
+    return entry.open(QIODevice::WriteOnly) &&
+           entry.write(bytes) == bytes.size() && (entry.close(), true) &&
+           git(dir, {"add", "-A"}) && git(dir, {"commit", "-q", "-m", "c"});
+  };
+  const QString store = root.filePath(QStringLiteral("store"));
+  const QString remote = root.filePath(QStringLiteral("remote.git"));
+  const QString other = root.filePath(QStringLiteral("other"));
+  QVERIFY(QDir().mkpath(store));
+  QVERIFY(git(store, {"init", "-q"}) && identity(store));
+  QVERIFY(git(store, {"config", "pull.rebase", "false"}));
+  QVERIFY(git(root.path(), {"init", "-q", "--bare", remote}));
+  QVERIFY(commit(store, "one"));
+  QVERIFY(git(store, {"remote", "add", "origin", remote}));
+  QVERIFY(git(store, {"push", "-q", "-u", "origin", "HEAD"}));
+  // Another device changes the same entry and pushes; this one too.
+  QVERIFY(git(root.path(), {"clone", "-q", remote, other}) && identity(other));
+  QVERIFY(commit(other, "theirs"));
+  QVERIFY(git(other, {"push", "-q"}));
+  QVERIFY(commit(store, "ours"));
+  QVERIFY(git(store, {"fetch", "-q"}));
+
+  // As pass: git for `pass git`, and exit 0 whatever it did.
+  const QString script = root.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\ncd \"$PASSWORD_STORE_DIR\" || exit 1\n"
+            "if [ \"$1\" = git ]; then shift; git \"$@\"; fi\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store + QLatin1Char('/');
+  s.usePass = true;
+  s.useGit = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy done(&pass, &Pass::finishedGitPull);
+  QSignalSpy failed(&pass, &Pass::processErrorExit);
+  QSignalSpy status(&pass, &Pass::statusMsg);
+  const auto deliver = [&pass](const QString &out) {
+    return QMetaObject::invokeMethod(
+        &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PULL),
+        Q_ARG(int, 0), Q_ARG(QString, out), Q_ARG(QString, QString()));
+  };
+
+  // Upstream commits HEAD does not have (the pull did not merge them).
+  const QString notMerged =
+      QStringLiteral("Konflikt (Inhalt): Merge-Konflikt in a.gpg\n");
+  QVERIFY(deliver(notMerged));
+  QCOMPARE(done.count(), 0);
+  QCOMPARE(failed.count(), 1);
+  // git told it on stdout only: that is the error shown.
+  QCOMPARE(failed.first().at(1).toString(), notMerged);
+
+  // The pull before an edit: it stops on the conflict and says so.
+  pass.GitPull_b();
+  QVERIFY2(status.count() == 1 && status.first().at(0).toString().contains(
+                                      QStringLiteral("a.gpg")),
+           status.isEmpty() ? "no status message"
+                            : qPrintable(status.first().at(0).toString()));
+  // Files left unmerged.
+  QVERIFY(deliver(QString()));
+  QCOMPARE(failed.count(), 2);
+
+  // Once the remote's commit is in, the same exit 0 is a pull that went
+  // through.
+  QVERIFY(git(store, {"merge", "--abort"}));
+  QVERIFY(git(store, {"reset", "-q", "--hard", "@{u}"}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 2);
+
+  // Without an upstream, nothing to compare with: as before.
+  QVERIFY(git(store, {"branch", "-q", "--unset-upstream"}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 2);
+  QCOMPARE(failed.count(), 2);
 #endif
 }
 

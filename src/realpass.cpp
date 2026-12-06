@@ -43,10 +43,18 @@ void RealPass::GitPull_b() {
   // In the store's environment, as every queued pass call: pass picks its
   // store from PASSWORD_STORE_DIR alone, so without it the pull before an
   // edit went to ~/.password-store instead of the configured store.
+  QString out;
   QString err;
   int result =
       Executor::executeBlocking(exec.environment(), m_settings.passExecutable,
-                                {"git", "pull"}, nullptr, &err);
+                                {"git", "pull"}, &out, &err);
+  if (result == 0 && pullLeftChanges()) {
+    // pass exits 0 whatever git did. A conflict is told on stdout.
+    result = 1;
+    if (err.trimmed().isEmpty()) {
+      err = out;
+    }
+  }
   if (result != 0) {
 #ifdef QT_DEBUG
     dbg() << "Git pull failed with code:" << result;
@@ -60,6 +68,34 @@ void RealPass::GitPull_b() {
  * @brief RealPass::GitPull pass git pull wrapper
  */
 void RealPass::GitPull() { executePass(GIT_PULL, {"git", "pull"}); }
+
+auto RealPass::pullLeftChanges() -> bool {
+  if (!m_settings.useGit) {
+    return false;
+  }
+  const auto git = [this](const QStringList &args, QString *out) {
+    QString err;
+    return Executor::executeBlocking(
+        exec.environment(), m_settings.passExecutable,
+        QStringList{QStringLiteral("git")} + args, out, &err);
+  };
+  QString unmerged;
+  if (git({QStringLiteral("ls-files"), QStringLiteral("--unmerged")},
+          &unmerged) == 0 &&
+      !unmerged.trimmed().isEmpty()) {
+    return true;
+  }
+  QString out;
+  if (git({QStringLiteral("rev-list"), QStringLiteral("--count"),
+           QStringLiteral("HEAD..@{u}")},
+          &out) != 0) {
+    return false;
+  }
+  // Without an upstream git prints only to stderr: no number.
+  bool known = false;
+  const int behind = out.trimmed().toInt(&known);
+  return known && behind > 0;
+}
 
 /**
  * @brief RealPass::GitPush pass git push wrapper
@@ -682,6 +718,13 @@ void RealPass::finished(int id, int exitCode, const QString &out,
                         const QString &err) {
   if (static_cast<PROCESS>(id) == PASS_INSERT && exitCode == 0) {
     reportUnrecordedInsert();
+  }
+  if (static_cast<PROCESS>(id) == GIT_PULL && exitCode == 0 &&
+      pullLeftChanges()) {
+    // As a push: pass exits 0 whatever git did. A conflict is told on
+    // stdout, so that is the error shown when stderr has nothing.
+    Pass::finished(id, 1, out, err.trimmed().isEmpty() ? out : err);
+    return;
   }
   if (static_cast<PROCESS>(id) == GIT_PUSH && exitCode == 0 &&
       (pushRejected(err) || pushLeftCommits())) {
