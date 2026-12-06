@@ -603,6 +603,21 @@ public:
    */
   auto pushLeftCommits() -> bool;
   /**
+   * @brief Whether a `pass git pull` that exited 0 left the remote's
+   * changes out: files left unmerged (a conflict), or commits of the
+   * upstream (`@{u}`) that HEAD does not have (a merge that git would not
+   * start, local changes in the way).
+   *
+   * pass exits 0 whatever git did, and git's words for these are in the
+   * user's language; this asks git in a way no locale changes. A fetch
+   * that failed leaves `@{u}` as it was and is not seen.
+   * @param timeoutMs How long the lookups may take together; -1 for no
+   *        limit. Out of time, they count as nothing found.
+   * @return true when Git is on and one of those holds; false otherwise,
+   *         or when there is nothing to compare with (no upstream).
+   */
+  auto pullLeftChanges(int timeoutMs = -1) -> bool;
+  /**
    * @brief Whether a `pass init`, `mv` or `cp` that exited 0 left entries
    * as they were: pass carries on past an entry gpg could not re-encrypt.
    *
