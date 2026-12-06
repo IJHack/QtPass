@@ -77,6 +77,7 @@ var group__support =
       [ "joinPath", "class_util.html#ab27949f87883dff41623d3407f5e8379", null ],
       [ "linkifyUrls", "class_util.html#ada742504985a1e8b2c6adb5e14b24794", null ],
       [ "mkpathForStore", "class_util.html#aa1d5ab65c22c21fe556ba0251e035f23", null ],
+      [ "newEntryFolders", "class_util.html#a836b2ce5be7963499c1e97bed9031092", null ],
       [ "newLinesRegex", "class_util.html#aced819d4368806d046f0dc24a91843f7", null ],
       [ "normalizeFolderPath", "class_util.html#acfa7240a7682876cf78d5a44bbbb81de", null ],
       [ "openRegularFile", "class_util.html#acf5bf60f4f6eb548fb8b3c9bfa760612", null ],

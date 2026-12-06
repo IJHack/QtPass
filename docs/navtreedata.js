@@ -72,8 +72,8 @@ var NAVTREEINDEX =
 "class_q_progress_indicator.html#a1dcc51f6f5989d1c4ca9bfa215482ffa",
 "class_settings_constants.html#a616a0c24ab9897bbac939b7cee7196e4",
 "class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99",
-"group__process.html",
-"struct_app_settings.html#a93f7cb2526fc655789315eca6f5590a4"
+"group__keys.html",
+"struct_app_settings.html#a92b8e71fe0eb104d6f8f91a53db04f6d"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

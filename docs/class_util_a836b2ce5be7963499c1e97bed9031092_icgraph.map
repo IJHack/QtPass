@@ -1,5 +1,5 @@
-<map id="Util::directoriesUnder" name="Util::directoriesUnder">
-<area shape="rect" id="Node000001" title="Every real, visible directory under dir, walked by the same rules as regularFilesUnder(): links,..." alt="" coords="1539,44,1700,72"/>
+<map id="Util::newEntryFolders" name="Util::newEntryFolders">
+<area shape="rect" id="Node000001" title="The folders the new&#45;entry dialog offers: &quot;&quot; for the store, then every real, visible folder under stor..." alt="" coords="1539,44,1700,72"/>
 <area shape="rect" id="Node000002" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="1298,44,1491,72"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1521,58,1492,60,1492,55,1527,58"/>
 <area shape="rect" id="Node000003" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="1052,5,1250,33"/>

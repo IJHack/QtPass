@@ -606,18 +606,18 @@
 </g>
 </g>
 <!-- Node28&#45;&gt;Node7 -->
-<g id="edge229_Node000028_Node000007" class="edge">
+<g id="edge228_Node000028_Node000007" class="edge">
 <title>Node28&#45;&gt;Node7</title>
-<g id="a_edge229_Node000028_Node000007"><a xlink:title=" ">
+<g id="a_edge228_Node000028_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M330.07,-1848.05C386.74,-1847.94 467.33,-1851.62 535.5,-1869.38 552.62,-1873.83 554.29,-1882.27 571.5,-1886.38 691.58,-1915 1058.6,-1910.43 1211.81,-1907.11"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1211.47,-1910.62 1221.39,-1906.9 1211.32,-1903.62 1211.47,-1910.62"/>
 </a>
 </g>
 </g>
 <!-- Node28&#45;&gt;Node12 -->
-<g id="edge228_Node000028_Node000012" class="edge">
+<g id="edge227_Node000028_Node000012" class="edge">
 <title>Node28&#45;&gt;Node12</title>
-<g id="a_edge228_Node000028_Node000012"><a xlink:title=" ">
+<g id="a_edge227_Node000028_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M261.56,-1860.98C271.69,-1891.59 305.31,-1980.7 365.75,-2024.38 368.28,-2026.2 370.95,-2027.87 373.73,-2029.38"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="372.25,-2032.55 382.8,-2033.58 375.2,-2026.2 372.25,-2032.55"/>
 </a>
@@ -680,9 +680,9 @@
 <!-- Node143 -->
 <g id="Node000143" class="node">
 <title>Node143</title>
-<g id="a_Node000143"><a xlink:href="class_util.html#aea1468816a5747a7b3421d9966689202" target="_top" xlink:title="Every real, visible directory under dir, walked by the same rules as regularFilesUnder(): links,...">
-<polygon fill="white" stroke="#666666" points="510.75,-1976.75 390.5,-1976.75 390.5,-1956 510.75,-1956 510.75,-1976.75"/>
-<text xml:space="preserve" text-anchor="middle" x="450.62" y="-1963.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::directoriesUnder</text>
+<g id="a_Node000143"><a xlink:href="class_template_i_o.html#aa791f4502e6159a46db2265fffb6ce2c" target="_top" xlink:title="Get default template for a folder. Looks in folder, then parent folders up to root.">
+<polygon fill="white" stroke="#666666" points="534.75,-1976.75 366.5,-1976.75 366.5,-1956 534.75,-1956 534.75,-1976.75"/>
+<text xml:space="preserve" text-anchor="middle" x="450.62" y="-1963.25" font-family="Helvetica,sans-Serif" font-size="10.00">TemplateIO::getFolderTemplate</text>
 </a>
 </g>
 </g>
@@ -690,24 +690,24 @@
 <g id="edge226_Node000028_Node000143" class="edge">
 <title>Node28&#45;&gt;Node143</title>
 <g id="a_edge226_Node000028_Node000143"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M267.06,-1861.2C283.99,-1881.25 323.17,-1924.13 365.75,-1946.38 370.12,-1948.66 374.76,-1950.69 379.52,-1952.49"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="378.05,-1955.69 388.65,-1955.59 380.3,-1949.06 378.05,-1955.69"/>
+<path fill="none" stroke="#63b8ff" d="M267.06,-1861.2C283.99,-1881.25 323.17,-1924.13 365.75,-1946.38 369.6,-1948.38 373.65,-1950.2 377.8,-1951.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="376.29,-1955 386.88,-1955.02 378.61,-1948.4 376.29,-1955"/>
 </a>
 </g>
 </g>
 <!-- Node144 -->
 <g id="Node000144" class="node">
 <title>Node144</title>
-<g id="a_Node000144"><a xlink:href="class_template_i_o.html#aa791f4502e6159a46db2265fffb6ce2c" target="_top" xlink:title="Get default template for a folder. Looks in folder, then parent folders up to root.">
-<polygon fill="white" stroke="#666666" points="534.75,-1937.75 366.5,-1937.75 366.5,-1917 534.75,-1917 534.75,-1937.75"/>
-<text xml:space="preserve" text-anchor="middle" x="450.62" y="-1924.25" font-family="Helvetica,sans-Serif" font-size="10.00">TemplateIO::getFolderTemplate</text>
+<g id="a_Node000144"><a xlink:href="class_util.html#a836b2ce5be7963499c1e97bed9031092" target="_top" xlink:title="The folders the new&#45;entry dialog offers: &quot;&quot; for the store, then every real, visible folder under stor...">
+<polygon fill="white" stroke="#666666" points="510.75,-1937.75 390.5,-1937.75 390.5,-1917 510.75,-1917 510.75,-1937.75"/>
+<text xml:space="preserve" text-anchor="middle" x="450.62" y="-1924.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::newEntryFolders</text>
 </a>
 </g>
 </g>
 <!-- Node28&#45;&gt;Node144 -->
-<g id="edge227_Node000028_Node000144" class="edge">
+<g id="edge229_Node000028_Node000144" class="edge">
 <title>Node28&#45;&gt;Node144</title>
-<g id="a_edge227_Node000028_Node000144"><a xlink:title=" ">
+<g id="a_edge229_Node000028_Node000144"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M275.12,-1861.06C295.77,-1873.72 332.15,-1894.7 365.75,-1907.38 371.76,-1909.64 378.12,-1911.71 384.53,-1913.59"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="383.29,-1916.88 393.86,-1916.16 385.15,-1910.13 383.29,-1916.88"/>
 </a>

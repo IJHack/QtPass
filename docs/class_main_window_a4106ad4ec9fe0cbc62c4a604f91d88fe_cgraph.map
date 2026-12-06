@@ -60,18 +60,18 @@
 <area shape="poly" id="edge32_Node000026_Node000026" title=" " alt="" coords="1109,341,1102,332,1108,323,1126,317,1156,315,1188,317,1207,325,1202,327,1187,322,1156,320,1127,322,1111,327,1107,332,1115,340"/>
 <area shape="rect" id="Node000027" href="$class_executor.html#a3ee0297a7c8875bfc7d93197463fde5b" title="The umask setChildUmask() set." alt="" coords="1354,341,1516,369"/>
 <area shape="poly" id="edge31_Node000026_Node000027" title=" " alt="" coords="1233,353,1340,354,1336,357,1236,357"/>
-<area shape="poly" id="edge229_Node000028_Node000007" title=" " alt="" coords="444,480,576,474,648,466,718,451,742,440,767,429,841,416,939,407,1178,399,1424,398,1623,402,1619,405,1424,403,1178,404,940,413,842,421,768,434,744,445,720,456,649,471,577,480,447,484"/>
-<area shape="poly" id="edge228_Node000028_Node000012" title=" " alt="" coords="351,464,368,421,396,361,437,298,463,270,491,245,505,238,502,243,495,249,466,273,441,302,401,364,373,423,357,466"/>
+<area shape="poly" id="edge228_Node000028_Node000007" title=" " alt="" coords="444,480,576,474,648,466,718,451,742,440,767,429,841,416,939,407,1178,399,1424,398,1623,402,1619,405,1424,403,1178,404,940,413,842,421,768,434,744,445,720,456,649,471,577,480,447,484"/>
+<area shape="poly" id="edge227_Node000028_Node000012" title=" " alt="" coords="351,464,368,421,396,361,437,298,463,270,491,245,505,238,502,243,495,249,466,273,441,302,401,364,373,423,357,466"/>
 <area shape="rect" id="Node000029" href="$class_qt_pass.html#aa1918767cdefea447f1c90272fd95966" title="The clipboard handling for this application instance." alt="" coords="540,683,673,710"/>
 <area shape="poly" id="edge34_Node000028_Node000029" title=" " alt="" coords="356,491,378,527,408,573,447,621,494,662,527,679,522,682,492,667,443,625,403,576,373,529,357,496"/>
 <area shape="rect" id="Node000030" href="$class_password_dialog.html#aa09071e9cbd91dddfdaa865ec1b54687" title="Text was copied out of the password, a field or the body, marked as a secret: for ClipboardManager::t..." alt="" coords="518,1563,694,1590"/>
 <area shape="poly" id="edge35_Node000028_Node000030" title=" " alt="" coords="354,491,601,1547,595,1548,352,496"/>
 <area shape="rect" id="Node000141" href="$class_store_tree.html#af4af91d99f47811cd66ad9a61df2f95b" title="dirFor() applied to the view&#39;s current index." alt="" coords="528,259,684,286"/>
 <area shape="poly" id="edge224_Node000028_Node000141" title=" " alt="" coords="354,464,374,429,404,384,443,337,492,297,515,286,512,291,494,301,447,340,408,387,378,432,359,466"/>
-<area shape="rect" id="Node000143" href="$class_util.html#aea1468816a5747a7b3421d9966689202" title="Every real, visible directory under dir, walked by the same rules as regularFilesUnder(): links,..." alt="" coords="526,311,686,338"/>
-<area shape="poly" id="edge226_Node000028_Node000143" title=" " alt="" coords="359,464,413,407,450,376,492,349,513,341,510,345,494,354,453,380,416,411,364,466"/>
-<area shape="rect" id="Node000144" href="$class_template_i_o.html#aa791f4502e6159a46db2265fffb6ce2c" title="Get default template for a folder. Looks in folder, then parent folders up to root." alt="" coords="494,363,718,390"/>
-<area shape="poly" id="edge227_Node000028_Node000144" title=" " alt="" coords="370,463,425,432,492,401,520,393,516,397,494,406,427,436,374,466"/>
+<area shape="rect" id="Node000143" href="$class_template_i_o.html#aa791f4502e6159a46db2265fffb6ce2c" title="Get default template for a folder. Looks in folder, then parent folders up to root." alt="" coords="494,311,718,338"/>
+<area shape="poly" id="edge226_Node000028_Node000143" title=" " alt="" coords="359,464,413,407,450,376,492,349,511,342,507,346,494,354,453,380,416,411,364,466"/>
+<area shape="rect" id="Node000144" href="$class_util.html#a836b2ce5be7963499c1e97bed9031092" title="The folders the new&#45;entry dialog offers: &quot;&quot; for the store, then every real, visible folder under stor..." alt="" coords="526,363,686,390"/>
+<area shape="poly" id="edge229_Node000028_Node000144" title=" " alt="" coords="370,463,425,432,492,401,520,393,516,397,494,406,427,436,374,466"/>
 <area shape="rect" id="Node000145" href="$class_template_i_o.html#a4ffd1c832f5325ef4bd08951939d1fb5" title="Read templates from .templates file in password store." alt="" coords="506,415,706,442"/>
 <area shape="poly" id="edge230_Node000028_Node000145" title=" " alt="" coords="421,463,519,444,515,448,424,467"/>
 <area shape="rect" id="Node000146" href="$class_main_window.html#a6f69e343da300160c4ab4b2ad6618490" title="Refuse, with a message, a tree&#45;picked folder that is or lies behind a symlink or junction: what it po..." alt="" coords="1337,568,1532,612"/>
