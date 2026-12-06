@@ -3278,7 +3278,7 @@ Kontynuować?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen („%1”) nie zwrócił hasła. Sprawdź ustawienia dotyczące programu pwgen lub wyłącz opcję „Użyj pwgen”.</translation>
+        <translation>pwgen („%1”) nie wygenerował hasła. Sprawdź ustawienia programu pwgen lub wyłącz opcję „Użyj pwgen”.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4261,14 +4261,14 @@ Najpierw zatwierdź, usuń lub zignoruj je za pomocą Git, a&#xa0;następnie spr
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Usunięte, niezatwierdzone</translation>
+        <translation>Usunięto, nie zatwierdzono</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tego nie ma już w magazynie, ale Git nie zapisał usunięcia, więc nie jest ono wypychane, a ściąganie lub kopia członka zespołu nadal to zawiera:
+        <translation>Ten element zniknął z&#xa0;magazynu, ale Git nie zarejestrował usunięcia, więc nie został on przesłany, a&#xa0;pull lub kopia członka zespołu nadal go zawiera:
 
 %1</translation>
     </message>
