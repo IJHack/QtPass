@@ -3343,7 +3343,7 @@ Fortsätta?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) gav inget lösenord. Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) gav inget lösenord. Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4320,14 +4320,14 @@ Checka in, ta bort eller ignorera dem med Git först, och försök sedan igen.</
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Borttaget, inte incheckat</translation>
+        <translation>Borttagen, inte sparad</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Detta finns inte längre i lagringsområdet, men Git har inte registrerat borttagningen; den har därför inte skickats vidare (push), och en hämtning (pull) eller en kollegas kopia har det fortfarande kvar:
+        <translation>Denna är borta från lagret, men Git registrerade inte borttagningen – därför har den inte skickats vidare (pushats), och den finns fortfarande kvar vid en hämtning (pull) eller i en kollegas kopia:
 
 %1</translation>
     </message>
