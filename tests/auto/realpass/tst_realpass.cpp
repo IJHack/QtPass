@@ -12,9 +12,11 @@
 
 #include <QDir>
 #include <QFile>
+#include <QProcess>
 #include <QScopeGuard>
 #include <QScopedPointer>
 #include <QSignalSpy>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QtTest>
 #ifdef Q_OS_UNIX
@@ -39,6 +41,7 @@ private Q_SLOTS:
   void anInsertGitDidNotRecordIsReported();
   void aFolderNamedOutsideUtf8IsRefused();
   void aRejectedPushIsAFailure();
+  void aPushThatLeftCommitsIsAFailure();
 
 private:
   QTemporaryDir m_dir;
@@ -700,4 +703,95 @@ void tst_realpass::aRejectedPushIsAFailure() {
 }
 
 QTEST_MAIN(tst_realpass)
+/**
+ * @brief Scan ANT-2026-4PDU903C, the rest for the pass backend on 1.8: a
+ *        push that failed before any ref line (the remote unreachable, a
+ *        login refused) has no "[rejected]" to see, and pass exits 0. When
+ *        HEAD is still ahead of where the branch pushes to, it is a failure.
+ */
+void tst_realpass::aPushThatLeftCommitsIsAFailure() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  const QString gitExe = QStandardPaths::findExecutable(QStringLiteral("git"));
+  if (gitExe.isEmpty()) {
+    QSKIP("git not installed");
+  }
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  const auto git = [&gitExe](const QString &dir, const QStringList &args) {
+    QProcess p;
+    p.setWorkingDirectory(dir);
+    p.start(gitExe, args);
+    return p.waitForFinished() && p.exitStatus() == QProcess::NormalExit &&
+           p.exitCode() == 0;
+  };
+  const QString store = root.filePath(QStringLiteral("store"));
+  const QString remote = root.filePath(QStringLiteral("remote.git"));
+  QVERIFY(QDir().mkpath(store));
+  QVERIFY(git(store, {"init", "-q"}));
+  QVERIFY(git(store, {"config", "user.name", "t"}));
+  QVERIFY(git(store, {"config", "user.email", "t@example.org"}));
+  QVERIFY(git(store, {"config", "commit.gpgsign", "false"}));
+  QVERIFY(git(root.path(), {"init", "-q", "--bare", remote}));
+  const auto commit = [&](const QString &name) {
+    QFile entry(store + QLatin1Char('/') + name);
+    return entry.open(QIODevice::WriteOnly) && entry.write("cipher") > 0 &&
+           (entry.close(), true) && git(store, {"add", "-A"}) &&
+           git(store, {"commit", "-q", "-m", name});
+  };
+  QVERIFY(commit(QStringLiteral("a.gpg")));
+  QVERIFY(git(store, {"remote", "add", "origin", remote}));
+  QVERIFY(git(store, {"push", "-q", "-u", "origin", "HEAD"}));
+  // A save after that, which the push did not bring over.
+  QVERIFY(commit(QStringLiteral("b.gpg")));
+
+  // pass runs git in the store for `pass git`, and exits 0 whatever it did.
+  const QString script = root.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\ncd \"$PASSWORD_STORE_DIR\" || exit 1\n"
+            "if [ \"$1\" = git ]; then shift; git \"$@\"; fi\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store + QLatin1Char('/');
+  s.usePass = true;
+  s.useGit = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy done(&pass, &Pass::finishedGitPush);
+  QSignalSpy failed(&pass, &Pass::processErrorExit);
+  const auto deliver = [&pass](const QString &err) {
+    return QMetaObject::invokeMethod(
+        &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PUSH),
+        Q_ARG(int, 0), Q_ARG(QString, QString()), Q_ARG(QString, err));
+  };
+  // git's words in the user's language, as pass handed them on with exit 0.
+  const QString unreachable = QStringLiteral(
+      "schwerwiegend: Konnte nicht vom Remote-Repository lesen.\n");
+  QVERIFY(deliver(unreachable));
+  QCOMPARE(done.count(), 0);
+  QCOMPARE(failed.count(), 1);
+  QCOMPARE(failed.first().at(1).toString(), unreachable);
+
+  // Once the commit is there, the same exit 0 is a push that went through.
+  QVERIFY(git(store, {"push", "-q"}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 1);
+
+  // Without a place to push to, nothing to compare with: as before.
+  QVERIFY(git(store, {"branch", "-q", "--unset-upstream"}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 2);
+  QCOMPARE(failed.count(), 1);
+#endif
+}
+
 #include "tst_realpass.moc"
