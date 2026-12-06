@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">97.9&nbsp;%</td>
+            <td class="headerCovTableEntryHi">97.8&nbsp;%</td>
             <td class="headerCovTableEntry">852</td>
-            <td class="headerCovTableEntry">834</td>
+            <td class="headerCovTableEntry">833</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 02:05:04</td>
+            <td class="headerValue">2026-12-06 03:39:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -60,9 +60,9 @@
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">78.7&nbsp;%</td>
+            <td class="headerCovTableEntryMed">78.6&nbsp;%</td>
             <td class="headerCovTableEntry">1115</td>
-            <td class="headerCovTableEntry">877</td>
+            <td class="headerCovTableEntry">876</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -366,11 +366,11 @@
 <span id="L268"><span class="lineNum">     268</span>                 :             :   }</span>
 <span id="L269"><span class="lineNum">     269</span>                 :<span class="tlaGNC">         360 :   const QFileInfoList children = QDir(dir).entryInfoList(</span></span>
 <span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaGNC">         180 :       QDir::Dirs | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot);</span></span>
-<span id="L271"><span class="lineNum">     271</span>         [<span class="tlaGBC" title="Branch 0 was taken 47 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 180 times"> + </span>]:<span class="tlaGNC">         227 :   for (const QFileInfo &amp;child : children) {</span></span>
-<span id="L272"><span class="lineNum">     272</span>   [<span class="tlaGBC" title="Branch 0 was taken 47 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 47 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 47 times"> + </span> :<span class="tlaGNC">          47 :     if (child.isSymLink() || child.isJunction() ||</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 47 times"> + </span>]
-<span id="L273"><span class="lineNum">     273</span>      [<span class="tlaGBC" title="Branch 0 was taken 47 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 41 times"> + </span>]:<span class="tlaGNC">          94 :         child.fileName() == QLatin1String(&quot;.git&quot;)) {</span></span>
-<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaGNC">           6 :       continue;</span></span>
+<span id="L271"><span class="lineNum">     271</span>         [<span class="tlaGBC" title="Branch 0 was taken 41 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 180 times"> + </span>]:<span class="tlaGNC">         221 :   for (const QFileInfo &amp;child : children) {</span></span>
+<span id="L272"><span class="lineNum">     272</span>   [<span class="tlaGBC" title="Branch 0 was taken 41 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 41 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 41 times"> + </span> :<span class="tlaGNC">          41 :     if (child.isSymLink() || child.isJunction() ||</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 41 times"> + </span>]
+<span id="L273"><span class="lineNum">     273</span>      [<span class="tlaGBC" title="Branch 0 was taken 41 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 41 times"> + </span>]:<span class="tlaGNC">          82 :         child.fileName() == QLatin1String(&quot;.git&quot;)) {</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaUNC">           0 :       continue;</span></span>
 <span id="L275"><span class="lineNum">     275</span>                 :             :     }</span>
 <span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">          82 :     folders &lt;&lt; passFoldersUnder(child.absoluteFilePath(), unreadable);</span></span>
 <span id="L277"><span class="lineNum">     277</span>                 :             :   }</span>

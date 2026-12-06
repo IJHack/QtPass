@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 02:05:04</td>
+            <td class="headerValue">2026-12-06 03:39:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -118,10 +118,10 @@
 <span id="L36"><span class="lineNum">      36</span>                 :             :  * @param process The process.</span>
 <span id="L37"><span class="lineNum">      37</span>                 :             :  * @return The stdout bytes not read yet.</span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :  */</span>
-<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">       21224 : auto stdoutBytes(QProcess &amp;process) -&gt; qint64 {</span></span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">       21224 :   const QProcess::ProcessChannel selected = process.readChannel();</span></span>
-<span id="L41"><span class="lineNum">      41</span>         [<span class="tlaGBC" title="Branch 0 was taken 20183 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1041 times"> + </span>]:<span class="tlaGNC">       21224 :   if (selected == QProcess::StandardOutput) {</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">       20183 :     return process.bytesAvailable();</span></span>
+<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">       21194 : auto stdoutBytes(QProcess &amp;process) -&gt; qint64 {</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">       21194 :   const QProcess::ProcessChannel selected = process.readChannel();</span></span>
+<span id="L41"><span class="lineNum">      41</span>         [<span class="tlaGBC" title="Branch 0 was taken 20153 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1041 times"> + </span>]:<span class="tlaGNC">       21194 :   if (selected == QProcess::StandardOutput) {</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">       20153 :     return process.bytesAvailable();</span></span>
 <span id="L43"><span class="lineNum">      43</span>                 :             :   }</span>
 <span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">        1041 :   process.setReadChannel(QProcess::StandardOutput);</span></span>
 <span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">        1041 :   const qint64 bytes = process.bytesAvailable();</span></span>
@@ -130,21 +130,21 @@
 <span id="L48"><span class="lineNum">      48</span>                 :             : }</span>
 <span id="L49"><span class="lineNum">      49</span>                 :             : } // namespace</span>
 <span id="L50"><span class="lineNum">      50</span>                 :             : </span>
-<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">         584 : Executor::Executor(QObject *parent) : QObject(parent) {</span></span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         584 :   connect(&amp;m_process, &amp;QProcess::finished, this, &amp;Executor::onProcessFinished);</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         584 :   connect(&amp;m_process, &amp;QProcess::started, this, &amp;Executor::starting);</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">         599 : Executor::Executor(QObject *parent) : QObject(parent) {</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         599 :   connect(&amp;m_process, &amp;QProcess::finished, this, &amp;Executor::onProcessFinished);</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         599 :   connect(&amp;m_process, &amp;QProcess::started, this, &amp;Executor::starting);</span></span>
 <span id="L54"><span class="lineNum">      54</span>                 :             :   // Read as it arrives, so what QProcess buffers stays small: stderr into</span>
 <span id="L55"><span class="lineNum">      55</span>                 :             :   // the cap, stdout nobody asked for into nothing.</span>
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         584 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardError, this,</span></span>
-<span id="L57"><span class="lineNum">      57</span>         [<span class="tlaGBC" title="Branch 0 was taken 584 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1370 times"> + </span>]:<span class="tlaGNC">        3324 :           [this]() { m_stderr.append(m_process.readAllStandardError()); });</span></span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         584 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardOutput, this, [this]() {</span></span>
-<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5316 times"> + </span>]:<span class="tlaGNC">        5320 :     if (m_discardStdout) {</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         599 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardError, this,</span></span>
+<span id="L57"><span class="lineNum">      57</span>         [<span class="tlaGBC" title="Branch 0 was taken 599 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1381 times"> + </span>]:<span class="tlaGNC">        3361 :           [this]() { m_stderr.append(m_process.readAllStandardError()); });</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         599 :   connect(&amp;m_process, &amp;QProcess::readyReadStandardOutput, this, [this]() {</span></span>
+<span id="L59"><span class="lineNum">      59</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5321 times"> + </span>]:<span class="tlaGNC">        5325 :     if (m_discardStdout) {</span></span>
 <span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">           8 :       m_process.readAllStandardOutput();</span></span>
-<span id="L61"><span class="lineNum">      61</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5314 times"> + </span>]:<span class="tlaGNC">        5316 :     } else if (stdoutBytes(m_process) &gt; kMaxStdoutBytes) {</span></span>
+<span id="L61"><span class="lineNum">      61</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5319 times"> + </span>]:<span class="tlaGNC">        5321 :     } else if (stdoutBytes(m_process) &gt; kMaxStdoutBytes) {</span></span>
 <span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">           2 :       dropOverlongStdout();</span></span>
 <span id="L63"><span class="lineNum">      63</span>                 :             :     }</span>
-<span id="L64"><span class="lineNum">      64</span>                 :<span class="tlaGNC">        5320 :   });</span></span>
-<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         584 : }</span></span>
+<span id="L64"><span class="lineNum">      64</span>                 :<span class="tlaGNC">        5325 :   });</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         599 : }</span></span>
 <span id="L66"><span class="lineNum">      66</span>                 :             : </span>
 <span id="L67"><span class="lineNum">      67</span>                 :             : namespace {</span>
 <span id="L68"><span class="lineNum">      68</span>                 :             : </span>
@@ -188,10 +188,10 @@
 <span id="L106"><span class="lineNum">     106</span>                 :             :   }</span>
 <span id="L107"><span class="lineNum">     107</span>                 :             : }</span>
 <span id="L108"><span class="lineNum">     108</span>                 :             : </span>
-<span id="L109"><span class="lineNum">     109</span>                 :<span class="tlaGNC">        5351 : void Executor::CappedOutput::append(const QByteArray &amp;chunk) {</span></span>
+<span id="L109"><span class="lineNum">     109</span>                 :<span class="tlaGNC">        5616 : void Executor::CappedOutput::append(const QByteArray &amp;chunk) {</span></span>
 <span id="L110"><span class="lineNum">     110</span>                 :             :   // Status records, whole lines at a time, before the text is cut.</span>
 <span id="L111"><span class="lineNum">     111</span>                 :             :   qsizetype start = 0;</span>
-<span id="L112"><span class="lineNum">     112</span>         [<span class="tlaGBC" title="Branch 0 was taken 268734 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5351 times"> + </span>]:<span class="tlaGNC">      274085 :   for (qsizetype end = chunk.indexOf('\n'); end &gt;= 0;</span></span>
+<span id="L112"><span class="lineNum">     112</span>         [<span class="tlaGBC" title="Branch 0 was taken 268734 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5616 times"> + </span>]:<span class="tlaGNC">      274350 :   for (qsizetype end = chunk.indexOf('\n'); end &gt;= 0;</span></span>
 <span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">      268734 :        start = end + 1, end = chunk.indexOf('\n', start)) {</span></span>
 <span id="L114"><span class="lineNum">     114</span>         [<span class="tlaGBC" title="Branch 0 was taken 268733 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">      268734 :     if (!m_lineTooLong &amp;&amp;</span></span>
 <span id="L115"><span class="lineNum">     115</span>         [<span class="tlaGBC" title="Branch 0 was taken 268732 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">      268733 :         m_line.size() + (end - start) &lt;= kMaxStatusLineBytes) {</span></span>
@@ -201,29 +201,29 @@
 <span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">      268734 :     m_line.clear();</span></span>
 <span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">      268734 :     m_lineTooLong = false;</span></span>
 <span id="L121"><span class="lineNum">     121</span>                 :             :   }</span>
-<span id="L122"><span class="lineNum">     122</span>         [<span class="tlaGBC" title="Branch 0 was taken 5272 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 79 times"> + </span>]:<span class="tlaGNC">        5351 :   if (!m_lineTooLong) {</span></span>
-<span id="L123"><span class="lineNum">     123</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5270 times"> + </span>]:<span class="tlaGNC">        5272 :     if (m_line.size() + (chunk.size() - start) &gt; kMaxStatusLineBytes) {</span></span>
+<span id="L122"><span class="lineNum">     122</span>         [<span class="tlaGBC" title="Branch 0 was taken 5537 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 79 times"> + </span>]:<span class="tlaGNC">        5616 :   if (!m_lineTooLong) {</span></span>
+<span id="L123"><span class="lineNum">     123</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5535 times"> + </span>]:<span class="tlaGNC">        5537 :     if (m_line.size() + (chunk.size() - start) &gt; kMaxStatusLineBytes) {</span></span>
 <span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">           2 :       m_line.clear();</span></span>
 <span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">           2 :       m_lineTooLong = true;</span></span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :     } else {</span>
-<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">        9112 :       m_line.append(chunk.constData() + start, chunk.size() - start);</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">        9642 :       m_line.append(chunk.constData() + start, chunk.size() - start);</span></span>
 <span id="L128"><span class="lineNum">     128</span>                 :             :     }</span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :   }</span>
 <span id="L130"><span class="lineNum">     130</span>                 :             : </span>
 <span id="L131"><span class="lineNum">     131</span>                 :             :   constexpr qsizetype half = kMaxStderrBytes / 2;</span>
 <span id="L132"><span class="lineNum">     132</span>                 :             :   qsizetype from = 0;</span>
-<span id="L133"><span class="lineNum">     133</span>         [<span class="tlaGBC" title="Branch 0 was taken 2456 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2895 times"> + </span>]:<span class="tlaGNC">        5351 :   if (m_head.size() &lt; half) {</span></span>
-<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">        2456 :     from = qMin(half - m_head.size(), chunk.size());</span></span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">        3490 :     m_head.append(chunk.constData(), from);</span></span>
+<span id="L133"><span class="lineNum">     133</span>         [<span class="tlaGBC" title="Branch 0 was taken 2532 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3084 times"> + </span>]:<span class="tlaGNC">        5616 :   if (m_head.size() &lt; half) {</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :<span class="tlaGNC">        2532 :     from = qMin(half - m_head.size(), chunk.size());</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">        3642 :     m_head.append(chunk.constData(), from);</span></span>
 <span id="L136"><span class="lineNum">     136</span>                 :             :   }</span>
-<span id="L137"><span class="lineNum">     137</span>         [<span class="tlaGBC" title="Branch 0 was taken 2896 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2455 times"> + </span>]:<span class="tlaGNC">        5351 :   if (from == chunk.size()) {</span></span>
+<span id="L137"><span class="lineNum">     137</span>         [<span class="tlaGBC" title="Branch 0 was taken 3085 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2531 times"> + </span>]:<span class="tlaGNC">        5616 :   if (from == chunk.size()) {</span></span>
 <span id="L138"><span class="lineNum">     138</span>                 :             :     return;</span>
 <span id="L139"><span class="lineNum">     139</span>                 :             :   }</span>
-<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">        5792 :   m_tail.append(chunk.constData() + from, chunk.size() - from);</span></span>
-<span id="L141"><span class="lineNum">     141</span>         [<span class="tlaGBC" title="Branch 0 was taken 2463 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 433 times"> + </span>]:<span class="tlaGNC">        2896 :   if (m_tail.size() &gt; half) {</span></span>
-<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaGNC">        2463 :     const qsizetype excess = m_tail.size() - half;</span></span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">        2463 :     m_dropped += excess;</span></span>
-<span id="L144"><span class="lineNum">     144</span>                 :<span class="tlaGNC">        2463 :     m_tail.remove(0, excess);</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">        6170 :   m_tail.append(chunk.constData() + from, chunk.size() - from);</span></span>
+<span id="L141"><span class="lineNum">     141</span>         [<span class="tlaGBC" title="Branch 0 was taken 2584 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 501 times"> + </span>]:<span class="tlaGNC">        3085 :   if (m_tail.size() &gt; half) {</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaGNC">        2584 :     const qsizetype excess = m_tail.size() - half;</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">        2584 :     m_dropped += excess;</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :<span class="tlaGNC">        2584 :     m_tail.remove(0, excess);</span></span>
 <span id="L145"><span class="lineNum">     145</span>                 :             :   }</span>
 <span id="L146"><span class="lineNum">     146</span>                 :             : }</span>
 <span id="L147"><span class="lineNum">     147</span>                 :             : </span>
@@ -278,18 +278,18 @@
 <span id="L196"><span class="lineNum">     196</span>                 :             : constexpr int killWaitMs = 5000;</span>
 <span id="L197"><span class="lineNum">     197</span>                 :             : } // namespace</span>
 <span id="L198"><span class="lineNum">     198</span>                 :             : </span>
-<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">         585 : Executor::~Executor() {</span></span>
-<span id="L200"><span class="lineNum">     200</span>                 :<span class="tlaGNC">         584 :   m_process.blockSignals(true);</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">         600 : Executor::~Executor() {</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :<span class="tlaGNC">         599 :   m_process.blockSignals(true);</span></span>
 <span id="L201"><span class="lineNum">     201</span>                 :             :   // What ~QProcess does for a command still running, without its warning</span>
 <span id="L202"><span class="lineNum">     202</span>                 :             :   // that nobody ended the process: ending it here is meant. The wait is</span>
 <span id="L203"><span class="lineNum">     203</span>                 :             :   // short: a process that outlives its kill is left to ~QProcess, which</span>
 <span id="L204"><span class="lineNum">     204</span>                 :             :   // waits its own 30 seconds and then does warn. So the result of the wait</span>
 <span id="L205"><span class="lineNum">     205</span>                 :             :   // changes nothing here.</span>
-<span id="L206"><span class="lineNum">     206</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 577 times"> + </span>]:<span class="tlaGNC">         584 :   if (m_process.state() != QProcess::NotRunning) {</span></span>
+<span id="L206"><span class="lineNum">     206</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 592 times"> + </span>]:<span class="tlaGNC">         599 :   if (m_process.state() != QProcess::NotRunning) {</span></span>
 <span id="L207"><span class="lineNum">     207</span>                 :<span class="tlaGNC">           7 :     m_process.kill();</span></span>
 <span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">           7 :     static_cast&lt;void&gt;(m_process.waitForFinished(killWaitMs));</span></span>
 <span id="L209"><span class="lineNum">     209</span>                 :             :   }</span>
-<span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaGNC">        1169 : }</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaGNC">        1199 : }</span></span>
 <span id="L211"><span class="lineNum">     211</span>                 :             : </span>
 <span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaGNC">        3620 : void Executor::detachFromTerminal(QProcess &amp;process) {</span></span>
 <span id="L213"><span class="lineNum">     213</span>                 :             : #if defined(Q_OS_UNIX) &amp;&amp; QT_VERSION &gt;= QT_VERSION_CHECK(6, 7, 0)</span>
@@ -756,14 +756,14 @@
 <span id="L668"><span class="lineNum">     668</span>                 :<span class="tlaGNC">        3112 :   CappedOutput err;</span></span>
 <span id="L669"><span class="lineNum">     669</span>                 :             :   const QMetaObject::Connection errReader = QObject::connect(</span>
 <span id="L670"><span class="lineNum">     670</span>                 :             :       &amp;process, &amp;QProcess::readyReadStandardError,</span>
-<span id="L671"><span class="lineNum">     671</span>         [<span class="tlaGBC" title="Branch 0 was taken 3112 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2014 times"> + </span>]:<span class="tlaGNC">        7140 :       [&amp;process, &amp;err]() { err.append(process.readAllStandardError()); });</span></span>
+<span id="L671"><span class="lineNum">     671</span>         [<span class="tlaGBC" title="Branch 0 was taken 3112 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2268 times"> + </span>]:<span class="tlaGNC">        7648 :       [&amp;process, &amp;err]() { err.append(process.readAllStandardError()); });</span></span>
 <span id="L672"><span class="lineNum">     672</span>                 :<span class="tlaGNC">        3112 :   bool outTooLong = false;</span></span>
 <span id="L673"><span class="lineNum">     673</span>                 :             :   const QMetaObject::Connection outDropper = QObject::connect(</span>
 <span id="L674"><span class="lineNum">     674</span>                 :             :       &amp;process, &amp;QProcess::readyReadStandardOutput,</span>
 <span id="L675"><span class="lineNum">     675</span>                 :<span class="tlaGNC">        3112 :       [&amp;process, &amp;outTooLong, wanted = process_out != nullptr]() {</span></span>
-<span id="L676"><span class="lineNum">     676</span>   [<span class="tlaGBC" title="Branch 0 was taken 12454 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 247 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 12449 times"> + </span>]:<span class="tlaGNC">       12701 :         if (!wanted || outTooLong) {</span></span>
+<span id="L676"><span class="lineNum">     676</span>   [<span class="tlaGBC" title="Branch 0 was taken 12419 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 247 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 12414 times"> + </span>]:<span class="tlaGNC">       12666 :         if (!wanted || outTooLong) {</span></span>
 <span id="L677"><span class="lineNum">     677</span>                 :<span class="tlaGNC">         504 :           process.readAllStandardOutput();</span></span>
-<span id="L678"><span class="lineNum">     678</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 12444 times"> + </span>]:<span class="tlaGNC">       12449 :         } else if (stdoutBytes(process) &gt; kMaxStdoutBytes) {</span></span>
+<span id="L678"><span class="lineNum">     678</span>         [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 12409 times"> + </span>]:<span class="tlaGNC">       12414 :         } else if (stdoutBytes(process) &gt; kMaxStdoutBytes) {</span></span>
 <span id="L679"><span class="lineNum">     679</span>                 :<span class="tlaGNC">           5 :           outTooLong = true;</span></span>
 <span id="L680"><span class="lineNum">     680</span>                 :<span class="tlaGNC">           5 :           process.readAllStandardOutput();</span></span>
 <span id="L681"><span class="lineNum">     681</span>                 :             :       // Not stopBlocking(): it waits, and this runs inside a wait.</span>
@@ -856,9 +856,9 @@
 <span id="L767"><span class="lineNum">     767</span>                 :<span class="tlaGNC">         246 :   return runBlocking(process, app, args, QString(), process_out, process_err);</span></span>
 <span id="L768"><span class="lineNum">     768</span>                 :<span class="tlaGNC">         123 : }</span></span>
 <span id="L769"><span class="lineNum">     769</span>                 :             : </span>
-<span id="L770"><span class="lineNum">     770</span>                 :<span class="tlaGNC">        1015 : void Executor::setEnvironment(const QProcessEnvironment &amp;env) {</span></span>
-<span id="L771"><span class="lineNum">     771</span>                 :<span class="tlaGNC">        1015 :   m_process.setProcessEnvironment(env);</span></span>
-<span id="L772"><span class="lineNum">     772</span>                 :<span class="tlaGNC">        1015 : }</span></span>
+<span id="L770"><span class="lineNum">     770</span>                 :<span class="tlaGNC">        1030 : void Executor::setEnvironment(const QProcessEnvironment &amp;env) {</span></span>
+<span id="L771"><span class="lineNum">     771</span>                 :<span class="tlaGNC">        1030 :   m_process.setProcessEnvironment(env);</span></span>
+<span id="L772"><span class="lineNum">     772</span>                 :<span class="tlaGNC">        1030 : }</span></span>
 <span id="L773"><span class="lineNum">     773</span>                 :             : </span>
 <span id="L774"><span class="lineNum">     774</span>                 :<span class="tlaGNC">         247 : auto Executor::environment() const -&gt; QProcessEnvironment {</span></span>
 <span id="L775"><span class="lineNum">     775</span>                 :<span class="tlaGNC">         247 :   return m_process.processEnvironment();</span></span>

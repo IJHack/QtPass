@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 02:05:04</td>
+            <td class="headerValue">2026-12-06 03:39:24</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -60,9 +60,9 @@
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">83.6&nbsp;%</td>
+            <td class="headerCovTableEntryMed">83.7&nbsp;%</td>
             <td class="headerCovTableEntry">1282</td>
-            <td class="headerCovTableEntry">1072</td>
+            <td class="headerCovTableEntry">1073</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -133,20 +133,20 @@
 <span id="L51"><span class="lineNum">      51</span>                 :             : using Enums::PASS_SHOW;</span>
 <span id="L52"><span class="lineNum">      52</span>                 :             : using Enums::PROCESS_COUNT;</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             : </span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         295 : ImitatePass::ImitatePass() : m_grep(this) {</span></span>
-<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         295 :   connect(&amp;m_grep, &amp;NativeGrep::finished, this, &amp;ImitatePass::finishedGrep);</span></span>
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         295 : }</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         310 : ImitatePass::ImitatePass() : m_grep(this) {</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         310 :   connect(&amp;m_grep, &amp;NativeGrep::finished, this, &amp;ImitatePass::finishedGrep);</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         310 : }</span></span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : </span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         302 : ImitatePass::~ImitatePass() {</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">         317 : ImitatePass::~ImitatePass() {</span></span>
 <span id="L59"><span class="lineNum">      59</span>                 :             :   // Grep workers wind down meanwhile; m_grep's destructor waits for them.</span>
-<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">         295 :   m_grep.cancel();</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">         310 :   m_grep.cancel();</span></span>
 <span id="L61"><span class="lineNum">      61</span>                 :             :   // The re-encryption worker calls members, so join it with no timeout; it</span>
 <span id="L62"><span class="lineNum">      62</span>                 :             :   // ends its own blocked process on the flag (see execBlocking()).</span>
-<span id="L63"><span class="lineNum">      63</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 289 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         295 :   if (m_reencryptThread &amp;&amp; m_reencryptThread-&gt;isRunning()) {</span></span>
+<span id="L63"><span class="lineNum">      63</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 304 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">         310 :   if (m_reencryptThread &amp;&amp; m_reencryptThread-&gt;isRunning()) {</span></span>
 <span id="L64"><span class="lineNum">      64</span>                 :             :     m_reencryptCancel.store(true);</span>
-<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">           6 :     m_reencryptThread-&gt;wait();</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">           5 :     m_reencryptThread-&gt;wait();</span></span>
 <span id="L66"><span class="lineNum">      66</span>                 :             :   }</span>
-<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">         892 : }</span></span>
+<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">         937 : }</span></span>
 <span id="L68"><span class="lineNum">      68</span>                 :             : </span>
 <span id="L69"><span class="lineNum">      69</span>                 :             : // The helpers are shared by the owning thread and the worker; thread affinity</span>
 <span id="L70"><span class="lineNum">      70</span>                 :             : // tells them apart. Only the worker touches its QProcess, so a cancel can</span>
