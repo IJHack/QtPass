@@ -59,6 +59,7 @@ private slots:
   void storeIdForKeepsTakesOverOrMakesAnId();
   void malformedStorePinsFailClosed();
   void storeIdsSurviveAnOlderQtPassRewritingTheRecord();
+  void aStoreIdOfAnotherStoreIsRefusedUntilAdopted();
 };
 
 /**
@@ -965,7 +966,9 @@ void tst_gpgidgeneration::storeIdForKeepsTakesOverOrMakesAnId() {
   QTemporaryDir fresh;
   QTemporaryDir other;
   QVERIFY(joined.isValid() && fresh.isValid() && other.isValid());
-  const QString onDisk = QStringLiteral("0123456789abcdef0123456789abcdef");
+  // An ID no other test's store has: one the record knows another store
+  // by is not taken over (aStoreIdOfAnotherStoreIsRefusedUntilAdopted()).
+  const QString onDisk = QStringLiteral("1123456789abcdef0123456789abcdef");
   QCOMPARE(GpgIdGeneration::storeIdFor(joined.path(), onDisk),
            std::optional<QString>(onDisk));
   QCOMPARE(
@@ -1028,7 +1031,7 @@ void tst_gpgidgeneration::storeIdsSurviveAnOlderQtPassRewritingTheRecord() {
   QTemporaryDir dir;
   QVERIFY(dir.isValid());
   const QString file = QDir(dir.path()).filePath(QStringLiteral(".gpg-id"));
-  const QString ours = QStringLiteral("0123456789abcdef0123456789abcdef");
+  const QString ours = QStringLiteral("2123456789abcdef0123456789abcdef");
   const QByteArray own =
       GpgIdGeneration::withHeader(2, QStringLiteral("."), "ALICE\n", ours);
   QCOMPARE(GpgIdGeneration::accept(file, own, dir.path()),
@@ -1056,6 +1059,63 @@ void tst_gpgidgeneration::storeIdsSurviveAnOlderQtPassRewritingTheRecord() {
            GpgIdGeneration::Verdict::WrongStore);
   QCOMPARE(GpgIdGeneration::storeIdFor(dir.path(), std::nullopt),
            std::optional<QString>(ours));
+}
+
+/**
+ * @brief Scan finding ANT-2026-4AYR1AE5: a store this device has no ID for
+ *        does not take, at first sight, an ID it knows another store by.
+ *        Such a list is refused (it may be that store's, copied in) until
+ *        the user says this store is that one (adoptStoreId()), and a list
+ *        saved meanwhile gets an ID of its own.
+ */
+void tst_gpgidgeneration::aStoreIdOfAnotherStoreIsRefusedUntilAdopted() {
+  QTemporaryDir a;
+  QTemporaryDir b;
+  QTemporaryDir c;
+  QVERIFY(a.isValid() && b.isValid() && c.isValid());
+  const QString idA = QStringLiteral("abababababababababababababababab");
+  const QString fileA = QDir(a.path()).filePath(QStringLiteral(".gpg-id"));
+  const QString fileB = QDir(b.path()).filePath(QStringLiteral(".gpg-id"));
+  const QByteArray list =
+      GpgIdGeneration::withHeader(3, QStringLiteral("."), "ALICE\n", idA);
+  QVERIFY(!GpgIdGeneration::storeIdOfAnotherStore(a.path(), idA));
+  QCOMPARE(GpgIdGeneration::accept(fileA, list, a.path()),
+           GpgIdGeneration::Verdict::Accepted);
+  QVERIFY2(!GpgIdGeneration::storeIdOfAnotherStore(a.path(), idA),
+           "the store that has the ID is not asked about");
+
+  // The same list in a store this device has no ID for.
+  QString why;
+  QVERIFY(GpgIdGeneration::storeIdOfAnotherStore(b.path(), idA));
+  QCOMPARE(GpgIdGeneration::accept(fileB, list, b.path(), &why),
+           GpgIdGeneration::Verdict::WrongStore);
+  QVERIFY2(why.contains(idA), qPrintable(why));
+  QVERIFY2(GpgIdGeneration::storeIdOfAnotherStore(b.path(), idA),
+           "a refused list pins nothing");
+  // Generation 0 lists pin at first sight too.
+  const QByteArray headerless = QByteArray("# QtPass-GpgId-Generation: 0\n"
+                                           "# QtPass-GpgId-Folder: .\n"
+                                           "# QtPass-GpgId-Store: ") +
+                                idA.toLatin1() + "\nALICE\n";
+  if (GpgIdGeneration::parse(headerless)) {
+    QCOMPARE(GpgIdGeneration::accept(fileB, headerless, b.path()),
+             GpgIdGeneration::Verdict::WrongStore);
+  }
+
+  // The user says it is the same store: taken, and the list accepted.
+  QVERIFY(GpgIdGeneration::adoptStoreId(b.path(), idA));
+  QVERIFY(!GpgIdGeneration::storeIdOfAnotherStore(b.path(), idA));
+  QCOMPARE(GpgIdGeneration::accept(fileB, list, b.path()),
+           GpgIdGeneration::Verdict::Accepted);
+
+  // Saving in a third store over such a list gives it an ID of its own,
+  // and that store then keeps it.
+  const std::optional<QString> own = GpgIdGeneration::storeIdFor(c.path(), idA);
+  QVERIFY(own.has_value());
+  QVERIFY(*own != idA);
+  QVERIFY(!GpgIdGeneration::adoptStoreId(c.path(), idA));
+  QVERIFY(!GpgIdGeneration::adoptStoreId(b.path(), QStringLiteral("nope")));
+  QCOMPARE(GpgIdGeneration::storeIdFor(c.path(), std::nullopt), own);
 }
 
 QTEST_MAIN(tst_gpgidgeneration)

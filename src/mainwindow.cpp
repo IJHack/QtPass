@@ -53,6 +53,7 @@
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QPushButton>
+#include <QScopeGuard>
 #include <QScrollBar>
 #include <QShortcut>
 #include <QTextBlock>
@@ -424,6 +425,41 @@ void MainWindow::focusInput() {
   // Only once focus has landed: set in showEvent(), an early return above
   // would consume the one-shot and never retry.
   m_firstShowCompleted = true;
+  askAboutSharedStoreId();
+}
+
+void MainWindow::askAboutSharedStoreId() {
+  // One question at a time: a store switch queued while it is open would
+  // put a second one on top of it.
+  if (m_askingAboutStoreId) {
+    return;
+  }
+  m_askingAboutStoreId = true;
+  const auto done = qScopeGuard([this] { m_askingAboutStoreId = false; });
+  Pass *pass = QtPassSettings::getPass();
+  const std::optional<QString> id = pass->storeIdKnownForAnotherStore();
+  if (!id) {
+    return;
+  }
+  const QString text =
+      tr("The signed recipient lists of %1 carry the store ID of another "
+         "password store this device knows (%2).\n\nThat is so when this is "
+         "that store, moved or copied to this folder. It is also so when "
+         "someone copied that store's signed lists into this one.\n\nIs this "
+         "the same store, moved or copied by you? With No, those lists stay "
+         "refused until a holder of the signing key saves the recipients "
+         "again from Users.")
+          .arg(QtPassSettings::getPassStore(), *id);
+  // Plain text: the store path is in it, and a path that looks like markup
+  // must not restyle a question about which store this is.
+  QMessageBox box(QMessageBox::Question, tr("Same password store?"), QString(),
+                  QMessageBox::Yes | QMessageBox::No, this);
+  box.setTextFormat(Qt::PlainText);
+  box.setText(text);
+  box.setDefaultButton(QMessageBox::No);
+  if (box.exec() == QMessageBox::Yes) {
+    pass->adoptStoreId(*id);
+  }
 }
 
 auto MainWindow::event(QEvent *event) -> bool {
@@ -713,6 +749,12 @@ auto MainWindow::config() -> bool {
   Pass *activePass = QtPassSettings::getPass();
   activePass->updateEnv();
   m_tree->setPass(activePass);
+  // The store or its signing key may be another now. Not before the first
+  // show: focusInput() asks then.
+  if (m_firstShowCompleted) {
+    QMetaObject::invokeMethod(this, &MainWindow::askAboutSharedStoreId,
+                              Qt::QueuedConnection);
+  }
   clearPanelTimer.setInterval(MS_PER_SECOND * s.autoclearPanelSeconds);
   clearResultsTimer.setInterval(clearPanelTimer.interval());
   m_qtPass->clipboard().setAutoclearTimer();
@@ -1825,6 +1867,9 @@ void MainWindow::on_profileBox_currentTextChanged(const QString &name) {
   m_tree->setStore(QtPassSettings::getPassStore());
   deselect();
   ui->treeView->setCurrentIndex(QModelIndex());
+  // Queued: the selector's popup closes first.
+  QMetaObject::invokeMethod(this, &MainWindow::askAboutSharedStoreId,
+                            Qt::QueuedConnection);
 }
 
 void MainWindow::initTrayIcon() {

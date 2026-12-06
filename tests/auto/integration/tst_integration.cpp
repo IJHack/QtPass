@@ -25,7 +25,9 @@
 #include <QFileInfo>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QMessageBox>
 #include <QPlainTextEdit>
+#include <QPointer>
 #include <QProcess>
 #include <QPushButton>
 #include <QRegularExpression>
@@ -420,6 +422,7 @@ private Q_SLOTS:
   void imitatePass_multiRecipientReencryptChangesRecipients();
   void imitatePass_editNamesWhoWouldGainTheEntry();
   void imitatePass_editAsksForARenamedFolderWhateverItsIdsSay();
+  void mainWindow_asksBeforeTakingAnotherStoresId();
   void imitatePass_reencryptKeyListingWritesNoFile();
   void imitatePass_gitAttributesPinnedForStore();
   void gitAttributesPinnedForWorktreeAndNestedStores();
@@ -2242,12 +2245,189 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
     reopened.init(s);
     reopened.updateEnv();
   }
+  // A copy carries the store ID this device knows the first store by: its
+  // lists are refused until the user says it is the same store.
+  const std::optional<QString> shared = reopened.storeIdKnownForAnotherStore();
+  QVERIFY2(shared.has_value(), "the copy's store ID is the first store's");
+  QCOMPARE(reopened.recipientsForEditing(QString(), clone.path()).state,
+           Pass::RecipientsForEditing::State::Rejected);
+  QVERIFY(reopened.adoptStoreId(*shared));
+  QVERIFY(!reopened.storeIdKnownForAnotherStore().has_value());
+  QCOMPARE(reopened.recipientsForEditing(QString(), clone.path()).state,
+           Pass::RecipientsForEditing::State::Verified);
   QVERIFY2(
       reopened.readersAnEditWouldAdd(QStringLiteral("web/old")).names.isEmpty(),
       "an entry the store held when first opened is not asked about");
+  // Not for want of a list it accepts: an entry that came in later asks.
+  QVERIFY(QFile::copy(old, QDir(clone.path()).filePath("web/late.gpg")));
+  QVERIFY(
+      reopened.readersAnEditWouldAdd(QStringLiteral("web/late")).notSavedHere);
   QVERIFY2(
       reopened.readersANewEntryWouldGet(QStringLiteral("web/new")).isEmpty(),
       "a folder the store held when first opened is not asked about");
+}
+
+/**
+ * @brief Scan finding ANT-2026-4AYR1AE5: opening a store whose signed top
+ *        list carries the store ID of another store this device knows asks
+ *        whether it is the same store. No leaves its lists refused; Yes
+ *        takes the ID, and the store is not asked about again.
+ */
+void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
+  QTemporaryDir first;
+  QTemporaryDir copy;
+  QVERIFY(first.isValid() && copy.isValid());
+  const AppSettings savedSettings = QtPassSettings::load();
+  struct SettingsRestorer {
+    AppSettings s;
+    ~SettingsRestorer() {
+      QtPassSettings::save(s);
+      PassBackendFactory::invalidate();
+    }
+  } restorer{savedSettings};
+  QtPassSettings::setPassStore(first.path());
+  QtPassSettings::setUsePass(false);
+  {
+    AppSettings s = QtPassSettings::load();
+    s.gpgExecutable = m_gpgExe;
+    s.passSigningKey = m_keyFingerprint;
+    s.useGit = false;
+    QtPassSettings::save(s);
+  }
+  {
+    ImitatePass pass;
+    pass.init(QtPassSettings::load());
+    pass.updateEnv();
+    QSignalSpy critical(&pass, &Pass::critical);
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(first.path() + QLatin1Char('/'), {enabledUser(m_keyFingerprint)});
+    QVERIFY(waitForSignal(endSpy, 60000));
+    QVERIFY2(critical.isEmpty(),
+             qPrintable(critical.isEmpty() ? QString()
+                                           : critical.last().at(1).toString()));
+    QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
+    QVERIFY(QDir(first.path()).mkpath(QStringLiteral(".team")));
+    QSignalSpy teamEnd(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(first.path() + QStringLiteral("/.team/"),
+              {enabledUser(m_keyFingerprint)});
+    QVERIFY(waitForSignal(teamEnd, 60000));
+    QVERIFY2(critical.isEmpty(),
+             qPrintable(critical.isEmpty() ? QString()
+                                           : critical.last().at(1).toString()));
+  }
+  for (const QString &name :
+       {QStringLiteral(".gpg-id"), QStringLiteral(".gpg-id.sig")}) {
+    QVERIFY2(QFile::copy(QDir(first.path()).filePath(name),
+                         QDir(copy.path()).filePath(name)),
+             qPrintable(name));
+  }
+  // A store with lists in folders only (`pass init -p`) is asked about too,
+  // a dot-named folder included:
+  // its lists are refused just the same, and there is no top list to find
+  // the ID in.
+  {
+    QTemporaryDir foldersOnly;
+    QVERIFY(foldersOnly.isValid());
+    QVERIFY(QDir(foldersOnly.path()).mkpath(QStringLiteral(".team")));
+    for (const QString &name : {QStringLiteral(".team/.gpg-id"),
+                                QStringLiteral(".team/.gpg-id.sig")}) {
+      QVERIFY2(QFile::copy(QDir(first.path()).filePath(name),
+                           QDir(foldersOnly.path()).filePath(name)),
+               qPrintable(name));
+    }
+    QtPassSettings::setPassStore(foldersOnly.path());
+    ImitatePass pass;
+    pass.init(QtPassSettings::load());
+    pass.updateEnv();
+    QCOMPARE(
+        pass.recipientsForEditing(QStringLiteral(".team"), foldersOnly.path())
+            .state,
+        Pass::RecipientsForEditing::State::Rejected);
+    const std::optional<QString> id = pass.storeIdKnownForAnotherStore();
+    QVERIFY(id.has_value());
+    QVERIFY(pass.adoptStoreId(*id));
+    QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
+    QCOMPARE(
+        pass.recipientsForEditing(QStringLiteral(".team"), foldersOnly.path())
+            .state,
+        Pass::RecipientsForEditing::State::Verified);
+  }
+  // A list carrying the ID without a signature that verifies is nothing to
+  // ask about: only what the signing key vouches for is.
+  {
+    QTemporaryDir unsignedCopy;
+    QVERIFY(unsignedCopy.isValid());
+    QVERIFY(QFile::copy(QDir(first.path()).filePath(".gpg-id"),
+                        QDir(unsignedCopy.path()).filePath(".gpg-id")));
+    QtPassSettings::setPassStore(unsignedCopy.path());
+    ImitatePass pass;
+    pass.init(QtPassSettings::load());
+    pass.updateEnv();
+    QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
+  }
+  QtPassSettings::setPassStore(copy.path());
+  PassBackendFactory::invalidate();
+
+  // Answers the question once it is up, and counts how often it came.
+  // The timers die with pokers, also when an assertion returns early, and
+  // before what they write to.
+  int asked = 0;
+  bool plain = true;
+  QObject pokers;
+  const auto answer = [&asked, &plain,
+                       &pokers](QMessageBox::StandardButton button) {
+    auto *poker = new QTimer(&pokers);
+    QObject::connect(
+        poker, &QTimer::timeout, poker, [poker, button, &asked, &plain] {
+          auto *box =
+              qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+          if (box == nullptr ||
+              !box->text().contains(QStringLiteral("store ID"))) {
+            return;
+          }
+          ++asked;
+          plain = plain && box->textFormat() == Qt::PlainText &&
+                  box->defaultButton() == box->button(QMessageBox::No);
+          poker->deleteLater();
+          box->button(button)->click();
+        });
+    poker->start(20);
+    return poker;
+  };
+  const auto verdict = [&copy] {
+    return QtPassSettings::getPass()
+        ->recipientsForEditing(QString(), copy.path())
+        .state;
+  };
+  {
+    const QPointer<QTimer> poker = answer(QMessageBox::No);
+    MainWindow w;
+    w.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&w));
+    QTRY_COMPARE_WITH_TIMEOUT(asked, 1, 10000);
+    QCOMPARE(verdict(), Pass::RecipientsForEditing::State::Rejected);
+    delete poker;
+  }
+  {
+    const QPointer<QTimer> poker = answer(QMessageBox::Yes);
+    MainWindow w;
+    w.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&w));
+    QTRY_COMPARE_WITH_TIMEOUT(asked, 2, 10000);
+    QTRY_COMPARE_WITH_TIMEOUT(
+        verdict(), Pass::RecipientsForEditing::State::Verified, 10000);
+    delete poker;
+  }
+  {
+    const QPointer<QTimer> poker = answer(QMessageBox::No);
+    MainWindow w;
+    w.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&w));
+    QTest::qWait(500);
+    QCOMPARE(asked, 2);
+    delete poker;
+  }
+  QVERIFY2(plain, "the question is plain text and defaults to No");
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {

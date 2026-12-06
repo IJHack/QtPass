@@ -2110,6 +2110,77 @@ auto Pass::recipientsForEditing(const QString &dir, const QString &passStore)
   return judgedRecipients(verdict, contents, gpgIdPath, why);
 }
 
+/**
+ * @brief How many lists storeIdKnownForAnotherStore() lets gpg verify: it
+ * runs while a store opens, and lists that carry a known ID but do not
+ * verify can be planted in any number.
+ */
+static constexpr int kMaxStoreIdVerifications = 8;
+
+auto Pass::storeIdKnownForAnotherStore() -> std::optional<QString> {
+  const QString store = m_settings.passStore;
+  GpgIdSigner signer(m_settings.gpgExecutable,
+                     GpgIdSigner::keysFromSetting(m_settings.passSigningKey));
+  signer.setStoreRoot(store);
+  if (!signer.enabled() || store.isEmpty()) {
+    return std::nullopt;
+  }
+  // The record once, not once per list: another process can hold its lock
+  // for seconds. Unreadable, or an ID for this store: nothing to ask.
+  const std::optional<QStringList> shared =
+      GpgIdGeneration::idsOfOtherStores(store);
+  if (!shared || shared->isEmpty()) {
+    return std::nullopt;
+  }
+  const auto idOf =
+      [&shared](const QByteArray &contents) -> std::optional<QString> {
+    const std::optional<GpgIdGeneration::Header> header =
+        GpgIdGeneration::parse(contents);
+    if (!header || !header->store || !shared->contains(*header->store)) {
+      return std::nullopt;
+    }
+    return header->store;
+  };
+  // The top list first, then the folders': a store can have lists in folders
+  // only (`pass init -p`), dot-named ones too, and its lists are refused
+  // all the same.
+  int verifications = 0;
+  const QStringList lists =
+      Util::regularFilesUnder(store, {QStringLiteral(".gpg-id")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
+  for (const QString &gpgIdFile : lists) {
+    // The record first, on the bytes as they are: gpg runs only for the
+    // rare store that will be asked about.
+    const std::optional<QByteArray> bytes =
+        Util::readRegularFileInStore(store, gpgIdFile, Util::kMaxGpgIdBytes);
+    if (!bytes || !idOf(*bytes)) {
+      continue;
+    }
+    // Asked about only what the signing key vouches for.
+    QByteArray verified;
+    if (signer.verifyFile(gpgIdFile, &verified)) {
+      if (const std::optional<QString> id = idOf(verified)) {
+        return id;
+      }
+    }
+    if (++verifications >= kMaxStoreIdVerifications) {
+      break;
+    }
+  }
+  return std::nullopt;
+}
+
+auto Pass::adoptStoreId(const QString &id) -> bool {
+  QString why;
+  if (GpgIdGeneration::adoptStoreId(m_settings.passStore, id, &why)) {
+    return true;
+  }
+  if (!why.isEmpty()) {
+    emit critical(tr("Cannot update"), why);
+  }
+  return false;
+}
+
 auto Pass::getRecipientList(const QString &for_file, const QString &passStore)
     -> QStringList {
   const QString gpgIdPath = getGpgIdPath(for_file, passStore);
