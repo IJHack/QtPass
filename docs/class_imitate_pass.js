@@ -75,6 +75,7 @@ var class_imitate_pass =
     [ "pullBeforeReencrypt", "class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7", null ],
     [ "readerChangeOf", "class_imitate_pass.html#a7684f965d88de35fc5024efafd6baa5e", null ],
     [ "readersAnEditWouldAdd", "class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1", null ],
+    [ "readersANewEntryWouldGet", "class_imitate_pass.html#a001791f682869c0d470faf83d72b188a", null ],
     [ "recipientsForDir", "class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e", null ],
     [ "recipientsForEntry", "class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3", null ],
     [ "recoverReencryptLeftovers", "class_imitate_pass.html#ae12b9655fdad620c3f6810aed04191ed", null ],

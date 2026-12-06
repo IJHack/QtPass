@@ -1,9 +1,11 @@
 <map id="ImitatePass::keysEncryptedTo" name="ImitatePass::keysEncryptedTo">
-<area shape="rect" id="Node000001" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2880,100,3094,127"/>
+<area shape="rect" id="Node000001" title="The primary keys gpg encrypts to for recipients, found by a throwaway encryption outside the store wi..." alt="" coords="2880,129,3094,156"/>
 <area shape="rect" id="Node000002" href="$class_imitate_pass.html#a6659609cca3ad9a257103359af7a7286" title="The keys of the list at gpgIdPath, worked out once per run." alt="" coords="2646,69,2822,96"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2862,98,2822,96,2822,91,2867,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2908,125,2795,100,2796,94,2914,125"/>
 <area shape="rect" id="Node000022" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="2636,120,2832,165"/>
-<area shape="poly" id="edge29_Node000001_Node000022" title=" " alt="" coords="2867,127,2833,134,2832,129,2862,128"/>
+<area shape="poly" id="edge29_Node000001_Node000022" title=" " alt="" coords="2862,143,2833,145,2832,140,2867,143"/>
+<area shape="rect" id="Node000023" href="$class_imitate_pass.html#a001791f682869c0d470faf83d72b188a" title="Who a new entry at file would be encrypted to, when its folder may have been renamed past its own sig..." alt="" coords="2638,190,2830,234"/>
+<area shape="poly" id="edge30_Node000001_Node000023" title=" " alt="" coords="2922,161,2819,192,2818,186,2917,162"/>
 <area shape="rect" id="Node000003" href="$class_imitate_pass.html#a02421c8e7817267eb68e93161336a66d" title="Check one entry and re&#45;encrypt it to gpgId when it is not encrypted to those keys yet,..." alt="" coords="2386,69,2588,96"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2627,83,2588,85,2588,80,2633,83"/>
 <area shape="rect" id="Node000004" href="$class_imitate_pass.html#a8117ed7e6ccc1916801d88883ea2819a" title="Worker&#45;thread body: scan dir and re&#45;encrypt stale files." alt="" coords="2141,69,2338,96"/>

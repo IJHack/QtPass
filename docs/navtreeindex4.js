@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"class_programs_wizard_page.html#a87fc8fe0031c73430b864d5054d16c8b":[1,5,4,0],
+"class_programs_wizard_page.html#abe18364fc2ec95981ec28fea3690d071":[1,5,4,4],
+"class_programs_wizard_page.html#af56daa51f19a313059a61f5bc0e6bca2":[1,5,4,9],
 "class_q_progress_indicator.html":[1,5,14],
 "class_q_progress_indicator.html#a05684f369a8e1b8b790ace81adfb33d8":[1,5,14,1],
 "class_q_progress_indicator.html#a19a75488da50c1f6cd2eda473a310bf3":[1,5,14,6],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "class_settings_constants.html#a23e4bf464696a794718cb8aa837e3035":[1,4,5,10],
 "class_settings_constants.html#a2d071c348517e7a9228e4fd7a59d5a31":[1,4,5,24],
 "class_settings_constants.html#a2d0f6831cea5ea15ceffbc36ec99c981":[1,4,5,39],
-"class_settings_constants.html#a2e5906837f972ba26da95b17a299a3ba":[1,4,5,35],
-"class_settings_constants.html#a365665295aa0e7862e11cfcd39472f10":[1,4,5,13],
-"class_settings_constants.html#a39e0d8ee7720bd491373684454de3e53":[1,4,5,17],
-"class_settings_constants.html#a3de52d12e7e80ae5b7873fddff1b9f8e":[1,4,5,58]
+"class_settings_constants.html#a2e5906837f972ba26da95b17a299a3ba":[1,4,5,35]
 };

@@ -93,6 +93,7 @@ var class_pass =
     [ "queueInsert", "class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f", null ],
     [ "queueShow", "class_pass.html#a36a6f3e2815272e10ff895edc487d388", null ],
     [ "readersAnEditWouldAdd", "class_pass.html#adda16c6e58d52ec20b10badf6c0127ca", null ],
+    [ "readersANewEntryWouldGet", "class_pass.html#aedf192ee3a836f2ae0ccadf148c0beba", null ],
     [ "recipientArgument", "class_pass.html#a153e31b3a9e18ef05c1203dbca93ee77", null ],
     [ "recipientsForEditing", "class_pass.html#a849c5089c91fa9599653d9dad6e4c28c", null ],
     [ "refuseAsNotPartOfStore", "class_pass.html#a587c7c2f547746e11e668cdb769f0f69", null ],

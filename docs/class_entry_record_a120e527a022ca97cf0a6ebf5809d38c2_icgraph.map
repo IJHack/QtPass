@@ -1,7 +1,11 @@
 <map id="EntryRecord::recordFile" name="EntryRecord::recordFile">
-<area shape="rect" id="Node000001" title="Where the record is kept." alt="" coords="449,14,621,42"/>
-<area shape="rect" id="Node000002" href="$class_entry_record.html#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded." alt="" coords="250,14,401,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,28,401,30,401,25,436,28"/>
-<area shape="rect" id="Node000003" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="5,5,202,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="231,28,202,30,202,25,237,27"/>
+<area shape="rect" id="Node000001" title="Where the record is kept." alt="" coords="714,44,887,72"/>
+<area shape="rect" id="Node000002" href="$class_entry_record.html#a16435b865da9fdc50c679487825f67db" title="Whether known() holds for at least one of entryFiles, with the record read once." alt="" coords="490,44,666,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="696,58,667,61,667,56,702,58"/>
+<area shape="rect" id="Node000003" href="$class_entry_record.html#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded." alt="" coords="270,14,422,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="472,45,422,40,422,35,477,45"/>
+<area shape="rect" id="Node000005" href="$class_imitate_pass.html#a001791f682869c0d470faf83d72b188a" title="Who a new entry at file would be encrypted to, when its folder may have been renamed past its own sig..." alt="" coords="250,65,442,110"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="477,71,443,78,442,73,472,72"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="5,5,202,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="253,28,203,30,202,25,258,27"/>
 </map>

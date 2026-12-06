@@ -1,0 +1,7 @@
+<map id="EntryRecord::anyKnown" name="EntryRecord::anyKnown">
+<area shape="rect" id="Node000001" title="Whether known() holds for at least one of entryFiles, with the record read once." alt="" coords="5,5,182,33"/>
+<area shape="rect" id="Node000002" href="$class_entry_record.html#a120e527a022ca97cf0a6ebf5809d38c2" title="Where the record is kept." alt="" coords="230,5,402,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,17,216,19,211,19,182,22"/>
+<area shape="rect" id="Node000003" href="$class_gpg_id_generation.html#ae5b416ea3d26c3787b2af8e2e640e758" title="The file the accepted generations are recorded in, so a refusal can name it: removing it forgets what..." alt="" coords="450,5,653,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,17,437,19,432,19,403,22"/>
+</map>

@@ -128,6 +128,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_entry_re
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:ad81b59a218ee4ebd34d5f75a0134642a" id="r_ad81b59a218ee4ebd34d5f75a0134642a"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ad81b59a218ee4ebd34d5f75a0134642a">known</a> (const QString &amp;entryFile) -&gt; bool</td></tr>
 <tr class="memdesc:ad81b59a218ee4ebd34d5f75a0134642a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether this device saved <code class="param">entryFile</code>, or found it there when the store was seeded.  <br /></td></tr>
+<tr class="memitem:a16435b865da9fdc50c679487825f67db" id="r_a16435b865da9fdc50c679487825f67db"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a16435b865da9fdc50c679487825f67db">anyKnown</a> (const QStringList &amp;entryFiles) -&gt; bool</td></tr>
+<tr class="memdesc:a16435b865da9fdc50c679487825f67db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded.">known()</a> holds for at least one of <code class="param">entryFiles</code>, with the record read once.  <br /></td></tr>
 <tr class="memitem:ac88570e9d7fca25adb250ac0d897b8a0" id="r_ac88570e9d7fca25adb250ac0d897b8a0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac88570e9d7fca25adb250ac0d897b8a0">remember</a> (const QStringList &amp;paths)</td></tr>
 <tr class="memdesc:ac88570e9d7fca25adb250ac0d897b8a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record entries this device has just written.  <br /></td></tr>
 <tr class="memitem:a021e9ee77e5aaa8f3d9a70779aa70125" id="r_a021e9ee77e5aaa8f3d9a70779aa70125"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a021e9ee77e5aaa8f3d9a70779aa70125">seedStore</a> (const QString &amp;storeRoot)</td></tr>
@@ -142,6 +144,54 @@ Static Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="entryrecord_8h_source.html#l00032">32</a> of file <a class="el" href="entryrecord_8h_source.html">entryrecord.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a16435b865da9fdc50c679487825f67db" name="a16435b865da9fdc50c679487825f67db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16435b865da9fdc50c679487825f67db">&#9670;&#160;</a></span>anyKnown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto EntryRecord::anyKnown </td>
+          <td>(</td>
+          <td class="paramtype">const QStringList &amp;</td>          <td class="paramname"><span class="paramname"><em>entryFiles</em></span></td><td>)</td>
+          <td> -&gt; bool</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <a class="el" href="#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded.">known()</a> holds for at least one of <code class="param">entryFiles</code>, with the record read once. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">entryFiles</td><td>Absolute paths of <span class="tt">.gpg</span> entries. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>false also for no entries, and when the record cannot be read. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00164">164</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-0-summary" class="dynsummary">
+</div>
+<div id="dynsection-0-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a16435b865da9fdc50c679487825f67db_cgraph.svg" width="659" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary">
+</div>
+<div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a16435b865da9fdc50c679487825f67db_icgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="ad81b59a218ee4ebd34d5f75a0134642a" name="ad81b59a218ee4ebd34d5f75a0134642a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad81b59a218ee4ebd34d5f75a0134642a">&#9670;&#160;</a></span>known()</h2>
 
@@ -175,16 +225,16 @@ Static Public Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>false also when the record cannot be read: unknown is asked about. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00160">160</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-0-summary" class="dynsummary">
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
 </div>
-<div id="dynsection-0-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ad81b59a218ee4ebd34d5f75a0134642a_cgraph.svg" width="634" height="91"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ad81b59a218ee4ebd34d5f75a0134642a_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-1-summary" class="dynsummary">
+<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary">
 </div>
-<div id="dynsection-1-content" class="dyncontent hidden">
+<div id="dynsection-3-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ad81b59a218ee4ebd34d5f75a0134642a_icgraph.svg" width="407" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -217,17 +267,17 @@ Static Public Member Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>Its absolute path. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00155">155</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary">
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
 </div>
-<div id="dynsection-2-content" class="dyncontent hidden">
+<div id="dynsection-4-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_cgraph.svg" width="435" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary">
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary">
 </div>
-<div id="dynsection-3-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_icgraph.svg" width="627" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-5-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_icgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -263,17 +313,17 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00170">170</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00179">179</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
 </div>
-<div id="dynsection-4-content" class="dyncontent hidden">
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ac88570e9d7fca25adb250ac0d897b8a0_cgraph.svg" width="398" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary">
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary">
 </div>
-<div id="dynsection-5-content" class="dyncontent hidden">
+<div id="dynsection-7-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ac88570e9d7fca25adb250ac0d897b8a0_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -310,17 +360,17 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00186">186</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00195">195</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
 </div>
-<div id="dynsection-6-content" class="dyncontent hidden">
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a021e9ee77e5aaa8f3d9a70779aa70125_cgraph.svg" width="395" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary">
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary">
 </div>
-<div id="dynsection-7-content" class="dyncontent hidden">
+<div id="dynsection-9-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a021e9ee77e5aaa8f3d9a70779aa70125_icgraph.svg" width="100%" height="374"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

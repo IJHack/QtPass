@@ -159,12 +159,71 @@ Classes</h2></td></tr>
 <tr class="memitem:ImitatePass_3A_3AWhoReads" id="r_ImitatePass_3A_3AWhoReads"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_imitate_pass_1_1_who_reads.html">ImitatePass::WhoReads</a></td></tr>
 <tr class="memitem:ImitatePass_3A_3AReaderChange" id="r_ImitatePass_3A_3AReaderChange"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_imitate_pass_1_1_reader_change.html">ImitatePass::ReaderChange</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How re-encrypting one entry changes who can read it.  <a href="struct_imitate_pass_1_1_reader_change.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:aa0e227334ea8b560cf2b88530c5cd55c" id="r_aa0e227334ea8b560cf2b88530c5cd55c"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#aa0e227334ea8b560cf2b88530c5cd55c">readerNames</a> (const QSet&lt; QString &gt; &amp;fprs, const QHash&lt; QString, QString &gt; &amp;names) -&gt; QStringList</td></tr>
+<tr class="memdesc:aa0e227334ea8b560cf2b88530c5cd55c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The keys <code class="param">fprs</code> as a question names them, sorted.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implements <a class="el" href="class_imitate_pass.html" title="Implementation that imitates &#39;pass&#39; when the real tool is unavailable.">ImitatePass</a>: the gpg and git command sequences behind each operation, the transactions that group them, and the re-encryption worker thread. </p>
 
 <p class="definition">Definition in file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
-</div></div><!-- contents -->
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aa0e227334ea8b560cf2b88530c5cd55c" name="aa0e227334ea8b560cf2b88530c5cd55c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e227334ea8b560cf2b88530c5cd55c">&#9670;&#160;</a></span>readerNames()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto readerNames </td>
+          <td>(</td>
+          <td class="paramtype">const QSet&lt; QString &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>fprs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QHash&lt; QString, QString &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>names</em></span>&#160;) -&gt; QStringList</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The keys <code class="param">fprs</code> as a question names them, sorted. </p>
+<p>With each key's ID: two keys can carry the same name, and a list that swapped one for the other while the question was open must not read as unchanged. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fprs</td><td>Fingerprints of the keys. </td></tr>
+    <tr><td class="paramname">names</td><td>Each key's name by fingerprint, where known. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>"name (key ID)", or the key ID alone for a key without a name. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l00292">292</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<div id="dynsection-1" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary">
+</div>
+<div id="dynsection-1-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="imitatepass_8cpp_aa0e227334ea8b560cf2b88530c5cd55c_cgraph.svg" width="120" height="63"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary">
+</div>
+<div id="dynsection-2-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="imitatepass_8cpp_aa0e227334ea8b560cf2b88530c5cd55c_icgraph.svg" width="364" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

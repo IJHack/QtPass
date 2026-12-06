@@ -1,0 +1,9 @@
+<map id="EntryRecord::anyKnown" name="EntryRecord::anyKnown">
+<area shape="rect" id="Node000001" title="Whether known() holds for at least one of entryFiles, with the record read once." alt="" coords="490,44,666,72"/>
+<area shape="rect" id="Node000002" href="$class_entry_record.html#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded." alt="" coords="270,14,422,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="472,45,422,40,422,35,477,45"/>
+<area shape="rect" id="Node000004" href="$class_imitate_pass.html#a001791f682869c0d470faf83d72b188a" title="Who a new entry at file would be encrypted to, when its folder may have been renamed past its own sig..." alt="" coords="250,65,442,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="477,71,443,78,442,73,472,72"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1" title="Who saving over an existing entry would let read it who may not now." alt="" coords="5,5,202,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="253,28,203,30,202,25,258,27"/>
+</map>
