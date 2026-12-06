@@ -4378,7 +4378,9 @@ void tst_imitatepass::initWithAWorkingGitCommitsTheListAndTheEntries() {
  *        a .gitignore rule matches (.stversions/old.gpg) is re-encrypted too.
  *        git add refuses it without -f; the run must neither count that as
  *        a failure (which held the push) nor stage the copy the user chose to
- *        keep out of the repository.
+ *        keep out of the repository. A tracked entry under an ignored folder
+ *        (.aws/credentials.gpg) is still committed: plain git add stages it
+ *        but exits 1, add -u does not.
  */
 void tst_imitatepass::initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt() {
 #ifdef Q_OS_WIN
@@ -4397,12 +4399,23 @@ void tst_imitatepass::initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt() {
   s.autoPush = false;
   const QDir store(storeDir.path());
   QVERIFY(store.mkpath(QStringLiteral(".stversions")));
+  QVERIFY(store.mkpath(QStringLiteral(".aws")));
   QVERIFY(QFile::copy(store.filePath(QStringLiteral("entry0.gpg")),
                       store.filePath(QStringLiteral(".stversions/old.gpg"))));
+  QVERIFY(QFile::copy(store.filePath(QStringLiteral("entry0.gpg")),
+                      store.filePath(QStringLiteral(".aws/credentials.gpg"))));
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("add"), QStringLiteral("--"),
+                       QStringLiteral(".aws/credentials.gpg")}),
+           0);
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("commit"), QStringLiteral("-q"),
+                       QStringLiteral("-m"), QStringLiteral("aws")}),
+           0);
   {
     QFile ignore(store.filePath(QStringLiteral(".git/info/exclude")));
     QVERIFY(ignore.open(QIODevice::Append | QIODevice::Text));
-    ignore.write(".stversions/\n");
+    ignore.write(".stversions/\n.aws/\n");
   }
 
   ImitatePass pass;
@@ -4419,11 +4432,19 @@ void tst_imitatepass::initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt() {
   QCoreApplication::processEvents();
   QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
 
-  // Both entries and the ignored copy are encrypted to the new list.
-  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 3);
-  // initial, the .gpg-id with its signature, one per tracked entry: the
-  // copy is not committed.
-  QCOMPARE(commitCount(git, storeDir.path()), 4);
+  // The three tracked entries and the ignored copy are encrypted to the new
+  // list.
+  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 4);
+  // initial, aws, the .gpg-id with its signature, one per tracked entry
+  // (.aws/credentials among them): the copy is not committed.
+  QCOMPARE(commitCount(git, storeDir.path()), 6);
+  QString status;
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("status"), QStringLiteral("--porcelain"),
+                       QStringLiteral("--untracked-files=no")},
+                      &status),
+           0);
+  QVERIFY2(status.trimmed().isEmpty(), qPrintable(status));
   QString tracked;
   QCOMPARE(runRealGit(git, storeDir.path(),
                       {QStringLiteral("ls-files"), QStringLiteral("--"),

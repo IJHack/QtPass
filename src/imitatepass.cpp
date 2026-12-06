@@ -1368,24 +1368,37 @@ auto ImitatePass::commitReencrypted(const QString &fileName) -> bool {
   // -C the store so git runs there rather than in QtPass's launch directory
   // (executeBlocking sets no working directory).
   const QString store = pgit(m_settings.passStore);
-  // An untracked entry a .gitignore rule matches (a copy in a sync tool's
-  // .stversions, reached since hidden folders are walked): git add refuses
-  // it without -f, and -f would commit copies the user chose to keep out.
-  // It is re-encrypted on disk and is not repository content, so there is
-  // nothing to commit. ls-files --others --ignored lists only that case (a
-  // tracked file is not, and staging it works whatever the rules say);
-  // check-ignore would do, but refuses the literal pathspecs set for every
-  // git run. A failed lookup falls through to add, which then fails safe.
-  QString ignored;
-  if (execBlocking(m_settings.gitExecutable,
-                   {"-C", store, "ls-files", "-z", "--others", "--ignored",
-                    "--exclude-standard", "--", pgit(fileName)},
-                   &ignored) == 0 &&
-      !ignored.isEmpty()) {
+  // Hidden folders are walked (ANT-2026-4DLI3Z4U), so a .gitignore rule may
+  // match the entry. A tracked one is staged with add -u: plain add stages
+  // it under an ignored folder (.aws/) but exits 1. An untracked one the
+  // rules match (a copy in a sync tool's .stversions) is re-encrypted on
+  // disk and is not repository content, so there is nothing to commit; -f
+  // would commit copies the user chose to keep out. ls-files lists each case
+  // (check-ignore refuses the literal pathspecs set for every git run).
+  const QString gitPath = pgit(fileName);
+  const auto listed = [&](const QStringList &which) -> std::optional<bool> {
+    QString out;
+    if (execBlocking(m_settings.gitExecutable,
+                     QStringList{"-C", store, "ls-files", "-z"} + which +
+                         QStringList{"--", gitPath},
+                     &out) != 0) {
+      return std::nullopt;
+    }
+    return !out.isEmpty();
+  };
+  const std::optional<bool> tracked = listed({});
+  if (!tracked.has_value()) {
+    qCDebug(lcQtPass) << "git ls-files failed after re-encrypting:" << fileName;
+    return false;
+  }
+  if (!*tracked &&
+      listed({"--others", "--ignored", "--exclude-standard"}).value_or(false)) {
     return true;
   }
   if (execBlocking(m_settings.gitExecutable,
-                   {"-C", store, "add", "--", pgit(fileName)}) != 0) {
+                   *tracked
+                       ? QStringList{"-C", store, "add", "-u", "--", gitPath}
+                       : QStringList{"-C", store, "add", "--", gitPath}) != 0) {
     // The file on disk is re-encrypted correctly; only the repository is
     // now behind. Report it so the caller counts this file as failed and
     // the run is not pushed.
@@ -1397,7 +1410,7 @@ auto ImitatePass::commitReencrypted(const QString &fileName) -> bool {
                    QStringList{"-C", store} + commitArgs() +
                        QStringList{"-m",
                                    "Re-encrypt for " + path + " using QtPass.",
-                                   "--", pgit(fileName)}) != 0) {
+                                   "--", gitPath}) != 0) {
     qCDebug(lcQtPass) << "git commit failed after re-encrypting:" << fileName;
     return false;
   }
