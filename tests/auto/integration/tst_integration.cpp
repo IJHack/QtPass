@@ -1446,6 +1446,38 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
       git(outer, {"check-attr", "text", "--", "ceiled/x.gpg"});
   QVERIFY2(literal.contains("ceiled/x.gpg: text: unset"), qPrintable(literal));
 
+  // A user's rule right after a cut-short QtPass block is not taken for
+  // part of it when the block is written again.
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/extra")));
+  {
+    QFile cut(outer + QStringLiteral("/.git/info/attributes"));
+    QVERIFY(cut.open(QIODevice::Append));
+    QVERIFY(cut.write("# QtPass: keep encrypted store files byte-for-byte in "
+                      "/extra\n/other/** -text -filter -ident "
+                      "-working-tree-encoding\n") > 0);
+  }
+  pin(outer + QStringLiteral("/extra"));
+  QVERIFY(attr.open(QIODevice::ReadOnly));
+  const QByteArray kept = attr.readAll();
+  attr.close();
+  QVERIFY2(kept.contains("\n/other/** -text -filter -ident "
+                         "-working-tree-encoding\n") &&
+               kept.contains("\n/extra/**/*.gpg -text"),
+           kept.constData());
+
+  // A separate git directory whose name ends in a space: Git keeps the
+  // space when it reads the .git file, and so does the pin.
+  const QString spacedDir = tmp.filePath(QStringLiteral("gitdir-space "));
+  const QString spaced = tmp.filePath(QStringLiteral("spaced"));
+  const QString made =
+      git(tmp.path(), {"init", "-q", "--separate-git-dir", spacedDir, spaced});
+  QVERIFY2(!made.startsWith("FAILED"), qPrintable(made));
+  pin(spaced);
+  QFile spacedPin(spacedDir + QStringLiteral("/info/attributes"));
+  QVERIFY2(spacedPin.open(QIODevice::ReadOnly) &&
+               spacedPin.readAll().contains("*.gpg -text"),
+           "the pin should be in the separate git directory");
+
   // A store that is a worktree: the pin goes to the shared repository,
   // which Git reads for every worktree.
   QVERIFY(!git(outer, {"add", ".gitattributes"}).startsWith("FAILED"));
