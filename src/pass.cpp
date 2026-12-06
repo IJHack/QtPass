@@ -1104,9 +1104,16 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
     if (!QDir::isAbsolutePath(ceiling)) {
       continue;
     }
-    QString path = resolve ? QFileInfo(ceiling).canonicalFilePath() : QString();
-    if (path.isEmpty()) {
-      path = QDir::cleanPath(ceiling);
+    // After an empty entry Git compares the entry as written, less one
+    // trailing slash: "/repo/child/.." is not "/repo" there.
+    QString path = ceiling;
+    if (resolve) {
+      path = QFileInfo(ceiling).canonicalFilePath();
+      if (path.isEmpty()) {
+        path = QDir::cleanPath(ceiling);
+      }
+    } else if (path.size() > 1 && path.endsWith(QLatin1Char('/'))) {
+      path.chop(1);
     }
     if (path == QDir::cleanPath(parent)) {
       return false;

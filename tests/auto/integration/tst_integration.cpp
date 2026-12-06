@@ -4386,6 +4386,21 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
              both.constData());
   }
 
+  // After an empty entry Git takes a ceiling as written: "outer/ceiled/.."
+  // is not "outer", so Git, and the pin, go on up to outer's repository.
+  qputenv("GIT_CEILING_DIRECTORIES",
+          QFile::encodeName(QDir::listSeparator() + outer +
+                            QStringLiteral("/ceiled/..")));
+  pin(outer + QStringLiteral("/ceiled"));
+  if (ceilingBefore.isEmpty()) {
+    qunsetenv("GIT_CEILING_DIRECTORIES");
+  } else {
+    qputenv("GIT_CEILING_DIRECTORIES", ceilingBefore);
+  }
+  const QString literal =
+      git(outer, {"check-attr", "text", "--", "ceiled/x.gpg"});
+  QVERIFY2(literal.contains("ceiled/x.gpg: text: unset"), qPrintable(literal));
+
   // A store that is a worktree: the pin goes to the shared repository,
   // which Git reads for every worktree.
   QVERIFY(!git(outer, {"add", ".gitattributes"}).startsWith("FAILED"));
