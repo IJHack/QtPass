@@ -413,8 +413,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   entries. Someone who can push to a shared store could add a line such as
   `*.gpg text`; Git then changed the ciphertext on commit or checkout, and
   the entry no longer decrypted while the save looked fine. QtPass now pins
-  `*.gpg`, `.gpg-id` and `.gpg-id.sig` as byte-for-byte in the store's own
-  `.git/info/attributes`, which outranks the pushed file (scan finding
+  `*.gpg`, `.gpg-id` and `.gpg-id.sig` as byte-for-byte in the repository's
+  `info/attributes`, which outranks the pushed file. That is the store's own
+  repository, the shared one when the store is a Git worktree, or, with
+  "use the parent repository" on, the larger repository the store lies in,
+  where the lines name only the store's folder (scan finding
   ANT-2026-JWPWADT4).
 - The pass backend ends the options with `--` before an entry's path. An
   entry name that begins with `-` was read as an option to `pass show`, `rm`,
