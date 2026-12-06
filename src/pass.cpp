@@ -1216,7 +1216,7 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
   const QString across =
       qEnvironmentVariable("GIT_DISCOVERY_ACROSS_FILESYSTEM").toLower();
   bool number = false;
-  const long long count = across.toLongLong(&number);
+  const qint64 count = across.toLongLong(&number);
   const bool crosses = (number && count != 0) || across == u"true" ||
                        across == u"yes" || across == u"on";
   if (!crosses) {
