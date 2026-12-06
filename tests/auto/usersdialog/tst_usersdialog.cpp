@@ -2190,7 +2190,10 @@ void tst_usersdialog::aLineNamingASubkeyOrAnotherUidTicksItsKey() {
       dialog.findChild<QLabel *>(QStringLiteral("heldTwiceWarning"));
   QVERIFY(warning != nullptr);
   for (const QString &line : subkeyOnly) {
-    QVERIFY2(itemWithText(list, line) != nullptr, qPrintable(line));
+    const QListWidgetItem *row = itemWithText(list, line);
+    QVERIFY2(row != nullptr, qPrintable(line));
+    QVERIFY2(row->text().contains(QStringLiteral("Only a subkey")),
+             qPrintable(row->text()));
     QVERIFY2(warning->text().contains(line), qPrintable(warning->text()));
   }
   // The ten unknown fingerprints are still listed missing, without a gpg

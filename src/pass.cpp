@@ -702,8 +702,11 @@ auto Pass::describeKeyLinesHeldTwice(
       why += QStringLiteral("\n\n");
     }
     why += tr("gpg would encrypt to that other key, so nothing is encrypted "
-              "to this list. Import the key the line names; or, if that "
-              "subkey itself is meant, end the line with \"!\".");
+              "to this list. If that key is not the one the line means, "
+              "delete it from the keyring, then import the right key: "
+              "importing alone leaves two keys holding the line. If that "
+              "subkey itself is meant, end the line with \"!\", or write the "
+              "fingerprint of the key that holds it.");
   }
   return parts.join(QStringLiteral("\n")) + QStringLiteral("\n\n") + why;
 }

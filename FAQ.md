@@ -228,7 +228,9 @@ gpg would then encrypt to that other key.
 That is what happens when someone binds another person's public key to their own as a subkey and you import it while the person's own key is missing.
 QtPass cannot tell such a line from one a team wrote on purpose, so it refuses both and names the key that holds it. To fix it:
 
-- If the line should name a person's key, import that key, or write its primary fingerprint instead of the subkey's.
+- If the key that holds it is not the one the line means, it claims that person's key: delete it from your keyring (`gpg --delete-keys` with its fingerprint), then import the person's own key.
+  Importing alone is not enough: two keys then hold the line, and saving still refuses it.
+- If the key that holds it is the right one and the line names one of its subkeys, write that key's primary fingerprint instead.
 - If exactly that subkey is meant, end the line with `!` (for example `8950E945CFD3C791!`). gpg then encrypts to that subkey only.
 
 Before 2.0 such a line was encrypted to without a word.
