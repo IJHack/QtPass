@@ -3544,7 +3544,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="931"/>
         <source>Saved, not committed</source>
-        <translation>Opgeslagen, maar niet toegevoegd</translation>
+        <translation type="unfinished">Opgeslagen, maar niet vastgelegd</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="932"/>
@@ -4427,7 +4427,7 @@ Commit, verwijder of negeer ze eerst met Git en probeer het daarna opnieuw.</tra
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation>Opgeslagen, maar niet toegevoegd</translation>
+        <translation type="unfinished">Opgeslagen, maar niet vastgelegd</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
