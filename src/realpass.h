@@ -120,6 +120,10 @@ class RealPass : public Pass {
   /// The entry the last Insert() writes, and whether it existed beforehand.
   QString m_insertTarget;
   bool m_insertTargetExisted = false;
+  /// What each queued `pass rm` removes, absolute, in queue order.
+  QQueue<QString> m_removePending;
+  /// Where each queued `pass mv` or `pass cp` writes, absolute, in order.
+  QQueue<QString> m_movePending;
 
 public:
   /**
@@ -248,11 +252,14 @@ public:
 
 private:
   /**
-   * @brief After a `pass insert` that exited 0, with Git on: warn when Git
-   * did not record the entry (ignored by a rule, or left untracked or
-   * staged), as pass exits 0 all the same.
+   * @brief After a `pass insert`, `mv`, `cp` or `rm` that exited 0, with Git
+   * on: warn when Git did not record the change (an entry ignored by a
+   * rule, left untracked or staged; a removal not committed), as pass
+   * exits 0 all the same.
+   * @param path The entry or folder written or removed, absolute.
+   * @param removal true for a `pass rm`: only removals count.
    */
-  void reportUnrecordedInsert();
+  void reportUnrecorded(const QString &path, bool removal);
   /**
    * @brief Whether a `pass git push` that exited 0 left the branch's
    * commits where they were: the place it pushes to (`@{push}`) is still

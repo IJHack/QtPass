@@ -39,6 +39,7 @@ private Q_SLOTS:
   void removeIsRefusedWhileAPullIsInFlight();
   void aListThatIsALinkToNothingIsRefused();
   void anInsertGitDidNotRecordIsReported();
+  void aRemoveMoveOrCopyGitDidNotRecordIsReported();
   void aFolderNamedOutsideUtf8IsRefused();
   void aRejectedPushIsAFailure();
   void aPushThatLeftCommitsIsAFailure();
@@ -384,13 +385,15 @@ void tst_realpass::removeIsRefusedWhileAPullIsInFlight() {
     if (!f.open(QIODevice::ReadOnly | QIODevice::Text)) {
       return {};
     }
-    // Without the lookups after a pull (did it merge?).
+    // Without the lookups after a pull (did it merge?) and after a
+    // removal (did Git record it?).
     QStringList calls;
     for (const QString &line :
          QString::fromUtf8(f.readAll())
              .split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
       if (!line.startsWith(QLatin1String("git ls-files --unmerged")) &&
-          !line.startsWith(QLatin1String("git rev-list --count"))) {
+          !line.startsWith(QLatin1String("git rev-list --count")) &&
+          !line.startsWith(QLatin1String("git status --porcelain"))) {
         calls << line;
       }
     }
@@ -587,6 +590,107 @@ void tst_realpass::anInsertGitDidNotRecordIsReported() {
   pass.Insert(QStringLiteral("team/other"), QStringLiteral("secret\n"), false);
   QVERIFY(insertedSpy.count() == 2 || insertedSpy.wait(5000));
   QCOMPARE(criticalSpy.count(), 1);
+#endif
+}
+
+/**
+ * @brief Scan finding ANT-2026-V9DS85ER on 1.8, the rest: as an insert
+ *        (#2539), a `pass rm`, `mv` or `cp` that exits 0 is checked with
+ *        `git status`; a removal Git did not commit, or an entry it did not
+ *        record where pass wrote it, is reported. Other files in a folder
+ *        are left out.
+ */
+void tst_realpass::aRemoveMoveOrCopyGitDidNotRecordIsReported() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store =
+      tmp.filePath(QStringLiteral("store")) + QLatin1Char('/');
+  QVERIFY(QDir().mkpath(store + QStringLiteral("team")));
+  for (const QString &name :
+       {QStringLiteral(".gpg-id"), QStringLiteral("team/wifi.gpg")}) {
+    QFile f(store + name);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    QVERIFY(f.write("0123456789ABCDEF\n") > 0);
+  }
+  // Answers git status with STATUS (a file next to it), and logs the rest.
+  const QString status = tmp.filePath(QStringLiteral("STATUS"));
+  const QString log = tmp.filePath(QStringLiteral("argv.log"));
+  const QString script = tmp.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") + log.toUtf8() +
+            "'\nif [ \"$1 $2\" = 'git status' ]; then cat '" + status.toUtf8() +
+            "' 2>/dev/null; exit 0; fi\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto answer = [&status](const QByteArray &bytes) {
+    QFile f(status);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  const auto asked = [&log](const QByteArray &tail) {
+    QFile f(log);
+    return f.open(QIODevice::ReadOnly) &&
+           f.readAll().contains("git status --porcelain -z "
+                                "--untracked-files=all --ignored -- " +
+                                tail + "\n");
+  };
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store;
+  s.usePass = true;
+  s.useGit = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy removedSpy(&pass, &Pass::finishedRemove);
+  QSignalSpy movedSpy(&pass, &Pass::finishedMove);
+  QSignalSpy copiedSpy(&pass, &Pass::finishedCopy);
+
+  // An entry removed and the removal not committed.
+  QVERIFY(answer(QByteArray(" D team/wifi.gpg") + '\0'));
+  pass.Remove(QStringLiteral("team/wifi"), false);
+  QVERIFY(removedSpy.count() == 1 || removedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.last().at(0).toString(),
+           QStringLiteral("Deleted, not committed"));
+  QVERIFY(criticalSpy.last().at(1).toString().contains(
+      QStringLiteral(" D team/wifi.gpg")));
+  QVERIFY2(asked("team/wifi.gpg"), "the status is asked for the entry");
+
+  // A folder: only a removal of what pass writes counts.
+  QVERIFY(answer(QByteArray("!! team/.DS_Store") + '\0'));
+  pass.Remove(QStringLiteral("team/"), true);
+  QVERIFY(removedSpy.count() == 2 || removedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 1);
+  QVERIFY2(asked("team"), "the status is asked for the folder");
+  QVERIFY(answer(QByteArray("D  team/a.gpg") + '\0'));
+  pass.Remove(QStringLiteral("team/"), true);
+  QVERIFY(removedSpy.count() == 3 || removedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 2);
+
+  // A move whose entry Git did not record where pass wrote it.
+  QVERIFY(answer(QByteArray("?? renamed.gpg") + '\0'));
+  pass.Move(store + QStringLiteral("team/wifi.gpg"),
+            store + QStringLiteral("renamed"), false);
+  QVERIFY(movedSpy.count() == 1 || movedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 3);
+  QCOMPARE(criticalSpy.last().at(0).toString(),
+           QStringLiteral("Saved, not committed"));
+  QVERIFY2(asked("renamed.gpg"), "the status is asked where pass writes");
+
+  // A copy Git recorded: nothing to say.
+  QVERIFY(answer(QByteArray()));
+  pass.Copy(store + QStringLiteral("team/wifi.gpg"),
+            store + QStringLiteral("copied"), false);
+  QVERIFY(copiedSpy.count() == 1 || copiedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 3);
 #endif
 }
 

@@ -58,7 +58,10 @@
   reported ("Saved, not committed"). pass stages a new entry with a plain
   `git add`, which a pushed `.gitignore` rule such as `*.gpg` turns into
   nothing, and exits 0: the entry was not committed or pushed, and a pull
-  could delete it, without a word (scan finding ANT-2026-L2LXMCPM).
+  could delete it, without a word (scan finding ANT-2026-L2LXMCPM). The
+  same goes for a move or copy whose entry Git did not record where pass
+  wrote it, and a delete whose removal Git did not commit ("Deleted, not
+  committed"; scan finding ANT-2026-V9DS85ER).
 - With the `pass` backend, Users (pass init) and moving or copying a folder
   are refused when the folder holds a file or folder whose name is not
   valid UTF-8. QtPass cannot see what lies behind such a name, a recipient

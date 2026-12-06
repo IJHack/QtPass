@@ -318,6 +318,9 @@ void RealPass::Remove(QString file, bool isDir) {
     emit finishedRemove(QString(), QString());
     return;
   }
+  // What it removes: a folder as named, an entry as its file.
+  m_removePending.enqueue(QDir::cleanPath(Util::joinPath(
+      m_settings.passStore, isDir ? file : file + QStringLiteral(".gpg"))));
   executePass(PASS_REMOVE, {"rm", (isDir ? "-rf" : "-f"), "--", file});
 }
 
@@ -697,6 +700,7 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   args << "--";
   args << passSrc;
   args << passDest;
+  m_movePending.enqueue(written);
   executePass(id, args);
 }
 
@@ -734,7 +738,21 @@ void RealPass::executePass(PROCESS id, const QStringList &args, QString input,
 void RealPass::finished(int id, int exitCode, const QString &out,
                         const QString &err) {
   if (static_cast<PROCESS>(id) == PASS_INSERT && exitCode == 0) {
-    reportUnrecordedInsert();
+    reportUnrecorded(m_insertTarget, false);
+  }
+  if (static_cast<PROCESS>(id) == PASS_REMOVE && !m_removePending.isEmpty()) {
+    const QString removed = m_removePending.dequeue();
+    if (exitCode == 0) {
+      reportUnrecorded(removed, true);
+    }
+  }
+  if ((static_cast<PROCESS>(id) == PASS_MOVE ||
+       static_cast<PROCESS>(id) == PASS_COPY) &&
+      !m_movePending.isEmpty()) {
+    const QString written = m_movePending.dequeue();
+    if (exitCode == 0) {
+      reportUnrecorded(written, false);
+    }
   }
   if (static_cast<PROCESS>(id) == GIT_PULL && exitCode == 0 &&
       pullLeftChanges()) {
@@ -773,13 +791,14 @@ auto RealPass::pushLeftCommits() -> bool {
   return known && ahead > 0;
 }
 
-void RealPass::reportUnrecordedInsert() {
-  if (!m_settings.useGit || m_insertTarget.isEmpty()) {
+void RealPass::reportUnrecorded(const QString &path, bool removal) {
+  if (!m_settings.useGit || path.isEmpty()) {
     return;
   }
   const QDir store(QDir::cleanPath(m_settings.passStore));
-  const QString rel = store.relativeFilePath(m_insertTarget);
-  if (rel.startsWith(QLatin1String("../")) || QDir::isAbsolutePath(rel)) {
+  const QString rel = store.relativeFilePath(path);
+  if (rel.isEmpty() || rel == QLatin1String(".") ||
+      rel.startsWith(QLatin1String("../")) || QDir::isAbsolutePath(rel)) {
     return;
   }
   // pass stages the entry with a plain `git add`, which a pushed rule in a
@@ -803,7 +822,17 @@ void RealPass::reportUnrecordedInsert() {
     if (field.size() < 4 || field.at(2) != QLatin1Char(' ')) {
       continue;
     }
-    changes << field;
+    // What pass writes: entries and recipient lists. Other files in a
+    // folder (a file manager's) are the user's own business. For a
+    // removal, only one Git has not committed (" D" or "D ").
+    const QString name = QFileInfo(field.mid(3)).fileName();
+    const bool storeFile = name.endsWith(QLatin1String(".gpg")) ||
+                           name == QLatin1String(".gpg-id");
+    const bool removed =
+        field.at(0) == QLatin1Char('D') || field.at(1) == QLatin1Char('D');
+    if (storeFile && (!removal || removed)) {
+      changes << field;
+    }
     // A rename or copy is followed by its old name.
     if (field.at(0) == QLatin1Char('R') || field.at(0) == QLatin1Char('C') ||
         field.at(1) == QLatin1Char('R') || field.at(1) == QLatin1Char('C')) {
@@ -811,6 +840,14 @@ void RealPass::reportUnrecordedInsert() {
     }
   }
   if (changes.isEmpty()) {
+    return;
+  }
+  if (removal) {
+    emit critical(tr("Deleted, not committed"),
+                  tr("This is gone from the store, but Git did not record "
+                     "the removal, so it is not pushed, and a pull or a "
+                     "teammate's copy still has it:\n\n%1")
+                      .arg(changes.join(QLatin1Char('\n'))));
     return;
   }
   emit critical(tr("Saved, not committed"),
