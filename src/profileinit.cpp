@@ -487,7 +487,7 @@ auto ProfileInit::initGit(const QString &dir, const AppSettings &s,
       dir,
       {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id"),
        QStringLiteral(".gpg-id.sig")},
-      nullptr, true);
+      nullptr, Util::HiddenEntries::Files);
   for (const QString &path : found) {
     files << base.relativeFilePath(path);
   }

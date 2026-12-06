@@ -1144,16 +1144,26 @@ auto isHiddenEntry(const QFileInfo &entry) -> bool {
 auto isStoreDirectory(const QFileInfo &entry) -> bool {
   return !isLink(entry) && entry.isDir() && !isHiddenEntry(entry);
 }
+
+/// A real hidden directory that `pass init` walks: every one but .git and
+/// .extensions, which its find prunes.
+auto isWalkedHiddenDirectory(const QFileInfo &entry) -> bool {
+  return !isLink(entry) && entry.isDir() && isHiddenEntry(entry) &&
+         entry.fileName() != QLatin1String(".git") &&
+         entry.fileName() != QLatin1String(".extensions");
+}
 } // namespace
 
 auto Util::regularFilesUnder(const QString &dir, const QStringList &nameFilters,
-                             QStringList *skipped, bool hiddenFiles,
+                             QStringList *skipped, HiddenEntries hidden,
                              QStringList *unlisted) -> QStringList {
   QStringList files;
   walkStore(
       dir,
       [&](const QFileInfo &entry) {
-        if (isStoreDirectory(entry)) {
+        if (isStoreDirectory(entry) ||
+            (hidden == HiddenEntries::FilesAndFolders &&
+             isWalkedHiddenDirectory(entry))) {
           return true;
         }
         const bool named = QDir::match(nameFilters, entry.fileName());
@@ -1168,7 +1178,8 @@ auto Util::regularFilesUnder(const QString &dir, const QStringList &nameFilters,
           }
           return false;
         }
-        if (entry.isFile() && named && (hiddenFiles || !isHiddenEntry(entry))) {
+        if (entry.isFile() && named &&
+            (hidden != HiddenEntries::Skip || !isHiddenEntry(entry))) {
           files << entry.filePath();
         }
         return false;

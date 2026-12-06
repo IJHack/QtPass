@@ -1027,9 +1027,11 @@ auto ImitatePass::recoverReencryptLeftovers(const QString &dir) -> bool {
     return path.endsWith(QStringLiteral(".tmp"));
   };
   QStringList skipped;
-  // Hidden files included: the staged name starts with a dot.
-  const QStringList leftovers = Util::regularFilesUnder(
-      QDir::cleanPath(dir), leftoverNames, &skipped, true);
+  // Hidden files included: the staged name starts with a dot. Hidden
+  // folders too: the run re-encrypts in them (below), so it stages there.
+  const QStringList leftovers =
+      Util::regularFilesUnder(QDir::cleanPath(dir), leftoverNames, &skipped,
+                              Util::HiddenEntries::FilesAndFolders);
   // One report for all of them: a box per leftover opened each from inside
   // the one before (a modal box runs the next queued critical()), and a
   // store with thousands of them overflowed the stack.
@@ -1366,8 +1368,37 @@ auto ImitatePass::commitReencrypted(const QString &fileName) -> bool {
   // -C the store so git runs there rather than in QtPass's launch directory
   // (executeBlocking sets no working directory).
   const QString store = pgit(m_settings.passStore);
+  // Hidden folders are walked (ANT-2026-4DLI3Z4U), so a .gitignore rule may
+  // match the entry. A tracked one is staged with add -u: plain add stages
+  // it under an ignored folder (.aws/) but exits 1. An untracked one the
+  // rules match (a copy in a sync tool's .stversions) is re-encrypted on
+  // disk and is not repository content, so there is nothing to commit; -f
+  // would commit copies the user chose to keep out. ls-files lists each case
+  // (check-ignore refuses the literal pathspecs set for every git run).
+  const QString gitPath = pgit(fileName);
+  const auto listed = [&](const QStringList &which) -> std::optional<bool> {
+    QString out;
+    if (execBlocking(m_settings.gitExecutable,
+                     QStringList{"-C", store, "ls-files", "-z"} + which +
+                         QStringList{"--", gitPath},
+                     &out) != 0) {
+      return std::nullopt;
+    }
+    return !out.isEmpty();
+  };
+  const std::optional<bool> tracked = listed({});
+  if (!tracked.has_value()) {
+    qCDebug(lcQtPass) << "git ls-files failed after re-encrypting:" << fileName;
+    return false;
+  }
+  if (!*tracked &&
+      listed({"--others", "--ignored", "--exclude-standard"}).value_or(false)) {
+    return true;
+  }
   if (execBlocking(m_settings.gitExecutable,
-                   {"-C", store, "add", "--", pgit(fileName)}) != 0) {
+                   *tracked
+                       ? QStringList{"-C", store, "add", "-u", "--", gitPath}
+                       : QStringList{"-C", store, "add", "--", gitPath}) != 0) {
     // The file on disk is re-encrypted correctly; only the repository is
     // now behind. Report it so the caller counts this file as failed and
     // the run is not pushed.
@@ -1379,7 +1410,7 @@ auto ImitatePass::commitReencrypted(const QString &fileName) -> bool {
                    QStringList{"-C", store} + commitArgs() +
                        QStringList{"-m",
                                    "Re-encrypt for " + path + " using QtPass.",
-                                   "--", pgit(fileName)}) != 0) {
+                                   "--", gitPath}) != 0) {
     qCDebug(lcQtPass) << "git commit failed after re-encrypting:" << fileName;
     return false;
   }
@@ -1944,11 +1975,16 @@ auto ImitatePass::entriesToReencrypt(const QString &dir, QStringList *failed)
   }
   QStringList skipped;
   QStringList unlisted;
-  // A dot-named entry (.env.gpg) too, as with `pass init`: left out, it
+  // Dot-named entries (.env.gpg) and entries in hidden folders
+  // (.aws/credentials.gpg) too, as `pass init` walks them: left out, they
   // stayed encrypted to a recipient just removed while the run reported
-  // success. A hidden folder (.git, a sync tool's .stversions) stays closed.
-  const QStringList files = Util::regularFilesUnder(
-      dir, QStringList() << "*.gpg", &skipped, true, &unlisted);
+  // success (ANT-2026-4DLI3Z4U). .git and .extensions stay closed, as pass
+  // prunes them. A copy in a sync tool's folder (.stversions) is re-encrypted
+  // to its folder's recipients like any entry; one that would gain a reader
+  // is held and named first (ANT-2026-SEN4VBBB).
+  const QStringList files =
+      Util::regularFilesUnder(dir, QStringList() << "*.gpg", &skipped,
+                              Util::HiddenEntries::FilesAndFolders, &unlisted);
   // A folder that cannot be read looked empty, and the run reported success
   // over it with its entries still encrypted to the old recipients (a key
   // just removed among them). Each is a failure: the dialog names it and

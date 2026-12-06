@@ -710,6 +710,7 @@ private Q_SLOTS:
   void initSaysTheEntriesKeepTheOldRecipientsWhenReencryptionFailsToo();
   void initWithALockedGitIndexStillReencryptsAndCommitsNothing();
   void initWithAWorkingGitCommitsTheListAndTheEntries();
+  void initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt();
   void initRefusesWhileAReencryptionRuns();
   void initTakesARelativePathInTheStore();
   void initRefusesAFolderOutsideTheStore();
@@ -720,6 +721,7 @@ private Q_SLOTS:
   void initRemovesTheOldSignatureWhenSigningIsOff();
   void reencryptWritesThroughItsOwnTemporaryFileOnly();
   void reencryptRestoresABackupWhoseOriginalIsMissing();
+  void reencryptRestoresABackupInAHiddenFolder();
   void restoreBackupDoesNotWriteThroughADanglingLink();
   void reencryptStopsWhenBackupAndOriginalBothExist();
   void reencryptRemovesStaleTemporaries();
@@ -4372,6 +4374,88 @@ void tst_imitatepass::initWithAWorkingGitCommitsTheListAndTheEntries() {
 }
 
 /**
+ * @brief Hidden folders are walked (ANT-2026-4DLI3Z4U), so an untracked copy
+ *        a .gitignore rule matches (.stversions/old.gpg) is re-encrypted too.
+ *        git add refuses it without -f; the run must neither count that as
+ *        a failure (which held the push) nor stage the copy the user chose to
+ *        keep out of the repository. A tracked entry under an ignored folder
+ *        (.aws/credentials.gpg) is still committed: plain git add stages it
+ *        but exits 1, add -u does not.
+ */
+void tst_imitatepass::initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  const QString git = QStandardPaths::findExecutable(QStringLiteral("git"));
+  if (git.isEmpty())
+    QSKIP("git not installed");
+  QTemporaryDir storeDir;
+  QTemporaryDir toolsDir;
+  QVERIFY(storeDir.isValid() && toolsDir.isValid());
+  const QString gpgLog = QDir(toolsDir.path()).filePath("gpg-argv.log");
+  AppSettings s = realGitStore(storeDir.path(), toolsDir.path(), gpgLog, git);
+  QVERIFY2(!s.passStore.isEmpty(), "setting up the Git store failed");
+  s.autoPull = false;
+  s.autoPush = false;
+  const QDir store(storeDir.path());
+  QVERIFY(store.mkpath(QStringLiteral(".stversions")));
+  QVERIFY(store.mkpath(QStringLiteral(".aws")));
+  QVERIFY(QFile::copy(store.filePath(QStringLiteral("entry0.gpg")),
+                      store.filePath(QStringLiteral(".stversions/old.gpg"))));
+  QVERIFY(QFile::copy(store.filePath(QStringLiteral("entry0.gpg")),
+                      store.filePath(QStringLiteral(".aws/credentials.gpg"))));
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("add"), QStringLiteral("--"),
+                       QStringLiteral(".aws/credentials.gpg")}),
+           0);
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("commit"), QStringLiteral("-q"),
+                       QStringLiteral("-m"), QStringLiteral("aws")}),
+           0);
+  {
+    QFile ignore(store.filePath(QStringLiteral(".git/info/exclude")));
+    QVERIFY(ignore.open(QIODevice::Append | QIODevice::Text));
+    ignore.write(".stversions/\n.aws/\n");
+  }
+
+  ImitatePass pass;
+  pass.init(s);
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy initSpy(&pass, &Pass::finishedInit);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  const QString kept = QStringLiteral("0123456789ABCDEF");
+  pass.Init(store.path() + QLatin1Char('/'), {user(kept)});
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QVERIFY(initSpy.count() > 0 || initSpy.wait(5000));
+  QCoreApplication::processEvents();
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+
+  // The three tracked entries and the ignored copy are encrypted to the new
+  // list.
+  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 4);
+  // initial, aws, the .gpg-id with its signature, one per tracked entry
+  // (.aws/credentials among them): the copy is not committed.
+  QCOMPARE(commitCount(git, storeDir.path()), 6);
+  QString status;
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("status"), QStringLiteral("--porcelain"),
+                       QStringLiteral("--untracked-files=no")},
+                      &status),
+           0);
+  QVERIFY2(status.trimmed().isEmpty(), qPrintable(status));
+  QString tracked;
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("ls-files"), QStringLiteral("--"),
+                       QStringLiteral(".stversions")},
+                      &tracked),
+           0);
+  QVERIFY2(tracked.trimmed().isEmpty(), qPrintable(tracked));
+#endif
+}
+
+/**
  * @brief Switching signing off must not leave the previous list's signature
  *        next to the new list, where pass would reject it.
  */
@@ -4497,6 +4581,35 @@ void tst_imitatepass::reencryptRestoresABackupWhoseOriginalIsMissing() {
   QVERIFY2(std::any_of(rec.statusMessages.cbegin(), rec.statusMessages.cend(),
                        [](const QString &m) { return m.contains("Restored"); }),
            "the user is told what happened");
+#endif
+}
+
+/**
+ * @brief The run re-encrypts in hidden folders too, as `pass init` does
+ *        (ANT-2026-4DLI3Z4U), so it stages there: a backup an interrupted
+ *        run left in one is put back and re-encrypted like any other.
+ */
+void tst_imitatepass::reencryptRestoresABackupInAHiddenFolder() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir store(storeDir.path());
+  QVERIFY(store.mkpath(QStringLiteral(".stash")));
+  const QString entry = store.filePath(QStringLiteral(".stash/entry0.gpg"));
+  QVERIFY(QFile::rename(store.filePath(QStringLiteral("entry0.gpg")),
+                        entry + ".reencrypt.bak"));
+  Recorder rec;
+  int encrypts = 0;
+  bool aborted = true;
+  QVERIFY2(runReencrypt(storeDir.path(), rec, &encrypts, &aborted),
+           "re-encryption must finish");
+  QVERIFY2(!aborted, qPrintable(rec.criticals.join("; ")));
+  QVERIFY2(QFile::exists(entry), "the entry must be back under its name");
+  QVERIFY(!QFile::exists(entry + ".reencrypt.bak"));
+  QCOMPARE(encrypts, 1);
 #endif
 }
 

@@ -40,6 +40,21 @@ constexpr int MS_PER_SECOND = 1000;
 class Util {
 public:
   /**
+   * @brief Which hidden entries (a name starting with a dot, or the
+   * hidden attribute) regularFilesUnder() lists and enters.
+   */
+  enum class HiddenEntries {
+    /** Neither hidden files nor hidden directories. */
+    Skip,
+    /** Hidden files (`.gpg-id`, `.env.gpg`); hidden directories stay closed. */
+    Files,
+    /**
+     * Hidden files, and hidden directories entered too, as `pass init`
+     * walks them: all but `.git` and `.extensions`, which pass prunes.
+     */
+    FilesAndFolders,
+  };
+  /**
    * @brief Set up the process the way pass sets up its own, before anything
    * runs git or gpg or writes into the store.
    *
@@ -427,7 +442,7 @@ public:
    * treats a junction as an ordinary directory (Qt marks it JunctionType,
    * not LinkType, so QDir::NoSymLinks does not see it). Hidden directories
    * (`.git`, a sync tool's version folder) are not entered either, as with
-   * QDirIterator without QDir::Hidden.
+   * QDirIterator without QDir::Hidden, unless @p hidden says so.
    *
    * @p dir itself is followed whatever it is: the configured store root is
    * commonly a symlink (`~/.password-store` to a synced folder), and it is
@@ -442,8 +457,7 @@ public:
    * @param skipped Receives what was left out although it is in the way: every
    *        linked directory, and every link or special file (FIFO, socket,
    *        device) whose name matches @p nameFilters. Null to not care.
-   * @param hiddenFiles List hidden files too (`.gpg-id`); hidden directories
-   *        stay closed regardless.
+   * @param hidden Which hidden files and directories to list and enter.
    * @param unlisted Receives every directory the walk could not read (no
    *        read permission, or a name in it that is not valid UTF-8, see
    *        hasUnreadableName()): what is in it is missing from the result,
@@ -454,7 +468,7 @@ public:
   static auto regularFilesUnder(const QString &dir,
                                 const QStringList &nameFilters,
                                 QStringList *skipped = nullptr,
-                                bool hiddenFiles = false,
+                                HiddenEntries hidden = HiddenEntries::Skip,
                                 QStringList *unlisted = nullptr) -> QStringList;
   /**
    * @brief Every real, visible directory under @p dir, walked by the same

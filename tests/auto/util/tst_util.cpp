@@ -5696,7 +5696,9 @@ void tst_util::loggingCategoryIsQuietUntilAsked() {
  * @brief The walker lists matching regular files at every depth and nothing
  *        else: a directory whose own name matches is entered, not listed; a
  *        hidden directory (.git, .stversions) is not entered at all; a hidden
- *        file is listed only when asked for.
+ *        file is listed only when asked for. Asked for hidden folders too,
+ *        it enters every one but .git and .extensions, as `pass init` does
+ *        (ANT-2026-4DLI3Z4U).
  */
 void tst_util::regularFilesUnderWalksRealDirectoriesOnly() {
   QTemporaryDir storeDir;
@@ -5704,6 +5706,9 @@ void tst_util::regularFilesUnderWalksRealDirectoriesOnly() {
   const QDir root(storeDir.path());
   QVERIFY(root.mkpath(QStringLiteral("sub/deeper")));
   QVERIFY(root.mkpath(QStringLiteral(".git/objects")));
+  QVERIFY(root.mkpath(QStringLiteral(".extensions")));
+  QVERIFY(root.mkpath(QStringLiteral(".stversions/team")));
+  QVERIFY(root.mkpath(QStringLiteral("sub/.aws")));
   QVERIFY(root.mkpath(QStringLiteral("folder.gpg")));
   QVERIFY(root.mkpath(QStringLiteral("attr")));
   const QStringList wanted{
@@ -5717,6 +5722,9 @@ void tst_util::regularFilesUnderWalksRealDirectoriesOnly() {
       root.filePath(QStringLiteral("sub/.gpg-id")),
       root.filePath(QStringLiteral(".git/objects/stash.gpg")),
       root.filePath(QStringLiteral(".git/.gpg-id")),
+      root.filePath(QStringLiteral(".extensions/ext.gpg")),
+      root.filePath(QStringLiteral(".stversions/team/old.gpg")),
+      root.filePath(QStringLiteral("sub/.aws/credentials.gpg")),
       root.filePath(QStringLiteral("sub/.dotfile.gpg")),
       root.filePath(QStringLiteral("attr/inside.gpg")),
   };
@@ -5754,7 +5762,7 @@ void tst_util::regularFilesUnderWalksRealDirectoriesOnly() {
   // Hidden files on request, hidden directories never.
   QStringList withHidden = Util::regularFilesUnder(
       storeDir.path(), {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id")},
-      nullptr, true);
+      nullptr, Util::HiddenEntries::Files);
   withHidden.sort();
   QStringList expectedWithHidden =
       wanted + attrHidden +
@@ -5762,6 +5770,20 @@ void tst_util::regularFilesUnderWalksRealDirectoriesOnly() {
                   root.filePath(QStringLiteral("sub/.dotfile.gpg"))};
   expectedWithHidden.sort();
   QCOMPARE(withHidden, expectedWithHidden);
+  // Hidden folders too: all but .git and .extensions, as pass walks them.
+  QStringList withFolders = Util::regularFilesUnder(
+      storeDir.path(), {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id")},
+      nullptr, Util::HiddenEntries::FilesAndFolders);
+  withFolders.sort();
+  QStringList expectedWithFolders =
+      wanted +
+      QStringList{root.filePath(QStringLiteral("attr/inside.gpg")),
+                  root.filePath(QStringLiteral("sub/.gpg-id")),
+                  root.filePath(QStringLiteral("sub/.dotfile.gpg")),
+                  root.filePath(QStringLiteral(".stversions/team/old.gpg")),
+                  root.filePath(QStringLiteral("sub/.aws/credentials.gpg"))};
+  expectedWithFolders.sort();
+  QCOMPARE(withFolders, expectedWithFolders);
   QCOMPARE(Util::regularFilesUnder(storeDir.path(), {QStringLiteral("*.txt")}),
            QStringList{root.filePath(QStringLiteral("notes.txt"))});
   // A relative root still yields absolute paths.
@@ -5951,8 +5973,9 @@ void tst_util::regularFilesUnderReportsFoldersItCannotRead() {
     });
     QStringList skipped;
     QStringList unlisted;
-    const QStringList files = Util::regularFilesUnder(
-        tmp.path(), {QStringLiteral("*.gpg")}, &skipped, false, &unlisted);
+    const QStringList files =
+        Util::regularFilesUnder(tmp.path(), {QStringLiteral("*.gpg")}, &skipped,
+                                Util::HiddenEntries::Skip, &unlisted);
     QCOMPARE(files, QStringList{store.filePath(QStringLiteral("mail.gpg"))});
     QCOMPARE(unlisted, QStringList{finance});
     QVERIFY2(skipped.isEmpty(), qPrintable(skipped.join(' ')));
@@ -6010,8 +6033,9 @@ void tst_util::regularFilesUnderReportsFoldersWithUnreadableNames() {
   QVERIFY(!Util::hasUnreadableName(store.filePath(QStringLiteral("team/sub"))));
   QStringList skipped;
   QStringList unlisted;
-  const QStringList files = Util::regularFilesUnder(
-      tmp.path(), {QStringLiteral("*.gpg")}, &skipped, false, &unlisted);
+  const QStringList files =
+      Util::regularFilesUnder(tmp.path(), {QStringLiteral("*.gpg")}, &skipped,
+                              Util::HiddenEntries::Skip, &unlisted);
   QCOMPARE(files, QStringList{mail});
   QCOMPARE(unlisted, (QStringList{other, team}));
 #endif
