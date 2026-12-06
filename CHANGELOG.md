@@ -129,6 +129,12 @@
   is without Git, and no commit is made
   ([#181](https://github.com/IJHack/QtPass/issues/181), ported from
   [#2506](https://github.com/IJHack/QtPass/pull/2506)).
+- With the native backend, changing the recipients re-encrypts entries
+  whose name starts with a dot (`.env`) too, as `pass init` does. They were
+  left encrypted to the previous recipients, a key just removed among them,
+  while the run reported success. Hidden folders stay closed (scan finding
+  ANT-2026-4DLI3Z4U, ported from
+  [#2267](https://github.com/IJHack/QtPass/pull/2267)).
 - With the native backend and "Automatically pull" on, the pull before an
   edit and before a re-encryption runs in the store. It ran in the folder
   QtPass was started from, so it pulled another repository or none. A
