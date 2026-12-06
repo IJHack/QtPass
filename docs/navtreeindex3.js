@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"class_pass.html#a296dba6b2dc144cdd95af8da86d2170a":[1,0,3,30],
 "class_pass.html#a2e0e5b18743a91c1b2cfe4372a4087c1":[1,0,3,14],
 "class_pass.html#a2e71b5174b4ef25a1e91d8c56177b772":[1,0,3,5],
 "class_pass.html#a2ea20eee7cbe5f1c3291ff0f7561ef3f":[1,0,3,84],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "class_programs_wizard_page.html#abe18364fc2ec95981ec28fea3690d071":[1,5,4,4],
 "class_programs_wizard_page.html#af56daa51f19a313059a61f5bc0e6bca2":[1,5,4,9],
 "class_q_progress_indicator.html":[1,5,14],
-"class_q_progress_indicator.html#a05684f369a8e1b8b790ace81adfb33d8":[1,5,14,1],
-"class_q_progress_indicator.html#a19a75488da50c1f6cd2eda473a310bf3":[1,5,14,6]
+"class_q_progress_indicator.html#a05684f369a8e1b8b790ace81adfb33d8":[1,5,14,1]
 };

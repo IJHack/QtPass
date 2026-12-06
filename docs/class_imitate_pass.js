@@ -17,6 +17,7 @@ var class_imitate_pass =
     [ "beforeExecute", "class_imitate_pass.html#afea4899feebac58489e710f4f8eba501", null ],
     [ "CancelGrep", "class_imitate_pass.html#a5938fafb40e80ab43db44d7e9a200867", null ],
     [ "cancelReencryptPath", "class_imitate_pass.html#a5cbd9d68f47d53b994ec25cecbb27436", null ],
+    [ "changesFromTheRemote", "class_imitate_pass.html#a826bd4b4adba2f60afc54509425b7cbb", null ],
     [ "ciphertextHolds", "class_imitate_pass.html#ade46d444b618d7d45549265b60462662", null ],
     [ "commitArgs", "class_imitate_pass.html#a4b215c41496b7ab0479878e357bc4dac", null ],
     [ "commitName", "class_imitate_pass.html#af0024af11e40884d3f25047475140908", null ],
