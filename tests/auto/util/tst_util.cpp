@@ -405,6 +405,8 @@ private Q_SLOTS:
   void createBackupCommitLeavesUntrackedFilesAlone();
   void commitsAreSignedWhenTheStoreAsks();
   void createBackupCommitSkipsWhenOnlyUntrackedFiles();
+  // Scan ANT-2026-K22L035R: an earlier pull's leftovers are not the user's
+  void createBackupCommitRefusesWhatThePullLeft();
   // ImitatePass::Init must stage a .gpg-id that exists on disk but is not
   // tracked by git yet (follow-up to #1685)
   void initStagesUntrackedGpgId();
@@ -5362,6 +5364,95 @@ void tst_util::createBackupCommitLeavesUntrackedFilesAlone() {
            qPrintable(QStringLiteral("tracked change must be committed, "
                                      "status: %1")
                           .arg(status.trimmed())));
+}
+
+/**
+ * @brief Scan ANT-2026-K22L035R, the rest on main: a pull that stopped
+ *        mid-checkout leaves the pulled versions of files in the work tree
+ *        with HEAD where it was. pullBeforeReencrypt() catches that in its
+ *        own run; the leftovers of an earlier pull (auto-pull off, or a
+ *        later pull that went through after the writer reverted) went into
+ *        the backup commit as the user's own, signed with their key. A
+ *        change that is a version, or a removal, from the remote history
+ *        is refused; an entry the user wrote is backed up as before.
+ */
+void tst_util::createBackupCommitRefusesWhatThePullLeft() {
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store = tmp.filePath(QStringLiteral("store"));
+  const QString remote = tmp.filePath(QStringLiteral("remote.git"));
+  const QString other = tmp.filePath(QStringLiteral("other"));
+  QVERIFY(QDir().mkpath(store));
+  QString gitExe;
+  const QString tracked = setUpBackupRepo(store, &gitExe);
+  if (gitExe.isEmpty())
+    QSKIP("git not installed - skipping createBackupCommit test");
+  QVERIFY2(!tracked.isEmpty(), "git repo setup should succeed");
+  const auto write = [](const QString &path, const QByteArray &bytes) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  const QString gone = store + QStringLiteral("/gone.gpg");
+  QVERIFY(write(gone, "to be removed\n"));
+  QVERIFY(runGit(gitExe, store, {"add", "gone.gpg"}));
+  QVERIFY(runGit(gitExe, store, {"commit", "-q", "-m", "gone"}));
+  QVERIFY(runGit(gitExe, tmp.path(), {"init", "-q", "--bare", remote}));
+  QVERIFY(runGit(gitExe, store, {"remote", "add", "origin", remote}));
+  QVERIFY(runGit(gitExe, store, {"push", "-q", "-u", "origin", "HEAD"}));
+  // Someone with push access changes one entry and removes the other.
+  QVERIFY(runGit(gitExe, tmp.path(), {"clone", "-q", remote, other}));
+  QVERIFY(runGit(gitExe, other, {"config", "user.name", "Writer"}));
+  QVERIFY(runGit(gitExe, other, {"config", "user.email", "w@example.org"}));
+  QVERIFY(runGit(gitExe, other, {"config", "commit.gpgsign", "false"}));
+  QVERIFY(write(other + QStringLiteral("/tracked.gpg"), "planted\n"));
+  QVERIFY(runGit(gitExe, other, {"rm", "-q", "gone.gpg"}));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-am", "planted"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(runGit(gitExe, store, {"fetch", "-q"}));
+
+  TestPass pass;
+  AppSettings s;
+  s.useGit = true;
+  s.gitExecutable = gitExe;
+  s.passStore = store;
+  pass.init(s);
+  QSignalSpy critical(&pass, &Pass::critical);
+  QString head;
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+  const auto refusedUnchanged = [&]() {
+    QString now;
+    return !pass.callCreateBackupCommit() && !critical.isEmpty() &&
+           critical.last().at(1).toString().contains(
+               QStringLiteral("pulled commits")) &&
+           runGit(gitExe, store, {"rev-parse", "HEAD"}, &now) && now == head;
+  };
+
+  // A checkout that stopped part way: the pulled version, HEAD as it was.
+  QVERIFY(write(tracked, "planted\n"));
+  QVERIFY(refusedUnchanged());
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
+  // A removal the pull made.
+  QVERIFY(QFile::remove(gone));
+  QVERIFY(refusedUnchanged());
+  QVERIFY(runGit(gitExe, store, {"checkout", "--", "gone.gpg"}));
+
+  // The writer reverts and the next pull goes through around the
+  // leftover: still the remote's version, not the user's.
+  QVERIFY(runGit(gitExe, other, {"revert", "--no-edit", "HEAD"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(write(tracked, "planted\n"));
+  QVERIFY(runGit(gitExe, store, {"pull", "-q", "--ff-only"}));
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+  QVERIFY(refusedUnchanged());
+  const int refusals = critical.count();
+
+  // An entry the user wrote is backed up, as before.
+  QVERIFY(write(tracked, "the user's own\n"));
+  QVERIFY(pass.callCreateBackupCommit());
+  QCOMPARE(critical.count(), refusals);
+  QString subject;
+  QVERIFY(runGit(gitExe, store, {"log", "-1", "--format=%s"}, &subject));
+  QCOMPARE(subject.trimmed(), QStringLiteral("Backup before re-encryption"));
 }
 
 /**

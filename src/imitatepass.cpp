@@ -1466,6 +1466,102 @@ auto listsUnmergedPath(const QString &porcelain) -> bool {
 }
 } // namespace
 
+auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
+  *known = true;
+  const QString git = m_settings.gitExecutable;
+  const QString store = pgit(m_settings.passStore);
+  // What the commit would record, against HEAD, paths relative to the
+  // store (git runs with -C the store).
+  QString diff;
+  if (execBlocking(git,
+                   {"-C", store, "diff", "HEAD", "--name-status", "-z",
+                    "--no-renames", "--relative", "--", "."},
+                   &diff) != 0) {
+    *known = false;
+    return false;
+  }
+  QStringList modified;
+  QStringList removed;
+  const QStringList fields = diff.split(QChar(u'\0'), Qt::SkipEmptyParts);
+  for (qsizetype i = 0; i + 1 < fields.size(); i += 2) {
+    const QString status = fields.at(i).trimmed();
+    if (status == QLatin1String("M") || status == QLatin1String("T")) {
+      modified << fields.at(i + 1);
+    } else if (status == QLatin1String("D")) {
+      removed << fields.at(i + 1);
+    }
+  }
+  if (modified.isEmpty() && removed.isEmpty()) {
+    return false;
+  }
+  // Every version and removal the remote-tracking branches have had at
+  // those paths, merges included (-m): a merge can bring a version too.
+  QString history;
+  if (execBlocking(git,
+                   QStringList{"--literal-pathspecs", "-C", store, "log",
+                               "--remotes", "-m", "--format=", "--raw",
+                               "--no-abbrev", "-z", "--no-renames",
+                               "--relative", "--"} +
+                       modified + removed,
+                   &history) != 0) {
+    *known = false;
+    return false;
+  }
+  QHash<QString, QSet<QString>> versions;
+  QSet<QString> removedThere;
+  const QStringList records = history.split(QChar(u'\0'));
+  for (qsizetype i = 0; i + 1 < records.size(); ++i) {
+    // ":<mode> <mode> <blob> <blob> <status>", then the path.
+    const QString meta = records.at(i).trimmed();
+    if (!meta.startsWith(u':')) {
+      continue;
+    }
+    const QStringList parts = meta.split(u' ', Qt::SkipEmptyParts);
+    const QString &path = records.at(++i);
+    if (parts.size() < 5) {
+      continue;
+    }
+    if (parts.at(4).startsWith(u'D')) {
+      removedThere.insert(path);
+    } else {
+      versions[path].insert(parts.at(3));
+    }
+  }
+  for (const QString &path : std::as_const(removed)) {
+    if (removedThere.contains(path)) {
+      return true;
+    }
+  }
+  QStringList candidates;
+  for (const QString &path : std::as_const(modified)) {
+    if (versions.contains(path)) {
+      candidates << path;
+    }
+  }
+  if (candidates.isEmpty()) {
+    return false;
+  }
+  // The bytes as `add -u` would record them.
+  QString blobs;
+  if (execBlocking(git,
+                   QStringList{"-C", store, "hash-object", "--"} + candidates,
+                   &blobs) != 0) {
+    *known = false;
+    return false;
+  }
+  const QStringList hashes = blobs.split(u'\n', Qt::SkipEmptyParts);
+  if (hashes.size() != candidates.size()) {
+    *known = false;
+    return false;
+  }
+  for (qsizetype i = 0; i < candidates.size(); ++i) {
+    if (versions.value(candidates.at(i)).contains(hashes.at(i).trimmed())) {
+      return true;
+    }
+  }
+  return false;
+}
+
 auto ImitatePass::createBackupCommit() -> bool {
   if (!reencryptUsesGit()) {
     return true;
@@ -1517,6 +1613,26 @@ auto ImitatePass::createBackupCommit() -> bool {
     return false;
   }
   if (!storeStatus.trimmed().isEmpty()) {
+    // Scan ANT-2026-K22L035R: what an earlier pull left half checked out
+    // would go into this commit as the user's own, signed with their key.
+    bool known = true;
+    const bool fromRemote = changesFromTheRemote(&known);
+    if (!known) {
+      if (!m_reencryptCancel.load())
+        emit critical(
+            tr("Backup commit failed"),
+            tr("Could not inspect git status. Re-encryption was aborted."));
+      return false;
+    }
+    if (fromRemote) {
+      if (!m_reencryptCancel.load())
+        emit critical(tr("Backup commit failed"),
+                      tr("The pull stopped before the store was up to date "
+                         "with its remote, and may have left files of the "
+                         "pulled commits in it. Check the store with git "
+                         "before re-encrypting."));
+      return false;
+    }
     if (execBlocking(git, {"-C", store, "add", "-u", "--", "."}) != 0 ||
         execBlocking(git, QStringList{"-C", store} + commitArgs() +
                               QStringList{"-m", "Backup before re-encryption",
