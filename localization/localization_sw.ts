@@ -3180,7 +3180,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) haikutoa nenosiri. Angalia programu ya pwgen kwenye mipangilio, au zima &quot;Tumia pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4157,16 +4157,14 @@ Yafanyie commit, yaondoe au yapuuze kwa Git kwanza, kisha jaribu tena.</translat
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Imefutwa, haijafanyiwa commit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Kipengee hiki hakipo tena kwenye hifadhi, lakini Git haikurekodi kuondolewa kwake, kwa hivyo hakujasukumwa, na pull au nakala ya mwenzako bado inakihifadhi:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
