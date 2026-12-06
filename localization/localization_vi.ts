@@ -3170,7 +3170,7 @@ Tiếp tục?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) không trả về mật khẩu nào. Vui lòng kiểm tra chương trình pwgen trong phần cài đặt, hoặc tắt tính năng &quot;Sử dụng pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4141,16 +4141,14 @@ Hãy commit, xóa hoặc cho Git bỏ qua chúng trước, rồi thử lại.</t
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Đã xóa, chưa commit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Mục này không còn trong kho, nhưng Git chưa ghi nhận việc xóa, nên việc xóa chưa được đẩy lên, và một lần pull hoặc bản sao của đồng đội vẫn còn mục này:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
