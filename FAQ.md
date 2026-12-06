@@ -235,6 +235,16 @@ QtPass cannot tell such a line from one a team wrote on purpose, so it refuses b
 
 Before 2.0 such a line was encrypted to without a word.
 
+### Saving asks "Give this entry new readers?"
+
+With a signing key for recipient lists, QtPass asks before a save that may hand an entry to someone you did not expect. It names everyone the entry would be encrypted to.
+The question comes when you edit an entry, or add one, in a folder that takes its recipients from a folder above it, and this device does not know the folder's entries.
+"Know" means: saved from this device, or already there when this device first opened the store.
+
+A folder that someone renamed after removing its own recipient list looks exactly like that. So does a folder a teammate made and filled after you first opened the store: there the question is a false alarm, once per entry you edit, and for new entries until you have saved one in that folder.
+
+Do not press **Save** by habit. Check the names. If the folder should have its own, shorter list, or you do not remember the folder under this name, press **Cancel** and look at the Git log of the store first.
+
 ### Users lists "Key not found in keyring" or "Not looked up in keyring"
 
 The **Users** dialog ticks every key that a line in `.gpg-id` names, by fingerprint, key ID (of the key, or of one of its subkeys when the line ends in `!`), email address or any of its user IDs.
