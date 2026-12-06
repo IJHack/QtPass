@@ -1540,7 +1540,8 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
     return false;
   }
   QHash<QString, QSet<QString>> versions;
-  QSet<QString> removedThere;
+  // Per path, the versions a remote commit removed.
+  QHash<QString, QSet<QString>> removedThere;
   const QStringList records = history.split(QChar(u'\0'));
   for (qsizetype i = 0; i + 1 < records.size(); ++i) {
     // ":<mode> <mode> <blob> <blob> <status>", then the path.
@@ -1554,14 +1555,37 @@ auto ImitatePass::changesFromTheRemote(bool *known) -> bool {
       continue;
     }
     if (parts.at(4).startsWith(u'D')) {
-      removedThere.insert(path);
+      removedThere[path].insert(parts.at(2));
     } else {
       versions[path].insert(parts.at(3));
     }
   }
+  // A removal counts when the remote removed the version HEAD has: an
+  // entry removed once and added back since is the user's to remove.
+  QStringList gone;
   for (const QString &path : std::as_const(removed)) {
     if (removedThere.contains(path)) {
-      return true;
+      gone << path;
+    }
+  }
+  if (!gone.isEmpty()) {
+    QString tree;
+    if (execBlocking(git,
+                     QStringList{"--literal-pathspecs", "-C", store, "ls-tree",
+                                 "-z", "HEAD", "--"} +
+                         gone,
+                     &tree) != 0) {
+      *known = false;
+      return false;
+    }
+    // "<mode> <type> <blob>\t<path>", relative to the store.
+    for (const QString &line : tree.split(QChar(u'\0'), Qt::SkipEmptyParts)) {
+      const qsizetype tab = line.indexOf(u'\t');
+      const QStringList parts = line.left(tab).split(u' ', Qt::SkipEmptyParts);
+      if (tab > 0 && parts.size() == 3 &&
+          removedThere.value(line.mid(tab + 1)).contains(parts.at(2))) {
+        return true;
+      }
     }
   }
   QStringList candidates;

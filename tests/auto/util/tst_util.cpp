@@ -5446,6 +5446,21 @@ void tst_util::createBackupCommitRefusesWhatThePullLeft() {
   QVERIFY(refusedUnchanged());
   QVERIFY(runGit(gitExe, store, {"checkout", "--", "tracked.gpg"}));
 
+  // An entry the remote removed once and has again since, in other bytes:
+  // removing it now is the user's doing, backed up.
+  QVERIFY(write(other + QStringLiteral("/gone.gpg"), "back again\n"));
+  QVERIFY(runGit(gitExe, other, {"commit", "-q", "-am", "back"}));
+  QVERIFY(runGit(gitExe, other, {"push", "-q"}));
+  QVERIFY(runGit(gitExe, store, {"pull", "-q", "--ff-only"}));
+  QVERIFY(QFile::remove(gone));
+  {
+    const int before = critical.count();
+    QVERIFY(pass.callCreateBackupCommit());
+    QCOMPARE(critical.count(), before);
+  }
+  QVERIFY(runGit(gitExe, store, {"reset", "-q", "--hard", "HEAD~1"}));
+  QVERIFY(runGit(gitExe, store, {"rev-parse", "HEAD"}, &head));
+
   // A merge that keeps this side's version still brought the other's.
   QVERIFY(runGit(gitExe, other, {"checkout", "-q", "-b", "side"}));
   QVERIFY(write(other + QStringLiteral("/tracked.gpg"), "merged in\n"));
