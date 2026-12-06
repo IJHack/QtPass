@@ -665,176 +665,203 @@ The value will still be saved as entered.</source>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="234"/>
-        <location filename="../src/imitatepass.cpp" line="465"/>
-        <location filename="../src/imitatepass.cpp" line="806"/>
+        <location filename="../src/imitatepass.cpp" line="286"/>
+        <location filename="../src/imitatepass.cpp" line="530"/>
+        <location filename="../src/imitatepass.cpp" line="884"/>
         <source>Check .gpg-id file signature!</source>
         <translation>.gpg-id ਫਾਈਲ ਦੇ ਦਸਤਖਤ ਦੀ ਜਾਂਚ ਕਰੋ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="785"/>
+        <location filename="../src/imitatepass.cpp" line="863"/>
         <source>Signature for %1 is invalid.</source>
         <translation>%1 ਲਈ ਸਿਗਨੇਚਰ ਵਿਅਥਕ ਹੈ.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="241"/>
-        <location filename="../src/imitatepass.cpp" line="919"/>
+        <location filename="../src/imitatepass.cpp" line="293"/>
+        <location filename="../src/imitatepass.cpp" line="997"/>
         <source>Can not edit</source>
         <translation>ਸੰਪੂਰਣ ਨਾ ਕਰ ਸਕਦਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="242"/>
-        <location filename="../src/imitatepass.cpp" line="920"/>
+        <location filename="../src/imitatepass.cpp" line="211"/>
+        <location filename="../src/imitatepass.cpp" line="217"/>
+        <location filename="../src/imitatepass.cpp" line="231"/>
+        <source>Git pull failed</source>
+        <translation type="unfinished">ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="212"/>
+        <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
+        <translation type="unfinished">ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਇਹ ਜਾਂਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ ਕਿ ਸਟੋਰ ਵਿੱਚ ਅਣਮਿਲਾਈਆਂ ਫ਼ਾਈਲਾਂ ਹਨ ਜਾਂ ਨਹੀਂ। ਮੁੜ ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="218"/>
+        <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
+        <translation type="unfinished">ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਸਟੋਰ ਵਿੱਚ ਅਣ-ਮਰਜ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਰਹਿ ਗਈਆਂ ਹਨ। ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਟਕਰਾਅ ਹੱਲ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="232"/>
+        <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
+        <translation type="unfinished">ਪੁੱਲ ਸਟੋਰ ਦੇ ਆਪਣੇ ਰਿਮੋਟ ਨਾਲ ਅੱਪ ਟੂ ਡੇਟ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਰੁਕ ਗਿਆ, ਅਤੇ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇਸ ਵਿੱਚ ਪੁੱਲ ਕੀਤੇ ਕਮਿਟਾਂ ਦੀਆਂ ਫਾਈਲਾਂ ਛੱਡ ਗਿਆ ਹੋਵੇ। ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਸਟੋਰ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="238"/>
+        <source>Git pull failed, re-encrypting the store as it is</source>
+        <translation type="unfinished">ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ, ਸਟੋਰ ਨੂੰ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="294"/>
+        <location filename="../src/imitatepass.cpp" line="998"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>ਕੋਈ ਨਹੀਂ ਰੀਡ ਕਰ ਸਕੀਆ ਜਾਂਦਾ ਐਨਕ੍ਰਿਪਟ ਕੀ ਵਰਤਣ ਲਈ, .gpg-id ਫਾਇਲ ਮਿਸ਼ਰਤ ਜਾਂ ਅਸਥਿਰ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="312"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
         <source>Refusing to delete through a link</source>
         <translation>ਲਿੰਕ ਰਾਹੀਂ ਮਿਟਾਉਣ ਤੋਂ ਇਨਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="313"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>&quot;%1&quot; ਇੱਕ ਸਿੰਬਾਲਿਕ ਲਿੰਕ ਦੇ ਹੇਠਾਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਸਟੋਰ ਵਿੱਚ ਨਹੀਂ ਹੈ ਅਤੇ ਮਿਟਾਇਆ ਨਹੀਂ ਗਿਆ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="343"/>
-        <location filename="../src/imitatepass.cpp" line="352"/>
+        <location filename="../src/imitatepass.cpp" line="408"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>Delete failed</source>
         <translation>ਮਿਟਾਉਣਾ ਅਸਫਲ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="344"/>
+        <location filename="../src/imitatepass.cpp" line="409"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>%1 ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਜੋ ਹਟਾਇਆ ਜਾ ਸਕਦਾ ਸੀ ਉਹ ਹਟ ਗਿਆ ਹੈ; ਇਸ ਵਿੱਚ ਜੋ ਬਚਿਆ ਹੈ ਉਸਦੀ ਜਾਂਚ ਕਰੋ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="353"/>
+        <location filename="../src/imitatepass.cpp" line="418"/>
         <source>Could not remove %1: %2</source>
         <translation>%1 ਨੂੰ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="401"/>
+        <location filename="../src/imitatepass.cpp" line="466"/>
         <source>Cannot update</source>
         <translation>ਨਹੀਂ ਅਪਡੇਟ ਕਰਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="402"/>
+        <location filename="../src/imitatepass.cpp" line="467"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>ਲਿਖਣ ਲਈ .gpg-id ਖੋਲ੍ਹਣ ਵਿੱਚ ਅਸਫਲ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="421"/>
+        <location filename="../src/imitatepass.cpp" line="486"/>
         <source>Check selected users!</source>
         <translation>ਚੁਣੀਆਂ ਜਾਂਦੀਆਂ ਵਰਤਕਾਰਾਂ ਨੂੰ ਜਾਂਚਣਾ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="422"/>
+        <location filename="../src/imitatepass.cpp" line="487"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>ਚੁਣੀਆਂ ਗਈਆਂ ਕਿਸੇ ਵੀ ਕੁੰਜੀ ਵਿੱਚ ਗੁਪਤ ਕੁੰਜੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।
 ਤੁਸੀਂ ਕਿਸੇ ਵੀ ਨਵੇਂ ਜੋੜੇ ਗਏ ਪਾਸਵਰਡ ਨੂੰ ਡੀਕ੍ਰਿਪਟ ਨਹੀਂ ਕਰ ਸਕੋਗੇ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="460"/>
+        <location filename="../src/imitatepass.cpp" line="525"/>
         <source>GPG signing failed!</source>
         <translation>ਗੀਪੀ ਸਾਇਨਿੰਗ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="461"/>
+        <location filename="../src/imitatepass.cpp" line="526"/>
         <source>Failed to sign %1.</source>
         <translation>%1 ਸਾਇਨ ਕਰਨ ਵਿੱਚ ਅਸਫਲ ਹੋ ਗਿਆ.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="574"/>
+        <location filename="../src/imitatepass.cpp" line="652"/>
         <source>No signing key!</source>
         <translation>ਸਾਇਨਿੰਗ ਖ਼ਾਸ਼ਾ ਨਹੀਂ ਹੈ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="575"/>
+        <location filename="../src/imitatepass.cpp" line="653"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>ਕੋਈ ਵੀ ਗੁਪਤ ਦਸਤਖਤ ਕੁੰਜੀਆਂ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।
 ਤੁਸੀਂ ਉਪਭੋਗਤਾ ਸੂਚੀ ਨੂੰ ਬਦਲਣ ਦੇ ਯੋਗ ਨਹੀਂ ਹੋਵੋਗੇ!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="773"/>
+        <location filename="../src/imitatepass.cpp" line="851"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>ਸਾਈਨਿੰਗ ਕੀ %1 ਇੱਕ ਤੋਂ ਵੱਧ ਕੀਆਂ ਵਿੱਚ ਮੌਜੂਦ ਹੈ: %2। gpg ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਦੇ ਵੀ ਆਧਾਰ &apos;ਤੇ ਦਸਤਖਤ ਨੂੰ ਪਰਖ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਕੋਈ ਵੀ ਦਸਤਖਤ ਕੀਤੀ ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ। ਜੋ ਕੀ ਕਿਸੇ ਹੋਰ ਦੀ ਸਾਈਨਿੰਗ ਕੀ ਨੂੰ ਸਬ-ਕੀ ਵਜੋਂ ਰੱਖਦੀ ਹੈ, ਉਹ ਜਾਣਬੁੱਝ ਕੇ ਅਜਿਹੀ ਬਣਾਈ ਗਈ ਹੈ: ਇਸਦੀ ਜਾਂਚ ਕਰੋ, ਅਤੇ ਜੇ ਤੁਹਾਨੂੰ ਇਸਦੀ ਉਮੀਦ ਨਹੀਂ ਸੀ ਤਾਂ ਇਸਨੂੰ ਮਿਟਾਓ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="987"/>
-        <location filename="../src/imitatepass.cpp" line="1185"/>
-        <location filename="../src/imitatepass.cpp" line="1263"/>
+        <location filename="../src/imitatepass.cpp" line="1065"/>
+        <location filename="../src/imitatepass.cpp" line="1276"/>
+        <location filename="../src/imitatepass.cpp" line="1362"/>
         <source>Re-encryption failed</source>
         <translation>ਰੀ-ਐੱਨਕ੍ਰਿਪਟ ਸਫਲਤਾ ਨਹੀਂ ਹੋਈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="988"/>
+        <location filename="../src/imitatepass.cpp" line="1066"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>%1 ਨੂੰ ਬਦਲਣ ਵਿੱਚ ਅਸਫਲ। ਅਸਲ ਨੂੰ ਬਹਾਲ ਕੀਤਾ ਗਿਆ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1018"/>
+        <location filename="../src/imitatepass.cpp" line="1096"/>
         <source>Creating backup commit</source>
         <translation>ਬੇਕਪ ਕਮਿਟ ਦੀ ਸ਼ੁਰੂਆਤ ਕਰਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1033"/>
-        <location filename="../src/imitatepass.cpp" line="1041"/>
+        <location filename="../src/imitatepass.cpp" line="1112"/>
+        <location filename="../src/imitatepass.cpp" line="1122"/>
         <source>Backup commit failed</source>
         <translation>ਬੇਕਪ ਕਮਿਟ ਵਿਖੇ ਫਾਈਲ ਦੀ ਗੱਲ ਹੋਈ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1034"/>
+        <location filename="../src/imitatepass.cpp" line="1113"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>ਕੋਈ ਨਹੀਂ ਜਾਂਚ ਗਿਟ ਸਥਿਤੀ ਦੀ ਪਰਖ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ। ਫਿਰ ਸੈਲਫ-ਇੰਕ੍ਰਿਪਟੇਸ਼ਨ ਅਬੋਰਡ ਹੋ ਗਿਆ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1042"/>
+        <location filename="../src/imitatepass.cpp" line="1123"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>ਫਿਰ ਸੈਲਫ-ਇੰਕ੍ਰਿਪਟੇਸ਼ਨ ਅਬੋਰਡ ਹੋਣ ਦੇ ਕਾਰਨ ਗਿਟ ਬੈਕਆਪ ਬਣਾਉਣ ਵਿੱਚ ਵਿਫਲ ਹੋ ਗਿਆ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1092"/>
+        <location filename="../src/imitatepass.cpp" line="1175"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>ਸੂਚੀ ਵਿੱਚ ਕੋਈ ਵੀ: ਇਹ ਨਹੀਂ ਦੱਸਿਆ ਜਾ ਸਕਦਾ ਕਿ ਇਹ ਐਂਟਰੀ ਕੌਣ ਪੜ੍ਹ ਸਕਦਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1127"/>
+        <location filename="../src/imitatepass.cpp" line="1210"/>
         <source>Re-encrypting from folder %1</source>
         <translation>ਸੈਲਫ-ਇੰਕ੍ਰਿਪਟੇਸ਼ਨ ਕਰਨ ਦੀ ਪ੍ਰਕਿਰਿਆ ਫੋਲਡਰ %1 ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਰਹੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1130"/>
-        <location filename="../src/imitatepass.cpp" line="1290"/>
+        <location filename="../src/imitatepass.cpp" line="197"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
         <source>Updating password-store</source>
         <translation>ਸੈਲਫ-ਪਾਸਵਰਡ ਸਟੋਰ ਨੂੰ ਅਪ-ਡੇਟ ਕਰਦਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1196"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>GPG ID verification failed</source>
         <translation>ਗੀਪੀ ਐਇਡ ਯਾਦੀ ਸਹੀ ਨਹੀਂ ਕੀਤੀ ਗਈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1197"/>
+        <location filename="../src/imitatepass.cpp" line="1296"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>ਡਾਇਰੈਕਟਰੀ ਲਈ .gpg-id ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1594"/>
+        <location filename="../src/imitatepass.cpp" line="1693"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Git ਚੱਲਣਯੋਗ ਫਾਈਲ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ, git ਨੂੰ ਛੱਡਿਆ ਜਾ ਰਿਹਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1186"/>
-        <location filename="../src/imitatepass.cpp" line="1264"/>
+        <location filename="../src/imitatepass.cpp" line="1277"/>
+        <location filename="../src/imitatepass.cpp" line="1363"/>
         <source>Failed to re-encrypt %1</source>
         <translation>%1 ਰੀਏਂਕ੍ਰਿਪਟ ਕੀਤੇ ਜਾਣ ਵਿੱਚ ਅਸਫਲ ਹੋਇਆ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1270"/>
+        <location filename="../src/imitatepass.cpp" line="1369"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>ਮੁੜ-ਇਨਕ੍ਰਿਪਸ਼ਨ ਨੇ %n ਐਂਟਰੀ ਨੂੰ ਜਿਵੇਂ ਸੀ ਉਵੇਂ ਹੀ ਛੱਡ ਦਿੱਤਾ: ਇਸਨੂੰ ਨਵੇਂ ਪਾਠਕ ਮਿਲ ਜਾਂਦੇ। ਰਿਮੋਟ &apos;ਤੇ ਪੁਸ਼ ਨਹੀਂ ਕੀਤਾ ਜਾ ਰਿਹਾ।</numerusform>
@@ -842,38 +869,38 @@ You will not be able to change the user list!</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1275"/>
+        <location filename="../src/imitatepass.cpp" line="1374"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>%1 ਦੀ ਰੀਏਂਕ੍ਰਿਪਟ ਪੂਰੀ ਹੋਈ ਹੈ, %2 ਸਫਲ ਨਹੀਂ ਹੋਇਆ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1281"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>ਸੈਟਲਾਈਟ ਪਾਸਵਰਡ ਨੂੰ ਫਿਰ ਸੀਮਤ ਕੀਤਾ ਜਾਣਾ ਹੈ: %1 ਫਾਇਲਾਂ ਦੀ ਫਿਰ ਸੀਮਤ ਕੀਤੀ ਜਾਵੇਗੀ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1450"/>
+        <location filename="../src/imitatepass.cpp" line="1549"/>
         <source>Move failed</source>
         <translation>ਭੇਜਣਾ ਅਸਫਲ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1451"/>
+        <location filename="../src/imitatepass.cpp" line="1550"/>
         <source>Could not move %1 to %2.</source>
         <translation>%1 ਨੂੰ %2 ਵਿੱਚ ਭੇਜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1514"/>
-        <location filename="../src/imitatepass.cpp" line="1522"/>
-        <location filename="../src/imitatepass.cpp" line="1529"/>
-        <location filename="../src/imitatepass.cpp" line="1539"/>
+        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1621"/>
+        <location filename="../src/imitatepass.cpp" line="1628"/>
+        <location filename="../src/imitatepass.cpp" line="1638"/>
         <source>Copy failed</source>
         <translation>ਕਾਪੀ ਅਸਫਲ</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1523"/>
-        <location filename="../src/imitatepass.cpp" line="1530"/>
-        <location filename="../src/imitatepass.cpp" line="1540"/>
+        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1622"/>
+        <location filename="../src/imitatepass.cpp" line="1629"/>
+        <location filename="../src/imitatepass.cpp" line="1639"/>
         <source>Could not copy %1 to %2.</source>
         <translation>%1 ਨੂੰ %2 ਵਿੱਚ ਕਾਪੀ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।</translation>
     </message>
@@ -1078,8 +1105,8 @@ You will not be able to change the user list!</source>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="943"/>
-        <location filename="../src/mainwindow.cpp" line="1142"/>
+        <location filename="../src/mainwindow.cpp" line="955"/>
+        <location filename="../src/mainwindow.cpp" line="1161"/>
         <source>Search Password</source>
         <translation>ਪਾਸਵਰਡ ਖੋਜੋ</translation>
     </message>
@@ -1147,7 +1174,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/mainwindow.ui" line="376"/>
         <location filename="../src/mainwindow.ui" line="379"/>
-        <location filename="../src/mainwindow.cpp" line="1804"/>
+        <location filename="../src/mainwindow.cpp" line="1869"/>
         <source>Add password</source>
         <translation>ਪਾਸਵਰਡ ਜੋੜੋ</translation>
     </message>
@@ -1159,21 +1186,21 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/mainwindow.ui" line="387"/>
         <location filename="../src/mainwindow.ui" line="390"/>
-        <location filename="../src/mainwindow.cpp" line="1803"/>
+        <location filename="../src/mainwindow.cpp" line="1868"/>
         <source>Add folder</source>
         <translation>ਜੋੜ ਫੋਲਡਰ</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="395"/>
         <location filename="../src/mainwindow.ui" line="398"/>
-        <location filename="../src/mainwindow.cpp" line="1811"/>
+        <location filename="../src/mainwindow.cpp" line="1876"/>
         <source>Edit</source>
         <translation>ਸੰਪਾਦਿਤ ਕਰੋ</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="403"/>
         <location filename="../src/mainwindow.ui" line="406"/>
-        <location filename="../src/mainwindow.cpp" line="1825"/>
+        <location filename="../src/mainwindow.cpp" line="1890"/>
         <source>Delete</source>
         <translation>ਮਾਰੋ</translation>
     </message>
@@ -1214,7 +1241,7 @@ You will not be able to change the user list!</source>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
-        <location filename="../src/mainwindow.cpp" line="1805"/>
+        <location filename="../src/mainwindow.cpp" line="1870"/>
         <source>Users</source>
         <translation>ਵਿਸ਼ਵਾਸੀ</translation>
     </message>
@@ -1234,34 +1261,34 @@ You will not be able to change the user list!</source>
         <translation>ਸੰਰਚਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="368"/>
+        <location filename="../src/mainwindow.cpp" line="378"/>
         <source>Welcome to QtPass %1</source>
         <translation>ਵੈਲਕਮ ਟੀਪੀਐਸ %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="455"/>
+        <location filename="../src/mainwindow.cpp" line="465"/>
         <source>Clear</source>
         <translation>ਸਾਫ਼ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="456"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Clear output</source>
         <translation>ਸੁਧਾਰ ਕੀਤੇ ਦਿਖਾਓ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="464"/>
+        <location filename="../src/mainwindow.cpp" line="474"/>
         <source>Process Output</source>
         <translation>ਪ੍ਰਕਿਰਿਆ ਨਿਕਾਸ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="654"/>
-        <location filename="../src/mainwindow.cpp" line="667"/>
+        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="677"/>
         <source>Updating password-store</source>
         <translation>ਪਾਸਵਰਡ-ਸਟੋਰ ਅਪ-ਟੇਈਟ ਕਰਦਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="833"/>
-        <location filename="../src/mainwindow.cpp" line="1193"/>
+        <location filename="../src/mainwindow.cpp" line="843"/>
+        <location filename="../src/mainwindow.cpp" line="1212"/>
         <source>Content hidden</source>
         <translation>ਮਾਹਿਤ ਗੁਪਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ</translation>
     </message>
@@ -1274,45 +1301,45 @@ You will not be able to change the user list!</source>
         <translation type="vanished">ਆਟੀਓ ਕੋਡ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="894"/>
-        <location filename="../src/mainwindow.cpp" line="912"/>
-        <location filename="../src/mainwindow.cpp" line="1471"/>
+        <location filename="../src/mainwindow.cpp" line="906"/>
+        <location filename="../src/mainwindow.cpp" line="924"/>
+        <location filename="../src/mainwindow.cpp" line="1529"/>
         <source>OTP code copied to clipboard</source>
         <translation>ਆਟੀਓ ਕੋਡ ਨੂੰ ਕਲਿਪਬੋਰਡ ਵਿੱਚ ਕੱਢ ਦਿੱਤਾ ਗਿਆ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="914"/>
-        <location filename="../src/mainwindow.cpp" line="1454"/>
+        <location filename="../src/mainwindow.cpp" line="926"/>
+        <location filename="../src/mainwindow.cpp" line="1512"/>
         <source>No OTP code found in this password entry</source>
         <translation>ਇਸ ਪਾਸਵਰਡ ਵਿੱਚ ਆਟੀਓ ਕੋਡ ਨਹੀਂ ਮਿਲਦਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="947"/>
+        <location filename="../src/mainwindow.cpp" line="959"/>
         <source>Password and Content hidden</source>
         <translation>ਪਾਸਵਰਡ ਅਤੇ ਕੰਟੈਂਟ ਗੁਪਤ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1037"/>
+        <location filename="../src/mainwindow.cpp" line="1049"/>
         <source>Looking for: %1</source>
         <translation>ਲੱਭਦਿਆਂ ਹੈ: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1088"/>
+        <location filename="../src/mainwindow.cpp" line="1100"/>
         <source>Searching…</source>
         <translation>ਖੋਜ ਕਰਨ…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1118"/>
+        <location filename="../src/mainwindow.cpp" line="1137"/>
         <source>Search content (regex)</source>
         <translation>ਸਮੱਗਰੀ ਖੋਜੋ (regex)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1179"/>
+        <location filename="../src/mainwindow.cpp" line="1198"/>
         <source>No matches found.</source>
         <translation>ਕੋਈ ਮੇਲ ਨਹੀਂ ਮਿਲਿਆ।</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1203"/>
+        <location filename="../src/mainwindow.cpp" line="1222"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>%n ਮੈਚ ਖੋਜਾ</numerusform>
@@ -1320,7 +1347,7 @@ You will not be able to change the user list!</source>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1204"/>
+        <location filename="../src/mainwindow.cpp" line="1223"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>%n ਇੰਟਰੀ ਵਿੱਚ ਹੈ.</numerusform>
@@ -1328,18 +1355,19 @@ You will not be able to change the user list!</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1294"/>
+        <location filename="../src/mainwindow.cpp" line="1313"/>
         <source>Invalid name</source>
         <translation>ਅਜਿਹਾ ਨਾਮ ਵਿਅਰਥ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1295"/>
+        <location filename="../src/mainwindow.cpp" line="1314"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>ਇਹ ਨਾਮ ਪਾਸਵਰਡ ਸਟੋਰ ਤੋਂ ਬਾਹਰ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰੇਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਹੋਰ ਨਾਮ ਚੁਣੋ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1342"/>
-        <location filename="../src/mainwindow.cpp" line="1902"/>
+        <location filename="../src/mainwindow.cpp" line="1392"/>
+        <location filename="../src/mainwindow.cpp" line="1407"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>New file</source>
         <translation>ਨਵੀਂ ਫਾਈਲ</translation>
     </message>
@@ -1350,43 +1378,43 @@ You will not be able to change the user list!</source>
 (%1 ਵਿੱਚ ਰੱਖੀ ਜਾਵੇਗੀ)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="57"/>
+        <location filename="../src/mainwindow.cpp" line="58"/>
         <source>a decrypt</source>
         <translation>ਡੀਕ੍ਰਿਪਸ਼ਨ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="64"/>
+        <location filename="../src/mainwindow.cpp" line="65"/>
         <source>a command</source>
         <translation>ਕਮਾਂਡ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="175"/>
+        <location filename="../src/mainwindow.cpp" line="185"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation>ਕਾਰਵਾਈ ਦਾ ਸਮਾਂ ਖਤਮ ਹੋ ਗਿਆ; ਇੰਟਰਫੇਸ ਮੁੜ ਚਾਲੂ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="181"/>
-        <location filename="../src/mainwindow.cpp" line="428"/>
+        <location filename="../src/mainwindow.cpp" line="191"/>
+        <location filename="../src/mainwindow.cpp" line="438"/>
         <source>Stop %1, which is still running</source>
         <translation>ਅਜੇ ਵੀ ਚੱਲ ਰਹੀ %1 ਨੂੰ ਰੋਕੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="374"/>
+        <location filename="../src/mainwindow.cpp" line="384"/>
         <source>Stop</source>
         <translation>ਰੋਕੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="377"/>
+        <location filename="../src/mainwindow.cpp" line="387"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation>ਅਜੇ ਵੀ ਚੱਲ ਰਹੇ gpg, git ਜਾਂ pass ਦੇ ਕੰਮ ਨੂੰ ਰੋਕੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="395"/>
+        <location filename="../src/mainwindow.cpp" line="405"/>
         <source>Stop %1?</source>
         <translation>%1 ਰੋਕਣੀ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="396"/>
+        <location filename="../src/mainwindow.cpp" line="406"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -1395,127 +1423,139 @@ Stop it anyway?</source>
 ਫਿਰ ਵੀ ਰੋਕਣੀ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="412"/>
+        <location filename="../src/mainwindow.cpp" line="422"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation>%1 ਪੂਰੀ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਰੋਕ ਦਿੱਤੀ ਗਈ; ਸਟੋਰ ਅੰਸ਼ਕ ਰੂਪ ਵਿੱਚ ਬਦਲਿਆ ਹੋ ਸਕਦਾ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="425"/>
         <source>Stopped %1.</source>
         <translation>%1 ਰੋਕ ਦਿੱਤੀ ਗਈ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="881"/>
+        <location filename="../src/mainwindow.cpp" line="893"/>
         <source>Could not decrypt this password entry</source>
         <translation>ਇਸ ਪਾਸਵਰਡ ਐਂਟਰੀ ਨੂੰ ਡੀਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1123"/>
+        <location filename="../src/mainwindow.cpp" line="1142"/>
         <source>Content search uses POSIX basic regular expressions (pass grep).</source>
         <translation>ਸਮੱਗਰੀ ਖੋਜ POSIX ਬੇਸਿਕ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਰਤਦੀ ਹੈ (pass grep)।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1125"/>
+        <location filename="../src/mainwindow.cpp" line="1144"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation>ਸਮੱਗਰੀ ਖੋਜ Perl-ਅਨੁਕੂਲ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ (PCRE) ਵਰਤਦੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1343"/>
+        <location filename="../src/mainwindow.cpp" line="1393"/>
         <source>New password file: 
 (Will be placed in %1 )</source>
         <translation>ਨਵੀਂ ਪਾਸਵਰਡ ਫਾਈਲ:
 (%1 ਵਿੱਚ ਰੱਖੀ ਜਾਵੇਗੀ)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1383"/>
+        <location filename="../src/mainwindow.cpp" line="1441"/>
         <source> and the whole content?</source>
         <translation> ਅਤੇ ਸਾਰੀ ਸਮੱਗਰੀ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1393"/>
+        <location filename="../src/mainwindow.cpp" line="1451"/>
         <source> and the whole content? &lt;br&gt;&lt;strong&gt;Attention: there are unexpected files in the given folder, check them before continue.&lt;/strong&gt;</source>
         <translation> ਅਤੇ ਸਾਰੀ ਸਮੱਗਰੀ? &lt;br&gt;&lt;strong&gt;ਧਿਆਨ ਦਿਓ: ਦਿੱਤੇ ਗਏ ਫੋਲਡਰ ਵਿੱਚ ਅਣਕਿਆਸੀ ਫਾਈਲਾਂ ਹਨ, ਜਾਰੀ ਰੱਖਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਨਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।&lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete folder?</source>
         <translation>ਫੋਲਡਰ ਮਿਟਾਉਣਾ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete password?</source>
         <translation>ਪਾਸਵਰਡ ਮਿਟਾਉਣਾ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1403"/>
+        <location filename="../src/mainwindow.cpp" line="1461"/>
         <source>Are you sure you want to delete %1%2?</source>
         <translation>ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ &apos;ਤੇ %1%2 ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1449"/>
+        <location filename="../src/mainwindow.cpp" line="1507"/>
         <source>No password selected for OTP generation</source>
         <translation>ਕੀ ਪਾਸਵਰਡ ਨਿਯੁਕਤ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1619"/>
+        <location filename="../src/mainwindow.cpp" line="1677"/>
         <source>Profile changed to %1</source>
         <translation>ਪ੍ਰੋਫਾਈਲ %1 ਵਿੱਚ ਬਦਲੀ ਗਈ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1802"/>
+        <location filename="../src/mainwindow.cpp" line="1867"/>
         <source>Open folder with file manager</source>
         <translation>ਖੋਜ ਦਰਵਾਜ਼ਾ ਨਾਲ ਫਾਈਲ ਮੈਨੇਜਰ ਨਾਲ ਖੋਲ੍ਹ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1817"/>
+        <location filename="../src/mainwindow.cpp" line="1882"/>
         <source>Rename folder</source>
         <translation>ਬਦਲ ਕਰਨ ਦਾ ਪੈਠਰਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1821"/>
+        <location filename="../src/mainwindow.cpp" line="1886"/>
         <source>Rename password</source>
         <translation>ਬਦਲ ਕੀਤਾ ਪਾਸਵਰਡ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1831"/>
+        <location filename="../src/mainwindow.cpp" line="1896"/>
         <source>Share</source>
         <translation>ਸ਼ੇਅਰ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1841"/>
+        <location filename="../src/mainwindow.cpp" line="1906"/>
         <source>Re-encrypt all passwords</source>
         <translation>ਸਾਰੇ ਪਾਸਵਰਡਾਂ ਨੂੰ ਫਿਰ ਗੋਪਨੀਯਤਾ ਕਰਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1846"/>
+        <location filename="../src/mainwindow.cpp" line="1911"/>
         <source>Export my public key...</source>
         <translation>ਮੇਰੀ ਜ਼ਿੰਦਗੀ ਦੀ ਪਬਲਿਕ ਕੀ ਐਕਸਪੋਰਟ...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1852"/>
+        <location filename="../src/mainwindow.cpp" line="1917"/>
         <source>Add recipient...</source>
         <translation>ਜੋੜੋ ਪ੍ਰਾਪਤਕਾਰ...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1857"/>
+        <location filename="../src/mainwindow.cpp" line="1922"/>
         <source>What is this?</source>
         <translation>ਇਹ ਕੀ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1903"/>
+        <location filename="../src/mainwindow.cpp" line="1969"/>
         <source>New Folder: 
 (Will be placed in %1 )</source>
         <translation>ਨਵਾਂ ਫੋਲਡਰ:
 (%1 ਵਿੱਚ ਰੱਖਿਆ ਜਾਵੇਗਾ)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1915"/>
-        <location filename="../src/mainwindow.cpp" line="2098"/>
+        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2022"/>
+        <source>Hidden folder</source>
+        <translation type="unfinished">ਲੁਕਿਆ ਹੋਇਆ ਫੋਲਡਰ</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
+        <location filename="../src/mainwindow.cpp" line="2023"/>
+        <source>A folder that starts with a dot would be hidden from the list: %1</source>
+        <translation type="unfinished">ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1989"/>
+        <location filename="../src/mainwindow.cpp" line="2198"/>
         <source>Error</source>
         <translation>ਗਲਤੀ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1916"/>
+        <location filename="../src/mainwindow.cpp" line="1990"/>
         <source>Failed to create folder: %1</source>
         <translation>ਫੋਰਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲਤਾ: %1</translation>
     </message>
@@ -1524,38 +1564,39 @@ Stop it anyway?</source>
         <translation type="vanished">.gpg-ਐਇਡ ਫਾਈਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲਤਾ: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
+        <location filename="../src/mainwindow.cpp" line="2076"/>
         <source>Rename file</source>
         <translation>ਰਿਨੈਮ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
         <source>Rename Folder To: </source>
         <translation>ਰਿਨੈਮ ਫੋਰਡਰ ਟੂ: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
         <source>Rename File To: </source>
         <translation>ਰਿਨੇਮ ਫਾਈਲ ਨੂੰ ਕਿਉਂਜ਼ ਕਰੋ </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2075"/>
+        <location filename="../src/mainwindow.cpp" line="2175"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>ਇਸ ਐਂਟਰੀ ਵਿੱਚ OTP ਸੀਕ੍ਰੇਟ ਹੈ, ਪਾਸਵਰਡ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2099"/>
+        <location filename="../src/mainwindow.cpp" line="2199"/>
         <source>Directory does not exist: %1</source>
         <translation>ਦਿਰੈਸ਼ਰੀ ਨਹੀਂ ਮਿਲਦਾ: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2104"/>
+        <location filename="../src/mainwindow.cpp" line="2204"/>
         <source>Re-encrypt passwords</source>
         <translation>ਫਾਇਲਾਂ ਦੀ ਗੋਪਨੀਯਤਾ ਕਰਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2105"/>
+        <location filename="../src/mainwindow.cpp" line="2205"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -1572,7 +1613,7 @@ Continue?</source>
 ਜਾਰੀ ਰੱਖਣਾ ਹੈ?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2144"/>
+        <location filename="../src/mainwindow.cpp" line="2244"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... ਅਤੇ %n ਹੋਰ</numerusform>
@@ -1580,12 +1621,12 @@ Continue?</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
+        <location filename="../src/mainwindow.cpp" line="2247"/>
         <source>Give these entries new readers?</source>
         <translation>ਇਹਨਾਂ ਐਂਟਰੀਆਂ ਨੂੰ ਨਵੇਂ ਪਾਠਕ ਦੇਣੇ ਹਨ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2248"/>
         <source>Re-encrypting would make these entries readable by someone on the folder&apos;s recipient list who cannot read them now:
 
 %1
@@ -1598,18 +1639,18 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 ਕਿਸੇ ਹੋਰ ਫੋਲਡਰ ਤੋਂ ਕਾਪੀ ਕੀਤੀ ਐਂਟਰੀ ਇਸ ਤਰ੍ਹਾਂ ਇੱਥੇ ਆ ਸਕਦੀ ਹੈ। ਫਿਰ ਵੀ ਇਹਨਾਂ ਨੂੰ ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰਨਾ ਹੈ?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2180"/>
-        <location filename="../src/mainwindow.cpp" line="2199"/>
+        <location filename="../src/mainwindow.cpp" line="2280"/>
+        <location filename="../src/mainwindow.cpp" line="2299"/>
         <source>Export Public Key</source>
         <translation>ਜਨਤਕ ਕੀ ਐਕਸਪੋਰਟ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2181"/>
+        <location filename="../src/mainwindow.cpp" line="2281"/>
         <source>&lt;h3&gt;Export Your Public Key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;ਆਪਣੀ ਜਨਤਕ ਕੀ ਐਕਸਪੋਰਟ ਕਰੋ&lt;/h3&gt;&lt;p&gt;ਕੋਈ ਸਾਈਨਿੰਗ ਕੀ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ। QtPass ਸੈਟਿੰਗਜ਼ &amp;gt; GPG ਕੁੰਜੀਆਂ ਵਿੱਚ ਇੱਕ ਸੈੱਟ ਕਰੋ, ਜਾਂ ਟਰਮੀਨਲ ਵਿੱਚ ਇਹ ਚਲਾਓ:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;ਫਿਰ ਫਾਈਲ ਆਪਣੇ ਸਾਥੀਆਂ ਨੂੰ ਭੇਜੋ।&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2200"/>
+        <location filename="../src/mainwindow.cpp" line="2300"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -1618,17 +1659,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2202"/>
+        <location filename="../src/mainwindow.cpp" line="2302"/>
         <source>No output from gpg.</source>
         <translation>gpg ਤੋਂ ਕੋਈ ਆਉਟਪੁੱਟ ਨਹੀਂ।</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2229"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Sharing Passwords with GPG</source>
         <translation>GPG ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝੇ ਕਰਨਾ</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2230"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>&lt;h3&gt;Sharing Passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;GPG ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝੇ ਕਰਨਾ&lt;/h3&gt;&lt;p&gt;ਹੋਰ ਵਰਤੋਂਕਾਰਾਂ ਨਾਲ ਪਾਸਵਰਡ ਸਾਂਝੇ ਕਰਨ ਲਈ:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;ਆਪਣੀ ਜਨਤਕ ਕੁੰਜੀ ਐਕਸਪੋਰਟ ਕਰੋ&lt;/b&gt; ਅਤੇ ਇਸਨੂੰ ਸਾਥੀਆਂ ਨੂੰ ਭੇਜੋ&lt;/li&gt;&lt;li&gt;&lt;b&gt;ਸਾਥੀਆਂ ਦੀਆਂ ਜਨਤਕ ਕੁੰਜੀਆਂ ਨੂੰ ਆਯਾਤ ਕਰੋ&lt;/b&gt; ਆਪਣੀ GPG keyring ਵਿੱਚ&lt;/li&gt;&lt;li&gt;&lt;b&gt;ਪਾਸਵਰਡਾਂ ਨੂੰ ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕਰੋ&lt;/b&gt; ਤਾਂ ਜੋ ਸਾਰੇ ਪ੍ਰਾਪਤਕਰਤਾ ਉਹਨਾਂ ਨੂੰ ਡਿਕ੍ਰਿਪਟ ਕਰ ਸਕਣ&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;ਸਿਰਫ਼ ਉਹ ਲੋਕ ਜਿਨ੍ਹਾਂ ਕੋਲ ਮੇਲ ਖਾਂਦੀ ਗੁਪਤ ਕੁੰਜੀ ਹੈ, ਪਾਸਵਰਡਾਂ ਨੂੰ ਡਿਕ੍ਰਿਪਟ ਕਰ ਸਕਦੇ ਹਨ।&lt;/p&gt;&lt;p&gt;&lt;b&gt;ਸੁਝਾਅ:&lt;/b&gt; ਸਾਰੇ ਸਾਂਝੇ ਫੋਲਡਰਾਂ ਲਈ ਇੱਕੋ GPG ਕੁੰਜੀ ਦੀ ਵਰਤੋਂ ਕਰੋ।&lt;/p&gt;&lt;p&gt;ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ FAQ ਵੇਖੋ।&lt;/p&gt;</translation>
     </message>
@@ -1644,121 +1685,147 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="185"/>
+        <location filename="../src/pass.cpp" line="188"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>ਸੰਰਚਿਤ GPG ਹੋਮ %1 ਮੌਜੂਦ ਨਹੀਂ ਹੈ, ਮੂਲ ਕੀਰਿੰਗ ਵਰਤੀ ਜਾ ਰਹੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="193"/>
+        <location filename="../src/pass.cpp" line="196"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>ਸੰਰਚਿਤ GPG ਹੋਮ %1 ਮੌਜੂਦ ਨਹੀਂ ਹੈ, ਵਾਤਾਵਰਣ ਤੋਂ GNUPGHOME %2 ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="213"/>
+        <location filename="../src/pass.cpp" line="216"/>
         <source>Invalid password length</source>
         <translation>ਬੈਪਸ ਦੀ ਲੰਬਾਈ ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="214"/>
+        <location filename="../src/pass.cpp" line="217"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>ਜ਼ੀਰੋ ਲੰਬਾਈ ਨਾਲ ਪੈਸਵਰਡ ਤਿਆਰ ਕਰਨ ਦੇ ਸਮੂਹ ਵਿੱਚ ਨਹੀਂ ਹੋ ਸਕਦਾ.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="255"/>
+        <location filename="../src/pass.cpp" line="243"/>
+        <location filename="../src/pass.cpp" line="258"/>
+        <source>Password generation failed</source>
+        <translation type="unfinished">ਪਾਸਵਰਡ ਬਣਾਉਣਾ ਅਸਫਲ ਰਿਹਾ</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="244"/>
+        <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) ਨੇ ਕੋਈ ਪਾਸਵਰਡ ਨਹੀਂ ਦਿੱਤਾ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="259"/>
+        <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="273"/>
         <source>No characters chosen</source>
         <translation>ਕੋਈ ਪ੍ਰਤੀਨਿਧਤਾ ਚੁਣੀ ਗਈ ਨਹੀਂ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="256"/>
+        <location filename="../src/pass.cpp" line="274"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>ਕਿਸੇ ਵੀ ਪ੍ਰਤੀਨਿਧਤਾ ਦੀ ਚੋਣ ਕਰਨ ਲਈ ਸੈੱਟ ਵਿੱਚ ਕੋਈ ਹਿੱਸਾ ਨਹੀਂ ਹੈ!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="512"/>
+        <location filename="../src/pass.cpp" line="530"/>
         <source>No GPG executable configured</source>
         <translation>ਕੋਈ GPG ਐਗਜ਼ੀਕਿਊਟੇਬਲ ਸੰਰਚਿਤ ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="645"/>
+        <location filename="../src/pass.cpp" line="663"/>
         <source>A recipient key is held twice</source>
         <translation>ਇੱਕ ਪ੍ਰਾਪਤਕਰਤਾ ਕੀ ਇੱਕ ਤੋਂ ਵੱਧ ਕੀਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="646"/>
+        <location filename="../src/pass.cpp" line="664"/>
         <source>Cannot check the recipient keys</source>
         <translation>ਪ੍ਰਾਪਤਕਰਤਾ ਕੀਆਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="720"/>
+        <location filename="../src/pass.cpp" line="738"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation>gpg ਕੀਰਿੰਗ ਦੀ ਸੂਚੀ ਨਹੀਂ ਬਣਾ ਸਕਿਆ, ਇਸ ਲਈ QtPass ਇਹ ਨਹੀਂ ਦੱਸ ਸਕਦਾ ਕਿ ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀ ਵਿੱਚ ਹਰ ਕੀ ਆਈਡੀ ਅਤੇ ਫਿੰਗਰਪ੍ਰਿੰਟ ਸਿਰਫ਼ ਇੱਕ ਕੀ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਕੁਝ ਵੀ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="728"/>
+        <location filename="../src/pass.cpp" line="746"/>
         <source>%1 is held by more than one key: %2</source>
         <translation>%1 ਇੱਕ ਤੋਂ ਵੱਧ ਕੀਆਂ ਵਿੱਚ ਮੌਜੂਦ ਹੈ: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="732"/>
+        <location filename="../src/pass.cpp" line="750"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>gpg ਇਹਨਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਲਈ ਵੀ ਇਨਕ੍ਰਿਪਟ ਕਰ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਇਸ ਸੂਚੀ ਲਈ ਕੁਝ ਵੀ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ। ਜੋ ਕੀ ਕਿਸੇ ਹੋਰ ਦੀ ਕੀ ਨੂੰ ਸਬ-ਕੀ ਵਜੋਂ ਰੱਖਦੀ ਹੈ, ਉਹ ਜਾਣਬੁੱਝ ਕੇ ਅਜਿਹੀ ਬਣਾਈ ਗਈ ਹੈ: ਇਸਦੀ ਜਾਂਚ ਕਰੋ, ਅਤੇ ਜੇ ਤੁਹਾਨੂੰ ਇਸਦੀ ਉਮੀਦ ਨਹੀਂ ਸੀ ਤਾਂ ਇਸਨੂੰ ਮਿਟਾਓ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="822"/>
-        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="867"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>ਗੀਪੀ ਕੀ ਦੇਸ਼ ਹੈ, ਮੁੱਖ ਤੌਰ &apos;ਤੇ ਬਿਨਾਂ ਵਿਆਜ਼ ਅਤੇ ਪ੍ਰਕਿਰਿਆ ਦੀ ਸਥਿਤੀ ਵਿੱਚ। ਮੁੱਖ ਗੀਪੀ ਕੀ ਨੂੰ ਬਹੁਤ ਜ਼ਿਆਦਾ ਸਥਿਰ ਅਤੇ ਵਧੇਰੇ ਮਾਹੌਲ ਵਿੱਚ ਕੀਟਨਾਂ ਦੀ ਜ਼ਰੂਰਤ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="827"/>
-        <location filename="../src/pass.cpp" line="846"/>
+        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="872"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>ਐੱਨਕ੍ਰਿਪਸ਼ਨ ਫੇਲ ਗਈ: ਜੀਪੀਜੀ ਖਾਸਣ ਦੀ ਮਾਤਰਾ ਹੋਵੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="831"/>
-        <location filename="../src/pass.cpp" line="851"/>
+        <location filename="../src/pass.cpp" line="857"/>
+        <location filename="../src/pass.cpp" line="877"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>ਐੱਨਕ੍ਰਿਪਸ਼ਨ ਫੇਲ ਗਈ: ਪ੍ਰਾਪਤਕਰਤਾ ਜੀਪੀਜੀ ਖਾਸਣ ਦੀ ਮਾਤਰਾ ਨਹੀਂ ਲੱਭੀ ਜਾ ਸਕਦੀ ਜਾਂ ਵਿਅਰਥ ਹੈ। ਚੈਕ ਕਰੋ ਕਿ ਗ੍ਰੀਡ-ਆਈਡ ਵਿੱਚ ਖਾਸਣ ਦੀ ID ਸਰੀਰਕ ਹੈ ਅਤੇ ਸ਼ਾਮਲ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="835"/>
-        <location filename="../src/pass.cpp" line="855"/>
+        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="881"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>ਐੱਨਕ੍ਰਿਪਸ਼ਨ ਫੇਲ ਗਈ: ਆਪਣੇ ਜੀਪੀਜੀ ਖਾਸਣ ਦੀ ਵਿਧੀ ਚੈਕ ਕਰੋ।</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1277"/>
+        <location filename="../src/pass.cpp" line="1498"/>
+        <source>Update in progress</source>
+        <translation type="unfinished">ਅੱਪਡੇਟ ਜਾਰੀ ਹੈ</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1499"/>
+        <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
+        <translation type="unfinished">ਪਾਸਵਰਡ ਸਟੋਰ ਅੱਪਡੇਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ (ਗਿਟ ਪੁੱਲ ਚੱਲ ਰਿਹਾ ਹੈ)। ਇਸਦੇ ਪੂਰਾ ਹੋਣ ਤੱਕ ਉਡੀਕ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1542"/>
         <source>it starts with a byte-order mark</source>
         <translation>ਇਹ ਬਾਈਟ-ਆਰਡਰ ਮਾਰਕ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1280"/>
+        <location filename="../src/pass.cpp" line="1545"/>
         <source>it holds a NUL byte</source>
         <translation>ਇਸ ਵਿੱਚ ਇੱਕ NUL ਬਾਈਟ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1283"/>
+        <location filename="../src/pass.cpp" line="1548"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation>ਇਸ ਵਿੱਚ Windows ਲਾਈਨ ਅੰਤ (ਕੈਰਿਜ ਰਿਟਰਨ) ਹਨ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1287"/>
+        <location filename="../src/pass.cpp" line="1552"/>
         <source>it is not valid UTF-8</source>
         <translation>ਇਹ ਵੈਧ UTF-8 ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1296"/>
+        <location filename="../src/pass.cpp" line="1561"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation>ਲਾਈਨ %1 ਵਿੱਚ ਸਪੇਸ ਅਤੇ ਟੈਬ ਤੋਂ ਇਲਾਵਾ ਹੋਰ ਖਾਲੀ ਥਾਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1302"/>
+        <location filename="../src/pass.cpp" line="1567"/>
         <source>line %1 starts with a dash</source>
         <translation>ਲਾਈਨ %1 ਡੈਸ਼ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1307"/>
+        <location filename="../src/pass.cpp" line="1572"/>
         <source>its last line has no line end</source>
         <translation>ਇਸਦੀ ਆਖਰੀ ਲਾਈਨ ਦਾ ਕੋਈ ਲਾਈਨ ਅੰਤ ਨਹੀਂ ਹੈ</translation>
     </message>
@@ -1880,14 +1947,28 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="416"/>
+        <location filename="../src/passworddialog.cpp" line="418"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>otpauth:// URI ਜਾਂ base32 ਸੀਕ੍ਰੇਟ</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="449"/>
+        <location filename="../src/passworddialog.cpp" line="451"/>
         <source>Invalid OTP secret</source>
         <translation>ਅਵੈਧ OTP ਸੀਕ੍ਰੇਟ</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/passworddialog.cpp" line="714"/>
+        <source>This entry has a line of %n character(s), too long to edit here.</source>
+        <translation type="unfinished">
+            <numerusform>ਇਸ ਐਂਟਰੀ ਵਿੱਚ %n ਅੱਖਰ ਦੀ ਇੱਕ ਲਾਈਨ ਹੈ, ਜੋ ਇੱਥੇ ਸੋਧਣ ਲਈ ਬਹੁਤ ਲੰਬੀ ਹੈ।</numerusform>
+            <numerusform>ਇਸ ਐਂਟਰੀ ਵਿੱਚ %n ਅੱਖਰਾਂ ਦੀ ਇੱਕ ਲਾਈਨ ਹੈ, ਜੋ ਇੱਥੇ ਸੋਧਣ ਲਈ ਬਹੁਤ ਲੰਬੀ ਹੈ।</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1408"/>
+        <location filename="../src/mainwindow.cpp" line="2077"/>
+        <source>A name or folder that starts with a dot would be hidden from the list.</source>
+        <translation type="unfinished">ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਨਾਮ ਜਾਂ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ।</translation>
     </message>
 </context>
 <context>
@@ -1903,6 +1984,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddisplaypanel.cpp" line="130"/>
         <location filename="../src/passworddisplaypanel.cpp" line="169"/>
         <location filename="../src/passworddisplaypanel.cpp" line="212"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="257"/>
         <source>Password</source>
         <translation>ਪਾਸਵਰਡ</translation>
     </message>
@@ -1912,13 +1994,13 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>%1 ਨੂੰ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹੋ</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="343"/>
-        <location filename="../src/passworddisplaypanel.cpp" line="356"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="352"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="365"/>
         <source>OTP Code</source>
         <translation>ਆਟੀਓ ਕੋਡ</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="344"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="353"/>
         <source>No OTP code found in this password entry</source>
         <translation>ਇਸ ਪਾਸਵਰਡ ਵਿੱਚ ਆਟੀਓ ਕੋਡ ਨਹੀਂ ਮਿਲਦਾ</translation>
     </message>
@@ -2002,37 +2084,37 @@ If you did not change who may read this folder, its recipient list may have been
         <translation>ਗੀਪੀ ਕੀ ਜੋੜ ਤਿਆਰ ਕਰਨ ਦੇ ਸਮੇਂ ਸਫਲਤਾ ਹਾਸਲ ਕੀਤੀ ਗਈ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="514"/>
+        <location filename="../src/qtpass.cpp" line="518"/>
         <source>Clipboard cleared</source>
         <translation>ਕਲਪੀਬੋਰਡ ਖਾਲੀ ਕੀਤਾ ਗਿਆ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="516"/>
+        <location filename="../src/qtpass.cpp" line="520"/>
         <source>Clipboard not cleared</source>
         <translation>ਕਲਪੀਬੋਰਡ ਨਹੀਂ ਖਾਲੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="612"/>
+        <location filename="../src/qtpass.cpp" line="618"/>
         <source>Copied to clipboard</source>
         <translation>ਕੱਪੀ ਕੀਤਾ ਗਿਆ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="635"/>
+        <location filename="../src/qtpass.cpp" line="641"/>
         <source>Could not start qrencode: %1</source>
         <translation>qrencode ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: %1</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="643"/>
+        <location filename="../src/qtpass.cpp" line="649"/>
         <source>qrencode did not finish in time</source>
         <translation>qrencode ਸਮੇਂ ਸਿਰ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="655"/>
+        <location filename="../src/qtpass.cpp" line="661"/>
         <source>qrencode crashed</source>
         <translation>qrencode ਕਰੈਸ਼ ਹੋ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="656"/>
+        <location filename="../src/qtpass.cpp" line="662"/>
         <source>qrencode exited with code %1</source>
         <translation>qrencode ਕੋਡ %1 ਨਾਲ ਬੰਦ ਹੋਇਆ</translation>
     </message>
@@ -2040,81 +2122,125 @@ If you did not change who may read this folder, its recipient list may have been
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="55"/>
+        <location filename="../src/realpass.cpp" line="80"/>
         <source>Git pull failed: %1</source>
         <translation>Git ਪੁੱਲ ਅਸਫਲ: %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="103"/>
+        <location filename="../src/realpass.cpp" line="156"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
         <translation>ਇਸ ਐਂਟਰੀ ਦੀ ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀ pass ਵਿੱਚ ਵੱਖਰੀ ਤਰ੍ਹਾਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ। ਕੁਝ ਵੀ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="158"/>
+        <location filename="../src/realpass.cpp" line="219"/>
+        <source>Cannot check the recipient lists</source>
+        <translation type="unfinished">ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀਆਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="221"/>
+        <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
+        <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
+        <translation type="unfinished">%1 ਵਿੱਚ ਇੱਕ ਫਾਈਲ ਜਾਂ ਫੋਲਡਰ ਹੈ ਜਿਸਦਾ ਨਾਮ ਵੈਧ UTF-8 ਨਹੀਂ ਹੈ। QtPass ਇਹ ਨਹੀਂ ਦੇਖ ਸਕਦਾ ਕਿ ਉਸ ਨਾਮ ਦੇ ਪਿੱਛੇ ਕੀ ਹੈ, ਜਦਕਿ pass ਉਸਨੂੰ ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰ ਦਿੰਦਾ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਇਸਦਾ ਨਾਮ ਬਦਲੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="257"/>
+        <source>it is a link to a file that is not there</source>
+        <translation type="unfinished">ਇਹ ਇੱਕ ਅਜਿਹੀ ਫਾਈਲ ਦਾ ਲਿੰਕ ਹੈ ਜੋ ਮੌਜੂਦ ਨਹੀਂ ਹੈ</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="260"/>
         <source>it is not a regular file of at most 64 KiB</source>
         <translation>ਇਹ ਵੱਧ ਤੋਂ ਵੱਧ 64 KiB ਦੀ ਸਧਾਰਨ ਫਾਈਲ ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="165"/>
+        <location filename="../src/realpass.cpp" line="267"/>
         <source>Recipient list reads differently</source>
         <translation>ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀ ਵੱਖਰੀ ਤਰ੍ਹਾਂ ਪੜ੍ਹੀ ਜਾਂਦੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="167"/>
+        <location filename="../src/realpass.cpp" line="269"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation>pass %1 ਨੂੰ QtPass (%2) ਤੋਂ ਵੱਖਰੀ ਤਰ੍ਹਾਂ ਪੜ੍ਹਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਅਜਿਹੇ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਲਈ ਇਨਕ੍ਰਿਪਟ ਕਰ ਸਕਦਾ ਹੈ ਜਿਹਨਾਂ ਨੂੰ ਵਰਤੋਂਕਾਰ ਡਾਇਲਾਗ ਨਹੀਂ ਦਿਖਾਉਂਦਾ, ਜਾਂ ਸੂਚੀ ਦੀ ਕਿਸੇ ਚੋਣ ਨਾਲ gpg ਚਲਾ ਸਕਦਾ ਹੈ। ਕੁਝ ਵੀ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਉਸ ਫੋਲਡਰ ਲਈ ਵਰਤੋਂਕਾਰ ਵਿੱਚ ਪ੍ਰਾਪਤਕਰਤਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਸੂਚੀ ਨੂੰ ਨਵੇਂ ਸਿਰੇ ਤੋਂ ਲਿਖਣ ਲਈ ਠੀਕ ਹੈ ਦਬਾਓ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="193"/>
+        <location filename="../src/realpass.cpp" line="295"/>
         <source>Refusing to delete a link</source>
         <translation>ਲਿੰਕ ਮਿਟਾਉਣ ਤੋਂ ਇਨਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="194"/>
+        <location filename="../src/realpass.cpp" line="296"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
         <translation>&quot;%1&quot; ਇੱਕ ਸਿੰਬਾਲਿਕ ਲਿੰਕ ਹੈ, ਸਟੋਰ ਦਾ ਫੋਲਡਰ ਨਹੀਂ, ਇਸ ਲਈ ਇਸਨੂੰ ਮਿਟਾਇਆ ਨਹੀਂ ਗਿਆ। ਜੇ ਤੁਹਾਡਾ ਇਹੀ ਇਰਾਦਾ ਸੀ ਤਾਂ ਲਿੰਕ ਨੂੰ QtPass ਤੋਂ ਬਾਹਰ ਹਟਾਓ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="205"/>
+        <location filename="../src/realpass.cpp" line="307"/>
         <source>Refusing to delete through a link</source>
         <translation>ਲਿੰਕ ਰਾਹੀਂ ਮਿਟਾਉਣ ਤੋਂ ਇਨਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="206"/>
+        <location filename="../src/realpass.cpp" line="308"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>&quot;%1&quot; ਇੱਕ ਸਿੰਬਾਲਿਕ ਲਿੰਕ ਦੇ ਹੇਠਾਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਸਟੋਰ ਵਿੱਚ ਨਹੀਂ ਹੈ ਅਤੇ ਮਿਟਾਇਆ ਨਹੀਂ ਗਿਆ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="622"/>
         <source>Refusing to move or copy through a link</source>
         <translation>ਲਿੰਕ ਰਾਹੀਂ ਭੇਜਣ ਜਾਂ ਕਾਪੀ ਕਰਨ ਤੋਂ ਇਨਕਾਰ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="511"/>
+        <location filename="../src/realpass.cpp" line="623"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
         <translation>ਸਰੋਤ ਜਾਂ ਮੰਜ਼ਿਲ ਸਟੋਰ ਤੋਂ ਬਾਹਰ ਹੈ, ਜਾਂ ਕਿਸੇ ਅਜਿਹੇ ਸਿੰਬਾਲਿਕ ਲਿੰਕ ਦੇ ਪਿੱਛੇ ਹੈ ਜੋ ਇਸ ਤੋਂ ਬਾਹਰ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ, ਇਸ ਲਈ ਕਾਰਵਾਈ ਨਹੀਂ ਕੀਤੀ ਗਈ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="533"/>
+        <location filename="../src/realpass.cpp" line="645"/>
         <source>Not moved</source>
         <translation>ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="534"/>
-        <location filename="../src/realpass.cpp" line="558"/>
+        <location filename="../src/realpass.cpp" line="646"/>
+        <location filename="../src/realpass.cpp" line="670"/>
         <source>Not copied</source>
         <translation>ਕਾਪੀ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="535"/>
+        <location filename="../src/realpass.cpp" line="647"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation>%1 ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਹੈ, ਅਤੇ pass ਇਸਨੂੰ ਬਦਲ ਦਿੰਦਾ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ; ਪਹਿਲਾਂ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦਾ ਨਾਮ ਬਦਲੋ।</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="559"/>
+        <location filename="../src/realpass.cpp" line="671"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation>%1 ਇੱਕ ਸਿੰਬਾਲਿਕ ਲਿੰਕ ਹੈ। ਇਸਨੂੰ ਰੱਖਣ ਵਾਲੇ ਫੋਲਡਰ ਨੂੰ ਕਾਪੀ ਕਰਨ ਨਾਲ, ਕੁਝ ਸਿਸਟਮਾਂ &apos;ਤੇ, ਉਹ ਚੀਜ਼ ਸਟੋਰ ਵਿੱਚ ਕਾਪੀ ਹੋ ਸਕਦੀ ਹੈ ਜਿਸ ਵੱਲ ਇਹ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ। ਕੁਝ ਵੀ ਕਾਪੀ ਨਹੀਂ ਕੀਤਾ ਗਿਆ; ਪਹਿਲਾਂ ਲਿੰਕ ਹਟਾਓ।</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="846"/>
+        <source>Deleted, not committed</source>
+        <translation type="unfinished">ਮਿਟਾਇਆ ਗਿਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="847"/>
+        <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+
+%1</source>
+        <translation type="unfinished">ਇਹ ਸਟੋਰ ਵਿੱਚੋਂ ਹਟ ਗਿਆ ਹੈ, ਪਰ Git ਨੇ ਹਟਾਉਣ ਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਇਆ, ਅਤੇ ਕਿਸੇ ਪੁੱਲ ਜਾਂ ਕਿਸੇ ਸਾਥੀ ਦੀ ਕਾਪੀ ਵਿੱਚ ਇਹ ਅਜੇ ਵੀ ਹੈ:
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="853"/>
+        <source>Saved, not committed</source>
+        <translation type="unfinished">ਸੇਵ ਹੋਇਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="854"/>
+        <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
+
+%1</source>
+        <translation type="unfinished">ਤਬਦੀਲੀ ਸਟੋਰ ਵਿੱਚ ਹੈ, ਪਰ Git ਨੇ ਇਸਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਈ, ਅਤੇ ਕੋਈ ਪੁੱਲ ਇਸ ਉੱਤੇ ਲਿਖ ਸਕਦਾ ਹੈ (&quot;!!&quot; ਉਸ ਫਾਈਲ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਜਿਸਨੂੰ Git ਅਣਡਿੱਠ ਕਰਦਾ ਹੈ):
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -2204,52 +2330,52 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
         <translation>ਗੀਪੀ ਕੀ ਦੇ ਫਾਈਲ ਜਾਂ ਕਲਿਪਬੋਰਡ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="85"/>
+        <location filename="../src/usersdialog.cpp" line="86"/>
         <source>Keylist missing</source>
         <translation>ਕੀ ਲਿਸਟ ਮਿਸ਼ਰੀ ਹੈ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="86"/>
+        <location filename="../src/usersdialog.cpp" line="87"/>
         <source>Could not fetch list of available GPG keys</source>
         <translation>ਗੀਪੀ ਕੀਆਂ ਦੀ ਉਪਲਬਧੀ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕਰ ਸਕੀ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="217"/>
+        <location filename="../src/usersdialog.cpp" line="218"/>
         <source>Matches more than one key; kept as written</source>
         <translation>ਇੱਕ ਤੋਂ ਵੱਧ ਕੀਆਂ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ; ਜਿਵੇਂ ਲਿਖਿਆ ਸੀ ਉਵੇਂ ਰੱਖਿਆ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="226"/>
+        <location filename="../src/usersdialog.cpp" line="227"/>
         <source>Not matched exactly; kept as written</source>
         <translation>ਬਿਲਕੁਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ; ਜਿਵੇਂ ਲਿਖਿਆ ਸੀ ਉਵੇਂ ਰੱਖਿਆ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="227"/>
+        <location filename="../src/usersdialog.cpp" line="228"/>
         <source>Key not found in keyring</source>
         <translation>ਖੁਦੀਆਂ ਮਹੱਤਤਾਵਾਂ ਨਹੀਂ ਸਥਾਈ ਕੀਬੋਰਡ ਵਿੱਚ ਖੁਦੀਆਂ ਜਾਣਗੀ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="384"/>
+        <location filename="../src/usersdialog.cpp" line="388"/>
         <source>created</source>
         <translation>ਬਣਾਇਆ ਗਿਆ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="388"/>
+        <location filename="../src/usersdialog.cpp" line="392"/>
         <source>expires</source>
         <translation>ਤੁਰੰਤ ਮੁੱਲ ਹੋ ਜਾਵੇਗਾ</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="411"/>
+        <location filename="../src/usersdialog.cpp" line="415"/>
         <source>[INVALID] </source>
         <translation>ਅਜਿਹਾ ਕੁਝ ਵਿਅਰਥ ਹੈ </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="414"/>
+        <location filename="../src/usersdialog.cpp" line="418"/>
         <source>[EXPIRED] </source>
         <translation>[ਮਿਆਦ ਪੁੱਗੀ] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="418"/>
+        <location filename="../src/usersdialog.cpp" line="422"/>
         <source>[PARTIAL] </source>
         <translation>[ਅੰਸ਼ਕ] </translation>
     </message>

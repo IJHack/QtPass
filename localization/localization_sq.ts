@@ -669,176 +669,203 @@ e-mail</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="785"/>
+        <location filename="../src/imitatepass.cpp" line="863"/>
         <source>Signature for %1 is invalid.</source>
         <translation>Nënshkrimi për %1 është i pavlefshëm.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="241"/>
-        <location filename="../src/imitatepass.cpp" line="919"/>
+        <location filename="../src/imitatepass.cpp" line="293"/>
+        <location filename="../src/imitatepass.cpp" line="997"/>
         <source>Can not edit</source>
         <translation>Nuk mund të modifikoni</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="242"/>
-        <location filename="../src/imitatepass.cpp" line="920"/>
+        <location filename="../src/imitatepass.cpp" line="294"/>
+        <location filename="../src/imitatepass.cpp" line="998"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>Nuk mund të lexohet çelësi i enkriptimit për t’u përdorur, skedari .gpg-id mungon ose i pavlefshëm.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="460"/>
+        <location filename="../src/imitatepass.cpp" line="525"/>
         <source>GPG signing failed!</source>
         <translation>Nënshkrimi i GPG dështoi!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="461"/>
+        <location filename="../src/imitatepass.cpp" line="526"/>
         <source>Failed to sign %1.</source>
         <translation>Dështoi në nënshkrimin e %1.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="574"/>
+        <location filename="../src/imitatepass.cpp" line="652"/>
         <source>No signing key!</source>
         <translation>Pa çelës nënshkrimi!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="575"/>
+        <location filename="../src/imitatepass.cpp" line="653"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Asnjë nga çelësat sekretë të nënshkrimit nuk është i disponueshëm.
 Nuk do të jeni në gjendje të ndryshoni listën e përdoruesve!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="401"/>
+        <location filename="../src/imitatepass.cpp" line="466"/>
         <source>Cannot update</source>
         <translation>Nuk mund të modifikohet</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="234"/>
-        <location filename="../src/imitatepass.cpp" line="465"/>
-        <location filename="../src/imitatepass.cpp" line="806"/>
+        <location filename="../src/imitatepass.cpp" line="211"/>
+        <location filename="../src/imitatepass.cpp" line="217"/>
+        <location filename="../src/imitatepass.cpp" line="231"/>
+        <source>Git pull failed</source>
+        <translation type="unfinished">Git pull dështoi</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="212"/>
+        <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
+        <translation type="unfinished">Nuk u arrit të kontrollohet nëse depoja ka skedarë të pabashkuar pas pull. Kontrollojeni me git para se ta rifshehtëzoni.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="218"/>
+        <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
+        <translation type="unfinished">Pull-i e la depon me skedarë të pabashkuar. Zgjidhni konfliktin përpara ri-enkriptimit.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="232"/>
+        <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
+        <translation type="unfinished">Tërheqja (pull) u ndal para se depoja të ishte e përditësuar me depon e saj të largët dhe mund të ketë lënë në të skedarë nga commit-et e tërhequra. Kontrollojeni depon me git para ri-enkriptimit.</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="238"/>
+        <source>Git pull failed, re-encrypting the store as it is</source>
+        <translation type="unfinished">Git pull dështoi, depoja po rienkriptohet siç është</translation>
+    </message>
+    <message>
+        <location filename="../src/imitatepass.cpp" line="286"/>
+        <location filename="../src/imitatepass.cpp" line="530"/>
+        <location filename="../src/imitatepass.cpp" line="884"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Kontrolloni nënshkrimin e skedarit .gpg-id!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="312"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
         <source>Refusing to delete through a link</source>
         <translation>Fshirja përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="313"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="343"/>
-        <location filename="../src/imitatepass.cpp" line="352"/>
+        <location filename="../src/imitatepass.cpp" line="408"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>Delete failed</source>
         <translation>Fshirja dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="344"/>
+        <location filename="../src/imitatepass.cpp" line="409"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>Nuk u hoq dot gjithçka nga %1. Ajo që mund të hiqej është hequr; kontrolloni se çfarë ka mbetur në të.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="353"/>
+        <location filename="../src/imitatepass.cpp" line="418"/>
         <source>Could not remove %1: %2</source>
         <translation>Nuk u hoq dot %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="402"/>
+        <location filename="../src/imitatepass.cpp" line="467"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>Nuk mund të hapet .gpg-id për shkrim.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="421"/>
+        <location filename="../src/imitatepass.cpp" line="486"/>
         <source>Check selected users!</source>
         <translation>Kontrolloni përdoruesit e zgjedhur!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="422"/>
+        <location filename="../src/imitatepass.cpp" line="487"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>Asnjë nga çelësat e zgjedhur nuk ka një çelës sekret në dispozicion.
 Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar rishtazi!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="773"/>
+        <location filename="../src/imitatepass.cpp" line="851"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>Çelësit të nënshkrimit %1 i përputhen më shumë se një çelës: %2. gpg mund ta gjykojë një nënshkrim sipas cilitdo prej tyre, ndaj nuk pranohet asnjë listë e nënshkruar marrësish. Një çelës që përmban si nënçelës çelësin e nënshkrimit të dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="987"/>
-        <location filename="../src/imitatepass.cpp" line="1185"/>
-        <location filename="../src/imitatepass.cpp" line="1263"/>
+        <location filename="../src/imitatepass.cpp" line="1065"/>
+        <location filename="../src/imitatepass.cpp" line="1276"/>
+        <location filename="../src/imitatepass.cpp" line="1362"/>
         <source>Re-encryption failed</source>
         <translation>Ri-enkriptimi dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="988"/>
+        <location filename="../src/imitatepass.cpp" line="1066"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>Zëvendësimi i %1 dështoi. Origjinali është rikthyer.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1018"/>
+        <location filename="../src/imitatepass.cpp" line="1096"/>
         <source>Creating backup commit</source>
         <translation>Krijimi i një kopje rezervë të kryer</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1033"/>
-        <location filename="../src/imitatepass.cpp" line="1041"/>
+        <location filename="../src/imitatepass.cpp" line="1112"/>
+        <location filename="../src/imitatepass.cpp" line="1122"/>
         <source>Backup commit failed</source>
         <translation>Kryerja e kopjes rezervë dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1034"/>
+        <location filename="../src/imitatepass.cpp" line="1113"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Nuk mund të inspektohej statusi i git. Ri-enkriptimi u ndërpre.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1042"/>
+        <location filename="../src/imitatepass.cpp" line="1123"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Ri-enkriptimi u ndërpre sepse nuk mund të krijohej një kopje rezervë git.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1092"/>
+        <location filename="../src/imitatepass.cpp" line="1175"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>kushdo në listë: nuk mund të thuhet se kush mund ta lexojë këtë hyrje</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1127"/>
+        <location filename="../src/imitatepass.cpp" line="1210"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Ri-kriptimi nga dosja %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1130"/>
-        <location filename="../src/imitatepass.cpp" line="1290"/>
+        <location filename="../src/imitatepass.cpp" line="197"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
         <source>Updating password-store</source>
         <translation>Përditësimi i dyqanit me fjalëkalime</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1196"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>GPG ID verification failed</source>
         <translation>Verifikimi i ID-së së GPG dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1197"/>
+        <location filename="../src/imitatepass.cpp" line="1296"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Nuk mund të verifikohej .gpg-id për direktorinë.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1594"/>
+        <location filename="../src/imitatepass.cpp" line="1693"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Skedari i ekzekutueshëm i Git nuk është formësuar, git po anashkalohet</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1186"/>
-        <location filename="../src/imitatepass.cpp" line="1264"/>
+        <location filename="../src/imitatepass.cpp" line="1277"/>
+        <location filename="../src/imitatepass.cpp" line="1363"/>
         <source>Failed to re-encrypt %1</source>
         <translation>Dështoi në rikriptimin e %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1270"/>
+        <location filename="../src/imitatepass.cpp" line="1369"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>Ri-enkriptimi e la %n hyrje siç ishte: do të fitonte lexues të rinj. Nuk po bëhet push.</numerusform>
@@ -846,38 +873,38 @@ Ju nuk do të jeni në gjendje të deshifroni ndonjë fjalëkalim të shtuar ris
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1275"/>
+        <location filename="../src/imitatepass.cpp" line="1374"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Ri-enkriptimi përfundoi: %1 pati sukses, %2 dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1281"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Ri-enkriptimi përfundoi: %1 skedarë u rienkriptuan</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1450"/>
+        <location filename="../src/imitatepass.cpp" line="1549"/>
         <source>Move failed</source>
         <translation>Zhvendosja dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1451"/>
+        <location filename="../src/imitatepass.cpp" line="1550"/>
         <source>Could not move %1 to %2.</source>
         <translation>Nuk u zhvendos dot %1 te %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1514"/>
-        <location filename="../src/imitatepass.cpp" line="1522"/>
-        <location filename="../src/imitatepass.cpp" line="1529"/>
-        <location filename="../src/imitatepass.cpp" line="1539"/>
+        <location filename="../src/imitatepass.cpp" line="1613"/>
+        <location filename="../src/imitatepass.cpp" line="1621"/>
+        <location filename="../src/imitatepass.cpp" line="1628"/>
+        <location filename="../src/imitatepass.cpp" line="1638"/>
         <source>Copy failed</source>
         <translation>Kopjimi dështoi</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1515"/>
-        <location filename="../src/imitatepass.cpp" line="1523"/>
-        <location filename="../src/imitatepass.cpp" line="1530"/>
-        <location filename="../src/imitatepass.cpp" line="1540"/>
+        <location filename="../src/imitatepass.cpp" line="1614"/>
+        <location filename="../src/imitatepass.cpp" line="1622"/>
+        <location filename="../src/imitatepass.cpp" line="1629"/>
+        <location filename="../src/imitatepass.cpp" line="1639"/>
         <source>Could not copy %1 to %2.</source>
         <translation>%1 nuk u kopjua dot te %2.</translation>
     </message>
@@ -1114,8 +1141,8 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="943"/>
-        <location filename="../src/mainwindow.cpp" line="1142"/>
+        <location filename="../src/mainwindow.cpp" line="955"/>
+        <location filename="../src/mainwindow.cpp" line="1161"/>
         <source>Search Password</source>
         <translation>Fjalëkalimi i kërkimit</translation>
     </message>
@@ -1170,19 +1197,19 @@ Expire-Date: 0
         <translation>Mirësevini në QtPass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="456"/>
+        <location filename="../src/mainwindow.cpp" line="466"/>
         <source>Clear output</source>
         <translation>Pastro daljen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="455"/>
+        <location filename="../src/mainwindow.cpp" line="465"/>
         <source>Clear</source>
         <translation>Pastro</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="376"/>
         <location filename="../src/mainwindow.ui" line="379"/>
-        <location filename="../src/mainwindow.cpp" line="1804"/>
+        <location filename="../src/mainwindow.cpp" line="1869"/>
         <source>Add password</source>
         <translation>Shtoni fjalëkalimin</translation>
     </message>
@@ -1194,21 +1221,21 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="387"/>
         <location filename="../src/mainwindow.ui" line="390"/>
-        <location filename="../src/mainwindow.cpp" line="1803"/>
+        <location filename="../src/mainwindow.cpp" line="1868"/>
         <source>Add folder</source>
         <translation>Shto folder</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="395"/>
         <location filename="../src/mainwindow.ui" line="398"/>
-        <location filename="../src/mainwindow.cpp" line="1811"/>
+        <location filename="../src/mainwindow.cpp" line="1876"/>
         <source>Edit</source>
         <translation>Modifiko</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="403"/>
         <location filename="../src/mainwindow.ui" line="406"/>
-        <location filename="../src/mainwindow.cpp" line="1825"/>
+        <location filename="../src/mainwindow.cpp" line="1890"/>
         <source>Delete</source>
         <translation>Fshij</translation>
     </message>
@@ -1257,7 +1284,7 @@ Expire-Date: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
-        <location filename="../src/mainwindow.cpp" line="1805"/>
+        <location filename="../src/mainwindow.cpp" line="1870"/>
         <source>Users</source>
         <translation>Përdoruesit</translation>
     </message>
@@ -1277,24 +1304,24 @@ Expire-Date: 0
         <translation>Konfigurime</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="368"/>
+        <location filename="../src/mainwindow.cpp" line="378"/>
         <source>Welcome to QtPass %1</source>
         <translation>Mirësevini në QtPass %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="464"/>
+        <location filename="../src/mainwindow.cpp" line="474"/>
         <source>Process Output</source>
         <translation>Dalja e procesit</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="654"/>
-        <location filename="../src/mainwindow.cpp" line="667"/>
+        <location filename="../src/mainwindow.cpp" line="664"/>
+        <location filename="../src/mainwindow.cpp" line="677"/>
         <source>Updating password-store</source>
         <translation>Përditësimi i dyqanit me fjalëkalime</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="833"/>
-        <location filename="../src/mainwindow.cpp" line="1193"/>
+        <location filename="../src/mainwindow.cpp" line="843"/>
+        <location filename="../src/mainwindow.cpp" line="1212"/>
         <source>Content hidden</source>
         <translation>Përmbajtja e fshehur</translation>
     </message>
@@ -1307,40 +1334,40 @@ Expire-Date: 0
         <translation type="vanished">Kodi OTP</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="894"/>
-        <location filename="../src/mainwindow.cpp" line="912"/>
-        <location filename="../src/mainwindow.cpp" line="1471"/>
+        <location filename="../src/mainwindow.cpp" line="906"/>
+        <location filename="../src/mainwindow.cpp" line="924"/>
+        <location filename="../src/mainwindow.cpp" line="1529"/>
         <source>OTP code copied to clipboard</source>
         <translation>Kodi OTP u kopjua në klipboard</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="914"/>
-        <location filename="../src/mainwindow.cpp" line="1454"/>
+        <location filename="../src/mainwindow.cpp" line="926"/>
+        <location filename="../src/mainwindow.cpp" line="1512"/>
         <source>No OTP code found in this password entry</source>
         <translation>Nuk u gjet asnjë kod OTP në këtë hyrje fjalëkalimi</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="947"/>
+        <location filename="../src/mainwindow.cpp" line="959"/>
         <source>Password and Content hidden</source>
         <translation>Fjalëkalimi dhe përmbajtja të fshehura</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1037"/>
+        <location filename="../src/mainwindow.cpp" line="1049"/>
         <source>Looking for: %1</source>
         <translation>Duke kërkuar: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1088"/>
+        <location filename="../src/mainwindow.cpp" line="1100"/>
         <source>Searching…</source>
         <translation>Duke kërkuar…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1118"/>
+        <location filename="../src/mainwindow.cpp" line="1137"/>
         <source>Search content (regex)</source>
         <translation>Kërko përmbajtje (regex)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1179"/>
+        <location filename="../src/mainwindow.cpp" line="1198"/>
         <source>No matches found.</source>
         <translation>Nuk u gjetën përputhje.</translation>
     </message>
@@ -1352,43 +1379,43 @@ Expire-Date: 0
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="57"/>
+        <location filename="../src/mainwindow.cpp" line="58"/>
         <source>a decrypt</source>
         <translation>deshifrim</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="64"/>
+        <location filename="../src/mainwindow.cpp" line="65"/>
         <source>a command</source>
         <translation>ekzekutim komande</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="175"/>
+        <location filename="../src/mainwindow.cpp" line="185"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation>Veprimit i mbaroi koha; ndërfaqja po riaktivizohet.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="181"/>
-        <location filename="../src/mainwindow.cpp" line="428"/>
+        <location filename="../src/mainwindow.cpp" line="191"/>
+        <location filename="../src/mainwindow.cpp" line="438"/>
         <source>Stop %1, which is still running</source>
         <translation>Ndal veprimin (%1) që është ende në ekzekutim</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="374"/>
+        <location filename="../src/mainwindow.cpp" line="384"/>
         <source>Stop</source>
         <translation>Ndal</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="377"/>
+        <location filename="../src/mainwindow.cpp" line="387"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation>Ndal ekzekutimin e gpg, git ose pass që është ende në vazhdim</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="395"/>
+        <location filename="../src/mainwindow.cpp" line="405"/>
         <source>Stop %1?</source>
         <translation>Të ndalet veprimi (%1)?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="396"/>
+        <location filename="../src/mainwindow.cpp" line="406"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -1397,32 +1424,32 @@ Stop it anyway?</source>
 Të ndalet gjithsesi?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="412"/>
+        <location filename="../src/mainwindow.cpp" line="422"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation>Veprimi (%1) u ndal para se të përfundonte; depoja mund të jetë ndryshuar pjesërisht.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="415"/>
+        <location filename="../src/mainwindow.cpp" line="425"/>
         <source>Stopped %1.</source>
         <translation>Veprimi (%1) u ndal.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="881"/>
+        <location filename="../src/mainwindow.cpp" line="893"/>
         <source>Could not decrypt this password entry</source>
         <translation>Kjo hyrje fjalëkalimi nuk u deshifrua dot</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1123"/>
+        <location filename="../src/mainwindow.cpp" line="1142"/>
         <source>Content search uses POSIX basic regular expressions (pass grep).</source>
         <translation>Kërkimi i përmbajtjes përdor shprehje të rregullta bazë POSIX (pass grep).</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1125"/>
+        <location filename="../src/mainwindow.cpp" line="1144"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation>Kërkimi i përmbajtjes përdor shprehje të rregullta të përputhshme me Perl (PCRE).</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1203"/>
+        <location filename="../src/mainwindow.cpp" line="1222"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>U gjet %n përputhje</numerusform>
@@ -1430,7 +1457,7 @@ Të ndalet gjithsesi?</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1204"/>
+        <location filename="../src/mainwindow.cpp" line="1223"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>në %n hyrje.</numerusform>
@@ -1438,110 +1465,123 @@ Të ndalet gjithsesi?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1294"/>
+        <location filename="../src/mainwindow.cpp" line="1313"/>
         <source>Invalid name</source>
         <translation>Emër i pavlefshëm</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1295"/>
+        <location filename="../src/mainwindow.cpp" line="1314"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation>Ai emër do të tregonte jashtë depos së fjalëkalimeve. Ju lutemi zgjidhni një emër tjetër.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1342"/>
-        <location filename="../src/mainwindow.cpp" line="1902"/>
+        <location filename="../src/mainwindow.cpp" line="1392"/>
+        <location filename="../src/mainwindow.cpp" line="1407"/>
+        <location filename="../src/mainwindow.cpp" line="1968"/>
         <source>New file</source>
         <translation>Dosje e re</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1343"/>
+        <location filename="../src/mainwindow.cpp" line="1393"/>
         <source>New password file: 
 (Will be placed in %1 )</source>
         <translation>Skedar i ri i fjalëkalimit: 
 (Do të vendoset brenda %1 )</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1383"/>
+        <location filename="../src/mainwindow.cpp" line="1441"/>
         <source> and the whole content?</source>
         <translation> dhe gjithë përmbajtjen?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1393"/>
+        <location filename="../src/mainwindow.cpp" line="1451"/>
         <source> and the whole content? &lt;br&gt;&lt;strong&gt;Attention: there are unexpected files in the given folder, check them before continue.&lt;/strong&gt;</source>
         <translation> dhe gjithë përmbajtjen? &lt;br&gt;&lt;strong&gt; Vëmendje: ka skedarë të papritur në dosjen e dhënë, kontrolloni ato përpara se të vazhdoni. &lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete folder?</source>
         <translation>Fshini dosjen?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1402"/>
+        <location filename="../src/mainwindow.cpp" line="1460"/>
         <source>Delete password?</source>
         <translation>Fshini fjalëkalimin?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1403"/>
+        <location filename="../src/mainwindow.cpp" line="1461"/>
         <source>Are you sure you want to delete %1%2?</source>
         <translation>Jeni i sigurt që dëshironi të fshini %1%2?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1449"/>
+        <location filename="../src/mainwindow.cpp" line="1507"/>
         <source>No password selected for OTP generation</source>
         <translation>Nuk është zgjedhur fjalëkalim për gjenerimin e OTP-së</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1619"/>
+        <location filename="../src/mainwindow.cpp" line="1677"/>
         <source>Profile changed to %1</source>
         <translation>Profili ndryshoi në %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1802"/>
+        <location filename="../src/mainwindow.cpp" line="1867"/>
         <source>Open folder with file manager</source>
         <translation>Hap dosjen me menaxherin e skedarëve</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1817"/>
+        <location filename="../src/mainwindow.cpp" line="1882"/>
         <source>Rename folder</source>
         <translation>Riemërtoni dosjen</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1821"/>
+        <location filename="../src/mainwindow.cpp" line="1886"/>
         <source>Rename password</source>
         <translation>Riemërtoni fjalëkalimin</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1831"/>
+        <location filename="../src/mainwindow.cpp" line="1896"/>
         <source>Share</source>
         <translation>Shpërnda</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1841"/>
+        <location filename="../src/mainwindow.cpp" line="1906"/>
         <source>Re-encrypt all passwords</source>
         <translation>Rikriptoji të gjitha fjalëkalimet</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1846"/>
+        <location filename="../src/mainwindow.cpp" line="1911"/>
         <source>Export my public key...</source>
         <translation>Eksporto çelësin tim publik…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1852"/>
+        <location filename="../src/mainwindow.cpp" line="1917"/>
         <source>Add recipient...</source>
         <translation>Shto marrës…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1857"/>
+        <location filename="../src/mainwindow.cpp" line="1922"/>
         <source>What is this?</source>
         <translation>Çfarë është kjo?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2075"/>
+        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2022"/>
+        <source>Hidden folder</source>
+        <translation type="unfinished">Dosje e fshehur</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1983"/>
+        <location filename="../src/mainwindow.cpp" line="2023"/>
+        <source>A folder that starts with a dot would be hidden from the list: %1</source>
+        <translation type="unfinished">Një dosje që fillon me pikë do të fshihej nga lista: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="2175"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation>Kjo hyrje përmban një sekret OTP, jo një fjalëkalim</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2144"/>
+        <location filename="../src/mainwindow.cpp" line="2244"/>
         <source>... and %n more</source>
         <translation>
             <numerusform>... dhe %n tjetër</numerusform>
@@ -1549,12 +1589,12 @@ Të ndalet gjithsesi?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2147"/>
+        <location filename="../src/mainwindow.cpp" line="2247"/>
         <source>Give these entries new readers?</source>
         <translation>T’u jepen këtyre hyrjeve lexues të rinj?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2148"/>
+        <location filename="../src/mainwindow.cpp" line="2248"/>
         <source>Re-encrypting would make these entries readable by someone on the folder&apos;s recipient list who cannot read them now:
 
 %1
@@ -1567,18 +1607,18 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
 Një hyrje e kopjuar nga një dosje tjetër mund të përfundojë këtu në këtë mënyrë. T’i ri-enkriptoj gjithsesi?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2180"/>
-        <location filename="../src/mainwindow.cpp" line="2199"/>
+        <location filename="../src/mainwindow.cpp" line="2280"/>
+        <location filename="../src/mainwindow.cpp" line="2299"/>
         <source>Export Public Key</source>
         <translation>Eksporto çelësin publik</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2181"/>
+        <location filename="../src/mainwindow.cpp" line="2281"/>
         <source>&lt;h3&gt;Export Your Public Key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Eksportoni çelësin tuaj publik&lt;/h3&gt;&lt;p&gt;Nuk është konfiguruar asnjë çelës nënshkrimi. Caktoni një te Cilësimet e QtPass &amp;gt; Çelësat GPG, ose ekzekutoni këtë në një terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Pastaj dërgojini skedarin anëtarëve të ekipit tuaj.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2200"/>
+        <location filename="../src/mainwindow.cpp" line="2300"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -1587,17 +1627,17 @@ Një hyrje e kopjuar nga një dosje tjetër mund të përfundojë këtu në kët
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2202"/>
+        <location filename="../src/mainwindow.cpp" line="2302"/>
         <source>No output from gpg.</source>
         <translation>Nuk ka dalje nga gpg.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2229"/>
+        <location filename="../src/mainwindow.cpp" line="2329"/>
         <source>Sharing Passwords with GPG</source>
         <translation>Ndarja e fjalëkalimeve me GPG</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2230"/>
+        <location filename="../src/mainwindow.cpp" line="2330"/>
         <source>&lt;h3&gt;Sharing Passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Ndarja e fjalëkalimeve me GPG&lt;/h3&gt;&lt;p&gt;Për të ndarë fjalëkalime me përdorues të tjerë:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Eksportoni çelësin tuaj publik&lt;/b&gt; dhe dërgojeni te anëtarët e ekipit&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importoni çelësat publikë të anëtarëve të ekipit&lt;/b&gt; në keyring-un tuaj GPG&lt;/li&gt;&lt;li&gt;&lt;b&gt;Rikriptojini fjalëkalimet&lt;/b&gt; që të gjithë marrësit të mund t&apos;i dekriptojnë&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Vetëm personat që kanë një çelës të fshehtë të përputhshëm mund t&apos;i dekriptojnë fjalëkalimet.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Këshillë:&lt;/b&gt; Përdorni të njëjtin çelës GPG për të gjitha dosjet e ndara.&lt;/p&gt;&lt;p&gt;Shihni FAQ për më shumë detaje.&lt;/p&gt;</translation>
     </message>
@@ -1606,20 +1646,20 @@ Një hyrje e kopjuar nga një dosje tjetër mund të përfundojë këtu në kët
         <translation type="vanished">Rikripto</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1903"/>
+        <location filename="../src/mainwindow.cpp" line="1969"/>
         <source>New Folder: 
 (Will be placed in %1 )</source>
         <translation>Dosje e re:
 (Do të vendoset brenda %1 )</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1915"/>
-        <location filename="../src/mainwindow.cpp" line="2098"/>
+        <location filename="../src/mainwindow.cpp" line="1989"/>
+        <location filename="../src/mainwindow.cpp" line="2198"/>
         <source>Error</source>
         <translation>Gabim</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1916"/>
+        <location filename="../src/mainwindow.cpp" line="1990"/>
         <source>Failed to create folder: %1</source>
         <translation>Dështoi në krijimin e dosjes: %1</translation>
     </message>
@@ -1628,33 +1668,34 @@ Një hyrje e kopjuar nga një dosje tjetër mund të përfundojë këtu në kët
         <translation type="vanished">Dështoi në krijimin e skedarit .gpg-id në: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
+        <location filename="../src/mainwindow.cpp" line="2076"/>
         <source>Rename file</source>
         <translation>Riemërtoni skedarin</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1935"/>
+        <location filename="../src/mainwindow.cpp" line="2009"/>
         <source>Rename Folder To: </source>
         <translation>Riemërtoni Dosjen ne: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1982"/>
+        <location filename="../src/mainwindow.cpp" line="2065"/>
         <source>Rename File To: </source>
         <translation>Riemërtoni Skedarin ne : </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2099"/>
+        <location filename="../src/mainwindow.cpp" line="2199"/>
         <source>Directory does not exist: %1</source>
         <translation>Drejtoria nuk ekziston: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2104"/>
+        <location filename="../src/mainwindow.cpp" line="2204"/>
         <source>Re-encrypt passwords</source>
         <translation>Rikripto fjalëkalimet</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2105"/>
+        <location filename="../src/mainwindow.cpp" line="2205"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -1693,121 +1734,147 @@ Të vazhdohet?</translation>
 <context>
     <name>Pass</name>
     <message>
-        <location filename="../src/pass.cpp" line="185"/>
+        <location filename="../src/pass.cpp" line="188"/>
         <source>Configured GPG home %1 does not exist, using the default keyring</source>
         <translation>Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret vargu parazgjedhje i çelësave</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="193"/>
+        <location filename="../src/pass.cpp" line="196"/>
         <source>Configured GPG home %1 does not exist, using GNUPGHOME %2 from the environment</source>
         <translation>Drejtoria GPG e formësuar %1 nuk ekziston, po përdoret GNUPGHOME %2 nga mjedisi</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="213"/>
+        <location filename="../src/pass.cpp" line="216"/>
         <source>Invalid password length</source>
         <translation>Gjatësi e pavlefshme e fjalëkalimit</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="214"/>
+        <location filename="../src/pass.cpp" line="217"/>
         <source>Can&apos;t generate password with zero length.</source>
         <translation>Nuk mund të gjenerohet fjalëkalim me gjatësi zero.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="255"/>
+        <location filename="../src/pass.cpp" line="243"/>
+        <location filename="../src/pass.cpp" line="258"/>
+        <source>Password generation failed</source>
+        <translation type="unfinished">Gjenerimi i fjalëkalimit dështoi</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="244"/>
+        <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) nuk dha asnjë fjalëkalim. Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="259"/>
+        <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
+        <translation type="unfinished">Nuk u ekzekutua dot pwgen (&quot;%1&quot;). Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="273"/>
         <source>No characters chosen</source>
         <translation>Asnjë karaktere e zgjedhur</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="256"/>
+        <location filename="../src/pass.cpp" line="274"/>
         <source>Can&apos;t generate password, there are no characters to choose from set in the configuration!</source>
         <translation>Nuk mund të gjeneroni fjalëkalim, nuk ka karaktere për të zgjedhur nga konfigurimi!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="512"/>
+        <location filename="../src/pass.cpp" line="530"/>
         <source>No GPG executable configured</source>
         <translation>Nuk është konfiguruar asnjë skedar i ekzekutueshëm GPG</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="645"/>
+        <location filename="../src/pass.cpp" line="663"/>
         <source>A recipient key is held twice</source>
         <translation>Një çelës marrësi përputhet me më shumë se një çelës</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="646"/>
+        <location filename="../src/pass.cpp" line="664"/>
         <source>Cannot check the recipient keys</source>
         <translation>Çelësat e marrësve nuk mund të kontrollohen</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="720"/>
+        <location filename="../src/pass.cpp" line="738"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation>gpg nuk e listoi dot vargun e çelësave, ndaj QtPass nuk mund të përcaktojë nëse çdo ID çelësi dhe shenjë gishtash në listën e marrësve tregon saktësisht një çelës. Nuk u enkriptua asgjë.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="728"/>
+        <location filename="../src/pass.cpp" line="746"/>
         <source>%1 is held by more than one key: %2</source>
         <translation>%1 i përputhet më shumë se një çelësi: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="732"/>
+        <location filename="../src/pass.cpp" line="750"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>gpg mund të enkriptojë për cilindo prej tyre, ndaj për këtë listë nuk enkriptohet asgjë. Një çelës që përmban si nënçelës çelësin e dikujt tjetër është bërë qëllimisht kështu: shqyrtojeni dhe fshijeni nëse nuk e prisnit.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="822"/>
-        <location filename="../src/pass.cpp" line="841"/>
+        <location filename="../src/pass.cpp" line="848"/>
+        <location filename="../src/pass.cpp" line="867"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>Enkriptimi dështoi: Çelësi GPG ka skaduar. Ju lutemi ta rinovoni ose zëvendësoni atë.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="827"/>
-        <location filename="../src/pass.cpp" line="846"/>
+        <location filename="../src/pass.cpp" line="853"/>
+        <location filename="../src/pass.cpp" line="872"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>Enkriptimi dështoi: Çelësi GPG është revokuar.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="831"/>
-        <location filename="../src/pass.cpp" line="851"/>
+        <location filename="../src/pass.cpp" line="857"/>
+        <location filename="../src/pass.cpp" line="877"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>Enkriptimi dështoi: çelësi GPG i marrësit nuk u gjet ose është i pavlefshëm. Kontrolloni që ID-ja e çelësit në .gpg-id është e saktë dhe e importuar.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="835"/>
-        <location filename="../src/pass.cpp" line="855"/>
+        <location filename="../src/pass.cpp" line="861"/>
+        <location filename="../src/pass.cpp" line="881"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>Enkriptimi dështoi. Kontrolloni që çelësi juaj GPG të jetë i vlefshëm.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1277"/>
+        <location filename="../src/pass.cpp" line="1498"/>
+        <source>Update in progress</source>
+        <translation type="unfinished">Përditësim në vazhdim</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1499"/>
+        <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
+        <translation type="unfinished">Depoja e fjalëkalimeve po përditësohet (po kryhet një Git pull). Prisni derisa të përfundojë, pastaj provoni sërish.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="1542"/>
         <source>it starts with a byte-order mark</source>
         <translation>fillon me një shenjë të renditjes së bajteve (BOM)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1280"/>
+        <location filename="../src/pass.cpp" line="1545"/>
         <source>it holds a NUL byte</source>
         <translation>përmban një bajt NUL</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1283"/>
+        <location filename="../src/pass.cpp" line="1548"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation>ka fund rreshtash Windows (kthim karroce)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1287"/>
+        <location filename="../src/pass.cpp" line="1552"/>
         <source>it is not valid UTF-8</source>
         <translation>nuk është UTF-8 i vlefshëm</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1296"/>
+        <location filename="../src/pass.cpp" line="1561"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation>rreshti %1 përmban hapësira të bardha të tjera përveç hapësirave dhe tabulimeve</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1302"/>
+        <location filename="../src/pass.cpp" line="1567"/>
         <source>line %1 starts with a dash</source>
         <translation>rreshti %1 fillon me vizë</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1307"/>
+        <location filename="../src/pass.cpp" line="1572"/>
         <source>its last line has no line end</source>
         <translation>rreshti i tij i fundit s’ka fund rreshti</translation>
     </message>
@@ -1929,14 +1996,28 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <translation>S’u ruajt: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="416"/>
+        <location filename="../src/passworddialog.cpp" line="418"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation>URI otpauth:// ose sekret base32</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="449"/>
+        <location filename="../src/passworddialog.cpp" line="451"/>
         <source>Invalid OTP secret</source>
         <translation>Sekret OTP i pavlefshëm</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/passworddialog.cpp" line="714"/>
+        <source>This entry has a line of %n character(s), too long to edit here.</source>
+        <translation type="unfinished">
+            <numerusform>Kjo hyrje ka një rresht me %n karakter, tepër të gjatë për t’u modifikuar këtu.</numerusform>
+            <numerusform>Kjo hyrje ka një rresht me %n karaktere, tepër të gjatë për t’u modifikuar këtu.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="1408"/>
+        <location filename="../src/mainwindow.cpp" line="2077"/>
+        <source>A name or folder that starts with a dot would be hidden from the list.</source>
+        <translation type="unfinished">Një emër ose dosje që fillon me pikë do të fshihej nga lista.</translation>
     </message>
 </context>
 <context>
@@ -1953,6 +2034,7 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <location filename="../src/passworddisplaypanel.cpp" line="130"/>
         <location filename="../src/passworddisplaypanel.cpp" line="169"/>
         <location filename="../src/passworddisplaypanel.cpp" line="212"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="257"/>
         <source>Password</source>
         <translation>Fjalëkalim</translation>
     </message>
@@ -1962,13 +2044,13 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <translation>Hape %1 në shfletues</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="343"/>
-        <location filename="../src/passworddisplaypanel.cpp" line="356"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="352"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="365"/>
         <source>OTP Code</source>
         <translation>Kodi OTP</translation>
     </message>
     <message>
-        <location filename="../src/passworddisplaypanel.cpp" line="344"/>
+        <location filename="../src/passworddisplaypanel.cpp" line="353"/>
         <source>No OTP code found in this password entry</source>
         <translation>Nuk u gjet asnjë kod OTP në këtë hyrje fjalëkalimi</translation>
     </message>
@@ -2052,37 +2134,37 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <translation>Çifti i çelësave GPG u gjenerua me sukses</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="514"/>
+        <location filename="../src/qtpass.cpp" line="518"/>
         <source>Clipboard cleared</source>
         <translation>Klipboard pastruar</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="516"/>
+        <location filename="../src/qtpass.cpp" line="520"/>
         <source>Clipboard not cleared</source>
         <translation>Klipboardi nuk është pastruar</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="612"/>
+        <location filename="../src/qtpass.cpp" line="618"/>
         <source>Copied to clipboard</source>
         <translation>Kopjuar në klipboard</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="635"/>
+        <location filename="../src/qtpass.cpp" line="641"/>
         <source>Could not start qrencode: %1</source>
         <translation>Nisja e qrencode dështoi: %1</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="643"/>
+        <location filename="../src/qtpass.cpp" line="649"/>
         <source>qrencode did not finish in time</source>
         <translation>qrencode nuk përfundoi në kohë</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="655"/>
+        <location filename="../src/qtpass.cpp" line="661"/>
         <source>qrencode crashed</source>
         <translation>qrencode u përplas</translation>
     </message>
     <message>
-        <location filename="../src/qtpass.cpp" line="656"/>
+        <location filename="../src/qtpass.cpp" line="662"/>
         <source>qrencode exited with code %1</source>
         <translation>qrencode doli me kodin %1</translation>
     </message>
@@ -2090,81 +2172,125 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
 <context>
     <name>RealPass</name>
     <message>
-        <location filename="../src/realpass.cpp" line="55"/>
+        <location filename="../src/realpass.cpp" line="80"/>
         <source>Git pull failed: %1</source>
         <translation>Git pull dështoi: %1</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="103"/>
+        <location filename="../src/realpass.cpp" line="156"/>
         <source>The recipient list for this entry reads differently in pass. Nothing was saved.</source>
         <translation>pass e lexon ndryshe listën e marrësve për këtë hyrje. Nuk u ruajt asgjë.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="158"/>
+        <location filename="../src/realpass.cpp" line="219"/>
+        <source>Cannot check the recipient lists</source>
+        <translation type="unfinished">Listat e marrësve nuk mund të kontrollohen</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="221"/>
+        <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
+        <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
+        <translation type="unfinished">%1 përmban një skedar ose dosje, emri i së cilës nuk është UTF-8 i vlefshëm. QtPass nuk mund të shohë se çfarë fshihet pas atij emri, ndërsa pass do ta rienkriptonte, prandaj nuk u ndryshua asgjë. Riemërtojeni, pastaj provoni sërish.</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="257"/>
+        <source>it is a link to a file that is not there</source>
+        <translation type="unfinished">është lidhje drejt një skedari që nuk ekziston</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="260"/>
         <source>it is not a regular file of at most 64 KiB</source>
         <translation>nuk është skedar i rregullt prej jo më shumë se 64 KiB</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="165"/>
+        <location filename="../src/realpass.cpp" line="267"/>
         <source>Recipient list reads differently</source>
         <translation>Lista e marrësve lexohet ndryshe</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="167"/>
+        <location filename="../src/realpass.cpp" line="269"/>
         <source>pass reads %1 differently from QtPass (%2), so it could encrypt to recipients the Users dialog does not show, or run gpg with an option from the list. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation>pass e lexon %1 ndryshe nga QtPass (%2), ndaj mund të enkriptonte për marrës që dialogu Përdoruesit nuk i shfaq, ose të ekzekutonte gpg me një mundësi nga lista. Nuk u enkriptua asgjë. Kontrolloni marrësit në Përdoruesit për atë dosje dhe shtypni OK që lista të shkruhet nga e para.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="193"/>
+        <location filename="../src/realpass.cpp" line="295"/>
         <source>Refusing to delete a link</source>
         <translation>Fshirja e një lidhjeje u refuzua</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="194"/>
+        <location filename="../src/realpass.cpp" line="296"/>
         <source>&quot;%1&quot; is a symbolic link, not a folder of the store, so it was not deleted. Remove the link outside QtPass if you meant to.</source>
         <translation>“%1” është lidhje simbolike, jo dosje e depos, ndaj nuk u fshi. Hiqeni lidhjen jashtë QtPass, nëse kjo ishte ajo që donit.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="205"/>
+        <location filename="../src/realpass.cpp" line="307"/>
         <source>Refusing to delete through a link</source>
         <translation>Fshirja përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="206"/>
+        <location filename="../src/realpass.cpp" line="308"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>“%1” ndodhet nën një lidhje simbolike, ndaj nuk është në depo dhe nuk u fshi.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="510"/>
+        <location filename="../src/realpass.cpp" line="622"/>
         <source>Refusing to move or copy through a link</source>
         <translation>Zhvendosja ose kopjimi përmes një lidhjeje u refuzua</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="511"/>
+        <location filename="../src/realpass.cpp" line="623"/>
         <source>The source or destination lies outside the store, or behind a symbolic link that points outside it, so the operation was not carried out.</source>
         <translation>Burimi ose vendmbërritja ndodhet jashtë depos, ose pas një lidhjeje simbolike që tregon jashtë saj, ndaj veprimi nuk u krye.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="533"/>
+        <location filename="../src/realpass.cpp" line="645"/>
         <source>Not moved</source>
         <translation>S’u zhvendos</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="534"/>
-        <location filename="../src/realpass.cpp" line="558"/>
+        <location filename="../src/realpass.cpp" line="646"/>
+        <location filename="../src/realpass.cpp" line="670"/>
         <source>Not copied</source>
         <translation>S’u kopjua</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="535"/>
+        <location filename="../src/realpass.cpp" line="647"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
         <translation>%1 ekziston tashmë dhe pass do ta zëvendësonte. Nuk u ndryshua asgjë; së pari riemërtoni njërin prej tyre.</translation>
     </message>
     <message>
-        <location filename="../src/realpass.cpp" line="559"/>
+        <location filename="../src/realpass.cpp" line="671"/>
         <source>%1 is a symbolic link. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
         <translation>%1 është lidhje simbolike. Kopjimi i dosjes që e përmban do të kopjonte në disa sisteme te depoja atë ku tregon lidhja. Nuk u kopjua asgjë; së pari hiqni lidhjen.</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="846"/>
+        <source>Deleted, not committed</source>
+        <translation type="unfinished">U fshi, por nuk u bë commit</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="847"/>
+        <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+
+%1</source>
+        <translation type="unfinished">Kjo nuk është më në depo, por Git nuk e regjistroi heqjen, ndaj ajo nuk është shtyrë, dhe një tërheqje (pull) ose kopja e një kolegu e ka ende:
+
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="853"/>
+        <source>Saved, not committed</source>
+        <translation type="unfinished">U ruajt, por nuk u bë commit</translation>
+    </message>
+    <message>
+        <location filename="../src/realpass.cpp" line="854"/>
+        <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
+
+%1</source>
+        <translation type="unfinished">Ndryshimi është në depo, por Git nuk e regjistroi, ndaj nuk është shtyrë dhe një tërheqje (pull) mund ta mbishkruajë (“!!” shënon një skedar që Git e shpërfill):
+
+%1</translation>
     </message>
 </context>
 <context>
@@ -2282,52 +2408,52 @@ Regjistrimet e kuqe nuk janë të vlefshme, ju nuk do të jeni në gjendje t&apo
         <translation>Trego çelësa të papërdorshëm</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="85"/>
+        <location filename="../src/usersdialog.cpp" line="86"/>
         <source>Keylist missing</source>
         <translation>Lista kryesore mungon</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="86"/>
+        <location filename="../src/usersdialog.cpp" line="87"/>
         <source>Could not fetch list of available GPG keys</source>
         <translation>Nuk mund të marr listën e çelësave të disponueshëm GPG</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="217"/>
+        <location filename="../src/usersdialog.cpp" line="218"/>
         <source>Matches more than one key; kept as written</source>
         <translation>I përputhet më shumë se një çelësi; u mbajt siç është shkruar</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="226"/>
+        <location filename="../src/usersdialog.cpp" line="227"/>
         <source>Not matched exactly; kept as written</source>
         <translation>Nuk përputhet saktësisht; u mbajt siç është shkruar</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="227"/>
+        <location filename="../src/usersdialog.cpp" line="228"/>
         <source>Key not found in keyring</source>
         <translation>çelësi nuk u gjet në keyring</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="384"/>
+        <location filename="../src/usersdialog.cpp" line="388"/>
         <source>created</source>
         <translation>krijuar</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="388"/>
+        <location filename="../src/usersdialog.cpp" line="392"/>
         <source>expires</source>
         <translation>skadon</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="411"/>
+        <location filename="../src/usersdialog.cpp" line="415"/>
         <source>[INVALID] </source>
         <translation>[I PAVLEFSHËM] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="414"/>
+        <location filename="../src/usersdialog.cpp" line="418"/>
         <source>[EXPIRED] </source>
         <translation>[SKADUAR] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="418"/>
+        <location filename="../src/usersdialog.cpp" line="422"/>
         <source>[PARTIAL] </source>
         <translation>[PJESËRISHT] </translation>
     </message>
