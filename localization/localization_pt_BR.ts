@@ -3364,7 +3364,7 @@ Continua?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">O pwgen (&quot;%1&quot;) não gerou nenhuma senha. Verifique o programa pwgen nas configurações, ou desative a opção &quot;Usar pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4341,16 +4341,14 @@ Faça commit delas, remova-as ou ignore-as com o Git primeiro e tente novamente.
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Excluído, mas não commitado</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Isto saiu do repositório, mas o Git não registrou a remoção, portanto ela não é enviada por push, e um pull ou a cópia de um colega ainda o tem:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
