@@ -136,6 +136,12 @@
   part way with the store behind its remote: the backup commit took the
   pulled files as your own change (scan finding ANT-2026-K22L035R, ported
   from [#2261](https://github.com/IJHack/QtPass/pull/2261)).
+- Pressing OK in the edit dialog without changing the notes keeps them as
+  the entry held them. The editor turns a carriage return, a Windows line
+  end, U+2028, U+2029 or U+FDD0 into a plain line break, so such notes were
+  rewritten on every save, even when only the password changed (scan
+  finding ANT-2026-S22NOKXC, ported from
+  [#2551](https://github.com/IJHack/QtPass/pull/2551)).
 
 ### macOS
 

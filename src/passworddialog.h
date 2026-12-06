@@ -225,6 +225,13 @@ private:
   /// save() can refuse to overwrite it with empty fields before the
   /// asynchronous Show completes.
   bool m_contentLoaded{};
+  /// The notes as the entry held them, and as the editor held them right
+  /// after loading. The editor cannot hold every character the way it was
+  /// (a CR, U+2028, U+2029 or U+FDD0 becomes a line break), so getPassword()
+  /// writes the first back while the editor still holds the second.
+  QString m_loadedNotes;
+  /// The editor's raw text right after the notes were loaded.
+  QString m_loadedNotesShown;
   /// True from accept() starting an insert until the backend reports back.
   bool m_saving{};
   /// The widget that had the keyboard focus when the save started. Locking

@@ -130,6 +130,7 @@ private Q_SLOTS:
   void lateErrorAfterContentLoadIsIgnored();
   void newEntryStartsEditable();
   void okKeepsNoBreakSpacesInUntouchedNotes();
+  void untouchedNotesAreSavedAsTheyWere();
   void okWritesUntouchedFieldLinesVerbatim();
   void okWritesAnUntouchedOtpUriVerbatim();
   void pastedLineBreaksStayOutOfTheEntry();
@@ -482,6 +483,36 @@ void tst_passworddialog::newEntryWrittenBeforeAFailedGitStepCloses() {
 
   okButton(d)->click();
   QTRY_COMPARE(accepted.size(), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-S22NOKXC, the rest on 1.8 (main: #2551): the editor
+ *        cannot hold every character of the notes as it is (a CR, CRLF,
+ *        U+2028, U+2029 or U+FDD0 becomes a line break), so an OK without
+ *        edits rewrote them. Untouched, the notes are saved as the entry
+ *        held them; edited, what the editor holds is saved, as before.
+ */
+void tst_passworddialog::untouchedNotesAreSavedAsTheyWere() {
+  FakePass pass;
+  const AppSettings s = QtPassSettings::load();
+  PasswordDialog d(&pass, s, QStringLiteral("entry.gpg"), false);
+  const QString entry = QStringLiteral("secret\n"
+                                       "crlf\r\nlone\rcr\nls\u2028ps\u2029"
+                                       "nb\u00A0sp\nnc\uFDD0x\n");
+  pass.deliverShow(entry);
+  QCOMPARE(d.getPassword(), entry);
+
+  auto *notes = d.findChild<QPlainTextEdit *>(QStringLiteral("plainTextEdit"));
+  QVERIFY(notes != nullptr);
+  notes->moveCursor(QTextCursor::End);
+  notes->insertPlainText(QStringLiteral("added"));
+  const QString saved = d.getPassword();
+  QVERIFY2(saved.endsWith(QStringLiteral("added")) &&
+               saved.contains(QStringLiteral("nb\u00A0sp")),
+           qPrintable(saved));
+  // Undone again: the same text as loaded is untouched once more.
+  notes->undo();
+  QCOMPARE(d.getPassword(), entry);
 }
 
 void tst_passworddialog::okKeepsNoBreakSpacesInUntouchedNotes() {
