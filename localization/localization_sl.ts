@@ -3200,7 +3200,7 @@ Nadaljujem?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ni vrnil gesla. Preverite program pwgen v nastavitvah ali izklopite &quot;Uporabi pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4189,16 +4189,14 @@ Najprej jih z Gitom uveljavite, odstranite ali prezrite, nato poskusite znova.</
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Izbrisano, ne potrjeno (commit)</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tega ni več v shrambi, vendar Git odstranitve ni zabeležil, zato ni poslana, povlek (pull) ali kopija sodelavca pa to še vedno vsebuje:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
