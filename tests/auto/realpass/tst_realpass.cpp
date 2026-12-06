@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QDir>
 #include <QElapsedTimer>
+#include <QEventLoop>
 #include <QFile>
 #include <QLoggingCategory>
 #include <QScopeGuard>
@@ -9,6 +10,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QTimer>
 #include <QtTest>
 #ifdef Q_OS_UNIX
 #include <csignal>
@@ -150,6 +152,8 @@ private slots:
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void moveIsRefusedOverChangesGitHasNotRecorded();
+  void anUnfinishedGitStatusRefusesTheInsert();
+  void unfinishedIgnoredListingsAreNotTakenAsNone();
   void unrecordedChangesNameTheGitignoreOfTheirOwnRepository();
   void insertSaysWhenGitIgnoresTheNewEntry();
   void moveRefusesIgnoredFilesThatWouldBeCommittedWhereTheyLand();
@@ -1576,6 +1580,10 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
     f.write(QFile::encodeName(failList));
     f.write("\" 2>/dev/null; then exit 1; fi\n"
             "echo \"x: reencrypting to AAAA\"\n"
+            "if grep -qx \"=${p:-$last}\" \"");
+    f.write(QFile::encodeName(failList));
+    f.write("\" 2>/dev/null; then dd if=/dev/zero bs=1048576 count=70 "
+            "2>/dev/null | tr '\\000' x; exit 0; fi\n"
             "if grep -qx \"!${p:-$last}\" \"");
     f.write(QFile::encodeName(failList));
     f.write("\" 2>/dev/null; then exit 1; fi\n"
@@ -1673,6 +1681,27 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
   QVERIFY(failFolders({QStringLiteral("!a")}));
   QVERIFY(copy());
   QVERIFY2(pass.autoPushHeld(), "it stopped while re-encrypting");
+  QVERIFY(failFolders({QStringLiteral("none")}));
+  QVERIFY(init(QStringLiteral("a")));
+  QVERIFY(!pass.autoPushHeld());
+  // A copy that printed more than the Executor takes in is stopped and its
+  // output dropped, "reencrypting to" lines and all: what it re-encrypted
+  // is not known, so it is held (scan ANT-2026-VQGRD45V).
+  QVERIFY(failFolders({QStringLiteral("=a")}));
+  {
+    // A running event loop: qWaitFor's pauses would let QProcess read the
+    // 70 MiB one pipe buffer at a time.
+    const qsizetype ends = copied.count() + errorExit.count();
+    QEventLoop loop;
+    connect(&pass, &Pass::finishedCopy, &loop, &QEventLoop::quit);
+    connect(&pass, &Pass::processErrorExit, &loop, &QEventLoop::quit);
+    QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+    pass.Copy(QDir(store).filePath(QStringLiteral("c")),
+              QDir(store).filePath(QStringLiteral("a")), false);
+    loop.exec();
+    QCOMPARE(copied.count() + errorExit.count(), ends + 1);
+  }
+  QVERIFY2(pass.autoPushHeld(), "its output was dropped");
   QVERIFY(failFolders({QStringLiteral("none")}));
   QVERIFY(init(QStringLiteral("a")));
   QVERIFY(!pass.autoPushHeld());
@@ -3242,6 +3271,129 @@ void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
   RealPass pass;
   pass.init(settings);
   QCOMPARE(probedAs(pass), QStringLiteral("bob@example.com"));
+#endif
+}
+
+/**
+ * @brief A git status that does not finish (here: one that prints more than
+ *        the Executor takes in, which stops it with no output) is not taken
+ *        as a clean index: the insert is refused, and pass never runs. Read
+ *        as "nothing staged", pass would have committed whatever was staged
+ *        (scan ANT-2026-VQGRD45V).
+ */
+void tst_realpass::anUnfinishedGitStatusRefusesTheInsert() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  const QString calls =
+      QDir(m_dir.path()).filePath(QStringLiteral("calls-status.log"));
+  const QString gitPass =
+      QDir(m_dir.path()).filePath(QStringLiteral("pass-git-status"));
+  {
+    QFile f(gitPass);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\n");
+    f.write(
+        QStringLiteral("printf '%s\\n' \"$*\" >> '%1'\n").arg(calls).toUtf8());
+    f.write("case \" $* \" in *\" status \"*) dd if=/dev/zero bs=1048576 "
+            "count=70 2>/dev/null | tr '\\000' x; exit 0;; esac\n");
+    f.write("cat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto cleanup = qScopeGuard([&] {
+    QFile::remove(gitPass);
+    QFile::remove(calls);
+  });
+  AppSettings withGit = m_settings;
+  withGit.useGit = true;
+  withGit.passExecutable = gitPass;
+  RealPass pass;
+  pass.init(withGit);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("v"), false);
+  QVERIFY(criticalSpy.count() == 1 || criticalSpy.wait(10000));
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  QCOMPARE(errorSpy.count(), 1);
+  QTest::qWait(200);
+  QFile log(calls);
+  QVERIFY(log.open(QIODevice::ReadOnly));
+  const QByteArray ran = log.readAll();
+  QVERIFY2(ran.contains("status"), ran.constData());
+  QVERIFY2(!ran.contains("insert"), "pass must not have run the insert");
+#endif
+}
+
+/**
+ * @brief The other git listings the pass backend reads, when they do not
+ *        finish (here: more than the Executor takes in): the ignored files
+ *        a move takes along refuse the move, and the status after an insert
+ *        is reported as unknown instead of "all recorded" (scan
+ *        ANT-2026-VQGRD45V).
+ */
+void tst_realpass::unfinishedIgnoredListingsAreNotTakenAsNone() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the pass stand-in");
+#else
+  const QString calls =
+      QDir(m_dir.path()).filePath(QStringLiteral("calls-ignored.log"));
+  const QString gitPass =
+      QDir(m_dir.path()).filePath(QStringLiteral("pass-git-ignored"));
+  {
+    QFile f(gitPass);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\n");
+    f.write(
+        QStringLiteral("printf '%s\\n' \"$*\" >> '%1'\n").arg(calls).toUtf8());
+    f.write("flood() { dd if=/dev/zero bs=1048576 count=70 2>/dev/null | "
+            "tr '\\000' x; exit 0; }\n"
+            "case \" $* \" in *\" ls-files \"*) flood;; "
+            "*\" status \"*\" --ignored \"*) flood;; esac\n");
+    f.write("cat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const QString folder = m_store + QStringLiteral("moving");
+  QVERIFY(QDir().mkpath(folder));
+  const auto cleanup = qScopeGuard([&] {
+    QFile::remove(gitPass);
+    QFile::remove(calls);
+    QDir(folder).removeRecursively();
+  });
+  AppSettings withGit = m_settings;
+  withGit.useGit = true;
+  withGit.passExecutable = gitPass;
+  RealPass pass;
+  pass.init(withGit);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+
+  pass.Move(folder, m_store + QStringLiteral("moved"), false);
+  QVERIFY(criticalSpy.count() == 1 || criticalSpy.wait(10000));
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Ignored files would be committed"));
+  {
+    QFile log(calls);
+    QVERIFY(log.open(QIODevice::ReadOnly));
+    const QByteArray ran = log.readAll();
+    QVERIFY2(ran.contains("ls-files"), ran.constData());
+    QVERIFY2(!ran.contains("\nmv "), "pass must not have run the move");
+  }
+
+  criticalSpy.clear();
+  QSignalSpy inserted(&pass, &Pass::finishedInsert);
+  pass.Insert(QStringLiteral("entry"), QStringLiteral("v"), false);
+  QVERIFY(criticalSpy.count() == 1 || criticalSpy.wait(10000));
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Changes Git has not recorded"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("git status")),
+           qPrintable(criticalSpy.first().at(1).toString()));
 #endif
 }
 

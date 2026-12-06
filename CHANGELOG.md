@@ -1296,6 +1296,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   list such names, so the entry, or the folder with everything in it, was
   gone from QtPass with no way to rename it back there (scan
   ANT-2026-6JZX4S27).
+- A command that prints more than 65 MiB on stdout is stopped and fails.
+  gpg's plaintext limit (64 MiB) does not count what gpg prints about a
+  crafted entry's packets, nor what Git prints, so that output was kept
+  however long it was (scan ANT-2026-VQGRD45V).
 - A failed save in the password dialog shows the start and end of the
   error, not all of it, as the error boxes do. Git's whole error went on
   the status line, and a pushed `.gitattributes` with thousands of bad

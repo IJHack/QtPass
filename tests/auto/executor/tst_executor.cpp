@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QDir>
 #include <QElapsedTimer>
+#include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
 #include <QProcessEnvironment>
@@ -10,6 +11,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QTimer>
 #include <QtTest>
 #ifdef Q_OS_UNIX
 #include <csignal>
@@ -31,6 +33,8 @@ class tst_executor : public QObject {
 private Q_SLOTS:
   void stopRunningEndsTheRunAndTheQueueMovesOn();
   void aStoppedRunFailsEvenWhenItExitsZero();
+  void overlongStdoutFailsTheRun();
+  void stdoutUpToTheLimitIsWhole();
   void cappedOutputKeepsHeadAndTail();
   void cappedOutputCountsStatusRecordsWhole();
 #ifndef Q_OS_WIN
@@ -1946,6 +1950,96 @@ void tst_executor::aStoppedRunFailsEvenWhenItExitsZero() {
   exec.execute(2, QStringLiteral("sh"), {"-c", "exit 0"}, true, false);
   QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 5000);
   QCOMPARE(finished.first().at(1).toInt(), 0);
+#endif
+}
+
+/**
+ * @brief Scan ANT-2026-VQGRD45V, stdout: a run that prints more than
+ *        kMaxStdoutBytes is stopped and fails with no output, queued and
+ *        blocking. What gpg's --max-output does not count (what gpg says
+ *        about a crafted entry's packets, git's output) was kept whole,
+ *        however long.
+ */
+void tst_executor::overlongStdoutFailsTheRun() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh and dd");
+#else
+  const QString sh = QStandardPaths::findExecutable("sh");
+  if (sh.isEmpty())
+    QSKIP("sh not found in PATH");
+  // dd, not head -c: OpenBSD's head has no -c.
+  const QString script =
+      QStringLiteral("dd if=/dev/zero bs=1048576 count=%1 2>/dev/null; exit 0")
+          .arg(3 * Executor::kMaxStdoutBytes / 1048576);
+
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  QSignalSpy errors(&exec, &Executor::error);
+  // A running event loop, not QTRY: its waits between rounds let QProcess
+  // read one pipe buffer at a time, so 65 MiB took seconds.
+  QEventLoop loop;
+  connect(&exec, &Executor::error, &loop, &QEventLoop::quit);
+  connect(&exec, &Executor::finished, &loop, &QEventLoop::quit);
+  QTimer::singleShot(30000, &loop, &QEventLoop::quit);
+  exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
+  loop.exec();
+  QCOMPARE(errors.count() + finished.count(), 1);
+  QCOMPARE(finished.count(), 0);
+  QCOMPARE(errors.first().at(1).toInt(), -1);
+  QVERIFY(errors.first().at(2).toString().isEmpty());
+  // The queue goes on.
+  exec.execute(2, sh, {QStringLiteral("-c"), QStringLiteral("echo next")}, true,
+               false);
+  QTRY_COMPARE_WITH_TIMEOUT(finished.count(), 1, 5000);
+  QCOMPARE(finished.first().at(2).toString(), QStringLiteral("next\n"));
+
+  QString out = QStringLiteral("unset");
+  const int rc = Executor::executeBlocking(sh, {QStringLiteral("-c"), script},
+                                           QString(), &out, nullptr);
+  QCOMPARE(rc, -1);
+  QVERIFY(out.isEmpty());
+
+  // Also when the caller's process reads stderr: bytesAvailable() counts
+  // only the selected channel.
+  QProcess process;
+  process.setReadChannel(QProcess::StandardError);
+  QByteArray raw("unset");
+  QCOMPARE(Executor::executeBlockingRaw(
+               process, sh, {QStringLiteral("-c"), script}, QByteArray(), &raw),
+           -1);
+  QVERIFY(raw.isEmpty());
+  QCOMPARE(process.readChannel(), QProcess::StandardError);
+#endif
+}
+
+/**
+ * @brief A decryption of the most gpg's --max-output lets through comes
+ *        through whole: the stdout limit lies above it.
+ */
+void tst_executor::stdoutUpToTheLimitIsWhole() {
+#ifndef Q_OS_UNIX
+  QSKIP("uses sh, dd and tr");
+#else
+  const QString sh = QStandardPaths::findExecutable("sh");
+  if (sh.isEmpty())
+    QSKIP("sh not found in PATH");
+  const qint64 size = qint64{64} * 1024 * 1024;
+  const QString script =
+      QStringLiteral("dd if=/dev/zero bs=1048576 count=%1 2>/dev/null | "
+                     "tr '\\000' a")
+          .arg(size / 1048576);
+  Executor exec;
+  QSignalSpy finished(&exec, &Executor::finished);
+  exec.execute(1, sh, {QStringLiteral("-c"), script}, true, true);
+  QVERIFY(finished.wait(30000));
+  QCOMPARE(finished.first().at(1).toInt(), 0);
+  QCOMPARE(finished.first().at(2).toString().size(), size);
+
+  QString out;
+  QCOMPARE(Executor::executeBlocking(sh, {QStringLiteral("-c"), script},
+                                     QString(), &out, nullptr),
+           0);
+  QCOMPARE(out.size(), size);
 #endif
 }
 
