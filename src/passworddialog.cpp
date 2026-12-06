@@ -556,6 +556,8 @@ void PasswordDialog::setPassword(const QString &password) {
           ? QTextOption::WrapAnywhere
           : QTextOption::WrapAtWordBoundaryOrAnywhere);
   ui->plainTextEdit->setPlainText(fileContent.getRemainingData());
+  m_loadedNotes = fileContent.getRemainingData();
+  m_loadedNotesShown = ui->plainTextEdit->document()->toRawText();
 
   // m_otherLines was just rebuilt, so the OTP field may be a new widget.
   hookOtpField();
@@ -768,6 +770,12 @@ auto PasswordDialog::getPassword() -> QString {
   // document text keeps the no-break spaces; only the block and line
   // separators it uses are normalised back to '\n'.
   QString notes = ui->plainTextEdit->document()->toRawText();
+  // Untouched: the notes as the entry held them. The editor turned a CR,
+  // CRLF, U+2028, U+2029 or U+FDD0 into a line break when they loaded
+  // (scan ANT-2026-S22NOKXC), and an OK must not rewrite what nobody edited.
+  if (notes == m_loadedNotesShown) {
+    return passFile + m_loadedNotes;
+  }
   notes.replace(QChar(QChar::ParagraphSeparator), QLatin1Char('\n'));
   notes.replace(QChar(QChar::LineSeparator), QLatin1Char('\n'));
   passFile += notes;
