@@ -223,7 +223,10 @@ With a signing key, a linked list was already refused, also with the native back
 
 ### Saving says "A recipient key is only a subkey"
 
-A line in `.gpg-id` names a key by a key ID or fingerprint that your keyring has only as a subkey of another key, and the line does not end in `!`. gpg would then encrypt to that other key. That is what happens when someone binds another person's public key to their own as a subkey and you import it while the person's own key is missing. QtPass cannot tell such a line from one a team wrote on purpose, so it refuses both and names the key that holds it. To fix it:
+A line in `.gpg-id` names a key by a key ID or fingerprint that your keyring has only as a subkey of another key, and the line does not end in `!`.
+gpg would then encrypt to that other key.
+That is what happens when someone binds another person's public key to their own as a subkey and you import it while the person's own key is missing.
+QtPass cannot tell such a line from one a team wrote on purpose, so it refuses both and names the key that holds it. To fix it:
 
 - If the line should name a person's key, import that key, or write its primary fingerprint instead of the subkey's.
 - If exactly that subkey is meant, end the line with `!` (for example `8950E945CFD3C791!`). gpg then encrypts to that subkey only.
@@ -232,7 +235,8 @@ Before 2.0 such a line was encrypted to without a word.
 
 ### Users lists "Key not found in keyring" or "Not looked up in keyring"
 
-The **Users** dialog ticks every key that a line in `.gpg-id` names, by fingerprint, key ID (of the key, or of one of its subkeys when the line ends in `!`), email address or any of its user IDs. A subkey line without `!` is kept as written and named, see the question above. A line that names no key in your keyring is listed as a ticked "Key not found in keyring" row, so saving keeps that recipient. Import their key to see who it is, or untick the row to remove them.
+The **Users** dialog ticks every key that a line in `.gpg-id` names, by fingerprint, key ID (of the key, or of one of its subkeys when the line ends in `!`), email address or any of its user IDs.
+A subkey line without `!` is kept as written and named, see the question above. A line that names no key in your keyring is listed as a ticked "Key not found in keyring" row, so saving keeps that recipient. Import their key to see who it is, or untick the row to remove them.
 
 A line in a form QtPass does not read itself, such as a keygrip (`&...`) or a fingerprint written with spaces, needs a gpg lookup of its own while the dialog opens. After ten such lookups, further lines of that kind are listed unticked as "Not looked up in keyring", and **OK** leaves them out. Tick a row to keep it, or write those recipients as fingerprints.
 
