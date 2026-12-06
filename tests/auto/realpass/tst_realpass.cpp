@@ -36,6 +36,7 @@ private Q_SLOTS:
   void theProbeHandsAddressesAsTheBackendEncrypts();
   void removeIsRefusedWhileAPullIsInFlight();
   void aListThatIsALinkToNothingIsRefused();
+  void anInsertGitDidNotRecordIsReported();
   void aFolderNamedOutsideUtf8IsRefused();
   void aRejectedPushIsAFailure();
 
@@ -497,6 +498,82 @@ void tst_realpass::aListThatIsALinkToNothingIsRefused() {
   pass.Insert(QStringLiteral("plain/new"), QStringLiteral("secret\n"), false);
   QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(log), 10000);
   QCOMPARE(criticalSpy.count(), 4);
+#endif
+}
+
+/**
+ * @brief Scan finding ANT-2026-L2LXMCPM on 1.8: pass stages a new entry with
+ *        a plain `git add`, which a pushed `*.gpg` rule turns into nothing,
+ *        and exits 0. The save is reported as not committed when the status
+ *        lists the entry, and not when it does not.
+ */
+void tst_realpass::anInsertGitDidNotRecordIsReported() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString store =
+      tmp.filePath(QStringLiteral("store")) + QLatin1Char('/');
+  QVERIFY(QDir().mkpath(store + QStringLiteral("team")));
+  {
+    QFile list(store + QStringLiteral(".gpg-id"));
+    QVERIFY(list.open(QIODevice::WriteOnly));
+    QVERIFY(list.write("0123456789ABCDEF\n") > 0);
+  }
+  // Answers git status with STATUS (a file next to it), and logs the rest.
+  const QString status = tmp.filePath(QStringLiteral("STATUS"));
+  const QString log = tmp.filePath(QStringLiteral("argv.log"));
+  const QString script = tmp.filePath(QStringLiteral("pass"));
+  {
+    QFile f(script);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QByteArray("#!/bin/sh\nprintf '%s\\n' \"$*\" >> '") + log.toUtf8() +
+            "'\nif [ \"$1 $2\" = 'git status' ]; then cat '" + status.toUtf8() +
+            "' 2>/dev/null; exit 0; fi\n"
+            "cat > /dev/null\nexit 0\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto answer = [&status](const QByteArray &bytes) {
+    QFile f(status);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  AppSettings s;
+  s.passExecutable = script;
+  s.passStore = store;
+  s.usePass = true;
+  s.useGit = true;
+  RealPass pass;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy insertedSpy(&pass, &Pass::finishedInsert);
+
+  QVERIFY(answer(QByteArray("!! team/new.gpg") + '\0'));
+  pass.Insert(QStringLiteral("team/new"), QStringLiteral("secret\n"), false);
+  QVERIFY(insertedSpy.count() == 1 || insertedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(),
+           QStringLiteral("Saved, not committed"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("!! team/new.gpg")),
+           qPrintable(criticalSpy.first().at(1).toString()));
+  {
+    QFile f(log);
+    QVERIFY(f.open(QIODevice::ReadOnly));
+    QVERIFY2(f.readAll().contains("git status --porcelain -z "
+                                  "--untracked-files=all --ignored -- "
+                                  "team/new.gpg"),
+             "the status is asked for the entry");
+  }
+
+  // Committed: the status says nothing, and so does QtPass.
+  QVERIFY(answer(QByteArray()));
+  pass.Insert(QStringLiteral("team/other"), QStringLiteral("secret\n"), false);
+  QVERIFY(insertedSpy.count() == 2 || insertedSpy.wait(5000));
+  QCOMPARE(criticalSpy.count(), 1);
 #endif
 }
 
