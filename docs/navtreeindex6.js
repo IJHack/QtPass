@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"class_users_dialog.html#a4f0e135f567507483704f68176265038":[1,2,10,32],
 "class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99":[1,2,10,11],
 "class_users_dialog.html#a50a8ee7a2dbd27672249f0c8d109beb8":[1,2,10,41],
 "class_users_dialog.html#a50e207112771a8c69d73a326f8efb0e2":[1,2,10,49],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "gpgkeystate_8h.html":[1,2,1],
 "gpgkeystate__p_8h.html":[1,2,2],
 "grepsearchcontroller_8h.html":[4,0,1,28],
-"grepsearchcontroller_8h_source.html":[4,0,1,28],
-"group__backend.html":[1,0]
+"grepsearchcontroller_8h_source.html":[4,0,1,28]
 };

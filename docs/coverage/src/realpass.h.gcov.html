@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 03:39:24</td>
+            <td class="headerValue">2026-12-06 04:02:33</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -612,7 +612,7 @@
 <span id="L539"><span class="lineNum">     539</span>              : </span>
 <span id="L540"><span class="lineNum">     540</span>              :   /// An insert's entry and its fingerprint when the insert started to run</span>
 <span id="L541"><span class="lineNum">     541</span>              :   /// (empty when the entry did not exist).</span>
-<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">         151 :   struct InsertRecord {</span></span>
+<span id="L542"><span class="lineNum">     542</span> <span class="tlaGNC">         152 :   struct InsertRecord {</span></span>
 <span id="L543"><span class="lineNum">     543</span>              :     QString target;    ///&lt; The entry's file.</span>
 <span id="L544"><span class="lineNum">     544</span>              :     QByteArray before; ///&lt; Its fingerprint when the insert started.</span>
 <span id="L545"><span class="lineNum">     545</span>              :   };</span>
@@ -662,148 +662,162 @@
 <span id="L589"><span class="lineNum">     589</span>              :    */</span>
 <span id="L590"><span class="lineNum">     590</span>              :   static auto pushRejected(const QString &amp;err) -&gt; bool;</span>
 <span id="L591"><span class="lineNum">     591</span>              :   /**</span>
-<span id="L592"><span class="lineNum">     592</span>              :    * @brief Whether a `pass init`, `mv` or `cp` that exited 0 left entries</span>
-<span id="L593"><span class="lineNum">     593</span>              :    * as they were: pass carries on past an entry gpg could not re-encrypt.</span>
-<span id="L594"><span class="lineNum">     594</span>              :    *</span>
-<span id="L595"><span class="lineNum">     595</span>              :    * Judged by gpg's status lines (onDequeuing() adds `--status-fd 2`),</span>
-<span id="L596"><span class="lineNum">     596</span>              :    * which no locale changes: an INV_RECP, FAILURE or DECRYPTION_FAILED</span>
-<span id="L597"><span class="lineNum">     597</span>              :    * line, or fewer END_ENCRYPTION lines than the entries pass said it was</span>
-<span id="L598"><span class="lineNum">     598</span>              :    * re-encrypting (&quot;name: reencrypting to ...&quot; on stdout). KEYEXPIRED and</span>
-<span id="L599"><span class="lineNum">     599</span>              :    * NO_SECKEY alone are not failures.</span>
-<span id="L600"><span class="lineNum">     600</span>              :    * @param out pass's standard output.</span>
-<span id="L601"><span class="lineNum">     601</span>              :    * @param err pass's and gpg's standard error.</span>
-<span id="L602"><span class="lineNum">     602</span>              :    * @return true on a failure; false without any status line, since then</span>
-<span id="L603"><span class="lineNum">     603</span>              :    *         the option did not reach gpg and there is nothing to judge by.</span>
-<span id="L604"><span class="lineNum">     604</span>              :    */</span>
-<span id="L605"><span class="lineNum">     605</span>              :   static auto reencryptFailed(const QString &amp;out, const QString &amp;err) -&gt; bool;</span>
-<span id="L606"><span class="lineNum">     606</span>              :   /**</span>
-<span id="L607"><span class="lineNum">     607</span>              :    * @brief reencryptFailed() on status records already counted, as the</span>
-<span id="L608"><span class="lineNum">     608</span>              :    *        Executor counts them over the whole of stderr</span>
-<span id="L609"><span class="lineNum">     609</span>              :    *        (Executor::lastStatusCounts()): the stderr text it hands on is</span>
-<span id="L610"><span class="lineNum">     610</span>              :    *        capped, and a large store's END_ENCRYPTION lines would not all</span>
-<span id="L611"><span class="lineNum">     611</span>              :    *        be in it.</span>
-<span id="L612"><span class="lineNum">     612</span>              :    * @param out pass's standard output.</span>
-<span id="L613"><span class="lineNum">     613</span>              :    * @param status gpg status keyword to the number of its lines.</span>
-<span id="L614"><span class="lineNum">     614</span>              :    * @return As reencryptFailed().</span>
-<span id="L615"><span class="lineNum">     615</span>              :    */</span>
-<span id="L616"><span class="lineNum">     616</span>              :   static auto reencryptFailed(const QString &amp;out,</span>
-<span id="L617"><span class="lineNum">     617</span>              :                               const QHash&lt;QString, qint64&gt; &amp;status) -&gt; bool;</span>
-<span id="L618"><span class="lineNum">     618</span>              :   /**</span>
-<span id="L619"><span class="lineNum">     619</span>              :    * @brief Destructor; lets the search workers wind down.</span>
-<span id="L620"><span class="lineNum">     620</span>              :    */</span>
-<span id="L621"><span class="lineNum">     621</span>              :   ~RealPass() override;</span>
-<span id="L622"><span class="lineNum">     622</span>              : </span>
-<span id="L623"><span class="lineNum">     623</span>              :   // Git operations</span>
-<span id="L624"><span class="lineNum">     624</span>              :   /**</span>
-<span id="L625"><span class="lineNum">     625</span>              :    * @brief Initialize Git repository in password store.</span>
-<span id="L626"><span class="lineNum">     626</span>              :    */</span>
-<span id="L627"><span class="lineNum">     627</span>              :   void GitInit() override;</span>
-<span id="L628"><span class="lineNum">     628</span>              :   /**</span>
-<span id="L629"><span class="lineNum">     629</span>              :    * @brief Pull changes from remote.</span>
-<span id="L630"><span class="lineNum">     630</span>              :    */</span>
-<span id="L631"><span class="lineNum">     631</span>              :   void GitPull() override;</span>
+<span id="L592"><span class="lineNum">     592</span>              :    * @brief Whether a `pass git push` that exited 0 left the branch's</span>
+<span id="L593"><span class="lineNum">     593</span>              :    * commits where they were: the place it pushes to (`@{push}`) is still</span>
+<span id="L594"><span class="lineNum">     594</span>              :    * behind HEAD.</span>
+<span id="L595"><span class="lineNum">     595</span>              :    *</span>
+<span id="L596"><span class="lineNum">     596</span>              :    * pass exits 0 whatever git did, and a push that failed before any ref</span>
+<span id="L597"><span class="lineNum">     597</span>              :    * line (the remote unreachable, a login refused) has no &quot;[rejected]&quot;</span>
+<span id="L598"><span class="lineNum">     598</span>              :    * for pushRejected() to see; git's own &quot;fatal:&quot; is in the user's</span>
+<span id="L599"><span class="lineNum">     599</span>              :    * language. This asks git instead, in a way no locale changes.</span>
+<span id="L600"><span class="lineNum">     600</span>              :    * @return true when Git is on, `@{push}` is known and HEAD is ahead of</span>
+<span id="L601"><span class="lineNum">     601</span>              :    *         it; false when it is not ahead, or when there is nothing to</span>
+<span id="L602"><span class="lineNum">     602</span>              :    *         compare with (no upstream, push.default=nothing).</span>
+<span id="L603"><span class="lineNum">     603</span>              :    */</span>
+<span id="L604"><span class="lineNum">     604</span>              :   auto pushLeftCommits() -&gt; bool;</span>
+<span id="L605"><span class="lineNum">     605</span>              :   /**</span>
+<span id="L606"><span class="lineNum">     606</span>              :    * @brief Whether a `pass init`, `mv` or `cp` that exited 0 left entries</span>
+<span id="L607"><span class="lineNum">     607</span>              :    * as they were: pass carries on past an entry gpg could not re-encrypt.</span>
+<span id="L608"><span class="lineNum">     608</span>              :    *</span>
+<span id="L609"><span class="lineNum">     609</span>              :    * Judged by gpg's status lines (onDequeuing() adds `--status-fd 2`),</span>
+<span id="L610"><span class="lineNum">     610</span>              :    * which no locale changes: an INV_RECP, FAILURE or DECRYPTION_FAILED</span>
+<span id="L611"><span class="lineNum">     611</span>              :    * line, or fewer END_ENCRYPTION lines than the entries pass said it was</span>
+<span id="L612"><span class="lineNum">     612</span>              :    * re-encrypting (&quot;name: reencrypting to ...&quot; on stdout). KEYEXPIRED and</span>
+<span id="L613"><span class="lineNum">     613</span>              :    * NO_SECKEY alone are not failures.</span>
+<span id="L614"><span class="lineNum">     614</span>              :    * @param out pass's standard output.</span>
+<span id="L615"><span class="lineNum">     615</span>              :    * @param err pass's and gpg's standard error.</span>
+<span id="L616"><span class="lineNum">     616</span>              :    * @return true on a failure; false without any status line, since then</span>
+<span id="L617"><span class="lineNum">     617</span>              :    *         the option did not reach gpg and there is nothing to judge by.</span>
+<span id="L618"><span class="lineNum">     618</span>              :    */</span>
+<span id="L619"><span class="lineNum">     619</span>              :   static auto reencryptFailed(const QString &amp;out, const QString &amp;err) -&gt; bool;</span>
+<span id="L620"><span class="lineNum">     620</span>              :   /**</span>
+<span id="L621"><span class="lineNum">     621</span>              :    * @brief reencryptFailed() on status records already counted, as the</span>
+<span id="L622"><span class="lineNum">     622</span>              :    *        Executor counts them over the whole of stderr</span>
+<span id="L623"><span class="lineNum">     623</span>              :    *        (Executor::lastStatusCounts()): the stderr text it hands on is</span>
+<span id="L624"><span class="lineNum">     624</span>              :    *        capped, and a large store's END_ENCRYPTION lines would not all</span>
+<span id="L625"><span class="lineNum">     625</span>              :    *        be in it.</span>
+<span id="L626"><span class="lineNum">     626</span>              :    * @param out pass's standard output.</span>
+<span id="L627"><span class="lineNum">     627</span>              :    * @param status gpg status keyword to the number of its lines.</span>
+<span id="L628"><span class="lineNum">     628</span>              :    * @return As reencryptFailed().</span>
+<span id="L629"><span class="lineNum">     629</span>              :    */</span>
+<span id="L630"><span class="lineNum">     630</span>              :   static auto reencryptFailed(const QString &amp;out,</span>
+<span id="L631"><span class="lineNum">     631</span>              :                               const QHash&lt;QString, qint64&gt; &amp;status) -&gt; bool;</span>
 <span id="L632"><span class="lineNum">     632</span>              :   /**</span>
-<span id="L633"><span class="lineNum">     633</span>              :    * @brief Run `pass git pull` and wait for it, at most @p timeoutMs.</span>
-<span id="L634"><span class="lineNum">     634</span>              :    * @param timeoutMs Most milliseconds to wait (Pass::kBlockingPullMs).</span>
-<span id="L635"><span class="lineNum">     635</span>              :    */</span>
-<span id="L636"><span class="lineNum">     636</span>              :   void GitPull_b(int timeoutMs) override;</span>
-<span id="L637"><span class="lineNum">     637</span>              :   /**</span>
-<span id="L638"><span class="lineNum">     638</span>              :    * @brief Push changes to remote.</span>
-<span id="L639"><span class="lineNum">     639</span>              :    */</span>
-<span id="L640"><span class="lineNum">     640</span>              :   void GitPush() override;</span>
-<span id="L641"><span class="lineNum">     641</span>              : </span>
-<span id="L642"><span class="lineNum">     642</span>              :   // Password operations</span>
-<span id="L643"><span class="lineNum">     643</span>              :   /**</span>
-<span id="L644"><span class="lineNum">     644</span>              :    * @brief Show decrypted password.</span>
-<span id="L645"><span class="lineNum">     645</span>              :    * @param file Path to password file.</span>
-<span id="L646"><span class="lineNum">     646</span>              :    */</span>
-<span id="L647"><span class="lineNum">     647</span>              :   void Show(QString file) override;</span>
-<span id="L648"><span class="lineNum">     648</span>              :   /**</span>
-<span id="L649"><span class="lineNum">     649</span>              :    * @brief Insert new password.</span>
-<span id="L650"><span class="lineNum">     650</span>              :    * @param file Path to password file.</span>
-<span id="L651"><span class="lineNum">     651</span>              :    * @param newValue Password content.</span>
-<span id="L652"><span class="lineNum">     652</span>              :    * @param overwrite true to overwrite existing.</span>
+<span id="L633"><span class="lineNum">     633</span>              :    * @brief Destructor; lets the search workers wind down.</span>
+<span id="L634"><span class="lineNum">     634</span>              :    */</span>
+<span id="L635"><span class="lineNum">     635</span>              :   ~RealPass() override;</span>
+<span id="L636"><span class="lineNum">     636</span>              : </span>
+<span id="L637"><span class="lineNum">     637</span>              :   // Git operations</span>
+<span id="L638"><span class="lineNum">     638</span>              :   /**</span>
+<span id="L639"><span class="lineNum">     639</span>              :    * @brief Initialize Git repository in password store.</span>
+<span id="L640"><span class="lineNum">     640</span>              :    */</span>
+<span id="L641"><span class="lineNum">     641</span>              :   void GitInit() override;</span>
+<span id="L642"><span class="lineNum">     642</span>              :   /**</span>
+<span id="L643"><span class="lineNum">     643</span>              :    * @brief Pull changes from remote.</span>
+<span id="L644"><span class="lineNum">     644</span>              :    */</span>
+<span id="L645"><span class="lineNum">     645</span>              :   void GitPull() override;</span>
+<span id="L646"><span class="lineNum">     646</span>              :   /**</span>
+<span id="L647"><span class="lineNum">     647</span>              :    * @brief Run `pass git pull` and wait for it, at most @p timeoutMs.</span>
+<span id="L648"><span class="lineNum">     648</span>              :    * @param timeoutMs Most milliseconds to wait (Pass::kBlockingPullMs).</span>
+<span id="L649"><span class="lineNum">     649</span>              :    */</span>
+<span id="L650"><span class="lineNum">     650</span>              :   void GitPull_b(int timeoutMs) override;</span>
+<span id="L651"><span class="lineNum">     651</span>              :   /**</span>
+<span id="L652"><span class="lineNum">     652</span>              :    * @brief Push changes to remote.</span>
 <span id="L653"><span class="lineNum">     653</span>              :    */</span>
-<span id="L654"><span class="lineNum">     654</span>              :   void Insert(QString file, QString newValue, bool overwrite) override;</span>
-<span id="L655"><span class="lineNum">     655</span>              :   /**</span>
-<span id="L656"><span class="lineNum">     656</span>              :    * @brief Remove an entry or folder with `pass rm`.</span>
-<span id="L657"><span class="lineNum">     657</span>              :    *</span>
-<span id="L658"><span class="lineNum">     658</span>              :    * A folder that is a link is unlinked here instead, without deleting its</span>
-<span id="L659"><span class="lineNum">     659</span>              :    * target; that removal is committed only when Git is enabled and the</span>
-<span id="L660"><span class="lineNum">     660</span>              :    * tracking lookup and index removal both report success.</span>
-<span id="L661"><span class="lineNum">     661</span>              :    * @param file Store-relative entry path, without `.gpg` for a password</span>
-<span id="L662"><span class="lineNum">     662</span>              :    *        file.</span>
-<span id="L663"><span class="lineNum">     663</span>              :    * @param isDir true to remove a directory; false to remove a password</span>
-<span id="L664"><span class="lineNum">     664</span>              :    *        file.</span>
-<span id="L665"><span class="lineNum">     665</span>              :    */</span>
-<span id="L666"><span class="lineNum">     666</span>              :   void Remove(QString file, bool isDir) override;</span>
-<span id="L667"><span class="lineNum">     667</span>              :   auto entriesInitWouldWiden(const QString &amp;dir, const QList&lt;UserInfo&gt; &amp;users)</span>
-<span id="L668"><span class="lineNum">     668</span>              :       -&gt; QStringList override;</span>
-<span id="L669"><span class="lineNum">     669</span>              :   auto entriesMoveWouldWiden(const QString &amp;src, const QString &amp;dest)</span>
-<span id="L670"><span class="lineNum">     670</span>              :       -&gt; QStringList override;</span>
-<span id="L671"><span class="lineNum">     671</span>              :   /**</span>
-<span id="L672"><span class="lineNum">     672</span>              :    * @brief As written: pass hands each line to gpg itself, so the probe</span>
-<span id="L673"><span class="lineNum">     673</span>              :    *        must reach what pass will.</span>
-<span id="L674"><span class="lineNum">     674</span>              :    * @param line One recipient line.</span>
-<span id="L675"><span class="lineNum">     675</span>              :    * @return @p line.</span>
-<span id="L676"><span class="lineNum">     676</span>              :    */</span>
-<span id="L677"><span class="lineNum">     677</span> <span class="tlaUNC">           0 :   [[nodiscard]] auto recipientArgument(const QString &amp;line) const</span></span>
-<span id="L678"><span class="lineNum">     678</span>              :       -&gt; QString override {</span>
-<span id="L679"><span class="lineNum">     679</span> <span class="tlaUNC">           0 :     return line;</span></span>
-<span id="L680"><span class="lineNum">     680</span>              :   }</span>
-<span id="L681"><span class="lineNum">     681</span>              :   /**</span>
-<span id="L682"><span class="lineNum">     682</span>              :    * @brief Initialize password store.</span>
-<span id="L683"><span class="lineNum">     683</span>              :    * @param path Store root path.</span>
-<span id="L684"><span class="lineNum">     684</span>              :    * @param users GPG recipients.</span>
-<span id="L685"><span class="lineNum">     685</span>              :    */</span>
-<span id="L686"><span class="lineNum">     686</span>              :   void Init(QString path, const QList&lt;UserInfo&gt; &amp;users) override;</span>
-<span id="L687"><span class="lineNum">     687</span>              : </span>
-<span id="L688"><span class="lineNum">     688</span>              : protected:</span>
-<span id="L689"><span class="lineNum">     689</span>              :   /**</span>
-<span id="L690"><span class="lineNum">     690</span>              :    * @brief Finish a process; a linked-folder removal commit (GIT_COMMIT,</span>
-<span id="L691"><span class="lineNum">     691</span>              :    * which RealPass uses for nothing else) is judged by finishLinkCommit().</span>
-<span id="L692"><span class="lineNum">     692</span>              :    * @param id Process identifier.</span>
-<span id="L693"><span class="lineNum">     693</span>              :    * @param exitCode Exit code.</span>
-<span id="L694"><span class="lineNum">     694</span>              :    * @param out Standard output.</span>
-<span id="L695"><span class="lineNum">     695</span>              :    * @param err Standard error.</span>
-<span id="L696"><span class="lineNum">     696</span>              :    */</span>
-<span id="L697"><span class="lineNum">     697</span>              :   void finished(int id, int exitCode, const QString &amp;out,</span>
-<span id="L698"><span class="lineNum">     698</span>              :                 const QString &amp;err) override;</span>
-<span id="L699"><span class="lineNum">     699</span>              : </span>
-<span id="L700"><span class="lineNum">     700</span>              :   // Pass interface</span>
-<span id="L701"><span class="lineNum">     701</span>              : public:</span>
-<span id="L702"><span class="lineNum">     702</span>              :   /**</span>
-<span id="L703"><span class="lineNum">     703</span>              :    * @brief Move password file or directory.</span>
-<span id="L704"><span class="lineNum">     704</span>              :    * @param src Source path.</span>
-<span id="L705"><span class="lineNum">     705</span>              :    * @param dest Destination path.</span>
-<span id="L706"><span class="lineNum">     706</span>              :    * @param force Overwrite existing.</span>
-<span id="L707"><span class="lineNum">     707</span>              :    */</span>
-<span id="L708"><span class="lineNum">     708</span>              :   void Move(const QString src, const QString dest, const bool force) override;</span>
-<span id="L709"><span class="lineNum">     709</span>              :   /**</span>
-<span id="L710"><span class="lineNum">     710</span>              :    * @brief Copy password file or directory.</span>
-<span id="L711"><span class="lineNum">     711</span>              :    * @param src Source path.</span>
-<span id="L712"><span class="lineNum">     712</span>              :    * @param dest Destination path.</span>
-<span id="L713"><span class="lineNum">     713</span>              :    * @param force Overwrite existing.</span>
-<span id="L714"><span class="lineNum">     714</span>              :    */</span>
-<span id="L715"><span class="lineNum">     715</span>              :   void Copy(const QString src, const QString dest, const bool force) override;</span>
+<span id="L654"><span class="lineNum">     654</span>              :   void GitPush() override;</span>
+<span id="L655"><span class="lineNum">     655</span>              : </span>
+<span id="L656"><span class="lineNum">     656</span>              :   // Password operations</span>
+<span id="L657"><span class="lineNum">     657</span>              :   /**</span>
+<span id="L658"><span class="lineNum">     658</span>              :    * @brief Show decrypted password.</span>
+<span id="L659"><span class="lineNum">     659</span>              :    * @param file Path to password file.</span>
+<span id="L660"><span class="lineNum">     660</span>              :    */</span>
+<span id="L661"><span class="lineNum">     661</span>              :   void Show(QString file) override;</span>
+<span id="L662"><span class="lineNum">     662</span>              :   /**</span>
+<span id="L663"><span class="lineNum">     663</span>              :    * @brief Insert new password.</span>
+<span id="L664"><span class="lineNum">     664</span>              :    * @param file Path to password file.</span>
+<span id="L665"><span class="lineNum">     665</span>              :    * @param newValue Password content.</span>
+<span id="L666"><span class="lineNum">     666</span>              :    * @param overwrite true to overwrite existing.</span>
+<span id="L667"><span class="lineNum">     667</span>              :    */</span>
+<span id="L668"><span class="lineNum">     668</span>              :   void Insert(QString file, QString newValue, bool overwrite) override;</span>
+<span id="L669"><span class="lineNum">     669</span>              :   /**</span>
+<span id="L670"><span class="lineNum">     670</span>              :    * @brief Remove an entry or folder with `pass rm`.</span>
+<span id="L671"><span class="lineNum">     671</span>              :    *</span>
+<span id="L672"><span class="lineNum">     672</span>              :    * A folder that is a link is unlinked here instead, without deleting its</span>
+<span id="L673"><span class="lineNum">     673</span>              :    * target; that removal is committed only when Git is enabled and the</span>
+<span id="L674"><span class="lineNum">     674</span>              :    * tracking lookup and index removal both report success.</span>
+<span id="L675"><span class="lineNum">     675</span>              :    * @param file Store-relative entry path, without `.gpg` for a password</span>
+<span id="L676"><span class="lineNum">     676</span>              :    *        file.</span>
+<span id="L677"><span class="lineNum">     677</span>              :    * @param isDir true to remove a directory; false to remove a password</span>
+<span id="L678"><span class="lineNum">     678</span>              :    *        file.</span>
+<span id="L679"><span class="lineNum">     679</span>              :    */</span>
+<span id="L680"><span class="lineNum">     680</span>              :   void Remove(QString file, bool isDir) override;</span>
+<span id="L681"><span class="lineNum">     681</span>              :   auto entriesInitWouldWiden(const QString &amp;dir, const QList&lt;UserInfo&gt; &amp;users)</span>
+<span id="L682"><span class="lineNum">     682</span>              :       -&gt; QStringList override;</span>
+<span id="L683"><span class="lineNum">     683</span>              :   auto entriesMoveWouldWiden(const QString &amp;src, const QString &amp;dest)</span>
+<span id="L684"><span class="lineNum">     684</span>              :       -&gt; QStringList override;</span>
+<span id="L685"><span class="lineNum">     685</span>              :   /**</span>
+<span id="L686"><span class="lineNum">     686</span>              :    * @brief As written: pass hands each line to gpg itself, so the probe</span>
+<span id="L687"><span class="lineNum">     687</span>              :    *        must reach what pass will.</span>
+<span id="L688"><span class="lineNum">     688</span>              :    * @param line One recipient line.</span>
+<span id="L689"><span class="lineNum">     689</span>              :    * @return @p line.</span>
+<span id="L690"><span class="lineNum">     690</span>              :    */</span>
+<span id="L691"><span class="lineNum">     691</span> <span class="tlaUNC">           0 :   [[nodiscard]] auto recipientArgument(const QString &amp;line) const</span></span>
+<span id="L692"><span class="lineNum">     692</span>              :       -&gt; QString override {</span>
+<span id="L693"><span class="lineNum">     693</span> <span class="tlaUNC">           0 :     return line;</span></span>
+<span id="L694"><span class="lineNum">     694</span>              :   }</span>
+<span id="L695"><span class="lineNum">     695</span>              :   /**</span>
+<span id="L696"><span class="lineNum">     696</span>              :    * @brief Initialize password store.</span>
+<span id="L697"><span class="lineNum">     697</span>              :    * @param path Store root path.</span>
+<span id="L698"><span class="lineNum">     698</span>              :    * @param users GPG recipients.</span>
+<span id="L699"><span class="lineNum">     699</span>              :    */</span>
+<span id="L700"><span class="lineNum">     700</span>              :   void Init(QString path, const QList&lt;UserInfo&gt; &amp;users) override;</span>
+<span id="L701"><span class="lineNum">     701</span>              : </span>
+<span id="L702"><span class="lineNum">     702</span>              : protected:</span>
+<span id="L703"><span class="lineNum">     703</span>              :   /**</span>
+<span id="L704"><span class="lineNum">     704</span>              :    * @brief Finish a process; a linked-folder removal commit (GIT_COMMIT,</span>
+<span id="L705"><span class="lineNum">     705</span>              :    * which RealPass uses for nothing else) is judged by finishLinkCommit().</span>
+<span id="L706"><span class="lineNum">     706</span>              :    * @param id Process identifier.</span>
+<span id="L707"><span class="lineNum">     707</span>              :    * @param exitCode Exit code.</span>
+<span id="L708"><span class="lineNum">     708</span>              :    * @param out Standard output.</span>
+<span id="L709"><span class="lineNum">     709</span>              :    * @param err Standard error.</span>
+<span id="L710"><span class="lineNum">     710</span>              :    */</span>
+<span id="L711"><span class="lineNum">     711</span>              :   void finished(int id, int exitCode, const QString &amp;out,</span>
+<span id="L712"><span class="lineNum">     712</span>              :                 const QString &amp;err) override;</span>
+<span id="L713"><span class="lineNum">     713</span>              : </span>
+<span id="L714"><span class="lineNum">     714</span>              :   // Pass interface</span>
+<span id="L715"><span class="lineNum">     715</span>              : public:</span>
 <span id="L716"><span class="lineNum">     716</span>              :   /**</span>
-<span id="L717"><span class="lineNum">     717</span>              :    * @brief Search all password content by GPG-decrypting each real `.gpg`</span>
-<span id="L718"><span class="lineNum">     718</span>              :    * file, as ImitatePass does.</span>
-<span id="L719"><span class="lineNum">     719</span>              :    *</span>
-<span id="L720"><span class="lineNum">     720</span>              :    * Not `pass grep`: that enumerates with `find -L`, which follows a link</span>
-<span id="L721"><span class="lineNum">     721</span>              :    * out of the store and decrypts what it finds there. Same pattern</span>
-<span id="L722"><span class="lineNum">     722</span>              :    * semantics as ImitatePass::Grep (QRegularExpression).</span>
-<span id="L723"><span class="lineNum">     723</span>              :    * @param pattern Search pattern (QRegularExpression).</span>
-<span id="L724"><span class="lineNum">     724</span>              :    * @param caseInsensitive true for case-insensitive search.</span>
-<span id="L725"><span class="lineNum">     725</span>              :    */</span>
-<span id="L726"><span class="lineNum">     726</span>              :   void Grep(QString pattern, bool caseInsensitive) override;</span>
-<span id="L727"><span class="lineNum">     727</span>              :   /**</span>
-<span id="L728"><span class="lineNum">     728</span>              :    * @brief Stop the running search (NativeGrep::cancel()).</span>
-<span id="L729"><span class="lineNum">     729</span>              :    */</span>
-<span id="L730"><span class="lineNum">     730</span> <span class="tlaGNC">          28 :   void CancelGrep() override { m_grep.cancel(); }</span></span>
-<span id="L731"><span class="lineNum">     731</span>              : };</span>
-<span id="L732"><span class="lineNum">     732</span>              : </span>
-<span id="L733"><span class="lineNum">     733</span>              : #endif // SRC_REALPASS_H_</span>
+<span id="L717"><span class="lineNum">     717</span>              :    * @brief Move password file or directory.</span>
+<span id="L718"><span class="lineNum">     718</span>              :    * @param src Source path.</span>
+<span id="L719"><span class="lineNum">     719</span>              :    * @param dest Destination path.</span>
+<span id="L720"><span class="lineNum">     720</span>              :    * @param force Overwrite existing.</span>
+<span id="L721"><span class="lineNum">     721</span>              :    */</span>
+<span id="L722"><span class="lineNum">     722</span>              :   void Move(const QString src, const QString dest, const bool force) override;</span>
+<span id="L723"><span class="lineNum">     723</span>              :   /**</span>
+<span id="L724"><span class="lineNum">     724</span>              :    * @brief Copy password file or directory.</span>
+<span id="L725"><span class="lineNum">     725</span>              :    * @param src Source path.</span>
+<span id="L726"><span class="lineNum">     726</span>              :    * @param dest Destination path.</span>
+<span id="L727"><span class="lineNum">     727</span>              :    * @param force Overwrite existing.</span>
+<span id="L728"><span class="lineNum">     728</span>              :    */</span>
+<span id="L729"><span class="lineNum">     729</span>              :   void Copy(const QString src, const QString dest, const bool force) override;</span>
+<span id="L730"><span class="lineNum">     730</span>              :   /**</span>
+<span id="L731"><span class="lineNum">     731</span>              :    * @brief Search all password content by GPG-decrypting each real `.gpg`</span>
+<span id="L732"><span class="lineNum">     732</span>              :    * file, as ImitatePass does.</span>
+<span id="L733"><span class="lineNum">     733</span>              :    *</span>
+<span id="L734"><span class="lineNum">     734</span>              :    * Not `pass grep`: that enumerates with `find -L`, which follows a link</span>
+<span id="L735"><span class="lineNum">     735</span>              :    * out of the store and decrypts what it finds there. Same pattern</span>
+<span id="L736"><span class="lineNum">     736</span>              :    * semantics as ImitatePass::Grep (QRegularExpression).</span>
+<span id="L737"><span class="lineNum">     737</span>              :    * @param pattern Search pattern (QRegularExpression).</span>
+<span id="L738"><span class="lineNum">     738</span>              :    * @param caseInsensitive true for case-insensitive search.</span>
+<span id="L739"><span class="lineNum">     739</span>              :    */</span>
+<span id="L740"><span class="lineNum">     740</span>              :   void Grep(QString pattern, bool caseInsensitive) override;</span>
+<span id="L741"><span class="lineNum">     741</span>              :   /**</span>
+<span id="L742"><span class="lineNum">     742</span>              :    * @brief Stop the running search (NativeGrep::cancel()).</span>
+<span id="L743"><span class="lineNum">     743</span>              :    */</span>
+<span id="L744"><span class="lineNum">     744</span> <span class="tlaGNC">          28 :   void CancelGrep() override { m_grep.cancel(); }</span></span>
+<span id="L745"><span class="lineNum">     745</span>              : };</span>
+<span id="L746"><span class="lineNum">     746</span>              : </span>
+<span id="L747"><span class="lineNum">     747</span>              : #endif // SRC_REALPASS_H_</span>
         </pre>
               </td>
             </tr>
