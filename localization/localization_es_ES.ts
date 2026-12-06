@@ -3359,7 +3359,7 @@ Esto puede sobrescribir muchos ficheros y no se puede deshacer fácilmente.
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) no ha dado ninguna contraseña. Compruebe el programa pwgen en los ajustes, o desactive &quot;Usar pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4336,16 +4336,14 @@ Confírmelos, elimínelos o ignórelos primero con Git y vuelva a intentarlo.</t
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Eliminado, pero no confirmado en Git</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Esto ya no está en el almacén, pero Git no registró la eliminación, así que no se envía y una incorporación o la copia de un compañero todavía lo tiene:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
