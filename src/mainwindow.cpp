@@ -1582,8 +1582,9 @@ auto MainWindow::confirmDeletion(const QString &file, bool isDir) -> bool {
   QStringList skipped;
   QStringList unlisted;
   const QString root = m_tree->fileSystem().rootPath();
-  const QStringList content = Util::regularFilesUnder(
-      root + path, {QStringLiteral("*")}, &skipped, false, &unlisted);
+  const QStringList content =
+      Util::regularFilesUnder(root + path, {QStringLiteral("*")}, &skipped,
+                              Util::HiddenEntries::Skip, &unlisted);
   const bool unexpected =
       !skipped.isEmpty() ||
       std::any_of(content.cbegin(), content.cend(), [](const QString &entry) {

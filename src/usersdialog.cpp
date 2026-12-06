@@ -141,14 +141,16 @@ void UsersDialog::showRecipientWarning(const QString &text,
 }
 
 void UsersDialog::showNestedLists() {
-  // The walk re-encryption takes: hidden folders and links are not entered.
+  // The walk re-encryption takes: links, .git and .extensions are not
+  // entered; other hidden folders are, as `pass init` walks them.
   const QString dir = QDir::cleanPath(m_dir);
   if (!QFileInfo(dir).isDir()) {
     return;
   }
   QStringList unlisted;
-  const QStringList lists = Util::regularFilesUnder(
-      dir, {QStringLiteral(".gpg-id")}, nullptr, true, &unlisted);
+  const QStringList lists =
+      Util::regularFilesUnder(dir, {QStringLiteral(".gpg-id")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders, &unlisted);
   const auto relative = [&dir](const QString &folder) {
     return QDir::toNativeSeparators(QDir(dir).relativeFilePath(folder));
   };

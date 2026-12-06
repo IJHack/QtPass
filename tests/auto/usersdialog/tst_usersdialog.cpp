@@ -659,9 +659,10 @@ void tst_usersdialog::okAsksBeforeAPassRunGivesEntriesNewReaders() {
 /**
  * @brief Saving a folder's recipients changes its own list only. A folder
  *        below with a list of its own keeps its recipients, someone removed
- *        here included, so the dialog names those folders. Hidden folders
- *        are not walked (re-encryption does not walk them either), and a
- *        folder with nothing below says nothing.
+ *        here included, so the dialog names those folders. It walks as
+ *        re-encryption does: a hidden folder (.hidden) is named, .git is not
+ *        walked (ANT-2026-4DLI3Z4U). A folder with nothing below says
+ *        nothing.
  */
 void tst_usersdialog::foldersBelowWithTheirOwnListAreNamed() {
   QTemporaryDir store;
@@ -670,7 +671,7 @@ void tst_usersdialog::foldersBelowWithTheirOwnListAreNamed() {
   for (const QString &folder :
        {QStringLiteral("."), QStringLiteral("work"),
         QStringLiteral("work/bank"), QStringLiteral(".hidden"),
-        QStringLiteral("plain/inner")}) {
+        QStringLiteral(".git"), QStringLiteral("plain/inner")}) {
     QVERIFY(root.mkpath(folder));
     if (folder == QLatin1String("plain/inner")) {
       continue;
@@ -692,12 +693,13 @@ void tst_usersdialog::foldersBelowWithTheirOwnListAreNamed() {
     RecordingPass pass(s);
     UsersDialog dialog(&pass, s, s.passStore);
     const QString text = banner(dialog);
-    QVERIFY2(text.startsWith(QStringLiteral("2 folder")), qPrintable(text));
+    QVERIFY2(text.startsWith(QStringLiteral("3 folder")), qPrintable(text));
     QVERIFY2(text.contains(QStringLiteral("work, ")) &&
                  text.contains(
                      QDir::toNativeSeparators(QStringLiteral("work/bank"))),
              qPrintable(text));
-    QVERIFY2(!text.contains(QStringLiteral("hidden")), qPrintable(text));
+    QVERIFY2(text.contains(QStringLiteral(".hidden")), qPrintable(text));
+    QVERIFY2(!text.contains(QStringLiteral(".git")), qPrintable(text));
     QVERIFY2(!text.contains(QStringLiteral("plain")), qPrintable(text));
     // The list itself is not a warning about the folder's own recipients.
     QVERIFY(dialog.findChild<QLabel *>(QStringLiteral("recipientWarning")) ==

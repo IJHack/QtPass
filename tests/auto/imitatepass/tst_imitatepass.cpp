@@ -720,6 +720,7 @@ private Q_SLOTS:
   void initRemovesTheOldSignatureWhenSigningIsOff();
   void reencryptWritesThroughItsOwnTemporaryFileOnly();
   void reencryptRestoresABackupWhoseOriginalIsMissing();
+  void reencryptRestoresABackupInAHiddenFolder();
   void restoreBackupDoesNotWriteThroughADanglingLink();
   void reencryptStopsWhenBackupAndOriginalBothExist();
   void reencryptRemovesStaleTemporaries();
@@ -4497,6 +4498,35 @@ void tst_imitatepass::reencryptRestoresABackupWhoseOriginalIsMissing() {
   QVERIFY2(std::any_of(rec.statusMessages.cbegin(), rec.statusMessages.cend(),
                        [](const QString &m) { return m.contains("Restored"); }),
            "the user is told what happened");
+#endif
+}
+
+/**
+ * @brief The run re-encrypts in hidden folders too, as `pass init` does
+ *        (ANT-2026-4DLI3Z4U), so it stages there: a backup an interrupted
+ *        run left in one is put back and re-encrypted like any other.
+ */
+void tst_imitatepass::reencryptRestoresABackupInAHiddenFolder() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 1));
+  const QDir store(storeDir.path());
+  QVERIFY(store.mkpath(QStringLiteral(".stash")));
+  const QString entry = store.filePath(QStringLiteral(".stash/entry0.gpg"));
+  QVERIFY(QFile::rename(store.filePath(QStringLiteral("entry0.gpg")),
+                        entry + ".reencrypt.bak"));
+  Recorder rec;
+  int encrypts = 0;
+  bool aborted = true;
+  QVERIFY2(runReencrypt(storeDir.path(), rec, &encrypts, &aborted),
+           "re-encryption must finish");
+  QVERIFY2(!aborted, qPrintable(rec.criticals.join("; ")));
+  QVERIFY2(QFile::exists(entry), "the entry must be back under its name");
+  QVERIFY(!QFile::exists(entry + ".reencrypt.bak"));
+  QCOMPARE(encrypts, 1);
 #endif
 }
 

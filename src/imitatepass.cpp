@@ -1027,9 +1027,11 @@ auto ImitatePass::recoverReencryptLeftovers(const QString &dir) -> bool {
     return path.endsWith(QStringLiteral(".tmp"));
   };
   QStringList skipped;
-  // Hidden files included: the staged name starts with a dot.
-  const QStringList leftovers = Util::regularFilesUnder(
-      QDir::cleanPath(dir), leftoverNames, &skipped, true);
+  // Hidden files included: the staged name starts with a dot. Hidden
+  // folders too: the run re-encrypts in them (below), so it stages there.
+  const QStringList leftovers =
+      Util::regularFilesUnder(QDir::cleanPath(dir), leftoverNames, &skipped,
+                              Util::HiddenEntries::FilesAndFolders);
   // One report for all of them: a box per leftover opened each from inside
   // the one before (a modal box runs the next queued critical()), and a
   // store with thousands of them overflowed the stack.
@@ -1944,11 +1946,16 @@ auto ImitatePass::entriesToReencrypt(const QString &dir, QStringList *failed)
   }
   QStringList skipped;
   QStringList unlisted;
-  // A dot-named entry (.env.gpg) too, as with `pass init`: left out, it
+  // Dot-named entries (.env.gpg) and entries in hidden folders
+  // (.aws/credentials.gpg) too, as `pass init` walks them: left out, they
   // stayed encrypted to a recipient just removed while the run reported
-  // success. A hidden folder (.git, a sync tool's .stversions) stays closed.
-  const QStringList files = Util::regularFilesUnder(
-      dir, QStringList() << "*.gpg", &skipped, true, &unlisted);
+  // success (ANT-2026-4DLI3Z4U). .git and .extensions stay closed, as pass
+  // prunes them. A copy in a sync tool's folder (.stversions) is re-encrypted
+  // to its folder's recipients like any entry; one that would gain a reader
+  // is held and named first (ANT-2026-SEN4VBBB).
+  const QStringList files =
+      Util::regularFilesUnder(dir, QStringList() << "*.gpg", &skipped,
+                              Util::HiddenEntries::FilesAndFolders, &unlisted);
   // A folder that cannot be read looked empty, and the run reported success
   // over it with its entries still encrypted to the old recipients (a key
   // just removed among them). Each is a failure: the dialog names it and

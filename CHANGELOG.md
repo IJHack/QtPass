@@ -22,7 +22,7 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   a list. A copy made by an earlier version stays and keeps its recipients
   when someone is removed above it: the users dialog now names up to five
   folders below with a list of their own, and folders it could not read
-  (hidden folders are not looked in). In a store without a signing key,
+  (hidden folders too, except `.git`). In a store without a signing key,
   remove a copy you do not need, then use "Re-encrypt all passwords" on that
   folder: its entries stay encrypted to whoever they were encrypted to until
   then. With a signing key, open the users dialog for that folder instead,
@@ -1608,10 +1608,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   committed, the entries not re-encrypted to it, and nothing said that the
   removal had not taken effect (scan finding ANT-2026-Z2NFWEZT)
 - With the native backend, re-encryption also covers entries whose name
-  starts with a dot (`.env`), as `pass init` does. They stayed encrypted to
-  the previous recipients, a key just removed among them, while the run
-  reported success. Hidden folders (`.git`, a sync tool's `.stversions`)
-  are still not entered (scan finding ANT-2026-4DLI3Z4U)
+  starts with a dot (`.env`) and entries in hidden folders
+  (`.aws/credentials`), as `pass init` does. They stayed encrypted to the
+  previous recipients, a key just removed among them, while the run
+  reported success. Only `.git` and `.extensions` are left out, as pass
+  leaves them out. A copy in a sync tool's folder (`.stversions`) that would
+  gain a reader is named first, like any other entry. The users dialog now
+  also names hidden folders below with a list of their own (scan finding
+  ANT-2026-4DLI3Z4U)
 - With the native backend, the leftovers of an interrupted re-encryption
   that need a look are listed in one message, at most 15 of them. Each one
   opened its own box inside the one before, so a store with a few thousand

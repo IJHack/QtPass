@@ -2597,9 +2597,10 @@ void tst_integration::imitatePass_reencryptIgnoresGpgConfEncryptTo() {
 }
 
 void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
-  // An entry whose name starts with a dot (.env) is re-encrypted with the
-  // rest, as `pass init` does; it was left encrypted to the previous
-  // recipients. A hidden folder stays closed.
+  // An entry whose name starts with a dot (.env), or that sits in a hidden
+  // folder (.stash), is re-encrypted with the rest, as `pass init` does; it
+  // was left encrypted to the previous recipients. .git stays closed, as
+  // pass prunes it.
   QTemporaryDir storeDir;
   QVERIFY(storeDir.isValid());
   QtPassSettings::setPassStore(storeDir.path());
@@ -2614,6 +2615,7 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   QVERIFY(writeGpgId(m_keyFingerprint));
   QVERIFY(store.mkpath("team"));
   QVERIFY(store.mkpath(".stash"));
+  QVERIFY(store.mkpath(".git"));
 
   ImitatePass pass;
   {
@@ -2630,12 +2632,15 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   }
   QVERIFY(QFile::copy(store.filePath("plain.gpg"),
                       store.filePath(".stash/kept.gpg")));
+  QVERIFY(QFile::copy(store.filePath("plain.gpg"),
+                      store.filePath(".git/kept.gpg")));
 
   QVERIFY(writeGpgId(m_keyFingerprint2));
   {
     // The list was edited by hand, so key2 would gain entries only key1
     // reads: the run names them and asks first (ANT-2026-SEN4VBBB), the
-    // dot-named ones among them; the hidden folder is not walked.
+    // dot-named ones and the one in the hidden folder among them; .git is
+    // not walked.
     QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
     QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
     pass.reencryptPath(storeDir.path());
@@ -2643,9 +2648,9 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
     QCOMPARE(unexpected.count(), 1);
     QStringList named = unexpected.first().at(1).toStringList();
     named.sort();
-    QStringList expected{store.filePath(".env.gpg"),
-                         store.filePath("plain.gpg"),
-                         store.filePath("team/.secret.gpg")};
+    QStringList expected{
+        store.filePath(".env.gpg"), store.filePath("plain.gpg"),
+        store.filePath(".stash/kept.gpg"), store.filePath("team/.secret.gpg")};
     expected.sort();
     QCOMPARE(named, expected);
     endSpy.clear();
@@ -2659,16 +2664,17 @@ void tst_integration::imitatePass_reencryptIncludesDotNamedEntries() {
   QVERIFY(!sub1.isEmpty() && !sub2.isEmpty());
   for (const QString &name :
        {QStringLiteral("plain.gpg"), QStringLiteral(".env.gpg"),
-        QStringLiteral("team/.secret.gpg")}) {
+        QStringLiteral("team/.secret.gpg"),
+        QStringLiteral(".stash/kept.gpg")}) {
     const QStringList ids =
         recipientKeyIds(m_gnupgHome.path(), store.filePath(name));
     QVERIFY2(ids.contains(sub2) && !ids.contains(sub1),
              qPrintable(name + ": " + ids.join(',')));
   }
-  const QStringList stashed =
-      recipientKeyIds(m_gnupgHome.path(), store.filePath(".stash/kept.gpg"));
-  QVERIFY2(stashed.contains(sub1) && !stashed.contains(sub2),
-           qPrintable(stashed.join(',')));
+  const QStringList inGit =
+      recipientKeyIds(m_gnupgHome.path(), store.filePath(".git/kept.gpg"));
+  QVERIFY2(inGit.contains(sub1) && !inGit.contains(sub2),
+           qPrintable(inGit.join(',')));
 }
 
 void tst_integration::imitatePass_reencryptPreservesPerFolderRecipients() {
