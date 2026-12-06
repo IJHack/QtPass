@@ -3421,7 +3421,7 @@ Voleu continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) no ha donat cap contrasenya. Comproveu el programa pwgen a la configuració o desactiveu &quot;Utilitza pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4398,16 +4398,14 @@ Primer feu-ne commit, suprimiu-los o ignoreu-los amb Git, i torneu-ho a provar.<
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">S&apos;ha suprimit, però no s&apos;ha fet commit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Això ja no és al magatzem, però Git no n&apos;ha registrat la supressió, de manera que no es puja, i una baixada o la còpia d&apos;un company de l&apos;equip encara ho conserva:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
