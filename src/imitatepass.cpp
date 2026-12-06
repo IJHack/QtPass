@@ -1250,8 +1250,16 @@ void ImitatePass::reencryptPath(const QString &dir) {
   }
 
   QDir currentDir;
-  QDirIterator gpgFiles(dir, QStringList() << "*.gpg", QDir::Files,
+  // Dot-named entries (.env.gpg) too, as `pass init` re-encrypts them:
+  // left out, they stayed encrypted to a recipient just removed while the
+  // run reported success (scan ANT-2026-4DLI3Z4U). QDir::Hidden also opens
+  // hidden folders to the walk; those stay closed (below), as on main:
+  // their copies (.git, a sync tool's .stversions) have no list of their
+  // own and would be re-encrypted to the store root's recipients.
+  QDirIterator gpgFiles(dir, QStringList() << "*.gpg",
+                        QDir::Files | QDir::Hidden,
                         QDirIterator::Subdirectories);
+  const QDir walkRoot(dir);
   QStringList gpgIdFilesVerified;
   QStringList gpgId;
   int successCount = 0;
@@ -1270,6 +1278,14 @@ void ImitatePass::reencryptPath(const QString &dir) {
   }
   while (gpgFiles.hasNext()) {
     QString fileName = gpgFiles.next();
+    const QStringList folders =
+        walkRoot.relativeFilePath(gpgFiles.fileInfo().path())
+            .split(QLatin1Char('/'), Qt::SkipEmptyParts);
+    if (std::any_of(folders.cbegin(), folders.cend(), [](const QString &f) {
+          return f.startsWith(QLatin1Char('.')) && f != QLatin1String(".");
+        })) {
+      continue;
+    }
     if (gpgFiles.fileInfo().path() != currentDir.path()) {
       if (!verifyGpgIdForDir(fileName, gpgIdFilesVerified, gpgId)) {
         emit endReencryptPath();
