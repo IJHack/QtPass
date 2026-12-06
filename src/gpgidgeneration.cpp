@@ -371,6 +371,19 @@ struct Transaction {
     return false;
   }
 
+  /// Every id this device knows a store other than the one with @p key by.
+  [[nodiscard]] auto idsOfStoresOtherThan(const QString &key) const
+      -> QStringList {
+    QStringList ids;
+    const Stores &stores = record().stores;
+    for (auto it = stores.constBegin(); it != stores.constEnd(); ++it) {
+      if (it.key() != key) {
+        ids.append(it.value());
+      }
+    }
+    return ids;
+  }
+
   /// Remember @p id for the store with @p key, through to disk.
   auto pinStore(const QString &key, const QString &id, QString *error) -> bool {
     Stores updated = record().stores;
@@ -959,9 +972,17 @@ auto GpgIdGeneration::storeIdOfAnotherStore(const QString &storeRoot,
   return !t.store(storeKey) && t.heldByAnotherStore(storeKey, id);
 }
 
-auto GpgIdGeneration::knowsStore(const QString &storeRoot) -> bool {
+auto GpgIdGeneration::idsOfOtherStores(const QString &storeRoot)
+    -> std::optional<QStringList> {
   Transaction t;
-  return t.ok(nullptr) && t.store(key(storeRoot)).has_value();
+  if (!t.ok(nullptr)) {
+    return std::nullopt;
+  }
+  const QString storeKey = key(storeRoot);
+  if (t.store(storeKey)) {
+    return QStringList();
+  }
+  return t.idsOfStoresOtherThan(storeKey);
 }
 
 auto GpgIdGeneration::adoptStoreId(const QString &storeRoot, const QString &id,

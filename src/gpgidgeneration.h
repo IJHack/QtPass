@@ -142,11 +142,15 @@ public:
       -> bool;
 
   /**
-   * @brief Whether this device has a store id for @p storeRoot.
+   * @brief Every store id storeIdOfAnotherStore() would say yes to for
+   * @p storeRoot, read under one lock: for a caller with many lists to
+   * look at, which must not wait for the record once per list.
    * @param storeRoot The configured store.
-   * @return false also when the record cannot be read.
+   * @return The ids this device knows other stores by; none when it has an
+   *         id for @p storeRoot. Nothing when the record cannot be read.
    */
-  static auto knowsStore(const QString &storeRoot) -> bool;
+  static auto idsOfOtherStores(const QString &storeRoot)
+      -> std::optional<QStringList>;
 
   /**
    * @brief Take @p id as the id of @p storeRoot although this device knows

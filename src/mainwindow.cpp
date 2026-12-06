@@ -450,9 +450,14 @@ void MainWindow::askAboutSharedStoreId() {
          "refused until a holder of the signing key saves the recipients "
          "again from Users.")
           .arg(QtPassSettings::getPassStore(), *id);
-  if (QMessageBox::question(this, tr("Same password store?"), text,
-                            QMessageBox::Yes | QMessageBox::No,
-                            QMessageBox::No) == QMessageBox::Yes) {
+  // Plain text: the store path is in it, and a path that looks like markup
+  // must not restyle a question about which store this is.
+  QMessageBox box(QMessageBox::Question, tr("Same password store?"), QString(),
+                  QMessageBox::Yes | QMessageBox::No, this);
+  box.setTextFormat(Qt::PlainText);
+  box.setText(text);
+  box.setDefaultButton(QMessageBox::No);
+  if (box.exec() == QMessageBox::Yes) {
     pass->adoptStoreId(*id);
   }
 }

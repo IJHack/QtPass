@@ -516,8 +516,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   already knows another store by: such a list was accepted when its
   generation raised no alarm, and the ID then went into every list saved
   there. It is refused now, and opening the store asks "Same password
-  store?": Yes when you moved or copied the store yourself, No when you
-  did not. Lost convenience: a store you move to another folder, or clone
+  store?" when such a list verifies: Yes when you moved or copied the
+  store yourself, No when you did not. Lost convenience: a store you move to another folder, or clone
   a second time, asks once (scan finding ANT-2026-4AYR1AE5)
 - The check that the signing key's secret key is available reads gpg's key
   records instead of searching its whole output for the fingerprint, which

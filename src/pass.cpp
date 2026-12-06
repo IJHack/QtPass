@@ -2125,24 +2125,29 @@ auto Pass::storeIdKnownForAnotherStore() -> std::optional<QString> {
   if (!signer.enabled() || store.isEmpty()) {
     return std::nullopt;
   }
-  if (GpgIdGeneration::knowsStore(store)) {
+  // The record once, not once per list: another process can hold its lock
+  // for seconds. Unreadable, or an ID for this store: nothing to ask.
+  const std::optional<QStringList> shared =
+      GpgIdGeneration::idsOfOtherStores(store);
+  if (!shared || shared->isEmpty()) {
     return std::nullopt;
   }
   const auto idOf =
-      [&store](const QByteArray &contents) -> std::optional<QString> {
+      [&shared](const QByteArray &contents) -> std::optional<QString> {
     const std::optional<GpgIdGeneration::Header> header =
         GpgIdGeneration::parse(contents);
-    if (!header || !header->store ||
-        !GpgIdGeneration::storeIdOfAnotherStore(store, *header->store)) {
+    if (!header || !header->store || !shared->contains(*header->store)) {
       return std::nullopt;
     }
     return header->store;
   };
   // The top list first, then the folders': a store can have lists in folders
-  // only (`pass init -p`), and its lists are refused all the same.
+  // only (`pass init -p`), dot-named ones too, and its lists are refused
+  // all the same.
   int verifications = 0;
-  const QStringList lists = Util::regularFilesUnder(
-      store, {QStringLiteral(".gpg-id")}, nullptr, Util::HiddenEntries::Files);
+  const QStringList lists =
+      Util::regularFilesUnder(store, {QStringLiteral(".gpg-id")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
   for (const QString &gpgIdFile : lists) {
     // The record first, on the bytes as they are: gpg runs only for the
     // rare store that will be asked about.

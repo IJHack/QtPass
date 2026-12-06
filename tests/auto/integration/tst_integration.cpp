@@ -2306,9 +2306,9 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
              qPrintable(critical.isEmpty() ? QString()
                                            : critical.last().at(1).toString()));
     QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
-    QVERIFY(QDir(first.path()).mkpath(QStringLiteral("team")));
+    QVERIFY(QDir(first.path()).mkpath(QStringLiteral(".team")));
     QSignalSpy teamEnd(&pass, &ImitatePass::endReencryptPath);
-    pass.Init(first.path() + QStringLiteral("/team/"),
+    pass.Init(first.path() + QStringLiteral("/.team/"),
               {enabledUser(m_keyFingerprint)});
     QVERIFY(waitForSignal(teamEnd, 60000));
     QVERIFY2(critical.isEmpty(),
@@ -2321,15 +2321,16 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
                          QDir(copy.path()).filePath(name)),
              qPrintable(name));
   }
-  // A store with lists in folders only (`pass init -p`) is asked about too:
+  // A store with lists in folders only (`pass init -p`) is asked about too,
+  // a dot-named folder included:
   // its lists are refused just the same, and there is no top list to find
   // the ID in.
   {
     QTemporaryDir foldersOnly;
     QVERIFY(foldersOnly.isValid());
-    QVERIFY(QDir(foldersOnly.path()).mkpath(QStringLiteral("team")));
-    for (const QString &name :
-         {QStringLiteral("team/.gpg-id"), QStringLiteral("team/.gpg-id.sig")}) {
+    QVERIFY(QDir(foldersOnly.path()).mkpath(QStringLiteral(".team")));
+    for (const QString &name : {QStringLiteral(".team/.gpg-id"),
+                                QStringLiteral(".team/.gpg-id.sig")}) {
       QVERIFY2(QFile::copy(QDir(first.path()).filePath(name),
                            QDir(foldersOnly.path()).filePath(name)),
                qPrintable(name));
@@ -2339,7 +2340,7 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
     pass.init(QtPassSettings::load());
     pass.updateEnv();
     QCOMPARE(
-        pass.recipientsForEditing(QStringLiteral("team"), foldersOnly.path())
+        pass.recipientsForEditing(QStringLiteral(".team"), foldersOnly.path())
             .state,
         Pass::RecipientsForEditing::State::Rejected);
     const std::optional<QString> id = pass.storeIdKnownForAnotherStore();
@@ -2347,7 +2348,7 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
     QVERIFY(pass.adoptStoreId(*id));
     QVERIFY(!pass.storeIdKnownForAnotherStore().has_value());
     QCOMPARE(
-        pass.recipientsForEditing(QStringLiteral("team"), foldersOnly.path())
+        pass.recipientsForEditing(QStringLiteral(".team"), foldersOnly.path())
             .state,
         Pass::RecipientsForEditing::State::Verified);
   }
@@ -2368,19 +2369,28 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
   PassBackendFactory::invalidate();
 
   // Answers the question once it is up, and counts how often it came.
+  // The timers die with pokers, also when an assertion returns early, and
+  // before what they write to.
   int asked = 0;
-  const auto answer = [&asked](QMessageBox::StandardButton button) {
-    auto *poker = new QTimer(qApp);
-    QObject::connect(poker, &QTimer::timeout, poker, [poker, button, &asked] {
-      auto *box =
-          qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
-      if (box == nullptr || !box->text().contains(QStringLiteral("store ID"))) {
-        return;
-      }
-      ++asked;
-      poker->deleteLater();
-      box->button(button)->click();
-    });
+  bool plain = true;
+  QObject pokers;
+  const auto answer = [&asked, &plain,
+                       &pokers](QMessageBox::StandardButton button) {
+    auto *poker = new QTimer(&pokers);
+    QObject::connect(
+        poker, &QTimer::timeout, poker, [poker, button, &asked, &plain] {
+          auto *box =
+              qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+          if (box == nullptr ||
+              !box->text().contains(QStringLiteral("store ID"))) {
+            return;
+          }
+          ++asked;
+          plain = plain && box->textFormat() == Qt::PlainText &&
+                  box->defaultButton() == box->button(QMessageBox::No);
+          poker->deleteLater();
+          box->button(button)->click();
+        });
     poker->start(20);
     return poker;
   };
@@ -2417,6 +2427,7 @@ void tst_integration::mainWindow_asksBeforeTakingAnotherStoresId() {
     QCOMPARE(asked, 2);
     delete poker;
   }
+  QVERIFY2(plain, "the question is plain text and defaults to No");
 }
 
 void tst_integration::imitatePass_multiRecipientReencryptChangesRecipients() {
