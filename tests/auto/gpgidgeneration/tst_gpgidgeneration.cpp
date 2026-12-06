@@ -100,6 +100,12 @@ void tst_gpgidgeneration::entryRecordSeedsOnceAndRemembersWrites() {
   const QString moved = root.filePath(QStringLiteral("admins.gpg/root-pw.gpg"));
   QVERIFY(!EntryRecord::known(moved));
 
+  // Any of several, read once: none known, none asked, one known.
+  const QString top = root.filePath(QStringLiteral("top.gpg"));
+  QVERIFY(!EntryRecord::anyKnown({moved, root.filePath("nowhere.gpg")}));
+  QVERIFY(!EntryRecord::anyKnown({}));
+  QVERIFY(EntryRecord::anyKnown({moved, top}));
+
   EntryRecord::remember({moved});
   QVERIFY(EntryRecord::known(moved));
   QVERIFY(root.mkpath(QStringLiteral("copied")));

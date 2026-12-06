@@ -158,13 +158,22 @@ auto EntryRecord::recordFile() -> QString {
 }
 
 auto EntryRecord::known(const QString &entryFile) -> bool {
+  return anyKnown({entryFile});
+}
+
+auto EntryRecord::anyKnown(const QStringList &entryFiles) -> bool {
   const QString path = recordFile();
   QLockFile lock(path + QStringLiteral(".lock"));
   if (!lock.tryLock(kLockTimeoutMs)) {
     return false;
   }
+  // Read once, however many entries are asked about.
   const std::optional<Record> record = load();
-  return record && record->entries.contains(GpgIdGeneration::key(entryFile));
+  return record && std::any_of(entryFiles.cbegin(), entryFiles.cend(),
+                               [&record](const QString &entryFile) {
+                                 return record->entries.contains(
+                                     GpgIdGeneration::key(entryFile));
+                               });
 }
 
 void EntryRecord::remember(const QStringList &paths) {

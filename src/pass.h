@@ -289,11 +289,11 @@ public:
    *        may have been renamed past its own signed recipient list.
    *
    * With a signing key, a folder that takes a parent's list and holds
-   * entries, none of which this device saved or found when it first opened
-   * the store (EntryRecord), may be one someone renamed after removing its
-   * own list: a new entry there would go to the parent's list without a
-   * word. Asked by the new-entry dialog before Insert(). None by default;
-   * the native backend tells.
+   * entries (in it or below it), none of which this device saved or found when
+   * it first opened the store (EntryRecord), may be one someone renamed after
+   * removing its own list: a new entry there would go to the parent's list
+   * without a word. Asked by the new-entry dialog before Insert(). None by
+   * default; the native backend tells.
    * @param file The new entry, relative to the store, without ".gpg".
    * @return Everyone it would be encrypted to, as "name (key ID)"; empty
    *         when nothing needs asking or it cannot be told (an entry that

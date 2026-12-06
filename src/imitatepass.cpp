@@ -366,27 +366,20 @@ auto ImitatePass::readersANewEntryWouldGet(const QString &file) -> QStringList {
   const QString gpgIdPath = Pass::getGpgIdPath(path, m_settings.passStore);
   const QString listFolder = QDir::cleanPath(QFileInfo(gpgIdPath).path());
   // The folders between the entry and the list it takes. One that holds
-  // entries, none of them saved here or there when the store was first
-  // opened, appeared under its name since: a folder renamed past its own
-  // list moves every entry to a path this device never saw. A folder of
-  // no entries (one just made for this entry) says nothing.
+  // entries (in it or below it), none of them saved here or there when the
+  // store was first opened, appeared under its name since: a folder renamed
+  // past its own list moves every entry to a path this device never saw. A
+  // folder of no entries (one just made for this entry) says nothing.
   bool unseen = false;
   for (QString folder = QDir::cleanPath(entry.absolutePath());
        !unseen && folder != listFolder &&
        folder.startsWith(listFolder + QLatin1Char('/'));
        folder = QDir::cleanPath(QFileInfo(folder).path())) {
-    const QFileInfoList entries = QDir(folder).entryInfoList(
-        {QStringLiteral("*.gpg")}, QDir::Files | QDir::NoDotAndDotDot);
-    QStringList held;
-    for (const QFileInfo &info : entries) {
-      if (!info.isSymLink()) {
-        held << info.absoluteFilePath();
-      }
-    }
-    unseen = !held.isEmpty() &&
-             std::none_of(held.cbegin(), held.cend(), [](const QString &f) {
-               return EntryRecord::known(f);
-             });
+    // Everything below it counts: a folder of folders (team/service/...)
+    // holds no entry directly. Dot-named entries too; links are left out.
+    const QStringList held = Util::regularFilesUnder(
+        folder, {QStringLiteral("*.gpg")}, nullptr, Util::HiddenEntries::Files);
+    unseen = !held.isEmpty() && !EntryRecord::anyKnown(held);
   }
   if (!unseen) {
     return {};

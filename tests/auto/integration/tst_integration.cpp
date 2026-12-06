@@ -2172,6 +2172,17 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(pass.readersANewEntryWouldGet(QStringLiteral("admins.gpg/root-pw"))
                .isEmpty(),
            "an entry that exists is the edit question's");
+  // A renamed folder of folders holds no entry directly, and one may hold
+  // only dot-named entries: both are folders of entries never seen here.
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("ops/aws")));
+  QVERIFY(QFile::copy(entry, QDir(storeDir.path()).filePath("ops/aws/k.gpg")));
+  QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("dots")));
+  QVERIFY(QFile::copy(entry, QDir(storeDir.path()).filePath("dots/.env.gpg")));
+  for (const QString &fresh :
+       {QStringLiteral("ops/new"), QStringLiteral("dots/new")}) {
+    QVERIFY2(!pass.readersANewEntryWouldGet(fresh).isEmpty(),
+             qPrintable(fresh));
+  }
 
   // Checked only after the rename above, as a user would: the first check
   // must not record what it finds. An entry saved from this device in a
