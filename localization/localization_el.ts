@@ -3235,7 +3235,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Το pwgen (&quot;%1&quot;) δεν έδωσε κωδικό πρόσβασης. Ελέγξτε το πρόγραμμα pwgen στις ρυθμίσεις ή απενεργοποιήστε το &quot;Χρησιμοποιήστε pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4212,16 +4212,14 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Διαγράφηκε, χωρίς υποβολή</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Αυτό δεν υπάρχει πλέον στον χώρο αποθήκευσης, αλλά το Git δεν κατέγραψε την αφαίρεση, οπότε δεν έχει σταλεί, και μια λήψη ή το αντίγραφο ενός συναδέλφου το έχει ακόμα:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
