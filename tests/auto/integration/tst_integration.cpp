@@ -340,6 +340,7 @@ private Q_SLOTS:
   void imitatePass_removeLinkedFolderKeepsTarget();
   void imitatePass_ignoredEntryIsStillCommitted();
   void imitatePass_gitAttributesPinnedForStore();
+  void gitAttributesPinnedForWorktreeAndNestedStores();
   void mainWindow_selectingEntryShowsDecryptedContent();
   void mainWindow_editEntryThroughModalDialogUpdatesContent();
   void mainWindow_failedAutoPushAfterSaveStaysOnScreen();
@@ -1310,6 +1311,92 @@ void tst_integration::imitatePass_gitAttributesPinnedForStore() {
   const QString diffOut = QString::fromUtf8(diffChk.readAll());
   QVERIFY2(diffOut.contains("diff: gpg"),
            qPrintable("pass's decrypted diffs must keep working: " + diffOut));
+}
+
+// Scan finding ANT-2026-JWPWADT4 on 1.8: the pin was written only when the
+// store's ".git" is a folder. A store that is a worktree (a ".git" file),
+// or a folder in a larger repository, got none, and a pushed .gitattributes
+// still rewrote its ciphertext. The pin now goes to the repository Git uses,
+// and in a larger repository names only the store's own folder.
+void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed – skipping Git integration test");
+
+  const auto git = [&gitExe](const QString &dir, const QStringList &args) {
+    QProcess p;
+    p.setWorkingDirectory(dir);
+    p.start(gitExe, args);
+    if (!p.waitForFinished() || p.exitStatus() != QProcess::NormalExit ||
+        p.exitCode() != 0) {
+      return QStringLiteral("FAILED: ") +
+             QString::fromUtf8(p.readAllStandardError());
+    }
+    return QString::fromUtf8(p.readAllStandardOutput());
+  };
+  const auto pin = [](const QString &store) {
+    AppSettings s;
+    s.passStore = store;
+    ImitatePass pass;
+    pass.init(s);
+    pass.updateEnv();
+  };
+
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString outer = tmp.filePath(QStringLiteral("outer"));
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/my store/sub")));
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/team")));
+  QVERIFY2(initGitRepo(outer, gitExe), "git repo setup should work");
+  {
+    QFile ga(outer + QStringLiteral("/.gitattributes"));
+    QVERIFY(ga.open(QIODevice::WriteOnly | QIODevice::Text));
+    QVERIFY(ga.write("*.gpg text\n.gpg-id text\n") > 0);
+  }
+
+  // Two stores in one larger repository: each pins its own folder, and
+  // nothing else of that repository.
+  pin(outer + QStringLiteral("/my store"));
+  pin(outer + QStringLiteral("/team"));
+  const QString nested =
+      git(outer, {"check-attr", "text", "--", "my store/a.gpg",
+                  "my store/sub/.gpg-id", "team/b.gpg", "elsewhere/c.gpg"});
+  QVERIFY2(nested.contains("my store/a.gpg: text: unset") &&
+               nested.contains("my store/sub/.gpg-id: text: unset") &&
+               nested.contains("team/b.gpg: text: unset") &&
+               nested.contains("elsewhere/c.gpg: text: set"),
+           qPrintable(nested));
+  // Pinning again changes nothing.
+  QFile attr(outer + QStringLiteral("/.git/info/attributes"));
+  QVERIFY(attr.open(QIODevice::ReadOnly));
+  const QByteArray once = attr.readAll();
+  attr.close();
+  pin(outer + QStringLiteral("/team"));
+  QVERIFY(attr.open(QIODevice::ReadOnly));
+  QCOMPARE(attr.readAll(), once);
+  attr.close();
+
+  // A store that is a worktree: the pin goes to the shared repository,
+  // which Git reads for every worktree.
+  QVERIFY(!git(outer, {"add", ".gitattributes"}).startsWith("FAILED"));
+  QVERIFY(!git(outer, {"commit", "-q", "-m", "init"}).startsWith("FAILED"));
+  const QString main = tmp.filePath(QStringLiteral("main"));
+  QVERIFY(QDir().mkpath(main));
+  QVERIFY2(initGitRepo(main, gitExe), "git repo setup should work");
+  {
+    QFile ga(main + QStringLiteral("/.gitattributes"));
+    QVERIFY(ga.open(QIODevice::WriteOnly | QIODevice::Text));
+    QVERIFY(ga.write("*.gpg text\n") > 0);
+  }
+  QVERIFY(!git(main, {"add", ".gitattributes"}).startsWith("FAILED"));
+  QVERIFY(!git(main, {"commit", "-q", "-m", "init"}).startsWith("FAILED"));
+  const QString worktree = tmp.filePath(QStringLiteral("worktree"));
+  const QString added = git(main, {"worktree", "add", "-q", worktree});
+  QVERIFY2(!added.startsWith("FAILED"), qPrintable(added));
+  QVERIFY(QFileInfo(worktree + QStringLiteral("/.git")).isFile());
+  pin(worktree);
+  const QString shared = git(worktree, {"check-attr", "text", "--", "x.gpg"});
+  QVERIFY2(shared.contains("x.gpg: text: unset"), qPrintable(shared));
 }
 
 void tst_integration::imitatePass_gitCopyAndShow() {

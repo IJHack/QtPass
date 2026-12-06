@@ -1173,17 +1173,124 @@ void Pass::updateEnv() {
   pinStoreGitAttributes();
 }
 
+namespace {
+
+/// The flags that keep Git from rewriting a file's bytes.
+const QLatin1String kPinFlags(" -text -filter -ident -working-tree-encoding");
+
+/**
+ * @brief The repository that holds @p store, found the way Git finds it:
+ *        a `.git` directory, or a `.git` file (a worktree or submodule),
+ *        in the store or in a folder above it.
+ * @param store The password store.
+ * @param prefix Set to the store's path inside that repository's work
+ *        tree, with '/' separators; empty when the store is its top.
+ * @return The repository's common directory, where `info/attributes` is
+ *         read for every worktree; empty when there is none.
+ */
+auto storeRepository(const QString &store, QString *prefix) -> QString {
+  QDir dir(QDir::cleanPath(QDir(store).absolutePath()));
+  QStringList below;
+  for (;;) {
+    const QString dotGit = dir.absoluteFilePath(QStringLiteral(".git"));
+    const QFileInfo info(dotGit);
+    QString gitDir;
+    if (info.isDir()) {
+      gitDir = dotGit;
+    } else if (info.isFile()) {
+      // "gitdir: <path>", relative to the folder that holds the file.
+      QFile file(dotGit);
+      if (file.open(QIODevice::ReadOnly)) {
+        const QString line = QString::fromUtf8(file.readLine(4096)).trimmed();
+        if (line.startsWith(QLatin1String("gitdir:"))) {
+          gitDir = dir.absoluteFilePath(line.mid(7).trimmed());
+        }
+      }
+    }
+    if (!gitDir.isEmpty()) {
+      // A worktree's own git directory names the shared one in commondir.
+      QString common = gitDir;
+      QFile commonDir(gitDir + QStringLiteral("/commondir"));
+      if (commonDir.open(QIODevice::ReadOnly)) {
+        const QString rel =
+            QString::fromUtf8(commonDir.readLine(4096)).trimmed();
+        if (!rel.isEmpty()) {
+          common = QDir(gitDir).absoluteFilePath(rel);
+        }
+      }
+      common = QDir::cleanPath(common);
+      if (!QFileInfo::exists(common + QStringLiteral("/HEAD"))) {
+        return {};
+      }
+      std::reverse(below.begin(), below.end());
+      *prefix = below.join(QLatin1Char('/'));
+      return common;
+    }
+    below << dir.dirName();
+    if (!dir.cdUp()) {
+      return {};
+    }
+  }
+}
+
+/**
+ * @brief The `info/attributes` pattern for the files called @p name in the
+ *        store at @p prefix: the bare name for a store at the top of its
+ *        repository, otherwise anchored to the store's folder, so the pin
+ *        touches no other file of a larger repository.
+ * @param prefix The store's path in the work tree (see storeRepository()).
+ * @param name `*.gpg`, `.gpg-id` or `.gpg-id.sig`.
+ * @return The pattern, glob characters in @p prefix escaped, and quoted
+ *         as Git reads a quoted pattern when it holds white space.
+ */
+auto pinPattern(const QString &prefix, const QString &name) -> QString {
+  if (prefix.isEmpty()) {
+    return name;
+  }
+  QString pattern(QLatin1Char('/'));
+  bool quote = false;
+  for (const QChar c : prefix) {
+    if (c == u'*' || c == u'?' || c == u'[' || c == u'\\') {
+      pattern += QLatin1Char('\\');
+    }
+    quote = quote || c == u' ' || c == u'\t' || c == u'\n' || c == u'\r' ||
+            c == u'"';
+    pattern += c;
+  }
+  pattern += QStringLiteral("/**/") + name;
+  if (!quote) {
+    return pattern;
+  }
+  QString quoted(QLatin1Char('"'));
+  for (const QChar c : pattern) {
+    if (c == u'\n') {
+      quoted += QStringLiteral("\\n");
+    } else if (c == u'\r') {
+      quoted += QStringLiteral("\\r");
+    } else if (c == u'\t') {
+      quoted += QStringLiteral("\\t");
+    } else {
+      if (c == u'"' || c == u'\\') {
+        quoted += QLatin1Char('\\');
+      }
+      quoted += c;
+    }
+  }
+  return quoted + QLatin1Char('"');
+}
+
+} // namespace
+
 void Pass::pinStoreGitAttributes() {
   if (m_settings.passStore.isEmpty()) {
     return;
   }
-  // Only the common layout, where the store is its own repository, is handled
-  // by writing directly: a ".git" directory. A worktree ".git" file or a store
-  // nested in a larger repository is left as-is rather than risk touching
-  // another repository's attributes.
-  const QString gitDir =
-      QDir(m_settings.passStore).absoluteFilePath(QStringLiteral(".git"));
-  if (!QFileInfo(gitDir).isDir()) {
+  // The repository Git commits the store's files into: the store's own, a
+  // worktree's shared one, or a larger repository the store lies in. In the
+  // last case the lines are anchored to the store's folder.
+  QString prefix;
+  const QString gitDir = storeRepository(m_settings.passStore, &prefix);
+  if (gitDir.isEmpty()) {
     return;
   }
 
@@ -1192,14 +1299,22 @@ void Pass::pinStoreGitAttributes() {
   // working-tree-encoding, filter and ident keeps Git from rewriting the
   // bytes gpg produced for these paths. diff is left alone: it only changes
   // what Git shows, and pass's own "*.gpg diff=gpg" gives decrypted diffs.
-  static const QString marker =
+  // A store inside a larger repository has a marker of its own, so two
+  // such stores (two profiles) keep a block each.
+  QString marker =
       QStringLiteral("# QtPass: keep encrypted store files byte-for-byte");
-  const QString block =
-      marker + QStringLiteral("\n") +
-      QStringLiteral(
-          "*.gpg -text -filter -ident -working-tree-encoding\n"
-          ".gpg-id -text -filter -ident -working-tree-encoding\n"
-          ".gpg-id.sig -text -filter -ident -working-tree-encoding\n");
+  if (!prefix.isEmpty()) {
+    QString where = prefix;
+    where.replace(QLatin1Char('\n'), QLatin1Char('?'))
+        .replace(QLatin1Char('\r'), QLatin1Char('?'));
+    marker += QStringLiteral(" in /") + where;
+  }
+  QString block = marker + QLatin1Char('\n');
+  for (const QString &name :
+       {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id"),
+        QStringLiteral(".gpg-id.sig")}) {
+    block += pinPattern(prefix, name) + kPinFlags + QLatin1Char('\n');
+  }
 
   const QString infoDir = gitDir + QStringLiteral("/info");
   const QString attrPath = infoDir + QStringLiteral("/attributes");
@@ -1231,9 +1346,7 @@ void Pass::pinStoreGitAttributes() {
         continue;
       }
       if (inBlock) {
-        if (line.startsWith(QStringLiteral("*.gpg ")) ||
-            line.startsWith(QStringLiteral(".gpg-id ")) ||
-            line.startsWith(QStringLiteral(".gpg-id.sig "))) {
+        if (line.endsWith(kPinFlags)) {
           continue;
         }
         inBlock = false;
