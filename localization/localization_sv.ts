@@ -2145,8 +2145,8 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform>Denna post innehåller en rad med %n-tecken som är för lång för att redigeras här.</numerusform>
-            <numerusform>Denna post innehåller flera rader med %n-tecken som är för lång för att redigeras här.</numerusform>
+            <numerusform>Denna post innehåller en rad med %n tecken, för lång för att redigeras här.</numerusform>
+            <numerusform>Denna post innehåller en rad med %n tecken, för lång för att redigeras här.</numerusform>
         </translation>
     </message>
     <message>

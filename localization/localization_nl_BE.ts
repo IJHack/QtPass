@@ -2537,7 +2537,7 @@ Als u niet hebt gewijzigd wie deze map mag lezen, is de ontvangerslijst misschie
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Opgeslagen, maar niet toegevoegd</translation>
+        <translation type="unfinished">Opgeslagen, maar niet vastgelegd</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>

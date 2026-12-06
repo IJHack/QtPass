@@ -728,7 +728,7 @@ Nie będzie można zmienić listy użytkowników!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Ściąganie zostało zatrzymane, zanim magazyn zaktualizował swój zdalny i mogło pozostawić w&#xa0;nim pliki ściągniętych zatwierdzeń. Sprawdź magazyn za pomocą git przed ponownym zaszyfrowaniem.</translation>
+        <translation type="unfinished">Ściąganie zostało zatrzymane, zanim magazyn został zsynchronizowany ze zdalnym repozytorium, i&#xa0;mogło pozostawić w&#xa0;nim pliki ściągniętych zatwierdzeń. Sprawdź magazyn za pomocą git przed ponownym zaszyfrowaniem.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
@@ -2047,9 +2047,9 @@ Jeśli nie wprowadzano zmian w&#xa0;gronie osób uprawnionych do odczytu zawarto
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
-            <numerusform>Ten wpis zawiera %n linię, która jest zbyt długa, by można ją było edytować w&#xa0;tym miejscu.</numerusform>
-            <numerusform>Ten wpis zawiera %n linie, które są zbyt długie, by można je było edytować w&#xa0;tym miejscu.</numerusform>
-            <numerusform>Ten wpis zawiera %n linii, które są zbyt długie, by można je było edytować w&#xa0;tym miejscu.</numerusform>
+            <numerusform>Ten wpis zawiera wiersz liczący %n znak, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
+            <numerusform>Ten wpis zawiera wiersz liczący %n znaki, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
+            <numerusform>Ten wpis zawiera wiersz liczący %n znaków, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
         </translation>
     </message>
     <message>
