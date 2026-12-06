@@ -1207,9 +1207,10 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
     // trailing slash: "/repo/child/.." is not "/repo" there.
     QString path = ceiling;
     if (resolve) {
+      // One Git cannot resolve (not there) it leaves out.
       path = QFileInfo(ceiling).canonicalFilePath();
       if (path.isEmpty()) {
-        path = QDir::cleanPath(ceiling);
+        continue;
       }
     } else if (path.size() > 1 && path.endsWith(QLatin1Char('/'))) {
       path.chop(1);
@@ -1281,6 +1282,7 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     const QString dotGit = dir.absoluteFilePath(QStringLiteral(".git"));
     const QFileInfo info(dotGit);
     QString gitDir;
+    QString common;
     if (info.isDir()) {
       gitDir = dotGit;
     } else if (info.isFile()) {
@@ -1295,7 +1297,7 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     }
     if (!gitDir.isEmpty()) {
       // A worktree's own git directory names the shared one in commondir.
-      QString common = gitDir;
+      common = gitDir;
       QFile commonDir(gitDir + QStringLiteral("/commondir"));
       if (commonDir.open(QIODevice::ReadOnly)) {
         const QString rel = gitFileLine(commonDir);
@@ -1305,8 +1307,15 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
       }
       common = QDir::cleanPath(common);
       if (!QFileInfo::exists(common + QStringLiteral("/HEAD"))) {
-        return {};
+        // A .git folder that is no repository (empty, say) Git passes
+        // over and looks further up; a .git file it cannot follow stops it.
+        if (!info.isDir()) {
+          return {};
+        }
+        gitDir.clear();
       }
+    }
+    if (!gitDir.isEmpty()) {
       std::reverse(below.begin(), below.end());
       *prefix = below.join(QLatin1Char('/'));
       return common;

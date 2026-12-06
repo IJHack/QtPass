@@ -1478,6 +1478,26 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
                spacedPin.readAll().contains("*.gpg -text"),
            "the pin should be in the separate git directory");
 
+  // A ceiling Git cannot resolve ("outer/missing/..") it leaves out, so it
+  // does not stop the search at outer; and an empty .git folder in the
+  // store is no repository, so Git, and the pin, go on to outer's.
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/unresolved")));
+  qputenv("GIT_CEILING_DIRECTORIES",
+          QFile::encodeName(outer + QStringLiteral("/missing/..")));
+  pin(outer + QStringLiteral("/unresolved"));
+  if (ceilingBefore.isEmpty()) {
+    qunsetenv("GIT_CEILING_DIRECTORIES");
+  } else {
+    qputenv("GIT_CEILING_DIRECTORIES", ceilingBefore);
+  }
+  QVERIFY(QDir().mkpath(outer + QStringLiteral("/hollow/.git")));
+  pin(outer + QStringLiteral("/hollow"));
+  const QString passedOver = git(
+      outer, {"check-attr", "text", "--", "unresolved/x.gpg", "hollow/x.gpg"});
+  QVERIFY2(passedOver.contains("unresolved/x.gpg: text: unset") &&
+               passedOver.contains("hollow/x.gpg: text: unset"),
+           qPrintable(passedOver));
+
   // A store that is a worktree: the pin goes to the shared repository,
   // which Git reads for every worktree.
   QVERIFY(!git(outer, {"add", ".gitattributes"}).startsWith("FAILED"));
