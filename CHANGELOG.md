@@ -1296,6 +1296,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   list such names, so the entry, or the folder with everything in it, was
   gone from QtPass with no way to rename it back there (scan
   ANT-2026-6JZX4S27).
+- Add password's folder list stops at 10,000 folders or 1 MiB of folder
+  paths. A co-writer's thousands of nested folders, each path thousands of
+  characters long, were all walked on every Add password, which froze the
+  window. A folder past the limit can still be typed into the name; the
+  folder selected in the tree is always in the list (scan
+  ANT-2026-A2HE9KJT).
 - A command that prints more than 65 MiB on stdout is stopped and fails.
   gpg's plaintext limit (64 MiB) does not count what gpg prints about a
   crafted entry's packets, nor what Git prints, so that output was kept

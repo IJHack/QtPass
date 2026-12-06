@@ -465,6 +465,30 @@ public:
    */
   static auto directoriesUnder(const QString &dir) -> QStringList;
   /**
+   * @brief The folders the new-entry dialog offers: "" for the store, then
+   * every real, visible folder under @p storePath (as directoriesUnder()
+   * walks them) relative to it, sorted, with @p current always among them.
+   *
+   * The walk stops, neither listing nor entering further folders, once
+   * @p maxFolders folders or @p maxChars characters of relative path are
+   * listed: a co-writer's thousands of nested folders, each path thousands
+   * of characters long, froze Add password while every one was walked and
+   * handled (scan ANT-2026-A2HE9KJT). A folder past the limit can still be
+   * typed into the name.
+   * @param storePath The store folder.
+   * @param current The folder to preselect, relative to the store ("." for
+   *        the store itself); added when the walk did not reach it, so the
+   *        entry is never put in another folder with other recipients, but
+   *        only when the walk would have listed it (a real, visible folder
+   *        not under a link).
+   * @param maxFolders The most folders listed by the walk.
+   * @param maxChars The most characters of relative path listed by the walk.
+   * @return The folders, relative to the store.
+   */
+  static auto newEntryFolders(const QString &storePath, const QString &current,
+                              qsizetype maxFolders, qsizetype maxChars)
+      -> QStringList;
+  /**
    * @brief Whether @p path names a symbolic link or NTFS junction, with or
    * without a trailing separator (which would otherwise make the check look
    * at the target instead). Folder or file: a linked `.gpg`, `.gpg-id` or
