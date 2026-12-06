@@ -1369,7 +1369,8 @@ void RealPass::finished(int id, int exitCode, const QString &out,
       reportUnrecordedRemoval(removed);
     }
   }
-  if (pid == GIT_PUSH && exitCode == 0 && pushRejected(err)) {
+  if (pid == GIT_PUSH && exitCode == 0 &&
+      (pushRejected(err) || pushLeftCommits())) {
     // pass ends with exit 0 whatever git did. Handed on as the failure it
     // is, so git's words are shown as an error and nothing that waits for
     // a push that went through runs.
@@ -1389,6 +1390,20 @@ auto RealPass::pushRejected(const QString &err) -> bool {
                      "failure)\\][ \\t]+\\S"),
       QRegularExpression::MultilineOption);
   return flag.match(err).hasMatch();
+}
+
+auto RealPass::pushLeftCommits() -> bool {
+  QString out;
+  if (!m_settings.useGit ||
+      storeGitRun({QStringLiteral("rev-list"), QStringLiteral("--count"),
+                   QStringLiteral("@{push}..HEAD")},
+                  &out) != 0) {
+    return false;
+  }
+  // Without a place to push to git prints only to stderr: no number.
+  bool known = false;
+  const int ahead = out.trimmed().toInt(&known);
+  return known && ahead > 0;
 }
 
 /// Holds or releases the automatic push by how the run went, then hands

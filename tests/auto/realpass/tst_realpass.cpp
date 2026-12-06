@@ -160,6 +160,7 @@ private slots:
   void initWithGitIsRefusedOverUnrecordedChangesAndReportsIgnoredEntries();
   void removeSaysWhenGitDidNotRecordIt();
   void aRejectedPushIsAFailure();
+  void aPushThatLeftCommitsIsAFailure();
 
 private:
   struct Call {
@@ -1485,6 +1486,73 @@ void tst_realpass::aRejectedPushIsAFailure() {
 
   QVERIFY(deliver(pushed));
   QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-4PDU903C, the rest for the pass backend: a push that
+ *        failed before any ref line (the remote unreachable, a login
+ *        refused) has no "[rejected]" to see, and pass exits 0. When HEAD
+ *        is still ahead of where the branch pushes to, it is a failure.
+ */
+void tst_realpass::aPushThatLeftCommitsIsAFailure() {
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(root.path(), &settings, &log));
+  const QString store = QDir::cleanPath(settings.passStore);
+  const QString remote = root.filePath(QStringLiteral("remote.git"));
+  QVERIFY(runGit(root.path(), {QStringLiteral("init"), QStringLiteral("-q"),
+                               QStringLiteral("--bare"), remote}));
+  {
+    QFile entry(store + QStringLiteral("/a.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+    QVERIFY(entry.write("cipher") > 0);
+  }
+  QVERIFY(commitAll(store));
+  QVERIFY(runGit(store, {QStringLiteral("remote"), QStringLiteral("add"),
+                         QStringLiteral("origin"), remote}));
+  QVERIFY(runGit(store, {QStringLiteral("push"), QStringLiteral("-q"),
+                         QStringLiteral("-u"), QStringLiteral("origin"),
+                         QStringLiteral("HEAD")}));
+  // A save after that, which the push did not bring over.
+  {
+    QFile entry(store + QStringLiteral("/b.gpg"));
+    QVERIFY(entry.open(QIODevice::WriteOnly));
+    QVERIFY(entry.write("cipher") > 0);
+  }
+  QVERIFY(commitAll(store));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy done(&pass, &Pass::finishedGitPush);
+  QSignalSpy failed(&pass, &Pass::processErrorExit);
+  const auto deliver = [&](const QString &err) {
+    return QMetaObject::invokeMethod(
+        &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PUSH),
+        Q_ARG(int, 0), Q_ARG(QString, QString()), Q_ARG(QString, err));
+  };
+  // git's words in the user's language, as pass handed them on with exit 0.
+  const QString unreachable = QStringLiteral(
+      "schwerwiegend: Konnte nicht vom Remote-Repository lesen.\n");
+  QVERIFY(deliver(unreachable));
+  QCOMPARE(done.count(), 0);
+  QCOMPARE(failed.count(), 1);
+  QCOMPARE(failed.first().at(1).toString(), unreachable);
+
+  // Once the commit is there, the same exit 0 is a push that went through.
+  QVERIFY(runGit(store, {QStringLiteral("push"), QStringLiteral("-q")}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 1);
+
+  // Without a place to push to, nothing to compare with: as before.
+  QVERIFY(runGit(store, {QStringLiteral("branch"), QStringLiteral("-q"),
+                         QStringLiteral("--unset-upstream")}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 2);
   QCOMPARE(failed.count(), 1);
 }
 
