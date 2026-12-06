@@ -1323,7 +1323,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   remote unreachable, a login refused). `pass git push` ends with exit 0
   whatever Git did, so QtPass took it for done, and after a save the
   entry's refresh cleared Git's error from the output before you could
-  read it (scan ANT-2026-4PDU903C).
+  read it. A pull that stopped on a conflict, or did not merge the
+  remote's changes at all, is reported as failed too, also the one before
+  an edit (scan ANT-2026-4PDU903C).
 - Enter in the search box opens the entry named exactly as typed: with
   folders sorted first, "bank" opened team/bank. Enter pressed before the
   search delay ran acts on the typed text, not on the tree as the previous

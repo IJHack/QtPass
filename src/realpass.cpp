@@ -61,9 +61,17 @@ void RealPass::GitPull_b(int timeoutMs) {
   QString err;
   QElapsedTimer timer;
   timer.start();
-  const int result = Executor::executeBlocking(
-      process, m_settings.passExecutable, {"git", "pull"}, QString(), nullptr,
-      &err, nullptr, timeoutMs);
+  QString out;
+  int result = Executor::executeBlocking(process, m_settings.passExecutable,
+                                         {"git", "pull"}, QString(), &out, &err,
+                                         nullptr, timeoutMs);
+  if (result == 0 && pullLeftChanges()) {
+    // pass exits 0 whatever git did. A conflict is told on stdout.
+    result = 1;
+    if (err.trimmed().isEmpty()) {
+      err = out;
+    }
+  }
   if (result != 0 && timer.elapsed() >= timeoutMs) {
     emit statusMsg(pullTimedOut(timeoutMs), 5000);
   } else if (result != 0) {
@@ -75,6 +83,28 @@ void RealPass::GitPull_b(int timeoutMs) {
 }
 
 void RealPass::GitPull() { executePass(GIT_PULL, {"git", "pull"}); }
+
+auto RealPass::pullLeftChanges() -> bool {
+  if (!m_settings.useGit) {
+    return false;
+  }
+  QString unmerged;
+  if (storeGitRun({QStringLiteral("ls-files"), QStringLiteral("--unmerged")},
+                  &unmerged) == 0 &&
+      !unmerged.trimmed().isEmpty()) {
+    return true;
+  }
+  QString out;
+  if (storeGitRun({QStringLiteral("rev-list"), QStringLiteral("--count"),
+                   QStringLiteral("HEAD..@{u}")},
+                  &out) != 0) {
+    return false;
+  }
+  // Without an upstream git prints only to stderr: no number.
+  bool known = false;
+  const int behind = out.trimmed().toInt(&known);
+  return known && behind > 0;
+}
 
 void RealPass::GitPush() {
   // Queued behind an init, move or copy, the push would run before its
@@ -1368,6 +1398,12 @@ void RealPass::finished(int id, int exitCode, const QString &out,
     if (exitCode == 0) {
       reportUnrecordedRemoval(removed);
     }
+  }
+  if (pid == GIT_PULL && exitCode == 0 && pullLeftChanges()) {
+    // As a push: pass exits 0 whatever git did. A conflict is told on
+    // stdout, so that is the error shown when stderr has nothing.
+    Pass::finished(id, 1, out, err.trimmed().isEmpty() ? out : err);
+    return;
   }
   if (pid == GIT_PUSH && exitCode == 0 &&
       (pushRejected(err) || pushLeftCommits())) {
