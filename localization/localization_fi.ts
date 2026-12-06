@@ -3410,7 +3410,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ei antanut salasanaa. Tarkista pwgen-ohjelma asetuksista tai poista &quot;Käytä pwgeniä&quot; käytöstä.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4387,16 +4387,14 @@ Committaa, poista tai ohita ne ensin Gitillä ja yritä sitten uudelleen.</trans
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Poistettu, mutta ei commitattu</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tämä on poistunut varastosta, mutta Git ei tallentanut poistoa, joten sitä ei ole lähetetty, ja haku (pull) tai tiimikaverin kopio sisältää sen yhä:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
