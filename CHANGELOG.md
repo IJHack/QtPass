@@ -416,7 +416,7 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   `*.gpg`, `.gpg-id` and `.gpg-id.sig` as byte-for-byte in the repository's
   `info/attributes`, which outranks the pushed file. That is the store's own
   repository, the shared one when the store is a Git worktree, or, with
-  "use the parent repository" on, the larger repository the store lies in,
+  "Use a Git repository in a folder above the store" on, that repository,
   where the lines name only the store's folder (scan finding
   ANT-2026-JWPWADT4).
 - The pass backend ends the options with `--` before an entry's path. An
