@@ -3227,7 +3227,7 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) huet kee Passwuert geliwwert. Kontrolléiert de pwgen-Programm an den Astellungen, oder schalt &quot;Benotzt pwgen&quot; aus.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4204,16 +4204,14 @@ Committ, läscht oder ignoréiert se fir d&apos;éischt mat Git a probéiert dan
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Geläscht, net committ</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dëst ass aus dem Späicher ewech, mee Git huet d&apos;Läschen net registréiert, dofir gëtt et net gepusht, an e Pull oder d&apos;Kopie vun engem Teamkolleeg huet et nach ëmmer:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
