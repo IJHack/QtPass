@@ -5932,6 +5932,17 @@ void tst_util::newEntryFoldersStopAtTheirLimits() {
   QCOMPARE(Util::newEntryFolders(storeDir.path(),
                                  QStringLiteral("shared/inner"), 1, 1000),
            (QStringList{QString(), QStringLiteral("a")}));
+
+  // A name that starts with ':' is a folder of the store, not a Qt
+  // resource (no ':' in names on Windows). Made by an absolute path:
+  // QDir takes ":team" for a resource and would make it elsewhere. The
+  // walk stops at ":team"; ":team/inner" is added as the current folder.
+  QVERIFY(QDir().mkpath(
+      Util::joinPath(storeDir.path(), QStringLiteral(":team/inner"))));
+  const QStringList colon = Util::newEntryFolders(
+      storeDir.path(), QStringLiteral(":team/inner"), 1, 1000);
+  QVERIFY2(colon.contains(QStringLiteral(":team/inner")),
+           qPrintable(colon.join(QLatin1Char(','))));
 #endif
 }
 

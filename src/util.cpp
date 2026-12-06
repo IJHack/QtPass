@@ -1224,7 +1224,8 @@ auto Util::newEntryFolders(const QString &storePath, const QString &current,
   if (here != QStringLiteral(".") && !here.isEmpty() &&
       !here.startsWith(u'.') && !here.contains(QStringLiteral("/.")) &&
       !folders.contains(here)) {
-    const QString path = store.filePath(here);
+    // Joined, not QDir::filePath(): that takes ":team" for a Qt resource.
+    const QString path = joinPath(store.path(), here);
     if (isStoreDirectory(QFileInfo(path)) && !isUnderLink(path, store.path())) {
       folders << here;
     }
