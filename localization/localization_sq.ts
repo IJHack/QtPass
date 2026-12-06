@@ -3227,7 +3227,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nuk dha asnjë fjalëkalim. Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4205,16 +4205,14 @@ Fillimisht bëjuni commit, hiqini ose shpërfillini me Git, pastaj provoni sëri
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">U fshi, por nuk u bë commit</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Kjo nuk është më në depo, por Git nuk e regjistroi heqjen, ndaj ajo nuk është shtyrë, dhe një tërheqje (pull) ose kopja e një kolegu e ka ende:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
