@@ -14,7 +14,7 @@
 <area shape="poly" id="edge17_Node000001_Node000016" title=" " alt="" coords="62,550,71,608,88,690,117,783,138,829,164,871,195,904,232,931,227,933,192,908,160,874,134,831,112,785,83,691,66,608,62,555"/>
 <area shape="rect" id="Node000060" href="$class_pass.html#afea04fa657d65846e2772b0b25c96276" title="Refuse recipients for a folder outside the store, as pass refuses a path with .. in it." alt="" coords="178,576,368,620"/>
 <area shape="poly" id="edge80_Node000001_Node000060" title=" " alt="" coords="110,550,179,569,174,572,113,554"/>
-<area shape="rect" id="Node000063" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="729,213,917,258"/>
+<area shape="rect" id="Node000063" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="729,213,917,258"/>
 <area shape="poly" id="edge86_Node000001_Node000063" title=" " alt="" coords="60,523,70,479,88,417,117,349,137,316,160,287,222,227,251,206,281,190,346,166,431,145,497,130,549,125,602,130,667,145,698,155,729,169,782,203,777,204,726,174,696,160,666,150,601,135,549,131,498,136,433,150,348,171,283,195,254,210,226,231,164,290,141,319,122,351,93,419,75,480,66,524"/>
 <area shape="rect" id="Node000072" href="$class_pass.html#a6cca7cd5646a752c16dac59df6e53581" title="Refuse an operation on something that is, or lies behind, a symbolic link or NTFS junction inside the..." alt="" coords="188,404,358,432"/>
 <area shape="poly" id="edge97_Node000001_Node000072" title=" " alt="" coords="69,522,107,481,132,459,160,441,175,435,172,440,163,445,135,464,111,485,74,525"/>

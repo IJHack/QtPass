@@ -42,7 +42,7 @@
 <area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="541,901,600,770,684,595,781,427,779,432,689,598,604,772,546,903"/>
 <area shape="rect" id="Node000027" href="$class_real_pass.html#a2fd6d533c480d182529f809467a050eb" title="Refuse a pass mv or cp of the folder src when a file in it that Git ignores would not be ignored wher..." alt="" coords="961,749,1167,794"/>
 <area shape="poly" id="edge32_Node000017_Node000027" title=" " alt="" coords="564,900,620,866,685,835,751,815,819,799,948,780,943,783,820,804,752,820,687,840,622,871,568,904"/>
-<area shape="rect" id="Node000047" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="970,441,1158,486"/>
+<area shape="rect" id="Node000047" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="970,441,1158,486"/>
 <area shape="poly" id="edge60_Node000017_Node000047" title=" " alt="" coords="553,900,715,740,831,634,955,530,1013,492,1010,496,958,535,835,638,719,744,557,903"/>
 <area shape="rect" id="Node000052" href="$class_real_pass.html#a77e45780bc8ed540ee5d9b4da9567998" title="Refuse a pass cp of the folder src when anything in it is a symbolic link or NTFS junction,..." alt="" coords="958,1182,1170,1227"/>
 <area shape="poly" id="edge68_Node000017_Node000052" title=" " alt="" coords="547,945,572,980,603,1021,643,1063,688,1098,749,1131,815,1156,881,1174,945,1189,940,1191,880,1179,814,1161,747,1136,685,1103,639,1067,599,1025,567,983,547,950"/>

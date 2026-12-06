@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="The whole public keyring as keyLinesHeldTwice() reads it." alt="" coords="3368,210,3514,238"/>
 <area shape="rect" id="Node000002" href="$class_pass.html#a8aa9a79a66c5ee38e2f70692ff8f94d4" title="The key ID and fingerprint lines of a recipient list that more than one key block holds,..." alt="" coords="3138,210,3320,238"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3350,224,3320,227,3320,222,3355,224"/>
-<area shape="rect" id="Node000003" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="2903,202,3090,247"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="2903,202,3090,247"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3121,224,3091,227,3091,222,3126,224"/>
 <area shape="rect" id="Node000004" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="866,42,992,70"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="2962,190,2914,147,2885,124,2854,105,2758,57,2680,27,2598,12,2492,8,1473,8,1287,10,1102,27,993,45,992,40,1101,22,1287,5,1473,3,2492,3,2599,7,2681,22,2761,52,2856,101,2888,120,2918,143,2967,191"/>

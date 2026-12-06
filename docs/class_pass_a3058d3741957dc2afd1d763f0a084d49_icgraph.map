@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="A message naming each line keyLinesHeldTwice() found and what the user can do about it." alt="" coords="3171,416,3373,461"/>
 <area shape="rect" id="Node000002" href="$class_main_window.html#aa967da10448f6f65b2d573f5063f5b1e" title="Share menu &quot;Export my public key&quot;: run gpg &#45;&#45;armor &#45;&#45;export for the configured signing key and show t..." alt="" coords="2906,276,3123,303"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3216,408,3040,306,3041,301,3221,409"/>
-<area shape="rect" id="Node000004" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="2921,416,3108,461"/>
+<area shape="rect" id="Node000004" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="2921,416,3108,461"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3153,439,3109,441,3109,436,3158,439"/>
 <area shape="rect" id="Node000032" href="$class_users_dialog.html#a5b102b0beca4cd35f90e68dab491eda0" title="Keep as written, and warn about, the lines a key ID or fingerprint names that two key blocks hold,..." alt="" coords="2918,528,3112,573"/>
 <area shape="poly" id="edge40_Node000001_Node000032" title=" " alt="" coords="3207,467,3069,530,3067,525,3202,468"/>

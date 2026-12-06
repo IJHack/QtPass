@@ -1,5 +1,5 @@
 <map id="Pass::refuseKeyLinesHeldTwice" name="Pass::refuseKeyLinesHeldTwice">
-<area shape="rect" id="Node000001" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="2903,202,3090,247"/>
+<area shape="rect" id="Node000001" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="2903,202,3090,247"/>
 <area shape="rect" id="Node000002" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="866,42,992,70"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2962,190,2914,147,2885,124,2854,105,2758,57,2680,27,2598,12,2492,8,1473,8,1287,10,1102,27,993,45,992,40,1101,22,1287,5,1473,3,2492,3,2599,7,2681,22,2761,52,2856,101,2888,120,2918,143,2967,191"/>
 <area shape="rect" id="Node000003" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="2695,184,2803,211"/>

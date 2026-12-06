@@ -1,5 +1,5 @@
 <map id="Pass::refuseKeyLinesHeldTwice" name="Pass::refuseKeyLinesHeldTwice">
-<area shape="rect" id="Node000001" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="5,97,193,142"/>
+<area shape="rect" id="Node000001" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="5,97,193,142"/>
 <area shape="rect" id="Node000002" href="$class_pass.html#adbe1f9ea5212ad3dc80b6c5d581f78c9" title="Something went wrong that the user has to be told about in a dialog, such as a refused path or a fail..." alt="" coords="290,46,392,74"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,94,277,75,272,77,193,99"/>
 <area shape="rect" id="Node000003" href="$class_pass.html#a3058d3741957dc2afd1d763f0a084d49" title="A message naming each line keyLinesHeldTwice() found and what the user can do about it." alt="" coords="241,97,442,142"/>

@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 19:28:35</td>
+            <td class="headerValue">2026-12-06 20:17:36</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">92.9&nbsp;%</td>
@@ -417,9 +417,9 @@
 <span id="L333"><span class="lineNum">     333</span>                 :<span class="tlaGNC">          31 : }</span></span>
 <span id="L334"><span class="lineNum">     334</span>                 :             : </span>
 <span id="L335"><span class="lineNum">     335</span>                 :<span class="tlaGNC">         838 : void NativeGrep::cancel() {</span></span>
-<span id="L336"><span class="lineNum">     336</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 838 times"> + </span>]:<span class="tlaGNC">         849 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
+<span id="L336"><span class="lineNum">     336</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 838 times"> + </span>]:<span class="tlaGNC">         847 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
 <span id="L337"><span class="lineNum">     337</span>                 :             :     w.cancel-&gt;store(true);</span>
-<span id="L338"><span class="lineNum">     338</span>   [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 3 times"> + </span>]:<span class="tlaGNC">          11 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning())</span></span>
+<span id="L338"><span class="lineNum">     338</span>   [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           9 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning())</span></span>
 <span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">           8 :       w.thread-&gt;requestInterruption();</span></span>
 <span id="L340"><span class="lineNum">     340</span>                 :             :   }</span>
 <span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">         838 : }</span></span>

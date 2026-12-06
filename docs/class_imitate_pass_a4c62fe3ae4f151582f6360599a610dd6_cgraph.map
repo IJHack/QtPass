@@ -22,7 +22,7 @@
 <area shape="poly" id="edge31_Node000001_Node000026" title=" " alt="" coords="89,426,135,472,165,497,197,520,224,533,219,535,194,524,162,502,132,476,90,431"/>
 <area shape="rect" id="Node000027" href="$class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3" title="The recipients to encrypt file to: its folder&#39;s .gpg&#45;id, verified when a signing key is set." alt="" coords="198,421,388,466"/>
 <area shape="poly" id="edge32_Node000001_Node000027" title=" " alt="" coords="146,421,185,427,181,430,149,426"/>
-<area shape="rect" id="Node000064" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds (keyLinesHel..." alt="" coords="452,506,639,551"/>
+<area shape="rect" id="Node000064" href="$class_pass.html#ae0328106264bd108428993c08b616089" title="Refuse, with critical(), a recipient list with a line that more than one key block holds,..." alt="" coords="452,506,639,551"/>
 <area shape="poly" id="edge82_Node000001_Node000064" title=" " alt="" coords="98,426,144,452,197,475,257,492,319,505,438,521,434,524,318,510,256,498,195,480,141,457,100,431"/>
 <area shape="rect" id="Node000069" href="$class_pass.html#a6cca7cd5646a752c16dac59df6e53581" title="Refuse an operation on something that is, or lies behind, a symbolic link or NTFS junction inside the..." alt="" coords="208,676,378,704"/>
 <area shape="poly" id="edge90_Node000001_Node000069" title=" " alt="" coords="82,426,97,469,120,526,153,587,174,616,197,642,234,668,229,670,194,647,170,620,149,590,115,528,92,470,82,431"/>
