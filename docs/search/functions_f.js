@@ -56,9 +56,10 @@ var searchData=
   ['proxy_53',['proxy',['../class_store_tree.html#ae66c7d3a2c5f172035cdeb1808ce7593',1,'StoreTree']]],
   ['publishselection_54',['publishSelection',['../class_secret_line_edit.html#a5f82bf213b8d3162b9593ea02bed0646',1,'SecretLineEdit']]],
   ['pullbeforereencrypt_55',['pullBeforeReencrypt',['../class_imitate_pass.html#af8271fc09ec9d95b3c47f386087893e7',1,'ImitatePass']]],
-  ['pulltimedout_56',['pullTimedOut',['../class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2',1,'Pass']]],
-  ['pushisautomatic_57',['pushIsAutomatic',['../class_pass.html#a507057c5ae685ca61469c4dae27fd2e6',1,'Pass']]],
-  ['pushleftcommits_58',['pushLeftCommits',['../class_real_pass.html#a1c5a91caf0b415a0879512ca05fcfdfc',1,'RealPass']]],
-  ['pushrejected_59',['pushRejected',['../class_real_pass.html#a3505460bc9b27773170464041ddb0fc0',1,'RealPass']]],
-  ['pushrequested_60',['pushRequested',['../class_qt_pass.html#a61c4a373b679d83e94f3d48ac8850c5a',1,'QtPass']]]
+  ['pullleftchanges_56',['pullLeftChanges',['../class_real_pass.html#a1117efbf0b9061bef373e3ad242042ca',1,'RealPass']]],
+  ['pulltimedout_57',['pullTimedOut',['../class_pass.html#ac4f20d4ca8f4069365ce1a74be811be2',1,'Pass']]],
+  ['pushisautomatic_58',['pushIsAutomatic',['../class_pass.html#a507057c5ae685ca61469c4dae27fd2e6',1,'Pass']]],
+  ['pushleftcommits_59',['pushLeftCommits',['../class_real_pass.html#a1c5a91caf0b415a0879512ca05fcfdfc',1,'RealPass']]],
+  ['pushrejected_60',['pushRejected',['../class_real_pass.html#a3505460bc9b27773170464041ddb0fc0',1,'RealPass']]],
+  ['pushrequested_61',['pushRequested',['../class_qt_pass.html#a61c4a373b679d83e94f3d48ac8850c5a',1,'QtPass']]]
 ];

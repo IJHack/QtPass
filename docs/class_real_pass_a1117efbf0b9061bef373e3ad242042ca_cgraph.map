@@ -1,0 +1,24 @@
+<map id="RealPass::pullLeftChanges" name="RealPass::pullLeftChanges">
+<area shape="rect" id="Node000001" title="Whether a pass git pull that exited 0 left the remote&#39;s changes out: files left unmerged (a conflict)..." alt="" coords="5,83,197,111"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="245,83,437,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,94,232,96,227,98,198,100"/>
+<area shape="rect" id="Node000003" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="485,83,647,111"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="437,94,472,97,467,97,438,100"/>
+<area shape="rect" id="Node000004" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="695,83,886,111"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="647,94,682,97,677,97,648,100"/>
+<area shape="rect" id="Node000005" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="934,5,1112,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="839,80,928,56,933,54,840,85"/>
+<area shape="rect" id="Node000007" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="940,143,1106,171"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="847,109,954,139,949,139,847,114"/>
+<area shape="rect" id="Node000011" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="934,75,1112,119"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="886,94,921,97,915,97,886,100"/>
+<area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="1180,13,1358,58"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1112,28,1167,32,1162,32,1113,33"/>
+<area shape="rect" id="Node000008" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="1160,91,1378,119"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1092,140,1182,123,1188,122,1092,145"/>
+<area shape="rect" id="Node000009" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="1163,143,1375,171"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="1106,154,1150,157,1145,157,1106,160"/>
+<area shape="rect" id="Node000010" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="1167,195,1371,223"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="1092,169,1188,191,1182,191,1092,174"/>
+<area shape="poly" id="edge11_Node000011_Node000006" title=" " alt="" coords="1112,72,1162,62,1168,61,1113,77"/>
+</map>

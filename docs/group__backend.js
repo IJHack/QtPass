@@ -436,6 +436,7 @@ var group__backend =
       [ "passMoveOrCopy", "class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794", null ],
       [ "passMoveTarget", "class_real_pass.html#a31a3137e7df0e1e3929f0c9e30e18662", null ],
       [ "passName", "class_real_pass.html#a7f4e533ac300c1a6acbecf7c54642719", null ],
+      [ "pullLeftChanges", "class_real_pass.html#a1117efbf0b9061bef373e3ad242042ca", null ],
       [ "pushLeftCommits", "class_real_pass.html#a1c5a91caf0b415a0879512ca05fcfdfc", null ],
       [ "pushRejected", "class_real_pass.html#a3505460bc9b27773170464041ddb0fc0", null ],
       [ "recipientArgument", "class_real_pass.html#a26f90051f7ecf590712f5f3ed357defd", null ],

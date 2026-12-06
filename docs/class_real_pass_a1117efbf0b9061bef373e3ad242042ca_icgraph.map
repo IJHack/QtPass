@@ -1,0 +1,7 @@
+<map id="RealPass::pullLeftChanges" name="RealPass::pullLeftChanges">
+<area shape="rect" id="Node000001" title="Whether a pass git pull that exited 0 left the remote&#39;s changes out: files left unmerged (a conflict)..." alt="" coords="199,32,390,60"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="9,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,33,148,30,148,25,186,32"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#ad218ae042cc6d3322ecf10b4b6c45e6d" title="Run pass git pull and wait for it, at most timeoutMs." alt="" coords="5,57,151,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="181,59,151,65,151,60,186,58"/>
+</map>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"grepsearchcontroller_8h_source.html":[4,0,1,28],
 "group__backend.html":[1,0],
 "group__keys.html":[1,2],
 "group__process.html":[1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "struct_app_settings.html#a663732cc2174f4adeadc4244bbfbe7e2":[1,4,1,37],
 "struct_app_settings.html#a6c2e2a0291def634f07ab1608386676a":[1,4,1,46],
 "struct_app_settings.html#a7489ac000e265da73e55da7e94f313cc":[1,4,1,51],
-"struct_app_settings.html#a7cb6dcad3fce49e715f4d8873f98c3ed":[1,4,1,14],
-"struct_app_settings.html#a7ddbf59d84bf56daae2dc267833fa25d":[1,4,1,24]
+"struct_app_settings.html#a7cb6dcad3fce49e715f4d8873f98c3ed":[1,4,1,14]
 };
