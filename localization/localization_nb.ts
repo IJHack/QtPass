@@ -3212,7 +3212,7 @@ Fortsette?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ga ikke noe passord. Sjekk programmet pwgen i innstillingene, eller slå av &quot;Bruk pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4189,16 +4189,14 @@ Commit, fjern eller ignorer dem med Git først, og prøv deretter på nytt.</tra
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Slettet, ikke commitert</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dette er borte fra lageret, men Git registrerte ikke slettingen, så den er ikke pushet, og en pull eller en kollegas kopi har det fortsatt:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
