@@ -3184,7 +3184,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) పాస్‌వర్డ్‌ను ఇవ్వలేదు. సెట్టింగ్‌లలో pwgen ప్రోగ్రామ్‌ను తనిఖీ చేయండి, లేదా &quot;pwgen ఉపయోగించండి&quot; ను ఆఫ్ చేయండి.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4161,16 +4161,14 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">తొలగించబడింది, కమిట్ చేయబడలేదు</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">ఇది స్టోర్ నుండి తొలగిపోయింది, కానీ Git ఆ తొలగింపును నమోదు చేయలేదు, కాబట్టి అది పుష్ చేయబడలేదు, మరియు ఒక పుల్‌లో లేదా సహచరుడి కాపీలో ఇది ఇంకా ఉంది:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
