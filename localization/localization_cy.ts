@@ -3292,7 +3292,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Ni roddodd pwgen (&quot;%1&quot;) unrhyw gyfrinair. Gwiriwch y rhaglen pwgen yn y gosodiadau, neu diffoddwch &quot;Defnyddio pwgen&quot;.</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4287,16 +4287,14 @@ Ymrwymwch, tynnwch neu anwybyddwch nhw gyda Git yn gyntaf, yna ceisiwch eto.</tr
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Wedi&apos;i ddileu, heb ei ymrwymo</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Mae hyn wedi mynd o&apos;r storfa, ond ni wnaeth Git gofnodi&apos;r dileu, felly nid yw wedi&apos;i wthio, ac mae tynnu neu gopi cyd-aelod o&apos;r tîm yn dal i&apos;w gynnwys:
-
-%1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
