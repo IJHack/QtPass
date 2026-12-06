@@ -236,8 +236,10 @@
   gpg's exact form. Lost convenience: a line that relied on matching part of
   an address matches nothing; write the whole address or the key's
   fingerprint. The pass backend passes the lines to gpg itself and is
-  unchanged, and its checks before a pass run probe the lines as pass will
-  (scan finding ANT-2026-989BJN2S).
+  unchanged, and its checks before a pass run probe the lines as pass will. A line that is a name, or a name with
+  an address (`Bob <bob@example.com>`), is still handed to gpg as written
+  and matches every key whose user ID contains it: name recipients by
+  fingerprint (scan finding ANT-2026-989BJN2S).
 - A signing key exported for pass in `PASSWORD_STORE_SIGNING_KEY` now counts
   when no signing key is set in QtPass. QtPass removed the variable from the
   environment of every pass it ran whenever its own field was empty, which
