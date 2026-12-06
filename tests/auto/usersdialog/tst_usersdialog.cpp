@@ -2119,6 +2119,12 @@ const char kSubkeyListing[] =
  *        "Key not found" row, or unticking the key leaves the line in the
  *        list and the store stays encrypted to it. Ten lines naming no
  *        key used to spend the lookups that recognised such a line.
+ *
+ *        A subkey's fingerprint without "!" is the exception since scan
+ *        ANT-2026-ZQIJE21W: one key holding a line only as a subkey may be
+ *        someone else's key that bound it, so the line is set aside, kept
+ *        as written and named, as a line held twice is. With "!" (exactly
+ *        that subkey) it still ticks its key.
  */
 void tst_usersdialog::aLineNamingASubkeyOrAnotherUidTicksItsKey() {
   const QString counter =
@@ -2173,15 +2179,27 @@ void tst_usersdialog::aLineNamingASubkeyOrAnotherUidTicksItsKey() {
   QVERIFY2(enabledIds(dialog.selectedUsers()).contains(mallory),
            qPrintable(enabledIds(dialog.selectedUsers()).join(u',')));
   for (const QString &line :
-       {QStringLiteral("4B9D410DA3140B35BAC7A28EEBBFA1F57F2E64CD"),
-        QStringLiteral("0x7F2E64CD!"), QStringLiteral("mal-work@example.org"),
-        QStringLiteral("4B9D 410D A314 0B35 BAC7  A28E EBBF A1F5 7F2E 64CD"),
+       {QStringLiteral("0x7F2E64CD!"), QStringLiteral("mal-work@example.org"),
         QStringLiteral(":149D30615789F7CD996A6581D3DC2DCEA20CE159:")}) {
     QVERIFY2(itemWithText(list, line) == nullptr, qPrintable(line));
   }
+  const QStringList subkeyOnly{
+      QStringLiteral("4B9D410DA3140B35BAC7A28EEBBFA1F57F2E64CD"),
+      QStringLiteral("4B9D 410D A314 0B35 BAC7  A28E EBBF A1F5 7F2E 64CD")};
+  auto *warning =
+      dialog.findChild<QLabel *>(QStringLiteral("heldTwiceWarning"));
+  QVERIFY(warning != nullptr);
+  for (const QString &line : subkeyOnly) {
+    const QListWidgetItem *row = itemWithText(list, line);
+    QVERIFY2(row != nullptr, qPrintable(line));
+    QVERIFY2(row->text().contains(QStringLiteral("Only a subkey")),
+             qPrintable(row->text()));
+    QVERIFY2(warning->text().contains(line), qPrintable(warning->text()));
+  }
   // The ten unknown fingerprints are still listed missing, without a gpg
   // call each: one batched call answers for every line. Only the
-  // fingerprints written with spaces or between colons get a call each.
+  // fingerprint between colons gets a call of its own, and the batched one;
+  // the one written with spaces is set aside, not looked up.
   for (int i : {1, 10}) {
     QVERIFY2(itemWithText(list, QStringLiteral("FACE%1").arg(
                                     i, 36, 16, QLatin1Char('0'))) != nullptr,
@@ -2189,9 +2207,10 @@ void tst_usersdialog::aLineNamingASubkeyOrAnotherUidTicksItsKey() {
   }
   QFile log(counter);
   QVERIFY(log.open(QIODevice::ReadOnly | QIODevice::Text));
-  QCOMPARE(log.readAll().count('x'), 3);
+  QCOMPARE(log.readAll().count('x'), 2);
 
-  // Unticking Mallory leaves no line that still names him.
+  // Unticking Mallory leaves no line that still names him but the two set
+  // aside, which stay as written, in view, to be unticked on their own.
   QListWidgetItem *row = itemWithText(list, QStringLiteral("Mallory"));
   QVERIFY(row != nullptr);
   row->setCheckState(Qt::Unchecked);
@@ -2200,7 +2219,10 @@ void tst_usersdialog::aLineNamingASubkeyOrAnotherUidTicksItsKey() {
   QVERIFY2(
       kept.contains(QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9")),
       qPrintable(kept.join(u',')));
-  QCOMPARE(kept.size(), 11);
+  for (const QString &line : subkeyOnly) {
+    QVERIFY2(kept.contains(line), qPrintable(kept.join(u',')));
+  }
+  QCOMPARE(kept.size(), 13);
 }
 
 /**

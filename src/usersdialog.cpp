@@ -422,8 +422,9 @@ auto UsersDialog::tickReached(const QStringList &ids, const QStringList &lines)
 }
 
 // A key ID or fingerprint that two key blocks hold (someone bound another
-// person's key to their own as a subkey) may encrypt to either: kept as
-// written and named, and not looked up, which would tick the other key.
+// person's key to their own as a subkey) may encrypt to either, and one
+// that a single block holds only as a subkey encrypts to that block: kept
+// as written and named, and not looked up, which would tick the other key.
 // A keyring that cannot be listed leaves every line untold: all kept as
 // written, nothing probed.
 auto UsersDialog::setAsideHeldTwice(QStringList *recipients) -> bool {
@@ -437,7 +438,10 @@ auto UsersDialog::setAsideHeldTwice(QStringList *recipients) -> bool {
       if (!held) {
         keepAsWritten(line, tr("Keys could not be checked; kept as written"));
       } else if (held->contains(line)) {
-        keepAsWritten(line, tr("Held by more than one key; kept as written"));
+        keepAsWritten(
+            line, held->value(line).size() > 1
+                      ? tr("Held by more than one key; kept as written")
+                      : tr("Only a subkey of another key; kept as written"));
       } else {
         rest << line;
       }

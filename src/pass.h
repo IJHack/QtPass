@@ -95,7 +95,8 @@ protected:
   virtual auto fullKeyListing(QString *listing) -> int;
   /**
    * @brief Refuse, with critical(), a recipient list with a line that more
-   *        than one key block holds (keyLinesHeldTwice()).
+   *        than one key block holds, or one holds only as a subkey
+   *        (keyLinesHeldTwice()).
    * @param lines The lines of the list.
    * @return true when refused.
    */
@@ -447,14 +448,17 @@ public:
   static auto exactRecipientArg(const QString &line) -> QString;
   /**
    * @brief The key ID and fingerprint lines of a recipient list that more
-   *        than one key block holds, with those blocks.
+   *        than one key block holds, or that one block holds only as a
+   *        subkey (the line not ending in "!"), with those blocks.
    *
    * gpg resolves `-r <fingerprint>` among primary keys and subkeys, and
    * anyone can bind another person's public key to their own as a subkey:
    * after importing such a key, a line meant for one person may encrypt to
-   * the other. Such a line is refused, not guessed at.
+   * the other, also when that person's own key is not in the keyring at
+   * all. Such a line is refused, not guessed at.
    * @param lines The lines of a recipient list.
-   * @return Each such line, mapped to its holders as "name (key ID)";
+   * @return Each such line, mapped to its holders as "name (key ID)" (one
+   *         holder: the line is only a subkey of it);
    *         nothing when the keyring could not be listed, so a failed
    *         listing is not taken for a clean one.
    */

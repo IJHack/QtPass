@@ -104,6 +104,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   and `=`) is refused too. Such an entry shows "Invalid OTP secret" in the
   edit dialog: correct the `algorithm`, or write the secret without the
   extra characters.
+- **A `.gpg-id` line naming only a subkey needs `!`.** A key ID or
+  fingerprint that your keyring has only as a subkey of a key, not as a key
+  of its own, is now refused unless the line ends in `!`: gpg would encrypt
+  to the key that holds it, which is someone else's when that person bound
+  your colleague's key to theirs. A folder with such a line cannot be saved
+  to until the line names the primary key, or ends in `!` to mean exactly
+  that subkey. The users dialog keeps such a line as written and names the
+  key that holds it (scan finding ANT-2026-ZQIJE21W, see the FAQ).
 - Still true from 1.8: the macOS `.dmg` is not signed or notarized (see the
   [macOS page](https://qtpass.org/macos), [#1542](https://github.com/IJHack/QtPass/issues/1542))
   and the Windows installer is not code-signed ([#1643](https://github.com/IJHack/QtPass/issues/1643)).
@@ -302,7 +310,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   Users dialog keeps such a line as written and says so, and "Export my
   public key" refuses to send a key that another key holds. Lost
   convenience: such a folder cannot be saved to until the key that claims
-  the other's is deleted (scan finding ANT-2026-ZQIJE21W).
+  the other's is deleted. The same goes for a line that one key holds only
+  as a subkey, as when the person's own key is not in the keyring at all,
+  unless the line ends in `!` (scan finding ANT-2026-ZQIJE21W).
 - With the pass backend too, saving a folder's recipients, and moving,
   renaming or copying an entry or folder, now ask before an entry there
   would become readable by someone on its recipient list who cannot read it

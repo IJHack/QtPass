@@ -2295,9 +2295,11 @@ void tst_integration::imitatePass_reencryptKeyListingWritesNoFile() {
       encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint);
   QVERIFY2(!subkey.isEmpty(), "the test key must have an encryption subkey");
   {
+    // The key's own fingerprint: a line naming only its subkey is refused
+    // since scan finding ANT-2026-ZQIJE21W, unless it ends in "!".
     QFile f(QDir::cleanPath(storeDir.path() + "/.gpg-id"));
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
-    f.write((subkey + "\n").toUtf8());
+    f.write((m_keyFingerprint + "\n").toUtf8());
   }
 
   ImitatePass pass;
@@ -2312,8 +2314,7 @@ void tst_integration::imitatePass_reencryptKeyListingWritesNoFile() {
   pass.Insert(QStringLiteral("keep"), QStringLiteral("secret\n"), false);
   QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
   const QString keepFile = QDir::cleanPath(storeDir.path() + "/keep.gpg");
-  const QByteArray keepBefore = readFileBytes(keepFile);
-  QVERIFY(!keepBefore.isEmpty());
+  QVERIFY(!readFileBytes(keepFile).isEmpty());
 
   // OpenPGP data that is not encrypted: a bare literal data packet.
   const QString plain = QDir::cleanPath(outsideDir.path() + "/plain");
@@ -2346,7 +2347,12 @@ void tst_integration::imitatePass_reencryptKeyListingWritesNoFile() {
   QVERIFY2(!written.exists() && !written.isSymLink(),
            "gpg saved the unencrypted data next to the entry");
   QCOMPARE(readFileBytes(outside), QByteArray("precious\n"));
-  QCOMPARE(readFileBytes(keepFile), keepBefore);
+  // The real entry is still there and still for the key (re-encrypted to it
+  // again: the list names the key, the file its subkey).
+  QVERIFY(!readFileBytes(keepFile).isEmpty());
+  const QStringList keepReaders = recipientKeyIds(m_gnupgHome.path(), keepFile);
+  QVERIFY2(keepReaders == QStringList{subkey},
+           qPrintable(keepReaders.join(',')));
 #endif
 }
 

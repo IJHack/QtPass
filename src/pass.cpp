@@ -583,8 +583,12 @@ auto Pass::refuseKeyLinesHeldTwice(const QStringList &lines) -> bool {
   if (held && held->isEmpty()) {
     return false;
   }
-  emit critical(held ? tr("A recipient key is held twice")
-                     : tr("Cannot check the recipient keys"),
+  const bool twice =
+      held && std::any_of(held->cbegin(), held->cend(),
+                          [](const QStringList &h) { return h.size() > 1; });
+  emit critical(!held   ? tr("Cannot check the recipient keys")
+                : twice ? tr("A recipient key is held twice")
+                        : tr("A recipient key is only a subkey"),
                 describeKeyLinesHeldTwice(held));
   return true;
 }
@@ -626,6 +630,11 @@ auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
   // judged the same: gpg then takes exactly the key named, so it cannot be
   // redirected to the other block's own subkey, but naming a key two blocks
   // hold is refused all the same, which is only stricter.
+  //
+  // A line one block holds only as a subkey is refused too, unless it ends
+  // in "!": the key it names is missing, and gpg would encrypt to the block
+  // that bound it, someone else's key (scan finding ANT-2026-ZQIJE21W).
+  // With "!" the subkey itself is meant, and gpg encrypts to exactly that.
   const QList<KeyBlock> blocks = keyBlocks(listing);
   QHash<QString, QStringList> held;
   for (const QString &line : lines) {
@@ -635,6 +644,7 @@ auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
     }
     const bool isId = key.size() == 8 || key.size() == 16;
     QStringList named;
+    bool asPrimary = false;
     for (const KeyBlock &block : blocks) {
       const bool holds =
           isId ? std::any_of(
@@ -643,9 +653,13 @@ auto Pass::keyLinesHeldTwiceIn(const QStringList &lines, const QString &listing)
                : block.fprs.contains(key);
       if (holds) {
         named << holderName(block);
+        // keyIds starts with the primary's own, from its pub record.
+        asPrimary =
+            isId ? block.keyIds.value(0).endsWith(key) : block.primary == key;
       }
     }
-    if (named.size() > 1) {
+    if (named.size() > 1 || (named.size() == 1 && !asPrimary &&
+                             !line.trimmed().endsWith(QLatin1Char('!')))) {
       held.insert(line, named);
     }
   }
@@ -662,15 +676,39 @@ auto Pass::describeKeyLinesHeldTwice(
   QStringList lines = held->keys();
   lines.sort();
   QStringList parts;
+  bool twice = false;
   for (const QString &line : std::as_const(lines)) {
-    parts << tr("%1 is held by more than one key: %2")
-                 .arg(line, held->value(line).join(QStringLiteral(", ")));
+    const QStringList holders = held->value(line);
+    if (holders.size() > 1) {
+      twice = true;
+      parts << tr("%1 is held by more than one key: %2")
+                   .arg(line, holders.join(QStringLiteral(", ")));
+    } else {
+      parts << tr("%1 is not a key in the keyring, only a subkey of %2")
+                   .arg(line, holders.value(0));
+    }
   }
-  return parts.join(QStringLiteral("\n")) + QStringLiteral("\n\n") +
-         tr("gpg may encrypt to any of them, so nothing is encrypted to this "
-            "list. A key that holds someone else's key as a subkey was "
-            "made to do so: look at it, and delete it if you did not expect "
-            "it.");
+  QString why;
+  if (twice) {
+    why = tr("gpg may encrypt to any of them, so nothing is encrypted to this "
+             "list. A key that holds someone else's key as a subkey was "
+             "made to do so: look at it, and delete it if you did not expect "
+             "it.");
+  }
+  if (std::any_of(lines.cbegin(), lines.cend(), [&held](const QString &line) {
+        return held->value(line).size() == 1;
+      })) {
+    if (!why.isEmpty()) {
+      why += QStringLiteral("\n\n");
+    }
+    why += tr("gpg would encrypt to that other key, so nothing is encrypted "
+              "to this list. If that key is not the one the line means, "
+              "delete it from the keyring, then import the right key: "
+              "importing alone leaves two keys holding the line. If that "
+              "subkey itself is meant, end the line with \"!\", or write the "
+              "fingerprint of the key that holds it.");
+  }
+  return parts.join(QStringLiteral("\n")) + QStringLiteral("\n\n") + why;
 }
 
 auto Pass::entryReaders(const QString &path) -> QStringList {
