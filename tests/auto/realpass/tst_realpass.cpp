@@ -892,6 +892,18 @@ void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
   QCOMPARE(failed.count(), 1);
   // git told it on stdout only: that is the error shown.
   QCOMPARE(failed.first().at(1).toString(), notMerged);
+  // A pull that fetched first: progress on stderr, the conflict on stdout.
+  // Both are shown.
+  QVERIFY(QMetaObject::invokeMethod(
+      &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PULL),
+      Q_ARG(int, 0), Q_ARG(QString, notMerged),
+      Q_ARG(QString, QStringLiteral("Von example.org:store\n   1a2b..3c4d  "
+                                    "main -> origin/main\n"))));
+  QCOMPARE(failed.count(), 2);
+  QVERIFY2(failed.last().at(1).toString().contains(notMerged) &&
+               failed.last().at(1).toString().contains(
+                   QStringLiteral("origin/main")),
+           qPrintable(failed.last().at(1).toString()));
 
   // The pull before an edit: it stops on the conflict and says so.
   pass.GitPull_b();
@@ -901,7 +913,7 @@ void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
                             : qPrintable(status.first().at(0).toString()));
   // Files left unmerged.
   QVERIFY(deliver(QString()));
-  QCOMPARE(failed.count(), 2);
+  QCOMPARE(failed.count(), 3);
 
   // Once the remote's commit is in, the same exit 0 is a pull that went
   // through.
@@ -909,13 +921,13 @@ void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
   QVERIFY(git(store, {"reset", "-q", "--hard", "@{u}"}));
   QVERIFY(deliver(QString()));
   QCOMPARE(done.count(), 1);
-  QCOMPARE(failed.count(), 2);
+  QCOMPARE(failed.count(), 3);
 
   // Without an upstream, nothing to compare with: as before.
   QVERIFY(git(store, {"branch", "-q", "--unset-upstream"}));
   QVERIFY(deliver(QString()));
   QCOMPARE(done.count(), 2);
-  QCOMPARE(failed.count(), 2);
+  QCOMPARE(failed.count(), 3);
 #endif
 }
 
