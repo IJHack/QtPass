@@ -1348,6 +1348,11 @@ void MainWindow::selectFirstFile() {
 }
 
 namespace {
+/// The most folders Add password's folder picker lists from the store.
+constexpr qsizetype kMaxNewEntryFolders = 10000;
+/// The most characters of folder path Add password's folder picker lists.
+constexpr qsizetype kMaxNewEntryFolderChars = qsizetype{1} << 20;
+
 /**
  * @brief @p path with each part below @p store spelled as stored on disk.
  *
@@ -1529,17 +1534,14 @@ void MainWindow::setPassword(const QString &file, bool isNew) {
     }
     // Folders to pick from, the tree's current one preselected. Real folders
     // only: a linked or junctioned one would write the entry outside the store.
-    QStringList folders{QString()};
-    const QStringList found = Util::directoriesUnder(storePath);
-    for (const QString &path : found) {
-      const QString rel = QDir(storePath).relativeFilePath(path);
-      if (!rel.startsWith(u'.') && !rel.contains(QStringLiteral("/."))) {
-        folders << rel;
-      }
-    }
-    std::sort(folders.begin() + 1, folders.end());
-    d.setNewEntryLocation(storePath, folders,
-                          QDir(storePath).relativeFilePath(folder));
+    // Bounded, as a co-writer decides how many there are and how long their
+    // paths get.
+    const QString current = QDir(storePath).relativeFilePath(folder);
+    d.setNewEntryLocation(storePath,
+                          Util::newEntryFolders(storePath, current,
+                                                kMaxNewEntryFolders,
+                                                kMaxNewEntryFolderChars),
+                          current);
     QHash<QString, QStringList> templates =
         TemplateIO::readTemplates(storePath);
     if (!templates.isEmpty()) {

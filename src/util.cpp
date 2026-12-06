@@ -1189,6 +1189,45 @@ auto Util::directoriesUnder(const QString &dir) -> QStringList {
   return dirs;
 }
 
+auto Util::newEntryFolders(const QString &storePath, const QString &current,
+                           qsizetype maxFolders, qsizetype maxChars)
+    -> QStringList {
+  const QDir store(QDir(QDir::cleanPath(storePath)).absolutePath());
+  QStringList folders;
+  qsizetype chars = 0;
+  bool full = false;
+  walkStore(store.path(), [&](const QFileInfo &entry) {
+    if (full || !isStoreDirectory(entry)) {
+      return false;
+    }
+    const QString rel = store.relativeFilePath(entry.filePath());
+    if (rel.startsWith(u'.') || rel.contains(QStringLiteral("/."))) {
+      return false;
+    }
+    // Once full, nothing further is listed or entered: what is already
+    // queued is only looked at.
+    if (folders.size() >= maxFolders || chars + rel.size() > maxChars) {
+      full = true;
+      return false;
+    }
+    chars += rel.size();
+    folders << rel;
+    return true;
+  });
+  if (full) {
+    qCDebug(lcQtPass) << "New-entry folder list cut at" << folders.size()
+                      << "folders";
+  }
+  const QString here = QDir::cleanPath(current);
+  if (here != QStringLiteral(".") && !here.isEmpty() &&
+      !folders.contains(here)) {
+    folders << here;
+  }
+  std::sort(folders.begin(), folders.end());
+  folders.prepend(QString());
+  return folders;
+}
+
 auto Util::hasUnreadableName(const QString &dir) -> bool {
 #ifdef Q_OS_WIN
   Q_UNUSED(dir);

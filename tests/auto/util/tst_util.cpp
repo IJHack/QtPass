@@ -417,6 +417,7 @@ private Q_SLOTS:
   void regularFilesUnderReportsFoldersWithUnreadableNames();
   void stagedWriteCatchesAFileSwappedUnderTheTemporary();
   void directoriesUnderListsRealVisibleFoldersOnly();
+  void newEntryFoldersStopAtTheirLimits();
   void isLinkedFolderSeesThroughATrailingSeparator();
   void isUnderLinkChecksEveryFolderOnTheWay();
   void replaceFileRenamesOverALinkAndNeverThroughIt();
@@ -5872,6 +5873,45 @@ void tst_util::regularFilesUnderReportsSpecialFilesUnderAWantedName() {
   QCOMPARE(found, QStringList{root.filePath(QStringLiteral("real.gpg"))});
   QCOMPARE(skipped, QStringList{fifo});
 #endif
+}
+
+/**
+ * @brief Scan ANT-2026-A2HE9KJT: the new-entry folder list stops walking at
+ *        its folder and character limits, and always holds the folder the
+ *        entry is added in, so it never falls back to another folder with
+ *        other recipients.
+ */
+void tst_util::newEntryFoldersStopAtTheirLimits() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("a/b/c/d")));
+  QVERIFY(root.mkpath(QStringLiteral("x")));
+  QVERIFY(root.mkpath(QStringLiteral("y")));
+  QVERIFY(root.mkpath(QStringLiteral(".git/objects")));
+
+  const QString all = QStringLiteral(".");
+  QCOMPARE(Util::newEntryFolders(storeDir.path(), all, 100, 1000),
+           (QStringList{QString(), QStringLiteral("a"), QStringLiteral("a/b"),
+                        QStringLiteral("a/b/c"), QStringLiteral("a/b/c/d"),
+                        QStringLiteral("x"), QStringLiteral("y")}));
+  // Two folders: the walk lists a folder's subfolders by name, then
+  // enters them, and goes no further.
+  QCOMPARE(Util::newEntryFolders(storeDir.path(), all, 2, 1000),
+           (QStringList{QString(), QStringLiteral("a"), QStringLiteral("x")}));
+  // Seven characters of path: "a", "x", "y" and "a/b" are 6, "a/b/c"
+  // would be 11.
+  QCOMPARE(Util::newEntryFolders(storeDir.path(), all, 100, 7),
+           (QStringList{QString(), QStringLiteral("a"), QStringLiteral("a/b"),
+                        QStringLiteral("x"), QStringLiteral("y")}));
+  // The current folder is there when the walk stopped before it.
+  QCOMPARE(Util::newEntryFolders(storeDir.path(), QStringLiteral("y"), 2, 1000),
+           (QStringList{QString(), QStringLiteral("a"), QStringLiteral("x"),
+                        QStringLiteral("y")}));
+  QCOMPARE(
+      Util::newEntryFolders(storeDir.path(), QStringLiteral("a/b/c/d"), 1,
+                            1000),
+      (QStringList{QString(), QStringLiteral("a"), QStringLiteral("a/b/c/d")}));
 }
 
 /**
