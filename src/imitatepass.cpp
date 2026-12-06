@@ -184,8 +184,59 @@ void ImitatePass::GitPull() {
  * @brief ImitatePass::GitPull_b git pull wrapper
  */
 void ImitatePass::GitPull_b() {
+  // -C the store: executeBlocking sets no working directory, so the pull
+  // ran in QtPass's launch directory, another repository or none.
   Executor::executeBlocking(exec.environment(), m_settings.gitExecutable,
-                            {"pull"});
+                            {"-C", pgit(m_settings.passStore), "pull"});
+}
+
+auto ImitatePass::pullBeforeReencrypt() -> bool {
+  if (!m_settings.autoPull || !gitConfigured()) {
+    return true;
+  }
+  emit statusMsg(tr("Updating password-store"), 2000);
+  const QString git = m_settings.gitExecutable;
+  const QString store = pgit(m_settings.passStore);
+  if (Executor::executeBlocking(exec.environment(), git,
+                                {"-C", store, "pull"}) == 0) {
+    return true;
+  }
+  // One that stopped in a merge leaves conflict markers and an unmerged
+  // index (scan ANT-2026-K22L035R).
+  QString unmerged;
+  if (Executor::executeBlocking(exec.environment(), git,
+                                {"-C", store, "ls-files", "--unmerged"},
+                                &unmerged) != 0) {
+    // Unknown is not clean: the pull may have stopped in a merge.
+    emit critical(tr("Git pull failed"),
+                  tr("Could not check the store for unmerged files after the "
+                     "pull. Check it with git before re-encrypting."));
+    return false;
+  }
+  if (!unmerged.trimmed().isEmpty()) {
+    emit critical(tr("Git pull failed"),
+                  tr("The pull left the store with unmerged files. Resolve "
+                     "the conflict before re-encrypting."));
+    return false;
+  }
+  // One that fetched and then failed at one path in the checkout leaves
+  // HEAD and the index where they were, with some pulled files already in
+  // the work tree. No upstream (rev-list fails): nothing to merge.
+  QString behind;
+  if (Executor::executeBlocking(
+          exec.environment(), git,
+          {"-C", store, "rev-list", "--count", "HEAD..@{upstream}"},
+          &behind) == 0 &&
+      behind.trimmed().toInt() > 0) {
+    emit critical(tr("Git pull failed"),
+                  tr("The pull stopped before the store was up to date with "
+                     "its remote, and may have left files of the pulled "
+                     "commits in it. Check the store with git before "
+                     "re-encrypting."));
+    return false;
+  }
+  emit statusMsg(tr("Git pull failed, re-encrypting the store as it is"), 5000);
+  return true;
 }
 
 /**
@@ -1158,9 +1209,9 @@ void ImitatePass::reencryptPath(const QString &dir) {
   });
   emit statusMsg(tr("Re-encrypting from folder %1").arg(dir), 3000);
   emit startReencryptPath();
-  if (m_settings.autoPull && gitConfigured()) {
-    emit statusMsg(tr("Updating password-store"), 2000);
-    GitPull_b();
+  if (!pullBeforeReencrypt()) {
+    emit endReencryptPath();
+    return;
   }
 
   // Create backup before re-encryption - abort if it fails
