@@ -1223,6 +1223,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   characters. The edit dialog does not open an entry with a longer line, as
   it already did for one with too many lines, so nothing is cut: edit such
   an entry with `pass edit` (scan ANT-2026-0OJ00WWX).
+- Pressing OK in the edit dialog without changing the notes keeps them as
+  the entry held them. The editor turns a carriage return, a Windows line
+  end, U+2028, U+2029 or U+FDD0 into a plain line break, so such notes were
+  rewritten on every save, even when only the password changed (scan
+  ANT-2026-S22NOKXC).
 - The users dialog lists a key under its first user ID with the best
   validity, not always under its primary one. A key you certified could
   otherwise be shown as valid under a name its owner added later and nobody
@@ -1323,7 +1328,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   remote unreachable, a login refused). `pass git push` ends with exit 0
   whatever Git did, so QtPass took it for done, and after a save the
   entry's refresh cleared Git's error from the output before you could
-  read it (scan ANT-2026-4PDU903C).
+  read it. A pull that stopped on a conflict, or did not merge the
+  remote's changes at all, is reported as failed too, also the one before
+  an edit (scan ANT-2026-4PDU903C).
 - Enter in the search box opens the entry named exactly as typed: with
   folders sorted first, "bank" opened team/bank. Enter pressed before the
   search delay ran acts on the typed text, not on the tree as the previous
@@ -1570,7 +1577,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 - With the native backend, re-encryption stops when the pull before it
   failed half-way through updating the store (the branch is still behind
   its upstream): those pulled files were committed as the backup, as the
-  user's own (scan finding ANT-2026-K22L035R)
+  user's own. The backup commit also refuses what an earlier pull left
+  behind (auto-pull off, or a later pull that went through): a change
+  that is a version, or a removal, from the remote's history is not the
+  user's (scan finding ANT-2026-K22L035R)
 - With the `pass` backend and Git, Users (`pass init`), move and copy are
   refused while the folder holds changes Git has not recorded: pass commits
   the whole folder, so a plaintext file lying in the store, or files a

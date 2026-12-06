@@ -161,6 +161,7 @@ private slots:
   void removeSaysWhenGitDidNotRecordIt();
   void aRejectedPushIsAFailure();
   void aPushThatLeftCommitsIsAFailure();
+  void aPullThatLeftChangesOutIsAFailure();
 
 private:
   struct Call {
@@ -1554,6 +1555,139 @@ void tst_realpass::aPushThatLeftCommitsIsAFailure() {
   QVERIFY(deliver(QString()));
   QCOMPARE(done.count(), 2);
   QCOMPARE(failed.count(), 1);
+}
+
+/**
+ * @brief Scan ANT-2026-4PDU903C, the pull for the pass backend: `pass git
+ *        pull` exits 0 whatever git did, so a pull that stopped on a
+ *        conflict, or would not merge at all, was taken for done. Files
+ *        left unmerged, or upstream commits HEAD does not have, make it a
+ *        failure, in the queued pull and in the one before an edit.
+ */
+void tst_realpass::aPullThatLeftChangesOutIsAFailure() {
+#ifdef Q_OS_WIN
+  QSKIP("the stand-in pass is a shell script");
+#else
+  QTemporaryDir root;
+  QVERIFY(root.isValid());
+  AppSettings settings;
+  QString log;
+  QVERIFY(makeGitStore(root.path(), &settings, &log));
+  // As pass: git for `pass git`, and exit 0 whatever it did.
+  {
+    QFile f(settings.passExecutable);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\ncd \"$PASSWORD_STORE_DIR\" || exit 1\n"
+            "if [ \"$1\" = git ]; then shift; git \"$@\"; fi\nexit 0\n");
+  }
+  const QString store = QDir::cleanPath(settings.passStore);
+  const QString remote = root.filePath(QStringLiteral("remote.git"));
+  const QString other = root.filePath(QStringLiteral("other"));
+  const auto write = [](const QString &path, const QByteArray &bytes) {
+    QFile f(path);
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(runGit(root.path(), {QStringLiteral("init"), QStringLiteral("-q"),
+                               QStringLiteral("--bare"), remote}));
+  QVERIFY(
+      runGit(store, {QStringLiteral("config"), QStringLiteral("pull.rebase"),
+                     QStringLiteral("false")}));
+  QVERIFY(write(store + QStringLiteral("/a.gpg"), "one"));
+  QVERIFY(commitAll(store));
+  QVERIFY(runGit(store, {QStringLiteral("remote"), QStringLiteral("add"),
+                         QStringLiteral("origin"), remote}));
+  QVERIFY(runGit(store, {QStringLiteral("push"), QStringLiteral("-q"),
+                         QStringLiteral("-u"), QStringLiteral("origin"),
+                         QStringLiteral("HEAD")}));
+  // Another device changes the same entry and pushes; this one too.
+  QVERIFY(runGit(root.path(), {QStringLiteral("clone"), QStringLiteral("-q"),
+                               remote, other}));
+  QVERIFY(initRepository(other));
+  QVERIFY(write(other + QStringLiteral("/a.gpg"), "theirs"));
+  QVERIFY(commitAll(other));
+  QVERIFY(runGit(other, {QStringLiteral("push"), QStringLiteral("-q")}));
+  QVERIFY(write(store + QStringLiteral("/a.gpg"), "ours"));
+  QVERIFY(commitAll(store));
+  QVERIFY(runGit(store, {QStringLiteral("fetch"), QStringLiteral("-q")}));
+
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy done(&pass, &Pass::finishedGitPull);
+  QSignalSpy failed(&pass, &Pass::processErrorExit);
+  QSignalSpy status(&pass, &Pass::statusMsg);
+  const auto deliver = [&](const QString &out) {
+    return QMetaObject::invokeMethod(
+        &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PULL),
+        Q_ARG(int, 0), Q_ARG(QString, out), Q_ARG(QString, QString()));
+  };
+
+  // Upstream commits HEAD does not have (the pull did not merge them).
+  const QString notMerged =
+      QStringLiteral("Konflikt (Inhalt): Merge-Konflikt in a.gpg\n");
+  QVERIFY(deliver(notMerged));
+  QCOMPARE(done.count(), 0);
+  QCOMPARE(failed.count(), 1);
+  // git told it on stdout only: that is the error shown.
+  QCOMPARE(failed.first().at(1).toString(), notMerged);
+  // A pull that fetched first: progress on stderr, the conflict on stdout.
+  // Both are shown.
+  QVERIFY(QMetaObject::invokeMethod(
+      &pass, "finished", Qt::DirectConnection, Q_ARG(int, Enums::GIT_PULL),
+      Q_ARG(int, 0), Q_ARG(QString, notMerged),
+      Q_ARG(QString, QStringLiteral("Von example.org:store\n   1a2b..3c4d  "
+                                    "main -> origin/main\n"))));
+  QCOMPARE(failed.count(), 2);
+  QVERIFY2(failed.last().at(1).toString().contains(notMerged) &&
+               failed.last().at(1).toString().contains(
+                   QStringLiteral("origin/main")),
+           qPrintable(failed.last().at(1).toString()));
+
+  // The pull before an edit: it stops on the conflict and says so.
+  pass.GitPull_b(30000);
+  QVERIFY2(status.count() == 1 && status.first().at(0).toString().contains(
+                                      QStringLiteral("a.gpg")),
+           status.isEmpty() ? "no status message"
+                            : qPrintable(status.first().at(0).toString()));
+  // Files left unmerged.
+  QVERIFY(deliver(QString()));
+  QCOMPARE(failed.count(), 3);
+
+  // Once the remote's commit is in, the same exit 0 is a pull that went
+  // through.
+  QVERIFY(runGit(store, {QStringLiteral("merge"), QStringLiteral("--abort")}));
+  QVERIFY(runGit(store, {QStringLiteral("reset"), QStringLiteral("-q"),
+                         QStringLiteral("--hard"), QStringLiteral("@{u}")}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 1);
+  QCOMPARE(failed.count(), 3);
+
+  // Without an upstream, nothing to compare with: as before.
+  QVERIFY(runGit(store, {QStringLiteral("branch"), QStringLiteral("-q"),
+                         QStringLiteral("--unset-upstream")}));
+  QVERIFY(deliver(QString()));
+  QCOMPARE(done.count(), 2);
+  QCOMPARE(failed.count(), 3);
+
+  // The pull before an edit, done in time, with a lookup after it that
+  // runs out of what is left: no clean result, the timeout is said.
+  {
+    QFile f(settings.passExecutable);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write("#!/bin/sh\ncase \"$*\" in\n"
+            "  'git ls-files --unmerged') exec sleep 5 ;;\n"
+            "esac\nexit 0\n");
+  }
+  status.clear();
+  QElapsedTimer timer;
+  timer.start();
+  pass.GitPull_b(1500);
+  QVERIFY2(timer.elapsed() < 4500, "the lookup is held to the time limit");
+  QCOMPARE(status.count(), 1);
+  QVERIFY2(!status.first().at(0).toString().contains(
+               QStringLiteral("Git pull failed")),
+           qPrintable(status.first().at(0).toString()));
+#endif
 }
 
 void tst_realpass::moveAndCopyUseStoreRelativeNamesWithoutGpg() {
