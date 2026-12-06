@@ -1223,6 +1223,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   characters. The edit dialog does not open an entry with a longer line, as
   it already did for one with too many lines, so nothing is cut: edit such
   an entry with `pass edit` (scan ANT-2026-0OJ00WWX).
+- Pressing OK in the edit dialog without changing the notes keeps them as
+  the entry held them. The editor turns a carriage return, a Windows line
+  end, U+2028, U+2029 or U+FDD0 into a plain line break, so such notes were
+  rewritten on every save, even when only the password changed (scan
+  ANT-2026-S22NOKXC).
 - The users dialog lists a key under its first user ID with the best
   validity, not always under its primary one. A key you certified could
   otherwise be shown as valid under a name its owner added later and nobody
