@@ -710,6 +710,7 @@ private Q_SLOTS:
   void initSaysTheEntriesKeepTheOldRecipientsWhenReencryptionFailsToo();
   void initWithALockedGitIndexStillReencryptsAndCommitsNothing();
   void initWithAWorkingGitCommitsTheListAndTheEntries();
+  void initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt();
   void initRefusesWhileAReencryptionRuns();
   void initTakesARelativePathInTheStore();
   void initRefusesAFolderOutsideTheStore();
@@ -4369,6 +4370,67 @@ void tst_imitatepass::initWithAWorkingGitCommitsTheListAndTheEntries() {
                       &status),
            0);
   QVERIFY2(status.trimmed().isEmpty(), qPrintable(status));
+#endif
+}
+
+/**
+ * @brief Hidden folders are walked (ANT-2026-4DLI3Z4U), so an untracked copy
+ *        a .gitignore rule matches (.stversions/old.gpg) is re-encrypted too.
+ *        git add refuses it without -f; the run must neither count that as
+ *        a failure (which held the push) nor stage the copy the user chose to
+ *        keep out of the repository.
+ */
+void tst_imitatepass::initReencryptsAnIgnoredHiddenCopyWithoutCommittingIt() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  const QString git = QStandardPaths::findExecutable(QStringLiteral("git"));
+  if (git.isEmpty())
+    QSKIP("git not installed");
+  QTemporaryDir storeDir;
+  QTemporaryDir toolsDir;
+  QVERIFY(storeDir.isValid() && toolsDir.isValid());
+  const QString gpgLog = QDir(toolsDir.path()).filePath("gpg-argv.log");
+  AppSettings s = realGitStore(storeDir.path(), toolsDir.path(), gpgLog, git);
+  QVERIFY2(!s.passStore.isEmpty(), "setting up the Git store failed");
+  s.autoPull = false;
+  s.autoPush = false;
+  const QDir store(storeDir.path());
+  QVERIFY(store.mkpath(QStringLiteral(".stversions")));
+  QVERIFY(QFile::copy(store.filePath(QStringLiteral("entry0.gpg")),
+                      store.filePath(QStringLiteral(".stversions/old.gpg"))));
+  {
+    QFile ignore(store.filePath(QStringLiteral(".git/info/exclude")));
+    QVERIFY(ignore.open(QIODevice::Append | QIODevice::Text));
+    ignore.write(".stversions/\n");
+  }
+
+  ImitatePass pass;
+  pass.init(s);
+  QObject ctx;
+  Recorder rec;
+  record(pass, ctx, rec);
+  QSignalSpy initSpy(&pass, &Pass::finishedInit);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  const QString kept = QStringLiteral("0123456789ABCDEF");
+  pass.Init(store.path() + QLatin1Char('/'), {user(kept)});
+  QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  QVERIFY(initSpy.count() > 0 || initSpy.wait(5000));
+  QCoreApplication::processEvents();
+  QVERIFY2(rec.criticals.isEmpty(), qPrintable(rec.criticals.join(" | ")));
+
+  // Both entries and the ignored copy are encrypted to the new list.
+  QCOMPARE(encryptCalls(loggedCalls(gpgLog)).size(), 3);
+  // initial, the .gpg-id with its signature, one per tracked entry: the
+  // copy is not committed.
+  QCOMPARE(commitCount(git, storeDir.path()), 4);
+  QString tracked;
+  QCOMPARE(runRealGit(git, storeDir.path(),
+                      {QStringLiteral("ls-files"), QStringLiteral("--"),
+                       QStringLiteral(".stversions")},
+                      &tracked),
+           0);
+  QVERIFY2(tracked.trimmed().isEmpty(), qPrintable(tracked));
 #endif
 }
 

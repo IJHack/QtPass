@@ -1368,6 +1368,22 @@ auto ImitatePass::commitReencrypted(const QString &fileName) -> bool {
   // -C the store so git runs there rather than in QtPass's launch directory
   // (executeBlocking sets no working directory).
   const QString store = pgit(m_settings.passStore);
+  // An untracked entry a .gitignore rule matches (a copy in a sync tool's
+  // .stversions, reached since hidden folders are walked): git add refuses
+  // it without -f, and -f would commit copies the user chose to keep out.
+  // It is re-encrypted on disk and is not repository content, so there is
+  // nothing to commit. ls-files --others --ignored lists only that case (a
+  // tracked file is not, and staging it works whatever the rules say);
+  // check-ignore would do, but refuses the literal pathspecs set for every
+  // git run. A failed lookup falls through to add, which then fails safe.
+  QString ignored;
+  if (execBlocking(m_settings.gitExecutable,
+                   {"-C", store, "ls-files", "-z", "--others", "--ignored",
+                    "--exclude-standard", "--", pgit(fileName)},
+                   &ignored) == 0 &&
+      !ignored.isEmpty()) {
+    return true;
+  }
   if (execBlocking(m_settings.gitExecutable,
                    {"-C", store, "add", "--", pgit(fileName)}) != 0) {
     // The file on disk is re-encrypted correctly; only the repository is
