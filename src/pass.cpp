@@ -1143,6 +1143,20 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
 }
 
 /**
+ * @brief The first line of a file Git wrote, as Git reads it: only the line
+ *        ending is dropped, white space in a path is kept.
+ * @param file The open file.
+ * @return The line, its bytes decoded as a file name.
+ */
+auto gitFileLine(QFile &file) -> QString {
+  QByteArray line = file.readLine(4096);
+  while (line.endsWith('\n') || line.endsWith('\r')) {
+    line.chop(1);
+  }
+  return QFile::decodeName(line);
+}
+
+/**
  * @brief The repository that holds @p store, found the way Git finds it:
  *        a `.git` directory, or a `.git` file (a worktree or submodule),
  *        in the store or, when @p searchUp is set, in a folder above it,
@@ -1174,9 +1188,9 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
       // "gitdir: <path>", relative to the folder that holds the file.
       QFile file(dotGit);
       if (file.open(QIODevice::ReadOnly)) {
-        const QString line = QString::fromUtf8(file.readLine(4096)).trimmed();
-        if (line.startsWith(QLatin1String("gitdir:"))) {
-          gitDir = dir.absoluteFilePath(line.mid(7).trimmed());
+        const QString line = gitFileLine(file);
+        if (line.startsWith(QLatin1String("gitdir: "))) {
+          gitDir = dir.absoluteFilePath(line.mid(8));
         }
       }
     }
@@ -1185,8 +1199,7 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
       QString common = gitDir;
       QFile commonDir(gitDir + QStringLiteral("/commondir"));
       if (commonDir.open(QIODevice::ReadOnly)) {
-        const QString rel =
-            QString::fromUtf8(commonDir.readLine(4096)).trimmed();
+        const QString rel = gitFileLine(commonDir);
         if (!rel.isEmpty()) {
           common = QDir(gitDir).absoluteFilePath(rel);
         }
@@ -1262,10 +1275,12 @@ auto pinPattern(const QString &prefix, const QString &name) -> QString {
  *        trailing blank lines but one.
  * @param existing The file's text; empty when it does not exist.
  * @param marker The line that opens the QtPass block.
+ * @param rules The block's own lines; a line after the marker that is not
+ *        one of them (a user's rule after a cut-short block) is kept.
  * @return The lines to keep, each ending in a newline; empty for none.
  */
-auto userAttributeLines(const QString &existing, const QString &marker)
-    -> QString {
+auto userAttributeLines(const QString &existing, const QString &marker,
+                        const QStringList &rules) -> QString {
   QString preserved;
   if (existing.isEmpty()) {
     return preserved;
@@ -1278,7 +1293,7 @@ auto userAttributeLines(const QString &existing, const QString &marker)
       continue;
     }
     if (inBlock) {
-      if (line.endsWith(kPinFlags)) {
+      if (rules.contains(line)) {
         continue;
       }
       inBlock = false;
@@ -1338,10 +1353,12 @@ void Pass::pinStoreGitAttributes() {
     marker += QStringLiteral(" in /") + where;
   }
   QString block = marker + QLatin1Char('\n');
+  QStringList rules;
   for (const QString &name :
        {QStringLiteral("*.gpg"), QStringLiteral(".gpg-id"),
         QStringLiteral(".gpg-id.sig")}) {
-    block += pinPattern(prefix, name) + kPinFlags + QLatin1Char('\n');
+    rules << pinPattern(prefix, name) + kPinFlags;
+    block += rules.constLast() + QLatin1Char('\n');
   }
 
   const QString infoDir = gitDir + QStringLiteral("/info");
@@ -1371,7 +1388,7 @@ void Pass::pinStoreGitAttributes() {
   // Keep any lines the user added themselves (outside our block), then append a
   // fresh copy of our block. A previous QtPass block is dropped so an updated
   // set of lines replaces an older one.
-  const QString preserved = userAttributeLines(existing, marker);
+  const QString preserved = userAttributeLines(existing, marker, rules);
 
   QSaveFile out(attrPath);
   const QByteArray payload = (preserved + block).toUtf8();
