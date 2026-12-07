@@ -2001,7 +2001,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Provjerite program pwgen u postavkama, ili isključite opciju &quot;Koristi pwgen&quot;.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Provjeri program pwgen u postavkama ili isključi opciju &quot;Koristi pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>

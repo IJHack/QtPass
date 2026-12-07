@@ -768,7 +768,7 @@ Não poderá alterar a lista de utilizadores!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">O pull parou antes de o armazém estar atualizado com o remoto e pode ter deixado nele ficheiros dos commits recebidos. Verifique o armazém com o git antes de recifrar.</translation>
+        <translation type="unfinished">O pull parou antes de o repositório de palavras-passe estar atualizado com o remoto e pode ter deixado nele ficheiros dos commits recebidos. Verifique o repositório com o git antes de recifrar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
@@ -2419,7 +2419,7 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Isto desapareceu do armazém, mas o Git não registou a remoção, pelo que não é feito push dela, e um pull ou a cópia de um colega ainda o tem:
+        <translation type="unfinished">Isto desapareceu do repositório de palavras-passe, mas o Git não registou a remoção, pelo que não é feito push dela, e um pull ou a cópia de um colega ainda o tem:
 
 %1</translation>
     </message>
@@ -2433,7 +2433,7 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">A alteração está no armazém, mas o Git não a registou, pelo que não é feito push dela, e um pull pode sobrescrevê-la (&quot;!!&quot; marca um ficheiro que o Git ignora):
+        <translation type="unfinished">A alteração está no repositório de palavras-passe, mas o Git não a registou, pelo que não é feito push dela, e um pull pode sobrescrevê-la (&quot;!!&quot; marca um ficheiro que o Git ignora):
 
 %1</translation>
     </message>

@@ -1969,7 +1969,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Proverite program pwgen u podešavanjima ili isključite &quot;Koristi pwgen&quot;.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Proverite program pwgen u postavkama ili isključite &quot;Koristi pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>

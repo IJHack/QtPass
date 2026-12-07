@@ -2140,7 +2140,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">प्राप्तकर्ता सूच्या तपासता येत नाहीत</translation>
+        <translation type="unfinished">प्राप्तकर्ता याद्या तपासता येत नाहीत</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>

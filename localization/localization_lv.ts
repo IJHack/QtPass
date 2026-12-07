@@ -2217,7 +2217,7 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts, iespēj
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Izdzēsts, bet nav iesūtīts</translation>
+        <translation type="unfinished">Izdzēsts, bet nav iekomitēts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>

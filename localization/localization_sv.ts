@@ -2402,14 +2402,14 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Borttaget, inte incheckat</translation>
+        <translation type="unfinished">Borttagen, inte incheckad</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Detta finns inte längre i lagringsområdet, men Git har inte registrerat borttagningen; den har därför inte skickats vidare (push), och en hämtning (pull) eller en kollegas kopia har det fortfarande kvar:
+        <translation type="unfinished">Detta är borta från lagringsområdet,men Git registrerade inte borttagningen, så det pushas inte, och en pull-kopia eller ett team har det fortfarande kvar.
 
 %1</translation>
     </message>

@@ -2001,7 +2001,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ei andnud parooli. Kontrolli seadistustes programmi pwgen või lülita &quot;Kasuta tarvikut pwgen&quot; välja.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) ei andnud salasõna. Kontrolli seadistustes programmi pwgen või lülita &quot;Kasuta tarvikut pwgen&quot; välja.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>

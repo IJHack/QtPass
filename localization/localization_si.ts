@@ -2433,7 +2433,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">මකා දමන ලදී, කමිට් කර නැත</translation>
+        <translation type="unfinished">මකා දමන ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
@@ -2447,7 +2447,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">සුරකින ලදී, කමිට් කර නැත</translation>
+        <translation type="unfinished">සුරකින ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
