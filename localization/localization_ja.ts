@@ -773,27 +773,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull に失敗しました</translation>
+        <translation>Git pull に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">pull の後、ストアに未マージのファイルがあるかを確認できませんでした。再暗号化する前に git で確認してください。</translation>
+        <translation>pull の後、ストアに未マージのファイルがあるかを確認できませんでした。再暗号化する前に git で確認してください。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">pull の結果、ストアに未マージのファイルが残っています。再暗号化する前に競合を解決してください。</translation>
+        <translation>pull の結果、ストアに未マージのファイルが残っています。再暗号化する前に競合を解決してください。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">pull はストアがリモートと同期される前に止まったため、pull したコミットのファイルがストアに残っている可能性があります。再暗号化する前に git でストアを確認してください。</translation>
+        <translation>pull はストアがリモートと同期される前に止まったため、pull したコミットのファイルがストアに残っている可能性があります。再暗号化する前に git でストアを確認してください。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull に失敗しました。ストアを現状のまま再暗号化します</translation>
+        <translation>Git pull に失敗しました。ストアを現状のまま再暗号化します</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1773,13 +1773,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">隠しフォルダー</translation>
+        <translation>隠しフォルダー</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">ドット (.) で始まるフォルダーはリストに表示されなくなります: %1</translation>
+        <translation>ドット (.) で始まるフォルダーはリストに表示されなくなります: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1955,17 +1955,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">パスワードの生成に失敗しました</translation>
+        <translation>パスワードの生成に失敗しました</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) がパスワードを返しませんでした。設定で pwgen プログラムを確認するか、&quot;pwgen を使う&quot; をオフにしてください。</translation>
+        <translation>pwgen (&quot;%1&quot;) がパスワードを返しませんでした。設定で pwgen プログラムを確認するか、&quot;pwgen を使う&quot; をオフにしてください。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) を実行できませんでした。設定で pwgen プログラムを確認するか、&quot;pwgen を使う&quot; をオフにしてください。</translation>
+        <translation>pwgen (&quot;%1&quot;) を実行できませんでした。設定で pwgen プログラムを確認するか、&quot;pwgen を使う&quot; をオフにしてください。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2034,12 +2034,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">更新中</translation>
+        <translation>更新中</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">パスワードストアを更新しています (Git pull を実行中です)。完了するまで待ってから、もう一度お試しください。</translation>
+        <translation>パスワードストアを更新しています (Git pull を実行中です)。完了するまで待ってから、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2205,7 +2205,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>このエントリには %n 文字の行があり、長すぎてここでは編集できません。</numerusform>
         </translation>
     </message>
@@ -2213,7 +2213,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">ドット (.) で始まる名前やフォルダーはリストに表示されなくなります。</translation>
+        <translation>ドット (.) で始まる名前やフォルダーはリストに表示されなくなります。</translation>
     </message>
 </context>
 <context>
@@ -2379,18 +2379,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">受信者リストを確認できません</translation>
+        <translation>受信者リストを確認できません</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 には、名前が有効な UTF-8 ではないファイルまたはフォルダーがあります。QtPass はその名前の先にあるものを確認できませんが、pass はそれを再暗号化してしまうため、何も変更していません。名前を変更してから、もう一度お試しください。</translation>
+        <translation>%1 には、名前が有効な UTF-8 ではないファイルまたはフォルダーがあります。QtPass はその名前の先にあるものを確認できませんが、pass はそれを再暗号化してしまうため、何も変更していません。名前を変更してから、もう一度お試しください。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">存在しないファイルへのリンクです</translation>
+        <translation>存在しないファイルへのリンクです</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2462,28 +2462,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">削除しましたが、コミットされていません</translation>
+        <translation>削除しましたが、コミットされていません</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">これはストアから削除されましたが、Git が削除を記録していないため、プッシュされません。また、プルやチームメイトのコピーにはまだ残っています:
+        <translation>これはストアから削除されましたが、Git が削除を記録していないため、プッシュされません。また、プルやチームメイトのコピーにはまだ残っています:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">保存しましたが、コミットされていません</translation>
+        <translation>保存しましたが、コミットされていません</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">変更はストアにありますが、Git が記録していないため、プッシュされません。また、pull で上書きされる可能性があります (&quot;!!&quot; は Git が無視するファイルを示します):
+        <translation>変更はストアにありますが、Git が記録していないため、プッシュされません。また、pull で上書きされる可能性があります (&quot;!!&quot; は Git が無視するファイルを示します):
 
 %1</translation>
     </message>
