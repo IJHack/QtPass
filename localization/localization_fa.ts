@@ -1715,7 +1715,7 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) هیچ گذرواژه‌ای نداد. لطفاً برنامه pwgen را در قسمت تنظیمات بررسی کنید، یا گزینه &quot;استفاده از pwgen&quot; را غیرفعال کنید.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) هیچ رمز عبوری نداد. برنامه pwgen را در تنظیمات بررسی کنید، یا &quot;استفاده از pwgen&quot; را خاموش کنید.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
@@ -2231,7 +2231,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">ذخیره شد، اما ثبت نشد</translation>
+        <translation type="unfinished">ذخیره شد، اما در Git ثبت نشد</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>

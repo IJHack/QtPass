@@ -2341,7 +2341,7 @@ Si no ha cambiado quién puede leer esta carpeta, puede que su lista de destinat
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 contiene un fichero o una carpeta cuyo nombre no es UTF-8 válido. QtPass no puede ver qué hay detrás de ese nombre, mientras que pass lo volvería a cifrar, así que no se cambió nada. Cámbiele el nombre y vuelva a intentarlo.</translation>
+        <translation type="unfinished">%1 contiene un archivo o una carpeta cuyo nombre no es UTF-8 válido. QtPass no puede ver qué hay detrás de ese nombre, mientras que pass lo volvería a cifrar, así que no se cambió nada. Cámbiele el nombre y vuelva a intentarlo.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>

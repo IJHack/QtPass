@@ -2288,7 +2288,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Αποθηκεύτηκε, χωρίς υποβολή</translation>
+        <translation type="unfinished">Αποθηκεύτηκε, χωρίς υποβολή (commit)</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>

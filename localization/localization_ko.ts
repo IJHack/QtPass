@@ -1961,7 +1961,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;)에서 암호를 생성하지 않았습니다. 설정에서 pwgen 프로그램을 확인하거나, &quot;pwgen 사용&quot; 기능을 끄십시오.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;)이(가) 비밀번호를 생성하지 않았습니다. 설정에서 pwgen 프로그램을 확인하거나 &quot;pwgen 사용&quot;을 끄십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>

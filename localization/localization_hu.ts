@@ -2347,7 +2347,7 @@ Ha nem módosította, ki olvashatja ezt a mappát, akkor a címzettlistáját m�
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Törölve, de nem commitelve</translation>
+        <translation type="unfinished">Törölve, de nem commitolva</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>

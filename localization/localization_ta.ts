@@ -788,7 +788,7 @@ You will not be able to change the user list!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">களஞ்சியம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு களஞ்சியத்தைச் சரிபார்க்கவும்.</translation>
+        <translation type="unfinished">சேமிப்பகம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு சேமிப்பகத்தைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
@@ -2508,7 +2508,7 @@ If you did not change who may read this folder, its recipient list may have been
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">இது களஞ்சியத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
+        <translation type="unfinished">இது சேமிப்பகத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
 
 %1</translation>
     </message>
@@ -2522,7 +2522,7 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">மாற்றம் களஞ்சியத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
+        <translation type="unfinished">மாற்றம் சேமிப்பகத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
 
 %1</translation>
     </message>
