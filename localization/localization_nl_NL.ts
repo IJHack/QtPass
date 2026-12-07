@@ -343,7 +343,7 @@
     <message>
         <location filename="../src/configdialog.ui" line="1528"/>
         <source>Signing key</source>
-        <translation>Ondertekening</translation>
+        <translation>Ondertekeningssleutel</translation>
     </message>
     <message>
         <source>Signing Key</source>
@@ -722,7 +722,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="548"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
-        <translation>%1 gebruikt dezelfde sleutel voor een andere opslag. Een lijst met ontvangers die is ondertekend voor één van deze opslagen, wordt geaccepteerd in de andere: gebruik een aparte ondertekensleutel voor elke opslag waarvan de ontvangers verschillen.</translation>
+        <translation>%1 gebruikt dezelfde sleutel voor een andere opslag. Een lijst met ontvangers die is ondertekend voor één van deze opslagen, wordt geaccepteerd in de andere: gebruik een aparte ondertekeningssleutel voor elke opslag waarvan de ontvangers verschillen.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="576"/>
@@ -2204,12 +2204,12 @@ De herversleuteling is niet voltooid, dus sommige of alle items zijn nog versleu
     <message>
         <location filename="../src/keygendialog.ui" line="14"/>
         <source>Generate GnuPG keypair</source>
-        <translation>GnuPG-sleutelbos genereren</translation>
+        <translation>GnuPG-sleutelpaar genereren</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.ui" line="42"/>
         <source>Generate a new key pair</source>
-        <translation>Nieuwe sleutelbos genereren</translation>
+        <translation>Nieuw sleutelpaar genereren</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.ui" line="155"/>
@@ -3344,7 +3344,7 @@ Toch stoppen?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2591"/>
         <source>&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Wachtwoorden delen met GPG&lt;/h3&gt;&lt;p&gt;Om wachtwoorden met andere gebruikers te delen:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Exporteer je publieke sleutel&lt;/b&gt; en stuur deze naar je teamgenoten&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importeer de publieke sleutels van je teamgenoten&lt;/b&gt; in je GPG-sleutelring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Versleutel de wachtwoorden opnieuw&lt;/b&gt; zodat alle ontvangers ze kunnen ontsleutelen&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Alleen personen met een overeenkomende geheime sleutel kunnen de wachtwoorden ontsleutelen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Gebruik dezelfde GPG-sleutel voor alle gedeelde mappen.&lt;/p&gt;&lt;p&gt;Zie de FAQ voor meer informatie.&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;Wachtwoorden delen met GPG&lt;/h3&gt;&lt;p&gt;Om wachtwoorden met andere gebruikers te delen:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Exporteer je publieke sleutel&lt;/b&gt; en stuur deze naar je teamgenoten&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importeer de publieke sleutels van je teamgenoten&lt;/b&gt; in je GPG-sleutelbos&lt;/li&gt;&lt;li&gt;&lt;b&gt;Versleutel de wachtwoorden opnieuw&lt;/b&gt; zodat alle ontvangers ze kunnen ontsleutelen&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Alleen personen met een overeenkomende geheime sleutel kunnen de wachtwoorden ontsleutelen.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Gebruik dezelfde GPG-sleutel voor alle gedeelde mappen.&lt;/p&gt;&lt;p&gt;Zie de FAQ voor meer informatie.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Rename Folder To: </source>
@@ -3536,7 +3536,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation>gpg kon de keyring niet weergeven, dus QtPass kan niet nagaan of elke sleutel-ID en vingerafdruk in de ontvangerslijst precies één sleutel aanduidt. Er is niets versleuteld.</translation>
+        <translation>gpg kon de sleutelbos niet weergeven, dus QtPass kan niet nagaan of elke sleutel-ID en vingerafdruk in de ontvangerslijst precies één sleutel aanduidt. Er is niets versleuteld.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="684"/>
@@ -4905,12 +4905,12 @@ Rode inzendingen zijn niet geldig, je zult niet in staat zijn om te coderen voor
     <message>
         <location filename="../src/usersdialog.cpp" line="478"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation>Sleutel niet gevonden in keyring of niet bruikbaar</translation>
+        <translation>Sleutel niet gevonden in sleutelbos of niet bruikbaar</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="546"/>
         <source>Not looked up in keyring</source>
-        <translation>Niet opgezocht in keyring</translation>
+        <translation>Niet opgezocht in sleutelbos</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="560"/>
