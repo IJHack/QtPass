@@ -1295,7 +1295,7 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Listo ya mpokeaji aliyesaini %1 ina ID ya kuhifadhi %2, ambayo kifaa hiki anajua, na si kutumika. Inaweza kuwa imechapishwa hapa kutoka kwenye kuhifadhi hiyo. Ikiwa kuhifadhi hiyo ni kuhifadhi hiyo, imehamishiwa au imechapishwa kwenye folda hii, ifungua tena (badilisha wasifu au anza upya) na jibu swali kuhusu hilo.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2806,12 +2806,16 @@ Usimbaji fiche tena haukukamilika, kwa hivyo baadhi ya maingizo au yote bado yam
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">List za mpokeaji waliofungwa kwenye %1 zina ID ya kuhifadhi nenosiri, ambayo kifaa hiki anajua (%2).
+
+Hii ni kweli wakati kuhifadhi hilo limehamishiwa au kusainiwa. Pia, hii ndiyo wakati mtu aliyesaini kuhifadhi hilo, amekopya orodha zake kwenye la hili.
+
+Je, hii ndiyo kuhifadhi sawa, iliyohamishiwa au kukopishwa na wewe? Lakini, ikiwa si hivyo, orodha hizo haziruhusiwi hadi mtu mwenye funguo la kusaini yarejelezeo mpokeaji kutoka kwenye Watumiaji.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nenosiri moja kwa kila kitu?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3235,7 +3239,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Malengo ya msanadi ni chanzo pekee</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3250,7 +3254,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 si muhimu katika mfumo wa usalama, bali ni sehemu ya muhimu zaidi ya %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3260,7 +3264,7 @@ Endelea?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG itakuwa nafunza kwa key nyingine, hivyo hakuna chochote kilichofunzwa kwenye listo hii. Kama key hiyo si ile iliyo maana, futa kutoka kwenye keyring, kisha leta key sahihi: kuleta pekee huacha mbili za holding line. Kama subkey hiyo ni ile iliyo maana, mwisho line kwa &quot;!&quot;, au andika fingerprint ya key inayohifadhi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -4561,7 +4565,7 @@ Maingizo ya [SI SAHIHI] na [IMEISHA MUDA] hayawezi kusimbwa fiche kwayo; maingiz
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ni sehemu moja ya kunci, ambayo imekuwa hivyo kama ilivyotakiwa</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

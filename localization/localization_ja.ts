@@ -1342,7 +1342,7 @@ URL
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">署名された受信者リスト %1 は、このデバイスが別のパスワード保管場所を知っている ID %2 を含んでおり、使用されていません。これは、その保管場所からコピーされた可能性があります。もしこの保管場所がその保管場所に移動またはコピーされた場合、再度開いてください（プロファイルを変更するか再起動）。</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3022,12 +3022,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 で署名された受信者リストは、このデバイスが認識している別のパスワードストアのIDを含んでいます (%2)。
+
+つまり、このストアを移動またはコピーした場合も同じです。また、「誰かがこのストアの署名されたリストをここにコピーした場合」も同様です。
+
+これはあなたが移動またはコピーした同一のストアですか？「いいえ」の場合、署名キーを持つユーザーが再度受信者情報を保存するまで、これらのリストは拒否されます。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">同じパスワードを保存する場所ですか？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3450,7 +3454,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">受け取り側のキーは、単なるサブキーに過ぎない</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3465,7 +3469,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1はキーリング内にない。それは、%2のサブキーに過ぎない</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3475,7 +3479,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">別のキーで暗号化されるため、このリストには何も暗号化されません。もしそのキーが意図されたものでない場合、キーリングから削除し、正しいキーをインポートしてください。単にインポートするだけでは、2つのキーが残ります。もしそのサブキー自体が意図されている場合、「！」で行を閉じます。または、それを保持しているキーのフィンガープリントを記述します。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3819,7 +3823,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 のフォルダは、上のフォルダから受信者を読み込み、このデバイスからは保存されなかったエントリを保持します。 保存すると、新しいエントリが暗号化されて: %2 に保存されます。
+
+もしここでこのフォルダを期待していなければ、名前が変更されたり移動されたりした可能性があります。また、自身の受信者リストも削除されているかもしれません。「それでも保存する？」</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4804,7 +4810,7 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">別のキーのサブキーのみ。原文通り保存</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

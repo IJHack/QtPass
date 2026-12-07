@@ -1300,7 +1300,7 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parakstētā saņēmēju saraksts %1 satur veikala ID %2, ko šī ierīce zina par citu parolei, un to nav izmantots. Tas varētu būt kopēts šeit no tur. Ja šis veikals ir tas vekls, vai tāds ir pārvietots vai kopēts šeit, atveriet to atkal (mainiet profili vai restartējiet) un atbildiet uz jautājumu par to.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2808,12 +2808,16 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Parakstīto saņēmēju saraksti, kas atrodas %1 vietā, satur citu paroles glabātāja ID, ko šis ierīces zina (%2).
+
+Tas ir tā, ja šis ir glabātājs un tas tiek pārvietots vai kopēts šeit. Tas ir arī tā, ja kāds kopēja to glabātāja parakstītos sarakstus šeit.
+
+Vai tieši šis ir tais pats glabātājs, ko jūs esat pārvietojuši vai kopējusi? Ja nē, tad tie saraksti paliks atturnedoti, līdz saņēmēja īpašnieks no Lietotāji atkal ievada tos.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vienā vietā, vai arī paroles?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3241,7 +3245,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mērķa atslēga ir tikai ģenētiskā atslēga</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3256,7 +3260,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nav atslēga, bet gan tikai %2 atslēgas ģimene</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3266,7 +3270,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG noslēgtu ar to citu atslēgu, tāpēc nevākas noslēgts uz šo sarakstu. Ja šī atslēga nav tā, kādu paredzēt, dzēsiet to no atslēgu glabātnes, un tad importējiet pareizo atslēgu: importēt vienu atslēgu palielina abu. Ja šī ģimenes atslēga ir paredzētā, beigt līniju ar &quot;!&quot;, vai rakstīt atslēgas otas, kas to glabā, otas.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3612,7 +3616,9 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts var būt
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pasta direktoris, kas atrodas vietā %1, iekļauj ierakstus no augstākajā direktorī, un satur ierakstus, kas netika saglabāti no šīs ierīces. Saglabošana noslēdz jaunās ierakstus vietā: %2.
+
+Ja jūs negaidījāt, ka šeit atradīsiet šo direktoru, iespējams, tas ir mainīts nosaukums vai pārcelts uz citu vietu, un tā recipientu saraksts ir dzēsts. Tomēr saglabot?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4576,7 +4582,7 @@ Parastajiem ierakstiem ir uzticama šifrēšanas atslēga; atlasiet tos, lai ļa
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tikai viena ievades atslēga, kas ir iekļauta citā atslēgā; glabāta tādu, kāds ir</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

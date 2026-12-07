@@ -1370,7 +1370,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A lista de remitentes asinados %1 ten unha ID de almacenamento %2, que este dispositivo coñece como outra forma de almacenar contrasinais, e non se utiliza. Podería ter sido copiada aquí desde ese almacenamento. Se ese almacenamento é o mesmo, movido ou copiado a esta folla, ábrelo novamente (cambiar perfís ou reiniciar) e responde á pregunta sobre el.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3004,7 +3004,7 @@ Is this the same store, moved or copied by you? With No, those lists stay refuse
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Mes contas?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3442,7 +3442,7 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Un chave de destinatario é simplemente unha subchave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3457,7 +3457,7 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 non é unha chave no llavero, senón unha subchave de %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3467,7 +3467,7 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A chave usará outro método de encriptación, polo que nada está encriptado nesta lista. Se esa clave non é a que se menciona, elimínala do sistema. Despois, importa a clave correcta: importar soamente deixa dous sistemas coa información. Se esa subclave é a adecuada, finaliza a liña con &quot;!&quot;, ou escribe o huella digital da chave que ten esa información.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3812,7 +3812,9 @@ Se non cambiaches quen pode ler este cartafol, pode que a súa lista de destinat
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A pasta de %1 toma os seus destinatarios dunha pasta que lle precede, e contén entradas que non foron guardadas deste dispositivo. Guardar cripta a nova entrada para: %2.
+
+Se non esperabais esta pasta aquí, é posible que se renomeuse ou movese, e a súa propia lista de destinatarios eliminouse. Guardar de todos os xeitos?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4782,7 +4784,7 @@ As entradas con [NON VÁLIDA] ou [CADUCADA] non se poden cifrar; as entradas [PA
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Só un subclave de outra clave; conservada tal como está</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -3001,7 +3001,7 @@ Is this the same store, moved or copied by you? With No, those lists stay refuse
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">එම මුරපදය එකට ගබඩා කිරීම?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3429,7 +3429,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">සමාරම්භක අංකය, යම් ආකාරයේ උප-අංකය පමණි</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3444,7 +3444,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, මුලික ලැයිස්tegoයේ ඇති ප්‍රධාන තැනක් නොවී, එය %2 හි උප-තැන පමණි</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -4773,7 +4773,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">වෙනත් යකූන්ගෙන් ලැබිච්ච එකක් පමණයි; එයට අනුව</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

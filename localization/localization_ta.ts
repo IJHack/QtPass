@@ -1343,7 +1343,7 @@ e-mail</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">கையொப்பப்பட்ட பெறுநர் பட்டியல் %1, சேமிக்கும் அடையாளங்காட்டி %2-ஐ கொண்டுள்ளது, இது இந்த சாதனம் வேறொரு கடவுச்சொல் சேமிப்பகத்தை அறிந்திருக்கிறது. மேலும் இது பயன்படுத்தப்படவில்லை. இது வேறொரு இடத்திலிருந்து நகலெடுக்கப்பட்டிருக்கலாம். இந்த சேமிப்பகம் அந்த இடமாக இருந்தால், அதை நகலெடுத்திருந்தால் அல்லது இங்கு கொண்டு வந்திருந்தால், அதை மீண்டும் திறக்கவும் (சுயவிவரங்களை மாற்றவும் அல்லது மறுதொடக்கம் செய்யவும்) மற்றும் அதைப் பற்றிய கேள்விக்கு பதிலளிக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3065,12 +3065,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 இல் உள்ள கையொப்பமிட்ட பெறுபவர்களின் பட்டியல், இந்த சாதனம் அறிந்த மற்றொரு கடவுச்சொல் சேமிப்பகத்தின் அடையாளத்தை கொண்டுள்ளது (%2).
+
+அதாவது, இது அந்த சேமிப்பகம் என்றால், நகர்த்தப்பட்டால் அல்லது நகலெடுக்கப்பட்டால். மேலும், யாராவது அந்த சேமிப்பகத்தின் கையொப்பமிடப்பட்ட பட்டியல்களை இங்கே நகலெடுத்திருந்தால்.
+
+இது உங்களுடையதுதானா? இல்லை என்றால், கையொப்பமிடும் விசையை வைத்திருப்பவர் பயனர்களிடமிருந்து மீண்டும் பெறுபவர்களைச் சேமிக்கும் வரை இந்த பட்டியல் நிராகரிக்கப்படும்.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ஒரே கடவுச்சொல் சேமிப்பகம்?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3497,7 +3501,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">பெறப்பட்ட சாவி என்பது, ஒரு துணைச் சாவி மட்டுமே</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3512,7 +3516,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 என்பது கீரிங்கில் உள்ள ஒரு சாவி அல்ல, மாறாக %2 இன் துணைச் சாவியாக மட்டுமே உள்ளது</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3522,7 +3526,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG அந்த குறிப்பிட்ட விசையைப் பயன்படுத்தி என்க்ரிப்ஷன் செய்யும், எனவே இந்த பட்டியலில் எந்த தகவலும் என்க்ரிப்ட் செய்யப்படவில்லை. அந்த விசை என்பது உண்மையில் அல்ல என்றால், அதை கீரஞ்சிலிருந்து நீக்கிவிட்டு, சரியான விசையை இறக்குமதி செய்யவும்: இறக்குமதி செய்வதால் இரண்டு விசைகள் மட்டுமே இருக்கும். ஆனால் அதுவே சரியான விசையாக இருந்தால், &quot;!&quot; என்ற குறியீட்டுடன் வரியை முடிக்கவும் அல்லது அந்த விசையின் கைவிரியை எழுதவும்.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3867,7 +3871,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 என்ற கோப்புறையின் பெறுநர்கள், அதற்கு மேலுள்ள ஒரு கோப்புறையிலிருந்து பெறப்படுகின்றன. மேலும், இந்த சாதனத்திலிருந்து சேமிக்கப்படாத பதிவுகள் இதில் உள்ளன. சேமிப்பது புதிய பதிவை பின்வருமாறு குறியாக்கம் செய்கிறது: %2.
+
+இந்தக் கோப்புறையை நீங்கள் இங்கு எதிர்பார்க்கவில்லை என்றால், அது மறுபெயரிடப்பட்டிருக்கலாம் அல்லது மாற்றப்பட்டிருக்கலாம், மேலும் அதன் சொந்த பெறுநர்கள் பட்டியலில் இருந்து நீக்கப்பட்டிருக்கலாம். இருப்பினும், அதைச் சேமிக்க வேண்டுமா?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4859,7 +4865,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">இது வேறொரு கீயின் துணை-கீ; அப்படியே வைத்திருக்கிறோம்</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

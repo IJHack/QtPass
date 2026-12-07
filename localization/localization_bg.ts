@@ -1343,7 +1343,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Списъкът с удостоверени получатели %1 съдържа идентификатора на хранилището %2, който това устройство знае за друго хранилище, и не се използва. Той може да е бил копиран тук от това хранилище. Ако това хранилище е то, преместено или копирано в тази папка, отворете го отново (смяна на профили или рестартиране) и отговорете на въпроса за него.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3011,12 +3011,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Списъците с подписани получатели в %1 съдържат ID-то на друго хранилище за пароли, което това устройство познава (%2).
+
+Това е така, когато това хранилище бъде преместено или копирано в тази папка. Също така е така, когато някой е копирал списъците с подписани данни от това хранилище в това.
+
+Този ли е същият потребителски профил, който сте преместили или копирали? Ако отговорът е &quot;Не&quot;, тогава тези списъци ще останат недостъпни, докато притежателят на ключа за подписи не ги запази отново в секцията &quot;Потребители&quot;.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Един и същ хранилище за пароли?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3437,7 +3441,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ключът на получателя е само под-ключ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3452,7 +3456,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 не е ключ в мениджъра, а само под-ключ на %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3462,7 +3466,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg ще криптира към този друг ключ, така че нищо не е криптирано към тази информация. Ако този ключ не е този, който се има предвид, изтрийте го от хранилището и след това внесете правилния: самото внасяне оставя два ключа да притежават информацията. Ако самият под-ключ е предназначен за тази информация, завършете реда с &quot;!&quot;, или напишете пръстовия отпечатък на ключа, който я притежава.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3807,7 +3811,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Папка с %1 черпи своите получатели от папка над нея и съдържа записи, които не са били запазени от това устройство. Запазването криптира новия запис до: %2.
+
+Ако не очаквахте тази папка тук, е възможно да е била преименувана или преместена, а нейният списък с получатели да бъде изтрит. Дали все пак искате да запазите?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4799,7 +4805,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Само под-ключ, който е част от друг ключ; съхранен както е</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

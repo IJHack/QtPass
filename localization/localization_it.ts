@@ -1344,7 +1344,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La lista dei destinatari firmati %1 contiene l&apos;ID del archivio %2, che questo dispositivo conosce come un altro archivio di password e che non viene utilizzato. Potrebbe essere stata copiata qui da quell&apos;archivio. Se questo archivio è quello indicato, spostato o copiato in questa cartella, riapritelo (passando a un altro profilo o riavviando) e risponda alla domanda relativa.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3076,12 +3076,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le liste dei destinatari firmati in %1 contengono l&apos;ID del negozio di password che questo dispositivo conosce (%2).
+
+Questo accade quando quel negozio viene spostato o copiato in questa cartella. Accade anche quando qualcuno copia le liste firmate di un altro negozio qui.
+
+È lo stesso negozio, spostato o copiato da te? Se la risposta è no, queste liste rimangono rifiutate fino a quando un utente che possiede la chiave di firma non salva nuovamente i destinatari dagli utenti.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stesso archivio di password?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3508,7 +3512,7 @@ Continuare?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Una chiave di destinatario è semplicemente una sottocchiave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3523,7 +3527,7 @@ Continuare?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 non è una chiave presente nel portachiavi, ma solo un&apos;altra chiave subordinata a %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3533,7 +3537,7 @@ Continuare?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg crittograferà utilizzando quella chiave, quindi nulla è crittografato in questa lista. Se quella chiave non è quella a cui si riferisce la riga, eliminala dal portachiavi e poi importa la chiave corretta: importare da solo lascia due chiavi che contengono la riga. Se invece si tratta di quella sottocchiave, termina la riga con &quot;!&quot;, oppure scrivi l&apos;impronta digitale della chiave che la contiene.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3878,7 +3882,9 @@ Se non hai cambiato chi può leggere questa cartella, il suo elenco dei destinat
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">La cartella di %1 prende i suoi destinatari da una cartella situata al suo livello, e contiene elementi che non sono stati salvati da questo dispositivo. Salvare significa crittografare il nuovo elemento a: %2.
+
+Se non ti aspettavi questa cartella qui, è possibile che sia stata rinominata o spostata, e la sua lista di destinatari rimossa. Vuoi comunque salvarla?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4870,7 +4876,7 @@ Le righe rosse non sono valide, non saranno utilizzabili per cifrare.</translati
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Solo un sottochiave di un altro chiave; conservato così com&apos;è</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

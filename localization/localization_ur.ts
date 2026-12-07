@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">تصدیق شدہ وصول کنندگان کی فہرست %1، اسٹور آئی ڈی %2 کو شامل کرتی ہے، جو اس ڈیوائس جانتی ہے کہ یہ پاس ورڈ اسٹور کا استعمال نہیں کیا جاتا۔ اسے یہاں سے نقل کیا گیا ہو سکتا ہے۔ اگر یہ اسٹور وہی ہے، تو اسے منتقل یا یہاں پر کپی کریں، پھر اسے دوبارہ کھولیں (پروفائل تبدیل کریں یا ری سٹارٹ کریں) اور اس کے بارے میں سوال کا جواب دیں۔</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2815,7 +2815,7 @@ Is this the same store, moved or copied by you? With No, those lists stay refuse
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک ہی پاس ورڈ اسٹور؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3239,7 +3239,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ایک وصول کرنے والا کل، صرف ایک معاون کل ہے۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3254,7 +3254,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1، اصلی کل ہے نہیں، بلکہ %2 کا ایک فرع ہے۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3264,7 +3264,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG اس دوسری کلید میں انکریپٹ کرے گا، اس لیے یہاں کچھ بھی انکریپٹ نہیں ہوا ہے۔ اگر یہ کلید وہی ہے جس کا مطلب ہے، تو اسے کیریج سے حذف کریں، پھر درست کلید درآمد کریں: صرف درآمد کرنا دو کلیدیوں کو برقرار رکھتا ہے۔ اگر وہ زیرکلید خود ہی مقصود ہے، تو لائن کو &quot;!&quot; سے ختم کریں، یا اس کلید کا اثر (fingerprint) لکھیں۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3609,7 +3609,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کا فولڈر، اپنے اوپر والے فولڈر سے وصول کنندگان حاصل کرتا ہے، اور وہ درجاتی جنہیں اس ڈیوائس سے محفوظ نہیں کیا گیا تھا، کو رکھتا ہے۔ محفوظ کرنا نئے درج کو: %2 پر منتقل کرتا ہے۔
+
+اگر آپ نے یہاں یہ فولڈر متوقع نہیں تھا، تو اسے بدل دیا گیا ہو سکتا ہے یا منتقل کر دیا گیا ہو گا، اور اس کا اپنا وصول کنندگان کی فہرست بھی ہٹا دی گئی ہو۔ پھر بھی محفوظ کرنا چاہیں؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4565,7 +4567,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">یہ ایک کلیدی جز ہے، جو کسی اور کلیدی سے نکالا گیا ہے؛ اور اس طرح ہی رکھا گیا ہے۔</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

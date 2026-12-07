@@ -1303,7 +1303,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">قائمة المستلمين الموقعة %1 تحتوي على معرف المخزن %2، والذي يعرفه هذا الجهاز كمخزن آخر لكلمات المرور، ولا يتم استخدامه. قد يكون تم نسخه هنا من ذلك المخزن. إذا كان هذا المخزن هو ذلك المخزن، أو تم نقله أو نسخه إلى هذا المجلد، فافتحه مرة أخرى (قم بتغيير الملف الشخصي أو أعد التشغيل) وأجب عن السؤال المتعلق به.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2839,12 +2839,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">قوائم المستلمين الموقعة في %1 تحمل معرف المخزن لمخزن كلمات مرور آخر هذا الجهاز يعرفه (%2).
+
+وهذا هو الحال عندما يتم نقل أو نسخ هذا المخزن إلى هذا المجلد. كما هو الحال أيضًا عندما يتم نسخ قوائم المستلمين الموقعة لهذا المخزن إلى هنا.
+
+هل هذا نفس المخزن، الذي تم نقله أو نسخه؟ إذا كانت الإجابة لا، فستبقى هذه القوائم مرفوضة حتى يقوم حامل مفتاح التوقيع بحفظ المستلمين مرة أخرى من قائمة المستخدمين.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">نفس مخزن كلمات المرور؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3302,7 +3306,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">مفتاح المستلم هو ببساطة مفتاح فرعي</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3317,7 +3321,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ليس مفتاحًا رئيسيًا، بل هو مجرد مفتاح فرعي لـ %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3327,7 +3331,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">إذا كان الهدف هو تشفير البيانات باستخدام المفتاح الآخر، فلا يتم تشفير أي شيء باستخدام هذا القائمة. إذا لم يكن هذا المفتاح هو الذي يقصده الخط، فاحذفه من مدير كلمات المرور، ثم استورد المفتاح الصحيح: الاستيراد وحده يترك مفتاحين يحتفظان بالبيانات. إذا كان الهدف هو استخدام هذا المفتاح الفرعي تحديدًا، فضع علامة &quot;!&quot; في نهاية السطر أو اكتب بصمة الإصبع للمفتاح الذي يحتفظ بالبيانات.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3676,7 +3680,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">المجلد الذي يحتوي على %1 يستمد بياناته من مجلد أعلى منه، ويحتوي على إدخالات لم يتم حفظها من هذا الجهاز. الحفظ يقوم بتشفير الإدخال الجديد إلى: %2.
+
+إذا لم تكن تتوقع وجود هذا المجلد هنا، فقد تم تغييره أو نقله، وتمت إزالة قائمة المستلمين الخاصة به. هل تريد الحفظ رغم ذلك؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4669,7 +4675,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">فقط مفتاح فرعي لمفتاح آخر؛ محفوظ كما هو</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1342,7 +1342,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">서명된 수신자 목록 %1에는 저장 ID %2가 포함되어 있으며, 이 장치는 다른 비밀번호 저장소를 알고 있지만 사용하지 않습니다. 이 목록이 해당 저장소에서 복사되었을 수도 있습니다. 만약 그렇다면, 해당 저장소를 여기로 이동하거나 복사했다면, 다시 열고 (프로필 변경 또는 재시작) 관련 질문에 답변하십시오.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3023,12 +3023,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1에 저장된 서명된 수신자 목록에는 이 장치가 인식하는 다른 비밀번호 저장소가 포함되어 있습니다 (%2).
+
+이것은 해당 저장소를 이동하거나 복사했을 때, 또는 누군가가 해당 저장소의 서명된 목록을 여기에 복사했을 때에도 동일합니다.
+
+이것이 본인에게 익숙한 저장소인가요? &quot;아니오&quot;라고 선택하면, 서명 키를 가진 사용자가 다시 수신자를 저장할 때까지 목록은 거부됩니다.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">동일한 비밀번호 저장 위치?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3451,7 +3455,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">수신자 키는 단순히 하위 키일 뿐입니다</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3466,7 +3470,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1은 키링에 저장된 키가 아니고, 단지 %2의 하위 키일 뿐입니다</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3476,7 +3480,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG는 그 키로 암호화하므로, 이 목록에는 아무것도 암호화되지 않습니다. 만약 해당 키가 원하는 것이 아니라면, 키링에서 삭제하고, 올바른 키를 가져오세요: 단독으로 가져오는 것은 두 개의 키만 남깁니다. 만약 해당 서브키라면, &quot;!&quot;로 라인을 마무리하거나, 해당 키의 지문을 작성하세요.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3820,7 +3824,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 폴더는 상위 폴더에서 수신자를 가져오며, 이 장치에서 저장되지 않은 항목을 보관합니다. 저장하면 새로운 항목이 암호화되어 %2에 저장됩니다.
+
+여기서 이런 폴더를 예상하지 못했다면, 이름이 변경되었거나 이동되었고, 자체 수신자 목록도 삭제되었을 수 있습니다. 그래도 저장하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4804,7 +4810,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">다른 키의 하위 키 중 하나; 그대로 보관</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

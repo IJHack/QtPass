@@ -1303,7 +1303,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Die Liste der signierten Empfänger %1 enthält die ID des Speichers %2, die dieses Gerät kennt, und ist nicht verwendet. Sie könnte von diesem Speicher kopiert worden sein. Wenn dieser Speicher derjenige ist, verschoben oder kopiert in dieses Dossier, öffnen Sie es erneut (wechseln Sie Profile oder starten Sie neu) und beantworten Sie die Frage dazu.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2839,12 +2839,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Die signierten Empfängerlisten von %1 enthalten die ID des anderen Passwortspeichers, den dieses Gerät kennt (%2).
+
+Das ist der Fall, wenn dieser Speicher verschoben oder kopiert wurde in dieses Dossier. Es ist auch der Fall, wenn jemand die signierten Listen dieses Speichers in diese kopiert hat.
+
+Ist das derselbe Speicher, der von Ihnen verschoben oder kopiert wurde? Wenn nein, bleiben diese Listen verweigert, bis ein Besitzer des Ënnerschrëftsschlüssels die Empfänger erneut aus den Benotzer speichert.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Smême Passwuertspäicher?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3282,7 +3286,7 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Une clé de destinataire n&apos;est qu&apos;une sous-clé</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3297,7 +3301,7 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 sinn net eng Schlüssel am Schlüssel, nur eng Teil-Schlüssel vun %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3307,7 +3311,7 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Da Key wëll encrypten op déi aner, also noutrend ass encrypted op dës Lëscht. Wann dat Key net deen ass, fir dee d&apos;Zeile bezeichnt, dann läschen Iech de Key aus dem Schlüsselkass, an dann importéiert den richteg Key: nërdem importéieren laasst zwee Keys déi ze Zeile behalen. Wann dat Sub-Key sel same bezeichnt ass, da endt d&apos;Zeile mat &quot;!&quot;, oder schreift de Fingerprint vum Key dee et behale.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3652,7 +3656,9 @@ Wann Dir net geännert hutt, wien dësen Dossier liese dierf, gouf vläicht seng
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Das Dossier vun %1 huet seng Empfänger an einem Dossier am Uptr, a enthält Einträge déi net vu dësem Apparat gespäichert gouw sinn. D&apos;Speicherung encryptt d&apos;nou Entrée fir: %2.
+
+Wann Dir dat Dossier hei net erwaart hie, da kann et benannt gi oder verplaatst gi ginn, a seng ganz Lëscht vun de Empfänger entfalen. Speichern?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4636,7 +4642,7 @@ Red Entréen sinn net valabel, Dir kënnt dës net verschlësselen.</translation
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Uniquement une sous-clé d&apos;une autre clé; conservée telle quelle</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

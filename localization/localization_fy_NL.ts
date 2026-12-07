@@ -1343,7 +1343,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De lytste list fan ontvangers, %1, bevat de opslach-ID %2, dy&apos;t dit apparaat kenne troch in oare wachtwurdopslach, en wurdt net brûwd. It kin hier kopje wekke út dat opslach. As dit opslach dat opslach is, ferhelle of kopje nei dizze map, opnij iepene (profielen feroere of herstartjen) en beantoad de freeskstelling dêr oer.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3046,12 +3046,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De lytste oanklommen troch %1, bericht de opslach-ID fan in oandere wachtwoordopslach, dy&apos;t dit apparaat kent (%2).
+
+Dit is so as dyne opslach hjir yn ferplecht of kopiear. It is ek so as ien de lytste fan dyne opslach kopiear en ta dit op.
+
+Is dit de sa moatte opslach, ferplecht of kopiear troch jo? Mei &quot;Nei&quot;, dy lytsten binne noch net akseptearre oant in du werkeft de brúkers.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hjir is in oer?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3504,7 +3508,7 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">In ontvanklike sleutel is mar in subsleutel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3519,7 +3523,7 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 is net in de sleutel, mar in subsleutel fan %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3529,7 +3533,7 @@ Trochgean?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Omdat GPG nei in oare sleutel ferzje sil, is net alles ferzje nei dizze lyst. As dy sleutel net de ein is, wiskje it dan út de keyring, en importearje dan de richte sleutel: allinnich te ymportearjen loft fjouwe sleutels yn. As dit sub-sleutel bedoeld is, eindigje dan de regel mei &quot;!&quot;, of skribe die fingerprint fan de sleutel dy&apos;t it hold.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3874,7 +3878,9 @@ As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist mis
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">De map mei %1 nimme syn ontvangers út in oer map, en holdt ynterijen dy&apos;t net gearst waarden fan dit apparaat. Bewarje kryp de nije ynterije nei: %2.
+
+As du ne moachte dat dizze map hier stiet, wie it mocht ek om noamen hawwe of ferheald wurde, en syn eigen ontvanger lyst waard ferfjerre. Bewarje dan toch?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4866,7 +4872,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">En ynkel sle dat by in oare sle by, en net feroarbeid</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

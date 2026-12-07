@@ -1340,7 +1340,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Seznam autorizovaných příjemců %1 obsahuje ID úložiště %2, které toto zařízení zná a je používáno jiným místem pro uložení hesel. Může jít o kopii z tohoto úložiště. Pokud jde o stejné úložiště, přesunuté nebo zkopírované do této složky, znovu ji otevřete (přepněte profily nebo restartujte) a odpovězte na otázku týkající se ní.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2987,12 +2987,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Seznamy autorizovaných příjemců uložených v %1 obsahují ID dalšího úložiště hesel, které toto zařízení zná (%2).
+
+To je pravda, pokud je toto úložiště přesunuto nebo zkopírováno do tohoto složkového. Je to také pravda, pokud někdo zkopíroval seznamy autorizovaných příjemců z jednoho úložiště do druhého.
+
+Je to stejné úložiště, které jste přesunuli nebo zkopírovali? Pokud ne, tak tyto seznamy zůstanou zamítnuty, dokud nebude uživatel s podpisovým klíčem znovu uložit seznamy příjemců v sekci Uživatelé.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Stejné úložiště hesel?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3443,7 +3447,7 @@ Pokračovat?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Přijímací klíč je pouze podklíč</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3458,7 +3462,7 @@ Pokračovat?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 není klíč uložený v správci, pouze podklíč %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3468,7 +3472,7 @@ Pokračovat?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">`gpg` by zašifrovalo pomocí té druhé klíče, takže nic není zašifrováno do tohoto seznamu. Pokud ten klíč není ten, který má být použit, smažte ho z správce hesel a poté importujte správný klíč: importování samo nezajišťuje správné uložení dat. Pokud je tím zamýšleno, ukončete řádek vykřičníkem ( ! ) nebo napište otisk prstu klíče, který obsahuje dané informace.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3814,7 +3818,9 @@ Pokud jste neměnili, kdo smí tuto složku číst, mohl být změněn její sez
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Seznam příjemců pro %1 je odvozený ze souboru nad ním, a obsahuje položky, které nebyly uloženy z tohoto zařízení. Uložení zašifruje novou položku do: %2.
+
+Pokud jste neočekávali tento soubor zde, možná byl přejmenován nebo přesunut, a jeho seznam příjemců byl smazán. Chcete to ale uložit?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4814,7 +4820,7 @@ Modře označené záznamy poskytují tajný klíč, vyberte jeden z nich, kter�
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pouze podklíč, který je součástí jiné klíče; uložen tak, jak je</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

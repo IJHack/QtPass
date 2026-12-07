@@ -1298,7 +1298,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">لیست گیرندگان امضا شده %1، شناسه ذخیره سازی %2 را دارد که این دستگاه از یک محل ذخیره سازی دیگر آگاه است و استفاده نمی‌شود. ممکن است از آن محل کپی شده باشد. اگر این محل همان محل باشد، یا به این پوشه منتقل یا کپی شده باشد، آن را دوباره باز کنید (نمایه ها را تغییر دهید یا دستگاه را ری‌استارت کنید) و در مورد آن سوال را پاسخ دهید.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2800,12 +2800,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">لیست‌های گیرنده امضا شده در %1، شناسه فروشگاه دیگری از یک مدیر رمز عبور را که این دستگاه می‌شناسد (%2) دارند.
+
+این درست است وقتی که این فروشگاه، منتقل یا کپی شود به این پوشه. همچنین زمانی که کسی لیست‌های امضا شده‌ی آن فروشگاه را اینجا کپی کند.
+
+آیا این همان فروشگاه است، منتقل یا کپی شده توسط شما؟ اگر پاسخ خیر باشد، لیست‌ها تا زمانی که یک کاربر کلید امضا، لیست‌های گیرنده را دوباره ذخیره نکند، رد باقی می‌مانند.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">همان محل ذخیره رمز عبور؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3225,7 +3229,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">یک کلید گیرنده، فقط یک زیرکلید است</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3240,7 +3244,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کلید اصلی نیست، بلکه یک زیرکلید از %2 است</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3250,7 +3254,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">اگر کلید دیگری برای رمزگذاری وجود داشته باشد، هیچ چیز رمزگذاری نمی‌شود. اگر این کلید همان کلیدی نباشد که منظور است، آن را از لیست حذف کنید و سپس کلید صحیح را وارد کنید: فقط وارد کردن یک کلید باعث می‌شود دو کلید در لیست باقی بمانند. اگر هدف، همان زیرکلید باشد، خط را با &quot;!&quot; خاتمه دهید یا اثر انگشت کلیدی که آن را نگه می‌دارد بنویسید.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3594,7 +3598,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">پوشه %1، لیست دریافت‌کنندگان خود را از پوشه‌ای بالاتر می‌گیرد و اطلاعاتی که ذخیره نشده‌اند را در خود جای می‌دهد. ذخیره کردن، اطلاعات جدید را به آدرس: %2 رمزگذاری می‌کند.
+
+اگر انتظار نداشتید این پوشه اینجا وجود داشته باشد، ممکن است نام آن تغییر کرده یا منتقل شده باشد و لیست دریافت‌کنندگانش نیز حذف شده باشد. با این حال، آیا باید ذخیره کرد؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4542,7 +4548,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">فقط یک زیرکلید از کلید دیگری؛ همانطور که نوشته شده نگهداری می‌شود</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

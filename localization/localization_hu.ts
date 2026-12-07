@@ -1338,7 +1338,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A aláírt fogadólista %1 a tároló azonosítóját %2 tartalmazza, amelyet ez a eszköz ismer, de nem használ. Lehet, hogy más helyről másolták ide. Ha ez a tároló az, és átmásolták vagy ide helyezték ezt a mappát, akkor nyiss újra (válassz profilt vagy indíts újra), és válaszd meg erre vonatkozó kérdésre.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2900,12 +2900,16 @@ Lejárat-dátum: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A %1-hez tartozó, aláírt felhasználók listája tartalmaz egy másik jelszó tároló azonosítóját, amelyet ez a eszköz ismer (%2).
+
+Ez igaz, ha ezt a tárolót ide mozgatják vagy másolja. Ez igaz, ha valaki más ezt a tárolót ide másolja.
+
+Ez ugyanazt a tárolót-e, amit Ön mozgatott vagy másolta? Ha nem, akkor ezek az listák továbbra is elutasítva maradnak, amíg egy aláírókulcs tulajdonosa nem menti vissza újra az felhasználókat.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egyetlen jelszó tároló?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3339,7 +3343,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A címzett kulcs csak egy alkulcs</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3354,7 +3358,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nem egy kulcs a titkos tárolón, hanem csak %2 alsókulcs</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3364,7 +3368,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A GPG a másik kulcsra titkosít, így semmi nem titkosítódik ebbe a listába. Ha ez a kulcs nem az, amire utal az sor, akkor töröld ki a kulcskarból, majd importálj helyesen: egyedül az importálás két kulcra tesz mindent. Ha éppen ez a részkulcs van a szándék, akkor zárd le ezt &quot;!&quot; jelvel, vagy írd be a kulcs által tartott ujjlenyomatot.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3708,7 +3712,9 @@ Ha nem változtatta meg, ki olvashatja ezt a mappát, lehet, hogy a címzettlist
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">A %1 mappája a fölé eső mappából nyeri az adatokat, és olyan bejegyzéseket tartalmaz, amelyeket ezen a készüléken nem mentettek. A mentés során az új bejegyzést a következő helyre kódoljuk: %2.
+
+Ha ez a mappa nem várható itt, talán átnevezték vagy elmásolták, és az eredeti címzett listát eltávolították. Mégis, szeretnéd-e megmenteni?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4660,7 +4666,7 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Egy másik kulcs alsó szintű eleme; pontosan az eredeti formában megőrzve</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

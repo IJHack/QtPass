@@ -1295,7 +1295,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ਸਹੀ ਕੀਤੇ ਗਏ ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀ %1 ਵਿੱਚ ਇੱਕ ਸਟੋਰ ID %2 ਸ਼ਾਮਲ ਹੈ, ਜਿਸਦੀ ਬਾਰੇ ਇਹ ਡਿਵਾਈਸ ਜਾਣਦਾ ਹੈ ਕਿ ਕਿਸ ਹੋਰ ਪਾਸਵਰਡ ਸਟੋਰ ਦੀ ਮਦਦ ਕੀਤੀ ਗਈ ਹੈ, ਅਤੇ ਇਸਦੀ ਵਰਤੋਂ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ। ਇਹ ਇਸ ਤੋਂ ਇੱਕ ਸਟੋਰ ਤੋਂ ਕਾਪੀ ਕੀਤਾ ਗਿਆ ਹੋ ਸਕਦਾ ਹੈ। ਜੇਕਰ ਇਹ ਸਟੋਰ ਉਹ ਸਟੋਰ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਇੱਥੇ ਲਿਖਿਆ ਜਾਂ ਕਾਪੀ ਕੀਤਾ ਗਿਆ ਹੈ, ਤਾਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ (ਪ੍ਰੋਫਾਈਲ ਬਦਲੋ ਜਾਂ ਰੀਸਟਾਰਟ ਕਰੋ) ਅਤੇ ਇਸਦੀ ਬਾਰੇ ਪੁੱਛੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ।</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2805,7 +2805,7 @@ Is this the same store, moved or copied by you? With No, those lists stay refuse
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ਸਮੇਂ ਦੀ ਸਟੋਰ?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -4551,7 +4551,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ਇੱਕ ਦੂਜੀ ਦੀ ਸਬ-ਕੀ; ਉਸੇ ਤਰ੍ਹਾਂ ਰੱਖਿਆ</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

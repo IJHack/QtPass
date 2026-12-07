@@ -3033,12 +3033,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1:n allekirjoitetut käyttäjälistat sisältävät toisen salasanahallinnan tunnuksen, jonka tämä laite tietää (%2).
+
+Tämä on niin, kun kyseinen salasanahallinta siirretään tai kopioidaan tähän kansioon. Tämä pätee myös, kun joku kopioi kyseisen salasanahallinnan allekirjoitetut listat tänne.
+
+Olisiko tämä sama salasanahallinta, jonka olet siirtänyt tai kopioinut tänne? Jos vastaus on ei, niin nämä listat pysyvät hylättyinä, kunnes allekirjoitusavaimen omistaja tallentaa käyttäjälistat uudelleen Käyttäjät-osiosta.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sama salasanan tallennuspaikka?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3465,7 +3469,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vastaanottajan avain on vain alimäärä</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3480,7 +3484,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 ei ole avaimen säilössä, vaan ainoastaan %2:n alikysymys</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3490,7 +3494,7 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG salaa sen toiseen avaimeen, joten mitään ei salaa tähän listaan. Jos kyseinen avain ei olekaan se, johon rivi viittaa, poista se avaimenvarastosta ja tuo oikea avain: tuomalla yksinään saadaan kaksi avainta pitämään rivistä kiinni. Jos kyse on tästä alimaisesta, lopeta rivi merkillä &quot;!&quot;, tai kirjoita sen alle oleva avaimen sormenjälki.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3835,7 +3839,9 @@ Jos et muuttanut sitä, kuka saa lukea tätä kansiota, sen vastaanottajaluettel
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1:n kansio hakee sen vastaanottajat edellisestä kansiosta, ja siinä säilytetään tiedot, jotka eivät ole tallennettu tältä laitteelta. Tallenna salattu uusi tieto osoitteeseen: %2.
+
+Jos et odottanut tämän kansion olevan tässä paikassa, se on ehkä muutettu nimeksi tai siirretty pois, ja sen oma vastaanottajaluettelo on poistettu. Tallenna kuitenkin?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4827,7 +4833,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Toinen avain, jonka alikysä; säilytetty alkuperäisessä muodossaan</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">স্বাক্ষরিত প্রাপকের তালিকা %1, স্টোর আইডি %2 বহন করে, যা এই ডিভাইসটি অন্য একটি পাসওয়ার্ড স্টোরের সম্পর্কে জানে এবং এটি ব্যবহার করা হয় না। সম্ভবত এটি এখান থেকে কপি করা হয়েছে। যদি এই স্টোরটি সেই স্টোর হয়, অথবা যদি এটি এখানে সরানো বা কপি করা হয়ে থাকে, তবে আবার খুলুন (প্রোফাইল পরিবর্তন করুন অথবা রিস্টার্ট করুন) এবং এটির বিষয়ে প্রশ্নের উত্তর দিন।</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2798,12 +2798,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1-এ সাইন করা প্রাপকদের তালিকা, এই ডিভাইসটি অন্য একটি পাসওয়ার্ড স্টোরের আইডি ধারণ করে (%2)।
+
+যখন এই স্টোরটি এখানে সরানো বা কপি করা হয়, তখন এটিও প্রযোজ্য। এছাড়াও, যখন কেউ এই স্টোরের সাইন করা তালিকাগুলি এখানে কপি করে, তখন সেটিও প্রযোজ্য।
+
+আপনি কি একই স্টোর সরিয়েছেন বা কপি করেছেন? যদি না হয়, তাহলে যতক্ষণ না পর্যন্ত সাইনিং কী-এর ধারক আবার প্রাপকদের সংরক্ষণ করেন, ততক্ষণ পর্যন্ত সেই তালিকাগুলি প্রত্যাখ্যান করা হবে।</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">একই স্থানে সমস্ত পাসওয়ার্ড সংরক্ষণ করা?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3231,7 +3235,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">একটি প্রাপকের কী শুধুমাত্র একটি উপ-কী।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3246,7 +3250,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1, keyring-এ কোনো কী নয়, এটি কেবল %2 এর একটি উপ-কী।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3256,7 +3260,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">অন্য কী ব্যবহার করে এনক্রিপ্ট করা হবে, তাই এই তালিকা থেকে কিছুই এনক্রিপ্ট করা হচ্ছে না। যদি সেই কীটি এখানে উল্লেখিত কোড না হয়, তাহলে এটিকে keyring থেকে সরিয়ে দিন, তারপর সঠিক কী ইম্পোর্ট করুন: শুধুমাত্র ইম্পোর্ট করলে দুটি কী অবশিষ্ট থাকবে। যদি সেই সাব-কীটিই প্রয়োজন হয়, তাহলে লাইনটিকে &quot;!&quot; দিয়ে শেষ করুন অথবা যে কী এটি ধারণ করে তার ফিঙ্গারপ্রিন্ট লিখুন।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3601,7 +3605,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 এর ফোল্ডারটি তার উপরের ফোল্ডার থেকে প্রাপকদের তালিকা নেয়, এবং এই ডিভাইস থেকে সংরক্ষণ করা হয়নি এমন এন্ট্রিগুলি ধরে রাখে। নতুন এন্ট্রিটিকে %2-এ সংরক্ষণ করা হচ্ছে।
+
+যদি আপনি এখানে এই ফোল্ডারটি আশা না করে থাকেন, তবে এটি অন্য নামে নামকরণ করা হয়েছে অথবা সরিয়ে নেওয়া হয়েছে হতে পারে, এবং এর নিজস্ব প্রাপক তালিকাটিও সরানো হয়েছে। তা সত্ত্বেও সংরক্ষণ করতে চান?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4557,7 +4563,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">এটি অন্য একটি কী-এর একটি উপ-কী; যেমনটি লেখা আছে তেমনভাবেই সংরক্ষণ করা হয়েছে।</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

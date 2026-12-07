@@ -1300,7 +1300,7 @@ Vertė vis tiek bus išsaugota tokia, kokia įvesta.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Paslaugos „QtPass“ užrautas gavėjų sąrašas %1, turintis pardavimo ID %2, kurį šis įrenginys žino apie kitą slaptažodžio saugojimą, ir kuris nėra naudojamas. Jis galėjo būti kopijuotas čia iš to slaptosios vietos. Jei ši slaptosios vietos yra ta, perkelti arba kopijuoti į šią folderį, atidarykite ją vėl (pasikeiskite profiliais arba paleiskite iš naujo) ir atsakykite į klausimą apie ją.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2808,12 +2808,16 @@ Pakartotinis šifravimas nebaigtas, todėl kai kurie ar visi įrašai vis dar u�
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Pasirašyto recipientų sąrašai, esantys %1, turi kitos slaptažodžio saugyklos ID, kurią šis įrenginys žino (%2).
+
+Tai yra taip, kai ši saugykla perkelta arba kopijuota į šią folderį. Tai taip ir kai kas nors kopijoėjo tą saugyklos pasirašytus sąrašus į šį.
+
+Ar tai ta pati saugykla, kurią perkėlėte ar kopijo? Jei atsakymas &quot;Ne&quot;, tuos sąrašus negalima peržiūrėti iki tol, kol asmuo, turintis pasirašymo raktą, vėl nepridės recipientų iš &quot;Vartotojai&quot;.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tais pats slaptažodžių saugykla?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3241,7 +3245,7 @@ Tęsti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recipientas yra tik vienas iš pagrindinių raktų</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3256,7 +3260,7 @@ Tęsti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 nėra raktas, o tik %2 subraktas</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3266,7 +3270,7 @@ Tęsti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG užšifruotų į tą kitą raktą, todėl niekas nebus užšifruotas į šią sąrašą. Jei tas raktas nėra toks, kaip nurodyta, ištrinkite jį iš saugos talpyklės, tada importuokite teisingą raktą: importavimas vienas palieka du raktai su tą liniją. Jei pats šis subraktas yra skirtas, užbaigkite eilę &quot;!&quot;, arba parašykite tafrintį, kuris jį laikosi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3612,7 +3616,9 @@ Jei nekeitėte, kas gali skaityti šį aplanką, jo gavėjų sąrašas galėjo b
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Šią folderį %1 duomenys yra gauti iš viršutinio folderio, ir jame saugomi įrašai, kurie nebuvo išsaugoti iš šios priemonės. Išsaugodamas, naują įrašą koduojama pagal: %2.
+
+Jei tikėjosi, kad šis folderis čia yra, galbūt jis buvo pervardintas arba perkeltas, ir jo gavėjų sąrašo nebuvo išsaugotas. Vis tik norite išsaugoti?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4576,7 +4582,7 @@ Paprasti įrašai turi patikimą šifravimo raktą – pasirinkite juos, kad lei
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tai tik vienas iš kitų rašto fragmentų; išlikęs kaip buvo</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1346,7 +1346,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">包含已签署收件人列表 %1，该列表包含密码库 ID %2，而这个设备知道另一个密码库。 这个列表目前没有使用。 可能是从那个密码库复制过来的。 如果这个密码库就是那个密码库，并且被移动或复制到这里，请再次打开它（切换配置文件或重启），然后回答关于它的问题。</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3005,12 +3005,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 携带的已签署收件人列表，包含了该设备所知另一密码库的ID (%2)。
+
+当这个密码库被移动或复制到此文件夹时，也是如此。 同样，如果有人将该密码库已签署的列表复制到这里，也是如此。
+
+是您移动或复制的是同一个存储？ 如果答案是否定的，那么这些列表将一直拒绝访问，直到使用签名密钥的用户重新保存收件人信息。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">同一个密码库？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3457,7 +3461,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">收件人密钥，只是一个子密钥</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3472,7 +3476,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 不是一个密钥，而只是 %2 的一个子密钥</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3482,7 +3486,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG 会加密到那个其他密钥，所以没有任何东西被加密到这个列表。如果那个密钥不是这条信息所指的，请从密码管理器中删除它，然后导入正确的密钥：单独导入只会留下两个密钥来对应这条信息。如果这个子密钥本身是目标，请以“！”结尾；或者写下持有该子密钥的密钥的指纹。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3826,7 +3830,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 的文件夹，其收件人信息来源于上一级文件夹，并保存了在此设备上未保存的条目。 保存会将新条目加密到： %2。
+
+如果您没有预料到这里会出现这个文件夹，可能是它被重命名或移动过，并且其收件人列表也被删除了。 还是继续保存？</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4810,7 +4816,7 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">仅是一个密钥的子密钥；保持原样</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

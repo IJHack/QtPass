@@ -1298,7 +1298,7 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima yang ditandatangani %1 berisi ID penyimpanan %2, yang diketahui oleh perangkat ini sebagai lokasi penyimpanan kata sandi lain, dan tidak digunakan. Mungkin saja daftar ini disalin ke sini dari lokasi penyimpanan tersebut. Jika lokasi penyimpanan ini adalah lokasi yang dimaksud, atau telah dipindahkan/disalin ke folder ini, buka kembali (ubah profil atau mulai ulang) dan jawab pertanyaan terkaitnya.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2788,12 +2788,16 @@ Enkripsi ulang tidak selesai, sehingga sebagian atau semua entri masih dienkrips
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Daftar penerima yang ditandatangani di %1 berisi ID penyimpanan dari penyimpanan kata sandi lain yang diketahui oleh perangkat ini (%2).
+
+Ini terjadi ketika penyimpanan tersebut dipindahkan atau disalin ke folder ini. Ini juga terjadi ketika seseorang menyalin daftar yang ditandatangani dari penyimpanan tersebut ke sini.
+
+Apakah ini sama dengan menyimpan, memindahkan, atau menyalinnya? Jika tidak, daftar-daftar itu akan tetap ditolak sampai pengguna yang memiliki kunci penandatangan menyimpan kembali penerima dari Pengguna.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Satu penyimpanan kata sandi?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3213,7 +3217,7 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kunci penerima hanyalah sebuah sub-kunci</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3228,7 +3232,7 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 bukanlah kunci utama, melainkan subkunci dari %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3238,7 +3242,7 @@ Lanjutkan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">GPG akan mengenkripsi ke kunci lain, jadi tidak ada yang dikenkripsi ke daftar ini. Jika kunci tersebut bukan kunci yang dimaksud, hapus dari keyring, lalu impor kunci yang benar: mengimpor saja hanya meninggalkan dua kunci yang menyimpan informasi tersebut. Jika sub-kunci itu sendiri memang dimaksudkan, akhiri baris dengan &quot;!&quot;, atau tulis sidik jari (fingerprint) dari kunci yang menyimpannya.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3582,7 +3586,9 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Folder untuk %1 mengambil penerima dari folder di atasnya, dan menyimpan entri yang tidak disimpan dari perangkat ini. Menyimpan akan mengenkripsi entri baru ke: %2.
+
+Jika Anda tidak mengharapkan folder ini di sini, mungkin namanya telah diubah atau dipindahkan, dan daftar penerimanya juga dihapus. Apakah tetap ingin menyimpannya?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4530,7 +4536,7 @@ Enkripsi tidak dapat dilakukan ke entri [TIDAK VALID] dan [KEDALUWARSA]; entri [
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Hanya merupakan subkunci dari kunci lain; disimpan seperti yang tertulis</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>
