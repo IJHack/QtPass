@@ -773,27 +773,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Не вдалося виконати Git pull</translation>
+        <translation>Не вдалося виконати Git pull</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Не вдалося перевірити, чи є у сховищі незлиті файли після pull. Перевірте його за допомогою git перед повторним шифруванням.</translation>
+        <translation>Не вдалося перевірити, чи є у сховищі незлиті файли після pull. Перевірте його за допомогою git перед повторним шифруванням.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Після pull у сховищі залишилися незлиті файли. Розв&apos;яжіть конфлікт перед повторним шифруванням.</translation>
+        <translation>Після pull у сховищі залишилися незлиті файли. Розв&apos;яжіть конфлікт перед повторним шифруванням.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Отримання змін (pull) зупинилося до того, як сховище було синхронізовано з віддаленим репозиторієм, і могло залишити в ньому файли отриманих комітів. Перевірте сховище за допомогою git перед повторним шифруванням.</translation>
+        <translation>Отримання змін (pull) зупинилося до того, як сховище було синхронізовано з віддаленим репозиторієм, і могло залишити в ньому файли отриманих комітів. Перевірте сховище за допомогою git перед повторним шифруванням.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Не вдалося виконати Git pull, сховище повторно шифрується в поточному стані</translation>
+        <translation>Не вдалося виконати Git pull, сховище повторно шифрується в поточному стані</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1792,13 +1792,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Прихована папка</translation>
+        <translation>Прихована папка</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Папка, назва якої починається з крапки, була б прихована у списку: %1</translation>
+        <translation>Папка, назва якої починається з крапки, була б прихована у списку: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1980,17 +1980,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Не вдалося згенерувати пароль</translation>
+        <translation>Не вдалося згенерувати пароль</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen («%1») не видав пароля. Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
+        <translation>pwgen («%1») не видав пароля. Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Не вдалося запустити pwgen («%1»). Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
+        <translation>Не вдалося запустити pwgen («%1»). Перевірте програму pwgen у налаштуваннях або вимкніть «Використовувати pwgen».</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2059,12 +2059,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Триває оновлення</translation>
+        <translation>Триває оновлення</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Сховище паролів оновлюється (виконується Git pull). Зачекайте, поки оновлення завершиться, а потім спробуйте ще раз.</translation>
+        <translation>Сховище паролів оновлюється (виконується Git pull). Зачекайте, поки оновлення завершиться, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2232,7 +2232,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Цей запис має рядок завдовжки %n символ — задовгий для редагування тут.</numerusform>
             <numerusform>Цей запис має рядок завдовжки %n символи — задовгий для редагування тут.</numerusform>
             <numerusform>Цей запис має рядок завдовжки %n символів — задовгий для редагування тут.</numerusform>
@@ -2242,7 +2242,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Назва або папка, що починається з крапки, була б прихована у списку.</translation>
+        <translation>Назва або папка, що починається з крапки, була б прихована у списку.</translation>
     </message>
 </context>
 <context>
@@ -2408,18 +2408,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Не вдається перевірити списки одержувачів</translation>
+        <translation>Не вдається перевірити списки одержувачів</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 містить файл або папку, назва яких не є дійсним UTF-8. QtPass не бачить, що стоїть за цією назвою, тоді як pass повторно зашифрував би це, тому нічого не змінено. Перейменуйте цей елемент, а потім спробуйте ще раз.</translation>
+        <translation>%1 містить файл або папку, назва яких не є дійсним UTF-8. QtPass не бачить, що стоїть за цією назвою, тоді як pass повторно зашифрував би це, тому нічого не змінено. Перейменуйте цей елемент, а потім спробуйте ще раз.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">це посилання на файл, якого не існує</translation>
+        <translation>це посилання на файл, якого не існує</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2491,28 +2491,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Видалено, але коміт не створено</translation>
+        <translation>Видалено, але коміт не створено</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Цього вже немає в сховищі, але Git не зафіксував видалення, тому його не надіслано, а отримання змін чи копія колеги досі це містять:
+        <translation>Цього вже немає в сховищі, але Git не зафіксував видалення, тому його не надіслано, а отримання змін чи копія колеги досі це містять:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Збережено, але коміт не створено</translation>
+        <translation>Збережено, але коміт не створено</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Зміна є в сховищі, але Git її не зафіксував, тому її не надіслано, і отримання змін (pull) може її перезаписати («!!» позначає файл, який Git ігнорує):
+        <translation>Зміна є в сховищі, але Git її не зафіксував, тому її не надіслано, і отримання змін (pull) може її перезаписати («!!» позначає файл, який Git ігнорує):
 
 %1</translation>
     </message>
