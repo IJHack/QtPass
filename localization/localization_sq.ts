@@ -717,27 +717,27 @@ Nuk do të jeni në gjendje të ndryshoni listën e përdoruesve!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull dështoi</translation>
+        <translation>Git pull dështoi</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Nuk u arrit të kontrollohet nëse depoja ka skedarë të pabashkuar pas pull. Kontrollojeni me git para se ta rifshehtëzoni.</translation>
+        <translation>Nuk u arrit të kontrollohet nëse depoja ka skedarë të pabashkuar pas pull. Kontrollojeni me git para se ta rifshehtëzoni.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull-i e la depon me skedarë të pabashkuar. Zgjidhni konfliktin përpara ri-enkriptimit.</translation>
+        <translation>Pull-i e la depon me skedarë të pabashkuar. Zgjidhni konfliktin përpara ri-enkriptimit.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Tërheqja (pull) u ndal para se depoja të ishte e përditësuar me depon e saj të largët dhe mund të ketë lënë në të skedarë nga commit-et e tërhequra. Kontrollojeni depon me git para ri-enkriptimit.</translation>
+        <translation>Tërheqja (pull) u ndal para se depoja të ishte e përditësuar me depon e saj të largët dhe mund të ketë lënë në të skedarë nga commit-et e tërhequra. Kontrollojeni depon me git para ri-enkriptimit.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull dështoi, depoja po rienkriptohet siç është</translation>
+        <translation>Git pull dështoi, depoja po rienkriptohet siç është</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1567,13 +1567,13 @@ Të ndalet gjithsesi?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Dosje e fshehur</translation>
+        <translation>Dosje e fshehur</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Një dosje që fillon me pikë do të fshihej nga lista: %1</translation>
+        <translation>Një dosje që fillon me pikë do të fshihej nga lista: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1757,17 +1757,17 @@ Të vazhdohet?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Gjenerimi i fjalëkalimit dështoi</translation>
+        <translation>Gjenerimi i fjalëkalimit dështoi</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nuk dha asnjë fjalëkalim. Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) nuk dha asnjë fjalëkalim. Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Nuk u ekzekutua dot pwgen (&quot;%1&quot;). Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
+        <translation>Nuk u ekzekutua dot pwgen (&quot;%1&quot;). Kontrolloni programin pwgen te cilësimet ose çaktivizoni &quot;Përdorni pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1836,12 +1836,12 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Përditësim në vazhdim</translation>
+        <translation>Përditësim në vazhdim</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Depoja e fjalëkalimeve po përditësohet (po kryhet një Git pull). Prisni derisa të përfundojë, pastaj provoni sërish.</translation>
+        <translation>Depoja e fjalëkalimeve po përditësohet (po kryhet një Git pull). Prisni derisa të përfundojë, pastaj provoni sërish.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2008,7 +2008,7 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Kjo hyrje ka një rresht me %n karakter, tepër të gjatë për t’u modifikuar këtu.</numerusform>
             <numerusform>Kjo hyrje ka një rresht me %n karaktere, tepër të gjatë për t’u modifikuar këtu.</numerusform>
         </translation>
@@ -2017,7 +2017,7 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Një emër ose dosje që fillon me pikë do të fshihej nga lista.</translation>
+        <translation>Një emër ose dosje që fillon me pikë do të fshihej nga lista.</translation>
     </message>
 </context>
 <context>
@@ -2184,18 +2184,18 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Listat e marrësve nuk mund të kontrollohen</translation>
+        <translation>Listat e marrësve nuk mund të kontrollohen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 përmban një skedar ose dosje, emri i së cilës nuk është UTF-8 i vlefshëm. QtPass nuk mund të shohë se çfarë fshihet pas atij emri, ndërsa pass do ta rienkriptonte, prandaj nuk u ndryshua asgjë. Riemërtojeni, pastaj provoni sërish.</translation>
+        <translation>%1 përmban një skedar ose dosje, emri i së cilës nuk është UTF-8 i vlefshëm. QtPass nuk mund të shohë se çfarë fshihet pas atij emri, ndërsa pass do ta rienkriptonte, prandaj nuk u ndryshua asgjë. Riemërtojeni, pastaj provoni sërish.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">është lidhje drejt një skedari që nuk ekziston</translation>
+        <translation>është lidhje drejt një skedari që nuk ekziston</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2267,28 +2267,28 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">U fshi, por nuk u bë commit</translation>
+        <translation>U fshi, por nuk u bë commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Kjo nuk është më në depo, por Git nuk e regjistroi heqjen, ndaj ajo nuk është shtyrë, dhe një tërheqje (pull) ose kopja e një kolegu e ka ende:
+        <translation>Kjo nuk është më në depo, por Git nuk e regjistroi heqjen, ndaj ajo nuk është shtyrë, dhe një tërheqje (pull) ose kopja e një kolegu e ka ende:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">U ruajt, por nuk u bë commit</translation>
+        <translation>U ruajt, por nuk u bë commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Ndryshimi është në depo, por Git nuk e regjistroi, ndaj nuk është shtyrë dhe një tërheqje (pull) mund ta mbishkruajë (“!!” shënon një skedar që Git e shpërfill):
+        <translation>Ndryshimi është në depo, por Git nuk e regjistroi, ndaj nuk është shtyrë dhe një tërheqje (pull) mund ta mbishkruajë (“!!” shënon një skedar që Git e shpërfill):
 
 %1</translation>
     </message>
