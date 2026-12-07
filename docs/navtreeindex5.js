@@ -1,5 +1,12 @@
 var NAVTREEINDEX5 =
 {
+"class_settings_constants.html#a17c51e3237290e5eb24cf70583aad87a":[1,4,5,37],
+"class_settings_constants.html#a1b5dc0b93a6188891fdddf85f2ed1ed8":[1,4,5,48],
+"class_settings_constants.html#a21d9ccfc07d159dbc5813f3d9fe55095":[1,4,5,5],
+"class_settings_constants.html#a23e4bf464696a794718cb8aa837e3035":[1,4,5,10],
+"class_settings_constants.html#a2d071c348517e7a9228e4fd7a59d5a31":[1,4,5,24],
+"class_settings_constants.html#a2d0f6831cea5ea15ceffbc36ec99c981":[1,4,5,39],
+"class_settings_constants.html#a2e5906837f972ba26da95b17a299a3ba":[1,4,5,35],
 "class_settings_constants.html#a365665295aa0e7862e11cfcd39472f10":[1,4,5,13],
 "class_settings_constants.html#a39e0d8ee7720bd491373684454de3e53":[1,4,5,17],
 "class_settings_constants.html#a3de52d12e7e80ae5b7873fddff1b9f8e":[1,4,5,58],
@@ -242,12 +249,5 @@ var NAVTREEINDEX5 =
 "class_users_dialog.html#a0506ad62cc53b4e491d4548029511b98":[1,2,10,33],
 "class_users_dialog.html#a09489f1a683129c5dad8386ae9155bd6":[1,2,10,40],
 "class_users_dialog.html#a0a9df57e10de95c375523902b4bbdc5b":[1,2,10,10],
-"class_users_dialog.html#a0b48f9c3f9f9ab0fd01598c00ab29216":[1,2,10,36],
-"class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906":[1,2,10,18],
-"class_users_dialog.html#a106ab7fe0698daa57d92a2a6f1a337c7":[1,2,10,25],
-"class_users_dialog.html#a20609c91440503dc7f84f26a43d01509":[1,2,10,19],
-"class_users_dialog.html#a248e650a6f68a40a4bd7ea10b5686106":[1,2,10,9],
-"class_users_dialog.html#a2b8e6e8605111e43bab64328add16ddb":[1,2,10,12],
-"class_users_dialog.html#a34b725321c8c6e2e1af3945d2a19d368":[1,2,10,48],
-"class_users_dialog.html#a3af163e9ad85e7f272460ba74c6fccc4":[1,2,10,31]
+"class_users_dialog.html#a0b48f9c3f9f9ab0fd01598c00ab29216":[1,2,10,36]
 };

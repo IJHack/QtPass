@@ -162,6 +162,11 @@ id</span> lookup, and <a class="el" href="class_pass.html#ad51174f24ecdbc14a55e4
 Functions</h2></td></tr>
 <tr class="memitem:a388f8d7993f9747d0a97070d93faf6bc" id="r_a388f8d7993f9747d0a97070d93faf6bc"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a388f8d7993f9747d0a97070d93faf6bc">gpgErrorMessage</a> (const QString &amp;err) -&gt; QString</td></tr>
 <tr class="memdesc:a388f8d7993f9747d0a97070d93faf6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps GPG stderr (which may include &ndash;status-fd 2 tokens) to a translated user-friendly encryption error string.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a81e14d44e41c8681c0df34c264a94810" id="r_a81e14d44e41c8681c0df34c264a94810"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a81e14d44e41c8681c0df34c264a94810">kMaxStoreIdVerifications</a> = 8</td></tr>
+<tr class="memdesc:a81e14d44e41c8681c0df34c264a94810"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many lists storeIdKnownForAnotherStore() lets gpg verify: it runs while a store opens, and lists that carry a known ID but do not verify can be planted in any number.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implements what both backends share: the environment the store's processes run in, the refusals for links and paths outside the store, <span class="tt">.gpg-
@@ -207,6 +212,33 @@ id</span> lookup, and <a class="el" href="class_pass.html#ad51174f24ecdbc14a55e4
 <div id="dynsection-2-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="pass_8cpp_a388f8d7993f9747d0a97070d93faf6bc_icgraph.svg" width="100%" height="565"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a81e14d44e41c8681c0df34c264a94810" name="a81e14d44e41c8681c0df34c264a94810"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81e14d44e41c8681c0df34c264a94810">&#9670;&#160;</a></span>kMaxStoreIdVerifications</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int kMaxStoreIdVerifications = 8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How many lists storeIdKnownForAnotherStore() lets gpg verify: it runs while a store opens, and lists that carry a known ID but do not verify can be planted in any number. </p>
+
+<p class="definition">Definition at line <a class="el" href="pass_8cpp_source.html#l02118">2118</a> of file <a class="el" href="pass_8cpp_source.html">pass.cpp</a>.</p>
 
 </div>
 </div>

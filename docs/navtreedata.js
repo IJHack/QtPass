@@ -67,14 +67,14 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "class_file_content.html#ac38b9c211d6f62eb7420eecc66f935e8",
-"class_key_wizard_page.html#a58d7541dfdc938da50ae6adca6ca2a2f",
-"class_pass.html#a281b40eaf38860243a3ffaf73c2fd815",
-"class_programs_wizard_page.html#a87fc8fe0031c73430b864d5054d16c8b",
-"class_settings_constants.html#a365665295aa0e7862e11cfcd39472f10",
-"class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31",
-"gpgkeystate_8cpp.html#a861b1e6e88e396ccb5cb8c9813bb271b",
-"struct_app_settings.html#a536aba611f1643063f9c38c8af91d29c",
-"util_8cpp.html#aad0da0cf823d706ca735e7b968c93eeb"
+"class_key_wizard_page.html#a11a1086c1ece6a1fdeff02bbd06deac2",
+"class_pass.html#a23dee9a9d774157706807d21d91cd30e",
+"class_programs_wizard_page.html#a22621278890b1cc096e9d8639453e643",
+"class_settings_constants.html#a17c51e3237290e5eb24cf70583aad87a",
+"class_users_dialog.html#a0b5cc847c9d780a1a317329a49a52906",
+"gpgkeystate_8cpp.html#a357bd82fd34f78f3d2b3c6fb5c908507",
+"struct_app_settings.html#a386eab4e60ad6e21c2d860c04d6d687c",
+"trayicon_8h_source.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

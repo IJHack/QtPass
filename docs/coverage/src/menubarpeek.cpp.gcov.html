@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 21:05:41</td>
+            <td class="headerValue">2026-12-06 23:59:45</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">81.8&nbsp;%</td>
@@ -96,26 +96,26 @@
 <span id="L14"><span class="lineNum">      14</span>                 :             : #include &lt;QMenuBar&gt;</span>
 <span id="L15"><span class="lineNum">      15</span>                 :             : #include &lt;QTimer&gt;</span>
 <span id="L16"><span class="lineNum">      16</span>                 :             : </span>
-<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">         208 : MenuBarPeek::MenuBarPeek(QMainWindow *window, QAction *toggle)</span></span>
-<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">         208 :     : QObject(window), m_window(window), m_toggle(toggle) {</span></span>
+<span id="L17"><span class="lineNum">      17</span>                 :<span class="tlaGNC">         211 : MenuBarPeek::MenuBarPeek(QMainWindow *window, QAction *toggle)</span></span>
+<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">         211 :     : QObject(window), m_window(window), m_toggle(toggle) {</span></span>
 <span id="L19"><span class="lineNum">      19</span>                 :             :   // Key events go to the focus widget, and an open menu is a window of its</span>
 <span id="L20"><span class="lineNum">      20</span>                 :             :   // own, so the filter has to sit on the application.</span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         208 :   qApp-&gt;installEventFilter(this);</span></span>
-<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         213 :   connect(m_toggle, &amp;QAction::toggled, this, [this] { m_peeking = false; });</span></span>
-<span id="L23"><span class="lineNum">      23</span>   [<span class="tlaGBC" title="Branch 0 was taken 208 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 208 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 208 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 832 times"> + </span> :<span class="tlaGNC">        1456 :   for (QAction *entry : m_window-&gt;menuBar()-&gt;actions()) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 208 times"> + </span>]
-<span id="L24"><span class="lineNum">      24</span>      [<span class="tlaGBC" title="Branch 0 was taken 832 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 832 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         832 :     if (QMenu *menu = entry-&gt;menu()) {</span></span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         832 :       connect(menu, &amp;QMenu::aboutToHide, this,</span></span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">        1664 :               &amp;MenuBarPeek::hideWhenNoMenuIsOpen);</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         211 :   qApp-&gt;installEventFilter(this);</span></span>
+<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         216 :   connect(m_toggle, &amp;QAction::toggled, this, [this] { m_peeking = false; });</span></span>
+<span id="L23"><span class="lineNum">      23</span>   [<span class="tlaGBC" title="Branch 0 was taken 211 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 211 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 211 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 844 times"> + </span> :<span class="tlaGNC">        1477 :   for (QAction *entry : m_window-&gt;menuBar()-&gt;actions()) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 211 times"> + </span>]
+<span id="L24"><span class="lineNum">      24</span>      [<span class="tlaGBC" title="Branch 0 was taken 844 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 844 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         844 :     if (QMenu *menu = entry-&gt;menu()) {</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         844 :       connect(menu, &amp;QMenu::aboutToHide, this,</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">        1688 :               &amp;MenuBarPeek::hideWhenNoMenuIsOpen);</span></span>
 <span id="L27"><span class="lineNum">      27</span>                 :             :     }</span>
 <span id="L28"><span class="lineNum">      28</span>                 :             :   }</span>
-<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">         208 : }</span></span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">         211 : }</span></span>
 <span id="L30"><span class="lineNum">      30</span>                 :             : </span>
 <span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaUNC">           0 : auto MenuBarPeek::isPeeking() const -&gt; bool { return m_peeking; }</span></span>
 <span id="L32"><span class="lineNum">      32</span>                 :             : </span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">      191555 : auto MenuBarPeek::eventFilter(QObject *watched, QEvent *event) -&gt; bool {</span></span>
-<span id="L34"><span class="lineNum">      34</span>   [<span class="tlaGBC" title="Branch 0 was taken 44 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 38 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 2104 times"> + </span> :<span class="tlaGNC">      191555 :   switch (event-&gt;type()) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch 4 was taken 189368 times"> + </span>]
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">      194653 : auto MenuBarPeek::eventFilter(QObject *watched, QEvent *event) -&gt; bool {</span></span>
+<span id="L34"><span class="lineNum">      34</span>   [<span class="tlaGBC" title="Branch 0 was taken 44 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 38 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 2172 times"> + </span> :<span class="tlaGNC">      194653 :   switch (event-&gt;type()) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch 4 was taken 192398 times"> + </span>]
 <span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">          44 :   case QEvent::KeyPress:</span></span>
 <span id="L36"><span class="lineNum">      36</span>                 :<span class="tlaGNC">          44 :     onKeyPress(watched, static_cast&lt;QKeyEvent *&gt;(event));</span></span>
 <span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">          44 :     break;</span></span>
@@ -128,17 +128,17 @@
 <span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaUNC">           0 :       hideWhenNoMenuIsOpen();</span></span>
 <span id="L44"><span class="lineNum">      44</span>                 :             :     }</span>
 <span id="L45"><span class="lineNum">      45</span>                 :             :     break;</span>
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">        2104 :   case QEvent::WindowDeactivate:</span></span>
-<span id="L47"><span class="lineNum">      47</span>         [<span class="tlaGBC" title="Branch 0 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2056 times"> + </span>]:<span class="tlaGNC">        2104 :     if (watched == m_window) {</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">        2172 :   case QEvent::WindowDeactivate:</span></span>
+<span id="L47"><span class="lineNum">      47</span>         [<span class="tlaGBC" title="Branch 0 was taken 51 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2121 times"> + </span>]:<span class="tlaGNC">        2172 :     if (watched == m_window) {</span></span>
 <span id="L48"><span class="lineNum">      48</span>                 :             :       // Alt+Tab: the release goes to another application.</span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          48 :       m_altDown = false;</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">          48 :       hideWhenNoMenuIsOpen();</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          51 :       m_altDown = false;</span></span>
+<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">          51 :       hideWhenNoMenuIsOpen();</span></span>
 <span id="L51"><span class="lineNum">      51</span>                 :             :     }</span>
 <span id="L52"><span class="lineNum">      52</span>                 :             :     break;</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             :   default:</span>
 <span id="L54"><span class="lineNum">      54</span>                 :             :     break;</span>
 <span id="L55"><span class="lineNum">      55</span>                 :             :   }</span>
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">      191555 :   return false;</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">      194653 :   return false;</span></span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : }</span>
 <span id="L58"><span class="lineNum">      58</span>                 :             : </span>
 <span id="L59"><span class="lineNum">      59</span>                 :             : // A key event reaches the filter once for every widget it propagates to, and</span>
@@ -206,15 +206,15 @@
 <span id="L118"><span class="lineNum">     118</span>                 :             : </span>
 <span id="L119"><span class="lineNum">     119</span>                 :             : // Deferred: a menu's aboutToHide also fires when the pointer moves on to the</span>
 <span id="L120"><span class="lineNum">     120</span>                 :             : // next menu, and Escape is seen here before the bar leaves keyboard mode.</span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">          51 : void MenuBarPeek::hideWhenNoMenuIsOpen() {</span></span>
-<span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaGNC">          51 :   QTimer::singleShot(0, this, [this] {</span></span>
-<span id="L123"><span class="lineNum">     123</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          15 :     if (m_peeking &amp;&amp; QApplication::activePopupWidget() == nullptr &amp;&amp;</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">          54 : void MenuBarPeek::hideWhenNoMenuIsOpen() {</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaGNC">          54 :   QTimer::singleShot(0, this, [this] {</span></span>
+<span id="L123"><span class="lineNum">     123</span>   [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">          16 :     if (m_peeking &amp;&amp; QApplication::activePopupWidget() == nullptr &amp;&amp;</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
 <span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">           3 :         m_window-&gt;menuBar()-&gt;activeAction() == nullptr) {</span></span>
 <span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">           3 :       hide();</span></span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :     }</span>
-<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">          12 :   });</span></span>
-<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          51 : }</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">          13 :   });</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          54 : }</span></span>
         </pre>
               </td>
             </tr>

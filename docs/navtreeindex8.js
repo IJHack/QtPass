@@ -1,5 +1,13 @@
 var NAVTREEINDEX8 =
 {
+"struct_app_settings.html#a386eab4e60ad6e21c2d860c04d6d687c":[1,4,1,18],
+"struct_app_settings.html#a39b0ad93cc76f9941fe22291ea689613":[1,4,1,44],
+"struct_app_settings.html#a402c261265cc7697d5ca38fc8d784ef4":[1,4,1,26],
+"struct_app_settings.html#a456348bb05697510a3ee66d82847b047":[1,4,1,20],
+"struct_app_settings.html#a457fe600e8bd16cdb5b985754deab231":[1,4,1,40],
+"struct_app_settings.html#a4898b5fbd42cc0b4e6959d1851656673":[1,4,1,23],
+"struct_app_settings.html#a4b414237cc2001c4a07a242f2565cb85":[1,4,1,34],
+"struct_app_settings.html#a50480ce075727936c03f0ad797e5f4ae":[1,4,1,13],
 "struct_app_settings.html#a536aba611f1643063f9c38c8af91d29c":[1,4,1,16],
 "struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05":[1,4,1,0],
 "struct_app_settings.html#a58078cf5ba353cf2fa920e79f5f6bd4f":[1,4,1,6],
@@ -241,13 +249,5 @@ var NAVTREEINDEX8 =
 "totp_8h_source.html":[4,0,1,104],
 "trayicon_8cpp.html":[4,0,1,105],
 "trayicon_8cpp_source.html":[4,0,1,105],
-"trayicon_8h.html":[4,0,1,106],
-"trayicon_8h_source.html":[4,0,1,106],
-"userinfo_8h.html":[4,0,1,107],
-"userinfo_8h_source.html":[4,0,1,107],
-"usersdialog_8cpp.html":[4,0,1,108],
-"usersdialog_8cpp_source.html":[4,0,1,108],
-"usersdialog_8h.html":[4,0,1,109],
-"usersdialog_8h_source.html":[4,0,1,109],
-"util_8cpp.html":[4,0,1,110]
+"trayicon_8h.html":[4,0,1,106]
 };

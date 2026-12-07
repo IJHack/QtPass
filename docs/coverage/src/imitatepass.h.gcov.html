@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-06 21:05:41</td>
+            <td class="headerValue">2026-12-06 23:59:45</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -112,7 +112,7 @@
 <span id="L39"><span class="lineNum">      39</span>              :  * This is used as a fallback when RealPass cannot be initialized.</span>
 <span id="L40"><span class="lineNum">      40</span>              :  */</span>
 <span id="L41"><span class="lineNum">      41</span>              : class ImitatePass : public Pass {</span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         954 :   Q_OBJECT</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">         959 :   Q_OBJECT</span></span>
 <span id="L43"><span class="lineNum">      43</span>              : </span>
 <span id="L44"><span class="lineNum">      44</span>              :   friend class tst_util;</span>
 <span id="L45"><span class="lineNum">      45</span>              :   friend class tst_imitatepass;</span>
@@ -1143,7 +1143,7 @@
 <span id="L1070"><span class="lineNum">    1070</span>              :    * @brief The `.gpg-id` Init() wrote for the run it starts: the recipients</span>
 <span id="L1071"><span class="lineNum">    1071</span>              :    * the user ticked, as written.</span>
 <span id="L1072"><span class="lineNum">    1072</span>              :    */</span>
-<span id="L1073"><span class="lineNum">    1073</span> <span class="tlaGNC">          41 :   struct WrittenGpgId {</span></span>
+<span id="L1073"><span class="lineNum">    1073</span> <span class="tlaGNC">          43 :   struct WrittenGpgId {</span></span>
 <span id="L1074"><span class="lineNum">    1074</span>              :     QString file;     ///&lt; The list's path.</span>
 <span id="L1075"><span class="lineNum">    1075</span>              :     QByteArray bytes; ///&lt; What Init() wrote there.</span>
 <span id="L1076"><span class="lineNum">    1076</span>              :   };</span>
@@ -1160,7 +1160,7 @@
 <span id="L1087"><span class="lineNum">    1087</span>              :    * left alone). An entry is not compared with it: the worker asks before</span>
 <span id="L1088"><span class="lineNum">    1088</span>              :    * an entry gains anyone on the new list other than those added.</span>
 <span id="L1089"><span class="lineNum">    1089</span>              :    */</span>
-<span id="L1090"><span class="lineNum">    1090</span> <span class="tlaGNC">          26 :   struct PreviousList {</span></span>
+<span id="L1090"><span class="lineNum">    1090</span> <span class="tlaGNC">          27 :   struct PreviousList {</span></span>
 <span id="L1091"><span class="lineNum">    1091</span>              :     QString gpgIdFile;      ///&lt; The list Init() wrote, which now applies.</span>
 <span id="L1092"><span class="lineNum">    1092</span>              :     QStringList recipients; ///&lt; The lines that applied there before.</span>
 <span id="L1093"><span class="lineNum">    1093</span>              :   };</span>

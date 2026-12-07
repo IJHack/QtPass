@@ -1,5 +1,13 @@
 var NAVTREEINDEX9 =
 {
+"trayicon_8h_source.html":[4,0,1,106],
+"userinfo_8h.html":[4,0,1,107],
+"userinfo_8h_source.html":[4,0,1,107],
+"usersdialog_8cpp.html":[4,0,1,108],
+"usersdialog_8cpp_source.html":[4,0,1,108],
+"usersdialog_8h.html":[4,0,1,109],
+"usersdialog_8h_source.html":[4,0,1,109],
+"util_8cpp.html":[4,0,1,110],
 "util_8cpp.html#aad0da0cf823d706ca735e7b968c93eeb":[4,0,1,110,0],
 "util_8cpp_source.html":[4,0,1,110],
 "util_8h.html":[4,0,1,111],

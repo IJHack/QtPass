@@ -16,6 +16,7 @@ var class_pass =
       [ "PlacedByCaller", "class_pass.html#a4a2fc7833af61945b684295de61894cda5a2d11ad49ed473c2ca9f35f2af8539c", null ]
     ] ],
     [ "Pass", "class_pass.html#a5d0cea4019f5c123fb4a4417de8d95b9", null ],
+    [ "adoptStoreId", "class_pass.html#a15ea3c303b1644de59816edb0eafcc59", null ],
     [ "autoPushHeld", "class_pass.html#ac41904b0c2ba9f6bca6ef08b4bdb63e1", null ],
     [ "beforeExecute", "class_pass.html#a0a580982bcc672c58aad1289d05c4951", null ],
     [ "boundedRandom", "class_pass.html#a4f63e4e86c7ffec6df333e466fb38c3b", null ],
@@ -120,6 +121,7 @@ var class_pass =
     [ "stopRunning", "class_pass.html#a9e507200335e5edac6fd31ab4af47592", null ],
     [ "storeEnvironment", "class_pass.html#a0037d3169c1c0fc270270cde4b8d25d2", null ],
     [ "storeGit", "class_pass.html#a5cb7bb449be8c12124b3c3be6d94e3a7", null ],
+    [ "storeIdKnownForAnotherStore", "class_pass.html#a23dee9a9d774157706807d21d91cd30e", null ],
     [ "unfinishedGitOperationReason", "class_pass.html#a433f0bf99f1a4fdd8e56944ff234eb2b", null ],
     [ "updateEnv", "class_pass.html#ac679a086b289cdb9245906948ba0458a", null ],
     [ "verifySignedList", "class_pass.html#aa048c50cd2e6fa95033b4c69910e04bb", null ],

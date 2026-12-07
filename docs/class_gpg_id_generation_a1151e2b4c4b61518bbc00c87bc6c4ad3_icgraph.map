@@ -1,0 +1,5 @@
+<map id="GpgIdGeneration::adoptStoreId" name="GpgIdGeneration::adoptStoreId">
+<area shape="rect" id="Node000001" title="Take id as the id of storeRoot although this device knows another store by it: the user said this sto..." alt="" coords="195,5,417,33"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a15ea3c303b1644de59816edb0eafcc59" title="Take id as this store&#39;s ID: the user said this store is the one this device knows by it,..." alt="" coords="5,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,19,147,22,147,17,182,19"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="GpgIdGeneration::adoptStoreId" name="GpgIdGeneration::adoptStoreId">
+<area shape="rect" id="Node000001" title="Take id as the id of storeRoot although this device knows another store by it: the user said this sto..." alt="" coords="5,5,228,33"/>
+<area shape="rect" id="Node000002" href="$class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg&#45;id: a hash of its canonical path, so path spelling (case,..." alt="" coords="276,5,438,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,17,263,19,257,19,228,22"/>
+</map>
