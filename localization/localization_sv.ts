@@ -745,27 +745,27 @@ Du kommer inte att kunna ändra användarlista!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull misslyckades</translation>
+        <translation>Git pull misslyckades</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Kunde inte kontrollera om lagret har osammanfogade filer efter pull. Kontrollera det med git innan du krypterar om.</translation>
+        <translation>Kunde inte kontrollera om lagret har osammanfogade filer efter pull. Kontrollera det med git innan du krypterar om.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Efter pull finns det osammanfogade filer i lösenordsutrymmet. Lös konflikten innan du omkrypterar.</translation>
+        <translation>Efter pull finns det osammanfogade filer i lösenordsutrymmet. Lös konflikten innan du omkrypterar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">pull avbröts innan lagringsplatsen var synkroniserad med fjärrarkivet, vilket kan ha lämnat kvar filer från de hämtade incheckningarna. Kontrollera lagringsplatsen med git innan du krypterar det på nytt.</translation>
+        <translation>pull avbröts innan lagringsplatsen var synkroniserad med fjärrarkivet, vilket kan ha lämnat kvar filer från de hämtade incheckningarna. Kontrollera lagringsplatsen med git innan du krypterar det på nytt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull misslyckades, omkrypterar lösenordsutrymmet som det är</translation>
+        <translation>Git pull misslyckades, omkrypterar lösenordsutrymmet som det är</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1729,13 +1729,13 @@ Stoppa det ändå?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Dold mapp</translation>
+        <translation>Dold mapp</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">En mapp som börjar med en punkt ska döljas från listan: %1</translation>
+        <translation>En mapp som börjar med en punkt ska döljas från listan: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2009"/>
@@ -1893,17 +1893,17 @@ En post som kopierats in från en annan mapp kan hamna här på det här sättet
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Lösenordsgenerering misslyckades</translation>
+        <translation>Lösenordsgenerering misslyckades</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) gav inget lösenord. Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) gav inget lösenord. Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Kunde inte köra pwgen (&quot;%1&quot;). Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
+        <translation>Kunde inte köra pwgen (&quot;%1&quot;). Kontrollera pwgen-programmet i inställningarna, eller stäng av &quot;Använd pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1972,12 +1972,12 @@ En post som kopierats in från en annan mapp kan hamna här på det här sättet
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Uppdatering pågår</translation>
+        <translation>Uppdatering pågår</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Lösenordsarkivet uppdateras (en Git-pull pågår). Vänta tills det är klart och försök sedan igen.</translation>
+        <translation>Lösenordsarkivet uppdateras (en Git-pull pågår). Vänta tills det är klart och försök sedan igen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2144,7 +2144,7 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Denna post innehåller en rad med %n tecken, för lång för att redigeras här.</numerusform>
             <numerusform>Denna post innehåller en rad med %n tecken, för lång för att redigeras här.</numerusform>
         </translation>
@@ -2153,7 +2153,7 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Ett namn eller en mapp som börjar med en punkt ska vara dold i listan.</translation>
+        <translation>Ett namn eller en mapp som börjar med en punkt ska vara dold i listan.</translation>
     </message>
 </context>
 <context>
@@ -2319,18 +2319,18 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Kan inte kontrollera mottagarlistorna</translation>
+        <translation>Kan inte kontrollera mottagarlistorna</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 innehåller en fil eller mapp med ett namn som inte är giltig UTF-8. QtPass kan inte se vad som finns bakom det namnet, medan pass skulle omkryptera det, så inget ändrades. Byt namn på det och försök sedan igen.</translation>
+        <translation>%1 innehåller en fil eller mapp med ett namn som inte är giltig UTF-8. QtPass kan inte se vad som finns bakom det namnet, medan pass skulle omkryptera det, så inget ändrades. Byt namn på det och försök sedan igen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">den är en länk till en fil som inte finns</translation>
+        <translation>den är en länk till en fil som inte finns</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2402,28 +2402,28 @@ Om du inte ändrade vem som får läsa den här mappen kan mottagarlistan ha än
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Borttagen, inte incheckad</translation>
+        <translation>Borttagen, inte incheckad</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Detta är borta från lagringsområdet,men Git registrerade inte borttagningen, så det pushas inte, och en pull-kopia eller ett team har det fortfarande kvar.
+        <translation>Detta är borta från lagringsområdet,men Git registrerade inte borttagningen, så det pushas inte, och en pull-kopia eller ett team har det fortfarande kvar.
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Sparad, inte incheckat</translation>
+        <translation>Sparad, inte incheckat</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Ändringen finns i lagringsområdet, men Git har inte registrerat den; den har därför inte skickats vidare (push), och en hämtning (pull) kan komma att skriva över den (”!!” markerar en fil som Git ignorerar):
+        <translation>Ändringen finns i lagringsområdet, men Git har inte registrerat den; den har därför inte skickats vidare (push), och en hämtning (pull) kan komma att skriva över den (”!!” markerar en fil som Git ignorerar):
 
 %1</translation>
     </message>
