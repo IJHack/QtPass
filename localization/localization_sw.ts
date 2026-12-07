@@ -687,27 +687,27 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull imeshindwa</translation>
+        <translation>Git pull imeshindwa</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Haikuweza kuangalia kama hifadhi ina faili ambazo hazijaunganishwa baada ya pull. Iangalie kwa git kabla ya kusimba upya.</translation>
+        <translation>Haikuweza kuangalia kama hifadhi ina faili ambazo hazijaunganishwa baada ya pull. Iangalie kwa git kabla ya kusimba upya.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull imeacha hifadhi ikiwa na faili zisizounganishwa. Tatua mgongano kabla ya kusimba fiche tena.</translation>
+        <translation>Pull imeacha hifadhi ikiwa na faili zisizounganishwa. Tatua mgongano kabla ya kusimba fiche tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Pull ilisimama kabla hifadhi haijasasishwa sawa na remote yake, na huenda imeacha ndani yake faili za commit zilizovutwa. Kagua hifadhi kwa git kabla ya kusimba fiche tena.</translation>
+        <translation>Pull ilisimama kabla hifadhi haijasasishwa sawa na remote yake, na huenda imeacha ndani yake faili za commit zilizovutwa. Kagua hifadhi kwa git kabla ya kusimba fiche tena.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull imeshindwa, inasimba fiche tena hifadhi jinsi ilivyo</translation>
+        <translation>Git pull imeshindwa, inasimba fiche tena hifadhi jinsi ilivyo</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1546,13 +1546,13 @@ Isimamishe hata hivyo?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Folda iliyofichwa</translation>
+        <translation>Folda iliyofichwa</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Folda inayoanza na nukta ingefichwa kwenye orodha: %1</translation>
+        <translation>Folda inayoanza na nukta ingefichwa kwenye orodha: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1714,17 +1714,17 @@ Ingizo lililonakiliwa kutoka folda nyingine linaweza kuishia hapa kwa njia hii. 
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Kuunda nenosiri kumeshindwa</translation>
+        <translation>Kuunda nenosiri kumeshindwa</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) haikutoa nenosiri. Angalia programu ya pwgen kwenye mipangilio, au zima &quot;Tumia pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) haikutoa nenosiri. Angalia programu ya pwgen kwenye mipangilio, au zima &quot;Tumia pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Imeshindwa kuendesha pwgen (&quot;%1&quot;). Angalia programu ya pwgen kwenye mipangilio, au zima &quot;Tumia pwgen&quot;.</translation>
+        <translation>Imeshindwa kuendesha pwgen (&quot;%1&quot;). Angalia programu ya pwgen kwenye mipangilio, au zima &quot;Tumia pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1793,12 +1793,12 @@ Ingizo lililonakiliwa kutoka folda nyingine linaweza kuishia hapa kwa njia hii. 
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Usasishaji unaendelea</translation>
+        <translation>Usasishaji unaendelea</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Hifadhi ya nenosiri inasasishwa (Git pull inaendelea). Subiri hadi ikamilike, kisha ujaribu tena.</translation>
+        <translation>Hifadhi ya nenosiri inasasishwa (Git pull inaendelea). Subiri hadi ikamilike, kisha ujaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1965,7 +1965,7 @@ Kama hukubadilisha nani anaweza kusoma folda hii, huenda orodha yake ya wapokeaj
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Ingizo hili lina mstari wa herufi %n, mrefu mno kuhariri hapa.</numerusform>
             <numerusform>Ingizo hili lina mstari wa herufi %n, mrefu mno kuhariri hapa.</numerusform>
         </translation>
@@ -1974,7 +1974,7 @@ Kama hukubadilisha nani anaweza kusoma folda hii, huenda orodha yake ya wapokeaj
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Jina au folda inayoanza na nukta ingefichwa kwenye orodha.</translation>
+        <translation>Jina au folda inayoanza na nukta ingefichwa kwenye orodha.</translation>
     </message>
 </context>
 <context>
@@ -2140,18 +2140,18 @@ Kama hukubadilisha nani anaweza kusoma folda hii, huenda orodha yake ya wapokeaj
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Haiwezi kuangalia orodha za wapokeaji</translation>
+        <translation>Haiwezi kuangalia orodha za wapokeaji</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 ina faili au folda ambayo jina lake si UTF-8 sahihi. QtPass haiwezi kuona kilicho nyuma ya jina hilo, ilhali pass ingeisimba fiche tena, kwa hivyo hakuna kilichobadilishwa. Ibadilishe jina, kisha ujaribu tena.</translation>
+        <translation>%1 ina faili au folda ambayo jina lake si UTF-8 sahihi. QtPass haiwezi kuona kilicho nyuma ya jina hilo, ilhali pass ingeisimba fiche tena, kwa hivyo hakuna kilichobadilishwa. Ibadilishe jina, kisha ujaribu tena.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">ni kiungo cha faili ambayo haipo</translation>
+        <translation>ni kiungo cha faili ambayo haipo</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2223,28 +2223,28 @@ Kama hukubadilisha nani anaweza kusoma folda hii, huenda orodha yake ya wapokeaj
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Imefutwa, haijafanyiwa commit</translation>
+        <translation>Imefutwa, haijafanyiwa commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Kipengee hiki hakipo tena kwenye hifadhi, lakini Git haikurekodi kuondolewa kwake, kwa hivyo hakujasukumwa, na pull au nakala ya mwenzako bado inakihifadhi:
+        <translation>Kipengee hiki hakipo tena kwenye hifadhi, lakini Git haikurekodi kuondolewa kwake, kwa hivyo hakujasukumwa, na pull au nakala ya mwenzako bado inakihifadhi:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Imehifadhiwa, haijafanyiwa commit</translation>
+        <translation>Imehifadhiwa, haijafanyiwa commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Badiliko liko kwenye hifadhi, lakini Git haikulirekodi, kwa hivyo halijasukumwa, na pull inaweza kulifuta kwa kuandika juu yake (&quot;!!&quot; inaonyesha faili ambayo Git inaipuuza):
+        <translation>Badiliko liko kwenye hifadhi, lakini Git haikulirekodi, kwa hivyo halijasukumwa, na pull inaweza kulifuta kwa kuandika juu yake (&quot;!!&quot; inaonyesha faili ambayo Git inaipuuza):
 
 %1</translation>
     </message>
