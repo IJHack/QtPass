@@ -343,7 +343,7 @@
     <message>
         <location filename="../src/configdialog.ui" line="1528"/>
         <source>Signing key</source>
-        <translation>Ondertekening</translation>
+        <translation>Ondertekeningssleutel</translation>
     </message>
     <message>
         <source>Signing Key</source>
@@ -722,7 +722,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="548"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
-        <translation>%1 gebruikt dezelfde sleutel voor een andere opslag. Een lijst met ontvangers die is ondertekend voor één van deze opslagen, wordt geaccepteerd in de andere: gebruik een aparte ondertekensleutel voor elke opslag waarvan de ontvangers verschillen.</translation>
+        <translation>%1 gebruikt dezelfde sleutel voor een andere opslag. Een lijst met ontvangers die is ondertekend voor één van deze opslagen, wordt geaccepteerd in de andere: gebruik een aparte ondertekeningssleutel voor elke opslag waarvan de ontvangers verschillen.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="576"/>
