@@ -1227,32 +1227,32 @@ e-mail</translation>
         <translation type="obsolete">A tárolósor hibás formátumú: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="513"/>
+        <location filename="../src/gpgidgeneration.cpp" line="539"/>
         <source>The list carries more than one generation line.</source>
         <translation type="unfinished">A lista egynél több generációsort tartalmaz.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="521"/>
+        <location filename="../src/gpgidgeneration.cpp" line="547"/>
         <source>The generation line is malformed: %1</source>
         <translation type="unfinished">A generációsor hibás formátumú: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="527"/>
+        <location filename="../src/gpgidgeneration.cpp" line="553"/>
         <source>The list carries more than one folder line.</source>
         <translation type="unfinished">A lista egynél több mappasort tartalmaz.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="546"/>
+        <location filename="../src/gpgidgeneration.cpp" line="572"/>
         <source>The folder line is malformed: %1</source>
         <translation type="unfinished">A mappasor hibás formátumú: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="550"/>
+        <location filename="../src/gpgidgeneration.cpp" line="576"/>
         <source>The header line is malformed: %1</source>
         <translation type="unfinished">A fejlécsor hibás formátumú: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="583"/>
+        <location filename="../src/gpgidgeneration.cpp" line="609"/>
         <source>The list carries a generation line but no folder line.</source>
         <translation type="unfinished">A lista tartalmaz generációsort, de mappasort nem.</translation>
     </message>
@@ -1261,50 +1261,50 @@ e-mail</translation>
         <translation type="obsolete">A lista tartalmaz tárolósort, de generációs sort nem.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="770"/>
+        <location filename="../src/gpgidgeneration.cpp" line="796"/>
         <source>The signed recipient list %1 is not one to trust: %2</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista nem megbízható: %2</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="697"/>
+        <location filename="../src/gpgidgeneration.cpp" line="723"/>
         <source>The signed recipient list %1 was written for the folder &quot;%2&quot; of the store, not for &quot;%3&quot;, and is not used. It may have been copied here by someone else; if the folder was moved or renamed instead, a holder of the signing key opens Users on it and saves the recipients, which binds the list to where it is now.</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista a jelszótároló „%2” mappájához készült, nem a(z) „%3” mappához, ezért nem lesz felhasználva. Lehet, hogy valaki más másolta ide; ha viszont a mappát áthelyezték vagy átnevezték, az aláírókulcs birtokosa megnyitja rajta a Felhasználók ablakot, és menti a címzetteket, ami a listát a jelenlegi helyéhez köti.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="496"/>
+        <location filename="../src/gpgidgeneration.cpp" line="522"/>
         <source>The list carries more than one store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
         <translation type="unfinished">A lista egynél több tárolóazonosító-sort tartalmaz.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="507"/>
+        <location filename="../src/gpgidgeneration.cpp" line="533"/>
         <source>The store ID line is malformed: %1</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
         <translation type="unfinished">A tárolóazonosító-sor hibás formátumú: %1</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="591"/>
+        <location filename="../src/gpgidgeneration.cpp" line="617"/>
         <source>The list carries a store ID line but no generation line.</source>
         <extracomment>The store ID line names the password store by its ID; see the other store ID line messages.</extracomment>
         <translation type="unfinished">A lista tartalmaz tárolóazonosító-sort, de generációsort nem.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="710"/>
+        <location filename="../src/gpgidgeneration.cpp" line="736"/>
         <source>Generation %1 is the highest there is, so no newer list can be written here: removing %2 forgets what this device accepted before, after which a holder of the signing key gets through by opening Users and %3.</source>
         <translation type="unfinished">A(z) %1. generáció a lehető legmagasabb, ezért itt újabb lista már nem írható ki: a(z) %2 eltávolításával ez az eszköz elfelejti, mit fogadott el korábban; ezután az aláírókulcs birtokosa úgy léphet túl ezen, hogy megnyitja a Felhasználók ablakot, és %3.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="717"/>
+        <location filename="../src/gpgidgeneration.cpp" line="743"/>
         <source>A holder of the signing key gets through by opening Users and %1, which writes generation %2. Removing %3 forgets what this device accepted before.</source>
         <translation type="unfinished">Az aláírókulcs birtokosa úgy léphet túl ezen, hogy megnyitja a Felhasználók ablakot, és %1; a mentés a(z) %2. generációt írja ki. A(z) %3 eltávolításával ez az eszköz elfelejti, mit fogadott el korábban.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="734"/>
+        <location filename="../src/gpgidgeneration.cpp" line="760"/>
         <source>The signed recipient list %1 carries no generation line, while generation %2 was accepted here before. pass writes no generation line (also through QtPass&apos;s pass backend), nor did QtPass before 2.0; without one the list may also have been written for another folder of the store and copied here. %3</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista nem tartalmaz generációsort, miközben itt korábban már elfogadták a(z) %2. generációt. A pass nem ír generációsort (a QtPass pass háttérrendszerén keresztül sem), és a 2.0 előtti QtPass sem írt; generációsor nélkül a lista akár a jelszótároló egy másik mappájához is készülhetett, és onnan másolhatták ide. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="743"/>
+        <location filename="../src/gpgidgeneration.cpp" line="769"/>
         <source>selecting the recipients afresh and saving</source>
         <translation type="unfinished">újra kijelöli a címzetteket, és menti őket</translation>
     </message>
@@ -1313,7 +1313,7 @@ e-mail</translation>
         <translation type="obsolete">A(z) %1 aláírt címzettlista nem tartalmaz tárolósort, miközben ez az eszköz ezt a tárolót a(z) %2 azonosítóján ismeri: lehet, hogy egy másik tárolóhoz készült és ide másolták, vagy egy régebbi QtPass írta. Az aláírókulcs birtokosa úgy jut tovább, hogy megnyitja a &quot;Felhasználók&quot; ablakot, újra kiválasztja a címzetteket, és ment, ami beírja a tárolósort.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="966"/>
+        <location filename="../src/gpgidgeneration.cpp" line="1048"/>
         <source>The generation record of the recipient lists, %1, has moved on to generation %2 while generation %3 was being written.</source>
         <translation type="unfinished">A címzettlisták generációs nyilvántartása (%1) továbblépett a(z) %2. generációra, miközben a(z) %3. generáció kiírása folyamatban volt.</translation>
     </message>
@@ -1326,38 +1326,43 @@ e-mail</translation>
         <translation type="obsolete">A(z) %1 aláírt címzettlista nem tartalmaz generációsort, miközben itt korábban már elfogadták a(z) %2. generációt. A pass nem ír generációsort (a QtPass pass háttérrendszerén keresztül sem), és a 2.0 előtti QtPass sem írt. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="748"/>
+        <location filename="../src/gpgidgeneration.cpp" line="774"/>
         <source>The signed recipient list %1 is generation %2, older than generation %3, the last one QtPass accepted here. It may have been put back by someone else. %4</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista a(z) %2. generáció, amely régebbi a(z) %3. generációnál, az utolsónál, amelyet a QtPass itt elfogadott. Lehet, hogy valaki más állította vissza. %4</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="755"/>
+        <location filename="../src/gpgidgeneration.cpp" line="781"/>
         <source>saving the recipients: the preselected recipients there are this list&apos;s, so remove anyone who should no longer have access first</source>
         <translation type="unfinished">menti a címzetteket: az ott előre kijelölt címzettek ennek a listának a címzettjei, ezért először távolítsa el azokat, akiknek már nem szabad hozzáférniük</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="849"/>
+        <location filename="../src/gpgidgeneration.cpp" line="837"/>
+        <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
+        <translation type="unfinished">A(z) %1 aláírt címzettlista a(z) %2 tárolóazonosítót hordozza, amelyről ez az eszköz egy másik jelszótárolót ismer, ezért nincs használatban. Lehet, hogy abból a tárolóból másolták ide. Ha ez a tároló ugyanaz a tároló, csak ebbe a mappába helyezték át vagy másolták, nyissa meg újra (váltson profilt, vagy indítsa újra a programot), és válaszoljon a róla feltett kérdésre.</translation>
+    </message>
+    <message>
+        <location filename="../src/gpgidgeneration.cpp" line="890"/>
         <source>The signed recipient list %1 is generation %2, the same generation as a different list this device accepted before. Either two devices saved recipients at the same time (Git will have shown the conflict), or an authentic list of that generation was swapped in. %3</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista a(z) %2. generáció, ugyanaz a generáció, mint egy másik listáé, amelyet ez az eszköz korábban elfogadott. Vagy két eszköz egyszerre mentette a címzetteket (a Git ekkor már jelezte az ütközést), vagy egy hiteles, ugyanebből a generációból való listát cseréltek be. %3</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="857"/>
+        <location filename="../src/gpgidgeneration.cpp" line="898"/>
         <source>checking the recipients and saving</source>
         <translation type="unfinished">ellenőrzi a címzetteket, és menti őket</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="872"/>
+        <location filename="../src/gpgidgeneration.cpp" line="913"/>
         <source>The signed recipient list %1 was written for another password store (store ID %2; this device knows this store as %3) and is not used. It may have been copied here from a store signed with the same key. If this store was set up again instead, removing %4 forgets the store IDs this device knows.</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista egy másik jelszótárolóhoz készült (tárolóazonosító: %2; ez az eszköz ezt a tárolót %3 néven ismeri), ezért nincs használatban. Lehet, hogy egy ugyanazzal a kulccsal aláírt tárolóból másolták ide. Ha viszont ezt a tárolót újra beállították, a(z) %4 eltávolítása elfelejteti az eszköz által ismert tárolóazonosítókat.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="890"/>
+        <location filename="../src/gpgidgeneration.cpp" line="931"/>
         <source>The signed recipient list %1 carries no store ID line, while this device knows this store by its ID %2: it may have been written for another store and copied here, or by an older QtPass. A holder of the signing key gets through by opening Users, selecting the recipients afresh and saving, which writes the store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list that names the password store by its ID (%2 here).</extracomment>
         <translation type="unfinished">A(z) %1 aláírt címzettlista nem tartalmaz tárolóazonosító-sort, miközben ez az eszköz ezt a tárolót a(z) %2 azonosítóval ismeri: lehet, hogy egy másik tárolóhoz készült, és ide másolták, vagy egy régebbi QtPass írta. Az aláírókulcs birtokosa úgy léphet túl ezen, hogy megnyitja a Felhasználók ablakot, újra kijelöli a címzetteket, és menti őket; ez kiírja a tárolóazonosító-sort.</translation>
     </message>
     <message>
-        <location filename="../src/gpgidgeneration.cpp" line="934"/>
+        <location filename="../src/gpgidgeneration.cpp" line="1016"/>
         <source>The recipient list %1 has reached generation %2, the highest there is; the list cannot be written.</source>
         <translation type="unfinished">A(z) %1 címzettlista elérte a(z) %2. generációt, a lehető legmagasabbat; a lista nem írható ki.</translation>
     </message>
@@ -1388,74 +1393,74 @@ e-mail</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1885"/>
-        <location filename="../src/imitatepass.cpp" line="2471"/>
+        <location filename="../src/imitatepass.cpp" line="1972"/>
+        <location filename="../src/imitatepass.cpp" line="2563"/>
         <source>Updating password-store</source>
         <translation>Jelszó-tároló frissítése</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="274"/>
-        <location filename="../src/imitatepass.cpp" line="1395"/>
+        <location filename="../src/imitatepass.cpp" line="1482"/>
         <source>Can not edit</source>
         <translation>Nem lehet szerkeszteni</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="635"/>
-        <location filename="../src/imitatepass.cpp" line="920"/>
+        <location filename="../src/imitatepass.cpp" line="691"/>
+        <location filename="../src/imitatepass.cpp" line="976"/>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Signature for %1 is invalid.</source>
         <translation>A(z) %1 aláírása érvénytelen.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="275"/>
-        <location filename="../src/imitatepass.cpp" line="1396"/>
+        <location filename="../src/imitatepass.cpp" line="1483"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>Nem sikerült beolvasni a használandó titkosítási kulcsot, a .gpg-id fájl hiányzik vagy érvénytelen.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="486"/>
+        <location filename="../src/imitatepass.cpp" line="542"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation type="unfinished">Nem sikerült a(z) %1 teljes egészében eltávolítani. Ami eltávolítható volt, az törlődött; ellenőrizze, mi maradt benne.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="495"/>
+        <location filename="../src/imitatepass.cpp" line="551"/>
         <source>Could not remove %1: %2</source>
         <translation type="unfinished">Nem sikerült eltávolítani a(z) %1 elemet: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="519"/>
+        <location filename="../src/imitatepass.cpp" line="575"/>
         <source>%1 is not inside the password store, or a folder name on the way holds a line break or another control character, which a signed list cannot record.</source>
         <translation type="unfinished">A(z) %1 nincs a jelszótárolón belül, vagy az útvonal egyik mappájának neve sortörést vagy más vezérlőkaraktert tartalmaz, amelyet egy aláírt lista nem tud rögzíteni.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="626"/>
+        <location filename="../src/imitatepass.cpp" line="682"/>
         <source>GPG signing failed!</source>
         <translation>GPG aláírás sikertelen!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="628"/>
+        <location filename="../src/imitatepass.cpp" line="684"/>
         <source>Failed to sign %1.</source>
         <translation>%1 aláírása sikertelen.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="877"/>
+        <location filename="../src/imitatepass.cpp" line="933"/>
         <source>No signing key!</source>
         <translation>Nincs aláíró kulcs!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="878"/>
+        <location filename="../src/imitatepass.cpp" line="934"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Egyik titkos aláírókulcs sem érhető el.
 A felhasználói listát nem fogja tudni módosítani!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="518"/>
-        <location filename="../src/imitatepass.cpp" line="545"/>
-        <location filename="../src/imitatepass.cpp" line="559"/>
-        <location filename="../src/imitatepass.cpp" line="565"/>
-        <location filename="../src/imitatepass.cpp" line="593"/>
-        <location filename="../src/imitatepass.cpp" line="734"/>
+        <location filename="../src/imitatepass.cpp" line="574"/>
+        <location filename="../src/imitatepass.cpp" line="601"/>
+        <location filename="../src/imitatepass.cpp" line="615"/>
+        <location filename="../src/imitatepass.cpp" line="621"/>
+        <location filename="../src/imitatepass.cpp" line="649"/>
+        <location filename="../src/imitatepass.cpp" line="790"/>
         <source>Cannot update</source>
         <translation>Nem frissíthető</translation>
     </message>
@@ -1465,62 +1470,62 @@ A felhasználói listát nem fogja tudni módosítani!</translation>
         <translation type="unfinished">A Git pull sikertelen: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="361"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>Cannot add</source>
         <translation type="unfinished">Nem adható hozzá</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="361"/>
+        <location filename="../src/imitatepass.cpp" line="417"/>
         <source>%1 already exists.</source>
         <translation type="unfinished">A(z) %1 már létezik.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="270"/>
-        <location filename="../src/imitatepass.cpp" line="634"/>
-        <location filename="../src/imitatepass.cpp" line="1102"/>
+        <location filename="../src/imitatepass.cpp" line="690"/>
+        <location filename="../src/imitatepass.cpp" line="1160"/>
         <location filename="../src/realpass.cpp" line="223"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Ellenőrizd a .gpg-id fájl aláírását!</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1776"/>
+        <location filename="../src/pass.cpp" line="1814"/>
         <source>Cannot check the recipient list</source>
         <translation type="unfinished">A címzettlista nem ellenőrizhető</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1778"/>
+        <location filename="../src/pass.cpp" line="1816"/>
         <source>%1 Whether %2 was removed cannot be told, so nothing was encrypted.</source>
         <translation type="unfinished">%1 Nem állapítható meg, hogy a(z) %2 el lett-e távolítva, ezért semmi sem lett titkosítva.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1785"/>
+        <location filename="../src/pass.cpp" line="1823"/>
         <source>Recipient list missing</source>
         <translation type="unfinished">Hiányzik a címzettlista</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1786"/>
+        <location filename="../src/pass.cpp" line="1824"/>
         <source>The signed recipient list %1 is missing or is not a regular file. QtPass does not fall back to a parent folder&apos;s list for it: that list was not signed for this folder. If a link is under that name, remove it. Then open Users for that folder and save its recipients, which writes and signs a fresh list.</source>
         <translation type="unfinished">A(z) %1 aláírt címzettlista hiányzik, vagy nem szabályos fájl. A QtPass ilyenkor nem használja helyette egy szülőmappa listáját: az a lista nem ehhez a mappához lett aláírva. Ha ezen a néven egy link található, távolítsa el. Ezután nyissa meg a Felhasználók ablakot az adott mappához, és mentse a címzettjeit, ami új listát ír ki és ír alá.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="373"/>
+        <location filename="../src/imitatepass.cpp" line="429"/>
         <source>Cannot write</source>
         <translation type="unfinished">Nem írható</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="374"/>
+        <location filename="../src/imitatepass.cpp" line="430"/>
         <source>Cannot create a temporary directory: %1</source>
         <translation type="unfinished">Nem hozható létre ideiglenes könyvtár: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="452"/>
-        <location filename="../src/imitatepass.cpp" line="485"/>
-        <location filename="../src/imitatepass.cpp" line="494"/>
+        <location filename="../src/imitatepass.cpp" line="508"/>
+        <location filename="../src/imitatepass.cpp" line="541"/>
+        <location filename="../src/imitatepass.cpp" line="550"/>
         <source>Delete failed</source>
         <translation type="unfinished">A törlés sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="453"/>
+        <location filename="../src/imitatepass.cpp" line="509"/>
         <source>Could not remove the link %1.</source>
         <translation type="unfinished">Nem sikerült eltávolítani a(z) %1 linket.</translation>
     </message>
@@ -1537,100 +1542,100 @@ A felhasználói listát nem fogja tudni módosítani!</translation>
         <translation type="obsolete">Nem sikerült írni a(z) %1 fájlt: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="607"/>
+        <location filename="../src/imitatepass.cpp" line="663"/>
         <source>Recipient list written, but not recorded</source>
         <translation type="unfinished">A címzettlista kiírva, de a nyilvántartásban nem rögzítve</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="608"/>
+        <location filename="../src/imitatepass.cpp" line="664"/>
         <source>%1 Save the recipients once more to get through.</source>
         <translation type="unfinished">%1 Hogy túllépjen ezen, mentse még egyszer a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="613"/>
+        <location filename="../src/imitatepass.cpp" line="669"/>
         <source>Check selected users!</source>
         <translation>Kiválasztott felhasználók ellenőrzése!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="614"/>
+        <location filename="../src/imitatepass.cpp" line="670"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>A kiválasztott kulcsok egyikében sincs titkos kulcs.
 Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="629"/>
+        <location filename="../src/imitatepass.cpp" line="685"/>
         <source>Failed to sign %1: %2</source>
         <translation type="unfinished">A(z) %1 aláírása sikertelen: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="735"/>
+        <location filename="../src/imitatepass.cpp" line="791"/>
         <source>Failed to remove the old signature %1.</source>
         <translation type="unfinished">Nem sikerült eltávolítani a régi %1 aláírást.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="871"/>
-        <location filename="../src/imitatepass.cpp" line="889"/>
+        <location filename="../src/imitatepass.cpp" line="927"/>
+        <location filename="../src/imitatepass.cpp" line="945"/>
         <source>Recipients not changed</source>
         <translation type="unfinished">A címzettek nem változtak</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="872"/>
+        <location filename="../src/imitatepass.cpp" line="928"/>
         <source>A re-encryption is still running. Wait until it has finished, then save the recipients again.</source>
         <translation type="unfinished">Még fut egy újratitkosítás. Várja meg, amíg befejeződik, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="890"/>
+        <location filename="../src/imitatepass.cpp" line="946"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
         <translation type="unfinished">A(z) %1 nem szabályos fájl, ezért a címzettek nem változtak. Tegye el az útból, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="862"/>
+        <location filename="../src/imitatepass.cpp" line="918"/>
         <source>Git exited with code %1.</source>
         <translation type="unfinished">A Git %1 kóddal lépett ki.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="944"/>
+        <location filename="../src/imitatepass.cpp" line="1000"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2).</source>
         <translation type="unfinished">A(z) %1 nem olvasható címzettlistaként (legfeljebb %2 méretű szabályos fájl).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1064"/>
+        <location filename="../src/imitatepass.cpp" line="1122"/>
         <source>Leftover from an earlier re-encryption</source>
         <translation type="unfinished">Egy korábbi újratitkosításból maradt vissza</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="959"/>
+        <location filename="../src/imitatepass.cpp" line="1015"/>
         <source>%1 is not a regular file and was not restored. Look at it and remove it, then re-encrypt again.</source>
         <translation type="unfinished">A(z) %1 nem szabályos fájl, ezért nem lett visszaállítva. Nézze meg és távolítsa el, majd futtassa újra az újratitkosítást.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="987"/>
+        <location filename="../src/imitatepass.cpp" line="1043"/>
         <source>%1 exists next to %2. Both are encrypted copies of the entry; check which one you want and delete the other, then re-encrypt again.</source>
         <translation type="unfinished">A(z) %1 a(z) %2 mellett létezik. Mindkettő a bejegyzés titkosított másolata; ellenőrizze, melyikre van szüksége, törölje a másikat, majd futtassa újra az újratitkosítást.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1006"/>
+        <location filename="../src/imitatepass.cpp" line="1062"/>
         <source>Restored %1 from the backup an interrupted re-encryption left behind.</source>
         <translation type="unfinished">A(z) %1 visszaállítva a megszakadt újratitkosítás által hagyott biztonsági mentésből.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1000"/>
+        <location filename="../src/imitatepass.cpp" line="1056"/>
         <source>%1 is missing and its backup %2 could not be renamed back. Rename it by hand, then re-encrypt again.</source>
         <translation type="unfinished">A(z) %1 hiányzik, és a(z) %2 biztonsági mentését nem sikerült visszanevezni. Nevezze át kézzel, majd futtassa újra az újratitkosítást.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1436"/>
+        <location filename="../src/imitatepass.cpp" line="1523"/>
         <source>%1 could not be re-encrypted: %2</source>
         <translation type="unfinished">A(z) %1 újratitkosítása nem sikerült: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1654"/>
+        <location filename="../src/imitatepass.cpp" line="1741"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
         <translation type="unfinished">A jelszótároló Git-adattárában nem egyesített fájlok vannak. Az újratitkosítás előtt oldja fel az ütközést Gittel.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2389"/>
+        <location filename="../src/imitatepass.cpp" line="2481"/>
         <location filename="../src/realpass.cpp" line="1591"/>
         <source>Re-encryption failed</source>
         <translation>Az újratitkosítás sikertelen</translation>
@@ -1648,234 +1653,234 @@ Nem fogja tudni megfejteni az újonnan hozzáadott jelszavakat!</translation>
         <translation type="obsolete">Az újratitkosítás után nem sikerült eltávolítani a(z) %1 biztonsági mentést; biztonságosan törölhető.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1627"/>
+        <location filename="../src/imitatepass.cpp" line="1714"/>
         <source>Creating backup commit</source>
         <translation>Biztonsági mentés véglegesítése</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1641"/>
-        <location filename="../src/imitatepass.cpp" line="1669"/>
-        <location filename="../src/imitatepass.cpp" line="1681"/>
-        <location filename="../src/imitatepass.cpp" line="1687"/>
-        <location filename="../src/imitatepass.cpp" line="1699"/>
+        <location filename="../src/imitatepass.cpp" line="1728"/>
+        <location filename="../src/imitatepass.cpp" line="1756"/>
+        <location filename="../src/imitatepass.cpp" line="1768"/>
+        <location filename="../src/imitatepass.cpp" line="1774"/>
+        <location filename="../src/imitatepass.cpp" line="1786"/>
         <source>Backup commit failed</source>
         <translation>A biztonsági mentés véglegesítése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1642"/>
-        <location filename="../src/imitatepass.cpp" line="1670"/>
-        <location filename="../src/imitatepass.cpp" line="1682"/>
+        <location filename="../src/imitatepass.cpp" line="1729"/>
+        <location filename="../src/imitatepass.cpp" line="1757"/>
+        <location filename="../src/imitatepass.cpp" line="1769"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Nem sikerült ellenőrizni a git állapotát. Az újratitkosítás megszakítva.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1653"/>
-        <location filename="../src/imitatepass.cpp" line="2051"/>
+        <location filename="../src/imitatepass.cpp" line="1740"/>
+        <location filename="../src/imitatepass.cpp" line="2143"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Nem befejezett Git művelet</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1700"/>
+        <location filename="../src/imitatepass.cpp" line="1787"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Az újratitkosítás megszakadt, mert nem sikerült git biztonsági mentést létrehozni.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1780"/>
-        <location filename="../src/imitatepass.cpp" line="2498"/>
+        <location filename="../src/imitatepass.cpp" line="1867"/>
+        <location filename="../src/imitatepass.cpp" line="2590"/>
         <source>A re-encryption is already running</source>
         <translation type="unfinished">Már fut egy újratitkosítás</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1787"/>
+        <location filename="../src/imitatepass.cpp" line="1874"/>
         <source>Not a folder of the store</source>
         <translation type="unfinished">Nem a tárolóhoz tartozó mappa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1788"/>
+        <location filename="../src/imitatepass.cpp" line="1875"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and was not re-encrypted.</source>
         <translation type="unfinished">A(z) %1 szimbolikus link vagy junction, illetve ilyen mögött található. Amire az mutat, nem része a jelszótárolónak, ezért nem lett újratitkosítva.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1805"/>
+        <location filename="../src/imitatepass.cpp" line="1892"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Új titkosítás a (z) %1 mappából</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1806"/>
+        <location filename="../src/imitatepass.cpp" line="1893"/>
         <source>Re-encrypting %1</source>
         <translation type="unfinished">Újratitkosítás: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1898"/>
-        <location filename="../src/imitatepass.cpp" line="1904"/>
-        <location filename="../src/imitatepass.cpp" line="1922"/>
+        <location filename="../src/imitatepass.cpp" line="1985"/>
+        <location filename="../src/imitatepass.cpp" line="1991"/>
+        <location filename="../src/imitatepass.cpp" line="2009"/>
         <source>Git pull failed</source>
         <translation type="unfinished">A Git pull sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1899"/>
+        <location filename="../src/imitatepass.cpp" line="1986"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation type="unfinished">A pull után nem sikerült ellenőrizni, hogy a tárolóban vannak-e nem egyesített fájlok. Az újratitkosítás előtt ellenőrizze git-tel.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1905"/>
+        <location filename="../src/imitatepass.cpp" line="1992"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation type="unfinished">A pull után egyesítetlen fájlok maradtak a tárolóban. Oldja fel az ütközést az újratitkosítás előtt.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1688"/>
-        <location filename="../src/imitatepass.cpp" line="1923"/>
+        <location filename="../src/imitatepass.cpp" line="1775"/>
+        <location filename="../src/imitatepass.cpp" line="2010"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation type="unfinished">A lehúzás (pull) leállt, mielőtt a tároló naprakész lett volna a távoli adattárához képest, és a lehúzott commitok fájljai közül néhány benne maradhatott. Újratitkosítás előtt ellenőrizze a tárolót a git segítségével.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1929"/>
+        <location filename="../src/imitatepass.cpp" line="2016"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation type="unfinished">A Git pull sikertelen, a tároló a jelenlegi állapotában lesz újratitkosítva</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1957"/>
+        <location filename="../src/imitatepass.cpp" line="2049"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
         <translation type="unfinished">A(z) %1 nem olvasható: bejegyzései nem lettek újratitkosítva</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1961"/>
+        <location filename="../src/imitatepass.cpp" line="2053"/>
         <source>%n entr(y/ies) skipped: a symlink, junction or special file is not part of the store.</source>
         <translation type="unfinished">
             <numerusform>%n bejegyzés kihagyva: a szimbolikus link, junction vagy speciális fájl nem része a tárolónak.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1982"/>
+        <location filename="../src/imitatepass.cpp" line="2074"/>
         <source>GPG ID verification failed</source>
         <translation>GPG-azonosító ellenőrzése sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1983"/>
+        <location filename="../src/imitatepass.cpp" line="2075"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Nem sikerült ellenőrizni a könyvtár .gpg-id fájlját.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2060"/>
+        <location filename="../src/imitatepass.cpp" line="2152"/>
         <source>Not part of the store</source>
         <translation type="unfinished">Nem része a tárolónak</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2061"/>
+        <location filename="../src/imitatepass.cpp" line="2153"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">A(z) %1 a pull után szimbolikus link vagy junction, illetve ilyen mögött található. Amire az mutat, nem része a jelszótárolónak, és érintetlen marad.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2079"/>
+        <location filename="../src/imitatepass.cpp" line="2171"/>
         <source>Recipients changed by the pull</source>
         <translation type="unfinished">A pull megváltoztatta a címzetteket</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2080"/>
+        <location filename="../src/imitatepass.cpp" line="2172"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
         <translation type="unfinished">A pull megváltoztatta a(z) %1 címzettjeit, miután mentette őket, ezért semmi sem lett újratitkosítva: a benne lévő bejegyzések még mindig a korábbi címzettekhez lehetnek titkosítva, és akiket az imént eltávolított, talán még mindig olvashatják őket. Nyissa meg újra a Felhasználók ablakot ehhez a mappához, ellenőrizze a címzetteket, és mentsen.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1070"/>
-        <location filename="../src/imitatepass.cpp" line="2387"/>
+        <location filename="../src/imitatepass.cpp" line="1128"/>
+        <location filename="../src/imitatepass.cpp" line="2479"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... és további %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2390"/>
+        <location filename="../src/imitatepass.cpp" line="2482"/>
         <source>%n file(s) could not be re-encrypted:</source>
         <translation type="unfinished">
             <numerusform>%n fájlt nem sikerült újratitkosítani:</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2438"/>
+        <location filename="../src/imitatepass.cpp" line="2530"/>
         <source>Re-encryption cancelled: %1 of %2 files checked, %3 re-encrypted, %4 failed</source>
         <translation type="unfinished">Újratitkosítás megszakítva: %2 fájlból %1 ellenőrizve, %3 újratitkosítva, %4 sikertelen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="191"/>
-        <location filename="../src/imitatepass.cpp" line="2467"/>
+        <location filename="../src/imitatepass.cpp" line="2559"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
         <translation type="unfinished">Nincs push: egy korábbi újratitkosítás ebben a tárolóban nem fejeződött be</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="339"/>
+        <location filename="../src/imitatepass.cpp" line="348"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
         <translation type="unfinished">bárki a listán: a bejegyzés címzettjei nem állapíthatók meg</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1073"/>
+        <location filename="../src/imitatepass.cpp" line="1131"/>
         <source>Leftovers from an earlier re-encryption</source>
         <translation type="unfinished">Egy korábbi újratitkosítás maradványai</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1074"/>
+        <location filename="../src/imitatepass.cpp" line="1132"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
             <numerusform>Egy korábbi újratitkosítás %n maradványát át kell nézni, mielőtt a futtatás elindulhat:</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1306"/>
+        <location filename="../src/imitatepass.cpp" line="1364"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
         <translation type="unfinished">A(z) %1 már nem szabályos fájl, vagy túl nagy, ezért nem lett újratitkosítva.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2286"/>
+        <location filename="../src/imitatepass.cpp" line="2378"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
         <translation type="unfinished">A(z) %1 már nem szabályos fájl, vagy egy link mögött található, ezért nem lett újratitkosítva.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2211"/>
+        <location filename="../src/imitatepass.cpp" line="2303"/>
         <source>a recipient gpg does not name</source>
         <translation type="unfinished">egy címzett, akit a gpg nem nevez meg</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2231"/>
+        <location filename="../src/imitatepass.cpp" line="2323"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
         <translation type="unfinished">A(z) %1 nem lett újratitkosítva: olvashatóvá válna a következő számára: %2, és nem olvasható be ahhoz, hogy rákérdezzünk (túl nagy, vagy nem szabályos fájl).</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2250"/>
+        <location filename="../src/imitatepass.cpp" line="2342"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
         <translation type="unfinished">a címzettjei nem állapíthatók meg (rejtett kulcsazonosítók); olvashatóvá válna a következő számára: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2253"/>
+        <location filename="../src/imitatepass.cpp" line="2345"/>
         <source>would become readable by %1</source>
         <translation type="unfinished">olvashatóvá válna a következő számára: %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2265"/>
+        <location filename="../src/imitatepass.cpp" line="2357"/>
         <source>may still be readable by someone taken off the list</source>
         <translation type="unfinished">még olvashatja valaki, akit eltávolítottak a listáról</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2267"/>
+        <location filename="../src/imitatepass.cpp" line="2359"/>
         <source>still readable by %1, who was removed</source>
         <translation type="unfinished">még olvashatja %1, akit eltávolítottak</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2462"/>
+        <location filename="../src/imitatepass.cpp" line="2554"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
         <translation type="unfinished">Nincs feltöltés: egy változatlanul hagyott bejegyzést még olvashat egy eltávolított címzett</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2512"/>
+        <location filename="../src/imitatepass.cpp" line="2604"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
         <translation type="unfinished">Nincs mit újratitkosítani: az utolsó futtatás nem nevezte meg ezeket a bejegyzéseket</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2551"/>
-        <location filename="../src/imitatepass.cpp" line="2560"/>
+        <location filename="../src/imitatepass.cpp" line="2643"/>
+        <location filename="../src/imitatepass.cpp" line="2652"/>
         <source>Recipients not committed</source>
         <translation type="unfinished">A címzettek nincsenek véglegesítve</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2552"/>
+        <location filename="../src/imitatepass.cpp" line="2644"/>
         <source>The recipients of %1 were changed and its entries were re-encrypted to them, but the Git commit failed:
 
 %2
@@ -1888,7 +1893,7 @@ The change is not committed or pushed yet. Fix the Git problem, then commit the 
 A változás még nincs véglegesítve és feltöltve. Javítsa ki a Git-problémát, majd véglegesítse a változásokat, vagy mentse újra a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2561"/>
+        <location filename="../src/imitatepass.cpp" line="2653"/>
         <source>The recipients of %1 were changed, but the Git commit failed:
 
 %2
@@ -1901,32 +1906,32 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés még mindig a korábbi címzettek számára van titkosítva, akik továbbra is el tudják olvasni őket. Semmi sem lett véglegesítve vagy feltöltve. Javítsa ki a Git-problémát, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2700"/>
+        <location filename="../src/imitatepass.cpp" line="2792"/>
         <source>Move failed</source>
         <translation type="unfinished">Az áthelyezés sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2701"/>
+        <location filename="../src/imitatepass.cpp" line="2793"/>
         <source>Could not move %1 to %2.</source>
         <translation type="unfinished">Nem sikerült áthelyezni a(z) %1 elemet ide: %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2732"/>
+        <location filename="../src/imitatepass.cpp" line="2824"/>
         <source>Move not started</source>
         <translation type="unfinished">Az áthelyezés nem indult el</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2733"/>
+        <location filename="../src/imitatepass.cpp" line="2825"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
         <translation type="unfinished">A(z) %1 áthelyezése vagy újratitkosítása még folyamatban van. Helyezze át újra, ha ez befejeződött.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2873"/>
+        <location filename="../src/imitatepass.cpp" line="2965"/>
         <source>Git executable not configured, skipping git</source>
         <translation type="unfinished">A Git végrehajtható fájlja nincs beállítva, a git kihagyva</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2970"/>
+        <location filename="../src/imitatepass.cpp" line="3062"/>
         <source>gpg wrote no ciphertext for %1.</source>
         <translation type="unfinished">A gpg nem írt ki titkosított szöveget a(z) %1 fájlhoz.</translation>
     </message>
@@ -1955,31 +1960,31 @@ Az újratitkosítás nem fejeződött be, így egyes vagy az összes bejegyzés 
         <translation type="vanished">Nem sikerült újra titkosítani %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2447"/>
+        <location filename="../src/imitatepass.cpp" line="2539"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Újratitkosítás befejezve: %1 sikeres, %2 sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2452"/>
+        <location filename="../src/imitatepass.cpp" line="2544"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Újratitkosítás befejezve: %1 fájl újratitkosítva</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="2476"/>
+        <location filename="../src/imitatepass.cpp" line="2568"/>
         <source>Not pushing: %n file(s) failed to re-encrypt</source>
         <translation type="unfinished">
             <numerusform>Nincs push: %n fájl újratitkosítása sikertelen</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2777"/>
-        <location filename="../src/imitatepass.cpp" line="2827"/>
+        <location filename="../src/imitatepass.cpp" line="2869"/>
+        <location filename="../src/imitatepass.cpp" line="2919"/>
         <source>Copy failed</source>
         <translation type="unfinished">A másolás sikertelen</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="2778"/>
-        <location filename="../src/imitatepass.cpp" line="2828"/>
+        <location filename="../src/imitatepass.cpp" line="2870"/>
+        <location filename="../src/imitatepass.cpp" line="2920"/>
         <source>Could not copy %1 to %2.</source>
         <translation type="unfinished">%1 másolása ide: %2 sikertelen.</translation>
     </message>
@@ -2335,8 +2340,8 @@ Lejárat-dátum: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="120"/>
-        <location filename="../src/mainwindow.cpp" line="975"/>
-        <location filename="../src/mainwindow.cpp" line="1178"/>
+        <location filename="../src/mainwindow.cpp" line="1017"/>
+        <location filename="../src/mainwindow.cpp" line="1220"/>
         <source>Search password</source>
         <translation>Jelszó keresése</translation>
     </message>
@@ -2393,9 +2398,9 @@ Lejárat-dátum: 0
         <translation type="vanished">qtpass</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="744"/>
-        <location filename="../src/mainwindow.cpp" line="754"/>
-        <location filename="../src/mainwindow.cpp" line="761"/>
+        <location filename="../src/mainwindow.cpp" line="786"/>
+        <location filename="../src/mainwindow.cpp" line="796"/>
+        <location filename="../src/mainwindow.cpp" line="803"/>
         <source>Updating password-store</source>
         <translation>Jelszó-tároló frissítése</translation>
     </message>
@@ -2404,8 +2409,8 @@ Lejárat-dátum: 0
         <translation type="vanished">Vágólap tiszta</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="861"/>
-        <location filename="../src/mainwindow.cpp" line="1266"/>
+        <location filename="../src/mainwindow.cpp" line="903"/>
+        <location filename="../src/mainwindow.cpp" line="1308"/>
         <source>Content hidden</source>
         <translation>Oldal elrejtve</translation>
     </message>
@@ -2612,7 +2617,7 @@ Lejárat-dátum: 0
     <message>
         <location filename="../src/mainwindow.ui" line="427"/>
         <location filename="../src/mainwindow.ui" line="430"/>
-        <location filename="../src/mainwindow.cpp" line="2060"/>
+        <location filename="../src/mainwindow.cpp" line="2106"/>
         <source>Add password</source>
         <translation>Jelszóhozzáadás</translation>
     </message>
@@ -2624,21 +2629,21 @@ Lejárat-dátum: 0
     <message>
         <location filename="../src/mainwindow.ui" line="438"/>
         <location filename="../src/mainwindow.ui" line="441"/>
-        <location filename="../src/mainwindow.cpp" line="2059"/>
+        <location filename="../src/mainwindow.cpp" line="2105"/>
         <source>Add folder</source>
         <translation>Mappa hozzáadása</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="446"/>
         <location filename="../src/mainwindow.ui" line="449"/>
-        <location filename="../src/mainwindow.cpp" line="2063"/>
+        <location filename="../src/mainwindow.cpp" line="2109"/>
         <source>Edit</source>
         <translation type="unfinished">Szerkesztés</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="454"/>
         <location filename="../src/mainwindow.ui" line="457"/>
-        <location filename="../src/mainwindow.cpp" line="2072"/>
+        <location filename="../src/mainwindow.cpp" line="2118"/>
         <source>Delete</source>
         <translation>Töröl</translation>
     </message>
@@ -2672,7 +2677,7 @@ Lejárat-dátum: 0
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="489"/>
-        <location filename="../src/mainwindow.cpp" line="2061"/>
+        <location filename="../src/mainwindow.cpp" line="2107"/>
         <source>Users</source>
         <translation>Felhasználók</translation>
     </message>
@@ -2682,7 +2687,7 @@ Lejárat-dátum: 0
         <translation>Jelszó olvasásának engedélyezése a mappában</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="528"/>
+        <location filename="../src/mainwindow.cpp" line="564"/>
         <source>Welcome to QtPass %1</source>
         <translation>Üdvözöljük a QtPass-ban %1</translation>
     </message>
@@ -2699,15 +2704,15 @@ Lejárat-dátum: 0
         <translation type="vanished">OTP kód</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="907"/>
-        <location filename="../src/mainwindow.cpp" line="926"/>
-        <location filename="../src/mainwindow.cpp" line="1700"/>
+        <location filename="../src/mainwindow.cpp" line="949"/>
+        <location filename="../src/mainwindow.cpp" line="968"/>
+        <location filename="../src/mainwindow.cpp" line="1743"/>
         <source>OTP code copied to clipboard</source>
         <translation>OTP kód másolva a vágólapra</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="930"/>
-        <location filename="../src/mainwindow.cpp" line="1688"/>
+        <location filename="../src/mainwindow.cpp" line="972"/>
+        <location filename="../src/mainwindow.cpp" line="1731"/>
         <source>No OTP code found in this password entry</source>
         <translation>Nem található OTP kód ebben a jelszóbejegyzésben</translation>
     </message>
@@ -2716,22 +2721,22 @@ Lejárat-dátum: 0
         <translation type="vanished">Jelszó és tartalom elrejtve</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1079"/>
+        <location filename="../src/mainwindow.cpp" line="1121"/>
         <source>Looking for: %1</source>
         <translation>Keresés: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1123"/>
+        <location filename="../src/mainwindow.cpp" line="1165"/>
         <source>Searching…</source>
         <translation>Keresés…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1159"/>
+        <location filename="../src/mainwindow.cpp" line="1201"/>
         <source>Search content (regex)</source>
         <translation>Tartalom keresése (regex)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1240"/>
+        <location filename="../src/mainwindow.cpp" line="1282"/>
         <source>No matches found.</source>
         <translation>Nincs egyezés.</translation>
     </message>
@@ -2742,27 +2747,27 @@ Lejárat-dátum: 0
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="288"/>
+        <location filename="../src/mainwindow.cpp" line="289"/>
         <source>Operation timed out; re-enabling interface.</source>
         <translation type="unfinished">A művelet túllépte az időkorlátot; a felület újra engedélyezve.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="896"/>
+        <location filename="../src/mainwindow.cpp" line="938"/>
         <source>Could not decrypt this password entry</source>
         <translation type="unfinished">Ez a jelszóbejegyzés nem fejthető vissza</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="949"/>
+        <location filename="../src/mainwindow.cpp" line="991"/>
         <source>Password and content hidden</source>
         <translation>Jelszó és tartalom elrejtve</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1061"/>
+        <location filename="../src/mainwindow.cpp" line="1103"/>
         <source>About QtPass</source>
         <translation type="unfinished">A QtPass névjegye</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1062"/>
+        <location filename="../src/mainwindow.cpp" line="1104"/>
         <source>&lt;h3&gt;QtPass %1&lt;/h3&gt;&lt;p&gt;A multi-platform GUI for &lt;a href=&quot;https://www.passwordstore.org/&quot;&gt;pass&lt;/a&gt;, the standard Unix password manager.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://qtpass.org/&quot;&gt;qtpass.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://github.com/IJHack/QtPass&quot;&gt;Source and issues&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2014&amp;ndash;%2 IJhack. Licensed under the &lt;a href=&quot;https://www.gnu.org/licenses/gpl-3.0.html&quot;&gt;GNU GPL version 3&lt;/a&gt; or later.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3&gt;QtPass %1&lt;/h3&gt;&lt;p&gt;Többplatformos grafikus felület a &lt;a href=&quot;https://www.passwordstore.org/&quot;&gt;pass&lt;/a&gt;, a szabványos Unix jelszókezelő számára.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://qtpass.org/&quot;&gt;qtpass.org&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://github.com/IJHack/QtPass&quot;&gt;Forráskód és hibajelentések&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Copyright &amp;copy; 2014&amp;ndash;%2 IJhack. A &lt;a href=&quot;https://www.gnu.org/licenses/gpl-3.0.html&quot;&gt;GNU GPL 3. verziója&lt;/a&gt; vagy bármely későbbi verziója szerint licencelve.&lt;/p&gt;</translation>
     </message>
@@ -2771,31 +2776,31 @@ Lejárat-dátum: 0
         <translation type="obsolete">A tartalomkeresés POSIX alap reguláris kifejezéseket használ (pass grep).</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1163"/>
+        <location filename="../src/mainwindow.cpp" line="1205"/>
         <source>Content search uses Perl-compatible regular expressions (PCRE).</source>
         <translation type="unfinished">A tartalomkeresés Perl-kompatibilis reguláris kifejezéseket használ (PCRE).</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1283"/>
+        <location filename="../src/mainwindow.cpp" line="1325"/>
         <source>Found %n match(es)</source>
         <translation>
             <numerusform>%n találat</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1285"/>
+        <location filename="../src/mainwindow.cpp" line="1327"/>
         <source>in %n entr(ies).</source>
         <translation>
             <numerusform>%n bejegyzésben.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1508"/>
+        <location filename="../src/mainwindow.cpp" line="1550"/>
         <source>Invalid name</source>
         <translation type="unfinished">Érvénytelen név</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1509"/>
+        <location filename="../src/mainwindow.cpp" line="1551"/>
         <source>That name would resolve outside the password store. Please choose a different name.</source>
         <translation type="unfinished">Ez a név a jelszótárolón kívülre mutatna. Válasszon másik nevet.</translation>
     </message>
@@ -2814,12 +2819,12 @@ Lejárat-dátum: 0
         <translation type="vanished"> és a teljes tartalom?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1624"/>
+        <location filename="../src/mainwindow.cpp" line="1667"/>
         <source>Delete link?</source>
         <translation type="unfinished">Link törlése?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1625"/>
+        <location filename="../src/mainwindow.cpp" line="1668"/>
         <source>%1 is a symbolic link or junction. Remove the link? What it points to is left alone.</source>
         <translation type="unfinished">A(z) %1 szimbolikus link vagy junction. Eltávolítja a linket? Amire mutat, érintetlen marad.</translation>
     </message>
@@ -2828,12 +2833,12 @@ Lejárat-dátum: 0
         <translation type="vanished"> és a teljes tartalom? &lt;br&gt;&lt;strong&gt;Figyelem: váratlan fájlok vannak a megadott mappában, ellenőrizze őket a folytatás előtt.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1617"/>
+        <location filename="../src/mainwindow.cpp" line="1660"/>
         <source>Delete folder?</source>
         <translation>Mappa törlése?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1570"/>
+        <location filename="../src/mainwindow.cpp" line="1612"/>
         <source>Delete password?</source>
         <translation>Jelszó törlése?</translation>
     </message>
@@ -2842,69 +2847,87 @@ Lejárat-dátum: 0
         <translation type="vanished">Biztosan törölni szeretnéd ezt: %1%2?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1683"/>
+        <location filename="../src/mainwindow.cpp" line="1726"/>
         <source>No password selected for OTP generation</source>
         <translation>Nincs kiválasztva jelszó az OTP generálásához</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1820"/>
+        <location filename="../src/mainwindow.cpp" line="1863"/>
         <source>Profile changed to %1</source>
         <translation>Profil módosítva erre %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2058"/>
+        <location filename="../src/mainwindow.cpp" line="2104"/>
         <source>Open folder with file manager</source>
         <translation>Mappa megnyitása fájlkezelővel</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2068"/>
-        <location filename="../src/mainwindow.cpp" line="2172"/>
+        <location filename="../src/mainwindow.cpp" line="2114"/>
+        <location filename="../src/mainwindow.cpp" line="2218"/>
         <source>Rename folder</source>
         <translation>Mappa átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2070"/>
+        <location filename="../src/mainwindow.cpp" line="2116"/>
         <source>Rename password</source>
         <translation>Jelszó átnevezése</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1968"/>
+        <location filename="../src/mainwindow.cpp" line="2014"/>
         <source>Share</source>
         <translation>Megosztás</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="79"/>
+        <location filename="../src/mainwindow.cpp" line="80"/>
         <source>a decrypt</source>
         <translation type="unfinished">visszafejtés</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="83"/>
+        <location filename="../src/mainwindow.cpp" line="84"/>
         <source>a command</source>
         <translation type="unfinished">parancsfuttatás</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="294"/>
-        <location filename="../src/mainwindow.cpp" line="366"/>
+        <location filename="../src/mainwindow.cpp" line="295"/>
+        <location filename="../src/mainwindow.cpp" line="367"/>
         <source>Stop %1, which is still running</source>
         <translation type="unfinished">A még futó művelet (%1) leállítása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="534"/>
+        <location filename="../src/mainwindow.cpp" line="445"/>
+        <source>The signed recipient lists of %1 carry the store ID of another password store this device knows (%2).
+
+That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
+
+Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
+        <translation type="unfinished">A(z) %1 aláírt címzettlistái egy másik, ezen az eszközön ismert jelszótároló azonosítóját hordozzák (%2).
+
+Ez a helyzet, ha ez ugyanaz a tároló, csak ebbe a mappába helyezték át vagy másolták. Akkor is ez a helyzet, ha valaki annak a tárolónak az aláírt listáit ebbe a tárolóba másolta.
+
+Ez ugyanaz a tároló, amelyet Ön helyezett át vagy másolt? Ha a Nem választ adja, ezek a listák elutasítva maradnak, amíg az aláírókulcs egyik birtokosa újra nem menti a címzetteket a Felhasználók ablakban.</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="455"/>
+        <source>Same password store?</source>
+        <translation type="unfinished">Ugyanaz a jelszótároló?</translation>
+    </message>
+    <message>
+        <location filename="../src/mainwindow.cpp" line="570"/>
         <source>Stop</source>
         <translation type="unfinished">Leállítás</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="537"/>
+        <location filename="../src/mainwindow.cpp" line="573"/>
         <source>Stop the gpg, git or pass run that is still going</source>
         <translation type="unfinished">A még futó gpg-, git- vagy pass-futtatás leállítása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="554"/>
+        <location filename="../src/mainwindow.cpp" line="590"/>
         <source>Stop %1?</source>
         <translation type="unfinished">Leállítja a műveletet (%1)?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="555"/>
+        <location filename="../src/mainwindow.cpp" line="591"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
@@ -2913,75 +2936,75 @@ Stop it anyway?</source>
 Mégis leállítja?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="570"/>
+        <location filename="../src/mainwindow.cpp" line="606"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
         <translation type="unfinished">A művelet (%1) befejezés előtt leállítva; a tároló részben módosulhatott.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="573"/>
+        <location filename="../src/mainwindow.cpp" line="609"/>
         <source>Stopped %1.</source>
         <translation type="unfinished">A művelet (%1) leállítva.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1046"/>
+        <location filename="../src/mainwindow.cpp" line="1088"/>
         <source>Settings not opened</source>
         <translation type="unfinished">A beállítások nem nyíltak meg</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1047"/>
+        <location filename="../src/mainwindow.cpp" line="1089"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
         <translation type="unfinished">Egy gpg-, Git- vagy pass-parancs még fut vagy várakozik. Nyissa meg újra a beállításokat, amikor befejeződött. Ha nem fejeződik be, válaszoljon a PIN- vagy jelszókérésre, amelyre vár, vagy szakítsa meg, esetleg indítsa újra a QtPass-t. Az újraindítás elfelejti, mely mappákat kell még újratitkosítani: mielőtt bármi feltöltésre kerül, titkosítson újra minden mappát, amelynek az újratitkosítása nem fejeződött be, vagy amelybe bejegyzéseket helyezett át.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1197"/>
+        <location filename="../src/mainwindow.cpp" line="1239"/>
         <source>hidden</source>
         <translation type="unfinished">rejtett</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1199"/>
+        <location filename="../src/mainwindow.cpp" line="1241"/>
         <source>One-time password secret: %1</source>
         <translation type="unfinished">Egyszeri jelszó titka: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1205"/>
+        <location filename="../src/mainwindow.cpp" line="1247"/>
         <source>Password: %1</source>
         <translation type="unfinished">Jelszó: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1264"/>
+        <location filename="../src/mainwindow.cpp" line="1306"/>
         <source>… more matches in this entry</source>
         <translation type="unfinished">… további találatok ebben a bejegyzésben</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1278"/>
+        <location filename="../src/mainwindow.cpp" line="1320"/>
         <source>Showing the first %n match(es); search for something narrower to see the rest.</source>
         <translation type="unfinished">
             <numerusform>Az első %n találat látható; a többi megtekintéséhez szűkítse a keresést.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1571"/>
+        <location filename="../src/mainwindow.cpp" line="1613"/>
         <source>Are you sure you want to delete %1?</source>
         <translation type="unfinished">Biztosan törölni szeretné ezt: %1?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1578"/>
+        <location filename="../src/mainwindow.cpp" line="1620"/>
         <source>Are you sure you want to delete %1 and the whole content?</source>
         <translation type="unfinished">Biztosan törölni szeretné ezt: %1, a teljes tartalmával együtt?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1594"/>
+        <location filename="../src/mainwindow.cpp" line="1637"/>
         <source>Attention: there are unexpected files in the given folder, check them before continuing.</source>
         <translation type="unfinished">Figyelem: a megadott mappában váratlan fájlok vannak, folytatás előtt ellenőrizze őket.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1602"/>
+        <location filename="../src/mainwindow.cpp" line="1645"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
         <translation type="unfinished">A(z) %1 mappa nem olvasható, ezért nem tudni, mit tartalmaz.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="1612"/>
+        <location filename="../src/mainwindow.cpp" line="1655"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation type="unfinished">
@@ -2989,127 +3012,127 @@ Mégis leállítja?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1978"/>
+        <location filename="../src/mainwindow.cpp" line="2024"/>
         <source>Re-encrypt all passwords</source>
         <translation>Az összes jelszó újratitkosítása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1983"/>
+        <location filename="../src/mainwindow.cpp" line="2029"/>
         <source>Export my public key...</source>
         <translation>Saját nyilvános kulcs exportálása…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1987"/>
+        <location filename="../src/mainwindow.cpp" line="2033"/>
         <source>Add recipient...</source>
         <translation>Címzett hozzáadása…</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1992"/>
+        <location filename="../src/mainwindow.cpp" line="2038"/>
         <source>What is this?</source>
         <translation>Mi ez?</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2018"/>
+        <location filename="../src/mainwindow.cpp" line="2064"/>
         <source>%1 is no longer in the list.</source>
         <translation type="unfinished">A(z) %1 már nincs a listán.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2128"/>
+        <location filename="../src/mainwindow.cpp" line="2174"/>
         <source>New folder</source>
         <translation type="unfinished">Új mappa</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2129"/>
+        <location filename="../src/mainwindow.cpp" line="2175"/>
         <source>New folder: 
 (Will be placed in %1 )</source>
         <translation>Új mappa:
 (A következő mappába kerül: %1)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2149"/>
-        <location filename="../src/mainwindow.cpp" line="2185"/>
+        <location filename="../src/mainwindow.cpp" line="2195"/>
+        <location filename="../src/mainwindow.cpp" line="2231"/>
         <source>Hidden folder</source>
         <translation type="unfinished">Rejtett mappa</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2150"/>
-        <location filename="../src/mainwindow.cpp" line="2186"/>
+        <location filename="../src/mainwindow.cpp" line="2196"/>
+        <location filename="../src/mainwindow.cpp" line="2232"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
         <translation type="unfinished">A ponttal kezdődő mappa rejtve lenne a listában: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2172"/>
+        <location filename="../src/mainwindow.cpp" line="2218"/>
         <source>Rename folder to: </source>
         <translation>Mappa átnevezése erre: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2227"/>
+        <location filename="../src/mainwindow.cpp" line="2273"/>
         <source>Rename file to: </source>
         <translation>Fájl átnevezése erre: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2316"/>
+        <location filename="../src/mainwindow.cpp" line="2362"/>
         <source>This entry holds an OTP secret, not a password</source>
         <translation type="unfinished">Ez a bejegyzés OTP-titkot tartalmaz, nem jelszót</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2371"/>
+        <location filename="../src/mainwindow.cpp" line="2417"/>
         <source>Re-encrypting passwords...</source>
         <translation type="unfinished">Jelszavak újratitkosítása...</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2372"/>
+        <location filename="../src/mainwindow.cpp" line="2418"/>
         <source>Cancel</source>
         <translation type="unfinished">Mégse</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2380"/>
+        <location filename="../src/mainwindow.cpp" line="2426"/>
         <source>Cancelling re-encryption</source>
         <translation type="unfinished">Újratitkosítás megszakítása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2392"/>
+        <location filename="../src/mainwindow.cpp" line="2438"/>
         <source>Re-encrypting passwords: %1 of %2</source>
         <translation type="unfinished">Jelszavak újratitkosítása: %1 / %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2439"/>
+        <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
         <translation type="unfinished">
             <numerusform>... és további %n</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2444"/>
+        <location filename="../src/mainwindow.cpp" line="2490"/>
         <source>Re-encrypt these too?</source>
         <translation type="unfinished">Ezeket is újratitkosítja?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/mainwindow.cpp" line="2445"/>
+        <location filename="../src/mainwindow.cpp" line="2491"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation type="unfinished">
             <numerusform>Az itteni %n bejegyzést olvashatnák a mappa listáján szereplő olyan személyek, akik most nem tudják olvasni, és akiket nem az imént adott hozzá, ezért ezek változatlanul maradtak. Valaki, aki olvashatja ezt a mappát, átmásolhatta őket ide egy olyan mappából, amelyet nem tud olvasni.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2452"/>
+        <location filename="../src/mainwindow.cpp" line="2498"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
         <translation type="unfinished">Újratitkosítja őket a mappa címzettjei számára? Ha nem, csak azok olvashatják őket, akiknek most titkosítva vannak.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2466"/>
-        <location filename="../src/mainwindow.cpp" line="2487"/>
-        <location filename="../src/mainwindow.cpp" line="2506"/>
+        <location filename="../src/mainwindow.cpp" line="2512"/>
+        <location filename="../src/mainwindow.cpp" line="2533"/>
+        <location filename="../src/mainwindow.cpp" line="2552"/>
         <source>Export public key</source>
         <translation>Nyilvános kulcs exportálása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2467"/>
+        <location filename="../src/mainwindow.cpp" line="2513"/>
         <source>&lt;h3&gt;Export your public key&lt;/h3&gt;&lt;p&gt;No signing key is configured. Set one in QtPass Settings &amp;gt; GPG keys, or run this in a terminal:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Then send the file to your teammates.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Exportálja a nyilvános kulcsát&lt;/h3&gt;&lt;p&gt;Nincs aláíró kulcs beállítva. Állítson be egyet a QtPass Beállítások &amp;gt; GPG-kulcsok menüpontban, vagy futtassa ezt egy terminálban:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Ezután küldje el a fájlt a csapattagjainak.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2488"/>
+        <location filename="../src/mainwindow.cpp" line="2534"/>
         <source>Your key cannot be exported on its own:
 
 %1</source>
@@ -3118,22 +3141,22 @@ Mégis leállítja?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2535"/>
+        <location filename="../src/mainwindow.cpp" line="2581"/>
         <source>Not a folder of the store</source>
         <translation type="unfinished">Nem a tárolóhoz tartozó mappa</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2536"/>
+        <location filename="../src/mainwindow.cpp" line="2582"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">A(z) %1 szimbolikus link vagy junction, illetve ilyen mögött található. Amire az mutat, nem része a jelszótárolónak, és érintetlen marad.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2544"/>
+        <location filename="../src/mainwindow.cpp" line="2590"/>
         <source>Sharing passwords with GPG</source>
         <translation>Jelszavak megosztása GPG-vel</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2545"/>
+        <location filename="../src/mainwindow.cpp" line="2591"/>
         <source>&lt;h3&gt;Sharing passwords with GPG&lt;/h3&gt;&lt;p&gt;To share passwords with other users:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Export your public key&lt;/b&gt; and send it to teammates&lt;/li&gt;&lt;li&gt;&lt;b&gt;Import teammates&apos; public keys&lt;/b&gt; into your GPG keyring&lt;/li&gt;&lt;li&gt;&lt;b&gt;Re-encrypt passwords&lt;/b&gt; so all recipients can decrypt them&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Only people who have a matching secret key can decrypt the passwords.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tip:&lt;/b&gt; Use the same GPG key for all shared folders.&lt;/p&gt;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;Jelszavak megosztása GPG-vel&lt;/h3&gt;&lt;p&gt;Jelszavak megosztása más felhasználókkal:&lt;/p&gt;&lt;ol&gt;&lt;li&gt;&lt;b&gt;Exportálja a nyilvános kulcsát&lt;/b&gt; és küldje el a csapattagoknak&lt;/li&gt;&lt;li&gt;&lt;b&gt;Importálja a csapattagok nyilvános kulcsait&lt;/b&gt; a GPG-kulcstartójába&lt;/li&gt;&lt;li&gt;&lt;b&gt;Titkosítsa újra a jelszavakat&lt;/b&gt;, hogy minden címzett vissza tudja fejteni&lt;/li&gt;&lt;/ol&gt;&lt;p&gt;Csak a megfelelő titkos kulccsal rendelkezők tudják visszafejteni a jelszavakat.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Tipp:&lt;/b&gt; Használja ugyanazt a GPG-kulcsot minden megosztott mappához.&lt;/p&gt;&lt;p&gt;Lásd a GYIK-et a részletekért.&lt;/p&gt;</translation>
     </message>
@@ -3146,7 +3169,7 @@ Mégis leállítja?</translation>
         <translation type="vanished">&lt;h3&gt;Exportálja a nyilvános kulcsát&lt;/h3&gt;&lt;p&gt;Nincs aláíró kulcs beállítva. Állítson be egyet a QtPass Beállítások &amp;gt; GPG-kulcsok menüpontban, vagy futtassa ezt egy terminálban:&lt;/p&gt;&lt;pre&gt;gpg --armor --export --output my_key.asc &amp;lt;your-key-id&amp;gt;&lt;/pre&gt;&lt;p&gt;Ezután küldje el a fájlt a csapattagjainak.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2507"/>
+        <location filename="../src/mainwindow.cpp" line="2553"/>
         <source>Could not export public key for %1.
 
 %2</source>
@@ -3155,7 +3178,7 @@ Mégis leállítja?</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2509"/>
+        <location filename="../src/mainwindow.cpp" line="2555"/>
         <source>No output from gpg.</source>
         <translation>Nincs kimenet a gpg-től.</translation>
     </message>
@@ -3178,13 +3201,13 @@ Mégis leállítja?</translation>
 (A következő mappába kerül: %1)</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2157"/>
-        <location filename="../src/mainwindow.cpp" line="2329"/>
+        <location filename="../src/mainwindow.cpp" line="2203"/>
+        <location filename="../src/mainwindow.cpp" line="2375"/>
         <source>Error</source>
         <translation>Hiba</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2158"/>
+        <location filename="../src/mainwindow.cpp" line="2204"/>
         <source>Failed to create folder: %1</source>
         <translation>Nem sikerült létrehozni a következő mappát: %1</translation>
     </message>
@@ -3193,8 +3216,8 @@ Mégis leállítja?</translation>
         <translation type="vanished">Nem sikerült létrehozni a .gpg-id fájlt itt: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2227"/>
-        <location filename="../src/mainwindow.cpp" line="2239"/>
+        <location filename="../src/mainwindow.cpp" line="2273"/>
+        <location filename="../src/mainwindow.cpp" line="2285"/>
         <source>Rename file</source>
         <translation>Fájl átnevezése</translation>
     </message>
@@ -3207,18 +3230,18 @@ Mégis leállítja?</translation>
         <translation type="vanished">Fájl átnevezése erre: </translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2330"/>
+        <location filename="../src/mainwindow.cpp" line="2376"/>
         <source>Directory does not exist: %1</source>
         <translation>A könyvtár nem létezik: %1</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2338"/>
-        <location filename="../src/mainwindow.cpp" line="2373"/>
+        <location filename="../src/mainwindow.cpp" line="2384"/>
+        <location filename="../src/mainwindow.cpp" line="2419"/>
         <source>Re-encrypt passwords</source>
         <translation>Jelszavak újratitkosítása</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2339"/>
+        <location filename="../src/mainwindow.cpp" line="2385"/>
         <source>Re-encrypt all passwords in %1?
 
 This will re-encrypt ALL password files in this folder using the current recipients defined in .gpg-id.
@@ -3308,66 +3331,81 @@ Folytatja?</translation>
         <translation type="unfinished">Nincs beállítva GPG végrehajtható fájl</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="586"/>
+        <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
         <translation type="unfinished">Egy címzettkulcsra több kulcs is illeszkedik</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="587"/>
+        <location filename="../src/pass.cpp" line="589"/>
         <source>Cannot check the recipient keys</source>
         <translation type="unfinished">A címzettkulcsok nem ellenőrizhetők</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="658"/>
+        <location filename="../src/pass.cpp" line="591"/>
+        <source>A recipient key is only a subkey</source>
+        <translation type="unfinished">Egy címzettkulcs csak alkulcs</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="672"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
         <translation type="unfinished">A gpg nem tudta listázni a kulcstartót, így a QtPass nem tudja megállapítani, hogy a címzettlistában minden kulcsazonosító és ujjlenyomat pontosan egy kulcsot jelöl-e. Semmi sem lett titkosítva.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="666"/>
+        <location filename="../src/pass.cpp" line="684"/>
         <source>%1 is held by more than one key: %2</source>
         <translation type="unfinished">A(z) %1 értékre több kulcs is illeszkedik: %2</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="670"/>
+        <location filename="../src/pass.cpp" line="687"/>
+        <source>%1 is not a key in the keyring, only a subkey of %2</source>
+        <translation type="unfinished">A(z) %1 nem kulcs a kulcstartóban, csak a(z) %2 alkulcsa</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="693"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation type="unfinished">A gpg bármelyikük számára titkosíthat, ezért erre a listára semmi sem lesz titkosítva. Az a kulcs, amely más kulcsát alkulcsként tartalmazza, szándékosan készült így: nézze meg, és törölje, ha nem számított rá.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="832"/>
-        <location filename="../src/pass.cpp" line="851"/>
+        <location filename="../src/pass.cpp" line="704"/>
+        <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
+        <translation type="unfinished">A gpg annak a másik kulcsnak titkosítana, ezért erre a listára semmi sem lesz titkosítva. Ha a sor nem arra a kulcsra utal, törölje azt a kulcstartóból, majd importálja a helyes kulcsot: ha csak importál, a sorra két kulcs is illeszkedik. Ha magára az alkulcsra gondolt, zárja a sort &quot;!&quot; jellel, vagy írja be az azt tartalmazó kulcs ujjlenyomatát.</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="870"/>
+        <location filename="../src/pass.cpp" line="889"/>
         <source>Encryption failed: GPG key has expired. Please renew or replace it.</source>
         <translation>A titkosítás sikertelen: a GPG-kulcs lejárt. Kérjük, újítsa meg vagy cserélje ki.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="837"/>
-        <location filename="../src/pass.cpp" line="856"/>
+        <location filename="../src/pass.cpp" line="875"/>
+        <location filename="../src/pass.cpp" line="894"/>
         <source>Encryption failed: GPG key has been revoked.</source>
         <translation>A titkosítás sikertelen: a GPG-kulcsot visszavonták.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="841"/>
-        <location filename="../src/pass.cpp" line="870"/>
+        <location filename="../src/pass.cpp" line="879"/>
+        <location filename="../src/pass.cpp" line="908"/>
         <source>Encryption failed: recipient GPG key not found or invalid. Check that the key ID in .gpg-id is correct and imported.</source>
         <translation>A titkosítás sikertelen: a címzett GPG-kulcsa nem található vagy érvénytelen. Ellenőrizze, hogy a .gpg-id fájlban szereplő kulcsazonosító helyes-e, és importálva van-e.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="845"/>
-        <location filename="../src/pass.cpp" line="874"/>
+        <location filename="../src/pass.cpp" line="883"/>
+        <location filename="../src/pass.cpp" line="912"/>
         <source>Encryption failed. Check that your GPG key is valid.</source>
         <translation>A titkosítás sikertelen. Ellenőrizze, hogy a GPG-kulcsa érvényes-e.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="864"/>
+        <location filename="../src/pass.cpp" line="902"/>
         <source>Encryption failed: a recipient&apos;s GPG key cannot be used. It may have expired or been revoked, have no encryption subkey, or not be trusted; gpg&apos;s message below says which.</source>
         <translation type="unfinished">A titkosítás sikertelen: egy címzett GPG-kulcsa nem használható. Lehet, hogy lejárt vagy visszavonták, nincs titkosító alkulcsa, vagy nem megbízható; az alábbi gpg-üzenet megmondja, melyik.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="931"/>
+        <location filename="../src/pass.cpp" line="969"/>
         <source>Saved, not committed</source>
         <translation type="unfinished">Mentve, de nem commitelve</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="932"/>
+        <location filename="../src/pass.cpp" line="970"/>
         <source>The entry is saved in the store, but recording it in git failed. What was reported:
 
 %1</source>
@@ -3376,163 +3414,168 @@ Folytatja?</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1582"/>
+        <location filename="../src/pass.cpp" line="1620"/>
         <source>%1 is, or lies behind, a symbolic link or junction. What that points to is not part of the password store and is left alone.</source>
         <translation type="unfinished">A(z) %1 szimbolikus link vagy junction, illetve ilyen mögött található. Amire az mutat, nem része a jelszótárolónak, és érintetlen marad.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1599"/>
+        <location filename="../src/pass.cpp" line="1637"/>
         <source>%1 is not inside the password store. Recipients are set for the store or a folder in it.</source>
         <translation type="unfinished">A(z) %1 nincs a jelszótárolón belül. Címzetteket a tárolóhoz vagy egy benne lévő mappához lehet beállítani.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1618"/>
-        <location filename="../src/pass.cpp" line="1621"/>
+        <location filename="../src/pass.cpp" line="1656"/>
+        <location filename="../src/pass.cpp" line="1659"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">rebase</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1624"/>
+        <location filename="../src/pass.cpp" line="1662"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">merge</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1627"/>
+        <location filename="../src/pass.cpp" line="1665"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">cherry-pick</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1630"/>
+        <location filename="../src/pass.cpp" line="1668"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
         <translation type="unfinished">revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1637"/>
+        <location filename="../src/pass.cpp" line="1675"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
         <translation type="unfinished">cherry-pick vagy revert</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1661"/>
+        <location filename="../src/pass.cpp" line="1699"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
         <translation type="unfinished">A jelszótároló Git-adattára egy %1 művelet közepén tart. Fejezze be vagy szakítsa meg Gittel, mielőtt módosítja a jelszótárolót, különben a módosításai elveszhetnek.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1674"/>
+        <location filename="../src/pass.cpp" line="1712"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
         <translation type="unfinished">A jelszótároló frissítése folyamatban van (Git pull fut). Várjon, amíg befejeződik, majd próbálja újra.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1679"/>
+        <location filename="../src/pass.cpp" line="1717"/>
         <source>Update in progress</source>
         <translation type="unfinished">Frissítés folyamatban</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1707"/>
+        <location filename="../src/pass.cpp" line="1745"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
         <translation type="unfinished">A mappa címzettlistája megváltozott, miután a felhasználók párbeszédablak beolvasta, például egy Gitből érkezett frissítés miatt. Semmi sem lett kiírva. Nyissa meg újra a párbeszédablakot az új lista megtekintéséhez.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1712"/>
-        <location filename="../src/pass.cpp" line="1726"/>
+        <location filename="../src/pass.cpp" line="1750"/>
+        <location filename="../src/pass.cpp" line="1764"/>
         <source>Recipients not changed</source>
         <translation type="unfinished">A címzettek nem változtak</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1722"/>
+        <location filename="../src/pass.cpp" line="1760"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
         <translation type="unfinished">Egy másik művelet még fut. Várja meg, amíg befejeződik, majd mentse újra a címzetteket.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1740"/>
+        <location filename="../src/pass.cpp" line="1778"/>
         <source>Unfinished Git operation</source>
         <translation type="unfinished">Nem befejezett Git művelet</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1749"/>
+        <location filename="../src/pass.cpp" line="1787"/>
         <source>Not part of the store</source>
         <translation type="unfinished">Nem része a tárolónak</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1841"/>
+        <location filename="../src/pass.cpp" line="1879"/>
         <source>The generation record of the recipient lists cannot be read.</source>
         <translation type="unfinished">A címzettlisták generációs nyilvántartása nem olvasható.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2012"/>
+        <location filename="../src/pass.cpp" line="2050"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2), so nothing is preselected. Check it before choosing recipients here: OK writes a new list over it.</source>
         <translation type="unfinished">A(z) %1 nem olvasható címzettlistaként (legfeljebb %2 méretű szabályos fájl), ezért semmi sincs előre kijelölve. Ellenőrizze, mielőtt itt címzetteket választ: az OK új listát ír a helyére.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2025"/>
+        <location filename="../src/pass.cpp" line="2063"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
         <translation type="unfinished">A pass másként olvassa a(z) %1 fájlt, mint ez a párbeszédablak (%2), ezért itt nem látható címzetteknek is titkosíthat. A QtPass nem titkosít vele a pass-on keresztül: ellenőrizze a címzetteket, majd az OK újraírja a listát.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2043"/>
+        <location filename="../src/pass.cpp" line="2081"/>
         <source>The recipient list %1 is missing or is not a regular file, so nothing is preselected: the list of a parent folder was not signed for this one. Select this folder&apos;s recipients yourself; OK writes and signs a fresh list.</source>
         <translation type="unfinished">A(z) %1 címzettlista hiányzik, vagy nem szabályos fájl, ezért semmi sincs előre kijelölve: egy szülőmappa listája nem ehhez a mappához lett aláírva. Válassza ki saját maga a mappa címzettjeit; az OK új listát ír ki és ír alá.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2048"/>
+        <location filename="../src/pass.cpp" line="2086"/>
         <source>%1 Nothing is preselected: whether %2 was removed cannot be told.</source>
         <translation type="unfinished">%1 Semmi sincs előre kijelölve: nem állapítható meg, hogy a(z) %2 el lett-e távolítva.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2063"/>
+        <location filename="../src/pass.cpp" line="2101"/>
         <source>The recipient list %1 does not verify against the signing key, so nothing is preselected: saving would sign whatever is in it. Select the recipients yourself; OK writes and signs a fresh list.</source>
         <translation type="unfinished">A(z) %1 címzettlista nem ellenőrizhető az aláírókulccsal, ezért semmi sincs előre kijelölve: a mentés bármit aláírna, ami a listában van. Válassza ki a címzetteket saját maga; az OK új listát ír ki és ír alá.</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2113"/>
+        <location filename="../src/pass.cpp" line="2179"/>
+        <source>Cannot update</source>
+        <translation type="unfinished">Nem frissíthető</translation>
+    </message>
+    <message>
+        <location filename="../src/pass.cpp" line="2222"/>
         <source>it starts with a byte-order mark</source>
         <translation type="unfinished">bájtsorrendjelzővel (BOM) kezdődik</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2116"/>
+        <location filename="../src/pass.cpp" line="2225"/>
         <source>it holds a NUL byte</source>
         <translation type="unfinished">NUL bájtot tartalmaz</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2119"/>
+        <location filename="../src/pass.cpp" line="2228"/>
         <source>it has Windows line ends (a carriage return)</source>
         <translation type="unfinished">Windows-sorvégeket tartalmaz (kocsivissza karaktert)</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2123"/>
+        <location filename="../src/pass.cpp" line="2232"/>
         <source>it is not valid UTF-8</source>
         <translation type="unfinished">nem érvényes UTF-8</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2132"/>
+        <location filename="../src/pass.cpp" line="2241"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
         <translation type="unfinished">a(z) %1. sor a szóközön és a tabulátoron kívül más térközt is tartalmaz</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2138"/>
+        <location filename="../src/pass.cpp" line="2247"/>
         <source>line %1 starts with a dash</source>
         <translation type="unfinished">a(z) %1. sor kötőjellel kezdődik</translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="2143"/>
+        <location filename="../src/pass.cpp" line="2252"/>
         <source>its last line has no line end</source>
         <translation type="unfinished">az utolsó sorának nincs sorvége</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/pass.cpp" line="2186"/>
+        <location filename="../src/pass.cpp" line="2295"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation type="unfinished">
             <numerusform>A Git pull nem fejeződött be %n másodpercen belül; a bejegyzés az itteni állapotában szerkeszthető.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/pass.cpp" line="1977"/>
+        <location filename="../src/pass.cpp" line="2015"/>
         <source>%1 Nothing is preselected: saving would sign whatever is in it. Select the recipients yourself.</source>
         <translation type="unfinished">%1 Semmi sincs előre kijelölve: a mentés bármit aláírna, ami a listában van. Válassza ki a címzetteket saját maga.</translation>
     </message>
@@ -3542,7 +3585,7 @@ Folytatja?</translation>
     <message>
         <location filename="../src/passworddialog.ui" line="14"/>
         <location filename="../src/passworddialog.ui" line="120"/>
-        <location filename="../src/passworddialog.cpp" line="504"/>
+        <location filename="../src/passworddialog.cpp" line="526"/>
         <source>Password</source>
         <translation>Jelszó</translation>
     </message>
@@ -3553,7 +3596,7 @@ Folytatja?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.ui" line="82"/>
-        <location filename="../src/passworddialog.cpp" line="474"/>
+        <location filename="../src/passworddialog.cpp" line="496"/>
         <source>The folder of the password store the new entry goes into</source>
         <translation type="unfinished">A jelszótároló mappája, amelybe az új bejegyzés kerül</translation>
     </message>
@@ -3660,110 +3703,120 @@ Ha nem változtatta meg, ki olvashatja ezt a mappát, lehet, hogy a címzettlist
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="206"/>
+        <location filename="../src/passworddialog.cpp" line="228"/>
         <source>Give this entry new readers?</source>
         <translation type="unfinished">Új olvasókat kapjon ez a bejegyzés?</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="252"/>
+        <location filename="../src/passworddialog.cpp" line="222"/>
+        <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
+
+If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
+        <translation type="unfinished">A(z) %1 mappája egy fölötte lévő mappától veszi a címzettjeit, és olyan bejegyzéseket tartalmaz, amelyeket nem erről az eszközről mentettek. Mentéskor az új bejegyzés ezeknek lesz titkosítva: %2.
+
+Ha nem számított itt erre a mappára, lehet, hogy átnevezték vagy áthelyezték, és eltávolították a saját címzettlistáját. Mégis menti?</translation>
+    </message>
+    <message>
+        <location filename="../src/passworddialog.cpp" line="274"/>
         <source>Saving…</source>
         <translation type="unfinished">Mentés…</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="311"/>
+        <location filename="../src/passworddialog.cpp" line="333"/>
         <source>Still saving</source>
         <translation type="unfinished">Mentés folyamatban</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="312"/>
+        <location filename="../src/passworddialog.cpp" line="334"/>
         <source>The entry is still being saved. Close the dialog anyway? If saving then fails, what you typed is lost.</source>
         <translation type="unfinished">A bejegyzés mentése még folyamatban van. Mégis bezárja a párbeszédablakot? Ha a mentés ezután sikertelen, elvész, amit begépelt.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="334"/>
+        <location filename="../src/passworddialog.cpp" line="356"/>
         <source>Not saved: %1</source>
         <translation type="unfinished">Nincs mentve: %1</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="430"/>
+        <location filename="../src/passworddialog.cpp" line="452"/>
         <source>Give the entry a name.</source>
         <translation type="unfinished">Adjon nevet a bejegyzésnek.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="434"/>
+        <location filename="../src/passworddialog.cpp" line="456"/>
         <source>A name cannot end in /.</source>
         <translation type="unfinished">A név nem végződhet / jelre.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="450"/>
-        <location filename="../src/passworddialog.cpp" line="459"/>
+        <location filename="../src/passworddialog.cpp" line="472"/>
+        <location filename="../src/passworddialog.cpp" line="481"/>
         <source>That name would resolve outside the password store.</source>
         <translation type="unfinished">Ez a név a jelszótárolón kívülre mutatna.</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="2240"/>
-        <location filename="../src/passworddialog.cpp" line="403"/>
+        <location filename="../src/mainwindow.cpp" line="2286"/>
+        <location filename="../src/passworddialog.cpp" line="425"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
         <translation type="unfinished">A ponttal kezdődő név vagy mappa rejtve lenne a listában.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="409"/>
+        <location filename="../src/passworddialog.cpp" line="431"/>
         <source>%1 lies behind a symbolic link or junction, outside the password store.</source>
         <translation type="unfinished">A(z) %1 szimbolikus link vagy junction mögött található, a jelszótárolón kívül.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="414"/>
+        <location filename="../src/passworddialog.cpp" line="436"/>
         <source>An entry called %1 already exists.</source>
         <translation type="unfinished">Már létezik %1 nevű bejegyzés.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="417"/>
+        <location filename="../src/passworddialog.cpp" line="439"/>
         <source>%1 is a folder.</source>
         <translation type="unfinished">A(z) %1 egy mappa.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="478"/>
+        <location filename="../src/passworddialog.cpp" line="500"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
         <translation type="unfinished">A mappa elérési útja fent le van rövidítve; mentés előtt tartsa fölötte a mutatót, hogy teljes egészében elolvashassa.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="500"/>
+        <location filename="../src/passworddialog.cpp" line="522"/>
         <source>Could not create the folder %1.</source>
         <translation type="unfinished">Nem sikerült létrehozni a(z) %1 mappát.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="888"/>
+        <location filename="../src/passworddialog.cpp" line="910"/>
         <source>Remove field</source>
         <translation type="unfinished">Mező eltávolítása</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1063"/>
+        <location filename="../src/passworddialog.cpp" line="1085"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation type="unfinished">
             <numerusform>Ebben a bejegyzésben van egy %n karakteres sor, amely túl hosszú ahhoz, hogy itt szerkeszthető legyen.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="573"/>
+        <location filename="../src/passworddialog.cpp" line="595"/>
         <source>A field called %1 already exists.</source>
         <translation type="unfinished">Már létezik %1 nevű mező.</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="659"/>
+        <location filename="../src/passworddialog.cpp" line="681"/>
         <source>otpauth:// URI or base32 secret</source>
         <translation type="unfinished">otpauth:// URI vagy base32 titok</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="700"/>
+        <location filename="../src/passworddialog.cpp" line="722"/>
         <source>Invalid OTP secret</source>
         <translation type="unfinished">Érvénytelen OTP-titok</translation>
     </message>
     <message>
-        <location filename="../src/passworddialog.cpp" line="1020"/>
+        <location filename="../src/passworddialog.cpp" line="1042"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
         <translation type="unfinished">Ez a bejegyzés olyan bájtokat tartalmaz, amelyeket a QtPass nem tud változatlanul menteni, ezért itt nem szerkeszthető.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/passworddialog.cpp" line="1046"/>
+        <location filename="../src/passworddialog.cpp" line="1068"/>
         <source>This entry has %n line(s), too many to edit here.</source>
         <translation type="unfinished">
             <numerusform>Ez a bejegyzés %n sorból áll, ez túl sok az itteni szerkesztéshez.</numerusform>
@@ -3952,7 +4005,7 @@ Egy másik mappából átmásolt bejegyzés így kerülhet ide. Mégis folytatja
         <translation>LTR</translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="1204"/>
+        <location filename="../src/mainwindow.cpp" line="1246"/>
         <location filename="../src/passworddisplaypanel.cpp" line="95"/>
         <location filename="../src/passworddisplaypanel.cpp" line="222"/>
         <location filename="../src/passworddisplaypanel.cpp" line="258"/>
@@ -4241,7 +4294,7 @@ Előbb commitolja, távolítsa el vagy hagyja figyelmen kívül őket a Gittel, 
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Mentve, de nem commitelve</translation>
+        <translation type="unfinished">Mentve, de nem commitolva</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
@@ -4255,7 +4308,7 @@ Előbb commitolja, távolítsa el vagy hagyja figyelmen kívül őket a Gittel, 
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Törölve, de nem commitelve</translation>
+        <translation type="unfinished">Törölve, de nem commitolva</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
@@ -4580,7 +4633,7 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
         <translation>Nem sikerült lekérni az elérhető GPG-kulcsok listáját</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/usersdialog.cpp" line="178"/>
+        <location filename="../src/usersdialog.cpp" line="180"/>
         <source>%n folder(s) below this one have their own recipients, which saving here does not change: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;. Shown when changing the recipients of a folder that has folders with their own list below it.</extracomment>
         <translation type="unfinished">
@@ -4588,7 +4641,7 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/usersdialog.cpp" line="186"/>
+        <location filename="../src/usersdialog.cpp" line="188"/>
         <source>%n folder(s) below this one could not be read, so whether they have their own recipients is unknown: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;, that QtPass could not read: no permission, or a name in them that is not valid UTF-8.</extracomment>
         <translation type="unfinished">
@@ -4596,72 +4649,77 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
         </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="416"/>
+        <location filename="../src/usersdialog.cpp" line="418"/>
         <source>Matches more than one key; kept as written</source>
         <translation type="unfinished">Több kulcsra is illeszkedik; a beírt formában megtartva</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="436"/>
+        <location filename="../src/usersdialog.cpp" line="439"/>
         <source>Keys could not be checked; kept as written</source>
         <translation type="unfinished">A kulcsok nem ellenőrizhetők; a beírt formában megtartva</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="438"/>
+        <location filename="../src/usersdialog.cpp" line="443"/>
         <source>Held by more than one key; kept as written</source>
         <translation type="unfinished">Több kulcsra is illeszkedik; a beírt formában megtartva</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="464"/>
+        <location filename="../src/usersdialog.cpp" line="444"/>
+        <source>Only a subkey of another key; kept as written</source>
+        <translation type="unfinished">Csak egy másik kulcs alkulcsa; a beírt formában megtartva</translation>
+    </message>
+    <message>
+        <location filename="../src/usersdialog.cpp" line="470"/>
         <source>Not checked; kept as written</source>
         <translation type="unfinished">Nincs ellenőrizve; a beírt formában megtartva</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="472"/>
+        <location filename="../src/usersdialog.cpp" line="478"/>
         <source>Key not found in keyring, or not usable</source>
         <translation type="unfinished">A kulcs nem található a kulcstartóban, vagy nem használható</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="540"/>
+        <location filename="../src/usersdialog.cpp" line="546"/>
         <source>Not looked up in keyring</source>
         <translation type="unfinished">Nem lett megkeresve a kulcstartóban</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="554"/>
+        <location filename="../src/usersdialog.cpp" line="560"/>
         <source>Key not found in keyring</source>
         <translation>Kulcs nem található a kulcstartóban</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="606"/>
+        <location filename="../src/usersdialog.cpp" line="612"/>
         <source>Recipients not changed</source>
         <translation type="unfinished">A címzettek nem változtak</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="607"/>
+        <location filename="../src/usersdialog.cpp" line="613"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
         <translation type="unfinished">A mappa címzettlistája megváltozott, amíg ez a párbeszédablak nyitva volt, például egy Gitből érkezett frissítés miatt. Az OK visszaírta volna a régi listát. Zárja be ezt a párbeszédablakot, és nyissa meg újra az új lista megtekintéséhez.</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="789"/>
+        <location filename="../src/usersdialog.cpp" line="795"/>
         <source>created</source>
         <translation>létrehozva</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="793"/>
+        <location filename="../src/usersdialog.cpp" line="799"/>
         <source>expires</source>
         <translation>lejár</translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="816"/>
+        <location filename="../src/usersdialog.cpp" line="822"/>
         <source>[INVALID] </source>
         <translation>[ÉRVÉNYTELEN] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="812"/>
+        <location filename="../src/usersdialog.cpp" line="818"/>
         <source>[EXPIRED] </source>
         <translation>[LEJÁRT] </translation>
     </message>
     <message>
-        <location filename="../src/usersdialog.cpp" line="820"/>
+        <location filename="../src/usersdialog.cpp" line="826"/>
         <source>[PARTIAL] </source>
         <translation>[RÉSZLEGES] </translation>
     </message>
@@ -4669,34 +4727,34 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
 <context>
     <name>Util</name>
     <message>
-        <location filename="../src/util.cpp" line="1859"/>
+        <location filename="../src/util.cpp" line="1870"/>
         <source>Cannot create a temporary file next to %1: %2</source>
         <translation type="unfinished">Nem hozható létre ideiglenes fájl a(z) %1 mellett: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1871"/>
-        <location filename="../src/util.cpp" line="1963"/>
-        <location filename="../src/util.cpp" line="1993"/>
+        <location filename="../src/util.cpp" line="1882"/>
+        <location filename="../src/util.cpp" line="1974"/>
+        <location filename="../src/util.cpp" line="2004"/>
         <source>Cannot write %1: %2</source>
         <translation type="unfinished">A(z) %1 nem írható: %2</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1896"/>
+        <location filename="../src/util.cpp" line="1907"/>
         <source>Failed to replace %1.</source>
         <translation type="unfinished">Nem sikerült lecserélni a(z) %1 fájlt.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1901"/>
+        <location filename="../src/util.cpp" line="1912"/>
         <source>%1 already exists.</source>
         <translation type="unfinished">A(z) %1 már létezik.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1903"/>
+        <location filename="../src/util.cpp" line="1914"/>
         <source>Failed to write %1.</source>
         <translation type="unfinished">Nem sikerült írni a(z) %1 fájlt.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1950"/>
+        <location filename="../src/util.cpp" line="1961"/>
         <source>%1 was swapped for another file while it was written.</source>
         <translation type="unfinished">A(z) %1 fájlt írás közben egy másik fájlra cserélték.</translation>
     </message>
@@ -4705,12 +4763,12 @@ Az [ÉRVÉNYTELEN] és [LEJÁRT] bejegyzésekhez nem lehet titkosítani; a [RÉS
         <translation type="obsolete">A(z) %1 fájlt írás közben egy linkre cserélték.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1976"/>
+        <location filename="../src/util.cpp" line="1987"/>
         <source>Cannot read %1.</source>
         <translation type="unfinished">A(z) %1 nem olvasható.</translation>
     </message>
     <message>
-        <location filename="../src/util.cpp" line="1986"/>
+        <location filename="../src/util.cpp" line="1997"/>
         <source>Cannot read %1: %2</source>
         <translation type="unfinished">A(z) %1 nem olvasható: %2</translation>
     </message>
