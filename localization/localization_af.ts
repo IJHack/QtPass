@@ -773,27 +773,27 @@ Jy sal nie die gebruikerslys kan verander nie!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull het misluk</translation>
+        <translation>Git pull het misluk</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Kon nie ná die pull nagaan of die stoor onsamegevoegde lêers het nie. Kontroleer dit met git voordat jy herenkripteer.</translation>
+        <translation>Kon nie ná die pull nagaan of die stoor onsamegevoegde lêers het nie. Kontroleer dit met git voordat jy herenkripteer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Die pull het die wagwoordstoor met onsaamgevoegde lêers gelaat. Los die konflik op voordat jy herenkripteer.</translation>
+        <translation>Die pull het die wagwoordstoor met onsaamgevoegde lêers gelaat. Los die konflik op voordat jy herenkripteer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Die pull het gestop voordat die stoor bygewerk was met sy remote, en het dalk lêers van die gehaalde commits daarin gelaat. Gaan die stoor met git na voordat jy herenkripteer.</translation>
+        <translation>Die pull het gestop voordat die stoor bygewerk was met sy remote, en het dalk lêers van die gehaalde commits daarin gelaat. Gaan die stoor met git na voordat jy herenkripteer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull het misluk; die wagwoordstoor word herenkripteer soos dit is</translation>
+        <translation>Git pull het misluk; die wagwoordstoor word herenkripteer soos dit is</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1788,13 +1788,13 @@ Tog stop?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Versteekte lêergids</translation>
+        <translation>Versteekte lêergids</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">&apos;n Lêergids wat met &apos;n punt begin, sou uit die lys versteek word: %1</translation>
+        <translation>&apos;n Lêergids wat met &apos;n punt begin, sou uit die lys versteek word: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1971,17 +1971,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Wagwoordgenerering het misluk</translation>
+        <translation>Wagwoordgenerering het misluk</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) het geen wagwoord gegee nie. Kyk na die pwgen-program in die instellings, of skakel &quot;Gebruik pwgen&quot; af.</translation>
+        <translation>pwgen (&quot;%1&quot;) het geen wagwoord gegee nie. Kyk na die pwgen-program in die instellings, of skakel &quot;Gebruik pwgen&quot; af.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Kon nie pwgen (&quot;%1&quot;) laat loop nie. Kyk na die pwgen-program in die instellings, of skakel &quot;Gebruik pwgen&quot; af.</translation>
+        <translation>Kon nie pwgen (&quot;%1&quot;) laat loop nie. Kyk na die pwgen-program in die instellings, of skakel &quot;Gebruik pwgen&quot; af.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2050,12 +2050,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Opdatering aan die gang</translation>
+        <translation>Opdatering aan die gang</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Die wagwoordstoor word tans opgedateer (&apos;n Git pull is aan die gang). Wag totdat dit klaar is en probeer dan weer.</translation>
+        <translation>Die wagwoordstoor word tans opgedateer (&apos;n Git pull is aan die gang). Wag totdat dit klaar is en probeer dan weer.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2222,7 +2222,7 @@ As jy nie verander het wie hierdie gids mag lees nie, is sy ontvangerlys dalk ve
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Hierdie inskrywing het &apos;n reël van %n karakter, te lank om hier te redigeer.</numerusform>
             <numerusform>Hierdie inskrywing het &apos;n reël van %n karakters, te lank om hier te redigeer.</numerusform>
         </translation>
@@ -2231,7 +2231,7 @@ As jy nie verander het wie hierdie gids mag lees nie, is sy ontvangerlys dalk ve
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">&apos;n Naam of lêergids wat met &apos;n punt begin, sou uit die lys versteek word.</translation>
+        <translation>&apos;n Naam of lêergids wat met &apos;n punt begin, sou uit die lys versteek word.</translation>
     </message>
 </context>
 <context>
@@ -2397,18 +2397,18 @@ As jy nie verander het wie hierdie gids mag lees nie, is sy ontvangerlys dalk ve
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Kan nie die ontvangerslyste nagaan nie</translation>
+        <translation>Kan nie die ontvangerslyste nagaan nie</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 bevat &apos;n lêer of lêergids waarvan die naam nie geldige UTF-8 is nie. QtPass kan nie sien wat agter daardie naam is nie, terwyl pass dit wel sou herenkripteer, dus is niks verander nie. Hernoem dit en probeer dan weer.</translation>
+        <translation>%1 bevat &apos;n lêer of lêergids waarvan die naam nie geldige UTF-8 is nie. QtPass kan nie sien wat agter daardie naam is nie, terwyl pass dit wel sou herenkripteer, dus is niks verander nie. Hernoem dit en probeer dan weer.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">dit is &apos;n skakel na &apos;n lêer wat nie bestaan nie</translation>
+        <translation>dit is &apos;n skakel na &apos;n lêer wat nie bestaan nie</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2480,28 +2480,28 @@ As jy nie verander het wie hierdie gids mag lees nie, is sy ontvangerlys dalk ve
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Geskrap, nie gecommit nie</translation>
+        <translation>Geskrap, nie gecommit nie</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dit is weg uit die stoor, maar Git het die verwydering nie aangeteken nie, dus is dit nie gepush nie, en &apos;n pull of &apos;n spanmaat se kopie het dit steeds:
+        <translation>Dit is weg uit die stoor, maar Git het die verwydering nie aangeteken nie, dus is dit nie gepush nie, en &apos;n pull of &apos;n spanmaat se kopie het dit steeds:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Gestoor, nie gecommit nie</translation>
+        <translation>Gestoor, nie gecommit nie</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Die verandering is in die stoor, maar Git het dit nie aangeteken nie, dus is dit nie gepush nie, en &apos;n pull kan dit oorskryf (&quot;!!&quot; merk &apos;n lêer wat Git ignoreer):
+        <translation>Die verandering is in die stoor, maar Git het dit nie aangeteken nie, dus is dit nie gepush nie, en &apos;n pull kan dit oorskryf (&quot;!!&quot; merk &apos;n lêer wat Git ignoreer):
 
 %1</translation>
     </message>
