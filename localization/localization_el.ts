@@ -717,27 +717,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Το Git pull απέτυχε</translation>
+        <translation>Το Git pull απέτυχε</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Δεν ήταν δυνατός ο έλεγχος του χώρου αποθήκευσης για μη συγχωνευμένα αρχεία μετά το pull. Ελέγξτε τον με το git πριν από την επανακρυπτογράφηση.</translation>
+        <translation>Δεν ήταν δυνατός ο έλεγχος του χώρου αποθήκευσης για μη συγχωνευμένα αρχεία μετά το pull. Ελέγξτε τον με το git πριν από την επανακρυπτογράφηση.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Το pull άφησε τον χώρο αποθήκευσης με μη συγχωνευμένα αρχεία. Επιλύστε τη σύγκρουση πριν την επανακρυπτογράφηση.</translation>
+        <translation>Το pull άφησε τον χώρο αποθήκευσης με μη συγχωνευμένα αρχεία. Επιλύστε τη σύγκρουση πριν την επανακρυπτογράφηση.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Η λήψη (pull) σταμάτησε πριν ο χώρος αποθήκευσης ενημερωθεί πλήρως από το απομακρυσμένο αποθετήριό του και μπορεί να άφησε σε αυτόν αρχεία από τις υποβολές που λήφθηκαν. Ελέγξτε τον χώρο αποθήκευσης με το git πριν από την επανακρυπτογράφηση.</translation>
+        <translation>Η λήψη (pull) σταμάτησε πριν ο χώρος αποθήκευσης ενημερωθεί πλήρως από το απομακρυσμένο αποθετήριό του και μπορεί να άφησε σε αυτόν αρχεία από τις υποβολές που λήφθηκαν. Ελέγξτε τον χώρο αποθήκευσης με το git πριν από την επανακρυπτογράφηση.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Το Git pull απέτυχε, επανακρυπτογράφηση του χώρου αποθήκευσης ως έχει</translation>
+        <translation>Το Git pull απέτυχε, επανακρυπτογράφηση του χώρου αποθήκευσης ως έχει</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1571,13 +1571,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Κρυφός φάκελος</translation>
+        <translation>Κρυφός φάκελος</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Ένας φάκελος που ξεκινά με τελεία θα ήταν κρυμμένος από τη λίστα: %1</translation>
+        <translation>Ένας φάκελος που ξεκινά με τελεία θα ήταν κρυμμένος από τη λίστα: %1</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2244"/>
@@ -1765,17 +1765,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Αποτυχία δημιουργίας κωδικού πρόσβασης</translation>
+        <translation>Αποτυχία δημιουργίας κωδικού πρόσβασης</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Το pwgen (&quot;%1&quot;) δεν έδωσε κωδικό πρόσβασης. Ελέγξτε το πρόγραμμα pwgen στις ρυθμίσεις ή απενεργοποιήστε το &quot;Χρησιμοποιήστε pwgen&quot;.</translation>
+        <translation>Το pwgen (&quot;%1&quot;) δεν έδωσε κωδικό πρόσβασης. Ελέγξτε το πρόγραμμα pwgen στις ρυθμίσεις ή απενεργοποιήστε το &quot;Χρησιμοποιήστε pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Δεν ήταν δυνατή η εκτέλεση του pwgen (&quot;%1&quot;). Ελέγξτε το πρόγραμμα pwgen στις ρυθμίσεις ή απενεργοποιήστε το &quot;Χρησιμοποιήστε pwgen&quot;.</translation>
+        <translation>Δεν ήταν δυνατή η εκτέλεση του pwgen (&quot;%1&quot;). Ελέγξτε το πρόγραμμα pwgen στις ρυθμίσεις ή απενεργοποιήστε το &quot;Χρησιμοποιήστε pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1844,12 +1844,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Ενημέρωση σε εξέλιξη</translation>
+        <translation>Ενημέρωση σε εξέλιξη</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Ο χώρος αποθήκευσης κωδικών πρόσβασης ενημερώνεται (εκτελείται Git pull). Περιμένετε μέχρι να ολοκληρωθεί και μετά δοκιμάστε ξανά.</translation>
+        <translation>Ο χώρος αποθήκευσης κωδικών πρόσβασης ενημερώνεται (εκτελείται Git pull). Περιμένετε μέχρι να ολοκληρωθεί και μετά δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2016,7 +2016,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Αυτή η καταχώριση έχει μια γραμμή %n χαρακτήρα, πολύ μεγάλη για επεξεργασία εδώ.</numerusform>
             <numerusform>Αυτή η καταχώριση έχει μια γραμμή %n χαρακτήρων, πολύ μεγάλη για επεξεργασία εδώ.</numerusform>
         </translation>
@@ -2025,7 +2025,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Ένα όνομα ή ένας φάκελος που ξεκινά με τελεία θα ήταν κρυμμένο από τη λίστα.</translation>
+        <translation>Ένα όνομα ή ένας φάκελος που ξεκινά με τελεία θα ήταν κρυμμένο από τη λίστα.</translation>
     </message>
 </context>
 <context>
@@ -2191,18 +2191,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Δεν είναι δυνατός ο έλεγχος των λιστών παραληπτών</translation>
+        <translation>Δεν είναι δυνατός ο έλεγχος των λιστών παραληπτών</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">Το %1 περιέχει ένα αρχείο ή φάκελο του οποίου το όνομα δεν είναι έγκυρο UTF-8. Το QtPass δεν μπορεί να δει τι υπάρχει πίσω από αυτό το όνομα, ενώ το pass θα το επανακρυπτογραφούσε, οπότε δεν άλλαξε τίποτα. Μετονομάστε το και δοκιμάστε ξανά.</translation>
+        <translation>Το %1 περιέχει ένα αρχείο ή φάκελο του οποίου το όνομα δεν είναι έγκυρο UTF-8. Το QtPass δεν μπορεί να δει τι υπάρχει πίσω από αυτό το όνομα, ενώ το pass θα το επανακρυπτογραφούσε, οπότε δεν άλλαξε τίποτα. Μετονομάστε το και δοκιμάστε ξανά.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">είναι σύνδεσμος προς αρχείο που δεν υπάρχει</translation>
+        <translation>είναι σύνδεσμος προς αρχείο που δεν υπάρχει</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2274,28 +2274,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Διαγράφηκε, χωρίς υποβολή</translation>
+        <translation>Διαγράφηκε, χωρίς υποβολή</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Αυτό δεν υπάρχει πλέον στον χώρο αποθήκευσης, αλλά το Git δεν κατέγραψε την αφαίρεση, οπότε δεν έχει σταλεί, και μια λήψη ή το αντίγραφο ενός συναδέλφου το έχει ακόμα:
+        <translation>Αυτό δεν υπάρχει πλέον στον χώρο αποθήκευσης, αλλά το Git δεν κατέγραψε την αφαίρεση, οπότε δεν έχει σταλεί, και μια λήψη ή το αντίγραφο ενός συναδέλφου το έχει ακόμα:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Αποθηκεύτηκε, χωρίς υποβολή (commit)</translation>
+        <translation>Αποθηκεύτηκε, χωρίς υποβολή (commit)</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Η αλλαγή βρίσκεται στον χώρο αποθήκευσης, αλλά το Git δεν την κατέγραψε, οπότε δεν έχει σταλεί και μια λήψη (pull) μπορεί να την αντικαταστήσει (το «!!» σημειώνει ένα αρχείο που το Git αγνοεί):
+        <translation>Η αλλαγή βρίσκεται στον χώρο αποθήκευσης, αλλά το Git δεν την κατέγραψε, οπότε δεν έχει σταλεί και μια λήψη (pull) μπορεί να την αντικαταστήσει (το «!!» σημειώνει ένα αρχείο που το Git αγνοεί):
 
 %1</translation>
     </message>
