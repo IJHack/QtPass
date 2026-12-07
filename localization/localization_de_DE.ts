@@ -11,7 +11,7 @@
     <message>
         <location filename="../src/clipboardmanager.cpp" line="287"/>
         <source>Clipboard restored</source>
-        <translation type="unfinished">Zwischenablage wiederhergestellt</translation>
+        <translation>Zwischenablage wiederhergestellt</translation>
     </message>
     <message>
         <location filename="../src/clipboardmanager.cpp" line="288"/>
@@ -275,17 +275,17 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="477"/>
         <source>Words, separated by commas. A field counts when its name holds one of them as whole words, in any case: &quot;key&quot; hides &quot;API key&quot;, not &quot;keyboard layout&quot;. So it would rather hide too much: &quot;Public key&quot; and &quot;Password hint&quot; are hidden too; take a word out to show them.</source>
-        <translation type="unfinished">Wörter, durch Kommas getrennt. Ein Feld zählt, wenn sein Name eines dieser Wörter als vollständiges Wort enthält, unabhängig von Groß- und Kleinschreibung: &quot;key&quot; versteckt &quot;API key&quot;, nicht &quot;keyboard layout&quot;. Im Zweifel wird also eher zu viel verborgen: &quot;Public key&quot; und &quot;Password hint&quot; sind ebenfalls versteckt; entfernen Sie ein Wort, um sie anzuzeigen.</translation>
+        <translation>Wörter, durch Kommas getrennt. Ein Feld zählt, wenn sein Name eines dieser Wörter als vollständiges Wort enthält, unabhängig von Groß- und Kleinschreibung: &quot;key&quot; versteckt &quot;API key&quot;, nicht &quot;keyboard layout&quot;. Im Zweifel wird also eher zu viel verborgen: &quot;Public key&quot; und &quot;Password hint&quot; sind ebenfalls versteckt; entfernen Sie ein Wort, um sie anzuzeigen.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="496"/>
         <source>Hide every field</source>
-        <translation type="unfinished">Alle Felder ausblenden</translation>
+        <translation>Alle Felder ausblenden</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="499"/>
         <source>Every field behind the eye button, not only the secrets: for shared screens and presenting. The notes below the fields and the OTP code stay visible; &quot;Hide content&quot; hides those too.</source>
-        <translation type="unfinished">Alle Felder hinter der Augen-Schaltfläche, nicht nur die Geheimnisse: für geteilte Bildschirme und Präsentationen. Die Notizen unter den Feldern und der OTP-Code bleiben sichtbar; &quot;Inhalt ausblenden&quot; blendet auch diese aus.</translation>
+        <translation>Alle Felder hinter der Augen-Schaltfläche, nicht nur die Geheimnisse: für geteilte Bildschirme und Präsentationen. Die Notizen unter den Feldern und der OTP-Code bleiben sichtbar; &quot;Inhalt ausblenden&quot; blendet auch diese aus.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="1000"/>
@@ -364,7 +364,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="223"/>
         <source>Enable content search</source>
-        <translation type="unfinished">Inhaltssuche aktivieren</translation>
+        <translation>Inhaltssuche aktivieren</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="352"/>
@@ -375,12 +375,12 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="362"/>
         <source>When the clipboard is cleared, put back what was on it before the copy, as pass -c does, unless something else was copied meanwhile. Text only: formatting is not restored. That text stays in memory until then. Where the clipboard cannot be read without focus (some Wayland desktops), it is cleared instead.</source>
-        <translation type="unfinished">Beim Leeren der Zwischenablage den vorherigen Inhalt wiederherstellen, wie es &quot;pass -c&quot; tut, es sei denn, währenddessen wurde etwas anderes kopiert. Nur Text: Formatierung wird nicht wiederhergestellt. Dieser Text bleibt bis dahin im Speicher. Wo die Zwischenablage ohne Fokus nicht gelesen werden kann (einige Wayland-Desktops), wird sie stattdessen gelöscht.</translation>
+        <translation>Beim Leeren der Zwischenablage den vorherigen Inhalt wiederherstellen, wie es &quot;pass -c&quot; tut, es sei denn, währenddessen wurde etwas anderes kopiert. Nur Text: Formatierung wird nicht wiederhergestellt. Dieser Text bleibt bis dahin im Speicher. Wo die Zwischenablage ohne Fokus nicht gelesen werden kann (einige Wayland-Desktops), wird sie stattdessen gelöscht.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="365"/>
         <source>Restore the previous clipboard</source>
-        <translation type="unfinished">Vorherige Zwischenablage wiederherstellen</translation>
+        <translation>Vorherige Zwischenablage wiederherstellen</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="439"/>
@@ -396,12 +396,12 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="467"/>
         <source>Also hide other secrets:</source>
-        <translation type="unfinished">Auch andere Geheimnisse verbergen:</translation>
+        <translation>Auch andere Geheimnisse verbergen:</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="470"/>
         <source>Hide fields that hold a secret too, not only the password: a field whose name holds one of these words. Off: only the password is hidden.</source>
-        <translation type="unfinished">Felder verbergen, die ebenfalls Geheimnisse enthalten, nicht nur das Kennwort: ein Feld, dessen Name eines dieser Wörter enthält. Aus: Nur das Kennwort wird versteckt.</translation>
+        <translation>Felder verbergen, die ebenfalls Geheimnisse enthalten, nicht nur das Kennwort: ein Feld, dessen Name eines dieser Wörter enthält. Aus: Nur das Kennwort wird versteckt.</translation>
     </message>
     <message>
         <source>Words, separated by commas. A field counts when its name holds one of them as whole words, in any case: &quot;key&quot; hides &quot;API key&quot;, not &quot;keyboard layout&quot;. That errs on the hidden side: &quot;Public key&quot; and &quot;Password hint&quot; are hidden too; take a word out to show them.</source>
@@ -410,12 +410,12 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="484"/>
         <source>Default</source>
-        <translation type="unfinished">Standard</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="487"/>
         <source>Put back the default words: pin, card codes, keys, tokens, recovery codes and the like.</source>
-        <translation type="unfinished">Standardwörter wiederherstellen: PIN, Karten-Codes, Schlüssel, Token, Wiederherstellungs-Codes und ähnliche.</translation>
+        <translation>Standardwörter wiederherstellen: PIN, Karten-Codes, Schlüssel, Token, Wiederherstellungs-Codes und ähnliche.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="557"/>
@@ -439,7 +439,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.ui" line="1017"/>
         <source>Use a Git repository in a folder above the store</source>
-        <translation type="unfinished">Git-Repository in einem Ordner oberhalb des Kennwortspeichers verwenden</translation>
+        <translation>Git-Repository in einem Ordner oberhalb des Kennwortspeichers verwenden</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="1100"/>
@@ -598,7 +598,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="389"/>
         <source>A profile name cannot contain / or \</source>
-        <translation type="unfinished">Ein Profilname darf weder / noch \ enthalten</translation>
+        <translation>Ein Profilname darf weder / noch \ enthalten</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="391"/>
@@ -613,12 +613,12 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="548"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
-        <translation type="unfinished">%1 signiert mit demselben Schlüssel für einen anderen Speicher. Eine Liste der Empfänger, die für einen dieser Speicher signiert wurde, wird im anderen akzeptiert: Verwenden Sie für jeden Speicher, dessen Empfänger unterschiedlich sind, einen separaten Signierschlüssel.</translation>
+        <translation>%1 signiert mit demselben Schlüssel für einen anderen Speicher. Eine Liste der Empfänger, die für einen dieser Speicher signiert wurde, wird im anderen akzeptiert: Verwenden Sie für jeden Speicher, dessen Empfänger unterschiedlich sind, einen separaten Signierschlüssel.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="576"/>
         <source>pass commits changes in %1 to the Git repository in %2: with a colon in the store&apos;s path, pass cannot keep Git to the store. Run &quot;git init&quot; in the store, or use native Git/GPG.</source>
-        <translation type="unfinished">pass committet Änderungen in %1 in das Git-Repository in %2: Mit einem Doppelpunkt im Pfad des Kennwortspeichers kann pass Git nicht auf den Kennwortspeicher beschränken. Führen Sie &quot;git init&quot; im Kennwortspeicher aus oder verwenden Sie natives Git/GPG.</translation>
+        <translation>pass committet Änderungen in %1 in das Git-Repository in %2: Mit einem Doppelpunkt im Pfad des Kennwortspeichers kann pass Git nicht auf den Kennwortspeicher beschränken. Führen Sie &quot;git init&quot; im Kennwortspeicher aus oder verwenden Sie natives Git/GPG.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="599"/>
@@ -832,12 +832,12 @@ Der Wert wird dennoch wie eingegeben gespeichert.</translation>
     <message>
         <location filename="../src/configdialog.ui" line="895"/>
         <source>One field name per line. A line such as &quot;# secret: pin, cvv&quot; marks fields to hide like the password while &quot;Hide password&quot; is on. The same line works in the store&apos;s .templates file, where it counts for every entry of the store, not only those made with that template.</source>
-        <translation type="unfinished">Ein Feldname pro Zeile. Eine Zeile wie &quot;# secret: pin, cvv&quot; kennzeichnet Felder, die wie das Kennwort ausgeblendet werden, solange &quot;Kennwort ausblenden&quot; aktiviert ist. Dieselbe Zeile funktioniert auch in der Datei .templates des Kennwortspeichers; dort gilt sie für jeden Eintrag im Speicher, nicht nur für solche, die mit diesem Template erstellt wurden.</translation>
+        <translation>Ein Feldname pro Zeile. Eine Zeile wie &quot;# secret: pin, cvv&quot; kennzeichnet Felder, die wie das Kennwort ausgeblendet werden, solange &quot;Kennwort ausblenden&quot; aktiviert ist. Dieselbe Zeile funktioniert auch in der Datei .templates des Kennwortspeichers; dort gilt sie für jeden Eintrag im Speicher, nicht nur für solche, die mit diesem Template erstellt wurden.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="1014"/>
         <source>When the store has no Git repository of its own, use the one in a folder above it. Off by default, as with pass, so a store inside another repository (dotfiles, say) is never committed or pushed there by mistake. Native Git only: pass always stops at the store.</source>
-        <translation type="unfinished">Wenn der Kennwortspeicher kein eigenes Git-Repository hat, das in einem übergeordneten Ordner verwenden. Standardmäßig aus, wie bei pass, damit ein Kennwortspeicher in einem anderen Repository (etwa Dotfiles) dort nie versehentlich committet oder gepusht wird. Nur natives Git: pass hält immer beim Kennwortspeicher an.</translation>
+        <translation>Wenn der Kennwortspeicher kein eigenes Git-Repository hat, das in einem übergeordneten Ordner verwenden. Standardmäßig aus, wie bei pass, damit ein Kennwortspeicher in einem anderen Repository (etwa Dotfiles) dort nie versehentlich committet oder gepusht wird. Nur natives Git: pass hält immer beim Kennwortspeicher an.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.ui" line="1164"/>
@@ -1048,7 +1048,7 @@ e-mail</translation>
         <location filename="../src/realpass.cpp" line="964"/>
         <location filename="../src/realpass.cpp" line="1098"/>
         <source>%1 was stopped</source>
-        <translation type="unfinished">%1 wurde angehalten</translation>
+        <translation>%1 wurde angehalten</translation>
     </message>
     <message>
         <location filename="../src/executor.cpp" line="879"/>
@@ -1118,7 +1118,7 @@ e-mail</translation>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="81"/>
         <source>%1 is a symbolic link, so the key was not saved there. Choose another name.</source>
-        <translation type="unfinished">%1 ist ein symbolischer Link, daher wurde der Schlüssel dort nicht gespeichert. Wählen Sie einen anderen Namen.</translation>
+        <translation>%1 ist ein symbolischer Link, daher wurde der Schlüssel dort nicht gespeichert. Wählen Sie einen anderen Namen.</translation>
     </message>
     <message>
         <location filename="../src/exportpublickeydialog.cpp" line="88"/>
@@ -1154,7 +1154,7 @@ e-mail</translation>
     <message numerus="yes">
         <location filename="../src/filecontent.cpp" line="257"/>
         <source>… %n more line(s) not shown</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>… %n weitere Zeile nicht angezeigt</numerusform>
             <numerusform>… %n weitere Zeilen nicht angezeigt</numerusform>
         </translation>
@@ -1284,19 +1284,19 @@ e-mail</translation>
         <location filename="../src/gpgidgeneration.cpp" line="522"/>
         <source>The list carries more than one store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Die Liste enthält mehr als eine Speicher-ID-Zeile.</translation>
+        <translation>Die Liste enthält mehr als eine Speicher-ID-Zeile.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="533"/>
         <source>The store ID line is malformed: %1</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Die Speicher-ID-Zeile ist fehlerhaft: %1</translation>
+        <translation>Die Speicher-ID-Zeile ist fehlerhaft: %1</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="617"/>
         <source>The list carries a store ID line but no generation line.</source>
         <extracomment>The store ID line names the password store by its ID; see the other store ID line messages.</extracomment>
-        <translation type="unfinished">Die Liste enthält eine Speicher-ID-Zeile, aber keine Generationszeile.</translation>
+        <translation>Die Liste enthält eine Speicher-ID-Zeile, aber keine Generationszeile.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="736"/>
@@ -1348,7 +1348,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Die signierte Empfängerliste %1 trägt die Speicher-ID %2, unter der dieses Gerät einen anderen Kennwortspeicher kennt, und wird nicht verwendet. Möglicherweise wurde sie aus jenem Speicher hierher kopiert. Wenn dieser Speicher jener Speicher ist, in diesen Ordner verschoben oder kopiert, öffnen Sie ihn erneut (Profil wechseln oder neu starten) und beantworten Sie die Frage dazu.</translation>
+        <translation>Die signierte Empfängerliste %1 trägt die Speicher-ID %2, unter der dieses Gerät einen anderen Kennwortspeicher kennt, und wird nicht verwendet. Möglicherweise wurde sie aus jenem Speicher hierher kopiert. Wenn dieser Speicher jener Speicher ist, in diesen Ordner verschoben oder kopiert, öffnen Sie ihn erneut (Profil wechseln oder neu starten) und beantworten Sie die Frage dazu.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1363,13 +1363,13 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="913"/>
         <source>The signed recipient list %1 was written for another password store (store ID %2; this device knows this store as %3) and is not used. It may have been copied here from a store signed with the same key. If this store was set up again instead, removing %4 forgets the store IDs this device knows.</source>
-        <translation type="unfinished">Die signierte Empfängerliste %1 wurde für einen anderen Kennwortspeicher geschrieben (Speicher-ID %2; dieses Gerät kennt diesen Speicher als %3) und wird nicht verwendet. Möglicherweise wurde sie aus einem Speicher hierher kopiert, der mit demselben Schlüssel signiert ist. Wurde dieser Speicher stattdessen neu eingerichtet, vergisst das Entfernen von %4 die Speicher-IDs, die dieses Gerät kennt.</translation>
+        <translation>Die signierte Empfängerliste %1 wurde für einen anderen Kennwortspeicher geschrieben (Speicher-ID %2; dieses Gerät kennt diesen Speicher als %3) und wird nicht verwendet. Möglicherweise wurde sie aus einem Speicher hierher kopiert, der mit demselben Schlüssel signiert ist. Wurde dieser Speicher stattdessen neu eingerichtet, vergisst das Entfernen von %4 die Speicher-IDs, die dieses Gerät kennt.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="931"/>
         <source>The signed recipient list %1 carries no store ID line, while this device knows this store by its ID %2: it may have been written for another store and copied here, or by an older QtPass. A holder of the signing key gets through by opening Users, selecting the recipients afresh and saving, which writes the store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list that names the password store by its ID (%2 here).</extracomment>
-        <translation type="unfinished">Die signierte Empfängerliste %1 enthält keine Speicher-ID-Zeile, obwohl dieses Gerät diesen Kennwortspeicher unter seiner ID %2 kennt: Sie wurde vielleicht für einen anderen Kennwortspeicher geschrieben und hierher kopiert oder von einem älteren QtPass. Ein Inhaber des Signierschlüssels kommt weiter, indem er „Benutzer“ öffnet, die Empfänger neu auswählt und speichert; dadurch wird die Speicher-ID-Zeile geschrieben.</translation>
+        <translation>Die signierte Empfängerliste %1 enthält keine Speicher-ID-Zeile, obwohl dieses Gerät diesen Kennwortspeicher unter seiner ID %2 kennt: Sie wurde vielleicht für einen anderen Kennwortspeicher geschrieben und hierher kopiert oder von einem älteren QtPass. Ein Inhaber des Signierschlüssels kommt weiter, indem er „Benutzer“ öffnet, die Empfänger neu auswählt und speichert; dadurch wird die Speicher-ID-Zeile geschrieben.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="1016"/>
@@ -1397,7 +1397,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">Der Signierschlüssel %1 kommt in mehr als einem Schlüssel vor: %2. gpg könnte eine Signatur anhand jedes davon beurteilen, daher wird keine signierte Empfängerliste akzeptiert. Ein Schlüssel, der den Signierschlüssel einer anderen Person als Unterschlüssel enthält, wurde absichtlich so erstellt: Sehen Sie ihn sich an und löschen Sie ihn, wenn Sie ihn nicht erwartet haben.</translation>
+        <translation>Der Signierschlüssel %1 kommt in mehr als einem Schlüssel vor: %2. gpg könnte eine Signatur anhand jedes davon beurteilen, daher wird keine signierte Empfängerliste akzeptiert. Ein Schlüssel, der den Signierschlüssel einer anderen Person als Unterschlüssel enthält, wurde absichtlich so erstellt: Sehen Sie ihn sich an und löschen Sie ihn, wenn Sie ihn nicht erwartet haben.</translation>
     </message>
 </context>
 <context>
@@ -1464,17 +1464,17 @@ e-mail</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="542"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
-        <translation type="unfinished">%1 konnte nicht vollständig entfernt werden. Was entfernt werden konnte, ist weg; prüfen Sie, was darin noch übrig ist.</translation>
+        <translation>%1 konnte nicht vollständig entfernt werden. Was entfernt werden konnte, ist weg; prüfen Sie, was darin noch übrig ist.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="551"/>
         <source>Could not remove %1: %2</source>
-        <translation type="unfinished">%1 konnte nicht entfernt werden: %2</translation>
+        <translation>%1 konnte nicht entfernt werden: %2</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="575"/>
         <source>%1 is not inside the password store, or a folder name on the way holds a line break or another control character, which a signed list cannot record.</source>
-        <translation type="unfinished">%1 befindet sich nicht im Kennwortspeicher oder ein Ordnername auf dem Weg dorthin enthält einen Zeilenumbruch oder ein anderes Steuerzeichen, das eine signierte Liste nicht aufzeichnen kann.</translation>
+        <translation>%1 befindet sich nicht im Kennwortspeicher oder ein Ordnername auf dem Weg dorthin enthält einen Zeilenumbruch oder ein anderes Steuerzeichen, das eine signierte Liste nicht aufzeichnen kann.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="682"/>
@@ -1591,7 +1591,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="946"/>
         <source>%1 is not a regular file, so the recipients were not changed. Move it out of the way, then save the recipients again.</source>
-        <translation type="unfinished">%1 ist keine reguläre Datei, daher wurden die Empfänger nicht geändert. Verschieben Sie sie an einen anderen Ort und speichern Sie dann die Empfänger erneut.</translation>
+        <translation>%1 ist keine reguläre Datei, daher wurden die Empfänger nicht geändert. Verschieben Sie sie an einen anderen Ort und speichern Sie dann die Empfänger erneut.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="918"/>
@@ -1601,7 +1601,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="1000"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2).</source>
-        <translation type="unfinished">%1 kann nicht als Empfängerliste gelesen werden (eine normale Datei von höchstens %2).</translation>
+        <translation>%1 kann nicht als Empfängerliste gelesen werden (eine normale Datei von höchstens %2).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1122"/>
@@ -1636,7 +1636,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
-        <translation type="unfinished">Das Git-Repository des Kennwortspeichers enthält nicht zusammengeführte Dateien. Lösen Sie den Konflikt mit Git, bevor Sie neu verschlüsseln.</translation>
+        <translation>Das Git-Repository des Kennwortspeichers enthält nicht zusammengeführte Dateien. Lösen Sie den Konflikt mit Git, bevor Sie neu verschlüsseln.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2481"/>
@@ -1681,7 +1681,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
         <location filename="../src/imitatepass.cpp" line="1740"/>
         <location filename="../src/imitatepass.cpp" line="2143"/>
         <source>Unfinished Git operation</source>
-        <translation type="unfinished">Nicht abgeschlossene Git-Operation</translation>
+        <translation>Nicht abgeschlossene Git-Operation</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1787"/>
@@ -1712,7 +1712,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="1893"/>
         <source>Re-encrypting %1</source>
-        <translation type="unfinished">%1 wird neu verschlüsselt</translation>
+        <translation>%1 wird neu verschlüsselt</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1972"/>
@@ -1741,7 +1741,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
         <location filename="../src/imitatepass.cpp" line="1775"/>
         <location filename="../src/imitatepass.cpp" line="2010"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Der Pull wurde angehalten, bevor der Kennwortspeicher auf dem Stand seines Remotes war, und hat möglicherweise Dateien der abgerufenen Commits darin hinterlassen. Prüfen Sie den Kennwortspeicher mit git, bevor Sie neu verschlüsseln.</translation>
+        <translation>Der Pull wurde angehalten, bevor der Kennwortspeicher auf dem Stand seines Remotes war, und hat möglicherweise Dateien der abgerufenen Commits darin hinterlassen. Prüfen Sie den Kennwortspeicher mit git, bevor Sie neu verschlüsseln.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2016"/>
@@ -1751,7 +1751,7 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="2049"/>
         <source>%1 could not be read: its entries were not re-encrypted</source>
-        <translation type="unfinished">%1 konnte nicht gelesen werden: Die Einträge darin wurden nicht neu verschlüsselt</translation>
+        <translation>%1 konnte nicht gelesen werden: Die Einträge darin wurden nicht neu verschlüsselt</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="2053"/>
@@ -1774,22 +1774,22 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="2152"/>
         <source>Not part of the store</source>
-        <translation type="unfinished">Nicht Teil des Kennwortspeichers</translation>
+        <translation>Nicht Teil des Kennwortspeichers</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2153"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
-        <translation type="unfinished">%1 ist nach dem Pull ein symbolischer Link oder eine Junction, oder liegt dahinter. Worauf er verweist, gehört nicht zum Kennwortspeicher und bleibt unberührt.</translation>
+        <translation>%1 ist nach dem Pull ein symbolischer Link oder eine Junction, oder liegt dahinter. Worauf er verweist, gehört nicht zum Kennwortspeicher und bleibt unberührt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2171"/>
         <source>Recipients changed by the pull</source>
-        <translation type="unfinished">Empfänger durch den Pull geändert</translation>
+        <translation>Empfänger durch den Pull geändert</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2172"/>
         <source>The pull changed the recipients of %1 after you saved them, so nothing was re-encrypted: entries in it may still be encrypted to the previous recipients, and anyone you just removed may still be able to read them. Open the users dialog for that folder again, check the recipients, and save.</source>
-        <translation type="unfinished">Der Pull hat die Empfänger von %1 geändert, nachdem Sie sie gespeichert hatten, daher wurde nichts neu verschlüsselt: Einträge darin sind möglicherweise noch für die bisherigen Empfänger verschlüsselt, und alle, die Sie gerade entfernt haben, können sie möglicherweise weiterhin lesen. Öffnen Sie „Benutzer“ für diesen Ordner erneut, prüfen Sie die Empfänger und speichern Sie.</translation>
+        <translation>Der Pull hat die Empfänger von %1 geändert, nachdem Sie sie gespeichert hatten, daher wurde nichts neu verschlüsselt: Einträge darin sind möglicherweise noch für die bisherigen Empfänger verschlüsselt, und alle, die Sie gerade entfernt haben, können sie möglicherweise weiterhin lesen. Öffnen Sie „Benutzer“ für diesen Ordner erneut, prüfen Sie die Empfänger und speichern Sie.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1128"/>
@@ -1817,22 +1817,22 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
         <location filename="../src/imitatepass.cpp" line="191"/>
         <location filename="../src/imitatepass.cpp" line="2559"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished">Kein Git push: Eine frühere Neuverschlüsselung in diesem Kennwortspeicher wurde nicht abgeschlossen</translation>
+        <translation>Kein Git push: Eine frühere Neuverschlüsselung in diesem Kennwortspeicher wurde nicht abgeschlossen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="348"/>
         <source>anyone on the list: the entry&apos;s recipients cannot be told</source>
-        <translation type="unfinished">jeden auf der Liste: die Empfänger des Eintrags lassen sich nicht feststellen</translation>
+        <translation>jeden auf der Liste: die Empfänger des Eintrags lassen sich nicht feststellen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1131"/>
         <source>Leftovers from an earlier re-encryption</source>
-        <translation type="unfinished">Überbleibsel einer früheren Neuverschlüsselung</translation>
+        <translation>Überbleibsel einer früheren Neuverschlüsselung</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/imitatepass.cpp" line="1132"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Überbleibsel einer früheren Neuverschlüsselung muss geprüft werden, bevor der Vorgang starten kann:</numerusform>
             <numerusform>%n Überbleibsel einer früheren Neuverschlüsselung müssen geprüft werden, bevor der Vorgang starten kann:</numerusform>
         </translation>
@@ -1840,52 +1840,52 @@ Hiermit können keine neu hinzugefügefügten Kennwörter entschlüsselt werden!
     <message>
         <location filename="../src/imitatepass.cpp" line="1364"/>
         <source>%1 is no longer a regular file, or is too large, and was not re-encrypted.</source>
-        <translation type="unfinished">%1 ist keine reguläre Datei mehr oder ist zu groß und wurde nicht neu verschlüsselt.</translation>
+        <translation>%1 ist keine reguläre Datei mehr oder ist zu groß und wurde nicht neu verschlüsselt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2378"/>
         <source>%1 is no longer a regular file, or lies behind a link, and was not re-encrypted.</source>
-        <translation type="unfinished">%1 ist keine reguläre Datei mehr oder liegt hinter einer Verknüpfung und wurde nicht neu verschlüsselt.</translation>
+        <translation>%1 ist keine reguläre Datei mehr oder liegt hinter einer Verknüpfung und wurde nicht neu verschlüsselt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2303"/>
         <source>a recipient gpg does not name</source>
-        <translation type="unfinished">einen Empfänger, den gpg nicht nennt</translation>
+        <translation>einen Empfänger, den gpg nicht nennt</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2323"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished">%1 wurde nicht neu verschlüsselt: Es würde für %2 lesbar, und es kann nicht gelesen werden, um danach zu fragen (zu groß oder keine reguläre Datei).</translation>
+        <translation>%1 wurde nicht neu verschlüsselt: Es würde für %2 lesbar, und es kann nicht gelesen werden, um danach zu fragen (zu groß oder keine reguläre Datei).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2342"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished">seine Empfänger lassen sich nicht feststellen (verborgene Schlüssel-IDs); er würde für %1 lesbar</translation>
+        <translation>seine Empfänger lassen sich nicht feststellen (verborgene Schlüssel-IDs); er würde für %1 lesbar</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2345"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished">würde für %1 lesbar</translation>
+        <translation>würde für %1 lesbar</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2357"/>
         <source>may still be readable by someone taken off the list</source>
-        <translation type="unfinished">ist möglicherweise noch für jemanden lesbar, der von der Liste entfernt wurde</translation>
+        <translation>ist möglicherweise noch für jemanden lesbar, der von der Liste entfernt wurde</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2359"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished">noch lesbar für %1, der entfernt wurde</translation>
+        <translation>noch lesbar für %1, der entfernt wurde</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2554"/>
         <source>Not pushing: an entry left as it is is still readable by a removed recipient</source>
-        <translation type="unfinished">Kein Git push: Ein unverändert gelassener Eintrag ist noch für einen entfernten Empfänger lesbar</translation>
+        <translation>Kein Git push: Ein unverändert gelassener Eintrag ist noch für einen entfernten Empfänger lesbar</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2604"/>
         <source>Nothing to re-encrypt: those entries were not named by the last run</source>
-        <translation type="unfinished">Nichts neu zu verschlüsseln: Diese Einträge wurden beim letzten Vorgang nicht genannt</translation>
+        <translation>Nichts neu zu verschlüsseln: Diese Einträge wurden beim letzten Vorgang nicht genannt</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2643"/>
@@ -1922,22 +1922,22 @@ Die Neuverschlüsselung wurde nicht abgeschlossen, daher sind einige oder alle E
     <message>
         <location filename="../src/imitatepass.cpp" line="2792"/>
         <source>Move failed</source>
-        <translation type="unfinished">Verschieben fehlgeschlagen</translation>
+        <translation>Verschieben fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2793"/>
         <source>Could not move %1 to %2.</source>
-        <translation type="unfinished">%1 konnte nicht nach %2 verschoben werden.</translation>
+        <translation>%1 konnte nicht nach %2 verschoben werden.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2824"/>
         <source>Move not started</source>
-        <translation type="unfinished">Verschieben nicht gestartet</translation>
+        <translation>Verschieben nicht gestartet</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2825"/>
         <source>%1 is still being moved or re-encrypted. Move it again once that has finished.</source>
-        <translation type="unfinished">%1 wird noch verschoben oder neu verschlüsselt. Verschieben Sie es erneut, sobald das abgeschlossen ist.</translation>
+        <translation>%1 wird noch verschoben oder neu verschlüsselt. Verschieben Sie es erneut, sobald das abgeschlossen ist.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2965"/>
@@ -2095,27 +2095,27 @@ Die Neuverschlüsselung wurde nicht abgeschlossen, daher sind einige oder alle E
     <message>
         <location filename="../src/importkeydialog.cpp" line="133"/>
         <source>%1 is larger than a key file can be.</source>
-        <translation type="unfinished">%1 ist größer als eine Schlüsseldatei sein kann.</translation>
+        <translation>%1 ist größer als eine Schlüsseldatei sein kann.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="171"/>
         <source>The clipboard</source>
-        <translation type="unfinished">Die Zwischenablage</translation>
+        <translation>Die Zwischenablage</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="214"/>
         <source>This text holds a private key. QtPass imports public keys only, so nothing was imported. Import the public key: gpg --armor --export writes it.</source>
-        <translation type="unfinished">Dieser Text enthält einen privaten Schlüssel. QtPass importiert nur öffentliche Schlüssel, daher wurde nichts importiert. Importieren Sie den öffentlichen Schlüssel: gpg --armor --export gibt ihn aus.</translation>
+        <translation>Dieser Text enthält einen privaten Schlüssel. QtPass importiert nur öffentliche Schlüssel, daher wurde nichts importiert. Importieren Sie den öffentlichen Schlüssel: gpg --armor --export gibt ihn aus.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="220"/>
         <source>gpg found no key in this text, so nothing was imported.</source>
-        <translation type="unfinished">gpg hat in diesem Text keinen Schlüssel gefunden, daher wurde nichts importiert.</translation>
+        <translation>gpg hat in diesem Text keinen Schlüssel gefunden, daher wurde nichts importiert.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Dieser Text enthält %n Schlüssel. QtPass importiert jeweils einen Schlüssel und nennt ihn, damit Sie seinen Fingerabdruck prüfen können: Es wurde nichts importiert. Importieren Sie jeden Schlüssel einzeln.</numerusform>
             <numerusform>Dieser Text enthält %n Schlüssel. QtPass importiert jeweils einen Schlüssel und nennt ihn, damit Sie seinen Fingerabdruck prüfen können: Es wurde nichts importiert. Importieren Sie jeden Schlüssel einzeln.</numerusform>
         </translation>
@@ -2123,7 +2123,7 @@ Die Neuverschlüsselung wurde nicht abgeschlossen, daher sind einige oder alle E
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>gpg hat den Import nicht innerhalb von %n Sekunde abgeschlossen und wurde angehalten. Ein Teil des Schlüssels ist möglicherweise schon in Ihrem Keyring: Prüfen Sie ihn mit gpg --list-keys, bevor Sie ihn verwenden.</numerusform>
             <numerusform>gpg hat den Import nicht innerhalb von %n Sekunden abgeschlossen und wurde angehalten. Ein Teil des Schlüssels ist möglicherweise schon in Ihrem Keyring: Prüfen Sie ihn mit gpg --list-keys, bevor Sie ihn verwenden.</numerusform>
         </translation>
@@ -2143,7 +2143,7 @@ Die Neuverschlüsselung wurde nicht abgeschlossen, daher sind einige oder alle E
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished">%1 ist nicht wie ein ASCII-armored Schlüssel aufgebaut: Es hat eine Zeile mit mehr als %2 Zeichen oder mehr als %3 Zeilen.</translation>
+        <translation>%1 ist nicht wie ein ASCII-armored Schlüssel aufgebaut: Es hat eine Zeile mit mehr als %2 Zeichen oder mehr als %3 Zeilen.</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2187,7 +2187,7 @@ Die Neuverschlüsselung wurde nicht abgeschlossen, daher sind einige oder alle E
         <source>GnuPG reported a problem while listing the secret keys:
 %1</source>
         <extracomment>%1 is what GnuPG reported, in its own words.</extracomment>
-        <translation type="unfinished">GnuPG hat beim Auflisten der geheimen Schlüssel ein Problem gemeldet:
+        <translation>GnuPG hat beim Auflisten der geheimen Schlüssel ein Problem gemeldet:
 %1</translation>
     </message>
     <message>
@@ -2295,22 +2295,22 @@ Expire-Date: 0
         <location filename="../src/keygendialog.cpp" line="244"/>
         <location filename="../src/keygendialog.cpp" line="254"/>
         <source>Invalid input</source>
-        <translation type="unfinished">Ungültige Eingabe</translation>
+        <translation>Ungültige Eingabe</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="234"/>
         <source>The name and the passphrase cannot contain line breaks.</source>
-        <translation type="unfinished">Name und Passphrase dürfen keine Zeilenumbrüche enthalten.</translation>
+        <translation>Name und Passphrase dürfen keine Zeilenumbrüche enthalten.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="245"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Name oder Passphrase enthält ein halbes Zeichen, etwa ein beschädigtes Emoji. Geben Sie es erneut ein.</translation>
+        <translation>Name oder Passphrase enthält ein halbes Zeichen, etwa ein beschädigtes Emoji. Geben Sie es erneut ein.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="255"/>
         <source>The passphrase cannot start or end with a space or a tab.</source>
-        <translation type="unfinished">Die Passphrase darf nicht mit einem Leerzeichen oder Tabulator beginnen oder enden.</translation>
+        <translation>Die Passphrase darf nicht mit einem Leerzeichen oder Tabulator beginnen oder enden.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="259"/>
@@ -2578,7 +2578,7 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.ui" line="127"/>
         <source>Search inside password content</source>
-        <translation type="unfinished">Im Inhalt der Kennwörter suchen</translation>
+        <translation>Im Inhalt der Kennwörter suchen</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.ui" line="344"/>
@@ -2703,18 +2703,18 @@ Expire-Date: 0
     <message>
         <location filename="../src/mainwindow.cpp" line="80"/>
         <source>a decrypt</source>
-        <translation type="unfinished">Entschlüsselung</translation>
+        <translation>Entschlüsselung</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="84"/>
         <source>a command</source>
-        <translation type="unfinished">Befehlsausführung</translation>
+        <translation>Befehlsausführung</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="295"/>
         <location filename="../src/mainwindow.cpp" line="367"/>
         <source>Stop %1, which is still running</source>
-        <translation type="unfinished">Die noch laufende %1 anhalten</translation>
+        <translation>Die noch laufende %1 anhalten</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="445"/>
@@ -2723,7 +2723,7 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Die signierten Empfängerlisten von %1 tragen die Speicher-ID eines anderen Kennwortspeichers, den dieses Gerät kennt (%2).
+        <translation>Die signierten Empfängerlisten von %1 tragen die Speicher-ID eines anderen Kennwortspeichers, den dieses Gerät kennt (%2).
 
 Das ist der Fall, wenn dies jener Speicher ist, in diesen Ordner verschoben oder kopiert. Es ist auch der Fall, wenn jemand die signierten Listen jenes Speichers in diesen kopiert hat.
 
@@ -2732,76 +2732,76 @@ Ist dies derselbe Speicher, von Ihnen verschoben oder kopiert? Bei „Nein“ bl
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Derselbe Kennwortspeicher?</translation>
+        <translation>Derselbe Kennwortspeicher?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
         <source>Stop</source>
-        <translation type="unfinished">Anhalten</translation>
+        <translation>Anhalten</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="573"/>
         <source>Stop the gpg, git or pass run that is still going</source>
-        <translation type="unfinished">Den noch laufenden gpg-, git- oder pass-Vorgang anhalten</translation>
+        <translation>Den noch laufenden gpg-, git- oder pass-Vorgang anhalten</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="590"/>
         <source>Stop %1?</source>
-        <translation type="unfinished">%1 anhalten?</translation>
+        <translation>%1 anhalten?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="591"/>
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Die %1 ist noch nicht abgeschlossen. Ein Abbruch kann die Änderung halb fertig zurücklassen: einige Einträge neu verschlüsselt und andere nicht, oder ein abgebrochener Git-Schritt, nach dem Git die Ausführung verweigern kann, bis .git/index.lock entfernt wurde.
+        <translation>Die %1 ist noch nicht abgeschlossen. Ein Abbruch kann die Änderung halb fertig zurücklassen: einige Einträge neu verschlüsselt und andere nicht, oder ein abgebrochener Git-Schritt, nach dem Git die Ausführung verweigern kann, bis .git/index.lock entfernt wurde.
 
 Trotzdem anhalten?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="606"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Die %1 wurde vor dem Abschluss angehalten; der Kennwortspeicher ist möglicherweise teilweise geändert.</translation>
+        <translation>Die %1 wurde vor dem Abschluss angehalten; der Kennwortspeicher ist möglicherweise teilweise geändert.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="609"/>
         <source>Stopped %1.</source>
-        <translation type="unfinished">Die %1 wurde angehalten.</translation>
+        <translation>Die %1 wurde angehalten.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1088"/>
         <source>Settings not opened</source>
-        <translation type="unfinished">Einstellungen nicht geöffnet</translation>
+        <translation>Einstellungen nicht geöffnet</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1089"/>
         <source>A gpg, Git or pass command is still running or waiting. Open the settings again once it has finished. If it does not finish, answer or cancel the PIN or password prompt it waits for, or restart QtPass. A restart forgets which folders still need re-encrypting: re-encrypt any folder whose re-encryption did not finish, or that you moved entries into, before anything is pushed.</source>
-        <translation type="unfinished">Ein gpg-, Git- oder pass-Befehl läuft noch oder wartet. Öffnen Sie die Einstellungen erneut, sobald er abgeschlossen ist. Wird er nicht fertig, beantworten oder brechen Sie die PIN- oder Kennwortabfrage ab, auf die er wartet, oder starten Sie QtPass neu. Nach einem Neustart ist vergessen, welche Ordner noch neu verschlüsselt werden müssen: Verschlüsseln Sie jeden Ordner, dessen Neuverschlüsselung nicht abgeschlossen wurde oder in den Sie Einträge verschoben haben, erneut, bevor etwas hochgeladen wird.</translation>
+        <translation>Ein gpg-, Git- oder pass-Befehl läuft noch oder wartet. Öffnen Sie die Einstellungen erneut, sobald er abgeschlossen ist. Wird er nicht fertig, beantworten oder brechen Sie die PIN- oder Kennwortabfrage ab, auf die er wartet, oder starten Sie QtPass neu. Nach einem Neustart ist vergessen, welche Ordner noch neu verschlüsselt werden müssen: Verschlüsseln Sie jeden Ordner, dessen Neuverschlüsselung nicht abgeschlossen wurde oder in den Sie Einträge verschoben haben, erneut, bevor etwas hochgeladen wird.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1239"/>
         <source>hidden</source>
-        <translation type="unfinished">ausgeblendet</translation>
+        <translation>ausgeblendet</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1241"/>
         <source>One-time password secret: %1</source>
-        <translation type="unfinished">Geheimnis des Einmalpassworts: %1</translation>
+        <translation>Geheimnis des Einmalpassworts: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1247"/>
         <source>Password: %1</source>
-        <translation type="unfinished">Kennwort: %1</translation>
+        <translation>Kennwort: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1306"/>
         <source>… more matches in this entry</source>
-        <translation type="unfinished">… weitere Übereinstimmungen in diesem Eintrag</translation>
+        <translation>… weitere Übereinstimmungen in diesem Eintrag</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="1320"/>
         <source>Showing the first %n match(es); search for something narrower to see the rest.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Die erste %n Übereinstimmung wird angezeigt; für den Rest genauer suchen.</numerusform>
             <numerusform>Die ersten %n Übereinstimmungen werden angezeigt; für den Rest genauer suchen.</numerusform>
         </translation>
@@ -2820,13 +2820,13 @@ Trotzdem anhalten?</translation>
         <location filename="../src/mainwindow.cpp" line="1645"/>
         <source>%1 could not be read, so what it holds is unknown.</source>
         <extracomment>%1 is a folder in the password store, such as /Work/bank.</extracomment>
-        <translation type="unfinished">%1 konnte nicht gelesen werden, daher ist der Inhalt unbekannt.</translation>
+        <translation>%1 konnte nicht gelesen werden, daher ist der Inhalt unbekannt.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="1655"/>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Ordner darin konnte nicht gelesen werden, daher ist sein Inhalt unbekannt.</numerusform>
             <numerusform>%n Ordner darin konnten nicht gelesen werden, daher ist ihr Inhalt unbekannt.</numerusform>
         </translation>
@@ -2854,7 +2854,7 @@ Trotzdem anhalten?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2064"/>
         <source>%1 is no longer in the list.</source>
-        <translation type="unfinished">%1 ist nicht mehr in der Liste.</translation>
+        <translation>%1 ist nicht mehr in der Liste.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2174"/>
@@ -2872,13 +2872,13 @@ Trotzdem anhalten?</translation>
         <location filename="../src/mainwindow.cpp" line="2195"/>
         <location filename="../src/mainwindow.cpp" line="2231"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Versteckter Ordner</translation>
+        <translation>Versteckter Ordner</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2196"/>
         <location filename="../src/mainwindow.cpp" line="2232"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Ein Ordner, dessen Name mit einem Punkt beginnt, wäre in der Liste versteckt: %1</translation>
+        <translation>Ein Ordner, dessen Name mit einem Punkt beginnt, wäre in der Liste versteckt: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2273"/>
@@ -2888,7 +2888,7 @@ Trotzdem anhalten?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... und eine weitere</numerusform>
             <numerusform>... und %n weitere</numerusform>
         </translation>
@@ -2896,12 +2896,12 @@ Trotzdem anhalten?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2490"/>
         <source>Re-encrypt these too?</source>
-        <translation type="unfinished">Diese auch neu verschlüsseln?</translation>
+        <translation>Diese auch neu verschlüsseln?</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2491"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Eintrag hier würde für Personen auf der Liste dieses Ordners lesbar, die ihn jetzt nicht lesen können und die Sie nicht gerade hinzugefügt haben, daher wurde er unverändert gelassen. Jemand, der diesen Ordner lesen kann, hat ihn möglicherweise aus einem Ordner hineinkopiert, den diese Person nicht lesen kann.</numerusform>
             <numerusform>%n Einträge hier würden für Personen auf der Liste dieses Ordners lesbar, die sie jetzt nicht lesen können und die Sie nicht gerade hinzugefügt haben, daher wurden sie unverändert gelassen. Jemand, der diesen Ordner lesen kann, hat sie möglicherweise aus einem Ordner hineinkopiert, den diese Person nicht lesen kann.</numerusform>
         </translation>
@@ -2909,7 +2909,7 @@ Trotzdem anhalten?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="2498"/>
         <source>Re-encrypt them for this folder&apos;s recipients? If not, they stay readable only by whoever they are encrypted to now.</source>
-        <translation type="unfinished">Für die Empfänger dieses Ordners neu verschlüsseln? Wenn nicht, bleiben sie nur für diejenigen lesbar, für die sie jetzt verschlüsselt sind.</translation>
+        <translation>Für die Empfänger dieses Ordners neu verschlüsseln? Wenn nicht, bleiben sie nur für diejenigen lesbar, für die sie jetzt verschlüsselt sind.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2512"/>
@@ -2928,7 +2928,7 @@ Trotzdem anhalten?</translation>
         <source>Your key cannot be exported on its own:
 
 %1</source>
-        <translation type="unfinished">Ihr Schlüssel kann nicht einzeln exportiert werden:
+        <translation>Ihr Schlüssel kann nicht einzeln exportiert werden:
 
 %1</translation>
     </message>
@@ -3402,17 +3402,17 @@ Fortfahren?</translation>
         <location filename="../src/pass.cpp" line="275"/>
         <location filename="../src/pass.cpp" line="287"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Kennwortgenerierung fehlgeschlagen</translation>
+        <translation>Kennwortgenerierung fehlgeschlagen</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) hat kein Kennwort geliefert. Prüfen Sie das pwgen-Programm in den Einstellungen oder schalten Sie &quot;pwgen verwenden&quot; aus.</translation>
+        <translation>pwgen (&quot;%1&quot;) hat kein Kennwort geliefert. Prüfen Sie das pwgen-Programm in den Einstellungen oder schalten Sie &quot;pwgen verwenden&quot; aus.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen konnte nicht ausgeführt werden (&quot;%1&quot;). Prüfen Sie das pwgen-Programm in den Einstellungen oder schalten Sie &quot;pwgen verwenden&quot; aus.</translation>
+        <translation>pwgen konnte nicht ausgeführt werden (&quot;%1&quot;). Prüfen Sie das pwgen-Programm in den Einstellungen oder schalten Sie &quot;pwgen verwenden&quot; aus.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="302"/>
@@ -3433,42 +3433,42 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Ein Empfängerschlüssel passt zu mehr als einem Schlüssel</translation>
+        <translation>Ein Empfängerschlüssel passt zu mehr als einem Schlüssel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
         <source>Cannot check the recipient keys</source>
-        <translation type="unfinished">Die Empfängerschlüssel können nicht geprüft werden</translation>
+        <translation>Die Empfängerschlüssel können nicht geprüft werden</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Ein Empfängerschlüssel ist nur ein Unterschlüssel</translation>
+        <translation>Ein Empfängerschlüssel ist nur ein Unterschlüssel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg konnte den Keyring nicht auflisten, daher kann QtPass nicht feststellen, ob jede Schlüssel-ID und jeder Fingerabdruck in der Empfängerliste genau einen Schlüssel bezeichnet. Es wurde nichts verschlüsselt.</translation>
+        <translation>gpg konnte den Keyring nicht auflisten, daher kann QtPass nicht feststellen, ob jede Schlüssel-ID und jeder Fingerabdruck in der Empfängerliste genau einen Schlüssel bezeichnet. Es wurde nichts verschlüsselt.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="684"/>
         <source>%1 is held by more than one key: %2</source>
-        <translation type="unfinished">%1 kommt in mehr als einem Schlüssel vor: %2</translation>
+        <translation>%1 kommt in mehr als einem Schlüssel vor: %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 ist kein Schlüssel im Keyring, sondern nur ein Unterschlüssel von %2</translation>
+        <translation>%1 ist kein Schlüssel im Keyring, sondern nur ein Unterschlüssel von %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
         <source>gpg may encrypt to any of them, so nothing is encrypted to this list. A key that holds someone else&apos;s key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">gpg könnte an jeden davon verschlüsseln, daher wird nichts an diese Liste verschlüsselt. Ein Schlüssel, der den Schlüssel einer anderen Person als Unterschlüssel enthält, wurde absichtlich so erstellt: Sehen Sie ihn sich an und löschen Sie ihn, wenn Sie ihn nicht erwartet haben.</translation>
+        <translation>gpg könnte an jeden davon verschlüsseln, daher wird nichts an diese Liste verschlüsselt. Ein Schlüssel, der den Schlüssel einer anderen Person als Unterschlüssel enthält, wurde absichtlich so erstellt: Sehen Sie ihn sich an und löschen Sie ihn, wenn Sie ihn nicht erwartet haben.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">gpg würde an diesen anderen Schlüssel verschlüsseln, daher wird nichts an diese Liste verschlüsselt. Wenn dieser Schlüssel nicht derjenige ist, den die Zeile meint, löschen Sie ihn aus dem Keyring und importieren Sie dann den richtigen Schlüssel: Importieren allein hinterlässt zwei Schlüssel, zu denen die Zeile passt. Wenn dieser Unterschlüssel selbst gemeint ist, beenden Sie die Zeile mit &quot;!&quot; oder schreiben Sie den Fingerabdruck des Schlüssels, der ihn enthält.</translation>
+        <translation>gpg würde an diesen anderen Schlüssel verschlüsseln, daher wird nichts an diese Liste verschlüsselt. Wenn dieser Schlüssel nicht derjenige ist, den die Zeile meint, löschen Sie ihn aus dem Keyring und importieren Sie dann den richtigen Schlüssel: Importieren allein hinterlässt zwei Schlüssel, zu denen die Zeile passt. Wenn dieser Unterschlüssel selbst gemeint ist, beenden Sie die Zeile mit &quot;!&quot; oder schreiben Sie den Fingerabdruck des Schlüssels, der ihn enthält.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3502,14 +3502,14 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="969"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Gespeichert, aber nicht committet</translation>
+        <translation>Gespeichert, aber nicht committet</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="970"/>
         <source>The entry is saved in the store, but recording it in git failed. What was reported:
 
 %1</source>
-        <translation type="unfinished">Der Eintrag wurde im Kennwortspeicher gespeichert, aber das Aufzeichnen in Git ist fehlgeschlagen. Folgendes wurde gemeldet:
+        <translation>Der Eintrag wurde im Kennwortspeicher gespeichert, aber das Aufzeichnen in Git ist fehlgeschlagen. Folgendes wurde gemeldet:
 
 %1</translation>
     </message>
@@ -3521,75 +3521,75 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1637"/>
         <source>%1 is not inside the password store. Recipients are set for the store or a folder in it.</source>
-        <translation type="unfinished">%1 befindet sich nicht im Kennwortspeicher. Empfänger werden für den Kennwortspeicher oder einen Ordner darin festgelegt.</translation>
+        <translation>%1 befindet sich nicht im Kennwortspeicher. Empfänger werden für den Kennwortspeicher oder einen Ordner darin festgelegt.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1656"/>
         <location filename="../src/pass.cpp" line="1659"/>
         <source>rebase</source>
         <extracomment>The Git command `git rebase`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">rebase</translation>
+        <translation>rebase</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1662"/>
         <source>merge</source>
         <extracomment>The Git command `git merge`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">merge</translation>
+        <translation>merge</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1665"/>
         <source>cherry-pick</source>
         <extracomment>The Git command `git cherry-pick`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">cherry-pick</translation>
+        <translation>cherry-pick</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1668"/>
         <source>revert</source>
         <extracomment>The Git command `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command name.</extracomment>
-        <translation type="unfinished">revert</translation>
+        <translation>revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1675"/>
         <source>cherry-pick or revert</source>
         <extracomment>The Git commands `git cherry-pick` and `git revert`, inserted into &quot;in the middle of a %1&quot;. Best kept as Git&apos;s command names.</extracomment>
-        <translation type="unfinished">cherry-pick oder revert</translation>
+        <translation>cherry-pick oder revert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1699"/>
         <source>The password store&apos;s Git repository is in the middle of a %1. Finish or abort it with Git before changing the password store, or what you change may be lost.</source>
         <extracomment>%1 is a Git command name: rebase, merge, cherry-pick, revert, or &quot;cherry-pick or revert&quot;.</extracomment>
-        <translation type="unfinished">Das Git-Repository des Kennwortspeichers befindet sich mitten in einem %1. Schließen Sie den Vorgang mit Git ab oder brechen Sie ihn ab, bevor Sie den Kennwortspeicher ändern, sonst können Ihre Änderungen verloren gehen.</translation>
+        <translation>Das Git-Repository des Kennwortspeichers befindet sich mitten in einem %1. Schließen Sie den Vorgang mit Git ab oder brechen Sie ihn ab, bevor Sie den Kennwortspeicher ändern, sonst können Ihre Änderungen verloren gehen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1712"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Der Kennwortspeicher wird aktualisiert (ein Git-Pull läuft). Warten Sie, bis er abgeschlossen ist, und versuchen Sie es dann erneut.</translation>
+        <translation>Der Kennwortspeicher wird aktualisiert (ein Git-Pull läuft). Warten Sie, bis er abgeschlossen ist, und versuchen Sie es dann erneut.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1717"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Aktualisierung läuft</translation>
+        <translation>Aktualisierung läuft</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1745"/>
         <source>The recipient list of this folder changed after the users dialog read it, for example through an update from Git. Nothing was written. Open the dialog again to see the new list.</source>
-        <translation type="unfinished">Die Empfängerliste dieses Ordners hat sich geändert, nachdem der Benutzerdialog sie gelesen hat, zum Beispiel durch eine Aktualisierung aus Git. Es wurde nichts geschrieben. Öffnen Sie den Dialog erneut, um die neue Liste zu sehen.</translation>
+        <translation>Die Empfängerliste dieses Ordners hat sich geändert, nachdem der Benutzerdialog sie gelesen hat, zum Beispiel durch eine Aktualisierung aus Git. Es wurde nichts geschrieben. Öffnen Sie den Dialog erneut, um die neue Liste zu sehen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1750"/>
         <location filename="../src/pass.cpp" line="1764"/>
         <source>Recipients not changed</source>
-        <translation type="unfinished">Empfänger nicht geändert</translation>
+        <translation>Empfänger nicht geändert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1760"/>
         <source>Another operation is still running. Wait until it has finished, then save the recipients again.</source>
-        <translation type="unfinished">Ein anderer Vorgang läuft noch. Warten Sie, bis er abgeschlossen ist, und speichern Sie dann die Empfänger erneut.</translation>
+        <translation>Ein anderer Vorgang läuft noch. Warten Sie, bis er abgeschlossen ist, und speichern Sie dann die Empfänger erneut.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1778"/>
         <source>Unfinished Git operation</source>
-        <translation type="unfinished">Nicht abgeschlossene Git-Operation</translation>
+        <translation>Nicht abgeschlossene Git-Operation</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1787"/>
@@ -3604,13 +3604,13 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2050"/>
         <source>%1 cannot be read as a recipient list (a regular file of at most %2), so nothing is preselected. Check it before choosing recipients here: OK writes a new list over it.</source>
-        <translation type="unfinished">%1 kann nicht als Empfängerliste gelesen werden (eine normale Datei von höchstens %2), daher werden keine Empfänger voreingestellt. Überprüfen Sie dies, bevor Sie hier Empfänger auswählen: „OK“ schreibt eine neue Liste darüber.</translation>
+        <translation>%1 kann nicht als Empfängerliste gelesen werden (eine normale Datei von höchstens %2), daher werden keine Empfänger voreingestellt. Überprüfen Sie dies, bevor Sie hier Empfänger auswählen: „OK“ schreibt eine neue Liste darüber.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2063"/>
         <source>pass reads %1 differently from this dialog (%2), so it may encrypt to recipients not shown here. QtPass will not encrypt with it through pass: check the recipients, then OK writes the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass liest %1 anders als dieser Dialog (%2) und könnte daher für Empfänger verschlüsseln, die hier nicht angezeigt werden. QtPass verschlüsselt damit nicht über pass: Prüfen Sie die Empfänger, dann schreibt OK die Liste neu.</translation>
+        <translation>pass liest %1 anders als dieser Dialog (%2) und könnte daher für Empfänger verschlüsseln, die hier nicht angezeigt werden. QtPass verschlüsselt damit nicht über pass: Prüfen Sie die Empfänger, dann schreibt OK die Liste neu.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2081"/>
@@ -3630,47 +3630,47 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">Update nicht möglich</translation>
+        <translation>Update nicht möglich</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
         <source>it starts with a byte-order mark</source>
-        <translation type="unfinished">sie beginnt mit einer Byte-Order-Mark (BOM)</translation>
+        <translation>sie beginnt mit einer Byte-Order-Mark (BOM)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2225"/>
         <source>it holds a NUL byte</source>
-        <translation type="unfinished">sie enthält ein NUL-Byte</translation>
+        <translation>sie enthält ein NUL-Byte</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2228"/>
         <source>it has Windows line ends (a carriage return)</source>
-        <translation type="unfinished">sie hat Windows-Zeilenenden (einen Wagenrücklauf)</translation>
+        <translation>sie hat Windows-Zeilenenden (einen Wagenrücklauf)</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2232"/>
         <source>it is not valid UTF-8</source>
-        <translation type="unfinished">sie ist kein gültiges UTF-8</translation>
+        <translation>sie ist kein gültiges UTF-8</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2241"/>
         <source>line %1 holds whitespace other than blanks and tabs</source>
-        <translation type="unfinished">Zeile %1 enthält anderen Leerraum als Leerzeichen und Tabulatoren</translation>
+        <translation>Zeile %1 enthält anderen Leerraum als Leerzeichen und Tabulatoren</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2247"/>
         <source>line %1 starts with a dash</source>
-        <translation type="unfinished">Zeile %1 beginnt mit einem Bindestrich</translation>
+        <translation>Zeile %1 beginnt mit einem Bindestrich</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2252"/>
         <source>its last line has no line end</source>
-        <translation type="unfinished">ihre letzte Zeile hat kein Zeilenende</translation>
+        <translation>ihre letzte Zeile hat kein Zeilenende</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/pass.cpp" line="2295"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Git pull wurde nicht innerhalb von %n Sekunde abgeschlossen; der Eintrag wird im hiesigen Zustand bearbeitet.</numerusform>
             <numerusform>Git pull wurde nicht innerhalb von %n Sekunden abgeschlossen; der Eintrag wird im hiesigen Zustand bearbeitet.</numerusform>
         </translation>
@@ -3789,7 +3789,7 @@ Fortfahren?</translation>
         <source>%1 has not been saved from this device before, and its folder takes its recipients from a folder above it. Saving encrypts it to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 wurde noch nie von diesem Gerät aus gespeichert, und sein Ordner übernimmt seine Empfänger von einem übergeordneten Ordner. Beim Speichern wird es verschlüsselt für: %2.
+        <translation>%1 wurde noch nie von diesem Gerät aus gespeichert, und sein Ordner übernimmt seine Empfänger von einem übergeordneten Ordner. Beim Speichern wird es verschlüsselt für: %2.
 
 Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umbenannt oder verschoben und seine eigene Empfängerliste entfernt. Trotzdem speichern?</translation>
     </message>
@@ -3798,7 +3798,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
         <source>Saving re-encrypts %1 to its folder&apos;s recipients, and that now includes someone who cannot read it: %2.
 
 If you did not change who may read this folder, its recipient list may have been changed or the folder moved. Save anyway?</source>
-        <translation type="unfinished">Beim Speichern wird %1 für die Empfänger seines Ordners neu verschlüsselt, und dazu gehört jetzt jemand, der es nicht lesen kann: %2.
+        <translation>Beim Speichern wird %1 für die Empfänger seines Ordners neu verschlüsselt, und dazu gehört jetzt jemand, der es nicht lesen kann: %2.
 
 Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde möglicherweise seine Empfängerliste geändert oder der Ordner verschoben. Trotzdem speichern?</translation>
     </message>
@@ -3806,14 +3806,14 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde möglicherwe
         <location filename="../src/passworddialog.cpp" line="206"/>
         <location filename="../src/passworddialog.cpp" line="228"/>
         <source>Give this entry new readers?</source>
-        <translation type="unfinished">Diesem Eintrag neue Leser geben?</translation>
+        <translation>Diesem Eintrag neue Leser geben?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="222"/>
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Der Ordner von %1 übernimmt seine Empfänger von einem übergeordneten Ordner und enthält Einträge, die nicht von diesem Gerät aus gespeichert wurden. Beim Speichern wird der neue Eintrag verschlüsselt für: %2.
+        <translation>Der Ordner von %1 übernimmt seine Empfänger von einem übergeordneten Ordner und enthält Einträge, die nicht von diesem Gerät aus gespeichert wurden. Beim Speichern wird der neue Eintrag verschlüsselt für: %2.
 
 Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umbenannt oder verschoben und seine eigene Empfängerliste entfernt. Trotzdem speichern?</translation>
     </message>
@@ -3857,12 +3857,12 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
         <location filename="../src/mainwindow.cpp" line="2286"/>
         <location filename="../src/passworddialog.cpp" line="425"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Ein Name oder Ordner, der mit einem Punkt beginnt, wäre in der Liste versteckt.</translation>
+        <translation>Ein Name oder Ordner, der mit einem Punkt beginnt, wäre in der Liste versteckt.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="431"/>
         <source>%1 lies behind a symbolic link or junction, outside the password store.</source>
-        <translation type="unfinished">%1 liegt hinter einer symbolischen Verknüpfung oder Junction, außerhalb des Kennwortspeichers.</translation>
+        <translation>%1 liegt hinter einer symbolischen Verknüpfung oder Junction, außerhalb des Kennwortspeichers.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="436"/>
@@ -3877,7 +3877,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
     <message>
         <location filename="../src/passworddialog.cpp" line="500"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished">Der Pfad des Ordners ist oben gekürzt; halten Sie den Mauszeiger darüber, um ihn vor dem Speichern vollständig zu lesen.</translation>
+        <translation>Der Pfad des Ordners ist oben gekürzt; halten Sie den Mauszeiger darüber, um ihn vor dem Speichern vollständig zu lesen.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="522"/>
@@ -3892,7 +3892,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1085"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Dieser Eintrag hat eine Zeile mit %n Zeichen, zu lang, um sie hier zu bearbeiten.</numerusform>
             <numerusform>Dieser Eintrag hat eine Zeile mit %n Zeichen, zu lang, um sie hier zu bearbeiten.</numerusform>
         </translation>
@@ -3915,12 +3915,12 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
     <message>
         <location filename="../src/passworddialog.cpp" line="1042"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
-        <translation type="unfinished">Dieser Eintrag enthält Bytes, die QtPass nicht unverändert speichern kann, daher kann er hier nicht bearbeitet werden.</translation>
+        <translation>Dieser Eintrag enthält Bytes, die QtPass nicht unverändert speichern kann, daher kann er hier nicht bearbeitet werden.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1068"/>
         <source>This entry has %n line(s), too many to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Dieser Eintrag hat %n Zeile, zu viele, um ihn hier zu bearbeiten.</numerusform>
             <numerusform>Dieser Eintrag hat %n Zeilen, zu viele, um ihn hier zu bearbeiten.</numerusform>
         </translation>
@@ -3931,7 +3931,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
     <message numerus="yes">
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... und eine weitere</numerusform>
             <numerusform>... und %n weitere</numerusform>
         </translation>
@@ -3939,7 +3939,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
     <message>
         <location filename="../src/plainmessagebox.cpp" line="162"/>
         <source>Give these entries new readers?</source>
-        <translation type="unfinished">Diesen Einträgen neue Leser geben?</translation>
+        <translation>Diesen Einträgen neue Leser geben?</translation>
     </message>
     <message>
         <location filename="../src/plainmessagebox.cpp" line="164"/>
@@ -3948,7 +3948,7 @@ Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umben
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass verschlüsselt jeden Eintrag hier neu, und diese würden für jemanden auf ihrer Empfängerliste lesbar, der sie jetzt nicht lesen kann:
+        <translation>pass verschlüsselt jeden Eintrag hier neu, und diese würden für jemanden auf ihrer Empfängerliste lesbar, der sie jetzt nicht lesen kann:
 
 %1
 
@@ -3987,7 +3987,7 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
     <message>
         <location filename="../src/profileinit.cpp" line="230"/>
         <source>The secret key of the signing key %1 is not available, so no recipient list was written.</source>
-        <translation type="unfinished">Der geheime Schlüssel des Signierschlüssels %1 ist nicht verfügbar, daher wurde keine Empfängerliste geschrieben.</translation>
+        <translation>Der geheime Schlüssel des Signierschlüssels %1 ist nicht verfügbar, daher wurde keine Empfängerliste geschrieben.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/profileinit.cpp" line="217"/>
@@ -4010,12 +4010,12 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
     <message>
         <location filename="../src/profileinit.cpp" line="429"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished">%1 ist ein Git-Repository innerhalb des Kennwortspeichers. Verschieben Sie es aus dem Kennwortspeicher heraus und versuchen Sie es dann erneut.</translation>
+        <translation>%1 ist ein Git-Repository innerhalb des Kennwortspeichers. Verschieben Sie es aus dem Kennwortspeicher heraus und versuchen Sie es dann erneut.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="432"/>
         <source>%1 is not a regular file, and Git could wait on it for good. Remove it or make it a regular file, then try again.</source>
-        <translation type="unfinished">%1 ist keine reguläre Datei, und Git könnte endlos darauf warten. Entfernen Sie sie oder machen Sie sie zu einer regulären Datei und versuchen Sie es dann erneut.</translation>
+        <translation>%1 ist keine reguläre Datei, und Git könnte endlos darauf warten. Entfernen Sie sie oder machen Sie sie zu einer regulären Datei und versuchen Sie es dann erneut.</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
@@ -4030,12 +4030,12 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
         <location filename="../src/profileinit.cpp" line="238"/>
         <location filename="../src/profileinit.cpp" line="387"/>
         <source>The configured GPG home %1 does not exist.</source>
-        <translation type="unfinished">Das konfigurierte GPG-Home-Verzeichnis %1 existiert nicht.</translation>
+        <translation>Das konfigurierte GPG-Home-Verzeichnis %1 existiert nicht.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="411"/>
         <source>git %1 did not finish within %2 minutes in %3, and was stopped.</source>
-        <translation type="unfinished">git %1 wurde in %3 nicht innerhalb von %2 Minuten abgeschlossen und wurde angehalten.</translation>
+        <translation>git %1 wurde in %3 nicht innerhalb von %2 Minuten abgeschlossen und wurde angehalten.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="417"/>
@@ -4255,7 +4255,7 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
     <message>
         <location filename="../src/qtpass.cpp" line="175"/>
         <source>Not pushing automatically: the last re-encryption did not finish. Re-encrypt again, or push by hand.</source>
-        <translation type="unfinished">Kein automatischer Git push: Die letzte Neuverschlüsselung wurde nicht abgeschlossen. Starten Sie die Neuverschlüsselung erneut oder pushen Sie von Hand.</translation>
+        <translation>Kein automatischer Git push: Die letzte Neuverschlüsselung wurde nicht abgeschlossen. Starten Sie die Neuverschlüsselung erneut oder pushen Sie von Hand.</translation>
     </message>
     <message>
         <location filename="../src/qtpass.cpp" line="196"/>
@@ -4283,87 +4283,87 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
     <message>
         <location filename="../src/realpass.cpp" line="104"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">Git pull fehlgeschlagen: %1</translation>
+        <translation>Git pull fehlgeschlagen: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="169"/>
         <source>Not pushing: an earlier re-encryption in this store did not finish</source>
-        <translation type="unfinished">Kein Git push: Eine frühere Neuverschlüsselung in diesem Kennwortspeicher wurde nicht abgeschlossen</translation>
+        <translation>Kein Git push: Eine frühere Neuverschlüsselung in diesem Kennwortspeicher wurde nicht abgeschlossen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="617"/>
         <source>Checking the recipient lists under %1…</source>
-        <translation type="unfinished">Überprüfung der Empfängerlisten unter %1…</translation>
+        <translation>Überprüfung der Empfängerlisten unter %1…</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="576"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Empfängerlisten können nicht geprüft werden</translation>
+        <translation>Empfängerlisten können nicht geprüft werden</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="248"/>
         <source>Recipient list is a link</source>
-        <translation type="unfinished">Empfängerliste ist eine Verknüpfung</translation>
+        <translation>Empfängerliste ist eine Verknüpfung</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="249"/>
         <source>%1 is a link. pass would encrypt to the recipients in the file it points to, while QtPass shows the list of a folder above it, so nothing was encrypted. Replace the link with a copy of the list, or remove it.</source>
-        <translation type="unfinished">%1 ist eine Verknüpfung. pass würde für die Empfänger in der Datei verschlüsseln, auf die sie verweist, während QtPass die Liste eines übergeordneten Ordners anzeigt, daher wurde nichts verschlüsselt. Ersetzen Sie die Verknüpfung durch eine Kopie der Liste oder entfernen Sie sie.</translation>
+        <translation>%1 ist eine Verknüpfung. pass würde für die Empfänger in der Datei verschlüsseln, auf die sie verweist, während QtPass die Liste eines übergeordneten Ordners anzeigt, daher wurde nichts verschlüsselt. Ersetzen Sie die Verknüpfung durch eine Kopie der Liste oder entfernen Sie sie.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="276"/>
         <source>Recipient list cannot be read</source>
-        <translation type="unfinished">Empfängerliste kann nicht gelesen werden</translation>
+        <translation>Empfängerliste kann nicht gelesen werden</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="278"/>
         <source>%1 is not a regular file of at most %2, so QtPass cannot show who pass would encrypt to. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 a size such as &quot;1 MiB&quot;.</extracomment>
-        <translation type="unfinished">%1 ist keine reguläre Datei von höchstens %2, daher kann QtPass nicht anzeigen, für wen pass verschlüsseln würde. Es wurde nichts verschlüsselt. Prüfen Sie die Empfänger unter „Benutzer“ für diesen Ordner und klicken Sie auf OK, um die Liste neu zu schreiben.</translation>
+        <translation>%1 ist keine reguläre Datei von höchstens %2, daher kann QtPass nicht anzeigen, für wen pass verschlüsseln würde. Es wurde nichts verschlüsselt. Prüfen Sie die Empfänger unter „Benutzer“ für diesen Ordner und klicken Sie auf OK, um die Liste neu zu schreiben.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="292"/>
         <source>Recipient list reads differently</source>
-        <translation type="unfinished">Empfängerliste wird anders gelesen</translation>
+        <translation>Empfängerliste wird anders gelesen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="294"/>
         <source>pass reads %1 differently from the Users dialog (%2), so it could encrypt to recipients the dialog does not show. Nothing was encrypted. Check the recipients in Users for that folder and press OK to write the list anew.</source>
         <extracomment>%1 is the list&apos;s path, %2 says what is wrong with it.</extracomment>
-        <translation type="unfinished">pass liest %1 anders als der Dialog „Benutzer“ (%2) und könnte daher für Empfänger verschlüsseln, die der Dialog nicht anzeigt. Es wurde nichts verschlüsselt. Prüfen Sie die Empfänger unter „Benutzer“ für diesen Ordner und klicken Sie auf OK, um die Liste neu zu schreiben.</translation>
+        <translation>pass liest %1 anders als der Dialog „Benutzer“ (%2) und könnte daher für Empfänger verschlüsseln, die der Dialog nicht anzeigt. Es wurde nichts verschlüsselt. Prüfen Sie die Empfänger unter „Benutzer“ für diesen Ordner und klicken Sie auf OK, um die Liste neu zu schreiben.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="380"/>
         <source>Not a password file</source>
-        <translation type="unfinished">Keine Kennwortdatei</translation>
+        <translation>Keine Kennwortdatei</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="383"/>
         <source>%1 is named like a password but is not a regular file (for example a named pipe). pass would wait on it forever, so nothing was changed. Remove it, then try again.</source>
         <extracomment>%1 is a path in the password store.</extracomment>
-        <translation type="unfinished">%1 ist wie ein Kennwort benannt, aber keine reguläre Datei (zum Beispiel eine Named Pipe). pass würde endlos darauf warten, daher wurde nichts geändert. Entfernen Sie sie und versuchen Sie es dann erneut.</translation>
+        <translation>%1 ist wie ein Kennwort benannt, aber keine reguläre Datei (zum Beispiel eine Named Pipe). pass würde endlos darauf warten, daher wurde nichts geändert. Entfernen Sie sie und versuchen Sie es dann erneut.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="399"/>
         <source>Name holds a line break</source>
-        <translation type="unfinished">Name enthält einen Zeilenumbruch</translation>
+        <translation>Name enthält einen Zeilenumbruch</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="402"/>
         <source>&quot;%1&quot; holds a line break. pass would read the recipient list of another folder for it, so nothing was changed. Move or rename it first.</source>
         <extracomment>%1 is a name in the password store, each line break in it shown as a backslash followed by n or r.</extracomment>
-        <translation type="unfinished">„%1“ enthält einen Zeilenumbruch. pass würde dafür die Empfängerliste eines anderen Ordners lesen, daher wurde nichts geändert. Verschieben oder benennen Sie es zuerst um.</translation>
+        <translation>„%1“ enthält einen Zeilenumbruch. pass würde dafür die Empfängerliste eines anderen Ordners lesen, daher wurde nichts geändert. Verschieben oder benennen Sie es zuerst um.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="579"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 enthält eine Datei oder einen Ordner mit einem Namen, der kein gültiges UTF-8 ist. QtPass kann nicht sehen, was sich hinter diesem Namen verbirgt, pass würde es jedoch neu verschlüsseln, daher wurde nichts geändert. Benennen Sie es um und versuchen Sie es dann erneut.</translation>
+        <translation>%1 enthält eine Datei oder einen Ordner mit einem Namen, der kein gültiges UTF-8 ist. QtPass kann nicht sehen, was sich hinter diesem Namen verbirgt, pass würde es jedoch neu verschlüsseln, daher wurde nichts geändert. Benennen Sie es um und versuchen Sie es dann erneut.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/realpass.cpp" line="838"/>
         <source>and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>und %n weiterer</numerusform>
             <numerusform>und %n weitere</numerusform>
         </translation>
@@ -4375,7 +4375,7 @@ Ein aus einem anderen Ordner hineinkopierter Eintrag kann auf diese Weise hier l
 %1
 
 Commit, remove or ignore them with Git first, then try again.</source>
-        <translation type="unfinished">Der Ordner enthält Änderungen, die Git nicht erfasst hat, und pass würde sie zusammen mit dieser committen und hochladen:
+        <translation>Der Ordner enthält Änderungen, die Git nicht erfasst hat, und pass würde sie zusammen mit dieser committen und hochladen:
 
 %1
 
@@ -4386,7 +4386,7 @@ Committen, entfernen oder ignorieren Sie sie zuerst mit Git und versuchen Sie es
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished">Das System schreibt %1 von selbst, in Ordnern, die ein Dateimanager öffnet (Finder unter macOS, Explorer unter Windows, Dolphin unter KDE). Git lässt solche Dateien in jedem Ordner in Ruhe, sobald jede unten genannte .gitignore im Kennwortspeicher ihre Zeilen enthält und committet ist:
+        <translation>Das System schreibt %1 von selbst, in Ordnern, die ein Dateimanager öffnet (Finder unter macOS, Explorer unter Windows, Dolphin unter KDE). Git lässt solche Dateien in jedem Ordner in Ruhe, sobald jede unten genannte .gitignore im Kennwortspeicher ihre Zeilen enthält und committet ist:
 
 %2</translation>
     </message>
@@ -4395,51 +4395,51 @@ Committen, entfernen oder ignorieren Sie sie zuerst mit Git und versuchen Sie es
         <location filename="../src/realpass.cpp" line="953"/>
         <location filename="../src/realpass.cpp" line="963"/>
         <source>Changes Git has not recorded</source>
-        <translation type="unfinished">Von Git nicht erfasste Änderungen</translation>
+        <translation>Von Git nicht erfasste Änderungen</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Gespeichert, aber nicht committet</translation>
+        <translation>Gespeichert, aber nicht committet</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Die Änderung ist im Kennwortspeicher, aber Git hat sie nicht erfasst, daher wird sie nicht hochgeladen, und ein Pull kann sie überschreiben („!!“ kennzeichnet eine Datei, die Git ignoriert):
+        <translation>Die Änderung ist im Kennwortspeicher, aber Git hat sie nicht erfasst, daher wird sie nicht hochgeladen, und ein Pull kann sie überschreiben („!!“ kennzeichnet eine Datei, die Git ignoriert):
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Gelöscht, aber nicht committet</translation>
+        <translation>Gelöscht, aber nicht committet</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dies ist nicht mehr im Kennwortspeicher, aber Git hat das Entfernen nicht erfasst, daher wird es nicht hochgeladen, und ein Pull oder die Kopie eines Teammitglieds enthält es weiterhin:
+        <translation>Dies ist nicht mehr im Kennwortspeicher, aber Git hat das Entfernen nicht erfasst, daher wird es nicht hochgeladen, und ein Pull oder die Kopie eines Teammitglieds enthält es weiterhin:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished">%1 enthält einen Namen, den QtPass nicht lesen kann, daher lässt sich nicht feststellen, ob beim Kopieren des Ordners etwas von außerhalb des Kennwortspeichers kopiert würde. Es wurde nichts kopiert.</translation>
+        <translation>%1 enthält einen Namen, den QtPass nicht lesen kann, daher lässt sich nicht feststellen, ob beim Kopieren des Ordners etwas von außerhalb des Kennwortspeichers kopiert würde. Es wurde nichts kopiert.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1052"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 ist eine symbolische Verknüpfung oder Junction. Beim Kopieren des Ordners, der sie enthält, würde auf manchen Systemen ihr Ziel in den Kennwortspeicher kopiert. Es wurde nichts kopiert; entfernen Sie zuerst die Verknüpfung.</translation>
+        <translation>%1 ist eine symbolische Verknüpfung oder Junction. Beim Kopieren des Ordners, der sie enthält, würde auf manchen Systemen ihr Ziel in den Kennwortspeicher kopiert. Es wurde nichts kopiert; entfernen Sie zuerst die Verknüpfung.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1057"/>
         <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not copied</source>
-        <translation type="unfinished">Nicht kopiert</translation>
+        <translation>Nicht kopiert</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1136"/>
@@ -4448,7 +4448,7 @@ Committen, entfernen oder ignorieren Sie sie zuerst mit Git und versuchen Sie es
 %1
 
 Move them out of the folder, or have Git ignore them there too, then try again.</source>
-        <translation type="unfinished">Git ignoriert diese Dateien nur an ihrem jetzigen Ort, und pass würde sie an ihrem neuen Ort committen und hochladen:
+        <translation>Git ignoriert diese Dateien nur an ihrem jetzigen Ort, und pass würde sie an ihrem neuen Ort committen und hochladen:
 
 %1
 
@@ -4458,7 +4458,7 @@ Verschieben Sie sie aus dem Ordner oder lassen Sie Git sie auch dort ignorieren 
         <location filename="../src/realpass.cpp" line="1100"/>
         <location filename="../src/realpass.cpp" line="1141"/>
         <source>Ignored files would be committed</source>
-        <translation type="unfinished">Ignorierte Dateien würden committet</translation>
+        <translation>Ignorierte Dateien würden committet</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1331"/>
@@ -4484,7 +4484,7 @@ Verschieben Sie sie aus dem Ordner oder lassen Sie Git sie auch dort ignorieren 
     <message>
         <location filename="../src/realpass.cpp" line="1577"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
-        <translation type="unfinished">Die Empfänger wurden geändert, aber einige Einträge konnten nicht für sie neu verschlüsselt werden: Diese sind noch für die bisherigen Empfänger verschlüsselt, die sie weiterhin lesen können. Mit Git ist die Änderung lokal committet und nicht gepusht: QtPass pusht diesen Kennwortspeicher nicht automatisch, bis eine Neuverschlüsselung gelingt, und ein Push von Hand überträgt die Änderung.</translation>
+        <translation>Die Empfänger wurden geändert, aber einige Einträge konnten nicht für sie neu verschlüsselt werden: Diese sind noch für die bisherigen Empfänger verschlüsselt, die sie weiterhin lesen können. Mit Git ist die Änderung lokal committet und nicht gepusht: QtPass pusht diesen Kennwortspeicher nicht automatisch, bis eine Neuverschlüsselung gelingt, und ein Push von Hand überträgt die Änderung.</translation>
     </message>
     <message>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and was not pushed now; the next push sends it.</source>
@@ -4493,17 +4493,17 @@ Verschieben Sie sie aus dem Ordner oder lassen Sie Git sie auch dort ignorieren 
     <message>
         <location filename="../src/realpass.cpp" line="1615"/>
         <source>The link %1 was removed and git no longer tracks it, but the commit failed: %2</source>
-        <translation type="unfinished">Der Link %1 wurde entfernt und Git verfolgt ihn nicht mehr, aber der Commit ist fehlgeschlagen: %2</translation>
+        <translation>Der Link %1 wurde entfernt und Git verfolgt ihn nicht mehr, aber der Commit ist fehlgeschlagen: %2</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1832"/>
         <source>%1 already exists, and pass would replace it. Nothing was changed; rename one of them first.</source>
-        <translation type="unfinished">%1 existiert bereits und pass würde es ersetzen. Es wurde nichts geändert; benennen Sie zuerst eines davon um.</translation>
+        <translation>%1 existiert bereits und pass würde es ersetzen. Es wurde nichts geändert; benennen Sie zuerst eines davon um.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1836"/>
         <source>Not moved</source>
-        <translation type="unfinished">Nicht verschoben</translation>
+        <translation>Nicht verschoben</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1892"/>
@@ -4611,37 +4611,37 @@ aus und schalten Sie Git anschließend in den Einstellungen ein.</translation>
         <location filename="../src/totp.cpp" line="333"/>
         <source>The OTP configuration is too long.</source>
         <extracomment>OTP is a one-time password (a two-factor code).</extracomment>
-        <translation type="unfinished">Die OTP-Konfiguration ist zu lang.</translation>
+        <translation>Die OTP-Konfiguration ist zu lang.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="337"/>
         <source>This is a counter-based (HOTP) configuration. QtPass makes time-based (TOTP) codes only.</source>
         <extracomment>Keep HOTP and TOTP as written: they are the names of the two kinds.</extracomment>
-        <translation type="unfinished">Dies ist eine zählerbasierte (HOTP) Konfiguration. QtPass erzeugt nur zeitbasierte (TOTP) Codes.</translation>
+        <translation>Dies ist eine zählerbasierte (HOTP) Konfiguration. QtPass erzeugt nur zeitbasierte (TOTP) Codes.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="342"/>
         <source>The algorithm in this otpauth:// link is not supported. QtPass supports SHA1, SHA256 and SHA512.</source>
         <extracomment>Keep otpauth://, SHA1, SHA256 and SHA512 as written.</extracomment>
-        <translation type="unfinished">Der Algorithmus in diesem otpauth://-Link wird nicht unterstützt. QtPass unterstützt SHA1, SHA256 und SHA512.</translation>
+        <translation>Der Algorithmus in diesem otpauth://-Link wird nicht unterstützt. QtPass unterstützt SHA1, SHA256 und SHA512.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="347"/>
         <source>This otpauth:// link cannot be read.</source>
         <extracomment>Keep otpauth:// as written: it is the name of the link format.</extracomment>
-        <translation type="unfinished">Dieser otpauth://-Link kann nicht gelesen werden.</translation>
+        <translation>Dieser otpauth://-Link kann nicht gelesen werden.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="351"/>
         <source>This is not a TOTP secret or an otpauth://totp/ link.</source>
         <extracomment>Keep TOTP and otpauth://totp/ as written.</extracomment>
-        <translation type="unfinished">Dies ist weder ein TOTP-Geheimnis noch ein otpauth://totp/-Link.</translation>
+        <translation>Dies ist weder ein TOTP-Geheimnis noch ein otpauth://totp/-Link.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="355"/>
         <source>The secret is missing or is not valid base32.</source>
         <extracomment>The secret is the shared key of the one-time password; keep base32.</extracomment>
-        <translation type="unfinished">Das Geheimnis fehlt oder ist kein gültiges base32.</translation>
+        <translation>Das Geheimnis fehlt oder ist kein gültiges base32.</translation>
     </message>
 </context>
 <context>
@@ -4775,7 +4775,7 @@ Die roten Einträge sind ungültig / abgelaufen und für Entschlüsselung nicht 
         <location filename="../src/usersdialog.cpp" line="180"/>
         <source>%n folder(s) below this one have their own recipients, which saving here does not change: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;. Shown when changing the recipients of a folder that has folders with their own list below it.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Ordner unterhalb dieses Ordners hat eigene Empfänger, die durch das Speichern hier nicht geändert werden: %1</numerusform>
             <numerusform>%n Ordner unterhalb dieses Ordners haben eigene Empfänger, die durch das Speichern hier nicht geändert werden: %1</numerusform>
         </translation>
@@ -4784,7 +4784,7 @@ Die roten Einträge sind ungültig / abgelaufen und für Entschlüsselung nicht 
         <location filename="../src/usersdialog.cpp" line="188"/>
         <source>%n folder(s) below this one could not be read, so whether they have their own recipients is unknown: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;, that QtPass could not read: no permission, or a name in them that is not valid UTF-8.</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>%n Ordner unterhalb dieses Ordners konnte nicht gelesen werden, daher ist unbekannt, ob er eigene Empfänger hat: %1</numerusform>
             <numerusform>%n Ordner unterhalb dieses Ordners konnten nicht gelesen werden, daher ist unbekannt, ob sie eigene Empfänger haben: %1</numerusform>
         </translation>
@@ -4792,37 +4792,37 @@ Die roten Einträge sind ungültig / abgelaufen und für Entschlüsselung nicht 
     <message>
         <location filename="../src/usersdialog.cpp" line="418"/>
         <source>Matches more than one key; kept as written</source>
-        <translation type="unfinished">Passt zu mehr als einem Schlüssel; wie geschrieben beibehalten</translation>
+        <translation>Passt zu mehr als einem Schlüssel; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="439"/>
         <source>Keys could not be checked; kept as written</source>
-        <translation type="unfinished">Schlüssel konnten nicht geprüft werden; wie geschrieben beibehalten</translation>
+        <translation>Schlüssel konnten nicht geprüft werden; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="443"/>
         <source>Held by more than one key; kept as written</source>
-        <translation type="unfinished">Gehört zu mehr als einem Schlüssel; wie geschrieben beibehalten</translation>
+        <translation>Gehört zu mehr als einem Schlüssel; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Nur ein Unterschlüssel eines anderen Schlüssels; wie geschrieben beibehalten</translation>
+        <translation>Nur ein Unterschlüssel eines anderen Schlüssels; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>
         <source>Not checked; kept as written</source>
-        <translation type="unfinished">Nicht geprüft; wie geschrieben beibehalten</translation>
+        <translation>Nicht geprüft; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="478"/>
         <source>Key not found in keyring, or not usable</source>
-        <translation type="unfinished">Schlüssel nicht im Keyring gefunden oder nicht verwendbar</translation>
+        <translation>Schlüssel nicht im Keyring gefunden oder nicht verwendbar</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="546"/>
         <source>Not looked up in keyring</source>
-        <translation type="unfinished">Nicht im Keyring nachgeschlagen</translation>
+        <translation>Nicht im Keyring nachgeschlagen</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="560"/>
@@ -4832,12 +4832,12 @@ Die roten Einträge sind ungültig / abgelaufen und für Entschlüsselung nicht 
     <message>
         <location filename="../src/usersdialog.cpp" line="612"/>
         <source>Recipients not changed</source>
-        <translation type="unfinished">Empfänger nicht geändert</translation>
+        <translation>Empfänger nicht geändert</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="613"/>
         <source>The recipient list of this folder changed while this dialog was open, for example through an update from Git. OK would have written the old list back. Close this dialog and open it again to see the new list.</source>
-        <translation type="unfinished">Die Empfängerliste dieses Ordners hat sich geändert, während dieser Dialog geöffnet war, zum Beispiel durch eine Aktualisierung aus Git. OK hätte die alte Liste zurückgeschrieben. Schließen Sie diesen Dialog und öffnen Sie ihn erneut, um die neue Liste zu sehen.</translation>
+        <translation>Die Empfängerliste dieses Ordners hat sich geändert, während dieser Dialog geöffnet war, zum Beispiel durch eine Aktualisierung aus Git. OK hätte die alte Liste zurückgeschrieben. Schließen Sie diesen Dialog und öffnen Sie ihn erneut, um die neue Liste zu sehen.</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="795"/>
