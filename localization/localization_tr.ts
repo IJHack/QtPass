@@ -717,27 +717,27 @@ Kullanıcı listesini değiştiremeyeceksiniz!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull başarısız oldu</translation>
+        <translation>Git pull başarısız oldu</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Pull sonrasında depoda birleştirilmemiş dosya olup olmadığı denetlenemedi. Yeniden şifrelemeden önce git ile denetleyin.</translation>
+        <translation>Pull sonrasında depoda birleştirilmemiş dosya olup olmadığı denetlenemedi. Yeniden şifrelemeden önce git ile denetleyin.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull işlemi depoda birleştirilmemiş dosyalar bıraktı. Yeniden şifrelemeden önce çakışmayı çözün.</translation>
+        <translation>Pull işlemi depoda birleştirilmemiş dosyalar bıraktı. Yeniden şifrelemeden önce çakışmayı çözün.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Pull, depo uzak depoyla güncel hale gelmeden durdu ve çekilen commit&apos;lere ait dosyaları depoda bırakmış olabilir. Yeniden şifrelemeden önce depoyu git ile kontrol edin.</translation>
+        <translation>Pull, depo uzak depoyla güncel hale gelmeden durdu ve çekilen commit&apos;lere ait dosyaları depoda bırakmış olabilir. Yeniden şifrelemeden önce depoyu git ile kontrol edin.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull başarısız oldu, depo olduğu gibi yeniden şifreleniyor</translation>
+        <translation>Git pull başarısız oldu, depo olduğu gibi yeniden şifreleniyor</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1606,13 +1606,13 @@ Yine de durdurulsun mu?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Gizli klasör</translation>
+        <translation>Gizli klasör</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Nokta ile başlayan bir klasör listede gizlenir: %1</translation>
+        <translation>Nokta ile başlayan bir klasör listede gizlenir: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1800,17 +1800,17 @@ Devam edilsin mi?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Parola oluşturma işlemi başarısız oldu</translation>
+        <translation>Parola oluşturma işlemi başarısız oldu</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) hiç parola vermedi. Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
+        <translation>pwgen (&quot;%1&quot;) hiç parola vermedi. Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen çalıştırılamadı (&quot;%1&quot;). Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
+        <translation>pwgen çalıştırılamadı (&quot;%1&quot;). Ayarlarda pwgen programını kontrol edin veya &quot;pwgen&apos;i kullan&quot; seçeneğini kapatın.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1879,12 +1879,12 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Güncelleme işlemi devam ediyor</translation>
+        <translation>Güncelleme işlemi devam ediyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Parola deposu güncelleniyor (bir Git çekme işlemi devam ediyor). Tamamlanana kadar bekleyin, ardından tekrar deneyin.</translation>
+        <translation>Parola deposu güncelleniyor (bir Git çekme işlemi devam ediyor). Tamamlanana kadar bekleyin, ardından tekrar deneyin.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2050,7 +2050,7 @@ Bu klasörü kimlerin okuyabileceğini değiştirmediyseniz, alıcı listesi de�
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Bu girdide %n karakterlik bir satır var; burada düzenlenemeyecek kadar uzun.</numerusform>
         </translation>
     </message>
@@ -2058,7 +2058,7 @@ Bu klasörü kimlerin okuyabileceğini değiştirmediyseniz, alıcı listesi de�
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Nokta ile başlayan bir ad veya klasör listede gizlenir.</translation>
+        <translation>Nokta ile başlayan bir ad veya klasör listede gizlenir.</translation>
     </message>
 </context>
 <context>
@@ -2224,18 +2224,18 @@ Bu klasörü kimlerin okuyabileceğini değiştirmediyseniz, alıcı listesi de�
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Alıcı listeleri denetlenemiyor</translation>
+        <translation>Alıcı listeleri denetlenemiyor</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1, adı geçerli UTF-8 olmayan bir dosya veya klasör içeriyor. QtPass bu adın ardında ne olduğunu göremiyor, pass ise onu yeniden şifrelerdi; bu nedenle hiçbir şey değiştirilmedi. Yeniden adlandırın, ardından tekrar deneyin.</translation>
+        <translation>%1, adı geçerli UTF-8 olmayan bir dosya veya klasör içeriyor. QtPass bu adın ardında ne olduğunu göremiyor, pass ise onu yeniden şifrelerdi; bu nedenle hiçbir şey değiştirilmedi. Yeniden adlandırın, ardından tekrar deneyin.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">var olmayan bir dosyaya giden bir bağlantı</translation>
+        <translation>var olmayan bir dosyaya giden bir bağlantı</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2307,28 +2307,28 @@ Bu klasörü kimlerin okuyabileceğini değiştirmediyseniz, alıcı listesi de�
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Silindi, ancak commit edilmedi</translation>
+        <translation>Silindi, ancak commit edilmedi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Bu artık depoda yok, ancak Git silme işlemini kaydetmedi; bu yüzden push edilmedi ve bir pull ya da bir ekip arkadaşının kopyası onu hâlâ içeriyor:
+        <translation>Bu artık depoda yok, ancak Git silme işlemini kaydetmedi; bu yüzden push edilmedi ve bir pull ya da bir ekip arkadaşının kopyası onu hâlâ içeriyor:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Kaydedildi, ancak commit edilmedi</translation>
+        <translation>Kaydedildi, ancak commit edilmedi</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Değişiklik depoda, ancak Git onu kaydetmedi; bu yüzden push edilmedi ve bir pull onun üzerine yazabilir (&quot;!!&quot;, Git&apos;in yok saydığı bir dosyayı gösterir):
+        <translation>Değişiklik depoda, ancak Git onu kaydetmedi; bu yüzden push edilmedi ve bir pull onun üzerine yazabilir (&quot;!!&quot;, Git&apos;in yok saydığı bir dosyayı gösterir):
 
 %1</translation>
     </message>
