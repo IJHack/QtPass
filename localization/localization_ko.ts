@@ -773,27 +773,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull 실패</translation>
+        <translation>Git pull 실패</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">pull 후 저장소에 병합되지 않은 파일이 있는지 확인할 수 없습니다. 다시 암호화하기 전에 git으로 확인하십시오.</translation>
+        <translation>pull 후 저장소에 병합되지 않은 파일이 있는지 확인할 수 없습니다. 다시 암호화하기 전에 git으로 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">pull 후 저장소에 병합되지 않은 파일이 남았습니다. 재암호화하기 전에 충돌을 해결하세요.</translation>
+        <translation>pull 후 저장소에 병합되지 않은 파일이 남았습니다. 재암호화하기 전에 충돌을 해결하세요.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">저장소가 원격과 일치하기 전에 pull이 멈췄으며, 가져온 커밋의 파일이 저장소에 남아 있을 수 있습니다. 재암호화하기 전에 git으로 저장소를 확인하십시오.</translation>
+        <translation>저장소가 원격과 일치하기 전에 pull이 멈췄으며, 가져온 커밋의 파일이 저장소에 남아 있을 수 있습니다. 재암호화하기 전에 git으로 저장소를 확인하십시오.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull에 실패하여 저장소를 현재 상태로 재암호화합니다</translation>
+        <translation>Git pull에 실패하여 저장소를 현재 상태로 재암호화합니다</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1774,13 +1774,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">숨겨진 폴더</translation>
+        <translation>숨겨진 폴더</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">점(.)으로 시작하는 폴더는 목록에서 숨겨집니다: %1</translation>
+        <translation>점(.)으로 시작하는 폴더는 목록에서 숨겨집니다: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1956,17 +1956,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">비밀번호 생성 실패</translation>
+        <translation>비밀번호 생성 실패</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;)이(가) 비밀번호를 생성하지 않았습니다. 설정에서 pwgen 프로그램을 확인하거나 &quot;pwgen 사용&quot;을 끄십시오.</translation>
+        <translation>pwgen (&quot;%1&quot;)이(가) 비밀번호를 생성하지 않았습니다. 설정에서 pwgen 프로그램을 확인하거나 &quot;pwgen 사용&quot;을 끄십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;)을 실행할 수 없습니다. 설정에서 pwgen 프로그램을 확인하거나, &quot;pwgen 사용&quot; 기능을 끄십시오.</translation>
+        <translation>pwgen (&quot;%1&quot;)을 실행할 수 없습니다. 설정에서 pwgen 프로그램을 확인하거나, &quot;pwgen 사용&quot; 기능을 끄십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2035,12 +2035,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">업데이트 진행 중</translation>
+        <translation>업데이트 진행 중</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">비밀번호 저장소가 업데이트되고 있습니다 (Git pull 작업이 진행 중). 완료될 때까지 기다린 다음 다시 시도하십시오.</translation>
+        <translation>비밀번호 저장소가 업데이트되고 있습니다 (Git pull 작업이 진행 중). 완료될 때까지 기다린 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2206,7 +2206,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>이 항목에는 %n자 길이의 줄이 있어 여기에서 편집하기에는 너무 깁니다.</numerusform>
         </translation>
     </message>
@@ -2214,7 +2214,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">점(.)으로 시작하는 이름이나 폴더는 목록에서 숨겨집니다.</translation>
+        <translation>점(.)으로 시작하는 이름이나 폴더는 목록에서 숨겨집니다.</translation>
     </message>
 </context>
 <context>
@@ -2380,18 +2380,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">수신자 목록을 확인할 수 없습니다</translation>
+        <translation>수신자 목록을 확인할 수 없습니다</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1에 이름이 올바른 UTF-8이 아닌 파일 또는 폴더가 있습니다. QtPass는 그 이름 뒤에 무엇이 있는지 알 수 없지만 pass는 이를 재암호화하므로 아무것도 변경하지 않았습니다. 이름을 바꾼 다음 다시 시도하십시오.</translation>
+        <translation>%1에 이름이 올바른 UTF-8이 아닌 파일 또는 폴더가 있습니다. QtPass는 그 이름 뒤에 무엇이 있는지 알 수 없지만 pass는 이를 재암호화하므로 아무것도 변경하지 않았습니다. 이름을 바꾼 다음 다시 시도하십시오.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">존재하지 않는 파일을 가리키는 링크임</translation>
+        <translation>존재하지 않는 파일을 가리키는 링크임</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2463,28 +2463,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">삭제되었지만 커밋되지 않음</translation>
+        <translation>삭제되었지만 커밋되지 않음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">이 항목은 저장소에서 사라졌지만 Git이 삭제를 기록하지 않았으므로 푸시되지 않으며, 풀이나 팀원의 사본에는 여전히 남아 있습니다:
+        <translation>이 항목은 저장소에서 사라졌지만 Git이 삭제를 기록하지 않았으므로 푸시되지 않으며, 풀이나 팀원의 사본에는 여전히 남아 있습니다:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">저장되었지만 커밋되지 않음</translation>
+        <translation>저장되었지만 커밋되지 않음</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">변경 사항은 저장소에 있지만 Git이 기록하지 않았으므로 푸시되지 않으며, pull로 덮어쓰일 수 있습니다(&quot;!!&quot;는 Git이 무시하는 파일을 나타냄):
+        <translation>변경 사항은 저장소에 있지만 Git이 기록하지 않았으므로 푸시되지 않으며, pull로 덮어쓰일 수 있습니다(&quot;!!&quot;는 Git이 무시하는 파일을 나타냄):
 
 %1</translation>
     </message>
