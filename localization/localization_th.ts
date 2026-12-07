@@ -687,27 +687,27 @@ The value will still be saved as entered.</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull ล้มเหลว</translation>
+        <translation>Git pull ล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">ไม่สามารถตรวจสอบได้ว่าที่เก็บรหัสผ่านมีไฟล์ที่ยังไม่ได้ผสานรวมหลังการ pull หรือไม่ โปรดตรวจสอบด้วย git ก่อนเข้ารหัสใหม่</translation>
+        <translation>ไม่สามารถตรวจสอบได้ว่าที่เก็บรหัสผ่านมีไฟล์ที่ยังไม่ได้ผสานรวมหลังการ pull หรือไม่ โปรดตรวจสอบด้วย git ก่อนเข้ารหัสใหม่</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">การ pull ทำให้ที่เก็บรหัสผ่านมีไฟล์ที่ยังไม่ได้ผสานรวม โปรดแก้ไขข้อขัดแย้งก่อนเข้ารหัสใหม่</translation>
+        <translation>การ pull ทำให้ที่เก็บรหัสผ่านมีไฟล์ที่ยังไม่ได้ผสานรวม โปรดแก้ไขข้อขัดแย้งก่อนเข้ารหัสใหม่</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">การ pull หยุดลงก่อนที่ที่เก็บรหัสผ่านจะตรงกับรีโมต และอาจทิ้งไฟล์ของคอมมิตที่ดึงมาไว้ในที่เก็บ โปรดตรวจสอบที่เก็บด้วย git ก่อนเข้ารหัสใหม่</translation>
+        <translation>การ pull หยุดลงก่อนที่ที่เก็บรหัสผ่านจะตรงกับรีโมต และอาจทิ้งไฟล์ของคอมมิตที่ดึงมาไว้ในที่เก็บ โปรดตรวจสอบที่เก็บด้วย git ก่อนเข้ารหัสใหม่</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull ล้มเหลว กำลังเข้ารหัสที่เก็บรหัสผ่านใหม่ตามสภาพที่เป็นอยู่</translation>
+        <translation>Git pull ล้มเหลว กำลังเข้ารหัสที่เก็บรหัสผ่านใหม่ตามสภาพที่เป็นอยู่</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1543,13 +1543,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">โฟลเดอร์ที่ซ่อนไว้</translation>
+        <translation>โฟลเดอร์ที่ซ่อนไว้</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">โฟลเดอร์ที่เริ่มต้นด้วยจุด จะถูกซ่อนจากรายการ: %1</translation>
+        <translation>โฟลเดอร์ที่เริ่มต้นด้วยจุด จะถูกซ่อนจากรายการ: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1710,17 +1710,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">การสร้างรหัสผ่านล้มเหลว</translation>
+        <translation>การสร้างรหัสผ่านล้มเหลว</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ไม่ได้ให้รหัสผ่าน ตรวจสอบโปรแกรม pwgen ในการตั้งค่า หรือปิดใช้งาน &quot;ใช้ pwgen&quot;</translation>
+        <translation>pwgen (&quot;%1&quot;) ไม่ได้ให้รหัสผ่าน ตรวจสอบโปรแกรม pwgen ในการตั้งค่า หรือปิดใช้งาน &quot;ใช้ pwgen&quot;</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">ไม่สามารถรัน pwgen (&quot;%1&quot;) ได้ ตรวจสอบโปรแกรม pwgen ในการตั้งค่า หรือปิดใช้งาน &quot;ใช้ pwgen&quot;</translation>
+        <translation>ไม่สามารถรัน pwgen (&quot;%1&quot;) ได้ ตรวจสอบโปรแกรม pwgen ในการตั้งค่า หรือปิดใช้งาน &quot;ใช้ pwgen&quot;</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1789,12 +1789,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">กำลังอัปเดต</translation>
+        <translation>กำลังอัปเดต</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">ที่เก็บรหัสผ่านกำลังอัปเดต (กำลังดำเนินการ Git pull) โปรดรอจนกว่าจะเสร็จ แล้วลองอีกครั้ง</translation>
+        <translation>ที่เก็บรหัสผ่านกำลังอัปเดต (กำลังดำเนินการ Git pull) โปรดรอจนกว่าจะเสร็จ แล้วลองอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1960,7 +1960,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>รายการนี้มีบรรทัดยาว %n อักขระ ยาวเกินกว่าจะแก้ไขที่นี่</numerusform>
         </translation>
     </message>
@@ -1968,7 +1968,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">ชื่อหรือโฟลเดอร์ที่เริ่มต้นด้วยจุด จะถูกซ่อนออกจากรายการ</translation>
+        <translation>ชื่อหรือโฟลเดอร์ที่เริ่มต้นด้วยจุด จะถูกซ่อนออกจากรายการ</translation>
     </message>
 </context>
 <context>
@@ -2134,18 +2134,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">ไม่สามารถตรวจสอบรายชื่อผู้รับได้</translation>
+        <translation>ไม่สามารถตรวจสอบรายชื่อผู้รับได้</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 มีไฟล์หรือโฟลเดอร์ที่ชื่อไม่ใช่ UTF-8 ที่ถูกต้อง QtPass ไม่สามารถเห็นสิ่งที่อยู่เบื้องหลังชื่อนั้น ในขณะที่ pass จะเข้ารหัสใหม่ จึงไม่มีการเปลี่ยนแปลงใด ๆ โปรดเปลี่ยนชื่อ แล้วลองอีกครั้ง</translation>
+        <translation>%1 มีไฟล์หรือโฟลเดอร์ที่ชื่อไม่ใช่ UTF-8 ที่ถูกต้อง QtPass ไม่สามารถเห็นสิ่งที่อยู่เบื้องหลังชื่อนั้น ในขณะที่ pass จะเข้ารหัสใหม่ จึงไม่มีการเปลี่ยนแปลงใด ๆ โปรดเปลี่ยนชื่อ แล้วลองอีกครั้ง</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">เป็นลิงก์ไปยังไฟล์ที่ไม่มีอยู่</translation>
+        <translation>เป็นลิงก์ไปยังไฟล์ที่ไม่มีอยู่</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2217,28 +2217,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">ลบแล้ว แต่ยังไม่ได้คอมมิต</translation>
+        <translation>ลบแล้ว แต่ยังไม่ได้คอมมิต</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">รายการนี้ไม่อยู่ในที่เก็บรหัสผ่านแล้ว แต่ Git ไม่ได้บันทึกการลบไว้ จึงไม่ได้ส่งขึ้น และการดึงข้อมูลหรือสำเนาของเพื่อนร่วมทีมยังคงมีรายการนี้อยู่:
+        <translation>รายการนี้ไม่อยู่ในที่เก็บรหัสผ่านแล้ว แต่ Git ไม่ได้บันทึกการลบไว้ จึงไม่ได้ส่งขึ้น และการดึงข้อมูลหรือสำเนาของเพื่อนร่วมทีมยังคงมีรายการนี้อยู่:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">บันทึกแล้ว แต่ยังไม่ได้คอมมิต</translation>
+        <translation>บันทึกแล้ว แต่ยังไม่ได้คอมมิต</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">การเปลี่ยนแปลงอยู่ในที่เก็บรหัสผ่านแล้ว แต่ Git ไม่ได้บันทึกไว้ จึงไม่ได้ส่งขึ้น และการ pull อาจเขียนทับได้ (&quot;!!&quot; ระบุไฟล์ที่ Git ละเว้น):
+        <translation>การเปลี่ยนแปลงอยู่ในที่เก็บรหัสผ่านแล้ว แต่ Git ไม่ได้บันทึกไว้ จึงไม่ได้ส่งขึ้น และการ pull อาจเขียนทับได้ (&quot;!!&quot; ระบุไฟล์ที่ Git ละเว้น):
 
 %1</translation>
     </message>
