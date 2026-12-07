@@ -687,27 +687,27 @@ Nilai akan tetap disimpan seperti yang dimasukkan.</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull gagal</translation>
+        <translation>Git pull gagal</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Tidak dapat memeriksa apakah penyimpanan memiliki berkas yang belum digabung setelah pull. Periksa dengan git sebelum mengenkripsi ulang.</translation>
+        <translation>Tidak dapat memeriksa apakah penyimpanan memiliki berkas yang belum digabung setelah pull. Periksa dengan git sebelum mengenkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull tersebut meninggalkan berkas yang belum digabungkan di penyimpanan. Selesaikan konflik tersebut sebelum mengenkripsi ulang.</translation>
+        <translation>Pull tersebut meninggalkan berkas yang belum digabungkan di penyimpanan. Selesaikan konflik tersebut sebelum mengenkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Pull berhenti sebelum penyimpanan selaras dengan remote-nya, dan mungkin meninggalkan berkas dari commit yang ditarik di dalamnya. Periksa penyimpanan dengan git sebelum mengenkripsi ulang.</translation>
+        <translation>Pull berhenti sebelum penyimpanan selaras dengan remote-nya, dan mungkin meninggalkan berkas dari commit yang ditarik di dalamnya. Periksa penyimpanan dengan git sebelum mengenkripsi ulang.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull gagal, mengenkripsi ulang penyimpanan apa adanya</translation>
+        <translation>Git pull gagal, mengenkripsi ulang penyimpanan apa adanya</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1531,13 +1531,13 @@ Tetap hentikan?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Folder tersembunyi</translation>
+        <translation>Folder tersembunyi</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Sebuah folder yang dimulai dengan titik akan disembunyikan dari daftar: %1</translation>
+        <translation>Sebuah folder yang dimulai dengan titik akan disembunyikan dari daftar: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1698,17 +1698,17 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Kata sandi gagal dibuat</translation>
+        <translation>Kata sandi gagal dibuat</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) tidak memberikan kata sandi. Periksa program pwgen di pengaturan, atau matikan fitur &quot;Gunakan pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) tidak memberikan kata sandi. Periksa program pwgen di pengaturan, atau matikan fitur &quot;Gunakan pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Tidak dapat menjalankan pwgen (&quot;%1&quot;). Periksa program pwgen di pengaturan, atau matikan fitur &quot;Gunakan pwgen&quot;.</translation>
+        <translation>Tidak dapat menjalankan pwgen (&quot;%1&quot;). Periksa program pwgen di pengaturan, atau matikan fitur &quot;Gunakan pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1777,12 +1777,12 @@ Entri yang disalin dari folder lain dapat berakhir di sini dengan cara ini. Teta
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Sedang diperbarui</translation>
+        <translation>Sedang diperbarui</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Penyimpanan kata sandi sedang diperbarui (proses Git pull sedang berlangsung). Tunggu hingga selesai, lalu coba lagi.</translation>
+        <translation>Penyimpanan kata sandi sedang diperbarui (proses Git pull sedang berlangsung). Tunggu hingga selesai, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1948,7 +1948,7 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Entri ini memiliki baris sepanjang %n karakter, terlalu panjang untuk diedit di sini.</numerusform>
         </translation>
     </message>
@@ -1956,7 +1956,7 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Nama atau folder yang dimulai dengan titik akan disembunyikan dari daftar.</translation>
+        <translation>Nama atau folder yang dimulai dengan titik akan disembunyikan dari daftar.</translation>
     </message>
 </context>
 <context>
@@ -2122,18 +2122,18 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Tidak dapat memeriksa daftar penerima</translation>
+        <translation>Tidak dapat memeriksa daftar penerima</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 berisi berkas atau folder yang namanya bukan UTF-8 yang valid. QtPass tidak dapat melihat apa yang ada di balik nama tersebut, sedangkan pass akan mengenkripsinya ulang, sehingga tidak ada yang diubah. Ubah namanya, lalu coba lagi.</translation>
+        <translation>%1 berisi berkas atau folder yang namanya bukan UTF-8 yang valid. QtPass tidak dapat melihat apa yang ada di balik nama tersebut, sedangkan pass akan mengenkripsinya ulang, sehingga tidak ada yang diubah. Ubah namanya, lalu coba lagi.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">ini adalah tautan ke berkas yang tidak ada</translation>
+        <translation>ini adalah tautan ke berkas yang tidak ada</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2205,28 +2205,28 @@ Jika Anda tidak mengubah siapa yang boleh membaca folder ini, daftar penerimanya
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Dihapus, belum di-commit</translation>
+        <translation>Dihapus, belum di-commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Ini sudah hilang dari penyimpanan, tetapi Git tidak mencatat penghapusannya, jadi penghapusan itu tidak di-push, dan pull atau salinan rekan tim masih memilikinya:
+        <translation>Ini sudah hilang dari penyimpanan, tetapi Git tidak mencatat penghapusannya, jadi penghapusan itu tidak di-push, dan pull atau salinan rekan tim masih memilikinya:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Disimpan, belum di-commit</translation>
+        <translation>Disimpan, belum di-commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Perubahan sudah ada di penyimpanan, tetapi Git tidak mencatatnya, jadi perubahan itu tidak di-push, dan pull dapat menimpanya (&quot;!!&quot; menandai berkas yang diabaikan Git):
+        <translation>Perubahan sudah ada di penyimpanan, tetapi Git tidak mencatatnya, jadi perubahan itu tidak di-push, dan pull dapat menimpanya (&quot;!!&quot; menandai berkas yang diabaikan Git):
 
 %1</translation>
     </message>
