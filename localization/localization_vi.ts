@@ -687,27 +687,27 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull thất bại</translation>
+        <translation>Git pull thất bại</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Không thể kiểm tra kho có tệp chưa hợp nhất sau khi pull hay không. Hãy kiểm tra bằng git trước khi mã hóa lại.</translation>
+        <translation>Không thể kiểm tra kho có tệp chưa hợp nhất sau khi pull hay không. Hãy kiểm tra bằng git trước khi mã hóa lại.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Lệnh pull để lại các tệp chưa được hợp nhất trong kho. Hãy giải quyết xung đột trước khi mã hóa lại.</translation>
+        <translation>Lệnh pull để lại các tệp chưa được hợp nhất trong kho. Hãy giải quyết xung đột trước khi mã hóa lại.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Thao tác pull đã dừng trước khi kho được cập nhật theo kho từ xa, và có thể đã để lại trong kho các tệp của những commit được kéo về. Hãy kiểm tra kho bằng git trước khi mã hóa lại.</translation>
+        <translation>Thao tác pull đã dừng trước khi kho được cập nhật theo kho từ xa, và có thể đã để lại trong kho các tệp của những commit được kéo về. Hãy kiểm tra kho bằng git trước khi mã hóa lại.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull thất bại, đang mã hóa lại kho ở trạng thái hiện tại</translation>
+        <translation>Git pull thất bại, đang mã hóa lại kho ở trạng thái hiện tại</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1543,13 +1543,13 @@ Vẫn dừng?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Thư mục ẩn</translation>
+        <translation>Thư mục ẩn</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Một thư mục bắt đầu bằng dấu chấm sẽ bị ẩn khỏi danh sách: %1</translation>
+        <translation>Một thư mục bắt đầu bằng dấu chấm sẽ bị ẩn khỏi danh sách: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1710,17 +1710,17 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Không thể tạo mật khẩu</translation>
+        <translation>Không thể tạo mật khẩu</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) không trả về mật khẩu nào. Vui lòng kiểm tra chương trình pwgen trong phần cài đặt, hoặc tắt tính năng &quot;Sử dụng pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) không trả về mật khẩu nào. Vui lòng kiểm tra chương trình pwgen trong phần cài đặt, hoặc tắt tính năng &quot;Sử dụng pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Không thể chạy pwgen (&quot;%1&quot;). Vui lòng kiểm tra chương trình pwgen trong phần cài đặt, hoặc tắt tính năng &quot;Sử dụng pwgen&quot;.</translation>
+        <translation>Không thể chạy pwgen (&quot;%1&quot;). Vui lòng kiểm tra chương trình pwgen trong phần cài đặt, hoặc tắt tính năng &quot;Sử dụng pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1789,12 +1789,12 @@ Một mục được sao chép từ thư mục khác có thể rơi vào trườ
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Đang cập nhật</translation>
+        <translation>Đang cập nhật</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Kho mật khẩu đang được cập nhật (đang chạy Git pull). Hãy chờ đến khi hoàn tất rồi thử lại.</translation>
+        <translation>Kho mật khẩu đang được cập nhật (đang chạy Git pull). Hãy chờ đến khi hoàn tất rồi thử lại.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1960,7 +1960,7 @@ Nếu bạn không thay đổi ai được đọc thư mục này, danh sách ng
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Mục này có một dòng dài %n ký tự, quá dài để chỉnh sửa ở đây.</numerusform>
         </translation>
     </message>
@@ -1968,7 +1968,7 @@ Nếu bạn không thay đổi ai được đọc thư mục này, danh sách ng
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Một tên hoặc thư mục bắt đầu bằng dấu chấm sẽ bị ẩn khỏi danh sách.</translation>
+        <translation>Một tên hoặc thư mục bắt đầu bằng dấu chấm sẽ bị ẩn khỏi danh sách.</translation>
     </message>
 </context>
 <context>
@@ -2134,18 +2134,18 @@ Nếu bạn không thay đổi ai được đọc thư mục này, danh sách ng
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Không thể kiểm tra các danh sách người nhận</translation>
+        <translation>Không thể kiểm tra các danh sách người nhận</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 chứa một tệp hoặc thư mục có tên không phải UTF-8 hợp lệ. QtPass không thể thấy những gì nằm sau tên đó, trong khi pass sẽ mã hóa lại nó, nên không có gì bị thay đổi. Hãy đổi tên, rồi thử lại.</translation>
+        <translation>%1 chứa một tệp hoặc thư mục có tên không phải UTF-8 hợp lệ. QtPass không thể thấy những gì nằm sau tên đó, trong khi pass sẽ mã hóa lại nó, nên không có gì bị thay đổi. Hãy đổi tên, rồi thử lại.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">nó là liên kết tới một tệp không tồn tại</translation>
+        <translation>nó là liên kết tới một tệp không tồn tại</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2217,28 +2217,28 @@ Nếu bạn không thay đổi ai được đọc thư mục này, danh sách ng
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Đã xóa, chưa commit</translation>
+        <translation>Đã xóa, chưa commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Mục này không còn trong kho, nhưng Git chưa ghi nhận việc xóa, nên việc xóa chưa được đẩy lên, và một lần pull hoặc bản sao của đồng đội vẫn còn mục này:
+        <translation>Mục này không còn trong kho, nhưng Git chưa ghi nhận việc xóa, nên việc xóa chưa được đẩy lên, và một lần pull hoặc bản sao của đồng đội vẫn còn mục này:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Đã lưu, chưa commit</translation>
+        <translation>Đã lưu, chưa commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Thay đổi đã có trong kho, nhưng Git chưa ghi nhận nó, nên nó chưa được đẩy lên, và một lần pull có thể ghi đè nó (&quot;!!&quot; đánh dấu tệp mà Git bỏ qua):
+        <translation>Thay đổi đã có trong kho, nhưng Git chưa ghi nhận nó, nên nó chưa được đẩy lên, và một lần pull có thể ghi đè nó (&quot;!!&quot; đánh dấu tệp mà Git bỏ qua):
 
 %1</translation>
     </message>

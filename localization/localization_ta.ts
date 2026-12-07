@@ -773,27 +773,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull தோல்வியடைந்தது</translation>
+        <translation>Git pull தோல்வியடைந்தது</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">pull-க்குப் பிறகு சேமிப்பகத்தில் ஒன்றிணைக்கப்படாத கோப்புகள் உள்ளதா என்று சரிபார்க்க முடியவில்லை. மீண்டும் குறியாக்கம் செய்வதற்கு முன் git மூலம் அதைச் சரிபார்க்கவும்.</translation>
+        <translation>pull-க்குப் பிறகு சேமிப்பகத்தில் ஒன்றிணைக்கப்படாத கோப்புகள் உள்ளதா என்று சரிபார்க்க முடியவில்லை. மீண்டும் குறியாக்கம் செய்வதற்கு முன் git மூலம் அதைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">pull-க்குப் பின் சேமிப்பகத்தில் ஒன்றிணைக்கப்படாத கோப்புகள் உள்ளன. மீண்டும் குறியாக்கம் செய்வதற்கு முன் முரண்பாட்டைத் தீர்க்கவும்.</translation>
+        <translation>pull-க்குப் பின் சேமிப்பகத்தில் ஒன்றிணைக்கப்படாத கோப்புகள் உள்ளன. மீண்டும் குறியாக்கம் செய்வதற்கு முன் முரண்பாட்டைத் தீர்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">சேமிப்பகம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு சேமிப்பகத்தைச் சரிபார்க்கவும்.</translation>
+        <translation>சேமிப்பகம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு சேமிப்பகத்தைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull தோல்வியடைந்தது, சேமிப்பகத்தை இருக்கும் நிலையிலேயே மீண்டும் குறியாக்கம் செய்கிறது</translation>
+        <translation>Git pull தோல்வியடைந்தது, சேமிப்பகத்தை இருக்கும் நிலையிலேயே மீண்டும் குறியாக்கம் செய்கிறது</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1809,13 +1809,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">மறைக்கப்பட்ட கோப்புறை</translation>
+        <translation>மறைக்கப்பட்ட கோப்புறை</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">புள்ளியுடன் (.) தொடங்கும் கோப்புறை பட்டியலில் மறைந்திருக்கும்: %1</translation>
+        <translation>புள்ளியுடன் (.) தொடங்கும் கோப்புறை பட்டியலில் மறைந்திருக்கும்: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1992,17 +1992,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">கடவுச்சொல் உருவாக்க முடியவில்லை</translation>
+        <translation>கடவுச்சொல் உருவாக்க முடியவில்லை</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) கடவுச்சொல் எதையும் தரவில்லை. அமைப்புகளில் pwgen நிரலைச் சரிபார்க்கவும், அல்லது &quot;pwgen-ஐப் பயன்படுத்து&quot; என்பதை அணைக்கவும்.</translation>
+        <translation>pwgen (&quot;%1&quot;) கடவுச்சொல் எதையும் தரவில்லை. அமைப்புகளில் pwgen நிரலைச் சரிபார்க்கவும், அல்லது &quot;pwgen-ஐப் பயன்படுத்து&quot; என்பதை அணைக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ஐ இயக்க முடியவில்லை. அமைப்புகளில் pwgen நிரலைச் சரிபார்க்கவும், அல்லது &quot;pwgen-ஐப் பயன்படுத்து&quot; என்பதை அணைக்கவும்.</translation>
+        <translation>pwgen (&quot;%1&quot;) ஐ இயக்க முடியவில்லை. அமைப்புகளில் pwgen நிரலைச் சரிபார்க்கவும், அல்லது &quot;pwgen-ஐப் பயன்படுத்து&quot; என்பதை அணைக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2071,12 +2071,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">புதுப்பிப்பு நடந்து கொண்டிருக்கிறது</translation>
+        <translation>புதுப்பிப்பு நடந்து கொண்டிருக்கிறது</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">கடவுச்சொல் சேமிப்பகம் புதுப்பிக்கப்படுகிறது (கிட் இழுத்தல் செயல்முறை நடந்து கொண்டிருக்கிறது). அது முடியும் வரை காத்திருங்கள், பிறகு மீண்டும் முயற்சி செய்யுங்கள்.</translation>
+        <translation>கடவுச்சொல் சேமிப்பகம் புதுப்பிக்கப்படுகிறது (கிட் இழுத்தல் செயல்முறை நடந்து கொண்டிருக்கிறது). அது முடியும் வரை காத்திருங்கள், பிறகு மீண்டும் முயற்சி செய்யுங்கள்.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2243,7 +2243,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>இந்தப் பதிவில் %n எழுத்து கொண்ட ஒரு வரி உள்ளது, இங்கு திருத்த மிக நீளமானது.</numerusform>
             <numerusform>இந்தப் பதிவில் %n எழுத்துகள் கொண்ட ஒரு வரி உள்ளது, இங்கு திருத்த மிக நீளமானது.</numerusform>
         </translation>
@@ -2252,7 +2252,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">புள்ளியுடன் தொடங்கும் பெயர் அல்லது கோப்புறை பட்டியலில் மறைந்திருக்கும்.</translation>
+        <translation>புள்ளியுடன் தொடங்கும் பெயர் அல்லது கோப்புறை பட்டியலில் மறைந்திருக்கும்.</translation>
     </message>
 </context>
 <context>
@@ -2418,18 +2418,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">பெறுநர் பட்டியல்களைச் சரிபார்க்க முடியவில்லை</translation>
+        <translation>பெறுநர் பட்டியல்களைச் சரிபார்க்க முடியவில்லை</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 இல் செல்லுபடியான UTF-8 அல்லாத பெயருடைய ஒரு கோப்பு அல்லது கோப்புறை உள்ளது. அந்தப் பெயருக்குப் பின்னால் என்ன உள்ளது என்பதை QtPass ஆல் பார்க்க முடியாது, ஆனால் pass அதை மீண்டும் குறியாக்கம் செய்யும், எனவே எதுவும் மாற்றப்படவில்லை. அதன் பெயரை மாற்றி, மீண்டும் முயற்சிக்கவும்.</translation>
+        <translation>%1 இல் செல்லுபடியான UTF-8 அல்லாத பெயருடைய ஒரு கோப்பு அல்லது கோப்புறை உள்ளது. அந்தப் பெயருக்குப் பின்னால் என்ன உள்ளது என்பதை QtPass ஆல் பார்க்க முடியாது, ஆனால் pass அதை மீண்டும் குறியாக்கம் செய்யும், எனவே எதுவும் மாற்றப்படவில்லை. அதன் பெயரை மாற்றி, மீண்டும் முயற்சிக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">அது இல்லாத ஒரு கோப்புக்கான இணைப்பு</translation>
+        <translation>அது இல்லாத ஒரு கோப்புக்கான இணைப்பு</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2501,28 +2501,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">நீக்கப்பட்டது, ஆனால் கமிட் செய்யப்படவில்லை</translation>
+        <translation>நீக்கப்பட்டது, ஆனால் கமிட் செய்யப்படவில்லை</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">இது சேமிப்பகத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
+        <translation>இது சேமிப்பகத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">சேமிக்கப்பட்டது, ஆனால் கமிட் செய்யப்படவில்லை</translation>
+        <translation>சேமிக்கப்பட்டது, ஆனால் கமிட் செய்யப்படவில்லை</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">மாற்றம் சேமிப்பகத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
+        <translation>மாற்றம் சேமிப்பகத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
 
 %1</translation>
     </message>

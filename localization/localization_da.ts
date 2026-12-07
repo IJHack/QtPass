@@ -773,27 +773,27 @@ Du vil ikke kunne ændre brugerlisten!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull mislykkedes</translation>
+        <translation>Git pull mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Kunne ikke kontrollere, om lageret har ikke-sammenflettede filer efter pull. Tjek det med git, før du genkrypterer.</translation>
+        <translation>Kunne ikke kontrollere, om lageret har ikke-sammenflettede filer efter pull. Tjek det med git, før du genkrypterer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull efterlod lageret med ikke-sammenflettede filer. Løs konflikten, før du genkrypterer.</translation>
+        <translation>Pull efterlod lageret med ikke-sammenflettede filer. Løs konflikten, før du genkrypterer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Pull&apos;et stoppede, før lageret var ajour med sit remote, og kan have efterladt filer fra de hentede commits i det. Kontrollér lageret med git, før du genkrypterer.</translation>
+        <translation>Pull&apos;et stoppede, før lageret var ajour med sit remote, og kan have efterladt filer fra de hentede commits i det. Kontrollér lageret med git, før du genkrypterer.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull mislykkedes, genkrypterer lageret som det er</translation>
+        <translation>Git pull mislykkedes, genkrypterer lageret som det er</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1788,13 +1788,13 @@ Stop alligevel?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Skjult mappe</translation>
+        <translation>Skjult mappe</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">En mappe, der starter med et punktum, ville være skjult i listen: %1</translation>
+        <translation>En mappe, der starter med et punktum, ville være skjult i listen: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1971,17 +1971,17 @@ En post, der er kopieret ind fra en anden mappe, kan ende her på den måde. Gen
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Generering af kodeord mislykkedes</translation>
+        <translation>Generering af kodeord mislykkedes</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) gav ingen adgangskode. Tjek pwgen-programmet i indstillingerne, eller slå &quot;Brug pwgen&quot; fra.</translation>
+        <translation>pwgen (&quot;%1&quot;) gav ingen adgangskode. Tjek pwgen-programmet i indstillingerne, eller slå &quot;Brug pwgen&quot; fra.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Kunne ikke køre pwgen (&quot;%1&quot;). Tjek pwgen-programmet i indstillingerne, eller slå &quot;Brug pwgen&quot; fra.</translation>
+        <translation>Kunne ikke køre pwgen (&quot;%1&quot;). Tjek pwgen-programmet i indstillingerne, eller slå &quot;Brug pwgen&quot; fra.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2050,12 +2050,12 @@ En post, der er kopieret ind fra en anden mappe, kan ende her på den måde. Gen
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Opdatering er i gang</translation>
+        <translation>Opdatering er i gang</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Kodeordslageret bliver opdateret (en Git pull er i gang). Vent, til den er færdig, og prøv så igen.</translation>
+        <translation>Kodeordslageret bliver opdateret (en Git pull er i gang). Vent, til den er færdig, og prøv så igen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2222,7 +2222,7 @@ Hvis du ikke har ændret, hvem der må læse denne mappe, kan dens modtagerliste
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Denne post har en linje på %n tegn, for lang til at redigere her.</numerusform>
             <numerusform>Denne post har en linje på %n tegn, for lang til at redigere her.</numerusform>
         </translation>
@@ -2231,7 +2231,7 @@ Hvis du ikke har ændret, hvem der må læse denne mappe, kan dens modtagerliste
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Et navn eller en mappe, der starter med et punktum, ville være skjult i listen.</translation>
+        <translation>Et navn eller en mappe, der starter med et punktum, ville være skjult i listen.</translation>
     </message>
 </context>
 <context>
@@ -2397,18 +2397,18 @@ Hvis du ikke har ændret, hvem der må læse denne mappe, kan dens modtagerliste
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Kan ikke kontrollere modtagerlisterne</translation>
+        <translation>Kan ikke kontrollere modtagerlisterne</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 indeholder en fil eller mappe, hvis navn ikke er gyldig UTF-8. QtPass kan ikke se, hvad der ligger bag det navn, mens pass ville genkryptere den, så intet blev ændret. Omdøb den, og prøv så igen.</translation>
+        <translation>%1 indeholder en fil eller mappe, hvis navn ikke er gyldig UTF-8. QtPass kan ikke se, hvad der ligger bag det navn, mens pass ville genkryptere den, så intet blev ændret. Omdøb den, og prøv så igen.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">det er et link til en fil, der ikke findes</translation>
+        <translation>det er et link til en fil, der ikke findes</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2480,28 +2480,28 @@ Hvis du ikke har ændret, hvem der må læse denne mappe, kan dens modtagerliste
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Slettet, ikke committet</translation>
+        <translation>Slettet, ikke committet</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dette er væk fra lageret, men Git registrerede ikke sletningen, så den er ikke pushet, og et pull eller en holdkammerats kopi har det stadig:
+        <translation>Dette er væk fra lageret, men Git registrerede ikke sletningen, så den er ikke pushet, og et pull eller en holdkammerats kopi har det stadig:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Gemt, ikke committet</translation>
+        <translation>Gemt, ikke committet</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Ændringen er i lageret, men Git registrerede den ikke, så den er ikke pushet, og et pull kan overskrive den (&quot;!!&quot; markerer en fil, som Git ignorerer):
+        <translation>Ændringen er i lageret, men Git registrerede den ikke, så den er ikke pushet, og et pull kan overskrive den (&quot;!!&quot; markerer en fil, som Git ignorerer):
 
 %1</translation>
     </message>

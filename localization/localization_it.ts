@@ -774,27 +774,27 @@ Non ti sarà possibile cambiare la lista utenti!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull fallito</translation>
+        <translation>Git pull fallito</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Impossibile verificare se l&apos;archivio contiene file non uniti dopo il pull. Controllalo con git prima di cifrare di nuovo.</translation>
+        <translation>Impossibile verificare se l&apos;archivio contiene file non uniti dopo il pull. Controllalo con git prima di cifrare di nuovo.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Il pull ha lasciato l&apos;archivio con file non uniti. Risolvi il conflitto prima di ricifrare.</translation>
+        <translation>Il pull ha lasciato l&apos;archivio con file non uniti. Risolvi il conflitto prima di ricifrare.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Il pull si è fermato prima che l&apos;archivio fosse aggiornato rispetto al suo remoto, e potrebbe avervi lasciato file dei commit scaricati. Controlla l&apos;archivio con git prima di ricifrare.</translation>
+        <translation>Il pull si è fermato prima che l&apos;archivio fosse aggiornato rispetto al suo remoto, e potrebbe avervi lasciato file dei commit scaricati. Controlla l&apos;archivio con git prima di ricifrare.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull fallito, l&apos;archivio viene ricifrato così com&apos;è</translation>
+        <translation>Git pull fallito, l&apos;archivio viene ricifrato così com&apos;è</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1820,13 +1820,13 @@ Interromperlo comunque?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Cartella nascosta</translation>
+        <translation>Cartella nascosta</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Una cartella che inizia con un punto sarebbe nascosta nell&apos;elenco: %1</translation>
+        <translation>Una cartella che inizia con un punto sarebbe nascosta nell&apos;elenco: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -2003,17 +2003,17 @@ Continuare?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">La generazione della password non è riuscita</translation>
+        <translation>La generazione della password non è riuscita</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) non ha restituito alcuna password. Controlla il programma pwgen nelle impostazioni, oppure disattiva &quot;Usa pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) non ha restituito alcuna password. Controlla il programma pwgen nelle impostazioni, oppure disattiva &quot;Usa pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Non è stato possibile eseguire pwgen (&quot;%1&quot;). Controlla il programma pwgen nelle impostazioni, oppure disattiva &quot;Usa pwgen&quot;.</translation>
+        <translation>Non è stato possibile eseguire pwgen (&quot;%1&quot;). Controlla il programma pwgen nelle impostazioni, oppure disattiva &quot;Usa pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2082,12 +2082,12 @@ Continuare?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Aggiornamento in corso</translation>
+        <translation>Aggiornamento in corso</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">L&apos;archivio password è in fase di aggiornamento (è in corso un Git pull). Attendi che sia terminato, quindi riprova.</translation>
+        <translation>L&apos;archivio password è in fase di aggiornamento (è in corso un Git pull). Attendi che sia terminato, quindi riprova.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2254,7 +2254,7 @@ Se non hai cambiato chi può leggere questa cartella, il suo elenco dei destinat
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Questa voce ha una riga di %n carattere, troppo lunga per modificarla qui.</numerusform>
             <numerusform>Questa voce ha una riga di %n caratteri, troppo lunga per modificarla qui.</numerusform>
         </translation>
@@ -2263,7 +2263,7 @@ Se non hai cambiato chi può leggere questa cartella, il suo elenco dei destinat
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Un nome o una cartella che inizia con un punto sarebbe nascosto nell&apos;elenco.</translation>
+        <translation>Un nome o una cartella che inizia con un punto sarebbe nascosto nell&apos;elenco.</translation>
     </message>
 </context>
 <context>
@@ -2429,18 +2429,18 @@ Se non hai cambiato chi può leggere questa cartella, il suo elenco dei destinat
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Impossibile verificare gli elenchi dei destinatari</translation>
+        <translation>Impossibile verificare gli elenchi dei destinatari</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 contiene un file o una cartella il cui nome non è UTF-8 valido. QtPass non può vedere cosa c&apos;è dietro quel nome, mentre pass lo ricifrerebbe, quindi non è stato modificato nulla. Rinominalo, poi riprova.</translation>
+        <translation>%1 contiene un file o una cartella il cui nome non è UTF-8 valido. QtPass non può vedere cosa c&apos;è dietro quel nome, mentre pass lo ricifrerebbe, quindi non è stato modificato nulla. Rinominalo, poi riprova.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">è un collegamento a un file che non esiste</translation>
+        <translation>è un collegamento a un file che non esiste</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2512,28 +2512,28 @@ Se non hai cambiato chi può leggere questa cartella, il suo elenco dei destinat
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Eliminato, non committato</translation>
+        <translation>Eliminato, non committato</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Questo non è più nell&apos;archivio, ma Git non ha registrato la rimozione, quindi non viene fatto il push, e un pull o la copia di un collega lo ha ancora:
+        <translation>Questo non è più nell&apos;archivio, ma Git non ha registrato la rimozione, quindi non viene fatto il push, e un pull o la copia di un collega lo ha ancora:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Salvato, non committato</translation>
+        <translation>Salvato, non committato</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">La modifica è nell&apos;archivio, ma Git non l&apos;ha registrata, quindi non viene fatto il push, e un pull potrebbe sovrascriverla (&quot;!!&quot; indica un file che Git ignora):
+        <translation>La modifica è nell&apos;archivio, ma Git non l&apos;ha registrata, quindi non viene fatto il push, e un pull potrebbe sovrascriverla (&quot;!!&quot; indica un file che Git ignora):
 
 %1</translation>
     </message>

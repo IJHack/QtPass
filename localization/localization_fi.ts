@@ -773,27 +773,27 @@ Et voi muuttaa käyttäjäluetteloa!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull epäonnistui</translation>
+        <translation>Git pull epäonnistui</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Pullin jälkeen ei voitu tarkistaa, onko varastossa yhdistämättömiä tiedostoja. Tarkista se gitillä ennen uudelleensalausta.</translation>
+        <translation>Pullin jälkeen ei voitu tarkistaa, onko varastossa yhdistämättömiä tiedostoja. Tarkista se gitillä ennen uudelleensalausta.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull jätti varastoon yhdistämättömiä tiedostoja. Ratkaise ristiriita ennen uudelleensalausta.</translation>
+        <translation>Pull jätti varastoon yhdistämättömiä tiedostoja. Ratkaise ristiriita ennen uudelleensalausta.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Haku (pull) pysähtyi ennen kuin varasto oli ajan tasalla etävarastonsa kanssa, ja se on voinut jättää varastoon haettujen committien tiedostoja. Tarkista varasto gitillä ennen uudelleensalausta.</translation>
+        <translation>Haku (pull) pysähtyi ennen kuin varasto oli ajan tasalla etävarastonsa kanssa, ja se on voinut jättää varastoon haettujen committien tiedostoja. Tarkista varasto gitillä ennen uudelleensalausta.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull epäonnistui, varasto salataan uudelleen sellaisenaan</translation>
+        <translation>Git pull epäonnistui, varasto salataan uudelleen sellaisenaan</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1777,13 +1777,13 @@ Pysäytetäänkö silti?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Piilotettu kansio</translation>
+        <translation>Piilotettu kansio</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Pisteellä alkava kansio ei näkyisi luettelossa: %1</translation>
+        <translation>Pisteellä alkava kansio ei näkyisi luettelossa: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1960,17 +1960,17 @@ Jatketaanko?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Salasanan luonti epäonnistui</translation>
+        <translation>Salasanan luonti epäonnistui</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ei antanut salasanaa. Tarkista pwgen-ohjelma asetuksista tai poista &quot;Käytä pwgeniä&quot; käytöstä.</translation>
+        <translation>pwgen (&quot;%1&quot;) ei antanut salasanaa. Tarkista pwgen-ohjelma asetuksista tai poista &quot;Käytä pwgeniä&quot; käytöstä.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen-ohjelmaa ei voitu suorittaa (&quot;%1&quot;). Tarkista pwgen-ohjelma asetuksista tai poista &quot;Käytä pwgeniä&quot; käytöstä.</translation>
+        <translation>pwgen-ohjelmaa ei voitu suorittaa (&quot;%1&quot;). Tarkista pwgen-ohjelma asetuksista tai poista &quot;Käytä pwgeniä&quot; käytöstä.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2039,12 +2039,12 @@ Jatketaanko?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Päivitys on käynnissä</translation>
+        <translation>Päivitys on käynnissä</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Salasanavarastoa päivitetään (Git pull on käynnissä). Odota, kunnes se on valmis, ja yritä sitten uudelleen.</translation>
+        <translation>Salasanavarastoa päivitetään (Git pull on käynnissä). Odota, kunnes se on valmis, ja yritä sitten uudelleen.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2211,7 +2211,7 @@ Jos et muuttanut sitä, kuka saa lukea tämän kansion, sen vastaanottajaluettel
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Tässä merkinnässä on %n merkin pituinen rivi, liian pitkä muokattavaksi täällä.</numerusform>
             <numerusform>Tässä merkinnässä on %n merkin pituinen rivi, liian pitkä muokattavaksi täällä.</numerusform>
         </translation>
@@ -2220,7 +2220,7 @@ Jos et muuttanut sitä, kuka saa lukea tämän kansion, sen vastaanottajaluettel
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Pisteellä alkava nimi tai kansio ei näkyisi luettelossa.</translation>
+        <translation>Pisteellä alkava nimi tai kansio ei näkyisi luettelossa.</translation>
     </message>
 </context>
 <context>
@@ -2386,18 +2386,18 @@ Jos et muuttanut sitä, kuka saa lukea tämän kansion, sen vastaanottajaluettel
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Vastaanottajaluetteloita ei voi tarkistaa</translation>
+        <translation>Vastaanottajaluetteloita ei voi tarkistaa</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 sisältää tiedoston tai kansion, jonka nimi ei ole kelvollista UTF-8:aa. QtPass ei näe, mitä nimen takana on, mutta pass salaisi sen uudelleen, joten mitään ei muutettu. Nimeä se uudelleen ja yritä sitten uudestaan.</translation>
+        <translation>%1 sisältää tiedoston tai kansion, jonka nimi ei ole kelvollista UTF-8:aa. QtPass ei näe, mitä nimen takana on, mutta pass salaisi sen uudelleen, joten mitään ei muutettu. Nimeä se uudelleen ja yritä sitten uudestaan.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">se on linkki tiedostoon, jota ei ole olemassa</translation>
+        <translation>se on linkki tiedostoon, jota ei ole olemassa</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2469,28 +2469,28 @@ Jos et muuttanut sitä, kuka saa lukea tämän kansion, sen vastaanottajaluettel
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Poistettu, mutta ei commitattu</translation>
+        <translation>Poistettu, mutta ei commitattu</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tämä on poistunut varastosta, mutta Git ei tallentanut poistoa, joten sitä ei ole lähetetty, ja haku (pull) tai tiimikaverin kopio sisältää sen yhä:
+        <translation>Tämä on poistunut varastosta, mutta Git ei tallentanut poistoa, joten sitä ei ole lähetetty, ja haku (pull) tai tiimikaverin kopio sisältää sen yhä:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Tallennettu, mutta ei commitattu</translation>
+        <translation>Tallennettu, mutta ei commitattu</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Muutos on varastossa, mutta Git ei tallentanut sitä, joten sitä ei ole lähetetty, ja haku (pull) voi korvata sen (”!!” merkitsee tiedostoa, jonka Git ohittaa):
+        <translation>Muutos on varastossa, mutta Git ei tallentanut sitä, joten sitä ei ole lähetetty, ja haku (pull) voi korvata sen (”!!” merkitsee tiedostoa, jonka Git ohittaa):
 
 %1</translation>
     </message>

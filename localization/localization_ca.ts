@@ -773,27 +773,27 @@ No podràs canviar la llista d&apos;usuaris!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Ha fallat el Git pull</translation>
+        <translation>Ha fallat el Git pull</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">No s&apos;ha pogut comprovar si el magatzem té fitxers sense fusionar després del pull. Comproveu-ho amb git abans de tornar a xifrar.</translation>
+        <translation>No s&apos;ha pogut comprovar si el magatzem té fitxers sense fusionar després del pull. Comproveu-ho amb git abans de tornar a xifrar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">El pull ha deixat el magatzem amb fitxers sense fusionar. Resoleu el conflicte abans de tornar a xifrar.</translation>
+        <translation>El pull ha deixat el magatzem amb fitxers sense fusionar. Resoleu el conflicte abans de tornar a xifrar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">La baixada s&apos;ha aturat abans que el magatzem estigués al dia amb el seu remot, i és possible que hi hagi deixat fitxers dels commits baixats. Comproveu el magatzem amb git abans de rexifrar.</translation>
+        <translation>La baixada s&apos;ha aturat abans que el magatzem estigués al dia amb el seu remot, i és possible que hi hagi deixat fitxers dels commits baixats. Comproveu el magatzem amb git abans de rexifrar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Ha fallat el Git pull; es torna a xifrar el magatzem tal com està</translation>
+        <translation>Ha fallat el Git pull; es torna a xifrar el magatzem tal com està</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1788,13 +1788,13 @@ Voleu aturar-ho igualment?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Carpeta oculta</translation>
+        <translation>Carpeta oculta</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Una carpeta que comenci amb un punt quedaria oculta a la llista: %1</translation>
+        <translation>Una carpeta que comenci amb un punt quedaria oculta a la llista: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1971,17 +1971,17 @@ Una entrada copiada des d&apos;una altra carpeta pot acabar aquí d&apos;aquesta
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">No s&apos;ha pogut generar la contrasenya</translation>
+        <translation>No s&apos;ha pogut generar la contrasenya</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) no ha donat cap contrasenya. Comproveu el programa pwgen a la configuració o desactiveu &quot;Utilitza pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) no ha donat cap contrasenya. Comproveu el programa pwgen a la configuració o desactiveu &quot;Utilitza pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">No s&apos;ha pogut executar pwgen (&quot;%1&quot;). Comproveu el programa pwgen a la configuració o desactiveu &quot;Utilitza pwgen&quot;.</translation>
+        <translation>No s&apos;ha pogut executar pwgen (&quot;%1&quot;). Comproveu el programa pwgen a la configuració o desactiveu &quot;Utilitza pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2050,12 +2050,12 @@ Una entrada copiada des d&apos;una altra carpeta pot acabar aquí d&apos;aquesta
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Actualització en curs</translation>
+        <translation>Actualització en curs</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">S&apos;està actualitzant el magatzem de contrasenyes (hi ha un Git pull en curs). Espereu que acabi i torneu-ho a provar.</translation>
+        <translation>S&apos;està actualitzant el magatzem de contrasenyes (hi ha un Git pull en curs). Espereu que acabi i torneu-ho a provar.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2222,7 +2222,7 @@ Si no heu canviat qui pot llegir aquesta carpeta, és possible que la seva llist
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Aquesta entrada té una línia de %n caràcter, massa llarga per editar-la aquí.</numerusform>
             <numerusform>Aquesta entrada té una línia de %n caràcters, massa llarga per editar-la aquí.</numerusform>
         </translation>
@@ -2231,7 +2231,7 @@ Si no heu canviat qui pot llegir aquesta carpeta, és possible que la seva llist
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Un nom o una carpeta que comenci amb un punt quedaria ocult a la llista.</translation>
+        <translation>Un nom o una carpeta que comenci amb un punt quedaria ocult a la llista.</translation>
     </message>
 </context>
 <context>
@@ -2397,18 +2397,18 @@ Si no heu canviat qui pot llegir aquesta carpeta, és possible que la seva llist
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">No es poden comprovar les llistes de destinataris</translation>
+        <translation>No es poden comprovar les llistes de destinataris</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 conté un fitxer o una carpeta amb un nom que no és UTF-8 vàlid. QtPass no pot veure què hi ha darrere d&apos;aquest nom, mentre que pass el tornaria a xifrar, de manera que no s&apos;ha canviat res. Canvieu-li el nom i torneu-ho a provar.</translation>
+        <translation>%1 conté un fitxer o una carpeta amb un nom que no és UTF-8 vàlid. QtPass no pot veure què hi ha darrere d&apos;aquest nom, mentre que pass el tornaria a xifrar, de manera que no s&apos;ha canviat res. Canvieu-li el nom i torneu-ho a provar.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">és un enllaç a un fitxer que no existeix</translation>
+        <translation>és un enllaç a un fitxer que no existeix</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2480,28 +2480,28 @@ Si no heu canviat qui pot llegir aquesta carpeta, és possible que la seva llist
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">S&apos;ha suprimit, però no s&apos;ha fet commit</translation>
+        <translation>S&apos;ha suprimit, però no s&apos;ha fet commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Això ja no és al magatzem, però Git no n&apos;ha registrat la supressió, de manera que no es puja, i una baixada o la còpia d&apos;un company de l&apos;equip encara ho conserva:
+        <translation>Això ja no és al magatzem, però Git no n&apos;ha registrat la supressió, de manera que no es puja, i una baixada o la còpia d&apos;un company de l&apos;equip encara ho conserva:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">S&apos;ha desat, però no s&apos;ha fet commit</translation>
+        <translation>S&apos;ha desat, però no s&apos;ha fet commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">El canvi és al magatzem, però Git no l&apos;ha registrat, de manera que no es puja, i una baixada el pot sobreescriure (&quot;!!&quot; marca un fitxer que Git ignora):
+        <translation>El canvi és al magatzem, però Git no l&apos;ha registrat, de manera que no es puja, i una baixada el pot sobreescriure (&quot;!!&quot; marca un fitxer que Git ignora):
 
 %1</translation>
     </message>

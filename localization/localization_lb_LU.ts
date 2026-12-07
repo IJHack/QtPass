@@ -717,27 +717,27 @@ Dir kënnt d&apos;Benotzerlëscht net änneren!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull feelgeschloen</translation>
+        <translation>Git pull feelgeschloen</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Nom Pull konnt net kontrolléiert ginn, ob am Späicher net zesummegefouert Fichieren sinn. Kontrolléiert en mat git, ier Dir nei verschlësselt.</translation>
+        <translation>Nom Pull konnt net kontrolléiert ginn, ob am Späicher net zesummegefouert Fichieren sinn. Kontrolléiert en mat git, ier Dir nei verschlësselt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">No dem Pull sinn net fusionéiert Dateien am Späicher bliwwen. Léist de Konflikt, ier Dir nei verschlësselt.</translation>
+        <translation>No dem Pull sinn net fusionéiert Dateien am Späicher bliwwen. Léist de Konflikt, ier Dir nei verschlësselt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">De Pull ass gestoppt, ier de Späicher um Stand vu sengem Remote war, an huet eventuell Dateie vun de geholte Commits dra gelooss. Kontrolléiert de Späicher mat git, ier Dir nei verschlësselt.</translation>
+        <translation>De Pull ass gestoppt, ier de Späicher um Stand vu sengem Remote war, an huet eventuell Dateie vun de geholte Commits dra gelooss. Kontrolléiert de Späicher mat git, ier Dir nei verschlësselt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull feelgeschloen, de Späicher gëtt sou nei verschlësselt, wéi en ass</translation>
+        <translation>Git pull feelgeschloen, de Späicher gëtt sou nei verschlësselt, wéi en ass</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1567,13 +1567,13 @@ Trotzdeem stoppen?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Verstoppten Dossier</translation>
+        <translation>Verstoppten Dossier</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">En Dossier, deen mat engem Punkt ufänkt, wier an der Lëscht verstoppt: %1</translation>
+        <translation>En Dossier, deen mat engem Punkt ufänkt, wier an der Lëscht verstoppt: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1757,17 +1757,17 @@ Weider?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Passwuertgeneratioun ass gescheitert</translation>
+        <translation>Passwuertgeneratioun ass gescheitert</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) huet kee Passwuert geliwwert. Kontrolléiert de pwgen-Programm an den Astellungen, oder schalt &quot;Benotzt pwgen&quot; aus.</translation>
+        <translation>pwgen (&quot;%1&quot;) huet kee Passwuert geliwwert. Kontrolléiert de pwgen-Programm an den Astellungen, oder schalt &quot;Benotzt pwgen&quot; aus.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) konnt net ausgefouert ginn. Kontrolléiert de pwgen-Programm an den Astellungen, oder schalt &quot;Benotzt pwgen&quot; aus.</translation>
+        <translation>pwgen (&quot;%1&quot;) konnt net ausgefouert ginn. Kontrolléiert de pwgen-Programm an den Astellungen, oder schalt &quot;Benotzt pwgen&quot; aus.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1836,12 +1836,12 @@ Weider?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Aktualiséierung am Liefen</translation>
+        <translation>Aktualiséierung am Liefen</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">De Passwuertspäicher gëtt aktualiséiert (e Git pull ass am Gaang). Waart, bis en fäerdeg ass, a probéiert et dann nach eng Kéier.</translation>
+        <translation>De Passwuertspäicher gëtt aktualiséiert (e Git pull ass am Gaang). Waart, bis en fäerdeg ass, a probéiert et dann nach eng Kéier.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2008,7 +2008,7 @@ Wann Dir net geännert hutt, wien dësen Dossier liese däerf, gouf seng Empfän
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Dës Entrée huet eng Zeil mat %n Zeechen, ze laang, fir se hei z&apos;änneren.</numerusform>
             <numerusform>Dës Entrée huet eng Zeil mat %n Zeechen, ze laang, fir se hei z&apos;änneren.</numerusform>
         </translation>
@@ -2017,7 +2017,7 @@ Wann Dir net geännert hutt, wien dësen Dossier liese däerf, gouf seng Empfän
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">En Numm oder Dossier, deen mat engem Punkt ufänkt, wier an der Lëscht verstoppt.</translation>
+        <translation>En Numm oder Dossier, deen mat engem Punkt ufänkt, wier an der Lëscht verstoppt.</translation>
     </message>
 </context>
 <context>
@@ -2183,18 +2183,18 @@ Wann Dir net geännert hutt, wien dësen Dossier liese däerf, gouf seng Empfän
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">D&apos;Empfängerlëschte kënnen net gepréift ginn</translation>
+        <translation>D&apos;Empfängerlëschte kënnen net gepréift ginn</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 enthält eng Datei oder en Dossier mat engem Numm, deen kee gëltegt UTF-8 ass. QtPass kann net gesinn, wat hannert deem Numm stécht, wärend pass et nei verschlësselen géif, dofir gouf näischt geännert. Benennt et ëm a probéiert et dann nach eng Kéier.</translation>
+        <translation>%1 enthält eng Datei oder en Dossier mat engem Numm, deen kee gëltegt UTF-8 ass. QtPass kann net gesinn, wat hannert deem Numm stécht, wärend pass et nei verschlësselen géif, dofir gouf näischt geännert. Benennt et ëm a probéiert et dann nach eng Kéier.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">et ass e Link op eng Datei, déi net do ass</translation>
+        <translation>et ass e Link op eng Datei, déi net do ass</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2266,28 +2266,28 @@ Wann Dir net geännert hutt, wien dësen Dossier liese däerf, gouf seng Empfän
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Geläscht, net committ</translation>
+        <translation>Geläscht, net committ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dëst ass aus dem Späicher ewech, mee Git huet d&apos;Läschen net registréiert, dofir gëtt et net gepusht, an e Pull oder d&apos;Kopie vun engem Teamkolleeg huet et nach ëmmer:
+        <translation>Dëst ass aus dem Späicher ewech, mee Git huet d&apos;Läschen net registréiert, dofir gëtt et net gepusht, an e Pull oder d&apos;Kopie vun engem Teamkolleeg huet et nach ëmmer:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Gespäichert, net committ</translation>
+        <translation>Gespäichert, net committ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">D&apos;Ännerung ass am Späicher, mee Git huet se net registréiert, dofir gëtt se net gepusht, an e Pull kann se iwwerschreiwen (&quot;!!&quot; markéiert eng Datei, déi Git ignoréiert):
+        <translation>D&apos;Ännerung ass am Späicher, mee Git huet se net registréiert, dofir gëtt se net gepusht, an e Pull kann se iwwerschreiwen (&quot;!!&quot; markéiert eng Datei, déi Git ignoréiert):
 
 %1</translation>
     </message>

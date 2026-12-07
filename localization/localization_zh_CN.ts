@@ -777,27 +777,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git 拉取失败</translation>
+        <translation>Git 拉取失败</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">拉取之后无法检查密码库中是否有未合并的文件。请在重新加密之前用 git 检查。</translation>
+        <translation>拉取之后无法检查密码库中是否有未合并的文件。请在重新加密之前用 git 检查。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">拉取后密码库中存在未合并的文件。请先解决冲突，再重新加密。</translation>
+        <translation>拉取后密码库中存在未合并的文件。请先解决冲突，再重新加密。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">拉取在密码库与其远程仓库同步之前就停止了，可能在其中留下了所拉取提交的文件。重新加密之前，请用 git 检查密码库。</translation>
+        <translation>拉取在密码库与其远程仓库同步之前就停止了，可能在其中留下了所拉取提交的文件。重新加密之前，请用 git 检查密码库。</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git 拉取失败，按原样重新加密存储</translation>
+        <translation>Git 拉取失败，按原样重新加密存储</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1776,13 +1776,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">隐藏文件夹</translation>
+        <translation>隐藏文件夹</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">以点号开头的文件夹会在列表中隐藏：%1</translation>
+        <translation>以点号开头的文件夹会在列表中隐藏：%1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1962,17 +1962,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">生成密码失败</translation>
+        <translation>生成密码失败</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen（&quot;%1&quot;）没有生成密码。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
+        <translation>pwgen（&quot;%1&quot;）没有生成密码。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">无法运行 pwgen（&quot;%1&quot;）。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
+        <translation>无法运行 pwgen（&quot;%1&quot;）。请检查设置中的 pwgen 程序，或关闭“使用 pwgen”。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2041,12 +2041,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">正在更新</translation>
+        <translation>正在更新</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">密码库正在更新（正在执行 Git pull）。请等待完成后再试。</translation>
+        <translation>密码库正在更新（正在执行 Git pull）。请等待完成后再试。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2212,7 +2212,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>此条目有一行长达 %n 个字符，过长，无法在此编辑。</numerusform>
         </translation>
     </message>
@@ -2220,7 +2220,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">以点号开头的名称或文件夹会在列表中隐藏。</translation>
+        <translation>以点号开头的名称或文件夹会在列表中隐藏。</translation>
     </message>
 </context>
 <context>
@@ -2386,18 +2386,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">无法检查接收者列表</translation>
+        <translation>无法检查接收者列表</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 中有名称不是有效 UTF-8 的文件或文件夹。QtPass 无法看到该名称背后的内容，而 pass 会重新加密它，因此未做任何更改。请重命名后重试。</translation>
+        <translation>%1 中有名称不是有效 UTF-8 的文件或文件夹。QtPass 无法看到该名称背后的内容，而 pass 会重新加密它，因此未做任何更改。请重命名后重试。</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">它是指向不存在文件的链接</translation>
+        <translation>它是指向不存在文件的链接</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2469,28 +2469,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">已删除，但未提交</translation>
+        <translation>已删除，但未提交</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">此项已从密码库中移除，但 Git 未记录这次删除，因此删除不会被推送，拉取的内容或队友的副本中仍有此项：
+        <translation>此项已从密码库中移除，但 Git 未记录这次删除，因此删除不会被推送，拉取的内容或队友的副本中仍有此项：
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">已保存，但未提交</translation>
+        <translation>已保存，但未提交</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">更改已在密码库中，但 Git 未记录它，因此它不会被推送，并且拉取可能会覆盖它（“!!”标记 Git 忽略的文件）：
+        <translation>更改已在密码库中，但 Git 未记录它，因此它不会被推送，并且拉取可能会覆盖它（“!!”标记 Git 忽略的文件）：
 
 %1</translation>
     </message>

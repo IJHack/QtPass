@@ -687,27 +687,27 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git saņemšana neizdevās</translation>
+        <translation>Git saņemšana neizdevās</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Pēc pull neizdevās pārbaudīt, vai glabātuvē ir nesapludināti faili. Pirms atkārtotas šifrēšanas pārbaudiet to ar git.</translation>
+        <translation>Pēc pull neizdevās pārbaudīt, vai glabātuvē ir nesapludināti faili. Pirms atkārtotas šifrēšanas pārbaudiet to ar git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pēc saņemšanas glabātuvē palika nesapludināti faili. Pirms pāršifrēšanas atrisiniet konfliktu.</translation>
+        <translation>Pēc saņemšanas glabātuvē palika nesapludināti faili. Pirms pāršifrēšanas atrisiniet konfliktu.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Saņemšana (pull) apstājās, pirms glabātuve bija sinhronizēta ar savu attālo repozitāriju, un tajā var būt palikuši saņemto komitu faili. Pirms pāršifrēšanas pārbaudiet glabātuvi ar git.</translation>
+        <translation>Saņemšana (pull) apstājās, pirms glabātuve bija sinhronizēta ar savu attālo repozitāriju, un tajā var būt palikuši saņemto komitu faili. Pirms pāršifrēšanas pārbaudiet glabātuvi ar git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git saņemšana neizdevās, glabātuve tiek pāršifrēta tāda, kāda tā ir</translation>
+        <translation>Git saņemšana neizdevās, glabātuve tiek pāršifrēta tāda, kāda tā ir</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1537,13 +1537,13 @@ Tomēr apturēt?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Slēpta mape</translation>
+        <translation>Slēpta mape</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Mape, kas sākas ar punktu, sarakstā būtu paslēpta: %1</translation>
+        <translation>Mape, kas sākas ar punktu, sarakstā būtu paslēpta: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1706,17 +1706,17 @@ Ieraksts, kas iekopēts no citas mapes, šeit var nonākt tieši tā. Tomēr ši
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Paroles ģenerēšana neizdevās</translation>
+        <translation>Paroles ģenerēšana neizdevās</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nedeva paroli. Pārbaudiet pwgen programmu iestatījumos vai izslēdziet &quot;Lietot pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) nedeva paroli. Pārbaudiet pwgen programmu iestatījumos vai izslēdziet &quot;Lietot pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Neizdevās palaist pwgen (&quot;%1&quot;). Pārbaudiet pwgen programmu iestatījumos vai izslēdziet &quot;Lietot pwgen&quot;.</translation>
+        <translation>Neizdevās palaist pwgen (&quot;%1&quot;). Pārbaudiet pwgen programmu iestatījumos vai izslēdziet &quot;Lietot pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1785,12 +1785,12 @@ Ieraksts, kas iekopēts no citas mapes, šeit var nonākt tieši tā. Tomēr ši
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Notiek atjaunināšana</translation>
+        <translation>Notiek atjaunināšana</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Paroļu glabātuve tiek atjaunināta (notiek Git saņemšana). Uzgaidiet, līdz tā beigsies, un tad mēģiniet vēlreiz.</translation>
+        <translation>Paroļu glabātuve tiek atjaunināta (notiek Git saņemšana). Uzgaidiet, līdz tā beigsies, un tad mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1958,7 +1958,7 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts, iespēj
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Šim ierakstam ir rinda ar %n rakstzīmi — pārāk gara, lai to rediģētu šeit.</numerusform>
             <numerusform>Šim ierakstam ir rinda ar %n rakstzīmēm — pārāk gara, lai to rediģētu šeit.</numerusform>
             <numerusform>Šim ierakstam ir rinda ar %n rakstzīmēm — pārāk gara, lai to rediģētu šeit.</numerusform>
@@ -1968,7 +1968,7 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts, iespēj
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Nosaukums vai mape, kas sākas ar punktu, sarakstā būtu paslēpta.</translation>
+        <translation>Nosaukums vai mape, kas sākas ar punktu, sarakstā būtu paslēpta.</translation>
     </message>
 </context>
 <context>
@@ -2134,18 +2134,18 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts, iespēj
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Nevar pārbaudīt saņēmēju sarakstus</translation>
+        <translation>Nevar pārbaudīt saņēmēju sarakstus</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">Mapē %1 ir fails vai mape, kura nosaukums nav derīgs UTF-8. QtPass nevar redzēt, kas slēpjas aiz šī nosaukuma, bet pass to pāršifrētu, tāpēc nekas netika mainīts. Pārdēvējiet to un mēģiniet vēlreiz.</translation>
+        <translation>Mapē %1 ir fails vai mape, kura nosaukums nav derīgs UTF-8. QtPass nevar redzēt, kas slēpjas aiz šī nosaukuma, bet pass to pāršifrētu, tāpēc nekas netika mainīts. Pārdēvējiet to un mēģiniet vēlreiz.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">tā ir saite uz failu, kura nav</translation>
+        <translation>tā ir saite uz failu, kura nav</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2217,28 +2217,28 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts, iespēj
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Izdzēsts, bet nav iekomitēts</translation>
+        <translation>Izdzēsts, bet nav iekomitēts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tas ir pazudis no glabātuves, bet Git nereģistrēja dzēšanu, tāpēc tā nav nosūtīta, un saņemšanā (pull) vai komandas biedra kopijā tas joprojām ir:
+        <translation>Tas ir pazudis no glabātuves, bet Git nereģistrēja dzēšanu, tāpēc tā nav nosūtīta, un saņemšanā (pull) vai komandas biedra kopijā tas joprojām ir:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Saglabāts, bet nav iesūtīts</translation>
+        <translation>Saglabāts, bet nav iesūtīts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Izmaiņa ir glabātuvē, bet Git to nereģistrēja, tāpēc tā nav nosūtīta, un saņemšana (pull) to var pārrakstīt (“!!” apzīmē failu, ko Git ignorē):
+        <translation>Izmaiņa ir glabātuvē, bet Git to nereģistrēja, tāpēc tā nav nosūtīta, un saņemšana (pull) to var pārrakstīt (“!!” apzīmē failu, ko Git ignorē):
 
 %1</translation>
     </message>

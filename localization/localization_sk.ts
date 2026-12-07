@@ -773,27 +773,27 @@ Nebudete môcť zmeniť zoznam užívateľov!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull zlyhal</translation>
+        <translation>Git pull zlyhal</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Po pull sa nepodarilo skontrolovať, či úložisko obsahuje nezlúčené súbory. Pred opätovným zašifrovaním ho skontrolujte pomocou git.</translation>
+        <translation>Po pull sa nepodarilo skontrolovať, či úložisko obsahuje nezlúčené súbory. Pred opätovným zašifrovaním ho skontrolujte pomocou git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Po operácii pull zostali v úložisku nezlúčené súbory. Pred opätovným šifrovaním vyriešte konflikt.</translation>
+        <translation>Po operácii pull zostali v úložisku nezlúčené súbory. Pred opätovným šifrovaním vyriešte konflikt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Stiahnutie (pull) sa zastavilo skôr, než bolo úložisko aktuálne voči svojmu vzdialenému repozitáru, a mohlo v ňom zanechať súbory zo stiahnutých commitov. Pred prešifrovaním úložisko skontrolujte pomocou git.</translation>
+        <translation>Stiahnutie (pull) sa zastavilo skôr, než bolo úložisko aktuálne voči svojmu vzdialenému repozitáru, a mohlo v ňom zanechať súbory zo stiahnutých commitov. Pred prešifrovaním úložisko skontrolujte pomocou git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull zlyhal, úložisko sa prešifruje v aktuálnom stave</translation>
+        <translation>Git pull zlyhal, úložisko sa prešifruje v aktuálnom stave</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1812,13 +1812,13 @@ Predsa zastaviť?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Skrytý adresár</translation>
+        <translation>Skrytý adresár</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Adresár, ktorého názov začína bodkou, by bol v zozname skrytý: %1</translation>
+        <translation>Adresár, ktorého názov začína bodkou, by bol v zozname skrytý: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1996,17 +1996,17 @@ Pokračovať?</translation>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Generovanie hesla zlyhalo</translation>
+        <translation>Generovanie hesla zlyhalo</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nevrátil žiadne heslo. Skontrolujte program pwgen v nastaveniach alebo vypnite &quot;Použiť pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) nevrátil žiadne heslo. Skontrolujte program pwgen v nastaveniach alebo vypnite &quot;Použiť pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Nepodarilo sa spustiť pwgen (&quot;%1&quot;). Skontrolujte program pwgen v nastaveniach alebo vypnite &quot;Použiť pwgen&quot;.</translation>
+        <translation>Nepodarilo sa spustiť pwgen (&quot;%1&quot;). Skontrolujte program pwgen v nastaveniach alebo vypnite &quot;Použiť pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2075,12 +2075,12 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Prebieha aktualizácia</translation>
+        <translation>Prebieha aktualizácia</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Úložisko hesiel sa aktualizuje (prebieha Git pull). Počkajte, kým sa aktualizácia dokončí, a potom to skúste znova.</translation>
+        <translation>Úložisko hesiel sa aktualizuje (prebieha Git pull). Počkajte, kým sa aktualizácia dokončí, a potom to skúste znova.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2248,7 +2248,7 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam prí
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Tento záznam obsahuje riadok s %n znakom, príliš dlhý na úpravu tu.</numerusform>
             <numerusform>Tento záznam obsahuje riadok s %n znakmi, príliš dlhý na úpravu tu.</numerusform>
             <numerusform>Tento záznam obsahuje riadok s %n znakmi, príliš dlhý na úpravu tu.</numerusform>
@@ -2258,7 +2258,7 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam prí
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Názov alebo adresár, ktorý začína bodkou, by bol v zozname skrytý.</translation>
+        <translation>Názov alebo adresár, ktorý začína bodkou, by bol v zozname skrytý.</translation>
     </message>
 </context>
 <context>
@@ -2424,18 +2424,18 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam prí
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Zoznamy príjemcov nemožno skontrolovať</translation>
+        <translation>Zoznamy príjemcov nemožno skontrolovať</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 obsahuje súbor alebo adresár s názvom, ktorý nie je v platnom kódovaní UTF-8. QtPass nevidí, čo sa za týmto názvom skrýva, zatiaľ čo pass by to prešifroval, preto sa nič nezmenilo. Premenujte túto položku a skúste to znova.</translation>
+        <translation>%1 obsahuje súbor alebo adresár s názvom, ktorý nie je v platnom kódovaní UTF-8. QtPass nevidí, čo sa za týmto názvom skrýva, zatiaľ čo pass by to prešifroval, preto sa nič nezmenilo. Premenujte túto položku a skúste to znova.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">je to odkaz na súbor, ktorý neexistuje</translation>
+        <translation>je to odkaz na súbor, ktorý neexistuje</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2507,28 +2507,28 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť jeho zoznam prí
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Odstránené, nezapísané do commitu</translation>
+        <translation>Odstránené, nezapísané do commitu</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Toto zmizlo z úložiska, ale Git odstránenie nezaznamenal, takže nie je odoslané a stiahnutie (pull) alebo kópia kolegu z tímu to stále obsahuje:
+        <translation>Toto zmizlo z úložiska, ale Git odstránenie nezaznamenal, takže nie je odoslané a stiahnutie (pull) alebo kópia kolegu z tímu to stále obsahuje:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Uložené, nezapísané do commitu</translation>
+        <translation>Uložené, nezapísané do commitu</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Zmena je v úložisku, ale Git ju nezaznamenal, takže nie je odoslaná a stiahnutie (pull) ju môže prepísať („!!“ označuje súbor, ktorý Git ignoruje):
+        <translation>Zmena je v úložisku, ale Git ju nezaznamenal, takže nie je odoslaná a stiahnutie (pull) ju môže prepísať („!!“ označuje súbor, ktorý Git ignoruje):
 
 %1</translation>
     </message>
