@@ -757,27 +757,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull није успео</translation>
+        <translation>Git pull није успео</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Није било могуће проверити да ли складиште има неспојене датотеке након pull. Проверите га помоћу git пре поновног шифровања.</translation>
+        <translation>Није било могуће проверити да ли складиште има неспојене датотеке након pull. Проверите га помоћу git пре поновног шифровања.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Након pull-а у складишту су остале неспојене датотеке. Решите сукоб пре поновног шифровања.</translation>
+        <translation>Након pull-а у складишту су остале неспојене датотеке. Решите сукоб пре поновног шифровања.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Повлачење (pull) се зауставило пре него што је складиште било усклађено са својим удаљеним репозиторијумом и можда је у њему оставило датотеке повучених комитова. Проверите складиште помоћу git-а пре поновног шифровања.</translation>
+        <translation>Повлачење (pull) се зауставило пре него што је складиште било усклађено са својим удаљеним репозиторијумом и можда је у њему оставило датотеке повучених комитова. Проверите складиште помоћу git-а пре поновног шифровања.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull није успео, складиште се поново шифрује у тренутном стању</translation>
+        <translation>Git pull није успео, складиште се поново шифрује у тренутном стању</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1764,13 +1764,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Скривена фасцикла</translation>
+        <translation>Скривена фасцикла</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">Фасцикла чије име почиње тачком била би скривена у листи: %1</translation>
+        <translation>Фасцикла чије име почиње тачком била би скривена у листи: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1948,17 +1948,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Генерисање лозинке није успело</translation>
+        <translation>Генерисање лозинке није успело</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) није дао лозинку. Проверите програм pwgen у подешавањима или искључите &quot;Користите pwgen&quot;.</translation>
+        <translation>pwgen (&quot;%1&quot;) није дао лозинку. Проверите програм pwgen у подешавањима или искључите &quot;Користите pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">Није могуће покренути pwgen (&quot;%1&quot;). Проверите програм pwgen у подешавањима или искључите &quot;Користите pwgen&quot;.</translation>
+        <translation>Није могуће покренути pwgen (&quot;%1&quot;). Проверите програм pwgen у подешавањима или искључите &quot;Користите pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2027,12 +2027,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Ажурирање је у току</translation>
+        <translation>Ажурирање је у току</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">Складиште лозинки се ажурира (у току је Git pull). Сачекајте да се заврши, па покушајте поново.</translation>
+        <translation>Складиште лозинки се ажурира (у току је Git pull). Сачекајте да се заврши, па покушајте поново.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2200,7 +2200,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Овај унос има ред од %n знака, предугачак за уређивање овде.</numerusform>
             <numerusform>Овај унос има ред од %n знака, предугачак за уређивање овде.</numerusform>
             <numerusform>Овај унос има ред од %n знакова, предугачак за уређивање овде.</numerusform>
@@ -2210,7 +2210,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">Име или фасцикла која почиње тачком била би скривена у листи.</translation>
+        <translation>Име или фасцикла која почиње тачком била би скривена у листи.</translation>
     </message>
 </context>
 <context>
@@ -2376,18 +2376,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Није могуће проверити листе прималаца</translation>
+        <translation>Није могуће проверити листе прималаца</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 садржи датотеку или фасциклу чији назив није исправан UTF-8. QtPass не може да види шта се крије иза тог назива, а pass би је поново шифровао, па ништа није промењено. Преименујте је, па покушајте поново.</translation>
+        <translation>%1 садржи датотеку или фасциклу чији назив није исправан UTF-8. QtPass не може да види шта се крије иза тог назива, а pass би је поново шифровао, па ништа није промењено. Преименујте је, па покушајте поново.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">то је веза ка датотеци која не постоји</translation>
+        <translation>то је веза ка датотеци која не постоји</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2459,28 +2459,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Обрисано, али није комитовано</translation>
+        <translation>Обрисано, али није комитовано</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Овога више нема у складишту, али Git није забележио уклањање, па оно није послато, а повлачење или копија сарадника то и даље садржи:
+        <translation>Овога више нема у складишту, али Git није забележио уклањање, па оно није послато, а повлачење или копија сарадника то и даље садржи:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Сачувано, али није комитовано</translation>
+        <translation>Сачувано, али није комитовано</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">Промена је у складишту, али је Git није забележио, па није послата, а повлачење (pull) би могло да је препише („!!“ означава датотеку коју Git занемарује):
+        <translation>Промена је у складишту, али је Git није забележио, па није послата, а повлачење (pull) би могло да је препише („!!“ означава датотеку коју Git занемарује):
 
 %1</translation>
     </message>
