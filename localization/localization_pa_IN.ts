@@ -687,27 +687,27 @@ The value will still be saved as entered.</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ</translation>
+        <translation>ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਇਹ ਜਾਂਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ ਕਿ ਸਟੋਰ ਵਿੱਚ ਅਣਮਿਲਾਈਆਂ ਫ਼ਾਈਲਾਂ ਹਨ ਜਾਂ ਨਹੀਂ। ਮੁੜ ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
+        <translation>ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਇਹ ਜਾਂਚਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ ਕਿ ਸਟੋਰ ਵਿੱਚ ਅਣਮਿਲਾਈਆਂ ਫ਼ਾਈਲਾਂ ਹਨ ਜਾਂ ਨਹੀਂ। ਮੁੜ ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਸਟੋਰ ਵਿੱਚ ਅਣ-ਮਰਜ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਰਹਿ ਗਈਆਂ ਹਨ। ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਟਕਰਾਅ ਹੱਲ ਕਰੋ।</translation>
+        <translation>ਪੁੱਲ ਤੋਂ ਬਾਅਦ ਸਟੋਰ ਵਿੱਚ ਅਣ-ਮਰਜ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਰਹਿ ਗਈਆਂ ਹਨ। ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਟਕਰਾਅ ਹੱਲ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">ਪੁੱਲ ਸਟੋਰ ਦੇ ਆਪਣੇ ਰਿਮੋਟ ਨਾਲ ਅੱਪ ਟੂ ਡੇਟ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਰੁਕ ਗਿਆ, ਅਤੇ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇਸ ਵਿੱਚ ਪੁੱਲ ਕੀਤੇ ਕਮਿਟਾਂ ਦੀਆਂ ਫਾਈਲਾਂ ਛੱਡ ਗਿਆ ਹੋਵੇ। ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਸਟੋਰ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
+        <translation>ਪੁੱਲ ਸਟੋਰ ਦੇ ਆਪਣੇ ਰਿਮੋਟ ਨਾਲ ਅੱਪ ਟੂ ਡੇਟ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਰੁਕ ਗਿਆ, ਅਤੇ ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਇਸ ਵਿੱਚ ਪੁੱਲ ਕੀਤੇ ਕਮਿਟਾਂ ਦੀਆਂ ਫਾਈਲਾਂ ਛੱਡ ਗਿਆ ਹੋਵੇ। ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ git ਨਾਲ ਸਟੋਰ ਦੀ ਜਾਂਚ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ, ਸਟੋਰ ਨੂੰ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</translation>
+        <translation>ਗਿਟ ਪੁੱਲ ਅਸਫਲ ਰਿਹਾ, ਸਟੋਰ ਨੂੰ ਜਿਵੇਂ ਹੈ ਉਵੇਂ ਹੀ ਦੁਬਾਰਾ ਏਨਕ੍ਰਿਪਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="294"/>
@@ -1540,13 +1540,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">ਲੁਕਿਆ ਹੋਇਆ ਫੋਲਡਰ</translation>
+        <translation>ਲੁਕਿਆ ਹੋਇਆ ਫੋਲਡਰ</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ: %1</translation>
+        <translation>ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1708,17 +1708,17 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">ਪਾਸਵਰਡ ਬਣਾਉਣਾ ਅਸਫਲ ਰਿਹਾ</translation>
+        <translation>ਪਾਸਵਰਡ ਬਣਾਉਣਾ ਅਸਫਲ ਰਿਹਾ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ਨੇ ਕੋਈ ਪਾਸਵਰਡ ਨਹੀਂ ਦਿੱਤਾ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
+        <translation>pwgen (&quot;%1&quot;) ਨੇ ਕੋਈ ਪਾਸਵਰਡ ਨਹੀਂ ਦਿੱਤਾ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
+        <translation>pwgen (&quot;%1&quot;) ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਸੈੱਟਿੰਗਜ਼ ਵਿੱਚ pwgen ਪ੍ਰੋਗਰਾਮ ਦੀ ਜਾਂਚ ਕਰੋ, ਜਾਂ &quot;pwgen ਵਰਤੋਂ ਕਰੋ&quot; ਬੰਦ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1787,12 +1787,12 @@ An entry copied in from another folder can end up here this way. Re-encrypt them
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">ਅੱਪਡੇਟ ਜਾਰੀ ਹੈ</translation>
+        <translation>ਅੱਪਡੇਟ ਜਾਰੀ ਹੈ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">ਪਾਸਵਰਡ ਸਟੋਰ ਅੱਪਡੇਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ (ਗਿਟ ਪੁੱਲ ਚੱਲ ਰਿਹਾ ਹੈ)। ਇਸਦੇ ਪੂਰਾ ਹੋਣ ਤੱਕ ਉਡੀਕ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
+        <translation>ਪਾਸਵਰਡ ਸਟੋਰ ਅੱਪਡੇਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ (ਗਿਟ ਪੁੱਲ ਚੱਲ ਰਿਹਾ ਹੈ)। ਇਸਦੇ ਪੂਰਾ ਹੋਣ ਤੱਕ ਉਡੀਕ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1959,7 +1959,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>ਇਸ ਐਂਟਰੀ ਵਿੱਚ %n ਅੱਖਰ ਦੀ ਇੱਕ ਲਾਈਨ ਹੈ, ਜੋ ਇੱਥੇ ਸੋਧਣ ਲਈ ਬਹੁਤ ਲੰਬੀ ਹੈ।</numerusform>
             <numerusform>ਇਸ ਐਂਟਰੀ ਵਿੱਚ %n ਅੱਖਰਾਂ ਦੀ ਇੱਕ ਲਾਈਨ ਹੈ, ਜੋ ਇੱਥੇ ਸੋਧਣ ਲਈ ਬਹੁਤ ਲੰਬੀ ਹੈ।</numerusform>
         </translation>
@@ -1968,7 +1968,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਨਾਮ ਜਾਂ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ।</translation>
+        <translation>ਬਿੰਦੂ (.) ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲਾ ਨਾਮ ਜਾਂ ਫੋਲਡਰ ਸੂਚੀ ਵਿੱਚ ਲੁਕਿਆ ਰਹੇਗਾ।</translation>
     </message>
 </context>
 <context>
@@ -2134,18 +2134,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀਆਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ</translation>
+        <translation>ਪ੍ਰਾਪਤਕਰਤਾ ਸੂਚੀਆਂ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕਦੀ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 ਵਿੱਚ ਇੱਕ ਫਾਈਲ ਜਾਂ ਫੋਲਡਰ ਹੈ ਜਿਸਦਾ ਨਾਮ ਵੈਧ UTF-8 ਨਹੀਂ ਹੈ। QtPass ਇਹ ਨਹੀਂ ਦੇਖ ਸਕਦਾ ਕਿ ਉਸ ਨਾਮ ਦੇ ਪਿੱਛੇ ਕੀ ਹੈ, ਜਦਕਿ pass ਉਸਨੂੰ ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰ ਦਿੰਦਾ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਇਸਦਾ ਨਾਮ ਬਦਲੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
+        <translation>%1 ਵਿੱਚ ਇੱਕ ਫਾਈਲ ਜਾਂ ਫੋਲਡਰ ਹੈ ਜਿਸਦਾ ਨਾਮ ਵੈਧ UTF-8 ਨਹੀਂ ਹੈ। QtPass ਇਹ ਨਹੀਂ ਦੇਖ ਸਕਦਾ ਕਿ ਉਸ ਨਾਮ ਦੇ ਪਿੱਛੇ ਕੀ ਹੈ, ਜਦਕਿ pass ਉਸਨੂੰ ਮੁੜ-ਇਨਕ੍ਰਿਪਟ ਕਰ ਦਿੰਦਾ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ। ਇਸਦਾ ਨਾਮ ਬਦਲੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">ਇਹ ਇੱਕ ਅਜਿਹੀ ਫਾਈਲ ਦਾ ਲਿੰਕ ਹੈ ਜੋ ਮੌਜੂਦ ਨਹੀਂ ਹੈ</translation>
+        <translation>ਇਹ ਇੱਕ ਅਜਿਹੀ ਫਾਈਲ ਦਾ ਲਿੰਕ ਹੈ ਜੋ ਮੌਜੂਦ ਨਹੀਂ ਹੈ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2217,28 +2217,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">ਮਿਟਾਇਆ ਗਿਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
+        <translation>ਮਿਟਾਇਆ ਗਿਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">ਇਹ ਸਟੋਰ ਵਿੱਚੋਂ ਹਟ ਗਿਆ ਹੈ, ਪਰ Git ਨੇ ਹਟਾਉਣ ਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਇਆ, ਅਤੇ ਕਿਸੇ ਪੁੱਲ ਜਾਂ ਕਿਸੇ ਸਾਥੀ ਦੀ ਕਾਪੀ ਵਿੱਚ ਇਹ ਅਜੇ ਵੀ ਹੈ:
+        <translation>ਇਹ ਸਟੋਰ ਵਿੱਚੋਂ ਹਟ ਗਿਆ ਹੈ, ਪਰ Git ਨੇ ਹਟਾਉਣ ਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਇਆ, ਅਤੇ ਕਿਸੇ ਪੁੱਲ ਜਾਂ ਕਿਸੇ ਸਾਥੀ ਦੀ ਕਾਪੀ ਵਿੱਚ ਇਹ ਅਜੇ ਵੀ ਹੈ:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">ਸੇਵ ਹੋਇਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
+        <translation>ਸੇਵ ਹੋਇਆ, ਕਮਿੱਟ ਨਹੀਂ ਹੋਇਆ</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">ਤਬਦੀਲੀ ਸਟੋਰ ਵਿੱਚ ਹੈ, ਪਰ Git ਨੇ ਇਸਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਈ, ਅਤੇ ਕੋਈ ਪੁੱਲ ਇਸ ਉੱਤੇ ਲਿਖ ਸਕਦਾ ਹੈ (&quot;!!&quot; ਉਸ ਫਾਈਲ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਜਿਸਨੂੰ Git ਅਣਡਿੱਠ ਕਰਦਾ ਹੈ):
+        <translation>ਤਬਦੀਲੀ ਸਟੋਰ ਵਿੱਚ ਹੈ, ਪਰ Git ਨੇ ਇਸਨੂੰ ਦਰਜ ਨਹੀਂ ਕੀਤਾ, ਇਸ ਲਈ ਇਹ ਪੁਸ਼ ਨਹੀਂ ਹੋਈ, ਅਤੇ ਕੋਈ ਪੁੱਲ ਇਸ ਉੱਤੇ ਲਿਖ ਸਕਦਾ ਹੈ (&quot;!!&quot; ਉਸ ਫਾਈਲ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ ਜਿਸਨੂੰ Git ਅਣਡਿੱਠ ਕਰਦਾ ਹੈ):
 
 %1</translation>
     </message>
