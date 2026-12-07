@@ -773,27 +773,27 @@ Jo kinne de brûkerslist net feroarje!</translation>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull mislearre</translation>
+        <translation>Git pull mislearre</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">Koe nei de pull net neigean oft de opslach net-gearfoege triemmen hat. Kontrolearje it mei git foar it opnij fersiferjen.</translation>
+        <translation>Koe nei de pull net neigean oft de opslach net-gearfoege triemmen hat. Kontrolearje it mei git foar it opnij fersiferjen.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">De pull hat de opslach mei net-gearfoege bestannen efterlitten. Los it konflikt op foardat jo opnij fersiferje.</translation>
+        <translation>De pull hat de opslach mei net-gearfoege bestannen efterlitten. Los it konflikt op foardat jo opnij fersiferje.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">De pull is stoppe foardat de opslach by wie mei syn remote en hat miskien bestannen fan de ophelle commits yn efterlitten. Kontrolearje de opslach mei git foardat jo opnij fersiferje.</translation>
+        <translation>De pull is stoppe foardat de opslach by wie mei syn remote en hat miskien bestannen fan de ophelle commits yn efterlitten. Kontrolearje de opslach mei git foardat jo opnij fersiferje.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull mislearre, de opslach wurdt opnij fersifere sa&apos;t dy is</translation>
+        <translation>Git pull mislearre, de opslach wurdt opnij fersifere sa&apos;t dy is</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1820,13 +1820,13 @@ Dochs stopje?</translation>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">Ferburgen map</translation>
+        <translation>Ferburgen map</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">In map dy&apos;t mei in punt begjint, soe yn de list ferburgen bliuwe: %1</translation>
+        <translation>In map dy&apos;t mei in punt begjint, soe yn de list ferburgen bliuwe: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1989"/>
@@ -1999,17 +1999,17 @@ In ynfier dy&apos;t út in oare map kopiearre is, kin sa hjir telâne komme. Doc
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">Wachtwurd generearje mislearre</translation>
+        <translation>Wachtwurd generearje mislearre</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) joech gjin wachtwurd. Kontrolearje it pwgen-programma yn de ynstellings, of set &quot;Brûk pwgen&quot; út.</translation>
+        <translation>pwgen (&quot;%1&quot;) joech gjin wachtwurd. Kontrolearje it pwgen-programma yn de ynstellings, of set &quot;Brûk pwgen&quot; út.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) koe net útfierd wurde. Kontrolearje it pwgen-programma yn de ynstellings, of set &quot;Brûk pwgen&quot; út.</translation>
+        <translation>pwgen (&quot;%1&quot;) koe net útfierd wurde. Kontrolearje it pwgen-programma yn de ynstellings, of set &quot;Brûk pwgen&quot; út.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2078,12 +2078,12 @@ In ynfier dy&apos;t út in oare map kopiearre is, kin sa hjir telâne komme. Doc
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">Bywurkje yn gang</translation>
+        <translation>Bywurkje yn gang</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">De wachtwurdopslach wurdt bywurke (der is in Git pull dwaande). Wachtsje oant dat klear is en besykje it dan opnij.</translation>
+        <translation>De wachtwurdopslach wurdt bywurke (der is in Git pull dwaande). Wachtsje oant dat klear is en besykje it dan opnij.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2250,7 +2250,7 @@ As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist mis
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Dizze ynfier hat in rigel fan %n teken, te lang om hjir te bewurkjen.</numerusform>
             <numerusform>Dizze ynfier hat in rigel fan %n tekens, te lang om hjir te bewurkjen.</numerusform>
         </translation>
@@ -2259,7 +2259,7 @@ As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist mis
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">In namme of map dy&apos;t mei in punt begjint, soe yn de list ferburgen bliuwe.</translation>
+        <translation>In namme of map dy&apos;t mei in punt begjint, soe yn de list ferburgen bliuwe.</translation>
     </message>
 </context>
 <context>
@@ -2425,18 +2425,18 @@ As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist mis
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">Kin de ûntfangerslisten net kontrolearje</translation>
+        <translation>Kin de ûntfangerslisten net kontrolearje</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 befettet in bestân of map wêrfan&apos;t de namme gjin jildige UTF-8 is. QtPass kin net sjen wat der efter dy namme sit, wylst pass it wol opnij fersiferje soe, dus der is neat feroare. Neam it om en besykje it dan opnij.</translation>
+        <translation>%1 befettet in bestân of map wêrfan&apos;t de namme gjin jildige UTF-8 is. QtPass kin net sjen wat der efter dy namme sit, wylst pass it wol opnij fersiferje soe, dus der is neat feroare. Neam it om en besykje it dan opnij.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">it is in keppeling nei in bestân dat der net is</translation>
+        <translation>it is in keppeling nei in bestân dat der net is</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2508,28 +2508,28 @@ As jo net feroare hawwe wa&apos;t dizze map lêze mei, is de ûntfangerslist mis
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Wiske, net commit</translation>
+        <translation>Wiske, net commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dit is fuort út &apos;e opslach, mar Git hat it fuortheljen net fêstlein, dus dat wurdt net pusht, en in pull of de kopy fan in teamgenoat hat it noch:
+        <translation>Dit is fuort út &apos;e opslach, mar Git hat it fuortheljen net fêstlein, dus dat wurdt net pusht, en in pull of de kopy fan in teamgenoat hat it noch:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Bewarre, net commit</translation>
+        <translation>Bewarre, net commit</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">De wiziging stiet yn &apos;e opslach, mar Git hat dy net fêstlein, dus dy wurdt net pusht en in pull kin dy oerskriuwe (&quot;!!&quot; markearret in bestân dat Git negearret):
+        <translation>De wiziging stiet yn &apos;e opslach, mar Git hat dy net fêstlein, dus dy wurdt net pusht en in pull kin dy oerskriuwe (&quot;!!&quot; markearret in bestân dat Git negearret):
 
 %1</translation>
     </message>
