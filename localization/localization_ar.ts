@@ -713,27 +713,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">فشل Git pull</translation>
+        <translation>فشل Git pull</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">تعذّر التحقق من وجود ملفات غير مدمجة في المخزن بعد السحب. تحقّق منه باستخدام git قبل إعادة التشفير.</translation>
+        <translation>تعذّر التحقق من وجود ملفات غير مدمجة في المخزن بعد السحب. تحقّق منه باستخدام git قبل إعادة التشفير.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">ترك السحب المخزن وفيه ملفات غير مدمجة. حلّ التعارض قبل إعادة التشفير.</translation>
+        <translation>ترك السحب المخزن وفيه ملفات غير مدمجة. حلّ التعارض قبل إعادة التشفير.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">توقف السحب قبل أن يصبح المخزن محدّثًا مع مستودعه البعيد، وربما ترك فيه ملفات من الإيداعات المسحوبة. افحص المخزن باستخدام git قبل إعادة التشفير.</translation>
+        <translation>توقف السحب قبل أن يصبح المخزن محدّثًا مع مستودعه البعيد، وربما ترك فيه ملفات من الإيداعات المسحوبة. افحص المخزن باستخدام git قبل إعادة التشفير.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">فشل Git pull، تتم إعادة تشفير المخزن كما هو</translation>
+        <translation>فشل Git pull، تتم إعادة تشفير المخزن كما هو</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1539,13 +1539,13 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">مجلد مخفي</translation>
+        <translation>مجلد مخفي</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">مجلد يبدأ بنقطة سيكون مخفيًا من القائمة: %1</translation>
+        <translation>مجلد يبدأ بنقطة سيكون مخفيًا من القائمة: %1</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2244"/>
@@ -1737,17 +1737,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">فشل إنشاء كلمة المرور</translation>
+        <translation>فشل إنشاء كلمة المرور</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">لم يُعطِ pwgen (&quot;%1&quot;) أي كلمة مرور. تحقق من برنامج pwgen في الإعدادات، أو أوقف &quot;استخدم pwgen&quot;.</translation>
+        <translation>لم يُعطِ pwgen (&quot;%1&quot;) أي كلمة مرور. تحقق من برنامج pwgen في الإعدادات، أو أوقف &quot;استخدم pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">تعذّر تشغيل pwgen (&quot;%1&quot;). تحقق من برنامج pwgen في الإعدادات، أو أوقف &quot;استخدم pwgen&quot;.</translation>
+        <translation>تعذّر تشغيل pwgen (&quot;%1&quot;). تحقق من برنامج pwgen في الإعدادات، أو أوقف &quot;استخدم pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -1816,12 +1816,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">التحديث قيد التنفيذ</translation>
+        <translation>التحديث قيد التنفيذ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">يتم تحديث مخزن كلمات المرور (عملية Git pull قيد التنفيذ). انتظر حتى تنتهي، ثم حاول مرة أخرى.</translation>
+        <translation>يتم تحديث مخزن كلمات المرور (عملية Git pull قيد التنفيذ). انتظر حتى تنتهي، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -1992,7 +1992,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>يحتوي هذا الإدخال على سطر من %n حرف، وهو أطول من أن يُحرَّر هنا.</numerusform>
             <numerusform>يحتوي هذا الإدخال على سطر من حرف واحد (%n)، وهو أطول من أن يُحرَّر هنا.</numerusform>
             <numerusform>يحتوي هذا الإدخال على سطر من حرفين (%n)، وهو أطول من أن يُحرَّر هنا.</numerusform>
@@ -2005,7 +2005,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">الاسم أو المجلد الذي يبدأ بنقطة سيكون مخفيًا من القائمة.</translation>
+        <translation>الاسم أو المجلد الذي يبدأ بنقطة سيكون مخفيًا من القائمة.</translation>
     </message>
 </context>
 <context>
@@ -2172,18 +2172,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">تعذّر التحقق من قوائم المستلمين</translation>
+        <translation>تعذّر التحقق من قوائم المستلمين</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">يحتوي %1 على ملف أو مجلد اسمه ليس بترميز UTF-8 صالح. لا يستطيع QtPass رؤية ما وراء ذلك الاسم، بينما سيعيد pass تشفيره، لذا لم يُغيَّر شيء. أعد تسميته، ثم حاول مرة أخرى.</translation>
+        <translation>يحتوي %1 على ملف أو مجلد اسمه ليس بترميز UTF-8 صالح. لا يستطيع QtPass رؤية ما وراء ذلك الاسم، بينما سيعيد pass تشفيره، لذا لم يُغيَّر شيء. أعد تسميته، ثم حاول مرة أخرى.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">إنه رابط إلى ملف غير موجود</translation>
+        <translation>إنه رابط إلى ملف غير موجود</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2255,28 +2255,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">تم الحذف، دون إيداع</translation>
+        <translation>تم الحذف، دون إيداع</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">لم يعد هذا موجودًا في المخزن، لكن Git لم يسجّل الحذف، لذلك لم يُدفع، وما زال موجودًا في أي سحب أو في نسخة أحد أعضاء الفريق:
+        <translation>لم يعد هذا موجودًا في المخزن، لكن Git لم يسجّل الحذف، لذلك لم يُدفع، وما زال موجودًا في أي سحب أو في نسخة أحد أعضاء الفريق:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">تم الحفظ، دون إيداع</translation>
+        <translation>تم الحفظ، دون إيداع</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">التغيير موجود في المخزن، لكن Git لم يسجّله، لذلك لم يُدفع، وقد يستبدله سحب (&quot;!!&quot; تُعلِّم ملفًا يتجاهله Git):
+        <translation>التغيير موجود في المخزن، لكن Git لم يسجّله، لذلك لم يُدفع، وقد يستبدله سحب (&quot;!!&quot; تُعلِّم ملفًا يتجاهله Git):
 
 %1</translation>
     </message>
