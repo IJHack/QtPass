@@ -1351,7 +1351,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">De ondertekende ontvangerslijst %1 bevat de opslag-ID %2, waaronder dit apparaat een andere wachtwoordopslag kent, en wordt niet gebruikt. Mogelijk is de lijst vanuit die opslag hierheen gekopieerd. Als deze opslag die opslag is, verplaatst of gekopieerd naar deze map, open hem dan opnieuw (wissel van profiel of start opnieuw) en beantwoord de vraag erover.</translation>
+        <translation>De ondertekende ontvangerslijst %1 bevat de opslag-ID %2, waaronder dit apparaat een andere wachtwoordopslag kent, en wordt niet gebruikt. Mogelijk is de lijst vanuit die opslag hierheen gekopieerd. Als deze opslag die opslag is, verplaatst of gekopieerd naar deze map, open hem dan opnieuw (wissel van profiel of start opnieuw) en beantwoord de vraag erover.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3071,7 +3071,7 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">De ondertekende ontvangerslijsten van %1 bevatten de opslag-ID van een andere wachtwoordopslag die dit apparaat kent (%2).
+        <translation>De ondertekende ontvangerslijsten van %1 bevatten de opslag-ID van een andere wachtwoordopslag die dit apparaat kent (%2).
 
 Dat is zo wanneer dit die opslag is, verplaatst of gekopieerd naar deze map. Het is ook zo wanneer iemand de ondertekende lijsten van die opslag naar deze heeft gekopieerd.
 
@@ -3080,7 +3080,7 @@ Is dit dezelfde opslag, door jou verplaatst of gekopieerd? Bij Nee blijven die l
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Dezelfde wachtwoordopslag?</translation>
+        <translation>Dezelfde wachtwoordopslag?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3531,7 +3531,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Een ontvangersleutel is slechts een subsleutel</translation>
+        <translation>Een ontvangersleutel is slechts een subsleutel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3546,7 +3546,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 is geen sleutel in de sleutelbos, alleen een subsleutel van %2</translation>
+        <translation>%1 is geen sleutel in de sleutelbos, alleen een subsleutel van %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3556,7 +3556,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">gpg zou naar die andere sleutel versleutelen, dus er wordt niets naar deze lijst versleuteld. Als die sleutel niet de sleutel is die de regel bedoelt, verwijder hem dan uit de sleutelbos en importeer daarna de juiste sleutel: alleen importeren laat twee sleutels over waar de regel op past. Als die subsleutel zelf bedoeld is, eindig de regel dan met &quot;!&quot;, of schrijf de vingerafdruk van de sleutel die hem bevat.</translation>
+        <translation>gpg zou naar die andere sleutel versleutelen, dus er wordt niets naar deze lijst versleuteld. Als die sleutel niet de sleutel is die de regel bedoelt, verwijder hem dan uit de sleutelbos en importeer daarna de juiste sleutel: alleen importeren laat twee sleutels over waar de regel op past. Als die subsleutel zelf bedoeld is, eindig de regel dan met &quot;!&quot;, of schrijf de vingerafdruk van de sleutel die hem bevat.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3718,7 +3718,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">Kan niet bijwerken</translation>
+        <translation>Kan niet bijwerken</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
@@ -3901,7 +3901,7 @@ Als je niet hebt gewijzigd wie deze map mag lezen, is de ontvangerslijst misschi
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">De map van %1 neemt zijn ontvangers over van een bovenliggende map en bevat items die niet vanaf dit apparaat zijn opgeslagen. Opslaan versleutelt het nieuwe item naar: %2.
+        <translation>De map van %1 neemt zijn ontvangers over van een bovenliggende map en bevat items die niet vanaf dit apparaat zijn opgeslagen. Opslaan versleutelt het nieuwe item naar: %2.
 
 Als je deze map hier niet verwachtte, is hij mogelijk hernoemd of verplaatst en is zijn eigen ontvangerslijst verwijderd. Toch opslaan?</translation>
     </message>
@@ -4895,7 +4895,7 @@ Rode inzendingen zijn niet geldig, je zult niet in staat zijn om te coderen voor
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Alleen een subsleutel van een andere sleutel; bewaard zoals geschreven</translation>
+        <translation>Alleen een subsleutel van een andere sleutel; bewaard zoals geschreven</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>
