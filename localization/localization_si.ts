@@ -773,27 +773,27 @@ You will not be able to change the user list!</source>
         <location filename="../src/imitatepass.cpp" line="217"/>
         <location filename="../src/imitatepass.cpp" line="231"/>
         <source>Git pull failed</source>
-        <translation type="unfinished">Git pull අසාර්ථක විය</translation>
+        <translation>Git pull අසාර්ථක විය</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="212"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation type="unfinished">pull එකෙන් පසු ගබඩාවේ ඒකාබද්ධ නොකළ ගොනු තිබේදැයි පරීක්ෂා කළ නොහැකි විය. නැවත සංකේතනය කිරීමට පෙර git මගින් එය පරීක්ෂා කරන්න.</translation>
+        <translation>pull එකෙන් පසු ගබඩාවේ ඒකාබද්ධ නොකළ ගොනු තිබේදැයි පරීක්ෂා කළ නොහැකි විය. නැවත සංකේතනය කිරීමට පෙර git මගින් එය පරීක්ෂා කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="218"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation type="unfinished">Pull මගින් ගබඩාවේ ඒකාබද්ධ නොකළ ගොනු ඉතිරි විය. නැවත සංකේතනය කිරීමට පෙර ගැටුම විසඳන්න.</translation>
+        <translation>Pull මගින් ගබඩාවේ ඒකාබද්ධ නොකළ ගොනු ඉතිරි විය. නැවත සංකේතනය කිරීමට පෙර ගැටුම විසඳන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="232"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">ගබඩාව එහි දුරස්ථය සමඟ යාවත්කාලීන වීමට පෙර පුල් කිරීම නැවතුණු අතර, පුල් කළ කොමිට්වල ගොනු එහි ඉතිරි කර තිබිය හැක. නැවත සංකේතනය කිරීමට පෙර ගබඩාව git මඟින් පරීක්ෂා කරන්න.</translation>
+        <translation>ගබඩාව එහි දුරස්ථය සමඟ යාවත්කාලීන වීමට පෙර පුල් කිරීම නැවතුණු අතර, පුල් කළ කොමිට්වල ගොනු එහි ඉතිරි කර තිබිය හැක. නැවත සංකේතනය කිරීමට පෙර ගබඩාව git මඟින් පරීක්ෂා කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="238"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation type="unfinished">Git pull අසාර්ථක විය, ගබඩාව ඇති අයුරින්ම නැවත සංකේතනය කරමින්</translation>
+        <translation>Git pull අසාර්ථක විය, ගබඩාව ඇති අයුරින්ම නැවත සංකේතනය කරමින්</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="286"/>
@@ -1690,13 +1690,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/mainwindow.cpp" line="1982"/>
         <location filename="../src/mainwindow.cpp" line="2022"/>
         <source>Hidden folder</source>
-        <translation type="unfinished">සැඟවුණු ෆෝල්ඩරය</translation>
+        <translation>සැඟවුණු ෆෝල්ඩරය</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="1983"/>
         <location filename="../src/mainwindow.cpp" line="2023"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation type="unfinished">තිතකින් ආරම්භ වන ෆෝල්ඩරයක් ලැයිස්තුවෙන් සැඟවෙනු ඇත: %1</translation>
+        <translation>තිතකින් ආරම්භ වන ෆෝල්ඩරයක් ලැයිස්තුවෙන් සැඟවෙනු ඇත: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2175"/>
@@ -1924,17 +1924,17 @@ Continue?</source>
         <location filename="../src/pass.cpp" line="243"/>
         <location filename="../src/pass.cpp" line="258"/>
         <source>Password generation failed</source>
-        <translation type="unfinished">මුරපද ජනනය අසාර්ථක විය</translation>
+        <translation>මුරපද ජනනය අසාර්ථක විය</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="244"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) මුරපදයක් ලබා දුන්නේ නැත. සැකසුම් තුළ pwgen වැඩසටහන පරීක්ෂා කරන්න, නැතහොත් &quot;pwgen භාවිතා කරන්න&quot; අක්‍රිය කරන්න.</translation>
+        <translation>pwgen (&quot;%1&quot;) මුරපදයක් ලබා දුන්නේ නැත. සැකසුම් තුළ pwgen වැඩසටහන පරීක්ෂා කරන්න, නැතහොත් &quot;pwgen භාවිතා කරන්න&quot; අක්‍රිය කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="259"/>
         <source>Could not run pwgen (&quot;%1&quot;). Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ධාවනය කළ නොහැකි විය. සැකසුම් තුළ pwgen වැඩසටහන පරීක්ෂා කරන්න, නැතහොත් &quot;pwgen භාවිතා කරන්න&quot; අක්‍රිය කරන්න.</translation>
+        <translation>pwgen (&quot;%1&quot;) ධාවනය කළ නොහැකි විය. සැකසුම් තුළ pwgen වැඩසටහන පරීක්ෂා කරන්න, නැතහොත් &quot;pwgen භාවිතා කරන්න&quot; අක්‍රිය කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="273"/>
@@ -2003,12 +2003,12 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="1498"/>
         <source>Update in progress</source>
-        <translation type="unfinished">යාවත්කාලීන කිරීම සිදුවෙමින් පවතී</translation>
+        <translation>යාවත්කාලීන කිරීම සිදුවෙමින් පවතී</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1499"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation type="unfinished">මුරපද ගබඩාව යාවත්කාලීන වෙමින් පවතී (Git pull එකක් සිදුවෙමින් පවතී). එය අවසන් වන තෙක් රැඳී සිට, නැවත උත්සාහ කරන්න.</translation>
+        <translation>මුරපද ගබඩාව යාවත්කාලීන වෙමින් පවතී (Git pull එකක් සිදුවෙමින් පවතී). එය අවසන් වන තෙක් රැඳී සිට, නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1542"/>
@@ -2175,7 +2175,7 @@ If you did not change who may read this folder, its recipient list may have been
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>මෙම ඇතුළත් කිරීමේ අක්ෂර %n ක පේළියක් ඇත, මෙහි සංස්කරණය කිරීමට ඉතා දිගය.</numerusform>
             <numerusform>මෙම ඇතුළත් කිරීමේ අක්ෂර %n ක පේළියක් ඇත, මෙහි සංස්කරණය කිරීමට ඉතා දිගය.</numerusform>
         </translation>
@@ -2184,7 +2184,7 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/mainwindow.cpp" line="1408"/>
         <location filename="../src/mainwindow.cpp" line="2077"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation type="unfinished">තිතකින් ආරම්භ වන නමක් හෝ ෆෝල්ඩරයක් ලැයිස්තුවෙන් සැඟවෙනු ඇත.</translation>
+        <translation>තිතකින් ආරම්භ වන නමක් හෝ ෆෝල්ඩරයක් ලැයිස්තුවෙන් සැඟවෙනු ඇත.</translation>
     </message>
 </context>
 <context>
@@ -2350,18 +2350,18 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="219"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">ලබන්නන් ලැයිස්තු පරීක්ෂා කළ නොහැක</translation>
+        <translation>ලබන්නන් ලැයිස්තු පරීක්ෂා කළ නොහැක</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="221"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation type="unfinished">%1 හි නම වලංගු UTF-8 නොවන ගොනුවක් හෝ ෆෝල්ඩරයක් ඇත. එම නම පිටුපස ඇත්තේ කුමක්දැයි QtPass හට දැකිය නොහැකි අතර pass එය නැවත සංකේතනය කරනු ඇත, එබැවින් කිසිවක් වෙනස් කළේ නැත. එය නැවත නම් කර, නැවත උත්සාහ කරන්න.</translation>
+        <translation>%1 හි නම වලංගු UTF-8 නොවන ගොනුවක් හෝ ෆෝල්ඩරයක් ඇත. එම නම පිටුපස ඇත්තේ කුමක්දැයි QtPass හට දැකිය නොහැකි අතර pass එය නැවත සංකේතනය කරනු ඇත, එබැවින් කිසිවක් වෙනස් කළේ නැත. එය නැවත නම් කර, නැවත උත්සාහ කරන්න.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="257"/>
         <source>it is a link to a file that is not there</source>
-        <translation type="unfinished">එය නොපවතින ගොනුවකට සබැඳියකි</translation>
+        <translation>එය නොපවතින ගොනුවකට සබැඳියකි</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="260"/>
@@ -2433,28 +2433,28 @@ If you did not change who may read this folder, its recipient list may have been
     <message>
         <location filename="../src/realpass.cpp" line="846"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">මකා දමන ලදී, කොමිට් කර නැත</translation>
+        <translation>මකා දමන ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="847"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">මෙය ගබඩාවෙන් ඉවත් වී ඇත, නමුත් Git ඉවත් කිරීම වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමක හෝ කණ්ඩායම් සගයෙකුගේ පිටපතක එය තවමත් ඇත:
+        <translation>මෙය ගබඩාවෙන් ඉවත් වී ඇත, නමුත් Git ඉවත් කිරීම වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමක හෝ කණ්ඩායම් සගයෙකුගේ පිටපතක එය තවමත් ඇත:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="853"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">සුරකින ලදී, කොමිට් කර නැත</translation>
+        <translation>සුරකින ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="854"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">වෙනස ගබඩාවේ ඇත, නමුත් Git එය වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමකින් එය උඩින් ලිවිය හැක (&quot;!!&quot; මඟින් Git නොසලකා හරින ගොනුවක් සලකුණු කරයි):
+        <translation>වෙනස ගබඩාවේ ඇත, නමුත් Git එය වාර්තා නොකළ බැවින් එය තල්ලු කර නැති අතර, පුල් කිරීමකින් එය උඩින් ලිවිය හැක (&quot;!!&quot; මඟින් Git නොසලකා හරින ගොනුවක් සලකුණු කරයි):
 
 %1</translation>
     </message>
