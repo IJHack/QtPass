@@ -1681,23 +1681,23 @@ Nie będziesz w stanie rozszyfrować żadnych nowych haseł!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1899"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
-        <translation>Nie udało się sprawdzić magazynu pod kątem niescalonych plików po operacji pobierania. Sprawdź to za pomocą Git przed ponownym szyfrowaniem.</translation>
+        <translation>Po operacji pobrania nie udało się sprawdzić repozytorium pod kątem niescalonych plików. Przed ponownym zaszyfrowaniem sprawdź to za pomocą narzędzia git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1905"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation>Po operacji pobierania w magazynie pozostały niescalone pliki. Rozwiąż konflikt przed ponownym szyfrowaniem.</translation>
+        <translation>Operacja pobrania pozostawiła w&#xa0;repozytorium pliki, które nie zostały scalone. Przed ponownym zaszyfrowaniem należy rozwiązać konflikt.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1688"/>
         <location filename="../src/imitatepass.cpp" line="1923"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">Ściąganie zostało zatrzymane, zanim magazyn został zsynchronizowany ze zdalnym repozytorium, i&#xa0;mogło pozostawić w&#xa0;nim pliki ściągniętych zatwierdzeń. Sprawdź magazyn za pomocą git przed ponownym zaszyfrowaniem.</translation>
+        <translation>Pobieranie zostało przerwane, zanim repozytorium zsynchronizowało się ze zdalnym odpowiednikiem; w&#xa0;rezultacie w repozytorium mogły pozostać pliki z pobranych commitów. Przed ponownym zaszyfrowaniem sprawdź stan repozytorium za pomocą narzędzia git.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1929"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
-        <translation>Operacja pobierania Git zakończyła się niepowodzeniem; magazyn jest ponownie szyfrowany w bieżącym stanie</translation>
+        <translation>Operacja pobierania Git nie powiodła się; repozytorium jest ponownie szyfrowane w&#xa0;swoim obecnym stanie</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1957"/>
@@ -1731,7 +1731,7 @@ Nie będziesz w stanie rozszyfrować żadnych nowych haseł!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="2061"/>
         <source>%1 is, or lies behind, a symbolic link or junction after pulling. What that points to is not part of the password store and is left alone.</source>
-        <translation>Po pobraniu zmian (pull) %1 jest dowiązaniem symbolicznym lub punktem połączenia (junction) albo znajduje się za takim dowiązaniem. To, na co wskazuje, nie należy do magazynu haseł i&#xa0;pozostaje nietknięte.</translation>
+        <translation>Po pobraniu zmian %1 jest dowiązaniem symbolicznym lub punktem połączenia albo znajduje się za takim dowiązaniem. To, na co wskazuje, nie należy do magazynu haseł i&#xa0;pozostaje nietknięte.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2079"/>
@@ -3012,7 +3012,7 @@ Czy mimo to chcesz go zatrzymać?</translation>
         <location filename="../src/mainwindow.cpp" line="2150"/>
         <location filename="../src/mainwindow.cpp" line="2186"/>
         <source>A folder that starts with a dot would be hidden from the list: %1</source>
-        <translation>Folder, którego nazwa zaczyna się od kropki, byłby ukryty na liście: %1</translation>
+        <translation>Folder zaczynający się od kropki będzie ukryty na liście: %1</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="2172"/>
@@ -3278,7 +3278,7 @@ Kontynuować?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen („%1”) nie zwrócił hasła. Sprawdź ustawienia dotyczące programu pwgen lub wyłącz opcję „Użyj pwgen”.</translation>
+        <translation>pwgen („%1”) nie wygenerował hasła. Sprawdź ustawienia programu pwgen lub wyłącz opcję „Użyj pwgen”.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -3419,7 +3419,7 @@ Kontynuować?</translation>
     <message>
         <location filename="../src/pass.cpp" line="1674"/>
         <source>The password store is being updated (a Git pull is in progress). Wait until it has finished, then try again.</source>
-        <translation>Magazyn haseł jest aktualizowany (trwa operacja „git pull”). Poczekaj na jej zakończenie, a następnie spróbuj ponownie.</translation>
+        <translation>Magazyn haseł jest aktualizowany (trwa operacja pobierania git). Poczekaj na jej zakończenie, a&#xa0;następnie spróbuj ponownie.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="1679"/>
@@ -3522,9 +3522,9 @@ Kontynuować?</translation>
         <location filename="../src/pass.cpp" line="2186"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation>
-            <numerusform>Ściąganie git nie zakończyło się w&#xa0;ciągu %n sekundy; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
-            <numerusform>Ściąganie git nie zakończyło się w&#xa0;ciągu %n sekund; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
-            <numerusform>Ściąganie git nie zakończyło się w&#xa0;ciągu %n sekund; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
+            <numerusform>Pobieranie git nie zakończyło się w&#xa0;ciągu %n sekundy; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
+            <numerusform>Pobieranie git nie zakończyło się w&#xa0;ciągu %n sekund; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
+            <numerusform>Pobieranie git nie zakończyło się w&#xa0;ciągu %n sekund; edytuj wpis w&#xa0;takiej postaci, w&#xa0;jakiej jest tutaj.</numerusform>
         </translation>
     </message>
     <message>
@@ -3699,7 +3699,7 @@ Jeśli nie wprowadzano zmian w&#xa0;gronie osób uprawnionych do odczytu zawarto
         <location filename="../src/mainwindow.cpp" line="2240"/>
         <location filename="../src/passworddialog.cpp" line="403"/>
         <source>A name or folder that starts with a dot would be hidden from the list.</source>
-        <translation>Nazwa lub folder zaczynające się od kropki byłyby ukryte na liście.</translation>
+        <translation>Nazwa lub folder rozpoczynające się od kropki będą ukryte na liście.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="409"/>
@@ -3734,10 +3734,10 @@ Jeśli nie wprowadzano zmian w&#xa0;gronie osób uprawnionych do odczytu zawarto
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1063"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
-        <translation type="unfinished">
-            <numerusform>Ten wpis zawiera wiersz liczący %n znak, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
-            <numerusform>Ten wpis zawiera wiersz liczący %n znaki, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
-            <numerusform>Ten wpis zawiera wiersz liczący %n znaków, zbyt długi, by można go było edytować w&#xa0;tym miejscu.</numerusform>
+        <translation>
+            <numerusform>Ten wpis zawiera wiersz z&#xa0;%n znakiem; jest on zbyt długi, aby można go było tutaj edytować.</numerusform>
+            <numerusform>Ten wpis zawiera wiersz z&#xa0;%n znakami; jest on zbyt długi, aby można go było tutaj edytować.</numerusform>
+            <numerusform>Ten wpis zawiera wiersz z&#xa0;%n znakami; jest on zbyt długi, aby można go było tutaj edytować.</numerusform>
         </translation>
     </message>
     <message>
@@ -4204,7 +4204,7 @@ W&#xa0;ten sposób może tu trafić wpis skopiowany z&#xa0;innego folderu. Konty
         <location filename="../src/realpass.cpp" line="579"/>
         <source>%1 holds a file or folder whose name is not valid UTF-8. QtPass cannot see what is behind that name, while pass would re-encrypt it, so nothing was changed. Rename it, then try again.</source>
         <extracomment>%1 is a folder. &quot;UTF-8&quot; is the text encoding; keep it as is.</extracomment>
-        <translation>%1 zawiera plik lub folder, którego nazwa nie jest poprawnym ciągiem znaków UTF-8. Program QtPass nie jest w&#xa0;stanie odczytać zawartości kryjącej się pod tą nazwą, a&#xa0;ponieważ narzędzie „pass” mogłoby ją ponownie zaszyfrować, nie wprowadzono żadnych zmian. Zmień nazwę tego elementu i&#xa0;spróbuj ponownie.</translation>
+        <translation>%1 zawiera plik lub folder, którego nazwa nie jest poprawnym ciągiem znaków UTF-8. QtPass nie jest w&#xa0;stanie odczytać zawartości kryjącej się pod tą nazwą, a&#xa0;ponieważ narzędzie pass mogłoby ją ponownie zaszyfrować, nie wprowadzono żadnych zmian. Zmień nazwę tego elementu i&#xa0;spróbuj ponownie.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/realpass.cpp" line="838"/>
@@ -4247,28 +4247,28 @@ Najpierw zatwierdź, usuń lub zignoruj je za pomocą Git, a&#xa0;następnie spr
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation>Zapisane, niezatwierdzone</translation>
+        <translation>Zapisano, nie zatwierdzono</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation>Zmiana jest w&#xa0;magazynie, ale Git jej nie zapisał, więc nie jest wypychana, a ściąganie może ją nadpisać („!!” oznacza plik, który Git ignoruje):
+        <translation>Zmiana znajduje się w&#xa0;magazynie, ale Git jej nie zarejestrował, więc nie została ona pobrana, a&#xa0;operacja pobierania może ją nadpisać (symbol „!!” oznacza plik ignorowany przez Git):
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Usunięte, niezatwierdzone</translation>
+        <translation>Usunięto, nie zatwierdzono</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Tego nie ma już w magazynie, ale Git nie zapisał usunięcia, więc nie jest ono wypychane, a ściąganie lub kopia członka zespołu nadal to zawiera:
+        <translation>Element ten zniknął z&#xa0;magazynu, ale Git nie odnotował jego usunięcia – zmiana nie została więc pobrana i&#xa0;wciąż znajduje się ona w&#xa0;lokalnej kopii lub w&#xa0;kopii posiadanej przez członka zespołu:
 
 %1</translation>
     </message>

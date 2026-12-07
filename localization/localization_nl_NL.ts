@@ -3472,7 +3472,7 @@ Doorgaan?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) gaf geen wachtwoord. Controleer het pwgen-programma in de instellingen, of zet &quot;Gebruik pwgen&quot; uit.</translation>
+        <translation>pwgen (&quot;%1&quot;) gaf geen wachtwoord. Controleer het pwgen-programma in de instellingen, of zet &quot;Gebruik pwgen&quot; uit.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -4449,14 +4449,14 @@ Commit, verwijder of negeer ze eerst met Git en probeer het daarna opnieuw.</tra
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Verwijderd, maar niet vastgelegd</translation>
+        <translation>Verwijderd, maar niet vastgelegd</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Dit is weg uit de opslag, maar Git heeft de verwijdering niet vastgelegd, dus die wordt niet gepusht en een pull of de kopie van een teamgenoot heeft het nog:
+        <translation>Dit is weg uit de opslag, maar Git heeft de verwijdering niet vastgelegd, dus die wordt niet gepusht en een pull of de kopie van een teamgenoot heeft het nog:
 
 %1</translation>
     </message>
