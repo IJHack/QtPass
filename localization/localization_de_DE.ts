@@ -1348,7 +1348,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Die Liste der signierten Empfänger %1 enthält die Kennwortspeicher-ID %2, die dieses Gerät kennt und sich auf einen anderen Kennwortspeicher bezieht. Diese Liste wird nicht verwendet und kann hierher kopiert worden sein. Wenn dieser Kennwortspeicher derjenige ist, oder er verschoben oder kopiert wurde in diesen Ordner, öffnen Sie ihn erneut (wechseln Sie Profile oder starten Sie das Programm neu) und beantworten Sie die Frage dazu.</translation>
+        <translation type="unfinished">Die signierte Empfängerliste %1 trägt die Speicher-ID %2, unter der dieses Gerät einen anderen Kennwortspeicher kennt, und wird nicht verwendet. Möglicherweise wurde sie aus jenem Speicher hierher kopiert. Wenn dieser Speicher jener Speicher ist, in diesen Ordner verschoben oder kopiert, öffnen Sie ihn erneut (Profil wechseln oder neu starten) und beantworten Sie die Frage dazu.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2723,16 +2723,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Die Liste der signierten Empfänger in %1 enthält die ID des anderen Kennwortspeichers, den dieses Gerät kennt (%2).
+        <translation type="unfinished">Die signierten Empfängerlisten von %1 tragen die Speicher-ID eines anderen Kennwortspeichers, den dieses Gerät kennt (%2).
 
-Das ist der Fall, wenn dieser Speicher verschoben oder kopiert wurde. Es ist auch der Fall, wenn jemand die signierten Listen dieses Speichers in diese kopiert hat.
+Das ist der Fall, wenn dies jener Speicher ist, in diesen Ordner verschoben oder kopiert. Es ist auch der Fall, wenn jemand die signierten Listen jenes Speichers in diesen kopiert hat.
 
-Ist dies derselbe Speicher, der verschoben oder kopiert wurde? Wenn nein, bleiben die Listen verweigert, bis ein Benutzer des Signierschlüssels die Empfänger erneut speichert.</translation>
+Ist dies derselbe Speicher, von Ihnen verschoben oder kopiert? Bei „Nein“ bleiben diese Listen abgelehnt, bis ein Inhaber des Signierschlüssels die Empfänger unter „Benutzer“ erneut speichert.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Gleicher Kennwortspeicher?</translation>
+        <translation type="unfinished">Derselbe Kennwortspeicher?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3443,7 +3443,7 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Ein Empfänger-Schlüssel ist nur ein Unterschlüssel</translation>
+        <translation type="unfinished">Ein Empfängerschlüssel ist nur ein Unterschlüssel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3458,7 +3458,7 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 ist kein Schlüssel, sondern nur ein Unterschlüssel von %2</translation>
+        <translation type="unfinished">%1 ist kein Schlüssel im Keyring, sondern nur ein Unterschlüssel von %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3468,7 +3468,7 @@ Fortfahren?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">Da der andere Schlüssel die Verschlüsselung durchführen würde, wird nichts zu dieser Liste verschlüsselt. Wenn dieser Schlüssel nicht derjenige ist, den die Zeile bezeichnen soll, löschen Sie ihn aus dem Keychain und importieren Sie dann den richtigen Schlüssel: Das Importieren allein hinterlässt zwei Schlüssel mit der Zeile. Wenn es sich um diesen Subschlüssel handelt, beenden Sie die Zeile mit einem &quot;!&quot;. Oder schreiben Sie den Fingerabdruck des Schlüssels, der ihn enthält.</translation>
+        <translation type="unfinished">gpg würde an diesen anderen Schlüssel verschlüsseln, daher wird nichts an diese Liste verschlüsselt. Wenn dieser Schlüssel nicht derjenige ist, den die Zeile meint, löschen Sie ihn aus dem Keyring und importieren Sie dann den richtigen Schlüssel: Importieren allein hinterlässt zwei Schlüssel, zu denen die Zeile passt. Wenn dieser Unterschlüssel selbst gemeint ist, beenden Sie die Zeile mit &quot;!&quot; oder schreiben Sie den Fingerabdruck des Schlüssels, der ihn enthält.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3813,9 +3813,9 @@ Wenn Sie nicht geändert haben, wer diesen Ordner lesen darf, wurde möglicherwe
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Der Ordner für %1 bezieht sich auf einen Ordner oberhalb, und enthält Einträge, die von diesem Gerät nicht gespeichert wurden. Das Speichern verschlüsselt den neuen Eintrag zu: %2.
+        <translation type="unfinished">Der Ordner von %1 übernimmt seine Empfänger von einem übergeordneten Ordner und enthält Einträge, die nicht von diesem Gerät aus gespeichert wurden. Beim Speichern wird der neue Eintrag verschlüsselt für: %2.
 
-Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umbenannt oder verschoben und seine eigene Liste der Empfänger entfernt. Trotzdem speichern?</translation>
+Wenn Sie diesen Ordner hier nicht erwartet haben, wurde er möglicherweise umbenannt oder verschoben und seine eigene Empfängerliste entfernt. Trotzdem speichern?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4807,7 +4807,7 @@ Die roten Einträge sind ungültig / abgelaufen und für Entschlüsselung nicht 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Nur ein Unterschlüssel eines anderen Schlüssels; unverändert aufbewahrt</translation>
+        <translation type="unfinished">Nur ein Unterschlüssel eines anderen Schlüssels; wie geschrieben beibehalten</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1344,7 +1344,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Lista de destinatari semată %1 conține ID-ul stocării %2, pe care acest dispozitiv îl cunoaște și care este folosit pentru a stoca parole. Această listă nu este utilizată și ar fi putut fi copiată aici din alt loc. Dacă această listă este aceeași listă, mutată sau copiată în acest folder, deschide-o din nou (schimbând profilul sau repornind dispozitivul) și răspunde la întrebarea despre ea.</translation>
+        <translation type="unfinished">Lista de destinatari semnată %1 poartă ID-ul de depozit %2, sub care acest dispozitiv cunoaște un alt depozit de parole, și nu este folosită. Este posibil să fi fost copiată aici din acel depozit. Dacă acest depozit este acela, mutat sau copiat în acest folder, deschideți-l din nou (schimbați profilul sau reporniți) și răspundeți la întrebarea despre el.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3043,16 +3043,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Lista destinatariilor semnate din %1 conține ID-ul unui alt depozit de parole pe care acest dispozitiv îl cunoaște (%2).
+        <translation type="unfinished">Listele de destinatari semnate din %1 poartă ID-ul de depozit al unui alt depozit de parole pe care acest dispozitiv îl cunoaște (%2).
 
-Acest lucru este valabil atunci când acel depozit este mutat sau copiat în această folder. De asemenea, este valabil atunci când cineva a copiat listele semnate ale acelui depozit aici.
+Așa se întâmplă când acesta este acel depozit, mutat sau copiat în acest folder. La fel se întâmplă când cineva a copiat listele semnate ale acelui depozit în acesta.
 
-Este același depozit, mutat sau copiat de dumneavoastră? Dacă răspunsul este Nu, aceste liste vor rămâne respinse până când un utilizator care deține cheia de semnare va salva din nou destinatariile din secțiunea Utilizatori.</translation>
+Este același depozit, mutat sau copiat de dvs.? Cu Nu, acele liste rămân respinse până când cineva care deține cheia de semnare salvează din nou destinatarii din Utilizatori.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Aceeași locație pentru stocarea parolelor?</translation>
+        <translation type="unfinished">Același depozit de parole?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3498,7 +3498,7 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 nu este o cheie în managerul de parole, ci doar o subcheie a lui %2</translation>
+        <translation type="unfinished">%1 nu este o cheie din breloc, ci doar o subcheie a lui %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3508,7 +3508,7 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">Această cheie ar cripta la altă cheie, deci nimic nu este criptat în această listă. Dacă acea cheie nu este cea menționată, șterge-o din managerul de parole și apoi importă cheia corectă: importarea singură lasă două chei care conțin informațiile. Dacă acea subcheie este intenționată, finalizează linia cu &quot;!&quot;. Sau, dacă vrei să specifici cheia care o conține, scrie amprenta (fingerprint) a acestei chei.</translation>
+        <translation type="unfinished">gpg ar cripta pentru acea altă cheie, deci nu se criptează nimic pentru această listă. Dacă acea cheie nu este cea la care se referă rândul, ștergeți-o din breloc, apoi importați cheia corectă: doar importul lasă două chei care corespund rândului. Dacă este vizată chiar acea subcheie, încheiați rândul cu &quot;!&quot; sau scrieți amprenta cheii care o conține.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3670,7 +3670,7 @@ Continuați?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">Nu pot actualiza</translation>
+        <translation type="unfinished">Nu se poate actualiza</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
@@ -3854,9 +3854,9 @@ Dacă nu ați schimbat cine poate citi acest folder, lista sa de destinatari poa
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Dosarul pentru %1 preia destinatarii dintr-un dosar de mai sus și conține înregistrări care nu au fost salvate de pe acest dispozitiv. Salvarea va cripta noua înregistrare la: %2.
+        <translation type="unfinished">Folderul lui %1 își ia destinatarii de la un folder de deasupra și conține intrări care nu au fost salvate de pe acest dispozitiv. Salvarea criptează intrarea nouă pentru: %2.
 
-Dacă nu vă așteptați să găsiți acest dosar aici, este posibil ca acesta să fi fost redenumit sau mutat, iar lista sa de destinatari să fi fost eliminată. Totuși, ar trebui să salvați?</translation>
+Dacă nu vă așteptați la acest folder aici, poate a fost redenumit sau mutat, iar propria sa listă de destinatari eliminată. Salvați oricum?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4856,7 +4856,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Doar o subcheie a unei alte chei; păstrată așa cum este</translation>
+        <translation type="unfinished">Doar o subcheie a altei chei; păstrat așa cum a fost scris</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

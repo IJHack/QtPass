@@ -1302,7 +1302,7 @@ Değer girildiği şekilde kaydedilmeye devam edecektir.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">İmzalama alanındaki alıcı listesi %1, depo kimliğini %2 içerir ve bu cihaz başka bir parola deposunu biliyor. Bu liste, o depodan kopyalanmış olabilir. Eğer bu depo o depo ise, taşınmış veya buraya kopyalanmışsa, tekrar açın (profilleri değiştirin veya yeniden başlatın) ve ilgili soruyu yanıtlayın.</translation>
+        <translation type="unfinished">İmzalı alıcı listesi %1, bu cihazın başka bir parola deposunu tanıdığı %2 depo kimliğini taşıyor ve kullanılmıyor. Buraya o depodan kopyalanmış olabilir. Bu depo, bu klasöre taşınmış ya da kopyalanmış o depoysa, onu yeniden açın (profil değiştirin veya yeniden başlatın) ve onunla ilgili soruyu yanıtlayın.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2870,11 +2870,11 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1&apos;deki imzalı alıcı listeleri, bu cihazın bildiği başka bir parola deposunun kimlik bilgisini taşır (%2).
+        <translation type="unfinished">%1 konumundaki imzalı alıcı listeleri, bu cihazın bildiği başka bir parola deposunun depo kimliğini taşıyor (%2).
 
-Bu, o depo olduğu zaman, taşındığında veya kopyalandığında da geçerlidir. Aynı zamanda, o depodaki imzalı listelerin buraya kopyalandığı zaman da geçerlidir.
+Bu depo, bu klasöre taşınmış ya da kopyalanmış o depoysa durum böyledir. Biri o deponun imzalı listelerini bu depoya kopyaladıysa da durum böyledir.
 
-Bu aynı depoy mu? Eğer siz taşıdınız veya kopardınız mı? Hayır diyorsanız, bu listeler Kullanıcılar bölümünden tekrar kaydedilene kadar reddedilecektir.</translation>
+Bu, sizin taşıdığınız ya da kopyaladığınız aynı depo mu? Hayır derseniz, imzalama anahtarının sahibi alıcıları Kullanıcılar&apos;dan yeniden kaydedene kadar bu listeler reddedilmeye devam eder.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3309,7 +3309,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Bir alıcı anahtarı birden fazla anahtarla eşleşiyor</translation>
+        <translation type="unfinished">Bir alıcı anahtarı iki anahtarda bulunuyor</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
@@ -3319,7 +3319,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Alıcı anahtarı, yalnızca bir alt anahtar</translation>
+        <translation type="unfinished">Bir alıcı anahtarı yalnızca bir alt anahtar</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3334,7 +3334,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1, anahtar çantasında bulunan bir anahtar değil, sadece %2&apos;nin alt anahtarı</translation>
+        <translation type="unfinished">%1 anahtarlıkta bir anahtar değil, yalnızca %2 anahtarının bir alt anahtarı</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3344,7 +3344,7 @@ Devam edilsin mi?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG, o anahtar ile şifreleme yapacak, bu yüzden hiçbir şey bu listeye şifrelenmiyor. Eğer o anahtar istenilen anahtar değilse, onu anahtarlıkten silin ve doğru anahtarı içe aktarın: Sadece içe aktarma işlemi iki anahtarı koruyor. Eğer o alt anahtar da isteniyorsa, satırı &quot;!&quot; ile bitirin veya onu tutan anahtarın parmak izini yazın.</translation>
+        <translation type="unfinished">gpg o diğer anahtara şifreler, bu yüzden bu listeye hiçbir şey şifrelenmez. O anahtar satırın kastettiği anahtar değilse, onu anahtarlıktan silin, ardından doğru anahtarı içe aktarın: yalnızca içe aktarmak, satırı taşıyan iki anahtar bırakır. Kastedilen o alt anahtarın kendisiyse, satırı &quot;!&quot; ile bitirin ya da onu içeren anahtarın parmak izini yazın.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3688,9 +3688,9 @@ Bu klasörü kimlerin okuyabileceğini siz değiştirmediyseniz, alıcı listesi
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1&apos;in klasörü, üstündeki bir klasörden alıntılarını içerir ve bu cihazdan kaydedilmemiş girdileri barındırır. Kaydetmek, yeni girdiyi şu adrese kaydeder: %2.
+        <translation type="unfinished">%1 girdisinin klasörü alıcılarını üstündeki bir klasörden alıyor ve bu cihazdan kaydedilmemiş girdiler içeriyor. Kaydetme, yeni girdiyi şunlara şifreler: %2.
 
-Eğer burada böyle bir klasör beklemek gibi bir beklentiniz yoksa, bunun adı değiştirilmiş veya başka yere taşınmış olabilir ve kendi alıntı listesi kaldırılmış olabilir. Yine de kaydet?</translation>
+Bu klasörü burada beklemiyorsanız, yeniden adlandırılmış ya da taşınmış ve kendi alıcı listesi kaldırılmış olabilir. Yine de kaydedilsin mi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4504,7 +4504,7 @@ komutlarını çalıştırın ve ardından Ayarlar&apos;dan Git&apos;i açın.</
         <location filename="../src/totp.cpp" line="351"/>
         <source>This is not a TOTP secret or an otpauth://totp/ link.</source>
         <extracomment>Keep TOTP and otpauth://totp/ as written.</extracomment>
-        <translation type="unfinished">Bu bir TOTP şifresi veya otpauth://totp/ bağlantısı değil.</translation>
+        <translation type="unfinished">Bu bir TOTP gizli anahtarı veya otpauth://totp/ bağlantısı değil.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="355"/>
@@ -4652,7 +4652,7 @@ Normal girdilerin güvenilir bir şifreleme anahtarı vardır; başkalarının �
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Sadece başka bir anahtarın alt anahtarı; olduğu gibi korunuyor</translation>
+        <translation type="unfinished">Yalnızca başka bir anahtarın alt anahtarı; yazıldığı gibi tutuldu</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1298,7 +1298,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">لیست گیرندگان امضا شده %1، شناسه ذخیره سازی %2 را دارد که این دستگاه از یک محل ذخیره سازی دیگر آگاه است و استفاده نمی‌شود. ممکن است از آن محل کپی شده باشد. اگر این محل همان محل باشد، یا به این پوشه منتقل یا کپی شده باشد، آن را دوباره باز کنید (نمایه ها را تغییر دهید یا دستگاه را ری‌استارت کنید) و در مورد آن سوال را پاسخ دهید.</translation>
+        <translation type="unfinished">فهرست گیرندگان امضاشده %1 شناسه مخزن %2 را دارد که این دستگاه مخزن رمز عبور دیگری را با آن می‌شناسد، و استفاده نمی‌شود. ممکن است از آن مخزن به اینجا کپی شده باشد. اگر این مخزن همان مخزن است که به این پوشه منتقل یا کپی شده، آن را دوباره باز کنید (نمایه را عوض کنید یا برنامه را دوباره راه‌اندازی کنید) و به پرسش مربوط به آن پاسخ دهید.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2800,16 +2800,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">لیست‌های گیرنده امضا شده در %1، شناسه فروشگاه دیگری از یک مدیر رمز عبور را که این دستگاه می‌شناسد (%2) دارند.
+        <translation type="unfinished">فهرست‌های گیرندگان امضاشده در %1 شناسه مخزنِ مخزن رمز عبور دیگری را دارند که این دستگاه می‌شناسد (%2).
 
-این درست است وقتی که این فروشگاه، منتقل یا کپی شود به این پوشه. همچنین زمانی که کسی لیست‌های امضا شده‌ی آن فروشگاه را اینجا کپی کند.
+این وقتی پیش می‌آید که اینجا همان مخزن باشد که به این پوشه منتقل یا کپی شده است. همچنین وقتی پیش می‌آید که کسی فهرست‌های امضاشده آن مخزن را به این مخزن کپی کرده باشد.
 
-آیا این همان فروشگاه است، منتقل یا کپی شده توسط شما؟ اگر پاسخ خیر باشد، لیست‌ها تا زمانی که یک کاربر کلید امضا، لیست‌های گیرنده را دوباره ذخیره نکند، رد باقی می‌مانند.</translation>
+آیا این همان مخزن است که خودتان منتقل یا کپی کرده‌اید؟ با «نه»، آن فهرست‌ها ردشده می‌مانند تا وقتی که یکی از دارندگان کلید امضا گیرندگان را دوباره از «کاربران» ذخیره کند.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">همان محل ذخیره رمز عبور؟</translation>
+        <translation type="unfinished">همان مخزن رمز عبور؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3193,7 +3193,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) هیچ گذرواژه‌ای نداد. لطفاً برنامه pwgen را در قسمت تنظیمات بررسی کنید، یا گزینه &quot;استفاده از pwgen&quot; را غیرفعال کنید.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) هیچ رمز عبوری نداد. برنامه pwgen را در تنظیمات بررسی کنید، یا &quot;استفاده از pwgen&quot; را خاموش کنید.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -3244,7 +3244,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 کلید اصلی نیست، بلکه یک زیرکلید از %2 است</translation>
+        <translation type="unfinished">%1 کلیدی در دسته‌کلید نیست، بلکه فقط زیرکلیدی از %2 است</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3254,7 +3254,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">اگر کلید دیگری برای رمزگذاری وجود داشته باشد، هیچ چیز رمزگذاری نمی‌شود. اگر این کلید همان کلیدی نباشد که منظور است، آن را از لیست حذف کنید و سپس کلید صحیح را وارد کنید: فقط وارد کردن یک کلید باعث می‌شود دو کلید در لیست باقی بمانند. اگر هدف، همان زیرکلید باشد، خط را با &quot;!&quot; خاتمه دهید یا اثر انگشت کلیدی که آن را نگه می‌دارد بنویسید.</translation>
+        <translation type="unfinished">gpg برای آن کلید دیگر رمزنگاری می‌کرد، بنابراین هیچ چیز برای این فهرست رمزنگاری نمی‌شود. اگر آن کلید همان کلیدی نیست که منظور این خط است، آن را از دسته‌کلید حذف کنید، سپس کلید درست را وارد کنید: وارد کردن به‌تنهایی دو کلید را باقی می‌گذارد که با این خط مطابقت دارند. اگر منظور خودِ همان زیرکلید است، خط را با &quot;!&quot; تمام کنید، یا اثر انگشت کلیدی را بنویسید که آن را در خود دارد.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3598,9 +3598,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">پوشه %1، لیست دریافت‌کنندگان خود را از پوشه‌ای بالاتر می‌گیرد و اطلاعاتی که ذخیره نشده‌اند را در خود جای می‌دهد. ذخیره کردن، اطلاعات جدید را به آدرس: %2 رمزگذاری می‌کند.
+        <translation type="unfinished">پوشه %1 گیرندگانش را از پوشه‌ای بالاتر می‌گیرد و ورودی‌هایی دارد که از این دستگاه ذخیره نشده‌اند. ذخیره، ورودی جدید را برای این گیرندگان رمزنگاری می‌کند: %2.
 
-اگر انتظار نداشتید این پوشه اینجا وجود داشته باشد، ممکن است نام آن تغییر کرده یا منتقل شده باشد و لیست دریافت‌کنندگانش نیز حذف شده باشد. با این حال، آیا باید ذخیره کرد؟</translation>
+اگر انتظار این پوشه را در اینجا نداشتید، ممکن است تغییر نام داده یا منتقل شده باشد و فهرست گیرندگان خودش حذف شده باشد. با این حال ذخیره شود؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4548,7 +4548,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">فقط یک زیرکلید از کلید دیگری؛ همانطور که نوشته شده نگهداری می‌شود</translation>
+        <translation type="unfinished">فقط زیرکلیدی از کلید دیگر؛ همان‌طور که نوشته شده نگه داشته شد</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1303,7 +1303,7 @@ e-post</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Den signerte mottakerlisten %1 inneholder butiks-ID %2, som dette enheten kjenner til et annet passordlager fra, og som ikke brukes. Den kan ha blitt kopiert hit fra det lageret. Hvis dette lageret er det lageret, flyttet eller kopiert til denne mappen, åpne den igjen (bytt profiler eller start på nytt) og svar på spørsmålet om den.</translation>
+        <translation type="unfinished">Den signerte mottakerlisten %1 inneholder lager-ID-en %2, som denne enheten kjenner et annet passordlager under, og brukes ikke. Den kan ha blitt kopiert hit fra det lageret. Hvis dette lageret er det samme lageret, flyttet eller kopiert til denne mappen, åpne det på nytt (bytt profil eller start på nytt) og svar på spørsmålet om det.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2260,7 +2260,7 @@ Utløpsdato: 0
     <message>
         <location filename="../src/keygendialog.cpp" line="245"/>
         <source>The name or the passphrase holds half of a character, such as a broken emoji. Type it again.</source>
-        <translation type="unfinished">Navnet eller passordet inneholder et halvt tegn, for eksempel en ødelagt emoji. Skriv det inn på nytt.</translation>
+        <translation type="unfinished">Navnet eller passordfrasen inneholder et halvt tegn, for eksempel en ødelagt emoji. Skriv det inn på nytt.</translation>
     </message>
     <message>
         <location filename="../src/keygendialog.cpp" line="255"/>
@@ -2834,16 +2834,16 @@ Utløpsdato: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">De signerte mottakerlistene i %1 inneholder ID-en til en annen passordlagring som dette enheten kjenner til (%2).
+        <translation type="unfinished">De signerte mottakerlistene i %1 inneholder lager-ID-en til et annet passordlager som denne enheten kjenner (%2).
 
-Dette er slik når denne lagringen flyttes eller kopieres inn i denne mappen. Det er også slik når noen kopierer de signerte listene fra den andre lagringen inn her.
+Slik er det når dette er det samme lageret, flyttet eller kopiert til denne mappen. Slik er det også når noen har kopiert de signerte listene fra det lageret inn i dette.
 
-Er dette den samme lagringen, som du har flyttet eller kopiert? Hvis svaret er Nei, vil disse listene forbli avvist til en bruker med signeringsnøkkelen igjen lagrer mottakerne fra Brukere.</translation>
+Er dette det samme lageret, flyttet eller kopiert av deg? Med Nei forblir disse listene avvist til en innehaver av signeringsnøkkelen lagrer mottakerne på nytt fra Brukere.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Samme passordlagring?</translation>
+        <translation type="unfinished">Samme passordlager?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3271,7 +3271,7 @@ Fortsette?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">En mottaker-nøkkel er bare en under-nøkkel</translation>
+        <translation type="unfinished">En mottakernøkkel er bare en undernøkkel</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3286,7 +3286,7 @@ Fortsette?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 er ikke en nøkkel i passordbeholderen, men bare en undernøkkel av %2</translation>
+        <translation type="unfinished">%1 er ikke en nøkkel i nøkkelringen, bare en undernøkkel til %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3296,7 +3296,7 @@ Fortsette?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG vil kryptere til den andre nøkkelen, så ingenting er kryptert til denne listen. Hvis den nøkkelen ikke er den som menes, slett den fra passordbeholderen, og importer deretter riktig nøkkel: å importere alene etterlater seg to nøkler som holder på linjen. Hvis den underliggende nøkkelen faktisk er ment, avslutt linjen med &quot;!&quot;, eller skriv fingeravtrykket til den nøkkelen som holder på den.</translation>
+        <translation type="unfinished">gpg ville kryptert til den andre nøkkelen, så ingenting krypteres til denne listen. Hvis den nøkkelen ikke er den linjen mener, slett den fra nøkkelringen, og importer deretter riktig nøkkel: import alene etterlater to nøkler som samsvarer med linjen. Hvis det er selve undernøkkelen som menes, avslutt linjen med &quot;!&quot;, eller skriv fingeravtrykket til nøkkelen som inneholder den.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3641,9 +3641,9 @@ Hvis du ikke har endret hvem som kan lese denne mappen, kan mottakerlisten ha bl
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Mappen for %1 henter sine mottakere fra en mappe over seg, og inneholder oppføringer som ikke er lagret fra denne enheten. Å lagre krypterer den nye oppføringen til: %2.
+        <translation type="unfinished">Mappen for %1 henter mottakerne sine fra en mappe over den, og inneholder oppføringer som ikke er lagret fra denne enheten. Lagring krypterer den nye oppføringen til: %2.
 
-Hvis du ikke forventet denne mappen her, kan det hende at den har blitt omdøpt eller flyttet, og sin egen liste over mottakere fjernet. Skal jeg likevel lagre?</translation>
+Hvis du ikke ventet denne mappen her, kan den ha fått nytt navn eller blitt flyttet, og dens egen mottakerliste fjernet. Lagre likevel?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4617,7 +4617,7 @@ Vanlige oppføringer har en klarert krypteringsnøkkel; velg disse for å la and
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Bare en undernøkkel til en annen nøkkel; oppbevart slik den er</translation>
+        <translation type="unfinished">Bare en undernøkkel til en annen nøkkel; beholdt som skrevet</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1346,7 +1346,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">包含已签署收件人列表 %1，该列表包含密码库 ID %2，而这个设备知道另一个密码库。 这个列表目前没有使用。 可能是从那个密码库复制过来的。 如果这个密码库就是那个密码库，并且被移动或复制到这里，请再次打开它（切换配置文件或重启），然后回答关于它的问题。</translation>
+        <translation type="unfinished">已签名的接收者列表 %1 带有密码库 ID %2，而此设备已将该 ID 认作另一个密码库的 ID，因此未使用该列表。它可能是从那个密码库复制到这里的。如果此密码库就是那个密码库，只是被移动或复制到了此文件夹，请重新打开它（切换配置文件或重启），并回答与之相关的问题。</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3005,11 +3005,11 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 携带的已签署收件人列表，包含了该设备所知另一密码库的ID (%2)。
+        <translation type="unfinished">%1 的已签名接收者列表带有此设备已知的另一个密码库（%2）的密码库 ID。
 
-当这个密码库被移动或复制到此文件夹时，也是如此。 同样，如果有人将该密码库已签署的列表复制到这里，也是如此。
+如果此密码库就是那个密码库，只是被移动或复制到了此文件夹，就会出现这种情况。如果有人把那个密码库的已签名列表复制到了此密码库中，也会出现这种情况。
 
-是您移动或复制的是同一个存储？ 如果答案是否定的，那么这些列表将一直拒绝访问，直到使用签名密钥的用户重新保存收件人信息。</translation>
+这是由你移动或复制的同一个密码库吗？如果选择“否”，这些列表将一直被拒绝，直到签名密钥的持有者在“用户”中重新保存接收者。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3215,7 +3215,7 @@ Stop it anyway?</source>
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... 及另外 %n</numerusform>
+            <numerusform>... 及另外 %n 个</numerusform>
         </translation>
     </message>
     <message>
@@ -3461,7 +3461,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">收件人密钥，只是一个子密钥</translation>
+        <translation type="unfinished">某个接收者密钥只是子密钥</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3476,7 +3476,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 不是一个密钥，而只是 %2 的一个子密钥</translation>
+        <translation type="unfinished">%1 不是密钥环中的密钥，只是 %2 的子密钥</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3486,7 +3486,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG 会加密到那个其他密钥，所以没有任何东西被加密到这个列表。如果那个密钥不是这条信息所指的，请从密码管理器中删除它，然后导入正确的密钥：单独导入只会留下两个密钥来对应这条信息。如果这个子密钥本身是目标，请以“！”结尾；或者写下持有该子密钥的密钥的指纹。</translation>
+        <translation type="unfinished">gpg 会加密给那另一个密钥，因此不会对此列表加密任何内容。如果该密钥不是这一行所指的密钥，请将其从密钥环中删除，然后导入正确的密钥：仅仅导入会使两个密钥都对应这一行。如果指的就是该子密钥本身，请在行尾加上“!”，或写上持有该子密钥的密钥的指纹。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3830,9 +3830,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 的文件夹，其收件人信息来源于上一级文件夹，并保存了在此设备上未保存的条目。 保存会将新条目加密到： %2。
+        <translation type="unfinished">%1 所在的文件夹从上级文件夹获取接收者，并且其中有并非从此设备保存的条目。保存会将新条目加密给：%2。
 
-如果您没有预料到这里会出现这个文件夹，可能是它被重命名或移动过，并且其收件人列表也被删除了。 还是继续保存？</translation>
+如果你没想到这里会有这个文件夹，它可能被重命名或移动过，并且其自身的接收者列表已被删除。仍要保存吗？</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3947,7 +3947,7 @@ If you did not expect this folder here, it may have been renamed or moved, and i
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... 及另外 %n</numerusform>
+            <numerusform>... 及另外 %n 个</numerusform>
         </translation>
     </message>
     <message>
@@ -4816,7 +4816,7 @@ Red entries are not valid, you will not be able to encrypt to these.</source>
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">仅是一个密钥的子密钥；保持原样</translation>
+        <translation type="unfinished">只是另一个密钥的子密钥；按原样保留</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

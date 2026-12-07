@@ -1303,7 +1303,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Lista e marrcit të firmosur %1 përmban ID-n e depos, %2, të cilën ky dispozitive e njeh dhe që nuk përdoret. Ajo mund të ketë qenë kopjuar këtu nga ajo depo. Nëse kjo depo është ajo depo, transferuar ose kopjuar në këtë dosje, hapeni atë sër shkoll (ndryshimi i profilit ose ri-simulim) dhe përgjigjeni për pyetjen e saj.</translation>
+        <translation type="unfinished">Lista e nënshkruar e marrësve %1 mban ID-në e depos %2, me të cilën kjo pajisje njeh një depo tjetër fjalëkalimesh, dhe nuk përdoret. Mund të jetë kopjuar këtu nga ajo depo. Nëse kjo depo është ajo depo, e zhvendosur ose e kopjuar në këtë dosje, hapeni sërish (ndërroni profilin ose rinisni programin) dhe përgjigjuni pyetjes për të.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2839,16 +2839,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Lista e marrësve me fjalëkalim, e firmosur nga %1, përmban ID-n e depojës së fjalëkalimeve të cilën ky dispozitive dinte (%2).
+        <translation type="unfinished">Listat e nënshkruara të marrësve të %1 mbajnë ID-në e një depoje tjetër fjalëkalimesh që kjo pajisje e njeh (%2).
 
-Kjo ndodh kur ky dispozitive është transferuar ose kopjuar në këtë dosje. Ajo ndodh edhe kur dikush ka kopjuar listat me fjalëkalim nga ajo depo, këtu.
+Kështu ndodh kur kjo është ajo depo, e zhvendosur ose e kopjuar në këtë dosje. Kështu ndodh edhe kur dikush i ka kopjuar listat e nënshkruara të asaj depoje në këtë.
 
-A është ajo e të njëjtën depo, e cila juu utransferua ose ukopjua? Nëse përmban &quot;Jo&quot;, ato do të mbeten të refuzuara deri sa dikush me çelësin e firmimit do ta rikrioj listën nga përdoruesit.</translation>
+A është kjo e njëjta depo, e zhvendosur ose e kopjuar nga ju? Me Jo, ato lista mbeten të refuzuara derisa një mbajtës i çelësit të nënshkrimit t&apos;i ruajë sërish marrësit nga Përdoruesit.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">E njëjaja depoja e fjalëkalimeve?</translation>
+        <translation type="unfinished">E njëjta depo fjalëkalimesh?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3286,7 +3286,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Një tastë e marrit është vetëm një tastë e përdre</translation>
+        <translation type="unfinished">Një çelës marrësi është vetëm nënçelës</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3301,7 +3301,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 nuk është një tastë në sistemin e tërheqjes, por vetëm një tastë e përdrejtë për %2</translation>
+        <translation type="unfinished">%1 nuk është çelës në unazën e çelësave, por vetëm nënçelës i %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3311,7 +3311,7 @@ Të vazhdohet?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG-ja do të shifronte në atë qen, kështu që asgjë nuk është shifruar në këtë list. Nëse ky qen nuk është ai që duhet, fshini nga &quot;keyring&quot;, më pas importoni atë: importimi vetëm luan dy qene me informacionin. Nëse ky sub-qen është ajo që duhet, mbyllni linjën me &quot;!&quot;, ose shkruani emrin e qenit që e mbante.</translation>
+        <translation type="unfinished">gpg do të enkriptonte për atë çelës tjetër, ndaj për këtë listë nuk enkriptohet asgjë. Nëse ai çelës nuk është ai që ka për qëllim rreshti, fshijeni nga unaza e çelësave, pastaj importoni çelësin e duhur: vetëm importimi lë dy çelësa që i përputhen rreshtit. Nëse bëhet fjalë pikërisht për atë nënçelës, mbylleni rreshtin me &quot;!&quot; ose shkruani shenjën e gishtave të çelësit që e përmban.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3656,9 +3656,9 @@ Nëse nuk ndryshuat se kush mund ta lexojë këtë dosje, lista e saj e marrësv
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Dosja e %1 merr marrësit e saj nga një dosë më sipër, dhe ruan elemente që nuk janë ruajtur nga ky dispozitiv. Ruajtja enkripton elementin të ri në: %2.
+        <translation type="unfinished">Dosja e %1 i merr marrësit nga një dosje sipër saj dhe përmban zëra që nuk janë ruajtur nga kjo pajisje. Ruajtja e enkripton zërin e ri për: %2.
 
-Nese nuk pritni këtë dosë këtu, ajo mund të ketë emrin ndryshe ose të jetë zhvendosur, dhe lista e marrësve e saj mund të ketë shkatërruar. Ruaj siç është?</translation>
+Nëse nuk e prisnit këtë dosje këtu, ajo mund të jetë riemërtuar ose zhvendosur, dhe lista e saj e marrësve të jetë hequr. Të ruhet gjithsesi?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4643,7 +4643,7 @@ Regjistrimet e kuqe nuk janë të vlefshme, ju nuk do të jeni në gjendje t&apo
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Vetëm një çelësh përbërës; ruajtur si është</translation>
+        <translation type="unfinished">Vetëm nënçelës i një çelësi tjetër; u mbajt siç është shkruar</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

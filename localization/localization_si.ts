@@ -1343,7 +1343,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">අත්සන් කළ ලබන්නන් ලැයිස්තුව %1 හි ගබඩා ID %2 ඇත; මෙම උපාංගය එම ID එකෙන් දන්නේ වෙනත් මුරපද ගබඩාවක් බැවින් මෙම ලැයිස්තුව භාවිතා නොකෙරේ. එය එම ගබඩාවෙන් මෙහි පිටපත් කර තිබිය හැක. මෙම ගබඩාව මෙම ෆෝල්ඩරයට ගෙන ආ හෝ පිටපත් කළ එම ගබඩාවම නම්, එය නැවත විවෘත කර (පැතිකඩ මාරු කරන්න හෝ නැවත ආරම්භ කරන්න) ඒ පිළිබඳ ප්‍රශ්නයට පිළිතුරු දෙන්න.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2996,12 +2996,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 හි අත්සන් කළ ලබන්නන් ලැයිස්තුවල මෙම උපාංගය දන්නා වෙනත් මුරපද ගබඩාවක ගබඩා ID එක ඇත (%2).
+
+මෙය මෙම ෆෝල්ඩරයට ගෙන ආ හෝ පිටපත් කළ එම ගබඩාවම වන විට එසේ වේ. යමෙකු එම ගබඩාවේ අත්සන් කළ ලැයිස්තු මෙයට පිටපත් කළ විටද එසේ වේ.
+
+මෙය ඔබ විසින්ම ගෙන ආ හෝ පිටපත් කළ එම ගබඩාවමද? &quot;නැත&quot; තේරුවහොත්, අත්සන් කිරීමේ යතුර දරන්නෙකු &quot;පරිශීලකයින්&quot; වෙතින් ලබන්නන් නැවත සුරකින තුරු එම ලැයිස්තු ප්‍රතික්ෂේප වී පවතී.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">එම මුරපදය එකට ගබඩා කිරීම?</translation>
+        <translation type="unfinished">එම මුරපද ගබඩාවමද?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3429,7 +3433,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">සමාරම්භක අංකය, යම් ආකාරයේ උප-අංකය පමණි</translation>
+        <translation type="unfinished">ලබන්නෙකුගේ යතුරක් උප යතුරක් පමණි</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3444,7 +3448,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1, මුලික ලැයිස්tegoයේ ඇති ප්‍රධාන තැනක් නොවී, එය %2 හි උප-තැන පමණි</translation>
+        <translation type="unfinished">%1 යතුරු මුද්දේ ඇති යතුරක් නොවේ, %2 හි උප යතුරක් පමණි</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3454,7 +3458,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg එම අනෙක් යතුරට සංකේතනය කරනු ඇත, එබැවින් මෙම ලැයිස්තුවට කිසිවක් සංකේතනය නොකෙරේ. එම යතුර පේළියෙන් අදහස් කරන යතුර නොවේ නම්, එය යතුරු මුද්දෙන් මකා, ඉන්පසු නිවැරදි යතුර ආයාත කරන්න: ආයාත කිරීම පමණක් කළහොත් එම පේළියට ගැළපෙන යතුරු දෙකක් ඉතිරි වේ. එම උප යතුරම අදහස් කරන්නේ නම්, පේළිය &quot;!&quot; සමඟ අවසන් කරන්න, නැතහොත් එය දරන යතුරේ ඇඟිලි සලකුණ ලියන්න.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3799,7 +3803,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 හි ෆෝල්ඩරය එහි ලබන්නන් ඉහළින් ඇති ෆෝල්ඩරයකින් ලබා ගන්නා අතර, මෙම උපාංගයෙන් සුරැකී නැති ඇතුළත් කිරීම් එහි ඇත. සුරැකීමෙන් නව ඇතුළත් කිරීම මොවුන්ට සංකේතනය වේ: %2.
+
+මෙම ෆෝල්ඩරය මෙහි ඇතැයි ඔබ බලාපොරොත්තු නොවූයේ නම්, එය නැවත නම් කර හෝ ගෙන ගොස්, එහිම ලබන්නන් ලැයිස්තුව ඉවත් කර තිබිය හැක. කෙසේ වුවත් සුරකින්නද?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4384,7 +4390,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">සුරකින ලදී, commit කර නැත</translation>
+        <translation type="unfinished">සුරකින ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
@@ -4398,7 +4404,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">මකා දමන ලදී, කමිට් කර නැත</translation>
+        <translation type="unfinished">මකා දමන ලදී, කොමිට් කර නැත</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
@@ -4773,7 +4779,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">වෙනත් යකූන්ගෙන් ලැබිච්ච එකක් පමණයි; එයට අනුව</translation>
+        <translation type="unfinished">වෙනත් යතුරක උප යතුරක් පමණි; ලියා ඇති ලෙසම තබා ඇත</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

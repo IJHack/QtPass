@@ -1343,7 +1343,7 @@ e-posti aadress</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Salatatud saajatest loend %1 sisaldab hoidla ID-d %2, mille teine salasõnahoidla on, ja seda ei kasutata. See võis olla kopeeritud siia sellest hoidlast. Kui see hoidla on see, siis kui seda on liigitatud või kopeeritud siusse, avage see uuesti (vahetage profiile või käivitage uuesti) ja vastake selle kohta esitatud küsimusele.</translation>
+        <translation type="unfinished">Allkirjastatud saajate loend %1 sisaldab hoidla ID-d %2, mille järgi see seade tunneb teist salasõnahoidlat, ja seda ei kasutata. See võidi siia kopeerida sellest hoidlast. Kui see hoidla ongi seesama hoidla, mis on siia kausta teisaldatud või kopeeritud, ava see uuesti (vaheta profiili või taaskäivita) ja vasta selle kohta esitatud küsimusele.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1829,7 +1829,7 @@ Seega sa ei saa hiljem dekrüptida nüüd lisatud salasõnu!</translation>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation type="unfinished">
             <numerusform>%n varasema uuesti krüptimise jääk vajab ülevaatamist, enne kui toiming saab alata:</numerusform>
-            <numerusform>%n varasema uuesti krüptimise jääki vajavad ülevaatamist, enne kui toiming saab alata:</numerusform>
+            <numerusform>%n varasema uuesti krüptimise jääki vajab ülevaatamist, enne kui toiming saab alata:</numerusform>
         </translation>
     </message>
     <message>
@@ -3075,11 +3075,11 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1-l olevad allkirjastatud saajat, kandavad teise salasõnahoidla ID-d, mida see seade teab (%2).
+        <translation type="unfinished">Asukoha %1 allkirjastatud saajate loendid sisaldavad teise salasõnahoidla ID-d, mida see seade tunneb (%2).
 
-See on nii, kui seda hoidlat liigutakse või kopiatakse selle kausta. See on ka nii, kui keegi kopib sellest hoidlast allkirjastatud loendid siia.
+Nii on siis, kui see ongi seesama hoidla, mis on siia kausta teisaldatud või kopeeritud. Nii on ka siis, kui keegi kopeeris selle hoidla allkirjastatud loendid siia hoidlasse.
 
-Kas see on sama hoidla, mille sa oled liigutanud või kopeerinud? Kui vastus ei ole &quot;Jah&quot;, siis need loendid jäävad ebaselgeks, kuni allkirjastamise võtme omanik uuesti lisab saidajad kasutajate nimele.</translation>
+Kas see on sama hoidla, mille sina teisaldasid või kopeerisid? Vastuse „Ei“ korral jäävad need loendid tagasi lükatuks, kuni allkirjastamise võtme omanik salvestab saajad aknas Kasutajad uuesti.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3469,7 +3469,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) ei andnud parooli. Kontrolli seadistustes programmi pwgen või lülita &quot;Kasuta tarvikut pwgen&quot; välja.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) ei andnud salasõna. Kontrolli seadistustes programmi pwgen või lülita &quot;Kasuta tarvikut pwgen&quot; välja.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -3505,7 +3505,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Vastuvõtjake, on vaid alamvõti</translation>
+        <translation type="unfinished">Saaja võti on ainult alamvõti</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3520,7 +3520,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 pole võti, vaid üks võtite allpool %2</translation>
+        <translation type="unfinished">%1 pole võtmerõngas olev võti, vaid ainult võtme %2 alamvõti</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3530,7 +3530,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG salgab selle teise võtme, seega midagi ei ole selles nimekirjas salgumata. Kui see võti pole see, mida rida tähendab, kustuta ta võtmehoidjast ja siis impordita õige võti: impordi ainult üks võti hoiab rila. Kui selle allvõts on mõeldud, lõpusta rida märgiga &quot;!&quot;, või kirjuta alla selle allvõtsi sõrmejälg.</translation>
+        <translation type="unfinished">gpg krüptiks sellele teisele võtmele, seega sellele loendile ei krüptita midagi. Kui see võti pole see, mida rida tähendab, kustuta see võtmerõngast ja impordi siis õige võti: ainult importimine jätab alles kaks võtit, millele rida vastab. Kui mõeldud ongi just seda alamvõtit, lõpeta rida märgiga &quot;!&quot; või kirjuta selle võtme sõrmejälg, mille alla alamvõti kuulub.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3692,7 +3692,7 @@ Kas jätkame?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">Uuendamine ei õnnestunud</translation>
+        <translation type="unfinished">Ei saa uuendada</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
@@ -3875,9 +3875,9 @@ Kui sa ei muutnud, kes tohib seda kausta lugeda, võidi muuta selle saajate loen
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 kaust võtab oma saajatena teise kausta, ja sisaldab andmeid, mis ei ole selle seadmest salvestatud. Salvestamine enkripsi uue sissekande: %2.
+        <translation type="unfinished">%1 kaust võtab oma saajad ülemisest kaustast ja sisaldab kirjeid, mida pole sellest seadmest salvestatud. Salvestamine krüptib uue kirje saajatele: %2.
 
-Kui sa ei oodanud seda kausta siin, siis see on võinud saada uue nime või olla teisaldatud, ning oma saajate loend on kustutatud. Kas soovite seda siiski salvestada?</translation>
+Kui sa ei oodanud seda kausta siin, võidi see ümber nimetada või teisaldada ja selle oma saajate loend eemaldada. Kas salvestada siiski?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4869,7 +4869,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Ainult teine võti osa; säilitatud selliselt, nagu on</translation>
+        <translation type="unfinished">Ainult teise võtme alamvõti; jäeti nii, nagu kirjutatud</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

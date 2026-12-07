@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">సైన్ చేసిన గ్రహీతల జాబితా %1, ఇది నిల్వ ID %2ను కలిగి ఉంది, దీనిని ఈ పరికరం మరొక పాస్‌వర్డ్ నిల్వ గురించి తెలుసుకోలేదు మరియు దీనిని ఉపయోగించరు. ఇది ఆ నిల్వ నుండి కాపీ చేయబడి ఉండవచ్చు. ఈ నిల్వం అదే అయితే, లేదా ఇక్కడకు తరలించబడితే లేదా కాపీ చేయబడి ఉంటే, దాన్ని మళ్లీ తెరవండి (ప్రొఫైల్‌లను మార్చడం లేదా పునఃప్రారంభించడం), మరియు దాని గురించి ప్రశ్నకు సమాధానం ఇవ్వండి.</translation>
+        <translation type="unfinished">సంతకం చేసిన గ్రహీతల జాబితా %1 లో స్టోర్ ఐడీ %2 ఉంది; ఈ పరికరానికి ఆ ఐడీతో మరొక పాస్‌వర్డ్ స్టోర్ తెలుసు, కాబట్టి ఈ జాబితా ఉపయోగించబడదు. అది ఆ స్టోర్ నుండి ఇక్కడికి కాపీ చేయబడి ఉండవచ్చు. ఈ స్టోర్ ఈ ఫోల్డర్‌కు తరలించబడిన లేదా కాపీ చేయబడిన అదే స్టోర్ అయితే, దాన్ని మళ్లీ తెరిచి (ప్రొఫైల్ మార్చండి లేదా పునఃప్రారంభించండి) దాని గురించిన ప్రశ్నకు సమాధానం ఇవ్వండి.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2815,16 +2815,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 వద్ద సంతకం చేసిన గ్రహీతల జాబితాలు, ఈ పరికరం తెలిసిన మరొక పాస్‌వర్డ్ నిల్వ IDను కలిగి ఉంటాయి (%2).
+        <translation type="unfinished">%1 యొక్క సంతకం చేసిన గ్రహీతల జాబితాలలో ఈ పరికరానికి తెలిసిన మరొక పాస్‌వర్డ్ స్టోర్ యొక్క స్టోర్ ఐడీ ఉంది (%2).
 
-అంటే, ఇది ఆ నిల్వ అయితే, దీనికి తరలించబడితే లేదా కాపీ చేయబడితే. అదేవిధంగా, ఎవరైనా ఈ నిల్వ యొక్క సంతకం చేసిన జాబితాలను ఇక్కడకు కాపీ చేస్తే.
+ఇది ఈ ఫోల్డర్‌కు తరలించబడిన లేదా కాపీ చేయబడిన అదే స్టోర్ అయినప్పుడు అలా జరుగుతుంది. ఎవరైనా ఆ స్టోర్ యొక్క సంతకం చేసిన జాబితాలను దీనిలోకి కాపీ చేసినప్పుడు కూడా అలా జరుగుతుంది.
 
-ఇది మీ స్వంత నిల్వనా? లేదు, సంతకం కీని కలిగి ఉన్న వ్యక్తి గ్రహీతలను మళ్లీ సేవ్ చేసే వరకు ఆ జాబితాలు తిరస్కరించబడతాయి.</translation>
+ఇది మీరే తరలించిన లేదా కాపీ చేసిన అదే స్టోరా? &quot;కాదు&quot; అని సమాధానమిస్తే, సంతకం కీ ఉన్న వ్యక్తి &quot;వినియోగదారులు&quot; నుండి గ్రహీతలను మళ్లీ సేవ్ చేసే వరకు ఆ జాబితాలు తిరస్కరించబడే ఉంటాయి.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">ఒకే పాస్‌వర్డ్ నిల్వ?</translation>
+        <translation type="unfinished">అదే పాస్‌వర్డ్ స్టోరా?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3243,7 +3243,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">స్వీకరించిన కీ అనేది కేవలం ఒక ఉప-కీ మాత్రమే</translation>
+        <translation type="unfinished">ఒక గ్రహీత కీ కేవలం సబ్‌కీ మాత్రమే</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3258,7 +3258,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 అనేది కీయింగ్‌లో ఉన్న కీ కాదు, ఇది కేవలం %2 యొక్క ఉప-కీ మాత్రమే</translation>
+        <translation type="unfinished">%1 కీరింగ్‌లోని కీ కాదు, %2 యొక్క సబ్‌కీ మాత్రమే</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3268,7 +3268,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG ఆ ఇతర కీకి ఎన్‌క్రిప్ట్ చేస్తుంది, కాబట్టి ఈ జాబితాకు ఏదీ ఎన్‌క్రిప్ట్ చేయబడలేదు. ఆ కీ అనేది కావలసినది కాకపోతే, దానిని కీరింగ్ నుండి తొలగించండి, ఆపై సరైన కీని దిగుమతి చేయండి: కేవలం దిగుమతి చేయడం వలన రెండు కీలు మిగిలి ఉంటాయి. ఒకవేళ ఆ సబ్‌కీ అయితే, &quot;!&quot;తో లైన్‌ను ముగించండి లేదా దానిని కలిగి ఉన్న కీ యొక్క ఫింగర్‌ప్రింట్‌ను రాయండి.</translation>
+        <translation type="unfinished">gpg ఆ ఇతర కీకి ఎన్క్రిప్ట్ చేస్తుంది, కాబట్టి ఈ జాబితాకు ఏదీ ఎన్క్రిప్ట్ చేయబడదు. ఆ కీ ఈ లైన్ ఉద్దేశించిన కీ కాకపోతే, దాన్ని కీరింగ్ నుండి తొలగించి, ఆపై సరైన కీని దిగుమతి చేయండి: కేవలం దిగుమతి చేస్తే ఆ లైన్‌కు సరిపోలే రెండు కీలు ఉంటాయి. ఆ సబ్‌కీనే ఉద్దేశించినట్లయితే, లైన్‌ను &quot;!&quot; తో ముగించండి, లేదా దాన్ని కలిగి ఉన్న కీ యొక్క ఫింగర్‌ప్రింట్‌ను రాయండి.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3613,9 +3613,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 యొక్క ఫోల్డర్, పైన ఉన్న ఫోల్డర్ నుండి దాని గ్రహీతలను తీసుకుంటుంది మరియు ఈ పరికరం నుండి సేవ్ చేయని ఎంట్రీలను కలిగి ఉంటుంది. కొత్త ఎంట్రీని %2 కి సేవ్ చేయడం ద్వారా గుప్తీకరించబడుతుంది.
+        <translation type="unfinished">%1 యొక్క ఫోల్డర్ తన గ్రహీతలను పై ఫోల్డర్ నుండి తీసుకుంటుంది, మరియు ఈ పరికరం నుండి సేవ్ చేయని ఎంట్రీలను కలిగి ఉంది. సేవ్ చేస్తే కొత్త ఎంట్రీ వీరికి ఎన్క్రిప్ట్ అవుతుంది: %2.
 
-మీరు ఇక్కడ ఈ ఫోల్డర్‌ను ఆశించకపోతే, ఇది పేరు మార్చబడి ఉండవచ్చు లేదా తరలించబడి ఉండవచ్చు మరియు దాని స్వంత గ్రహీతల జాబితా తొలగించబడి ఉండవచ్చు. ఏది ఏమైనప్పటికీ సేవ్ చేయాలా?</translation>
+ఈ ఫోల్డర్ ఇక్కడ ఉంటుందని మీరు ఊహించకపోతే, దాని పేరు మార్చబడి ఉండవచ్చు లేదా తరలించబడి ఉండవచ్చు, మరియు దాని సొంత గ్రహీతల జాబితా తీసివేయబడి ఉండవచ్చు. అయినా సేవ్ చేయాలా?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4083,7 +4083,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="104"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">గిట్ పుల్ విఫలమైంది: %1</translation>
+        <translation type="unfinished">Git పుల్ విఫలమైంది: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="169"/>
@@ -4540,8 +4540,8 @@ Plain entries have a trusted encryption key, select these to allow other people 
         <source>%n folder(s) below this one have their own recipients, which saving here does not change: %1</source>
         <extracomment>%1 lists folders, such as &quot;work, work/bank&quot;. Shown when changing the recipients of a folder that has folders with their own list below it.</extracomment>
         <translation type="unfinished">
-            <numerusform>దీని కింద ఉన్న %n ఫోల్డర్‌కు సొంత గ్రహీతలు ఉన్నారు, ఇక్కడ సేవ్ చేయడం వల్ల అవి మారవు: %1</numerusform>
-            <numerusform>దీని కింద ఉన్న %n ఫోల్డర్‌లకు సొంత గ్రహీతలు ఉన్నారు, ఇక్కడ సేవ్ చేయడం వల్ల అవి మారవు: %1</numerusform>
+            <numerusform>దీని కింద ఉన్న %n ఫోల్డర్‌కు సొంత గ్రహీతలు ఉన్నారు, ఇక్కడ సేవ్ చేయడం వల్ల వారు మారరు: %1</numerusform>
+            <numerusform>దీని కింద ఉన్న %n ఫోల్డర్‌లకు సొంత గ్రహీతలు ఉన్నారు, ఇక్కడ సేవ్ చేయడం వల్ల వారు మారరు: %1</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -4571,7 +4571,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">ఇది మరొక కీ యొక్క ఉప-కీ మాత్రమే; ఇది ఉన్నట్లుగానే ఉంచబడింది</translation>
+        <translation type="unfinished">మరొక కీ యొక్క సబ్‌కీ మాత్రమే; రాసినట్లే ఉంచబడింది</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1315,7 +1315,7 @@ dirección de correo</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">La lista de destinatarios firmados %1 contiene el ID del almacén %2, que este dispositivo conoce como otro almacén, y no se utiliza. Es posible que haya sido copiada aquí desde ese almacén. Si este almacén es el mismo, movido o copiado a esta carpeta, ábrelo nuevamente (cambia de perfiles o reinicia) y responde a la pregunta al respecto.</translation>
+        <translation type="unfinished">La lista de destinatarios firmada %1 lleva el ID del almacén %2, con el que este dispositivo conoce otro almacén de contraseñas, y no se usa. Puede que se haya copiado aquí desde ese almacén. Si este almacén es ese mismo, movido o copiado a esta carpeta, ábrelo de nuevo (cambia de perfil o reinicia) y responde la pregunta al respecto.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2891,11 +2891,11 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Las listas de destinatarios firmadas en %1 contienen el ID del almacén de contraseñas que este dispositivo conoce (%2).
+        <translation type="unfinished">Las listas de destinatarios firmadas de %1 llevan el ID del almacén de otro almacén de contraseñas que este dispositivo conoce (%2).
 
-Esto es así cuando ese almacén se mueve o copia a esta carpeta. También lo es cuando alguien copia las listas firmadas de ese almacén aquí.
+Eso ocurre cuando este es ese almacén, movido o copiado a esta carpeta. También ocurre cuando alguien copió las listas firmadas de ese almacén en este.
 
-¿Es este el mismo almacén, movido o copiado por usted? Si responde No, esas listas permanecerán rechazadas hasta que un usuario con la clave de firma guarde los destinatarios nuevamente desde Usuarios.</translation>
+¿Es este el mismo almacén, movido o copiado por ti? Con No, esas listas siguen rechazadas hasta que alguien que tenga la clave de firma vuelva a guardar los destinatarios desde Usuarios.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3431,7 +3431,7 @@ Esto puede sobrescribir muchos archivos y no se puede deshacer fácilmente.
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Una clave de destinatario es simplemente una subclave</translation>
+        <translation type="unfinished">Una clave de destinatario es solo una subclave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3456,7 +3456,7 @@ Esto puede sobrescribir muchos archivos y no se puede deshacer fácilmente.
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">El GPG encriptará a esa otra clave, así que nada está encriptado aquí. Si esa clave no es la correcta, elimínala del llavero y luego importa la clave correcta: importar solo deja dos claves manteniendo el texto. Si la subclave específica es la deseada, termina el texto con &quot;!&quot;, o escribe el huella digital de la clave que lo contiene.</translation>
+        <translation type="unfinished">gpg cifraría para esa otra clave, así que no se cifra nada para esta lista. Si esa clave no es la que la línea designa, elimínala del llavero y luego importa la clave correcta: importar sin más deja dos claves a las que corresponde la línea. Si se quiere esa subclave en sí, termina la línea con &quot;!&quot;, o escribe la huella digital de la clave que la contiene.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3801,9 +3801,9 @@ Si no cambiaste quién puede leer esta carpeta, puede que su lista de destinatar
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">La carpeta de %1 toma sus destinatarios de una carpeta que la precede, y contiene entradas que no se guardaron desde este dispositivo. Guardar encripta la nueva entrada a: %2.
+        <translation type="unfinished">La carpeta de %1 toma sus destinatarios de una carpeta superior y contiene entradas que no se guardaron desde este dispositivo. Al guardar, la nueva entrada se cifra para: %2.
 
-Si esta carpeta no era esperada aquí, es posible que haya sido renombrada o movida, y su propia lista de destinatarios eliminada. ¿Guardar de todos modos?</translation>
+Si no esperabas esta carpeta aquí, puede que se haya renombrado o movido y que se haya eliminado su propia lista de destinatarios. ¿Guardar de todos modos?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4791,7 +4791,7 @@ Entradas rojas no son válidos, usted no será capaz de cifrar a estos.</transla
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Solo una subclave dentro de otra clave; conservada tal como está</translation>
+        <translation type="unfinished">Solo una subclave de otra clave; se mantiene tal como está escrito</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

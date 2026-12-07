@@ -1294,7 +1294,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">รายการผู้รับที่ลงลายมือชื่อ %1 นี้ มีข้อมูล ID ที่ใช้เก็บข้อมูล %2 ซึ่งอุปกรณ์นี้ทราบว่ามีการเก็บรหัสผ่านอื่น และไม่ได้ถูกใช้งาน อาจมีการคัดลอกมายังที่นี้จากแหล่งเก็บข้อมูลนั้น หากแหล่งเก็บข้อมูลนั้นคือที่นี้ เปิดมันอีกครั้ง (เปลี่ยนโปรไฟล์ หรือรีสตาร์ท) แล้วตอบคำถามเกี่ยวกับเรื่องนี้</translation>
+        <translation type="unfinished">รายชื่อผู้รับที่ลงนามแล้ว %1 มี ID ที่เก็บ %2 ซึ่งอุปกรณ์นี้รู้จักว่าเป็นของที่เก็บรหัสผ่านอื่น จึงไม่ถูกนำมาใช้ รายชื่อนี้อาจถูกคัดลอกมาที่นี่จากที่เก็บนั้น หากที่เก็บนี้คือที่เก็บนั้นซึ่งถูกย้ายหรือคัดลอกมายังโฟลเดอร์นี้ โปรดเปิดอีกครั้ง (สลับโปรไฟล์หรือเริ่มใหม่) แล้วตอบคำถามเกี่ยวกับที่เก็บนี้</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2082,7 +2082,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
     <message>
         <location filename="../src/importkeydialog.cpp" line="92"/>
         <source>%1 is not laid out like an ASCII-armored key: it has a line of more than %2 characters or more than %3 lines.</source>
-        <translation type="unfinished">%1 ไม่มีรูปแบบเหมือนกุญแจแบบ ASCII: มีบรรทัดที่ยาวเกิน %2 อักขระ หรือมีมากกว่า %3 บรรทัด</translation>
+        <translation type="unfinished">%1 ไม่มีรูปแบบเหมือนกุญแจแบบ ASCII-armored: มีบรรทัดที่ยาวเกิน %2 อักขระ หรือมีมากกว่า %3 บรรทัด</translation>
     </message>
     <message>
         <location filename="../src/importkeydialog.cpp" line="353"/>
@@ -2796,16 +2796,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">รายการผู้รับที่ลงนามใน %1 จะมี ID ของร้านเก็บรหัสผ่านอีกแห่ง ซึ่งอุปกรณ์นี้ทราบ (%2)
+        <translation type="unfinished">รายชื่อผู้รับที่ลงนามแล้วของ %1 มี ID ที่เก็บของที่เก็บรหัสผ่านอื่นที่อุปกรณ์นี้รู้จัก (%2)
 
-นั่นคือเมื่อร้านเก็บข้อมูลนั้นถูกย้ายหรือคัดลอกมายังโฟลเดอร์นี้ และก็เป็นเช่นนั้นเมื่อใครบางคนคัดลอกรายการที่ลงนามของร้านเก็บข้อมูลนั้นเข้ามาในโฟลเดอร์นี้
+กรณีนี้เกิดขึ้นเมื่อที่นี่คือที่เก็บนั้นซึ่งถูกย้ายหรือคัดลอกมายังโฟลเดอร์นี้ และเกิดขึ้นได้เช่นกันเมื่อมีคนคัดลอกรายชื่อที่ลงนามแล้วของที่เก็บนั้นเข้ามาในที่เก็บนี้
 
-นี่ใช่ร้านเก็บข้อมูลเดียวกันหรือไม่? ถ้าไม่ใช่, รายการเหล่านั้นจะยังคงถูกปฏิเสธ จนกว่าผู้ถือกุญแจลงนามจะบันทึกรายการผู้รับใหม่จาก Users</translation>
+นี่คือที่เก็บเดียวกันที่คุณย้ายหรือคัดลอกมาเองใช่หรือไม่? หากเลือก &quot;ไม่&quot; (No) รายชื่อเหล่านั้นจะยังคงถูกปฏิเสธจนกว่าผู้ถือกุญแจลงนามจะบันทึกผู้รับอีกครั้งจากผู้ใช้</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">ใช้รหัสผ่านเดียวกันในที่เก็บข้อมูลเดียวกัน?</translation>
+        <translation type="unfinished">ที่เก็บรหัสผ่านเดียวกันหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3225,7 +3225,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">คีย์ผู้รับเป็นเพียงแค่คีย์ย่อย</translation>
+        <translation type="unfinished">กุญแจผู้รับเป็นเพียงกุญแจย่อย</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3240,7 +3240,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 ไม่ใช่คีย์หลัก แต่เป็นคีย์ย่อยของ %2</translation>
+        <translation type="unfinished">%1 ไม่ใช่กุญแจในพวงกุญแจ เป็นเพียงกุญแจย่อยของ %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3250,7 +3250,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">gpg จะเข้ารหัสให้กุญแจอีกดอกนั้น จึงไม่เข้ารหัสสิ่งใดให้รายชื่อนี้ หากกุญแจดอกนั้นไม่ใช่กุญแจที่บรรทัดนี้หมายถึง โปรดลบออกจากพวงกุญแจ แล้วนำเข้ากุญแจที่ถูกต้อง: การนำเข้าเพียงอย่างเดียวจะทำให้มีกุญแจสองดอกที่ตรงกับบรรทัดนี้ หากหมายถึงกุญแจย่อยนั้นเอง ให้ลงท้ายบรรทัดด้วย &quot;!&quot; หรือเขียนลายนิ้วมือของกุญแจที่มีกุญแจย่อยนั้น</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3594,9 +3594,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">โฟลเดอร์ของ %1 ดึงข้อมูลผู้รับจากโฟลเดอร์ที่อยู่เหนือ และเก็บข้อมูลที่ไม่ได้รับการบันทึกไว้จากอุปกรณ์นี้ การบันทึกจะเข้ารหัสข้อมูลใหม่ไปยัง: %2
+        <translation type="unfinished">โฟลเดอร์ของ %1 รับผู้รับมาจากโฟลเดอร์ที่อยู่เหนือขึ้นไป และมีรายการที่ไม่ได้บันทึกจากอุปกรณ์นี้ การบันทึกจะเข้ารหัสรายการใหม่ให้: %2
 
-หากคุณไม่ได้คาดหวังว่าจะมีโฟลเดอร์นี้ คุณอาจได้เปลี่ยนชื่อหรือย้ายตำแหน่งไป และรายชื่อผู้รับของโฟลเดอร์นั้นก็ถูกนำออกไป ควรบันทึกต่อไปหรือไม่?</translation>
+หากคุณไม่ได้คาดว่าจะมีโฟลเดอร์นี้ที่นี่ โฟลเดอร์นี้อาจถูกเปลี่ยนชื่อหรือย้าย และรายชื่อผู้รับของโฟลเดอร์เองถูกลบไป ต้องการบันทึกต่อไปหรือไม่?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4544,7 +4544,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">เป็นเพียงคีย์ย่อยของคีย์อื่น; เก็บรักษาตามที่เขียน</translation>
+        <translation type="unfinished">เป็นเพียงกุญแจย่อยของกุญแจอื่น คงไว้ตามที่เขียน</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

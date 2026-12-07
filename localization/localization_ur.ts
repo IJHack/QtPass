@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">تصدیق شدہ وصول کنندگان کی فہرست %1، اسٹور آئی ڈی %2 کو شامل کرتی ہے، جو اس ڈیوائس جانتی ہے کہ یہ پاس ورڈ اسٹور کا استعمال نہیں کیا جاتا۔ اسے یہاں سے نقل کیا گیا ہو سکتا ہے۔ اگر یہ اسٹور وہی ہے، تو اسے منتقل یا یہاں پر کپی کریں، پھر اسے دوبارہ کھولیں (پروفائل تبدیل کریں یا ری سٹارٹ کریں) اور اس کے بارے میں سوال کا جواب دیں۔</translation>
+        <translation type="unfinished">دستخط شدہ وصول کنندگان کی فہرست %1 میں اسٹور آئی ڈی %2 ہے، جس سے یہ آلہ کسی دوسرے پاس ورڈ اسٹور کو جانتا ہے، اور اسے استعمال نہیں کیا جاتا۔ ہو سکتا ہے اسے اس اسٹور سے یہاں کاپی کیا گیا ہو۔ اگر یہ اسٹور وہی اسٹور ہے، جو اس فولڈر میں منتقل یا کاپی کیا گیا ہے، تو اسے دوبارہ کھولیں (پروفائل بدلیں یا دوبارہ شروع کریں) اور اس کے بارے میں پوچھے گئے سوال کا جواب دیں۔</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2810,12 +2810,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 کی دستخط شدہ وصول کنندگان کی فہرستوں میں کسی دوسرے پاس ورڈ اسٹور کی اسٹور آئی ڈی ہے جسے یہ آلہ جانتا ہے (%2)۔
+
+ایسا تب ہوتا ہے جب یہ وہی اسٹور ہو، جو اس فولڈر میں منتقل یا کاپی کیا گیا ہے۔ ایسا تب بھی ہوتا ہے جب کسی نے اس اسٹور کی دستخط شدہ فہرستیں اس اسٹور میں کاپی کر دی ہوں۔
+
+کیا یہ وہی اسٹور ہے، جسے آپ نے منتقل یا کاپی کیا ہے؟ &quot;نہیں&quot; منتخب کرنے پر وہ فہرستیں اس وقت تک مسترد رہیں گی جب تک دستخطی کلید کا کوئی حامل &quot;صارفین&quot; سے وصول کنندگان کو دوبارہ محفوظ نہ کر دے۔</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">ایک ہی پاس ورڈ اسٹور؟</translation>
+        <translation type="unfinished">وہی پاس ورڈ اسٹور؟</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3229,7 +3233,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">ایک وصول کنندہ کلید ایک سے زیادہ کلیدوں سے ملتی ہے</translation>
+        <translation type="unfinished">ایک وصول کنندہ کلید دو بار موجود ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
@@ -3239,7 +3243,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">ایک وصول کرنے والا کل، صرف ایک معاون کل ہے۔</translation>
+        <translation type="unfinished">ایک وصول کنندہ کلید صرف ایک ذیلی کلید ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3254,7 +3258,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1، اصلی کل ہے نہیں، بلکہ %2 کا ایک فرع ہے۔</translation>
+        <translation type="unfinished">%1 کی رنگ میں کوئی کلید نہیں ہے، صرف %2 کی ایک ذیلی کلید ہے</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3264,7 +3268,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG اس دوسری کلید میں انکریپٹ کرے گا، اس لیے یہاں کچھ بھی انکریپٹ نہیں ہوا ہے۔ اگر یہ کلید وہی ہے جس کا مطلب ہے، تو اسے کیریج سے حذف کریں، پھر درست کلید درآمد کریں: صرف درآمد کرنا دو کلیدیوں کو برقرار رکھتا ہے۔ اگر وہ زیرکلید خود ہی مقصود ہے، تو لائن کو &quot;!&quot; سے ختم کریں، یا اس کلید کا اثر (fingerprint) لکھیں۔</translation>
+        <translation type="unfinished">gpg اس دوسری کلید کے لیے خفیہ کرے گا، اس لیے اس فہرست کے لیے کچھ خفیہ نہیں کیا جاتا۔ اگر وہ کلید وہ نہیں ہے جو اس سطر سے مراد ہے، تو اسے کی رنگ سے حذف کریں، پھر درست کلید درآمد کریں: صرف درآمد کرنے سے دو کلیدوں میں یہ سطر موجود رہتی ہے۔ اگر وہی ذیلی کلید مراد ہے، تو سطر کے آخر میں &quot;!&quot; لگائیں، یا اس کلید کا فنگر پرنٹ لکھیں جس میں یہ موجود ہے۔</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3426,7 +3430,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">اپ ڈیٹ نہیں کر سکتے</translation>
+        <translation type="unfinished">اپ ڈیٹ نہیں کیا جا سکتا</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
@@ -3609,9 +3613,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 کا فولڈر، اپنے اوپر والے فولڈر سے وصول کنندگان حاصل کرتا ہے، اور وہ درجاتی جنہیں اس ڈیوائس سے محفوظ نہیں کیا گیا تھا، کو رکھتا ہے۔ محفوظ کرنا نئے درج کو: %2 پر منتقل کرتا ہے۔
+        <translation type="unfinished">%1 کا فولڈر اپنے وصول کنندگان اپنے اوپر کے کسی فولڈر سے لیتا ہے، اور اس میں ایسے اندراجات ہیں جو اس آلے سے محفوظ نہیں کیے گئے تھے۔ محفوظ کرنا نئے اندراج کو ان کے لیے خفیہ کرتا ہے: %2۔
 
-اگر آپ نے یہاں یہ فولڈر متوقع نہیں تھا، تو اسے بدل دیا گیا ہو سکتا ہے یا منتقل کر دیا گیا ہو گا، اور اس کا اپنا وصول کنندگان کی فہرست بھی ہٹا دی گئی ہو۔ پھر بھی محفوظ کرنا چاہیں؟</translation>
+اگر آپ کو یہاں یہ فولڈر متوقع نہیں تھا تو ہو سکتا ہے اس کا نام بدلا گیا ہو یا اسے منتقل کیا گیا ہو، اور اس کی اپنی وصول کنندگان کی فہرست ہٹا دی گئی ہو۔ پھر بھی محفوظ کریں؟</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4567,7 +4571,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">یہ ایک کلیدی جز ہے، جو کسی اور کلیدی سے نکالا گیا ہے؛ اور اس طرح ہی رکھا گیا ہے۔</translation>
+        <translation type="unfinished">صرف کسی دوسری کلید کی ذیلی کلید؛ جیسا لکھا تھا ویسا رکھا گیا</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

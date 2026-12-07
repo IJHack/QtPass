@@ -1342,7 +1342,7 @@ e-mail</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">此簽署收件者清單 %1 包含儲存 ID %2，而這個設備知道另外一個儲存密碼的地方，並且沒有被使用。它可能從那個地方複製過來。如果這個儲存位置是那個位置，或是移動或複製到這個資料夾，請再次開啟 (切換設定檔或重新啟動)，並回答相關問題。</translation>
+        <translation type="unfinished">已簽名的接收者清單 %1 帶有密碼儲存庫 ID %2，而此裝置已將該 ID 認作另一個密碼儲存庫的 ID，因此未使用該清單。它可能是從那個密碼儲存庫複製到這裡的。如果此密碼儲存庫就是那個密碼儲存庫，只是被移動或複製到了此資料夾，請重新開啟它（切換設定檔或重新啟動），並回答與其相關的問題。</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2991,16 +2991,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 儲存的簽名接收者列表，包含了這個裝置所知的另一密碼儲存位置的 ID (%2)。
+        <translation type="unfinished">%1 的已簽名接收者清單帶有此裝置已知的另一個密碼儲存庫（%2）的密碼儲存庫 ID。
 
-當該儲存位置被移動或複製到此資料夾時，就會發生這種情況。 此外，如果有人將該儲存位置的簽名清單複製到這裡時，也會發生類似的情況。
+如果此密碼儲存庫就是那個密碼儲存庫，只是被移動或複製到了此資料夾，就會出現這種情況。如果有人把那個密碼儲存庫的已簽名清單複製到了此密碼儲存庫中，也會出現這種情況。
 
-是您移動或複製了這個相同的儲存位置嗎？ 如果答案是「否」，則這些清單將會被拒絕，直到持有簽名金鑰的使用者再次從使用者列表中保存接收者。</translation>
+這是由您移動或複製的同一個密碼儲存庫嗎？如果選擇「否」，這些清單將持續被拒絕，直到簽名金鑰的持有者在「使用者」中重新儲存接收者。</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">相同的密碼儲存位置？</translation>
+        <translation type="unfinished">同一個密碼儲存庫？</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3423,7 +3423,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">收件人密钥，僅是一個子鍵</translation>
+        <translation type="unfinished">某個接收者金鑰只是子金鑰</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3438,7 +3438,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 並不是一個儲存的密碼，僅是 %2 的一個子密碼</translation>
+        <translation type="unfinished">%1 不是金鑰圈中的金鑰，只是 %2 的子金鑰</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3448,7 +3448,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">雖然 GPG 會加密到另一個金鑰，因此這份清單不會被加密。如果這個金鑰不是該行所指的，請從「錢包」中刪除它，然後匯入正確的金鑰：僅匯入會讓兩個金鑰同時持有該行。如果這個子金鑰才是要使用的，請以 &quot;!&quot; 結尾該行，或者寫下持有該行的金鑰的指紋。</translation>
+        <translation type="unfinished">gpg 會加密給那另一把金鑰，因此不會對此清單加密任何內容。如果該金鑰不是這一行所指的金鑰，請將其從金鑰圈中刪除，然後匯入正確的金鑰：僅僅匯入會使兩把金鑰都對應這一行。如果指的就是該子金鑰本身，請在行尾加上「!」，或寫上持有該子金鑰的金鑰的指紋。</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3792,9 +3792,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 的資料夾，其收件者來自上一層的資料夾，並儲存了在此裝置上未保存的記錄。 儲存將新的記錄加密到： %2。
+        <translation type="unfinished">%1 所在的資料夾從上層資料夾取得接收者，而且其中有並非從此裝置儲存的項目。儲存會將新項目加密給：%2。
 
-如果您預期在這裡不會看到這個資料夾，可能是它已被重新命名或移動，並且其自己的收件者列表也被移除。 即使如此，還是要儲存？</translation>
+如果您沒預期這裡會有這個資料夾，它可能被重新命名或移動過，且其自己的接收者清單已被移除。仍要儲存嗎？</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4768,7 +4768,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">僅是一個主鍵的子鍵；保持原樣</translation>
+        <translation type="unfinished">只是另一把金鑰的子金鑰；依原樣保留</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

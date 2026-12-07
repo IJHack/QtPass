@@ -1302,7 +1302,7 @@ Bydd y gwerth yn dal i gael ei gadw fel y&apos;i nodwyd.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Mae rhestr cyfarwyddwyr wedi&apos;i ddynnu %1 yn cynnwys ID y storfa %2, sydd ei chaint y pechod, ond nid yw&apos;n bodoli. Dyma bod hi wedi&apos;i gael yn y safon, neu wedi&apos;i lleoli. Gallwch mynd i mewn ataf (gweld proffiliau neu ddechrau dawe) a ganfod yr eiriad sydd ei chaint.</translation>
+        <translation type="unfinished">Mae&apos;r rhestr derbynwyr wedi&apos;i llofnodi %1 yn cario ID storfa %2, y mae&apos;r ddyfais hon yn adnabod storfa gyfrineiriau arall wrtho, ac nid yw&apos;n cael ei defnyddio. Efallai iddi gael ei chopïo yma o&apos;r storfa honno. Os y storfa honno yw&apos;r storfa hon, wedi&apos;i symud neu ei chopïo i&apos;r blygell hon, agorwch hi eto (newidiwch broffil neu ailgychwynnwch) ac atebwch y cwestiwn amdani.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2902,16 +2902,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Mae&apos;r rheini sydd wedi cyfrifo yn y %1 yn cynnwys ID o storfa gyfrineiriau arall, sydd y cyfryw yn ei bod (%2).
+        <translation type="unfinished">Mae rhestrau derbynwyr wedi&apos;u llofnodi %1 yn cario ID storfa storfa gyfrineiriau arall y mae&apos;r ddyfais hon yn ei hadnabod (%2).
 
-Yn ddiwedd, os yw&apos;r store hon, neu&apos;n cael ei phosio neu gopio i&apos;r plygell hwn. Mae hynny hefyd os y gall rhyw amau gopio&apos;r rheini sydd wedi cyfrifo o y storfa hon at y hen.
+Mae hynny&apos;n wir pan mai&apos;r storfa honno yw hon, wedi&apos;i symud neu ei chopïo i&apos;r blygell hon. Mae hefyd yn wir pan fo rhywun wedi copïo rhestrau wedi&apos;u llofnodi&apos;r storfa honno i mewn i&apos;r un hon.
 
-Ydych chi&apos;n daro store hon, neu&apos;n gopol? Os yw &quot;Nawr&quot;, mae&apos;r rheini sydd yn cynnwys yn dal wedi bod arall hyd nes bod un person gyda llywodraeth anghyniadau yn cadarnhau&apos;r rheini sydd wedi cyfrifo o weinyddwyr.</translation>
+Ai&apos;r un storfa yw hon, wedi&apos;i symud neu ei chopïo gennych chi? Gyda Na (No), mae&apos;r rhestrau hynny&apos;n parhau i gael eu gwrthod nes bod deiliad yr allwedd lofnodi&apos;n cadw&apos;r derbynwyr eto o Defnyddwyr.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Lo, ein fam?</translation>
+        <translation type="unfinished">Yr un storfa gyfrineiriau?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3341,7 +3341,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">Mae allwedd derbynnydd yn cyfateb i fwy nag un allwedd</translation>
+        <translation type="unfinished">Mae allwedd derbynnydd yn perthyn i ddwy allwedd</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
@@ -3351,7 +3351,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Ischyf kyf, dim ond un cyf</translation>
+        <translation type="unfinished">Dim ond is-allwedd yw allwedd derbynnydd</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3366,7 +3366,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 fyddai ddienydd, ond dim dionwydiad yn y dyennydd; mae&apos;n dim ond dionwydiad o %2</translation>
+        <translation type="unfinished">Nid yw %1 yn allwedd yn y cylch allweddi, dim ond yn is-allwedd i %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3376,7 +3376,7 @@ Parhau?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">Gyda GPG, bydd y data yn cael ei ddifronio i&apos;r allwedd eraill, felly nid unrhyw un sy’n cael ei ddifronio i’r rhestr hon. Os yw&apos;r allwedd hon dim ond yr allwedd sy’n golygu, dileu hyd ar y rhestr, a Mewnforio’r allwedd cywrth: Mewnforio dim ond bydd dau allwedd yn mynd i’r rhestr. Os yw&apos;r sub-allwedd hon dim ond yr allwedd sy’n golygu, gorchuddio&apos;r rhestr gyda &quot;!&quot;, neu ysgrifnu&apos;r fingerprint o&apos;r allwedd sy’n mynd i’w chwalu.</translation>
+        <translation type="unfinished">Byddai gpg yn amgryptio i&apos;r allwedd arall honno, felly nid amgryptir dim i&apos;r rhestr hon. Os nad yr allwedd honno yw&apos;r un y mae&apos;r llinell yn ei golygu, dilëwch hi o&apos;r cylch allweddi, yna mewnforiwch yr allwedd gywir: mae mewnforio yn unig yn gadael dwy allwedd sy&apos;n dal y llinell. Os yr is-allwedd honno ei hun a olygir, gorffennwch y llinell â &quot;!&quot;, neu ysgrifennwch olion bysedd yr allwedd sy&apos;n ei dal.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3724,9 +3724,9 @@ Os na wnaethoch newid pwy all ddarllen y blygell hon, efallai fod ei rhestr derb
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Plygell sy&apos;n gynnwys %1, mae ei ddarllenwyr yn dechreuo o un ar amser, ac mae&apos;n tarianio anwlau sydd heb bod wedi bod cadwlwyd ar y disgyfel. Wrthi&apos;n cadw yn codio&apos;r newyddan i: %2.
+        <translation type="unfinished">Mae plygell %1 yn cymryd ei derbynwyr o blygell uwch ei phen, ac mae&apos;n cynnwys cofnodion na chafodd eu cadw o&apos;r ddyfais hon. Mae cadw yn amgryptio&apos;r cofnod newydd i: %2.
 
-Os nad oeddwnoch chi eisiau y plygell hon, efallai y daeth ei enw atal neu mae&apos;n wedi bod wedi cael lleol, ac mae ei ddarllenwyr wedi bod wedi cael eu dilefennu. Wrthi&apos;n cadw ond?</translation>
+Os nad oeddech yn disgwyl y blygell hon yma, efallai ei bod wedi&apos;i hailenwi neu ei symud, a&apos;i rhestr derbynwyr ei hun wedi&apos;i thynnu. Cadw beth bynnag?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4716,7 +4716,7 @@ Ni ellir amgryptio i gofnodion [ANNILYS] a [WEDI DOD I BEN]; mae gan gofnodion [
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Mor yn un sub-chwi, sy&apos;n rhan o chwi arall; ganwyd fel y mae</translation>
+        <translation type="unfinished">Dim ond is-allwedd i allwedd arall; cadwyd fel y&apos;i hysgrifennwyd</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

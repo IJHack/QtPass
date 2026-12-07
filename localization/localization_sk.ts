@@ -1344,7 +1344,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Zoznam overených odosielateľov %1 obsahuje ID úloby %2, ktoré toto zariadenie pozná a je pre neho známe. Tento zoznam nie je použitý. Môže byť tu skopovaný z iného miesta. Ak je tento miesto to isté, presunuté alebo skopované do tejto priečinky, otvorte ho znovu (prepnite profily alebo reštartujte) a odpovedajte na otázku týkajúcu sa neho.</translation>
+        <translation type="unfinished">Podpísaný zoznam príjemcov %1 nesie ID úložiska %2, pod ktorým toto zariadenie pozná iné úložisko hesiel, a nepoužije sa. Mohol sem byť skopírovaný z toho úložiska. Ak je toto úložisko tým úložiskom, presunutým alebo skopírovaným do tohto priečinka, otvorte ho znova (prepnite profil alebo reštartujte) a odpovedzte na otázku, ktorá sa ho týka.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3075,16 +3075,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Zoznamy s potvrdenými používateľmi v %1 obsahujú ID iného úložišť hesiel, ktoré toto zariadenie pozná (%2).
+        <translation type="unfinished">Podpísané zoznamy príjemcov v %1 nesú ID iného úložiska hesiel, ktoré toto zariadenie pozná (%2).
 
-To je tak, keď toto úložište je presunuté alebo skopírované do tohto priečinka. Je to tiež tak, keď niekto skopíroval zoznamy s potvrdenými používateľmi z tohto úložišť do tohoto.
+Je to tak, keď ide o to úložisko, presunuté alebo skopírované do tohto priečinka. Je to tak aj vtedy, keď niekto skopíroval podpísané zoznamy toho úložiska do tohto.
 
-Je to rovné úložišt? Bol ho prenášaný alebo skopírovaný? Ak NIE, tieto zoznamy zostávajú zamietnuté, kým osoba so správnym podpísaným kľúčom nezachráni používateľov opäť v sekcii Používatelia.</translation>
+Je to to isté úložisko, ktoré ste presunuli alebo skopírovali vy? Pri odpovedi Nie zostanú tieto zoznamy odmietnuté, kým držiteľ podpisového kľúča znova neuloží príjemcov v dialógu Používatelia.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Ste si istý, že chcete použiť rovnaké úložištie hesiel?</translation>
+        <translation type="unfinished">To isté úložisko hesiel?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3106,9 +3106,9 @@ Je to rovné úložišt? Bol ho prenášaný alebo skopírovaný? Ak NIE, tieto 
         <source>%1 has not finished. Stopping it can leave its change half done: some entries re-encrypted and others not, or a Git step cut off, after which Git may refuse to run until .git/index.lock is removed.
 
 Stop it anyway?</source>
-        <translation type="unfinished">Ešte neskončilo %1. Zastavenie môže nechať zmenu napoly hotovú: niektoré záznamy rešifrované a iné nie, alebo prerušený krok Gitu, po ktorom Git môže odmietať bežať, kým sa neodstráni .git/index.lock.
+        <translation type="unfinished">Ešte neskončilo %1. Zastavenie môže nechať zmenu napoly hotovú: niektoré záznamy prešifrované a iné nie, alebo prerušený krok Gitu, po ktorom Git môže odmietať bežať, kým sa neodstráni .git/index.lock.
 
-Predsa zastaviť?</translation>
+Napriek tomu zastaviť?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="606"/>
@@ -3515,7 +3515,7 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Kľúč prijímateľa je len podkľúč</translation>
+        <translation type="unfinished">Kľúč príjemcu je iba podkľúč</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3530,7 +3530,7 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 nie je kľúč v správcovateľskej klávesnici, ale iba podkľúč %2</translation>
+        <translation type="unfinished">%1 nie je kľúč vo zväzku kľúčov, iba podkľúč kľúča %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3540,7 +3540,7 @@ Pokračovať?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG by zašifroval pomocou iného kľúča, takže nič nie je zašifrované v tomto zozname. Ak tento kľúč nie je ten, ktorý má byť použitý, tak ho vymažte z správcovania hesly a potom importujte správny kľúč: import len by ponechal dva kľúče s týmto údajom. Ak je to daný subkľúč, tak ukončite riadok s &quot;!&quot;, alebo napíšte otisk (fingerprint) klúča, ktorý ho drží.</translation>
+        <translation type="unfinished">gpg by šifroval pre ten iný kľúč, preto sa pre tento zoznam nič nešifruje. Ak ten kľúč nie je ten, ktorý riadok označuje, zmažte ho zo zväzku kľúčov a potom importujte správny kľúč: samotný import ponechá dva kľúče, ktoré riadku zodpovedajú. Ak je myslený práve tento podkľúč, ukončite riadok znakom &quot;!&quot; alebo zapíšte odtlačok kľúča, ktorý ho obsahuje.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3886,9 +3886,9 @@ Ak ste nemenili, kto smie tento priečinok čítať, mohol byť zmenený jeho zo
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Zložka pre %1 čerpá svojich používateľov z priečkova vyššie, a obsahuje záznamy, ktoré neboli uložené z tohto zariadenia. Uložením sa nový záznam zašifruje na: %2.
+        <translation type="unfinished">Priečinok záznamu %1 preberá príjemcov z priečinka nad ním a obsahuje záznamy, ktoré neboli uložené z tohto zariadenia. Uloženie zašifruje nový záznam pre: %2.
 
-Ak ste neočakávali túto zložku tu, mohla byť premenovaná alebo presunutá a jej vlastní zoznam používateľov odstránený. Uložiť aj tak?</translation>
+Ak ste tento priečinok tu nečakali, mohol byť premenovaný alebo presunutý a jeho vlastný zoznam príjemcov odstránený. Napriek tomu uložiť?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3950,7 +3950,7 @@ Ak ste neočakávali túto zložku tu, mohla byť premenovaná alebo presunutá 
     <message>
         <location filename="../src/passworddialog.cpp" line="500"/>
         <source>The folder&apos;s path is shortened above; hold the pointer over it to read it whole before you save.</source>
-        <translation type="unfinished">Cesta k priečinku je vyššie skrátená; pred uložením na ňu nabehnite ukazovateľom a prečítajte si ju celú.</translation>
+        <translation type="unfinished">Cesta k priečinku je vyššie skrátená; pred uložením na ňu prejdite ukazovateľom a prečítajte si ju celú.</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="522"/>
@@ -4024,11 +4024,11 @@ Ak ste neočakávali túto zložku tu, mohla byť premenovaná alebo presunutá 
 %1
 
 An entry copied in from another folder can end up here this way. Go on anyway?</source>
-        <translation type="unfinished">pass rešifruje každý záznam tu a tieto by sa stali čitateľnými pre niekoho z ich zoznamu príjemcov, kto ich teraz čítať nemôže:
+        <translation type="unfinished">pass prešifruje každý záznam tu a tieto by sa stali čitateľnými pre niekoho z ich zoznamu príjemcov, kto ich teraz čítať nemôže:
 
 %1
 
-Takto sa sem môže dostať záznam skopírovaný z iného priečinka. Predsa pokračovať?</translation>
+Takto sa sem môže dostať záznam skopírovaný z iného priečinka. Napriek tomu pokračovať?</translation>
     </message>
 </context>
 <context>
@@ -4888,7 +4888,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Používa iba podkľúč, ktorý je súčasťou inej kľúča; uchovávam v pôvodnej forme</translation>
+        <translation type="unfinished">Iba podkľúč iného kľúča; ponechané tak, ako je zapísané</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

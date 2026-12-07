@@ -1344,7 +1344,7 @@ URL
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Список підписаних отримувачів %1 містить ID сховища %2, яке відоме цьому пристрою як інше сховище паролів, і не використовується. Його могли скопіювати сюди з того сховища. Якщо це саме те сховище, переміщене або скопійоване в цю папку, відкрийте його ще раз (перемикайте профілі або перезавантажуйте) і дайте відповідь на питання щодо нього.</translation>
+        <translation type="unfinished">Підписаний список одержувачів %1 містить ідентифікатор сховища %2, під яким цей пристрій знає інше сховище паролів, і не використовується. Можливо, його скопійовано сюди з того сховища. Якщо це сховище і є тим сховищем, переміщеним або скопійованим до цієї папки, відкрийте його знову (перемкніть профіль або перезапустіть програму) і дайте відповідь на запитання про нього.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3035,11 +3035,11 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Список підписаних отримувачів у %1 містить ID сховища, яке відомо цьому пристрою (%2).
+        <translation type="unfinished">Підписані списки одержувачів у %1 містять ідентифікатор іншого сховища паролів, яке цей пристрій знає (%2).
 
-Це так, коли це сховище було переміщено або скопійовано в цю папку. Це також так, коли хтось скопіював список отримавців з цього сховища в це.
+Так буває, коли це і є те сховище, переміщене або скопійоване до цієї папки. Так буває також, коли хтось скопіював підписані списки того сховища до цього.
 
-Чи це те саме сховище, яке ви перемістили або скопіювали? Якщо ні, ці списки залишаються відхиленими до тих пір, поки користувач із ключем підписання не збереже отримувачів знову у розділ &quot;Користувачі&quot;.</translation>
+Це те саме сховище, переміщене або скопійоване вами? Якщо відповісти «Ні», ці списки залишатимуться відхиленими, доки власник ключа підписання знову не збереже одержувачів у вікні «Користувачі».</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3499,7 +3499,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Ключ отримувача – це лише підключ</translation>
+        <translation type="unfinished">Ключ одержувача — лише підключ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3514,7 +3514,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 не є ключем у менеджері ключів, а лише підключем %2</translation>
+        <translation type="unfinished">%1 не є ключем у брелоку, а лише підключем ключа %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3524,7 +3524,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG зашифрує до іншого ключа, тому нічого не буде зашифровано в цьому списку. Якщо цей ключ не той, який має бути, видаліть його з менеджера паролів і імпортуйте правильний: імпорт лише залишить два ключі, що зберігають дані. Якщо цей підключ призначений для цього, завершіть рядок символом &quot;!&quot;, або напишіть відбиток пальця ключа, який ним володіє.</translation>
+        <translation type="unfinished">gpg шифрував би для того іншого ключа, тому для цього списку нічого не шифрується. Якщо той ключ не той, який мається на увазі в рядку, видаліть його з брелока, а потім імпортуйте правильний ключ: сам лише імпорт залишає два ключі, що відповідають рядку. Якщо мається на увазі саме цей підключ, завершіть рядок символом «!» або запишіть відбиток ключа, який його містить.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3870,9 +3870,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Папка %1 отримує дані з папки, що знаходиться вище неї, і містить записи, які не були збережені з цього пристрою. Збереження шифрує нове запис: %2.
+        <translation type="unfinished">Папка запису %1 бере одержувачів із папки вище і містить записи, які не були збережені з цього пристрою. Збереження зашифрує новий запис для: %2.
 
-Якщо ви очікували знайти цю папку тут, можливо, її було перейменовано або переміщено, і список отримувачів було видалено. Зберігати все одно?</translation>
+Якщо ви не очікували побачити цю папку тут, можливо, її було перейменовано або переміщено, а її власний список одержувачів видалено. Усе одно зберегти?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4872,7 +4872,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Лише підключ, що є частиною іншого ключа; збережено в початковому вигляді</translation>
+        <translation type="unfinished">Лише підключ іншого ключа; збережено як написано</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

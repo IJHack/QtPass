@@ -1344,7 +1344,7 @@ e-pošta</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Lista potpisana primaoca %1 sadrži ID skladišta %2, koje ovo uređaje poznaje kao drugo skladište lozinki, i nije korišćeno. Možda je kopirano ovde iz tog skladišta. Ako to skladište jeste ono, premestite ga ili kopirajte u ovu fasciklu, otvorite ga ponovo (promenite profile ili restartujte) i odgovorite na pitanje o njemu.</translation>
+        <translation type="unfinished">Potpisani spisak primalaca %1 nosi ID skladišta %2, po kojem ovaj uređaj poznaje drugo skladište lozinki, i ne koristi se. Možda je kopiran ovde iz tog skladišta. Ako je ovo skladište to skladište, premešteno ili kopirano u ovu fasciklu, otvorite ga ponovo (promenite profil ili ponovo pokrenite program) i odgovorite na pitanje o njemu.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3043,11 +3043,11 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Liste primatelja sa potpisom u %1 sadrže ID skladišta lozinki koje ovo uređaje poznaje (%2).
+        <translation type="unfinished">Potpisani spiskovi primalaca u %1 nose ID drugog skladišta lozinki koje ovaj uređaj poznaje (%2).
 
-To je tako kada ovo skladište bude premešteno ili kopirano u ovu fasciklu. Takođe, to je tako kada neko kopira liste sa potpisom iz tog skladišta u ovo.
+Tako je kada je ovo to skladište, premešteno ili kopirano u ovu fasciklu. Tako je i kada je neko kopirao potpisane spiskove tog skladišta u ovo.
 
-Da li je ovo isto skladište, koje ste premeštili ili kopirali? Ako odgovor nije &quot;Da&quot;, te liste ostaju odbijene dok korisnik koji poseduje ključ za potpisivanje ne spremi ponovo primatelje iz korisnika.</translation>
+Da li je ovo isto skladište, koje ste vi premestili ili kopirali? Uz „Ne“, ti spiskovi ostaju odbijeni dok neko ko ima ključ za potpisivanje ponovo ne sačuva primaoce iz prozora Korisnici.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -3447,7 +3447,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Proverite program pwgen u podešavanjima ili isključite &quot;Koristi pwgen&quot;.</translation>
+        <translation type="unfinished">pwgen (&quot;%1&quot;) nije dao lozinku. Proverite program pwgen u postavkama ili isključite &quot;Koristi pwgen&quot;.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -3483,7 +3483,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ključ primaoca je samo potključ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3498,7 +3498,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 nije ključ u menadžeru, već samo pod-ključ od %2</translation>
+        <translation type="unfinished">%1 nije ključ u privesku ključeva, već samo potključ ključa %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3508,7 +3508,7 @@ Nastaviti?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG bi enkriptovao sa tom drugom ključem, tako da ništa nije enkriptovano sa ovom listom. Ako taj ključ nije onaj koji je ovde naveden, obrišite ga iz mena za čuvanje, a zatim uvezite pravi ključ: samo uvoz ne ostavlja dva ključa koji drže liniju. Ako je taj subključ namenski, završite liniju sa &quot;!&quot;, ili upišite otisak prsta ključa koji ga drži.</translation>
+        <translation type="unfinished">gpg bi šifrovao za taj drugi ključ, pa se za ovaj spisak ništa ne šifruje. Ako taj ključ nije onaj na koji red misli, obrišite ga iz priveska ključeva, a zatim uvezite pravi ključ: sam uvoz ostavlja dva ključa koji odgovaraju redu. Ako se misli baš na taj potključ, završite red znakom &quot;!&quot; ili upišite otisak ključa koji ga sadrži.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3854,9 +3854,9 @@ Ako niste menjali ko sme da čita ovu fasciklu, možda je promenjen njen spisak 
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Fascikla sa %1 uzima svoje primatelje iz fascikle iznad nje, i sadrži unos koji nije čuvan sa ovog uređaja. Čuvanje enkriptuje novi unos u: %2.
+        <translation type="unfinished">Fascikla u kojoj je %1 preuzima primaoce iz fascikle iznad nje i sadrži unose koji nisu sačuvani sa ovog uređaja. Čuvanjem se novi unos šifruje za: %2.
 
-Ako ste očekivali da ovde postoji ova fascikla, možda je preimenovana ili premestena, a njena lista primatelja uklonjena. Da li želite i dalje da čuvate?</translation>
+Ako niste očekivali ovu fasciklu ovde, možda je preimenovana ili premeštena, a njen sopstveni spisak primalaca uklonjen. Ipak sačuvati?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3996,7 +3996,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
 
 %1
 
-Unos kopiran iz druge mape može ovako da završi ovde. Ipak nastaviti?</translation>
+Unos kopiran iz druge fascikle može ovako da završi ovde. Ipak nastaviti?</translation>
     </message>
 </context>
 <context>
@@ -4846,7 +4846,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Samo potključ drugog ključa; zadržano kako je napisano</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1300,7 +1300,7 @@ Vērtība joprojām tiks saglabāta tā, kā tika ievadīta.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Parakstētā saņēmēju saraksts %1 satur veikala ID %2, ko šī ierīce zina par citu parolei, un to nav izmantots. Tas varētu būt kopēts šeit no tur. Ja šis veikals ir tas vekls, vai tāds ir pārvietots vai kopēts šeit, atveriet to atkal (mainiet profili vai restartējiet) un atbildiet uz jautājumu par to.</translation>
+        <translation type="unfinished">Parakstītajā saņēmēju sarakstā %1 ir glabātuves ID %2, pēc kura šī ierīce pazīst citu paroļu glabātuvi, tāpēc saraksts netiek izmantots. Tas var būt šeit iekopēts no tās glabātuves. Ja šī glabātuve ir tā pati glabātuve, pārvietota vai nokopēta uz šo mapi, atveriet to vēlreiz (pārslēdziet profilu vai restartējiet programmu) un atbildiet uz jautājumu par to.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2808,16 +2808,16 @@ Pāršifrēšana netika pabeigta, tāpēc daži vai visi ieraksti joprojām ir �
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Parakstīto saņēmēju saraksti, kas atrodas %1 vietā, satur citu paroles glabātāja ID, ko šis ierīces zina (%2).
+        <translation type="unfinished">%1 parakstītajos saņēmēju sarakstos ir citas šai ierīcei zināmas paroļu glabātuves ID (%2).
 
-Tas ir tā, ja šis ir glabātājs un tas tiek pārvietots vai kopēts šeit. Tas ir arī tā, ja kāds kopēja to glabātāja parakstītos sarakstus šeit.
+Tā ir, ja šī ir tā pati glabātuve, pārvietota vai nokopēta uz šo mapi. Tā ir arī tad, ja kāds tās glabātuves parakstītos sarakstus ir iekopējis šajā.
 
-Vai tieši šis ir tais pats glabātājs, ko jūs esat pārvietojuši vai kopējusi? Ja nē, tad tie saraksti paliks atturnedoti, līdz saņēmēja īpašnieks no Lietotāji atkal ievada tos.</translation>
+Vai šī ir tā pati glabātuve, kuru jūs pārvietojāt vai nokopējāt? Atbildot “Nē”, šie saraksti paliek noraidīti, līdz parakstīšanas atslēgas turētājs logā “Lietotāji” vēlreiz saglabā saņēmējus.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Vienā vietā, vai arī paroles?</translation>
+        <translation type="unfinished">Tā pati paroļu glabātuve?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -2981,9 +2981,9 @@ Tomēr apturēt?</translation>
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... un vēl %n fails</numerusform>
-            <numerusform>... un vēl %n faili</numerusform>
-            <numerusform>... un vēl %n failu</numerusform>
+            <numerusform>... un vēl %n</numerusform>
+            <numerusform>... un vēl %n</numerusform>
+            <numerusform>... un vēl %n</numerusform>
         </translation>
     </message>
     <message>
@@ -3245,7 +3245,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Mērķa atslēga ir tikai ģenētiskā atslēga</translation>
+        <translation type="unfinished">Saņēmēja atslēga ir tikai apakšatslēga</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3260,7 +3260,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 nav atslēga, bet gan tikai %2 atslēgas ģimene</translation>
+        <translation type="unfinished">%1 nav atslēga atslēgu saišķī, bet tikai %2 apakšatslēga</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3270,7 +3270,7 @@ Turpināt?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG noslēgtu ar to citu atslēgu, tāpēc nevākas noslēgts uz šo sarakstu. Ja šī atslēga nav tā, kādu paredzēt, dzēsiet to no atslēgu glabātnes, un tad importējiet pareizo atslēgu: importēt vienu atslēgu palielina abu. Ja šī ģimenes atslēga ir paredzētā, beigt līniju ar &quot;!&quot;, vai rakstīt atslēgas otas, kas to glabā, otas.</translation>
+        <translation type="unfinished">gpg šifrētu šai citai atslēgai, tāpēc šim sarakstam nekas netiek šifrēts. Ja šī atslēga nav tā, kas rindā domāta, izdzēsiet to no atslēgu saišķa un pēc tam importējiet pareizo atslēgu: ja tikai importēsiet, rindai atbildīs divas atslēgas. Ja ir domāta pati apakšatslēga, beidziet rindu ar &quot;!&quot; vai ierakstiet tās atslēgas pirkstu nospiedumu, kurā tā ietilpst.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3616,9 +3616,9 @@ Ja nemainījāt, kas drīkst lasīt šo mapi, tās saņēmēju saraksts var būt
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Pasta direktoris, kas atrodas vietā %1, iekļauj ierakstus no augstākajā direktorī, un satur ierakstus, kas netika saglabāti no šīs ierīces. Saglabošana noslēdz jaunās ierakstus vietā: %2.
+        <translation type="unfinished">%1 mape saņēmējus pārņem no augstākas mapes, un tajā ir ieraksti, kas nav saglabāti no šīs ierīces. Saglabājot jaunais ieraksts tiks šifrēts šiem saņēmējiem: %2.
 
-Ja jūs negaidījāt, ka šeit atradīsiet šo direktoru, iespējams, tas ir mainīts nosaukums vai pārcelts uz citu vietu, un tā recipientu saraksts ir dzēsts. Tomēr saglabot?</translation>
+Ja negaidījāt šeit šo mapi, tā var būt pārdēvēta vai pārvietota un tās pašas saņēmēju saraksts noņemts. Tomēr saglabāt?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3737,9 +3737,9 @@ Ja jūs negaidījāt, ka šeit atradīsiet šo direktoru, iespējams, tas ir mai
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... un vēl %n fails</numerusform>
-            <numerusform>... un vēl %n faili</numerusform>
-            <numerusform>... un vēl %n failu</numerusform>
+            <numerusform>... un vēl %n</numerusform>
+            <numerusform>... un vēl %n</numerusform>
+            <numerusform>... un vēl %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4208,7 +4208,7 @@ Vispirms ar Git tās iekomitējiet, noņemiet vai ignorējiet un pēc tam mēģi
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">Saglabāts, bet nav iesūtīts</translation>
+        <translation type="unfinished">Saglabāts, bet nav iekomitēts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
@@ -4222,7 +4222,7 @@ Vispirms ar Git tās iekomitējiet, noņemiet vai ignorējiet un pēc tam mēģi
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Izdzēsts, bet nav iesūtīts</translation>
+        <translation type="unfinished">Izdzēsts, bet nav iekomitēts</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
@@ -4292,7 +4292,7 @@ Pārvietojiet tos ārā no mapes vai lieciet Git tos ignorēt arī tur un pēc t
     <message>
         <location filename="../src/realpass.cpp" line="1577"/>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and not pushed: QtPass does not push this store automatically until a re-encryption succeeds, and a push by hand sends it.</source>
-        <translation type="unfinished">Saņēmēji tika mainīti, bet dažus ierakstus nevarēja pāršifrēt jaunajiem saņēmējiem: tie joprojām ir šifrēti iepriekšējiem saņēmējiem, kuri tos joprojām var lasīt. Ar Git izmaiņas ir iesūtītas lokāli un nav nosūtītas: QtPass automātiski nenosūta šo glabātuvi, kamēr pāršifrēšana nav izdevusies, un manuāla nosūtīšana tās nosūtīs.</translation>
+        <translation type="unfinished">Saņēmēji tika mainīti, bet dažus ierakstus nevarēja pāršifrēt jaunajiem saņēmējiem: tie joprojām ir šifrēti iepriekšējiem saņēmējiem, kuri tos joprojām var lasīt. Ar Git izmaiņas ir iekomitētas lokāli un nav nosūtītas: QtPass automātiski nenosūta šo glabātuvi, kamēr pāršifrēšana nav izdevusies, un manuāla nosūtīšana tās nosūtīs.</translation>
     </message>
     <message>
         <source>The recipients were changed, but some entries could not be re-encrypted for them: those are still encrypted to the previous recipients, who can still read them. With Git the change is committed locally and was not pushed now; the next push sends it.</source>
@@ -4582,7 +4582,7 @@ Parastajiem ierakstiem ir uzticama šifrēšanas atslēga; atlasiet tos, lai ļa
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Tikai viena ievades atslēga, kas ir iekļauta citā atslēgā; glabāta tādu, kāds ir</translation>
+        <translation type="unfinished">Tikai citas atslēgas apakšatslēga; saglabāts, kā rakstīts</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

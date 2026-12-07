@@ -1298,7 +1298,7 @@ Giá trị vẫn sẽ được lưu như đã nhập.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Danh sách người nhận đã ký %1 chứa ID cửa hàng %2, mà thiết bị này biết đến một nơi lưu trữ mật khẩu khác, và không được sử dụng. Danh sách này có thể đã được sao chép từ đó. Nếu danh sách này là danh sách gốc, hãy di chuyển hoặc sao chép nó vào thư mục này, sau đó mở lại (chuyển profile hoặc khởi động lại) và trả lời câu hỏi liên quan đến nó.</translation>
+        <translation type="unfinished">Danh sách người nhận đã ký %1 mang ID kho %2, mà thiết bị này biết là ID của một kho mật khẩu khác, nên không được sử dụng. Có thể nó đã được sao chép về đây từ kho đó. Nếu kho này chính là kho đó, đã được di chuyển hoặc sao chép vào thư mục này, hãy mở lại nó (chuyển hồ sơ hoặc khởi động lại) và trả lời câu hỏi về nó.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2800,11 +2800,11 @@ Việc mã hóa lại chưa hoàn tất, nên một số hoặc tất cả các 
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Danh sách người nhận đã ký trong %1 chứa ID của một kho mật khẩu mà thiết bị này biết (%2).
+        <translation type="unfinished">Các danh sách người nhận đã ký của %1 mang ID kho của một kho mật khẩu khác mà thiết bị này biết (%2).
 
-Điều này đúng khi kho mật khẩu đó được di chuyển hoặc sao chép vào thư mục này. Điều này cũng đúng khi ai đó sao chép danh sách đã ký từ kho mật khẩu đó vào đây.
+Điều đó xảy ra khi đây chính là kho đó, đã được di chuyển hoặc sao chép vào thư mục này. Điều đó cũng xảy ra khi ai đó sao chép các danh sách đã ký của kho đó vào kho này.
 
-Đây có phải là cùng một kho, được di chuyển hoặc sao chép bởi bạn không? Nếu không, các danh sách sẽ bị từ chối cho đến khi người nắm giữ khóa ký lại lưu danh sách người nhận từ phần &quot;Người dùng&quot;.</translation>
+Đây có phải là cùng một kho, do chính bạn di chuyển hoặc sao chép không? Nếu chọn Không (No), các danh sách đó vẫn bị từ chối cho đến khi một người giữ khóa ký lưu lại người nhận từ Người dùng.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
@@ -2969,7 +2969,7 @@ Vẫn dừng?</translation>
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... và %n tệp khác</numerusform>
+            <numerusform>... và %n mục khác</numerusform>
         </translation>
     </message>
     <message>
@@ -3229,7 +3229,7 @@ Tiếp tục?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Một khóa nhận là chỉ một khóa con</translation>
+        <translation type="unfinished">Một khóa người nhận chỉ là khóa con</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3244,7 +3244,7 @@ Tiếp tục?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 không phải là khóa chính, mà chỉ là một khóa con của %2</translation>
+        <translation type="unfinished">%1 không phải là một khóa trong kho khóa, mà chỉ là khóa con của %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3254,7 +3254,7 @@ Tiếp tục?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG sẽ mã hóa bằng khóa khác, nên không có gì được mã hóa vào danh sách này. Nếu khóa đó không phải là khóa mà dòng ý chỉ, hãy xóa nó khỏi keyring, sau đó nhập đúng khóa: chỉ nhập một mình sẽ giữ lại hai khóa liên quan đến dòng. Nếu khóa con đó là mục đích, hãy kết thúc dòng bằng dấu &quot;!&quot;, hoặc viết dấu vân tay của khóa chứa nó.</translation>
+        <translation type="unfinished">gpg sẽ mã hóa cho khóa khác đó, nên không có gì được mã hóa cho danh sách này. Nếu khóa đó không phải là khóa mà dòng này muốn chỉ, hãy xóa nó khỏi kho khóa, rồi nhập đúng khóa: chỉ nhập thôi sẽ để lại hai khóa cùng khớp với dòng này. Nếu muốn chỉ chính khóa con đó, hãy kết thúc dòng bằng &quot;!&quot;, hoặc ghi dấu vân tay của khóa chứa nó.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3598,9 +3598,9 @@ Nếu bạn không thay đổi ai được đọc thư mục này, có thể dan
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Thư mục của %1 lấy danh sách người nhận từ một thư mục ở trên, và lưu trữ các thông tin chưa được lưu từ thiết bị này. Lưu sẽ mã hóa thông tin mới vào: %2.
+        <translation type="unfinished">Thư mục của %1 lấy người nhận từ một thư mục cấp trên, và chứa các mục chưa được lưu từ thiết bị này. Khi lưu, mục mới sẽ được mã hóa cho: %2.
 
-Nếu bạn không mong đợi thư mục này ở đây, có thể nó đã được đổi tên hoặc di chuyển, và danh sách người nhận của nó cũng đã bị xóa. Bạn vẫn muốn lưu?</translation>
+Nếu bạn không ngờ có thư mục này ở đây, có thể nó đã bị đổi tên hoặc di chuyển, và danh sách người nhận riêng của nó đã bị xóa. Vẫn lưu?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3715,7 +3715,7 @@ Nếu bạn không mong đợi thư mục này ở đây, có thể nó đã đ�
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... và %n tệp khác</numerusform>
+            <numerusform>... và %n mục khác</numerusform>
         </translation>
     </message>
     <message>
@@ -4548,7 +4548,7 @@ Không thể mã hóa cho các mục [KHÔNG HỢP LỆ] và [HẾT HẠN]; các
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Chỉ là một phần của khóa khác; được giữ nguyên như đã viết</translation>
+        <translation type="unfinished">Chỉ là khóa con của một khóa khác; giữ nguyên như đã nhập</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

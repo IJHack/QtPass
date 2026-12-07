@@ -1323,7 +1323,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">A lista de destinatários assinada %1 contém o ID de armazenamento %2, que este dispositivo conhece como outro local para armazenar senhas, e não é utilizado. Pode ter sido copiada aqui a partir desse local. Se este local for aquele, movido ou copiado para esta pasta, abra-o novamente (mude de perfil ou reinicie) e responda à pergunta sobre ele.</translation>
+        <translation type="unfinished">A lista de destinatários assinada %1 traz o ID do repositório %2, pelo qual este dispositivo conhece outro repositório de palavras-passe, e não é utilizada. Pode ter sido copiada para aqui a partir desse repositório. Se este repositório for esse, movido ou copiado para esta pasta, abra-o novamente (mude de perfil ou reinicie) e responda à pergunta sobre ele.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1716,7 +1716,7 @@ Não conseguirá decifrar nenhuma das palavras-passe recentemente adicionadas!</
         <location filename="../src/imitatepass.cpp" line="1775"/>
         <location filename="../src/imitatepass.cpp" line="2010"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">O pull parou antes de o armazém estar atualizado com o remoto e pode ter deixado nele ficheiros dos commits recebidos. Verifique o armazém com o git antes de recifrar.</translation>
+        <translation type="unfinished">O pull parou antes de o repositório de palavras-passe estar atualizado com o remoto e pode ter deixado nele ficheiros dos commits recebidos. Verifique o repositório com o git antes de recifrar.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2016"/>
@@ -2975,16 +2975,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">As listas de destinatários assinadas em %1 contêm o ID da loja de outra palavra-passe que este dispositivo conhece (%2).
+        <translation type="unfinished">As listas de destinatários assinadas de %1 trazem o ID do repositório de outro repositório de palavras-passe que este dispositivo conhece (%2).
 
-Isto acontece quando esta loja é movida ou copiada para esta pasta. Também acontece quando alguém copia as listas assinadas desta loja para esta.
+Isto acontece quando este é esse repositório, movido ou copiado para esta pasta. Também acontece quando alguém copiou as listas assinadas desse repositório para este.
 
-É a mesma loja, movida ou copiada por si? Se a resposta for não, estas listas permanecem recusadas até que um utilizador com a chave de assinatura salve os destinatários novamente na secção Utilizadores.</translation>
+Este é o mesmo repositório, movido ou copiado por si? Com Não, essas listas continuam recusadas até que alguém que tenha a chave de assinatura guarde novamente os destinatários em Utilizadores.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Mesmo local de armazenamento de senhas?</translation>
+        <translation type="unfinished">O mesmo repositório de palavras-passe?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3013,7 +3013,7 @@ Parar mesmo assim?</translation>
     <message>
         <location filename="../src/mainwindow.cpp" line="606"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">Parou %1 antes de terminar; o armazém pode ter sido parcialmente alterado.</translation>
+        <translation type="unfinished">Parou %1 antes de terminar; o repositório de palavras-passe pode ter sido parcialmente alterado.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="609"/>
@@ -3416,7 +3416,7 @@ Continua?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">A chave do destinatário é apenas uma subchave</translation>
+        <translation type="unfinished">Uma chave de destinatário é apenas uma subchave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3431,7 +3431,7 @@ Continua?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 não é uma chave no gerenciador de senhas, apenas uma subchave de %2</translation>
+        <translation type="unfinished">%1 não é uma chave no porta-chaves, apenas uma subchave de %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3441,7 +3441,7 @@ Continua?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">O GPG iria criptografar para essa outra chave, então nada é criptografado nesta lista. Se essa chave não for a que se pretende, remova-a do gerenciador de senhas e importe a chave correta: importar sozinho deixa duas chaves guardando a informação. Se essa subchave em si for o objetivo, termine a linha com &quot;!&quot;, ou escreva o impressão digital da chave que a guarda.</translation>
+        <translation type="unfinished">O gpg cifraria para essa outra chave, pelo que nada é cifrado para esta lista. Se essa chave não for a que a linha pretende indicar, remova-a do porta-chaves e depois importe a chave correta: importar apenas deixa duas chaves a corresponder à linha. Se for mesmo essa subchave que se pretende, termine a linha com &quot;!&quot;, ou escreva a impressão digital da chave que a contém.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3786,9 +3786,9 @@ Se não alterou quem pode ler esta pasta, a lista de destinatários pode ter sid
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">A pasta de %1 obtém os seus destinatários de uma pasta acima, e contém entradas que não foram guardadas deste dispositivo. Guardar criptografa a nova entrada para: %2.
+        <translation type="unfinished">A pasta de %1 herda os destinatários de uma pasta acima e contém entradas que não foram guardadas a partir deste dispositivo. Guardar cifra a nova entrada para: %2.
 
-Se não esperava esta pasta aqui, poderá ter sido renomeada ou movida, e a sua própria lista de destinatários removida. Guardar mesmo assim?</translation>
+Se não esperava esta pasta aqui, pode ter sido renomeada ou movida, e a sua própria lista de destinatários removida. Guardar mesmo assim?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3983,7 +3983,7 @@ Uma entrada copiada de outra pasta pode acabar aqui desta forma. Continuar mesmo
     <message>
         <location filename="../src/profileinit.cpp" line="429"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished">%1 é um repositório Git dentro do armazém. Mova-o para fora do armazém e tente novamente.</translation>
+        <translation type="unfinished">%1 é um repositório Git dentro do repositório de palavras-passe. Mova-o para fora do repositório de palavras-passe e tente novamente.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="432"/>
@@ -4359,7 +4359,7 @@ Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished">O sistema escreve %1 por si só, nas pastas que um gestor de ficheiros abre (Finder no macOS, Explorer no Windows, Dolphin no KDE). O Git deixa esses ficheiros em paz em todas as pastas assim que cada .gitignore do armazém contém as linhas abaixo, com commit:
+        <translation type="unfinished">O sistema escreve %1 por si só, nas pastas que um gestor de ficheiros abre (Finder no macOS, Explorer no Windows, Dolphin no KDE). O Git deixa esses ficheiros em paz em todas as pastas assim que cada .gitignore do repositório de palavras-passe contém as linhas abaixo, com commit:
 
 %2</translation>
     </message>
@@ -4380,7 +4380,7 @@ Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">A alteração está no armazém, mas o Git não a registou, pelo que não é feito push dela, e um pull pode sobrescrevê-la (&quot;!!&quot; marca um ficheiro que o Git ignora):
+        <translation type="unfinished">A alteração está no repositório de palavras-passe, mas o Git não a registou, pelo que não é feito push dela, e um pull pode sobrescrevê-la (&quot;!!&quot; marca um ficheiro que o Git ignora):
 
 %1</translation>
     </message>
@@ -4394,19 +4394,19 @@ Faça commit delas, remova-as ou ignore-as primeiro com o Git e tente novamente.
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">Isto desapareceu do armazém, mas o Git não registou a remoção, pelo que não é feito push dela, e um pull ou a cópia de um colega ainda o tem:
+        <translation type="unfinished">Isto desapareceu do repositório de palavras-passe, mas o Git não registou a remoção, pelo que não é feito push dela, e um pull ou a cópia de um colega ainda o tem:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished">%1 contém um nome que o QtPass não consegue ler, pelo que não é possível saber se copiar a pasta copiaria algo de fora do armazém. Nada foi copiado.</translation>
+        <translation type="unfinished">%1 contém um nome que o QtPass não consegue ler, pelo que não é possível saber se copiar a pasta copiaria algo de fora do repositório de palavras-passe. Nada foi copiado.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1052"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 é uma ligação simbólica ou junção. Copiar a pasta que a contém copiaria, em alguns sistemas, aquilo para onde ela aponta para dentro do armazém. Nada foi copiado; remova primeiro a ligação.</translation>
+        <translation type="unfinished">%1 é uma ligação simbólica ou junção. Copiar a pasta que a contém copiaria, em alguns sistemas, aquilo para onde ela aponta para dentro do repositório de palavras-passe. Nada foi copiado; remova primeiro a ligação.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1057"/>
@@ -4780,7 +4780,7 @@ Os elementos a vermelho não são válidos. Não será possível desencriptar ut
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Apenas uma subchave de outra chave; mantida como está</translation>
+        <translation type="unfinished">Apenas uma subchave de outra chave; mantido como escrito</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

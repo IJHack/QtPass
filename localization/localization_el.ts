@@ -1303,7 +1303,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Η λίστα με τους υπογεγραμμένους αποστολείς %1 περιέχει το ID αποθήκευσης %2, το οποίο γνωρίζει μια άλλη αποθήκευση κωδικών πρόσβασης από αυτό το σύστημα, και δεν χρησιμοποιείται. Μπορεί να έχει αντιγραφεί εδώ από αυτή την αποθήκευση. Εάν αυτή η αποθήκευση είναι αυτή η αποθήκευση, μετακινήθηκε ή αντιγράφηκε σε αυτόν τον φάκελο, ανοίξτε το ξανά (μετάβαση σε άλλα προφίλ ή επανεκκίνηση) και απαντήστε στην ερώτηση σχετικά με αυτό.</translation>
+        <translation type="unfinished">Η υπογεγραμμένη λίστα παραληπτών %1 φέρει το αναγνωριστικό χώρου αποθήκευσης %2, με το οποίο αυτή η συσκευή γνωρίζει έναν άλλον χώρο αποθήκευσης κωδικών πρόσβασης, και δεν χρησιμοποιείται. Μπορεί να αντιγράφηκε εδώ από εκείνον τον χώρο αποθήκευσης. Αν αυτός ο χώρος αποθήκευσης είναι εκείνος, μετακινημένος ή αντιγραμμένος σε αυτόν τον φάκελο, ανοίξτε τον ξανά (αλλάξτε προφίλ ή κάντε επανεκκίνηση) και απαντήστε στην ερώτηση σχετικά με αυτόν.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2843,16 +2843,16 @@ Expire-Date: 0
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Οι λίστες παραλήπτών με την υπογραφή που περιέχονται στο %1, φέρουν το ID αποθήκευσης ενός άλλου διαχειριστή κωδικών πρόσβασης που αυτό το σύστημα γνωρίζει (%2).
+        <translation type="unfinished">Οι υπογεγραμμένες λίστες παραληπτών του %1 φέρουν το αναγνωριστικό ενός άλλου χώρου αποθήκευσης κωδικών πρόσβασης που γνωρίζει αυτή η συσκευή (%2).
 
-Αυτό συμβαίνει όταν αυτή η αποθήκευση μετακινείται ή αντιγράφεται σε αυτόν τον φάκελο. Επίσης, συμβαίνει όταν κάποιος αντιγράψει τις λίστες με την υπογραφή από εκείνη εδώ στο φάκελό σας.
+Αυτό συμβαίνει όταν πρόκειται για εκείνον τον χώρο αποθήκευσης, μετακινημένο ή αντιγραμμένο σε αυτόν τον φάκελο. Συμβαίνει επίσης όταν κάποιος αντέγραψε τις υπογεγραμμένες λίστες εκείνου του χώρου αποθήκευσης σε αυτόν.
 
-Είναι αυτή η ίδια αποθήκευση, που έχετε μετακινήσει ή αντιγράψει; Αν απαντήσετε Όχι, οι λίστες θα παραμείνουν απαγορευμένες μέχρι κάποιος που κατέχει το κλειδί υπογραφής να αποθηκεύσει ξανά τους παραλήπτες από τη λίστα των χρηστών.</translation>
+Είναι ο ίδιος χώρος αποθήκευσης, που μετακινήσατε ή αντιγράψατε εσείς; Με το «Όχι», αυτές οι λίστες εξακολουθούν να απορρίπτονται μέχρι κάποιος κάτοχος του κλειδιού υπογραφής να αποθηκεύσει ξανά τους παραλήπτες από τους Χρήστες.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Ίδιο αποθετήριο κωδικών;</translation>
+        <translation type="unfinished">Ο ίδιος χώρος αποθήκευσης κωδικών πρόσβασης;</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3309,7 +3309,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">Το %1 δεν είναι κλειδί στο keyring, αλλά απλώς ένα υποκλειδί του %2</translation>
+        <translation type="unfinished">Το %1 δεν είναι κλειδί στην κλειδοθήκη, αλλά μόνο υποκλειδί του %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3319,7 +3319,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">Το GPG θα κρυπτογραφήσει με αυτό το άλλο κλειδί, οπότε τίποτα δεν είναι κρυπτογραφημένο σε αυτή τη λίστα. Αν αυτό το κλειδί δεν είναι αυτό που αναφέρεται, διαγράψτε το από τον χώρο αποθήκευσης, και στη συνέχεια εισάγετε το σωστό κλειδί: η εισαγωγή μόνο δημιουργεί δύο κλειδιά που περιέχουν τη λίστα. Αν αυτό το υποκλειδί είναι αυτό που προορίζεται, τελειώστε τη γραμμή με &quot;!&quot;, ή γράψτε το δικό σας αποτύπωμα (fingerprint) του κλειδιού που το περιέχει.</translation>
+        <translation type="unfinished">Το gpg θα κρυπτογραφούσε για εκείνο το άλλο κλειδί, οπότε δεν κρυπτογραφείται τίποτα για αυτή τη λίστα. Αν εκείνο το κλειδί δεν είναι αυτό που εννοεί η γραμμή, διαγράψτε το από την κλειδοθήκη και, στη συνέχεια, εισαγάγετε το σωστό κλειδί: η εισαγωγή από μόνη της αφήνει δύο κλειδιά να αντιστοιχούν στη γραμμή. Αν εννοείται το ίδιο το υποκλειδί, τελειώστε τη γραμμή με &quot;!&quot; ή γράψτε το αποτύπωμα του κλειδιού που το περιέχει.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3664,9 +3664,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Ο φάκελος του %1 παίρνει τους παραλήπτες του από έναν φάκελο πάνω, και περιέχει καταχωρήσεις που δεν έχουν αποθηκευτεί από αυτό το σύστημα. Η αποθήκευση κρυπτογραφεί την νέα καταχώρηση στο: %2.
+        <translation type="unfinished">Ο φάκελος του %1 παίρνει τους παραλήπτες του από έναν φάκελο πιο πάνω και περιέχει καταχωρίσεις που δεν αποθηκεύτηκαν από αυτήν τη συσκευή. Η αποθήκευση κρυπτογραφεί τη νέα καταχώριση για: %2.
 
-Αν δεν περίμενε κανείς αυτόν τον φάκελο εδώ, ίσως να έχει αλλάξει όνομα ή να έχει μετακινηθεί, και η δική του λίστα παραλήπτων να έχει αφαιρεθεί. Αποθηκεύστε όμως;</translation>
+Αν δεν περιμένατε αυτόν τον φάκελο εδώ, μπορεί να μετονομάστηκε ή να μετακινήθηκε και να αφαιρέθηκε η δική του λίστα παραληπτών. Να αποθηκευτεί παρ&apos; όλα αυτά;</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3766,7 +3766,7 @@ If you did not expect this folder here, it may have been renamed or moved, and i
     <message>
         <location filename="../src/passworddialog.cpp" line="1042"/>
         <source>This entry contains bytes QtPass cannot save unchanged, so it cannot be edited here.</source>
-        <translation type="unfinished">Αυτή η καταχώριση περιέχει δεδομένα που το QtPass δεν μπορεί να αποθηκεύσει αμετάβλητα, επομένως δεν μπορεί να επεξεργαστεί εδώ.</translation>
+        <translation type="unfinished">Αυτή η καταχώριση περιέχει ψηφιολέξεις που το QtPass δεν μπορεί να αποθηκεύσει αμετάβλητες, επομένως δεν είναι δυνατή η επεξεργασία της εδώ.</translation>
     </message>
     <message numerus="yes">
         <location filename="../src/passworddialog.cpp" line="1068"/>
@@ -4626,7 +4626,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Μόνο ένα υποκλειδί ενός άλλου κλειδιού, διατηρημένο όπως ακριβώς</translation>
+        <translation type="unfinished">Μόνο υποκλειδί άλλου κλειδιού· διατηρήθηκε όπως γράφτηκε</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

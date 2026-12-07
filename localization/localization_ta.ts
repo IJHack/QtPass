@@ -1343,7 +1343,7 @@ e-mail</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">கையொப்பப்பட்ட பெறுநர் பட்டியல் %1, சேமிக்கும் அடையாளங்காட்டி %2-ஐ கொண்டுள்ளது, இது இந்த சாதனம் வேறொரு கடவுச்சொல் சேமிப்பகத்தை அறிந்திருக்கிறது. மேலும் இது பயன்படுத்தப்படவில்லை. இது வேறொரு இடத்திலிருந்து நகலெடுக்கப்பட்டிருக்கலாம். இந்த சேமிப்பகம் அந்த இடமாக இருந்தால், அதை நகலெடுத்திருந்தால் அல்லது இங்கு கொண்டு வந்திருந்தால், அதை மீண்டும் திறக்கவும் (சுயவிவரங்களை மாற்றவும் அல்லது மறுதொடக்கம் செய்யவும்) மற்றும் அதைப் பற்றிய கேள்விக்கு பதிலளிக்கவும்.</translation>
+        <translation type="unfinished">கையொப்பமிட்ட பெறுநர் பட்டியல் %1, சேமிப்பக ஐடி %2 ஐக் கொண்டுள்ளது; இந்தச் சாதனம் அந்த ஐடியால் வேறொரு கடவுச்சொல் சேமிப்பகத்தை அறிந்திருக்கிறது, எனவே இப்பட்டியல் பயன்படுத்தப்படவில்லை. அது அந்தச் சேமிப்பகத்திலிருந்து இங்கு நகலெடுக்கப்பட்டிருக்கலாம். இந்தச் சேமிப்பகம், இந்தக் கோப்புறைக்கு நகர்த்தப்பட்ட அல்லது நகலெடுக்கப்பட்ட அதே சேமிப்பகம் என்றால், அதை மீண்டும் திறந்து (சுயவிவரத்தை மாற்றவும் அல்லது மறுதொடக்கம் செய்யவும்) அதைப் பற்றிய கேள்விக்குப் பதிலளிக்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1736,7 +1736,7 @@ You will not be able to decrypt any newly added passwords!</source>
         <location filename="../src/imitatepass.cpp" line="1775"/>
         <location filename="../src/imitatepass.cpp" line="2010"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
-        <translation type="unfinished">களஞ்சியம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு களஞ்சியத்தைச் சரிபார்க்கவும்.</translation>
+        <translation type="unfinished">சேமிப்பகம் அதன் தொலை களஞ்சியத்துடன் புதுப்பிக்கப்படுவதற்கு முன்பே இழுத்தல் நின்றுவிட்டது, இழுக்கப்பட்ட கமிட்களின் கோப்புகள் அதில் விடப்பட்டிருக்கலாம். மீண்டும் குறியாக்குவதற்கு முன் git கொண்டு சேமிப்பகத்தைச் சரிபார்க்கவும்.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2016"/>
@@ -1850,17 +1850,17 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="2323"/>
         <source>%1 was not re-encrypted: it would become readable by %2, and it cannot be read to ask about it (too large, or not a regular file).</source>
-        <translation type="unfinished">%1 மீண்டும் குறியாக்கப்படவில்லை: அது %2 படிக்கக்கூடியதாகிவிடும், அதைப் பற்றிக் கேட்க அதைப் படிக்கவும் முடியாது (மிகப் பெரியது, அல்லது சாதாரணக் கோப்பு அல்ல).</translation>
+        <translation type="unfinished">%1 மீண்டும் குறியாக்கப்படவில்லை: அது %2 ஆல் படிக்கக்கூடியதாகிவிடும், அதைப் பற்றிக் கேட்க அதைப் படிக்கவும் முடியாது (மிகப் பெரியது, அல்லது சாதாரணக் கோப்பு அல்ல).</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2342"/>
         <source>its recipients cannot be told (hidden key IDs); it would become readable by %1</source>
-        <translation type="unfinished">அதன் பெறுநர்களைச் சொல்ல முடியாது (மறைக்கப்பட்ட விசை அடையாளங்கள்); அது %1 படிக்கக்கூடியதாகிவிடும்</translation>
+        <translation type="unfinished">அதன் பெறுநர்களைச் சொல்ல முடியாது (மறைக்கப்பட்ட விசை அடையாளங்கள்); அது %1 ஆல் படிக்கக்கூடியதாகிவிடும்</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2345"/>
         <source>would become readable by %1</source>
-        <translation type="unfinished">%1 படிக்கக்கூடியதாகிவிடும்</translation>
+        <translation type="unfinished">%1 ஆல் படிக்கக்கூடியதாகிவிடும்</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2357"/>
@@ -1870,7 +1870,7 @@ You will not be able to decrypt any newly added passwords!</source>
     <message>
         <location filename="../src/imitatepass.cpp" line="2359"/>
         <source>still readable by %1, who was removed</source>
-        <translation type="unfinished">நீக்கப்பட்ட %1 இன்னும் படிக்கக்கூடியது</translation>
+        <translation type="unfinished">நீக்கப்பட்ட %1 ஆல் இன்னும் படிக்க முடியும்</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2554"/>
@@ -3065,16 +3065,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 இல் உள்ள கையொப்பமிட்ட பெறுபவர்களின் பட்டியல், இந்த சாதனம் அறிந்த மற்றொரு கடவுச்சொல் சேமிப்பகத்தின் அடையாளத்தை கொண்டுள்ளது (%2).
+        <translation type="unfinished">%1 இன் கையொப்பமிட்ட பெறுநர் பட்டியல்கள், இந்தச் சாதனம் அறிந்த வேறொரு கடவுச்சொல் சேமிப்பகத்தின் சேமிப்பக ஐடியைக் கொண்டுள்ளன (%2).
 
-அதாவது, இது அந்த சேமிப்பகம் என்றால், நகர்த்தப்பட்டால் அல்லது நகலெடுக்கப்பட்டால். மேலும், யாராவது அந்த சேமிப்பகத்தின் கையொப்பமிடப்பட்ட பட்டியல்களை இங்கே நகலெடுத்திருந்தால்.
+இது அதே சேமிப்பகமாக இருந்து, இந்தக் கோப்புறைக்கு நகர்த்தப்பட்டிருந்தாலோ நகலெடுக்கப்பட்டிருந்தாலோ அப்படி இருக்கும். யாரேனும் அந்தச் சேமிப்பகத்தின் கையொப்பமிட்ட பட்டியல்களை இதற்குள் நகலெடுத்திருந்தாலும் அப்படி இருக்கும்.
 
-இது உங்களுடையதுதானா? இல்லை என்றால், கையொப்பமிடும் விசையை வைத்திருப்பவர் பயனர்களிடமிருந்து மீண்டும் பெறுபவர்களைச் சேமிக்கும் வரை இந்த பட்டியல் நிராகரிக்கப்படும்.</translation>
+இது நீங்களே நகர்த்திய அல்லது நகலெடுத்த அதே சேமிப்பகமா? &quot;இல்லை&quot; என்று பதிலளித்தால், கையொப்பமிடும் விசையை வைத்திருக்கும் ஒருவர் &quot;பயனர்கள்&quot; இலிருந்து பெறுநர்களை மீண்டும் சேமிக்கும் வரை அந்தப் பட்டியல்கள் நிராகரிக்கப்பட்டே இருக்கும்.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">ஒரே கடவுச்சொல் சேமிப்பகம்?</translation>
+        <translation type="unfinished">அதே கடவுச்சொல் சேமிப்பகமா?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3103,7 +3103,7 @@ Stop it anyway?</source>
     <message>
         <location filename="../src/mainwindow.cpp" line="606"/>
         <source>Stopped %1 before it finished; the store may be partly changed.</source>
-        <translation type="unfinished">%1 முடிவதற்கு முன் நிறுத்தப்பட்டது; களஞ்சியம் பகுதியளவு மாறியிருக்கலாம்.</translation>
+        <translation type="unfinished">%1 முடிவதற்கு முன் நிறுத்தப்பட்டது; சேமிப்பகம் பகுதியளவு மாறியிருக்கலாம்.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="609"/>
@@ -3501,7 +3501,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">பெறப்பட்ட சாவி என்பது, ஒரு துணைச் சாவி மட்டுமே</translation>
+        <translation type="unfinished">ஒரு பெறுநர் விசை ஒரு துணை விசை மட்டுமே</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3516,7 +3516,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 என்பது கீரிங்கில் உள்ள ஒரு சாவி அல்ல, மாறாக %2 இன் துணைச் சாவியாக மட்டுமே உள்ளது</translation>
+        <translation type="unfinished">%1 விசைவளையத்தில் உள்ள ஒரு விசை அல்ல, %2 இன் துணை விசை மட்டுமே</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3526,7 +3526,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG அந்த குறிப்பிட்ட விசையைப் பயன்படுத்தி என்க்ரிப்ஷன் செய்யும், எனவே இந்த பட்டியலில் எந்த தகவலும் என்க்ரிப்ட் செய்யப்படவில்லை. அந்த விசை என்பது உண்மையில் அல்ல என்றால், அதை கீரஞ்சிலிருந்து நீக்கிவிட்டு, சரியான விசையை இறக்குமதி செய்யவும்: இறக்குமதி செய்வதால் இரண்டு விசைகள் மட்டுமே இருக்கும். ஆனால் அதுவே சரியான விசையாக இருந்தால், &quot;!&quot; என்ற குறியீட்டுடன் வரியை முடிக்கவும் அல்லது அந்த விசையின் கைவிரியை எழுதவும்.</translation>
+        <translation type="unfinished">gpg அந்த வேறு விசைக்குக் குறியாக்கும், எனவே இந்தப் பட்டியலுக்கு எதுவும் குறியாக்கப்படாது. அந்த விசை இந்த வரி குறிக்கும் விசை அல்ல என்றால், அதை விசைவளையத்திலிருந்து நீக்கி, பின்னர் சரியான விசையை இறக்குமதி செய்யவும்: இறக்குமதி மட்டும் செய்தால் இரண்டு விசைகள் அந்த வரியைக் கொண்டிருக்கும். அந்தத் துணை விசையே குறிக்கப்படுகிறது என்றால், வரியை &quot;!&quot; உடன் முடிக்கவும், அல்லது அதைக் கொண்டுள்ள விசையின் கைரேகையை எழுதவும்.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3871,9 +3871,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 என்ற கோப்புறையின் பெறுநர்கள், அதற்கு மேலுள்ள ஒரு கோப்புறையிலிருந்து பெறப்படுகின்றன. மேலும், இந்த சாதனத்திலிருந்து சேமிக்கப்படாத பதிவுகள் இதில் உள்ளன. சேமிப்பது புதிய பதிவை பின்வருமாறு குறியாக்கம் செய்கிறது: %2.
+        <translation type="unfinished">%1 இன் கோப்புறை தன் பெறுநர்களை மேலே உள்ள ஒரு கோப்புறையிலிருந்து பெறுகிறது, மேலும் இந்தச் சாதனத்திலிருந்து சேமிக்கப்படாத பதிவுகளைக் கொண்டுள்ளது. சேமிப்பது புதிய பதிவை இவர்களுக்குக் குறியாக்கும்: %2.
 
-இந்தக் கோப்புறையை நீங்கள் இங்கு எதிர்பார்க்கவில்லை என்றால், அது மறுபெயரிடப்பட்டிருக்கலாம் அல்லது மாற்றப்பட்டிருக்கலாம், மேலும் அதன் சொந்த பெறுநர்கள் பட்டியலில் இருந்து நீக்கப்பட்டிருக்கலாம். இருப்பினும், அதைச் சேமிக்க வேண்டுமா?</translation>
+இந்தக் கோப்புறையை இங்கு நீங்கள் எதிர்பார்க்கவில்லை என்றால், அது மறுபெயரிடப்பட்டோ நகர்த்தப்பட்டோ, அதன் சொந்தப் பெறுநர் பட்டியல் அகற்றப்பட்டோ இருக்கலாம். இருந்தாலும் சேமிக்கவா?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4068,7 +4068,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/profileinit.cpp" line="429"/>
         <source>%1 is a Git repository inside the store. Move it out of the store, then try again.</source>
-        <translation type="unfinished">%1 களஞ்சியத்தின் உள்ளே உள்ள ஒரு Git களஞ்சியம். அதைக் களஞ்சியத்திற்கு வெளியே நகர்த்தி, பின்னர் மீண்டும் முயலவும்.</translation>
+        <translation type="unfinished">%1 சேமிப்பகத்தின் உள்ளே உள்ள ஒரு Git களஞ்சியம். அதைச் சேமிப்பகத்திற்கு வெளியே நகர்த்தி, பின்னர் மீண்டும் முயலவும்.</translation>
     </message>
     <message>
         <location filename="../src/profileinit.cpp" line="432"/>
@@ -4444,7 +4444,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The system writes %1 by itself, in folders a file manager opens (Finder on macOS, Explorer on Windows, Dolphin on KDE). Git leaves such files alone in every folder once each .gitignore in the store below holds its lines, committed:
 
 %2</source>
-        <translation type="unfinished">கோப்பு மேலாளர் திறக்கும் கோப்புறைகளில் கணினி தானாகவே %1 ஐ எழுதுகிறது (macOS இல் Finder, Windows இல் Explorer, KDE இல் Dolphin). கீழே உள்ள களஞ்சியத்தில் ஒவ்வொரு .gitignore இலும் அதன் வரிகள் இருந்து, அவை கமிட் செய்யப்பட்டதும், Git அத்தகைய கோப்புகளை ஒவ்வொரு கோப்புறையிலும் விட்டுவிடும்:
+        <translation type="unfinished">கோப்பு மேலாளர் திறக்கும் கோப்புறைகளில் கணினி தானாகவே %1 ஐ எழுதுகிறது (macOS இல் Finder, Windows இல் Explorer, KDE இல் Dolphin). கீழே உள்ள சேமிப்பகத்தில் ஒவ்வொரு .gitignore இலும் அதன் வரிகள் இருந்து, அவை கமிட் செய்யப்பட்டதும், Git அத்தகைய கோப்புகளை ஒவ்வொரு கோப்புறையிலும் விட்டுவிடும்:
 
 %2</translation>
     </message>
@@ -4465,7 +4465,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>The change is in the store, but Git did not record it, so it is not pushed, and a pull may overwrite it (&quot;!!&quot; marks a file Git ignores):
 
 %1</source>
-        <translation type="unfinished">மாற்றம் களஞ்சியத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
+        <translation type="unfinished">மாற்றம் சேமிப்பகத்தில் உள்ளது, ஆனால் Git அதைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தல் அதை மேலெழுதக்கூடும் (&quot;!!&quot; என்பது Git புறக்கணிக்கும் கோப்பைக் குறிக்கிறது):
 
 %1</translation>
     </message>
@@ -4479,19 +4479,19 @@ Commit, remove or ignore them with Git first, then try again.</source>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">இது களஞ்சியத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
+        <translation type="unfinished">இது சேமிப்பகத்திலிருந்து நீக்கப்பட்டுவிட்டது, ஆனால் Git அந்த நீக்கத்தைப் பதிவுசெய்யவில்லை, எனவே அது தள்ளப்படவில்லை, ஓர் இழுத்தலிலோ ஒரு குழு உறுப்பினரின் நகலிலோ இது இன்னும் உள்ளது:
 
 %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1048"/>
         <source>%1 holds a name QtPass cannot read, so it cannot tell whether copying the folder would copy something from outside the store. Nothing was copied.</source>
-        <translation type="unfinished">%1 இல் QtPass படிக்க முடியாத ஒரு பெயர் உள்ளது, எனவே கோப்புறையை நகலெடுப்பது களஞ்சியத்திற்கு வெளியிலிருந்து எதையாவது நகலெடுக்குமா என்று அதனால் சொல்ல முடியாது. எதுவும் நகலெடுக்கப்படவில்லை.</translation>
+        <translation type="unfinished">%1 இல் QtPass படிக்க முடியாத ஒரு பெயர் உள்ளது, எனவே கோப்புறையை நகலெடுப்பது சேமிப்பகத்திற்கு வெளியிலிருந்து எதையாவது நகலெடுக்குமா என்று அதனால் சொல்ல முடியாது. எதுவும் நகலெடுக்கப்படவில்லை.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1052"/>
         <source>%1 is a symbolic link or junction. Copying the folder that holds it would, on some systems, copy what it points to into the store. Nothing was copied; remove the link first.</source>
-        <translation type="unfinished">%1 ஒரு குறியீட்டு இணைப்பு அல்லது சந்திப்பு. அதைக் கொண்ட கோப்புறையை நகலெடுப்பது, சில கணினிகளில், அது சுட்டுவதைக் களஞ்சியத்திற்குள் நகலெடுக்கும். எதுவும் நகலெடுக்கப்படவில்லை; முதலில் இணைப்பை அகற்றவும்.</translation>
+        <translation type="unfinished">%1 ஒரு குறியீட்டு இணைப்பு அல்லது சந்திப்பு. அதைக் கொண்ட கோப்புறையை நகலெடுப்பது, சில கணினிகளில், அது சுட்டுவதைச் சேமிப்பகத்திற்குள் நகலெடுக்கும். எதுவும் நகலெடுக்கப்படவில்லை; முதலில் இணைப்பை அகற்றவும்.</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1057"/>
@@ -4865,7 +4865,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">இது வேறொரு கீயின் துணை-கீ; அப்படியே வைத்திருக்கிறோம்</translation>
+        <translation type="unfinished">வேறொரு விசையின் துணை விசை மட்டுமே; எழுதியபடியே வைக்கப்பட்டது</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

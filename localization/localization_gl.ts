@@ -1370,7 +1370,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">A lista de remitentes asinados %1 ten unha ID de almacenamento %2, que este dispositivo coñece como outra forma de almacenar contrasinais, e non se utiliza. Podería ter sido copiada aquí desde ese almacenamento. Se ese almacenamento é o mesmo, movido ou copiado a esta folla, ábrelo novamente (cambiar perfís ou reiniciar) e responde á pregunta sobre el.</translation>
+        <translation type="unfinished">A lista de destinatarios asinada %1 leva o ID de almacén %2, co que este dispositivo coñece outro almacén de contrasinais, e non se usa. Pode que se copiase aquí desde ese almacén. Se este almacén é aquel, movido ou copiado a este cartafol, ábreo de novo (cambia de perfil ou reinicia) e responde á pregunta sobre el.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1419,7 +1419,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidsigner.cpp" line="413"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
-        <translation type="unfinished">A clave de sinatura %1 corresponde a máis dunha chave: %2. gpg pode xulgar unha sinatura con calquera delas, polo que non se acepta ningunha lista de destinatarios asinada. Unha chave que contén como subchave a clave de sinatura doutra persoa creouse así a propósito: examínaa e elimínaa se non a esperabas.</translation>
+        <translation type="unfinished">A chave de sinatura %1 corresponde a máis dunha chave: %2. gpg pode xulgar unha sinatura con calquera delas, polo que non se acepta ningunha lista de destinatarios asinada. Unha chave que contén como subchave a chave de sinatura doutra persoa creouse así a propósito: examínaa e elimínaa se non a esperabas.</translation>
     </message>
 </context>
 <context>
@@ -2999,12 +2999,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">As listas de destinatarios asinadas de %1 levan o ID de almacén doutro almacén de contrasinais que este dispositivo coñece (%2).
+
+Isto ocorre cando este é aquel almacén, movido ou copiado a este cartafol. Tamén ocorre cando alguén copiou as listas asinadas daquel almacén neste.
+
+É este o mesmo almacén, movido ou copiado por ti? Con Non, esas listas seguen rexeitadas ata que alguén que teña a chave de sinatura garde de novo os destinatarios desde Usuarios.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Mes contas?</translation>
+        <translation type="unfinished">O mesmo almacén de contrasinais?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3442,12 +3446,12 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Un chave de destinatario é simplemente unha subchave</translation>
+        <translation type="unfinished">Unha chave de destinatario é só unha subchave</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
         <source>gpg could not list the keyring, so QtPass cannot tell whether each key ID and fingerprint in the recipient list names one key. Nothing was encrypted.</source>
-        <translation type="unfinished">gpg non puido listar o anel de claves, polo que QtPass non pode saber se cada ID de chave e cada pegada dixital da lista de destinatarios designa unha soa chave. Non se cifrou nada.</translation>
+        <translation type="unfinished">gpg non puido listar o anel de chaves, polo que QtPass non pode saber se cada ID de chave e cada pegada dixital da lista de destinatarios designa unha soa chave. Non se cifrou nada.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="684"/>
@@ -3457,7 +3461,7 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 non é unha chave no llavero, senón unha subchave de %2</translation>
+        <translation type="unfinished">%1 non é unha chave do anel de chaves, só unha subchave de %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3467,7 +3471,7 @@ Continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">A chave usará outro método de encriptación, polo que nada está encriptado nesta lista. Se esa clave non é a que se menciona, elimínala do sistema. Despois, importa a clave correcta: importar soamente deixa dous sistemas coa información. Se esa subclave é a adecuada, finaliza a liña con &quot;!&quot;, ou escribe o huella digital da chave que ten esa información.</translation>
+        <translation type="unfinished">gpg cifraría para esa outra chave, polo que non se cifra nada para esta lista. Se esa chave non é a que a liña quere indicar, elimínaa do anel de chaves e despois importa a chave correcta: importala sen máis deixa dúas chaves que corresponden á liña. Se se quere indicar esa mesma subchave, remata a liña con &quot;!&quot;, ou escribe a pegada dixital da chave que a contén.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3812,9 +3816,9 @@ Se non cambiaches quen pode ler este cartafol, pode que a súa lista de destinat
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">A pasta de %1 toma os seus destinatarios dunha pasta que lle precede, e contén entradas que non foron guardadas deste dispositivo. Guardar cripta a nova entrada para: %2.
+        <translation type="unfinished">O cartafol de %1 toma os destinatarios dun cartafol superior, e contén entradas que non se gardaron desde este dispositivo. Ao gardar, a nova entrada cífrase para: %2.
 
-Se non esperabais esta pasta aquí, é posible que se renomeuse ou movese, e a súa propia lista de destinatarios eliminouse. Guardar de todos os xeitos?</translation>
+Se non esperabas este cartafol aquí, pode que se renomease ou movese, e que se eliminase a súa propia lista de destinatarios. Gardar de todos os xeitos?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4634,13 +4638,13 @@ e activa Git en Axustes despois.</translation>
         <location filename="../src/totp.cpp" line="351"/>
         <source>This is not a TOTP secret or an otpauth://totp/ link.</source>
         <extracomment>Keep TOTP and otpauth://totp/ as written.</extracomment>
-        <translation type="unfinished">Isto non é un secreto TOTP nin unha ligazón otpauth://totp/.</translation>
+        <translation type="unfinished">Isto non é un segredo TOTP nin unha ligazón otpauth://totp/.</translation>
     </message>
     <message>
         <location filename="../src/totp.cpp" line="355"/>
         <source>The secret is missing or is not valid base32.</source>
         <extracomment>The secret is the shared key of the one-time password; keep base32.</extracomment>
-        <translation type="unfinished">Falta o secreto ou non é base32 válido.</translation>
+        <translation type="unfinished">Falta o segredo ou non é base32 válido.</translation>
     </message>
 </context>
 <context>
@@ -4784,7 +4788,7 @@ As entradas con [NON VÁLIDA] ou [CADUCADA] non se poden cifrar; as entradas [PA
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Só un subclave de outra clave; conservada tal como está</translation>
+        <translation type="unfinished">Só unha subchave doutra chave; mantense tal como está escrito</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

@@ -1301,7 +1301,7 @@ Vrednost bo še vedno shranjena, kot je vnesena.</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Seznam prejemnikov, ki so bili podpisani, %1 vsebuje ID shranjevanja %2, kar to naprave pozna kot drugo shranjevanje gesel in ni uporabno. Lahko je bilo kopirano tukaj iz tega shranjevanja. Če je to shranjevanje isto, preneseno ali kopirano v ta folder, ga odprite še enkrat (preklopite profile ali ponovno začnite) in odgovorite na vprašanje glede njega.</translation>
+        <translation type="unfinished">Podpisani seznam prejemnikov %1 nosi ID shrambe %2, pod katerim ta naprava pozna drugo shrambo gesel, in se ne uporabi. Morda je bil sem kopiran iz tiste shrambe. Če je ta shramba tista shramba, premaknjena ali kopirana v to mapo, jo znova odprite (preklopite profil ali znova zaženite program) in odgovorite na vprašanje o njej.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2818,16 +2818,16 @@ Ponovno šifriranje se ni končalo, zato so nekateri ali vsi vnosi še vedno ši
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Seznami prejemnikov, ki so bili podpisani v %1, vsebujejo ID shranjevanja drugega shranjevalnika gesel, ki ga to naprave pozna (%2).
+        <translation type="unfinished">Podpisani seznami prejemnikov v %1 nosijo ID druge shrambe gesel, ki jo ta naprava pozna (%2).
 
-To je tako, ko je to shranjevanje bilo premaknjeno ali kopirano v ta slož. Je tudi tako, ko je nekdo kopiral seznambe z podpisom iz tega shranjevanja tukaj.
+Tako je, kadar je to tista shramba, premaknjena ali kopirana v to mapo. Tako je tudi, kadar je nekdo podpisane sezname tiste shrambe kopiral v to.
 
-Je to isto shranjevanje, ki ste ga premaknili ali kopirali? Če ne, so te seznambe še vedno zavrnjene do takrat, ko uporabnik s podpisnim ključem ponovno shrani prejemnike iz Uporabnikov.</translation>
+Je to ista shramba, ki ste jo premaknili ali kopirali vi? Pri odgovoru Ne ti seznami ostanejo zavrnjeni, dokler imetnik podpisnega ključa znova ne shrani prejemnikov v oknu Uporabniki.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Iskanje istega lokacijske polja?</translation>
+        <translation type="unfinished">Ista shramba gesel?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -2929,7 +2929,7 @@ Vseeno ustavim?</translation>
         <source>%n folder(s) in it could not be read, so what they hold is unknown.</source>
         <extracomment>Only shown for two or more folders; one folder is named instead.</extracomment>
         <translation type="unfinished">
-            <numerusform>%n podmape ni bilo mogoče prebrati, zato njihova vsebina ni znana.</numerusform>
+            <numerusform>%n podmape ni bilo mogoče prebrati, zato njena vsebina ni znana.</numerusform>
             <numerusform>%n podmap ni bilo mogoče prebrati, zato njuna vsebina ni znana.</numerusform>
             <numerusform>%n podmap ni bilo mogoče prebrati, zato njihova vsebina ni znana.</numerusform>
             <numerusform>%n podmap ni bilo mogoče prebrati, zato njihova vsebina ni znana.</numerusform>
@@ -2993,10 +2993,10 @@ Vseeno ustavim?</translation>
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... in še %n datoteka</numerusform>
-            <numerusform>... in še %n datoteki</numerusform>
-            <numerusform>... in še %n datoteke</numerusform>
-            <numerusform>... in še %n datotek</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
         </translation>
     </message>
     <message>
@@ -3259,7 +3259,7 @@ Nadaljujem?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">Ključ recipienta je samo podključ</translation>
+        <translation type="unfinished">Ključ prejemnika je samo podključ</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3274,7 +3274,7 @@ Nadaljujem?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 ni ključ v meniju, je samo podključ, ki je povezan s %2</translation>
+        <translation type="unfinished">%1 ni ključ v obesku ključev, ampak samo podključ ključa %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3284,7 +3284,7 @@ Nadaljujem?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG bi enkriptiral s tem drugim ključem, zato nič ni enkriptirano v tej seznamu. Če ta ključ ni tisti, ki ga menja vrstica, ga izbriši iz čepkovnika in nato uvozi pravi ključ: samo uvoz ostavi dva ključa, ki držijo to vrstico. Če je resnično namenjen ta podključ, končaj vrstico z &quot;!&quot;. Ali pa napiši otisk prsta tistega ključa, ki ga drži.</translation>
+        <translation type="unfinished">gpg bi šifriral za tisti drugi ključ, zato se za ta seznam nič ne šifrira. Če ta ključ ni tisti, ki ga vrstica označuje, ga izbrišite iz obeska ključev in nato uvozite pravi ključ: sam uvoz pusti dva ključa, ki ustrezata vrstici. Če je mišljen prav ta podključ, končajte vrstico z &quot;!&quot; ali zapišite prstni odtis ključa, ki ga vsebuje.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3631,9 +3631,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">Mapa za %1 izvaja svoje funkcije iz mape, ki je z njo združena, in shranjuje vsebine, ki niso bile shranjene s tega naprave. Shranjevanje šifrirano novo vsebino na: %2.
+        <translation type="unfinished">Mapa vnosa %1 prevzema prejemnike iz mape nad njo in vsebuje vnose, ki niso bili shranjeni iz te naprave. Shranjevanje šifrira novi vnos za: %2.
 
-Če ste pričali, da tukaj ni te mape, je bila morda preimenovana ali premaknjena, in njojo seznam sprejemnikov odstranjen. Ali želite vseeno shraniti?</translation>
+Če te mape tukaj niste pričakovali, je bila morda preimenovana ali premaknjena, njen lastni seznam prejemnikov pa odstranjen. Vseeno shranim?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -3754,10 +3754,10 @@ If you did not expect this folder here, it may have been renamed or moved, and i
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
         <translation type="unfinished">
-            <numerusform>... in še %n datoteka</numerusform>
-            <numerusform>... in še %n datoteki</numerusform>
-            <numerusform>... in še %n datoteke</numerusform>
-            <numerusform>... in še %n datotek</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
+            <numerusform>... in še %n</numerusform>
         </translation>
     </message>
     <message>
@@ -4605,7 +4605,7 @@ Za vnose [NEVELJAVEN] in [POTEKEL] ni mogoče šifrirati; vnosi [DELNI] imajo kl
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Le delni ključ drugega, shranjen tako kot je bilo</translation>
+        <translation type="unfinished">Samo podključ drugega ključa; ohranjeno, kot je zapisano</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

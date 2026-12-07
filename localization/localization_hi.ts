@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">हस्ताक्षरित प्राप्तकर्ताओं की सूची %1, स्टोर आईडी %2 को रखती है, जिसे यह डिवाइस किसी अन्य पासवर्ड स्टोर के बारे में जानता है और इसका उपयोग नहीं किया जाता। संभवतः इसे उस स्टोर से कॉपी किया गया था। यदि यह स्टोर वही स्टोर है, तो इसे यहां ले जाएं या कॉपी करें, फिर इसे फिर से खोलें (प्रोफाइल बदलें या पुनः आरंभ करें) और इसके बारे में पूछे गए प्रश्न का उत्तर दें।</translation>
+        <translation type="unfinished">हस्ताक्षरित प्राप्तकर्ता सूची %1 में स्टोर आईडी %2 है, जिससे यह डिवाइस किसी दूसरे पासवर्ड स्टोर को जानता है, और इसका उपयोग नहीं किया जाता। हो सकता है इसे उस स्टोर से यहाँ कॉपी किया गया हो। यदि यह स्टोर वही स्टोर है, जिसे इस फ़ोल्डर में स्थानांतरित या कॉपी किया गया है, तो इसे फिर से खोलें (प्रोफ़ाइल बदलें या पुनः आरंभ करें) और इसके बारे में पूछे गए प्रश्न का उत्तर दें।</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2810,16 +2810,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 द्वारा हस्ताक्षरित प्राप्तकर्ताओं की सूची में, इस डिवाइस द्वारा ज्ञात एक अन्य पासवर्ड स्टोर का आईडी शामिल है (%2)।
+        <translation type="unfinished">%1 की हस्ताक्षरित प्राप्तकर्ता सूचियों में किसी दूसरे पासवर्ड स्टोर की स्टोर आईडी है जिसे यह डिवाइस जानता है (%2)।
 
-यह तब होता है जब यह स्टोर यहां स्थानांतरित या कॉपी किया जाता है। यह तब भी होता है जब किसी ने इस स्टोर के हस्ताक्षरित सूचियों को यहां कॉपी किया।
+ऐसा तब होता है जब यह वही स्टोर है, जिसे इस फ़ोल्डर में स्थानांतरित या कॉपी किया गया है। ऐसा तब भी होता है जब किसी ने उस स्टोर की हस्ताक्षरित सूचियाँ इस स्टोर में कॉपी कर दी हों।
 
-क्या यह वही स्टोर था जिसे आपने स्थानांतरित या कॉपी किया? यदि नहीं, तो हस्ताक्षर कुंजी धारक द्वारा प्राप्तकर्ताओं को फिर से सहेजने तक, वे सूचियाँ अस्वीकारित रहेंगी।</translation>
+क्या यह वही स्टोर है, जिसे आपने स्थानांतरित या कॉपी किया है? “नहीं” चुनने पर वे सूचियाँ तब तक अस्वीकृत रहेंगी जब तक हस्ताक्षर कुंजी का कोई धारक “उपयोगकर्ता” से प्राप्तकर्ताओं को फिर से न सहेज दे।</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">एक ही पासवर्ड स्टोर?</translation>
+        <translation type="unfinished">वही पासवर्ड स्टोर?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3233,7 +3233,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">एक प्राप्तकर्ता कुंजी एक से अधिक कुंजियों से मेल खाती है</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता कुंजी दो बार मौजूद है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
@@ -3243,7 +3243,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">प्राप्तकर्ता कुंजी केवल एक उप-कुंजी है।</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता कुंजी केवल एक उपकुंजी है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3258,7 +3258,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1, keyring में एक कुंजी नहीं है, यह केवल %2 की एक उप-कुंजी है।</translation>
+        <translation type="unfinished">%1 कीरिंग में कोई कुंजी नहीं है, केवल %2 की एक उपकुंजी है</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3268,7 +3268,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">इसलिए, यह कुंजी इस सूची में कुछ भी एन्क्रिप्ट नहीं करती है। अगर वह कुंजी वही नहीं है जिसे लाइन का मतलब है, तो इसे की रिंग से हटाएं और फिर सही कुंजी आयात करें: अकेले आयात करने से दो कुंजियाँ ही रह जाती हैं। यदि वह सब-कुंजी स्वयं ही उद्देश्यपूर्ण है, तो &quot;!&quot; के साथ लाइन को समाप्त करें या उस कुंजी के फिंगरप्रिंट को लिखें जो इसे धारण करती है।</translation>
+        <translation type="unfinished">gpg उस दूसरी कुंजी के लिए एन्क्रिप्ट करेगा, इसलिए इस सूची के लिए कुछ भी एन्क्रिप्ट नहीं किया जाता। यदि वह कुंजी वह नहीं है जो इस पंक्ति से अभिप्रेत है, तो उसे कीरिंग से हटाएँ, फिर सही कुंजी आयात करें: केवल आयात करने से दो कुंजियों में यह पंक्ति मौजूद रह जाती है। यदि वही उपकुंजी अभिप्रेत है, तो पंक्ति के अंत में &quot;!&quot; लगाएँ, या उस कुंजी का फ़िंगरप्रिंट लिखें जिसमें वह मौजूद है।</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3613,9 +3613,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 के फ़ोल्डर में, प्राप्तकर्ताओं की जानकारी ऊपर वाले फ़ोल्डर से ली जाती है, और इस डिवाइस से सहे नहीं गए डेटा को इसमें संग्रहित किया जाता है। नया प्रविष्टि सहेजने पर यह: %2 पर एन्क्रिप्ट हो जाएगा।
+        <translation type="unfinished">%1 का फ़ोल्डर अपने प्राप्तकर्ता अपने ऊपर के किसी फ़ोल्डर से लेता है, और उसमें ऐसी प्रविष्टियाँ हैं जो इस डिवाइस से सहेजी नहीं गई थीं। सहेजने से नई प्रविष्टि इनके लिए एन्क्रिप्ट होती है: %2।
 
-यदि आपको यहां इस फ़ोल्डर की उम्मीद नहीं थी, तो संभवतः इसका नाम बदल दिया गया होगा या इसे किसी अन्य स्थान पर ले जाया गया होगा, और इसके प्राप्तकर्ताओं की सूची हटा दी गई होगी। फिर भी सहे?</translation>
+यदि आपको यहाँ इस फ़ोल्डर की उम्मीद नहीं थी, तो हो सकता है इसका नाम बदला गया हो या इसे स्थानांतरित किया गया हो, और इसकी अपनी प्राप्तकर्ता सूची हटा दी गई हो। फिर भी सहेजें?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4571,7 +4571,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">यह किसी अन्य कुंजी का एक उप-कुंजी है; उसी तरह से लिखा हुआ</translation>
+        <translation type="unfinished">केवल किसी अन्य कुंजी की उपकुंजी; जैसा लिखा था वैसा रखा गया</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

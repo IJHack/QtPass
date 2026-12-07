@@ -1343,7 +1343,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">La llista de destinataris signats %1 conté l&apos;ID de la botiga %2, que aquest dispositiu coneix un altre, i no s&apos;utilitza. Pot haver estat copiat aquí des d&apos;aquella botiga. Si aquesta botiga és aquella, si s&apos;ha mutat o copiat a aquesta carpeta, obriu-la de nou (canviant de perfils o reiniciant) i respodeu a la pregunta sobre ella.</translation>
+        <translation type="unfinished">La llista de destinataris signada %1 porta l&apos;ID de magatzem %2, amb el qual aquest dispositiu coneix un altre magatzem de contrasenyes, i no s&apos;utilitza. És possible que s&apos;hagi copiat aquí des d&apos;aquell magatzem. Si aquest magatzem és aquell, mogut o copiat a aquesta carpeta, torneu-lo a obrir (canvieu de perfil o reinicieu) i responeu la pregunta que se us fa.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -3024,16 +3024,16 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">Les llistes de destinataris signades en %1 contenen l&apos;ID del magatzem d&apos;una altra contrasenya que aquest dispositiu coneix (%2).
+        <translation type="unfinished">Les llistes de destinataris signades de %1 porten l&apos;ID de magatzem d&apos;un altre magatzem de contrasenyes que aquest dispositiu coneix (%2).
 
-Això passa quan aquest magatzem es mou o copia a aquesta carpeta. També passa quan algú copia les listes signades d&apos;aquest magatzem a aquesta.
+Això passa quan aquest és aquell magatzem, mogut o copiat a aquesta carpeta. També passa quan algú ha copiat les llistes signades d&apos;aquell magatzem dins d&apos;aquest.
 
-És el mateix magatzem, que has mogut o copiat? Si la resposta és no, aquestes listes romanen rebutjades fins que un usuari del &quot;sign key&quot; les resta de nou des dels &quot;users&quot;.</translation>
+És el mateix magatzem, mogut o copiat per vós? Amb No, aquestes llistes continuen rebutjades fins que algú que tingui la clau de signatura torni a desar els destinataris des d&apos;Usuaris.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Misma ubicació per a les contrasenyes?</translation>
+        <translation type="unfinished">El mateix magatzem de contrasenyes?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3495,7 +3495,7 @@ Voleu continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 no és una clau, sinó una subclau de %2</translation>
+        <translation type="unfinished">%1 no és una clau de l&apos;anell de claus, només una subclau de %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3505,7 +3505,7 @@ Voleu continuar?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">Aquesta clau s&apos;utilitzaria per a la criptografia, així que res no està crittat amb aquesta llista. Si aquesta clau no és la correcta, suprimeix-la del carnyola, i després importa la clau correcta: importar sola deixa dues claus que contenen la línia. Si aquesta subclau és la correcta, finalitza la línia amb &quot;!&quot;, o escriu el empremta digital de la clau que hi conté.</translation>
+        <translation type="unfinished">gpg xifraria per a aquella altra clau, de manera que no es xifra res per a aquesta llista. Si aquella clau no és la que la línia vol indicar, suprimiu-la de l&apos;anell de claus i després importeu la clau correcta: importar-la sense més deixa dues claus que corresponen a la línia. Si es vol indicar aquella subclau mateixa, acabeu la línia amb &quot;!&quot;, o escriviu l&apos;empremta de la clau que la conté.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3850,9 +3850,9 @@ Si no heu canviat qui pot llegir aquesta carpeta, és possible que la seva llist
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">La carpeta de %1 obté els seus destinataris d&apos;una carpeta que la precedeix, i conté entrades que no s&apos;han guardat des d&apos;aquest dispositiu. Guardar significa encriptar la nova entrada a: %2.
+        <translation type="unfinished">La carpeta de %1 pren els destinataris d&apos;una carpeta superior, i conté entrades que no s&apos;han desat des d&apos;aquest dispositiu. En desar, l&apos;entrada nova es xifra per a: %2.
 
-Si no esperàveu aquesta carpeta aquí, pot ser que hagi estat canviada de nom o traslladada, i la seva pròpia llista de destinataris s&apos;hagi eliminat. Però voleu guardar-la?</translation>
+Si no esperàveu aquesta carpeta aquí, és possible que s&apos;hagi canviat de nom o moguda, i que se n&apos;hagi suprimit la llista de destinataris pròpia. Voleu desar igualment?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4844,7 +4844,7 @@ Les entrades vermelles no són vàlides, no podreu xifrar.</translation>
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Només una subclau d&apos;una altra clau; conservada tal com està</translation>
+        <translation type="unfinished">Només és una subclau d&apos;una altra clau; es manté tal com està escrit</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>

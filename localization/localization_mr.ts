@@ -1299,7 +1299,7 @@ The value will still be saved as entered.</source>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">सिग्नेचर केलेल्या प्राप्तकर्त्यांची यादी %1 मध्ये स्टोअर आयडी %2 आहे, जी हे डिव्हाइस दुसऱ्या पासवर्ड स्टोअरबद्दल जाणते आणि याचा वापर केला जात नाही. हे स्टोअर इतरत्रून कॉपी केले गेले असावे. जर हे स्टोअर तेच असेल, तर ते येथे हलवा किंवा कॉपी करा आणि या फोल्डरमध्ये उघडा. (प्रोफाईल बदला किंवा डिव्हाइस रीस्टार्ट करा) आणि त्याबद्दलचे प्रश्न उत्तर द्या.</translation>
+        <translation type="unfinished">स्वाक्षरी केलेल्या प्राप्तकर्ता यादी %1 मध्ये स्टोअर आयडी %2 आहे, ज्याने हे डिव्हाइस दुसरे पासवर्ड स्टोअर ओळखते, आणि ती वापरली जात नाही. ती त्या स्टोअरमधून येथे कॉपी केली गेली असू शकते. हे स्टोअर तेच स्टोअर असल्यास, जे या फोल्डरमध्ये हलवले किंवा कॉपी केले आहे, ते पुन्हा उघडा (प्रोफाइल बदला किंवा पुन्हा सुरू करा) आणि त्याबद्दलच्या प्रश्नाला उत्तर द्या.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -2815,16 +2815,16 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">%1 मध्ये स्वाक्षरी केलेल्या प्राप्तकर्त्यांची यादी, हे डिव्हाइसला माहीत असलेले दुसरे पासवर्ड स्टोरेज दर्शवते (%2).
+        <translation type="unfinished">%1 च्या स्वाक्षरी केलेल्या प्राप्तकर्ता याद्यांमध्ये या डिव्हाइसला माहीत असलेल्या दुसऱ्या पासवर्ड स्टोअरचा स्टोअर आयडी आहे (%2).
 
-जेव्हा हे स्टोरेज येथे हलवले किंवा कॉपी केले जाते, तेव्हा ते तसेच होते. तसेच, जेव्हा कोणी हे स्टोरेजच्या स्वाक्षरी केलेल्या याद्या इथे कॉपी करतो, तेव्हाही ते तसेच असते.
+हे तेच स्टोअर असून ते या फोल्डरमध्ये हलवले किंवा कॉपी केले असेल तेव्हा असे होते. कोणी त्या स्टोअरच्या स्वाक्षरी केलेल्या याद्या या स्टोअरमध्ये कॉपी केल्या असतील तेव्हाही असे होते.
 
-तुम्ही स्वतःच हे स्टोरेज हलवले आहे का? &apos;नाही&apos; असल्यास, स्वाक्षरी की वापरून पुन्हा प्राप्तकर्त्यांची माहिती सेव्ह होईपर्यंत या याद्यांना प्रवेश नाकारला जाईल.</translation>
+हे तेच स्टोअर आहे का, जे तुम्ही हलवले किंवा कॉपी केले? &quot;नाही&quot; निवडल्यास, स्वाक्षरी कीचा धारक &quot;वापरकर्ते&quot; मधून प्राप्तकर्ते पुन्हा जतन करेपर्यंत त्या याद्या नाकारलेल्या राहतील.</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">समान पासवर्ड साठवण?</translation>
+        <translation type="unfinished">तेच पासवर्ड स्टोअर?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3233,7 +3233,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="590"/>
         <source>A recipient key is held twice</source>
-        <translation type="unfinished">एक प्राप्तकर्ता की एकापेक्षा जास्त कींशी जुळते</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता की दोनदा आहे</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="589"/>
@@ -3243,7 +3243,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">प्राप्तीसाठी दिलेली की (key) ही फक्त एक उप-की आहे</translation>
+        <translation type="unfinished">एक प्राप्तकर्ता की फक्त उपकी आहे</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3258,7 +3258,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 हे की (key) नाही, तर ते फक्त %2 चा उप-की आहे</translation>
+        <translation type="unfinished">%1 ही कीरिंगमधील की नाही, फक्त %2 ची उपकी आहे</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3268,7 +3268,7 @@ Continue?</source>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">GPG त्या इतर की वापरून एन्क्रिप्ट करेल, त्यामुळे या यादीमध्ये काहीही एन्क्रिप्ट झालेले नाही. जर ती की अपेक्षित नसेल, तर ते &apos;की रिंग&apos;मधून हटवा आणि योग्य की आयात करा: फक्त आयात केल्याने दोन की राहतील. जर ती सब-की अपेक्षित असेल, तर ओळ &quot;!&quot; ने समाप्त करा किंवा ती कोणत्या की वापरली आहे त्याचे फिंगरप्रिंट लिहा.</translation>
+        <translation type="unfinished">gpg त्या दुसऱ्या कीसाठी एन्क्रिप्ट करेल, म्हणून या यादीसाठी काहीही एन्क्रिप्ट केले जात नाही. ती की या ओळीला अभिप्रेत असलेली की नसल्यास, ती कीरिंगमधून हटवा, नंतर योग्य की आयात करा: फक्त आयात केल्याने दोन कींमध्ये ही ओळ राहते. तीच उपकी अभिप्रेत असल्यास, ओळीच्या शेवटी &quot;!&quot; लावा, किंवा ती ज्या कीमध्ये आहे तिचा फिंगरप्रिंट लिहा.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3613,9 +3613,9 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">%1 मधील फोल्डर, त्याच्या वरच्या फोल्डरमधून प्राप्तकर्त्यांची माहिती घेते आणि या डिव्हाइसवरून सेव्ह न केलेले नोंदी साठवते. नवीन नोंद सेव्ह केल्यावर, ती खालील ठिकाणी एन्क्रिप्ट केली जाईल: %2.
+        <translation type="unfinished">%1 चे फोल्डर त्याचे प्राप्तकर्ते वरील फोल्डरकडून घेते, आणि त्यात या डिव्हाइसवरून जतन न केलेल्या एंट्री आहेत. जतन केल्याने नवीन एंट्री यांच्यासाठी एन्क्रिप्ट होईल: %2.
 
-जर तुम्हाला हे फोल्डर येथे अपेक्षित नसेल, तर ते बदललेले किंवा हलवलेले असू शकते, आणि त्याचे स्वतःचे प्राप्तकर्ता सूची काढले गेले असण्याची शक्यता आहे. तरीही सेव्ह करायचे आहे?</translation>
+हे फोल्डर येथे अपेक्षित नसल्यास, त्याचे नाव बदलले गेले असेल किंवा ते हलवले गेले असेल, आणि त्याची स्वतःची प्राप्तकर्ता यादी काढली गेली असेल. तरीही जतन करायचे?</translation>
     </message>
     <message>
         <location filename="../src/passworddialog.cpp" line="274"/>
@@ -4083,7 +4083,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="104"/>
         <source>Git pull failed: %1</source>
-        <translation type="unfinished">गिट पुल अयशस्वी: %1</translation>
+        <translation type="unfinished">Git पुल अयशस्वी: %1</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="169"/>
@@ -4098,7 +4098,7 @@ An entry copied in from another folder can end up here this way. Go on anyway?</
     <message>
         <location filename="../src/realpass.cpp" line="576"/>
         <source>Cannot check the recipient lists</source>
-        <translation type="unfinished">प्राप्तकर्ता सूच्या तपासता येत नाहीत</translation>
+        <translation type="unfinished">प्राप्तकर्ता याद्या तपासता येत नाहीत</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="248"/>
@@ -4200,7 +4200,7 @@ Commit, remove or ignore them with Git first, then try again.</source>
     <message>
         <location filename="../src/realpass.cpp" line="985"/>
         <source>Saved, not committed</source>
-        <translation type="unfinished">सेव्ह केले, पण कमिट केले नाही</translation>
+        <translation type="unfinished">जतन केले, पण कमिट केले नाही</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="986"/>
@@ -4571,7 +4571,7 @@ Plain entries have a trusted encryption key, select these to allow other people 
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">एका मुख्य की चा उप-कुंजी; जसाच्या तसा ठेवला आहे</translation>
+        <translation type="unfinished">फक्त दुसऱ्या कीची उपकी; लिहिल्याप्रमाणे ठेवले</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>
