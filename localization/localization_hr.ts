@@ -11,7 +11,7 @@
     <message>
         <location filename="../src/clipboardmanager.cpp" line="287"/>
         <source>Clipboard restored</source>
-        <translation type="unfinished">Međuspremnik vraćen</translation>
+        <translation>Međuspremnik obnovljen</translation>
     </message>
     <message>
         <location filename="../src/clipboardmanager.cpp" line="288"/>
@@ -718,7 +718,7 @@ email</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="548"/>
         <source>%1 signs with the same key for another store. A recipient list signed for one of these stores is accepted in the other: use a separate signing key for each store whose recipients differ.</source>
-        <translation type="unfinished">%1 potpisuje istim ključem i za drugo spremište. Popis primatelja potpisan za jedno od tih spremišta prihvaća se i u drugom: za svako spremište s različitim primateljima koristite zaseban ključ za potpisivanje.</translation>
+        <translation>%1 potpisuje s istim ključem i za drugo spremište. Popis primatelja potpisan za jedno od tih spremišta prihvaća se i u drugom: za svako spremište s različitim primateljima, koristi zaseban ključ za potpisivanje.</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="576"/>
@@ -766,7 +766,7 @@ Vrijednost će ipak biti spremljena kako je unesena.</translation>
     <message>
         <location filename="../src/configdialog.cpp" line="871"/>
         <source>Would you like to create a password store at %1?</source>
-        <translation>Želite li stvoriti spremište lozinki na %1?</translation>
+        <translation>Želiš li stvoriti spremište lozinki na %1?</translation>
     </message>
     <message>
         <location filename="../src/configdialog.cpp" line="878"/>
@@ -1188,7 +1188,7 @@ e-mail</translation>
         <location filename="../src/firstrunwizard.cpp" line="169"/>
         <location filename="../src/firstrunwizard.cpp" line="193"/>
         <source>Password store not initialised</source>
-        <translation>Spremište za lozinke nije inicijalizirano</translation>
+        <translation>Spremište lozinki nije inicijalizirano</translation>
     </message>
     <message>
         <location filename="../src/firstrunwizard.cpp" line="176"/>
@@ -1280,19 +1280,19 @@ e-mail</translation>
         <location filename="../src/gpgidgeneration.cpp" line="522"/>
         <source>The list carries more than one store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Popis sadrži više od jednog retka s ID-om spremišta.</translation>
+        <translation>Popis sadrži više od jednog retka s ID-om spremišta.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="533"/>
         <source>The store ID line is malformed: %1</source>
         <extracomment>The store ID line is the line of a signed recipient list (.gpg-id) that names the password store by its ID. &quot;Store&quot; is the password store, not a shop.</extracomment>
-        <translation type="unfinished">Redak s ID-om spremišta nije ispravno oblikovan: %1</translation>
+        <translation>Redak s ID-om spremišta je ispravan: %1</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="617"/>
         <source>The list carries a store ID line but no generation line.</source>
         <extracomment>The store ID line names the password store by its ID; see the other store ID line messages.</extracomment>
-        <translation type="unfinished">Popis sadrži redak s ID-om spremišta, ali ne i redak generacije.</translation>
+        <translation>Popis sadrži redak s ID-om spremišta, ali nijedan redak generacije.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="736"/>
@@ -1344,12 +1344,12 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">Potpisani popis primatelja %1 nosi ID spremišta %2, pod kojim ovaj uređaj poznaje drugo spremište lozinki, i ne koristi se. Možda je ovamo kopiran iz tog spremišta. Ako je ovo spremište to spremište, premješteno ili kopirano u ovu mapu, otvori ga ponovno (promijeni profil ili ponovno pokreni program) i odgovori na pitanje o njemu.</translation>
+        <translation>Potpisani popis primatelja %1 nosi ID spremišta %2, pod kojim ovaj uređaj poznaje drugo spremište lozinki, i ne koristi se. Možda je ovamo kopiran iz tog spremišta. Ako je ovo spremište to spremište, premješteno ili kopirano u ovu mapu, otvori ga ponovno (promijeni profil ili ponovno pokreni program) i odgovori na pitanje o njemu.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
         <source>The signed recipient list %1 is generation %2, the same generation as a different list this device accepted before. Either two devices saved recipients at the same time (Git will have shown the conflict), or an authentic list of that generation was swapped in. %3</source>
-        <translation>Potpisani popis primatelja %1 pripada generaciji %2, istoj generaciji kao i neki drugi popis koji je ovaj uređaj prije prihvatio. Ili su dva uređaja istodobno spremila primatelje (Git je u tom slučaju prikazao sukob), ili je umjesto njega podmetnut autentičan popis te generacije. %3</translation>
+        <translation>Potpisani popis primatelja %1 pripada generaciji %2, istoj generaciji kao i neki drugi popis koji je ovaj uređaj prije prihvatio. Dva uređaja su istodobno spremila primatelje (Git bi u tom slučaju prikazao konflikt) ili je umjesto njega podmetnut autentičan popis te generacije. %3</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="898"/>
@@ -1359,13 +1359,13 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="913"/>
         <source>The signed recipient list %1 was written for another password store (store ID %2; this device knows this store as %3) and is not used. It may have been copied here from a store signed with the same key. If this store was set up again instead, removing %4 forgets the store IDs this device knows.</source>
-        <translation type="unfinished">Potpisani popis primatelja %1 zapisan je za drugo spremište lozinki (ID spremišta %2; ovaj uređaj poznaje ovo spremište kao %3) i ne koristi se. Možda je ovamo kopiran iz spremišta potpisanog istim ključem. Ako je pak ovo spremište ponovno postavljeno, uklanjanjem %4 zaboravljaju se ID-ovi spremišta koje ovaj uređaj poznaje.</translation>
+        <translation>Potpisani popis primatelja %1 zapisan je za drugo spremište lozinki (ID spremišta %2; ovaj uređaj poznaje ovo spremište kao %3) i ne koristi se. Možda je ovamo kopiran iz spremišta potpisanog istim ključem. Ako je pak ovo spremište ponovno postavljeno, uklanjanjem %4 zaboravljaju se ID-ovi spremišta koje ovaj uređaj poznaje.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="931"/>
         <source>The signed recipient list %1 carries no store ID line, while this device knows this store by its ID %2: it may have been written for another store and copied here, or by an older QtPass. A holder of the signing key gets through by opening Users, selecting the recipients afresh and saving, which writes the store ID line.</source>
         <extracomment>The store ID line is the line of a signed recipient list that names the password store by its ID (%2 here).</extracomment>
-        <translation type="unfinished">Potpisani popis primatelja %1 nema redak s ID-om spremišta, a ovaj uređaj poznaje ovo spremište po njegovom ID-u %2: popis je možda zapisan za drugo spremište i kopiran ovamo ili ga je zapisala starija verzija programa QtPass. Imatelj ključa za potpisivanje može nastaviti tako da otvori Korisnike, ponovno odabere primatelje i spremi, čime se zapisuje redak s ID-om spremišta.</translation>
+        <translation>Potpisani popis primatelja %1 nema redak s ID-om spremišta, a ovaj uređaj poznaje ovo spremište po njegovom ID-u %2: popis je možda zapisan za drugo spremište i kopiran ovamo ili ga je zapisala starija verzija programa QtPass. Nositelj ključa za potpisivanje može nastaviti tako da otvori Korisnike, ponovno odabere primatelje i spremi, čime se zapisuje redak s ID-om spremišta.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="1016"/>
@@ -1470,7 +1470,7 @@ e-mail</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="575"/>
         <source>%1 is not inside the password store, or a folder name on the way holds a line break or another control character, which a signed list cannot record.</source>
-        <translation type="unfinished">%1 nije unutar spremišta lozinki ili ime mape na putu sadrži prijelom retka ili drugi kontrolni znak, koji potpisana lista ne može zabilježiti.</translation>
+        <translation>%1 nije unutar spremišta lozinki ili ime mape na putu sadrži prijelom retka ili drugi kontrolni znak, koji potpisani popis ne može zabilježiti.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="682"/>
@@ -1632,7 +1632,7 @@ Nećeš moći dešifrirati novododane lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1741"/>
         <source>The password store&apos;s Git repository has unmerged files. Resolve the conflict with Git before re-encrypting.</source>
-        <translation type="unfinished">Git repozitorij spremišta lozinki ima nespojene datoteke. Riješite sukob u Gitu prije ponovnog šifriranja.</translation>
+        <translation>Git repozitorij spremišta lozinki ima nespojene datoteke. Riješi konflikt u Gitu prije ponovnog šifriranja.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="2481"/>
@@ -1731,7 +1731,7 @@ Nećeš moći dešifrirati novododane lozinke!</translation>
     <message>
         <location filename="../src/imitatepass.cpp" line="1992"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
-        <translation>Git pull je u spremištu ostavio nespojene datoteke. Riješi sukob prije ponovnog šifriranja.</translation>
+        <translation>Git pull je u spremištu ostavio nespojene datoteke. Riješi konflikt prije ponovnog šifriranja.</translation>
     </message>
     <message>
         <location filename="../src/imitatepass.cpp" line="1775"/>
@@ -2125,10 +2125,10 @@ Ponovno šifriranje nije dovršeno, pa su neki ili svi unosi još uvijek šifrir
     <message numerus="yes">
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
-        <translation type="unfinished">
-            <numerusform>gpg nije završio uvoz unutar %n sekunde i zaustavljen je. Dio ključa možda je već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
-            <numerusform>gpg nije završio uvoz unutar %n sekunde i zaustavljen je. Dio ključa možda je već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
-            <numerusform>gpg nije završio uvoz unutar %n sekundi i zaustavljen je. Dio ključa možda je već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
+        <translation>
+            <numerusform>gpg nije završio uvoz unutar %n sekunde i zaustavljen je. Dio ključa je možda već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
+            <numerusform>gpg nije završio uvoz unutar %n sekunde i zaustavljen je. Dio ključa je možda već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
+            <numerusform>gpg nije završio uvoz unutar %n sekundi i zaustavljen je. Dio ključa je možda već u tvom privjesku ključeva: provjeri ga pomoću gpg --list-keys prije nego što ga upotrijebiš.</numerusform>
         </translation>
     </message>
     <message>
@@ -3272,7 +3272,7 @@ Ipak zaustaviti?</translation>
     <message numerus="yes">
         <location filename="../src/mainwindow.cpp" line="2485"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
@@ -4006,7 +4006,7 @@ Ako nisi očekivao ovu mapu ovdje, možda je preimenovana ili premještena, a nj
     <message numerus="yes">
         <location filename="../src/plainmessagebox.cpp" line="156"/>
         <source>... and %n more</source>
-        <translation type="unfinished">
+        <translation>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
             <numerusform>... i još %n</numerusform>
