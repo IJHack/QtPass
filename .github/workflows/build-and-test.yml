@@ -232,7 +232,8 @@ jobs:
           wintar="$(cygpath -u "$SYSTEMROOT")/System32/tar.exe"
           "$wintar" -xf sccache.zip --strip-components=1 '*/sccache.exe'
           "$wintar" -xf jom.zip jom.exe
-          test -f sccache.exe && test -f jom.exe
+          test -f sccache.exe
+          test -f jom.exe
           cygpath -w "$tools" >> "$GITHUB_PATH"
           echo "SCCACHE_DIR=$(cygpath -w "$(cygpath -u "$RUNNER_TEMP")/sccache")" >> "$GITHUB_ENV"
 
