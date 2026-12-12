@@ -1,5 +1,8 @@
 <map id="UsersDialog::showRecipientWarning" name="UsersDialog::showRecipientWarning">
-<area shape="rect" id="Node000001" title="Show text above the key list in bold red, for a recipient list that could not be verified." alt="" coords="5,5,209,50"/>
-<area shape="rect" id="Node000002" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="257,14,384,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,25,244,27,238,28,209,30"/>
+<area shape="rect" id="Node000001" title="Show text above the key list in bold red, for a recipient list that could not be verified." alt="" coords="5,36,209,80"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="264,5,392,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,37,251,32,246,34,210,43"/>
+<area shape="rect" id="Node000003" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="257,81,399,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,72,244,80,238,81,209,78"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="290,80,284,72,289,63,304,57,328,55,354,57,369,66,364,66,352,62,328,60,305,62,292,67,289,72,295,82"/>
 </map>

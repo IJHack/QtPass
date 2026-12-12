@@ -1,42 +1,45 @@
 <map id="MainWindow::passwordFromFileToClipboard" name="MainWindow::passwordFromFileToClipboard">
-<area shape="rect" id="Node000001" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="5,76,213,120"/>
-<area shape="rect" id="Node000002" href="$class_qt_pass.html#aa1918767cdefea447f1c90272fd95966" title="The clipboard handling for this application instance." alt="" coords="307,5,440,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,73,260,43,294,36,290,39,261,48,173,77"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#aae7cd7af04cedf4a17ede44bffafec89" title="Display a transient message in the text panel." alt="" coords="288,57,458,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,85,275,80,271,83,214,90"/>
-<area shape="rect" id="Node000005" href="$class_file_content.html#ad4c28b38d683a03cff0dd83ab23afee7" title="Whether an entry&#39;s first line holds a TOTP shared secret rather than a password." alt="" coords="261,109,486,137"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="212,105,247,110,243,112,214,110"/>
-<area shape="rect" id="Node000018" href="$class_file_content.html#a41f00506abcd1629b156219f4acb0f1a" title="The password of an entry: its first line, without the carriage return of a CRLF line end." alt="" coords="277,161,470,189"/>
-<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="174,118,261,146,296,157,290,158,260,151,174,123"/>
-<area shape="rect" id="Node000004" href="$class_util.html#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n..." alt="" coords="534,57,727,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="459,69,521,70,516,72,460,74"/>
-<area shape="rect" id="Node000006" href="$class_file_content.html#ae7b71f0b3d4b07a54068afe8699abb9b" title="Whether text holds an otpauth URI anywhere: after a list dash, in quotes, behind other text or a seco..." alt="" coords="536,109,725,137"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="486,121,523,123,518,124,487,126"/>
-<area shape="rect" id="Node000007" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="570,185,691,213"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="440,135,487,147,579,179,574,180,485,152,440,140"/>
-<area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="588,184,581,176,587,167,604,161,631,159,660,161,677,170,672,170,658,166,631,164,605,166,590,171,587,176,593,186"/>
-<area shape="rect" id="Node000008" href="$filecontent_8cpp.html#a5bdca692129830dd78bdf3b23c6a6909" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="825,97,933,125"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="666,182,774,141,812,131,817,129,776,146,668,187"/>
-<area shape="rect" id="Node000009" href="$filecontent_8cpp.html#a7986f3a7df9713a52e8ba0227e179230" title="Shorthand for the public FileContent::isOtpUriValue." alt="" coords="1043,123,1118,150"/>
-<area shape="poly" id="edge21_Node000007_Node000009" title=" " alt="" coords="691,188,1030,143,1025,144,692,193"/>
-<area shape="rect" id="Node000011" href="$filecontent_8cpp.html#a6159791af25b399e08098b04e888f7f0" title="Whether value is written as a TOTP seed: base32 letters and the digits 2 to 7 only (either case; whit..." alt="" coords="823,223,935,250"/>
-<area shape="poly" id="edge13_Node000007_Node000011" title=" " alt="" coords="692,206,811,226,805,226,691,211"/>
-<area shape="rect" id="Node000017" href="$class_file_content.html#a5f014b99069094d17a41fce67a3a9b8f" title="Whether a field name designates the one&#45;time password field." alt="" coords="775,275,983,302"/>
-<area shape="poly" id="edge20_Node000007_Node000017" title=" " alt="" coords="662,211,715,235,776,259,804,270,799,270,774,264,713,240,661,216"/>
-<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="844,96,839,88,843,79,857,73,879,71,903,73,917,82,912,82,901,78,879,76,858,78,847,83,844,88,849,98"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="933,115,1031,130,1025,130,933,121"/>
-<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="1047,121,1041,114,1046,104,1059,98,1080,96,1103,99,1117,108,1112,107,1102,104,1080,101,1060,103,1049,108,1047,113,1052,123"/>
-<area shape="rect" id="Node000010" href="$class_file_content.html#af99e299f227bbdd4714c429004152742" title="Whether a field value is an otpauth URI, and therefore a secret." alt="" coords="1178,123,1370,150"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="1118,134,1165,136,1159,137,1118,139"/>
-<area shape="poly" id="edge14_Node000011_Node000011" title=" " alt="" coords="844,221,839,214,843,204,857,198,879,196,903,199,917,208,912,207,901,204,879,201,858,203,847,208,844,213,849,223"/>
-<area shape="rect" id="Node000012" href="$class_totp.html#af023ce3487d15c2e290419ddd1ea0699" title="Convenience validity test, for UI feedback." alt="" coords="1031,223,1130,250"/>
-<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="936,234,1017,236,1012,237,936,239"/>
-<area shape="rect" id="Node000013" href="$class_totp.html#a6acbc69133a69635bd907e037a001fda" title="Parse an OTP configuration string." alt="" coords="1228,223,1320,250"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="1130,234,1215,236,1210,237,1130,239"/>
-<area shape="rect" id="Node000014" href="$class_base32.html#aab3feed3644b481794685b42410cf1e1" title="Decode strict RFC 4648 base32 data." alt="" coords="1437,196,1561,224"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="1321,228,1419,219,1424,219,1321,234"/>
-<area shape="rect" id="Node000015" href="$class_base32.html#a251fbe9bbf3a490d0660690182de2fcb" title="Make human&#45;entered base32 text decodable." alt="" coords="1418,248,1580,276"/>
-<area shape="poly" id="edge18_Node000013_Node000015" title=" " alt="" coords="1321,239,1406,251,1400,251,1321,244"/>
-<area shape="rect" id="Node000016" href="$class_base32.html#a7d94c98c53b66296c785fe80dbe1c0f0" title="Append &#39;=&#39; padding up to a multiple of 8 characters." alt="" coords="1628,248,1780,276"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="1580,259,1615,262,1609,262,1580,264"/>
+<area shape="rect" id="Node000001" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="5,100,213,144"/>
+<area shape="rect" id="Node000002" href="$class_qt_pass.html#aa1918767cdefea447f1c90272fd95966" title="The clipboard handling for this application instance." alt="" coords="307,29,440,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,97,260,67,294,60,290,63,261,72,173,101"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#aae7cd7af04cedf4a17ede44bffafec89" title="Display a transient message in the text panel." alt="" coords="288,81,458,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,109,275,104,271,107,214,114"/>
+<area shape="rect" id="Node000006" href="$class_file_content.html#ad4c28b38d683a03cff0dd83ab23afee7" title="Whether an entry&#39;s first line holds a TOTP shared secret rather than a password." alt="" coords="261,133,486,161"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="212,129,247,134,243,136,214,134"/>
+<area shape="rect" id="Node000019" href="$class_file_content.html#a41f00506abcd1629b156219f4acb0f1a" title="The password of an entry: its first line, without the carriage return of a CRLF line end." alt="" coords="277,185,470,213"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="174,142,261,170,296,181,290,182,260,175,174,147"/>
+<area shape="rect" id="Node000004" href="$class_util.html#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n..." alt="" coords="534,5,727,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="444,78,485,66,533,43,560,37,555,39,535,48,487,71,446,83"/>
+<area shape="rect" id="Node000005" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="560,81,702,109"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="459,93,546,94,541,96,460,98"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="588,80,581,72,587,63,604,57,631,55,660,57,677,66,672,66,658,62,631,60,605,62,590,67,587,72,593,81"/>
+<area shape="rect" id="Node000007" href="$class_file_content.html#ae7b71f0b3d4b07a54068afe8699abb9b" title="Whether text holds an otpauth URI anywhere: after a list dash, in quotes, behind other text or a seco..." alt="" coords="536,133,725,161"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="486,145,523,147,518,148,487,150"/>
+<area shape="rect" id="Node000008" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="570,209,691,237"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="440,159,487,171,579,203,574,204,485,176,440,164"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="588,208,581,200,587,191,604,185,631,183,660,185,677,194,672,194,658,190,631,188,605,190,590,195,587,200,593,210"/>
+<area shape="rect" id="Node000009" href="$filecontent_8cpp.html#a5bdca692129830dd78bdf3b23c6a6909" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="825,121,933,149"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="666,206,774,165,812,155,817,153,776,170,668,211"/>
+<area shape="rect" id="Node000010" href="$filecontent_8cpp.html#a7986f3a7df9713a52e8ba0227e179230" title="Shorthand for the public FileContent::isOtpUriValue." alt="" coords="1043,147,1118,174"/>
+<area shape="poly" id="edge23_Node000008_Node000010" title=" " alt="" coords="691,212,1030,167,1025,168,692,217"/>
+<area shape="rect" id="Node000012" href="$filecontent_8cpp.html#a6159791af25b399e08098b04e888f7f0" title="Whether value is written as a TOTP seed: base32 letters and the digits 2 to 7 only (either case; whit..." alt="" coords="823,247,935,274"/>
+<area shape="poly" id="edge15_Node000008_Node000012" title=" " alt="" coords="692,230,811,250,805,250,691,235"/>
+<area shape="rect" id="Node000018" href="$class_file_content.html#a5f014b99069094d17a41fce67a3a9b8f" title="Whether a field name designates the one&#45;time password field." alt="" coords="775,299,983,326"/>
+<area shape="poly" id="edge22_Node000008_Node000018" title=" " alt="" coords="662,235,715,259,776,283,804,294,799,294,774,288,713,264,661,240"/>
+<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="844,120,839,112,843,103,857,97,879,95,903,97,917,106,912,106,901,102,879,100,858,102,847,107,844,112,849,122"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="933,139,1031,154,1025,154,933,145"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="1047,145,1041,138,1046,128,1059,122,1080,120,1103,123,1117,132,1112,131,1102,128,1080,125,1060,127,1049,132,1047,137,1052,147"/>
+<area shape="rect" id="Node000011" href="$class_file_content.html#af99e299f227bbdd4714c429004152742" title="Whether a field value is an otpauth URI, and therefore a secret." alt="" coords="1178,147,1370,174"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="1118,158,1165,160,1159,161,1118,163"/>
+<area shape="poly" id="edge16_Node000012_Node000012" title=" " alt="" coords="844,245,839,238,843,228,857,222,879,220,903,223,917,232,912,231,901,228,879,225,858,227,847,232,844,237,849,247"/>
+<area shape="rect" id="Node000013" href="$class_totp.html#af023ce3487d15c2e290419ddd1ea0699" title="Convenience validity test, for UI feedback." alt="" coords="1031,247,1130,274"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="936,258,1017,260,1012,261,936,263"/>
+<area shape="rect" id="Node000014" href="$class_totp.html#a6acbc69133a69635bd907e037a001fda" title="Parse an OTP configuration string." alt="" coords="1228,247,1320,274"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="1130,258,1215,260,1210,261,1130,263"/>
+<area shape="rect" id="Node000015" href="$class_base32.html#aab3feed3644b481794685b42410cf1e1" title="Decode strict RFC 4648 base32 data." alt="" coords="1437,220,1561,248"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="1321,252,1419,243,1424,243,1321,258"/>
+<area shape="rect" id="Node000016" href="$class_base32.html#a251fbe9bbf3a490d0660690182de2fcb" title="Make human&#45;entered base32 text decodable." alt="" coords="1418,272,1580,300"/>
+<area shape="poly" id="edge20_Node000014_Node000016" title=" " alt="" coords="1321,263,1406,275,1400,275,1321,268"/>
+<area shape="rect" id="Node000017" href="$class_base32.html#a7d94c98c53b66296c785fe80dbe1c0f0" title="Append &#39;=&#39; padding up to a multiple of 8 characters." alt="" coords="1628,272,1780,300"/>
+<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="1580,283,1615,286,1609,286,1580,288"/>
 </map>

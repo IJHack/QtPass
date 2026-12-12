@@ -1,5 +1,8 @@
 <map id="ProcessOutputPanel::append" name="ProcessOutputPanel::append">
-<area shape="rect" id="Node000001" title="Append output, one numbered line per non&#45;empty input line." alt="" coords="5,5,156,50"/>
+<area shape="rect" id="Node000001" title="Append output, one numbered line per non&#45;empty input line." alt="" coords="5,48,156,93"/>
 <area shape="rect" id="Node000002" href="$class_process_output_panel.html#a1e8ed5d1bb9c3ce3568609cbf8d47ea7" title="Drop the oldest text blocks once the document holds more than MaxLines; called after every append()." alt="" coords="204,5,354,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,25,191,27,186,28,156,30"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,52,191,46,186,48,157,57"/>
+<area shape="rect" id="Node000003" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="208,98,350,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,83,197,94,192,94,156,89"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="244,96,239,89,243,79,257,73,279,71,302,74,316,83,311,82,301,79,279,76,258,78,247,83,244,89,249,98"/>
 </map>

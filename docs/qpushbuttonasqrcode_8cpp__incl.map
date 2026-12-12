@@ -1,11 +1,17 @@
 <map id="src/qpushbuttonasqrcode.cpp" name="src/qpushbuttonasqrcode.cpp">
-<area shape="rect" id="Node000001" title="Implements QPushButtonAsQRCode: icon setup and the click re&#45;emit." alt="" coords="132,5,343,33"/>
+<area shape="rect" id="Node000001" title="Implements QPushButtonAsQRCode: icon setup and the click re&#45;emit." alt="" coords="208,5,419,33"/>
 <area shape="rect" id="Node000002" href="$qpushbuttonasqrcode_8h.html" title="Icon button that asks for a stored secret to be shown as a QR code." alt="" coords="5,81,179,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,35,133,76,130,71,213,32"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="203,81,272,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="239,31,240,66,235,64,236,36"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="296,81,355,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="254,31,301,71,296,71,252,36"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="272,36,147,78,145,73,276,32"/>
+<area shape="rect" id="Node000004" href="$themedicon_8h.html" title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette." alt="" coords="202,81,312,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="305,32,278,71,275,67,301,35"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="336,81,405,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="324,31,354,69,349,68,323,36"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="429,81,488,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="340,31,422,73,417,74,339,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="39,157,145,184"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,107,95,142,89,140,90,111"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="198,157,256,184"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="254,108,240,144,236,140,250,111"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="280,157,349,184"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="269,107,298,145,293,144,266,112"/>
 </map>

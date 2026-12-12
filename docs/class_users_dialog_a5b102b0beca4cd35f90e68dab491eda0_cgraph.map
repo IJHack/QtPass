@@ -3,9 +3,12 @@
 <area shape="rect" id="Node000002" href="$class_pass.html#a3058d3741957dc2afd1d763f0a084d49" title="A message naming each line keyLinesHeldTwice() found and what the user can do about it." alt="" coords="249,5,450,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,62,242,53,238,55,198,67"/>
 <area shape="rect" id="Node000003" href="$class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99" title="List line as a ticked row of its own, named by why, so OK writes it back as it was." alt="" coords="248,74,451,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,85,235,87,229,88,200,90"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="199,85,235,87,229,88,201,90"/>
 <area shape="rect" id="Node000004" href="$class_users_dialog.html#a3af163e9ad85e7f272460ba74c6fccc4" title="Show text above the key list in bold red, for a recipient list that could not be verified." alt="" coords="248,125,451,170"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="197,108,243,121,237,121,197,113"/>
-<area shape="rect" id="Node000005" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="499,134,626,162"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="451,145,486,148,481,148,451,150"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="197,108,243,121,237,122,197,113"/>
+<area shape="rect" id="Node000005" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="506,95,634,123"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="451,127,488,123,494,122,452,132"/>
+<area shape="rect" id="Node000006" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="499,171,641,199"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="452,162,486,170,481,170,451,168"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="532,169,526,162,531,153,546,147,570,145,596,147,612,156,606,155,595,152,570,150,547,152,535,157,531,162,537,172"/>
 </map>

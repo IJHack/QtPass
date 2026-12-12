@@ -7,110 +7,113 @@
 <area shape="rect" id="Node000004" href="$class_totp.html#ab9e119555f7a25be2c61a8780e041365" title="One sentence for the user on why a configuration gives no code." alt="" coords="324,125,435,153"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="121,298,174,230,212,194,255,164,281,152,311,145,307,149,283,157,258,168,216,198,178,234,126,300"/>
 <area shape="rect" id="Node000005" href="$class_template_i_o.html#a5396bc2abe581bb25003d9c735ac14fd" title="The field names of the template in the settings: one per line, with comment lines (starting with #,..." alt="" coords="304,177,454,205"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="132,298,186,255,220,234,256,215,291,204,288,208,258,220,223,238,190,260,136,301"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="131,298,186,255,220,234,256,215,291,204,288,208,258,220,223,238,190,260,136,301"/>
 <area shape="rect" id="Node000006" href="$class_main_window.html#aae7cd7af04cedf4a17ede44bffafec89" title="Display a transient message in the text panel." alt="" coords="294,229,464,257"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="167,297,256,267,293,259,289,263,257,272,170,301"/>
-<area shape="rect" id="Node000008" href="$class_totp.html#a48931c8c589844c1b5c6334287931594" title="Generate the code for the current wall&#45;clock time." alt="" coords="308,281,451,309"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="208,310,294,302,290,306,211,314"/>
-<area shape="rect" id="Node000012" href="$class_file_content.html#ad196088dd0d816ee3c1311a4448940d2" title="The entry&#39;s raw one&#45;time password configuration, if it has one." alt="" coords="296,333,462,361"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="208,329,283,336,279,340,211,334"/>
-<area shape="rect" id="Node000013" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="1121,479,1276,506"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="128,342,184,393,219,419,258,439,370,478,488,504,607,520,725,527,837,527,940,522,1108,506,1103,508,941,527,837,532,725,532,607,525,487,510,369,483,256,444,217,423,181,397,129,347"/>
-<area shape="rect" id="Node000019" href="$class_file_content.html#a91861b1faa5ba9da9f27202262bfd94e" title="parse parses the given fileContent in a FileContent object. The password is accessible through getPas..." alt="" coords="310,731,449,758"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="124,342,363,716,358,718,122,347"/>
-<area shape="rect" id="Node000029" href="$class_totp.html#a6acbc69133a69635bd907e037a001fda" title="Parse an OTP configuration string." alt="" coords="1405,1008,1497,1036"/>
-<area shape="poly" id="edge50_Node000001_Node000029" title=" " alt="" coords="112,342,130,414,157,518,197,643,254,775,288,840,327,901,370,958,418,1008,470,1049,528,1081,592,1101,660,1109,935,1109,1039,1109,1120,1106,1200,1097,1301,1077,1356,1060,1404,1043,1409,1042,1358,1065,1303,1082,1201,1102,1120,1112,1039,1114,935,1114,660,1114,591,1107,526,1086,468,1054,414,1012,366,961,322,904,283,843,249,778,193,645,152,520,125,415,112,347"/>
-<area shape="rect" id="Node000038" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="276,385,483,430"/>
-<area shape="poly" id="edge51_Node000001_Node000038" title=" " alt="" coords="172,342,257,370,284,379,279,381,256,375,174,347"/>
-<area shape="rect" id="Node000049" href="$class_main_window.html#a69f4a122336a6fc3875fc94741e4d1cf" title="Show a message in the status bar for the given duration." alt="" coords="257,1148,502,1176"/>
-<area shape="poly" id="edge65_Node000001_Node000049" title=" " alt="" coords="110,342,122,501,146,737,166,860,190,973,221,1066,239,1101,259,1128,270,1140,265,1139,255,1132,235,1104,216,1068,185,974,160,861,141,738,117,501,109,347"/>
-<area shape="rect" id="Node000007" href="$class_util.html#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n..." alt="" coords="565,125,758,153"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="463,230,501,214,515,203,524,190,533,176,549,164,565,157,561,161,551,168,537,180,528,193,519,206,503,219,466,234"/>
-<area shape="rect" id="Node000009" href="$class_totp.html#a84866e76305152267035b917e7d84bdb" title="Current wall&#45;clock time." alt="" coords="579,229,744,257"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="450,280,570,259,566,262,453,284"/>
-<area shape="rect" id="Node000010" href="$class_totp.html#ab8caa914c714a205c21919b3ac09cf08" title="Generate the code for a given point in time." alt="" coords="604,177,719,205"/>
-<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="450,285,476,277,501,266,515,255,524,242,533,228,549,216,591,200,587,204,551,220,537,232,528,245,519,258,503,271,478,282,453,289"/>
-<area shape="rect" id="Node000011" href="$class_totp.html#a47445f93d87ea47de27ab8045914686d" title="Time&#45;step counter for a point in time." alt="" coords="881,177,987,205"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="718,189,869,190,864,193,720,194"/>
-<area shape="rect" id="Node000014" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1350,423,1552,450"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="1263,476,1373,453,1368,455,1265,481"/>
-<area shape="rect" id="Node000016" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="1384,474,1519,519"/>
-<area shape="poly" id="edge15_Node000013_Node000016" title=" " alt="" coords="1276,491,1371,495,1366,496,1277,496"/>
-<area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="1600,423,1824,450"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="1552,434,1587,436,1582,437,1553,439"/>
-<area shape="rect" id="Node000017" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1615,474,1809,519"/>
-<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="1519,494,1602,496,1597,497,1520,499"/>
-<area shape="rect" id="Node000018" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1609,544,1815,588"/>
-<area shape="poly" id="edge17_Node000016_Node000018" title=" " alt="" coords="1519,512,1613,539,1608,539,1519,517"/>
-<area shape="rect" id="Node000020" href="$filecontent_8cpp.html#a722ae6894d3573e5dcec1f2568e8cf06" title="What follows a line&#39;s first colon; empty without one." alt="" coords="604,768,720,796"/>
-<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="449,751,590,771,586,773,450,756"/>
-<area shape="rect" id="Node000021" href="$filecontent_8cpp.html#a5bdca692129830dd78bdf3b23c6a6909" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="880,769,988,797"/>
-<area shape="poly" id="edge21_Node000019_Node000021" title=" " alt="" coords="393,728,457,675,501,647,549,626,611,608,663,601,714,606,774,626,820,652,860,686,893,723,918,757,913,756,889,726,857,690,817,656,772,631,712,611,663,606,613,613,551,631,503,652,460,679,397,732"/>
-<area shape="rect" id="Node000022" href="$filecontent_8cpp.html#a7986f3a7df9713a52e8ba0227e179230" title="Shorthand for the public FileContent::isOtpUriValue." alt="" coords="1161,769,1236,797"/>
-<area shape="poly" id="edge45_Node000019_Node000022" title=" " alt="" coords="389,729,414,699,450,661,496,623,549,595,610,578,660,575,711,582,774,595,831,610,889,628,999,673,1093,720,1164,761,1158,761,1090,725,996,678,887,633,830,615,773,600,710,587,660,580,611,583,551,600,499,628,454,665,418,702,393,732"/>
-<area shape="rect" id="Node000024" href="$class_file_content.html#ae7b71f0b3d4b07a54068afe8699abb9b" title="Whether text holds an otpauth URI anywhere: after a list dash, in quotes, behind other text or a seco..." alt="" coords="1104,1040,1293,1068"/>
-<area shape="poly" id="edge26_Node000019_Node000024" title=" " alt="" coords="385,756,402,813,433,890,455,931,482,970,514,1005,551,1033,593,1049,649,1061,717,1067,792,1070,949,1068,1091,1063,1086,1063,949,1074,792,1076,717,1073,648,1066,591,1054,549,1037,510,1009,478,973,451,934,428,892,397,815,383,761"/>
-<area shape="rect" id="Node000025" href="$class_file_content.html#a2deda004001faf4729b45cbc1aa5ca19" title="Assemble a parsed entry; only parse() calls this." alt="" coords="573,640,750,668"/>
-<area shape="poly" id="edge27_Node000019_Node000025" title=" " alt="" coords="413,728,549,678,582,671,578,673,551,683,416,733"/>
-<area shape="rect" id="Node000026" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="602,920,722,948"/>
-<area shape="poly" id="edge28_Node000019_Node000026" title=" " alt="" coords="396,756,462,815,505,849,551,881,611,913,606,914,549,885,502,853,458,819,395,762"/>
-<area shape="rect" id="Node000034" href="$filecontent_8cpp.html#a675927185d9a8c3fb4d0310af8c2198a" title="Whether a body line must stay out of the parsed display because it carries a TOTP shared secret (File..." alt="" coords="609,996,714,1024"/>
-<area shape="poly" id="edge40_Node000019_Node000034" title=" " alt="" coords="389,756,414,796,451,849,497,906,552,957,577,974,605,990,600,989,574,978,548,961,493,909,447,852,410,799,388,762"/>
-<area shape="rect" id="Node000036" href="$filecontent_8cpp.html#a0d86769788e23564914f8cff635df3da" title="The OTP configuration an OTP line holds: the URI for a bare otpauth:// line (bareOtpUriOf()),..." alt="" coords="612,844,711,872"/>
-<area shape="poly" id="edge46_Node000019_Node000036" title=" " alt="" coords="416,756,613,837,608,839,416,762"/>
-<area shape="rect" id="Node000037" href="$class_file_content.html#a41f00506abcd1629b156219f4acb0f1a" title="The password of an entry: its first line, without the carriage return of a CRLF line end." alt="" coords="566,692,758,720"/>
-<area shape="poly" id="edge49_Node000019_Node000037" title=" " alt="" coords="448,733,552,720,548,722,450,737"/>
-<area shape="poly" id="edge20_Node000020_Node000020" title=" " alt="" coords="615,767,608,759,614,749,632,743,662,741,693,744,712,752,707,753,692,749,662,747,633,749,617,754,613,759,620,768"/>
-<area shape="poly" id="edge22_Node000021_Node000021" title=" " alt="" coords="889,768,882,760,888,751,905,745,934,743,965,745,983,754,978,754,964,750,934,748,906,750,891,755,887,760,894,769"/>
-<area shape="poly" id="edge23_Node000021_Node000022" title=" " alt="" coords="988,781,1148,783,1143,784,989,786"/>
-<area shape="poly" id="edge24_Node000022_Node000022" title=" " alt="" coords="1158,770,1149,762,1153,752,1170,745,1198,743,1234,747,1244,752,1248,760,1243,758,1241,756,1233,752,1198,748,1171,750,1156,755,1154,761,1163,771"/>
-<area shape="rect" id="Node000023" href="$class_file_content.html#af99e299f227bbdd4714c429004152742" title="Whether a field value is an otpauth URI, and therefore a secret." alt="" coords="1355,769,1547,797"/>
-<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="1236,781,1342,783,1337,784,1236,786"/>
-<area shape="poly" id="edge29_Node000026_Node000021" title=" " alt="" coords="707,917,740,902,772,881,786,864,794,847,803,830,820,813,841,801,868,794,863,796,844,806,823,817,807,833,799,850,791,867,775,885,743,906,709,922"/>
-<area shape="poly" id="edge39_Node000026_Node000022" title=" " alt="" coords="694,917,772,881,796,868,820,857,884,840,972,821,1148,791,1143,793,973,826,885,845,822,862,798,873,775,886,696,922"/>
-<area shape="poly" id="edge30_Node000026_Node000026" title=" " alt="" coords="615,919,608,911,614,901,632,895,662,893,693,896,712,905,707,905,692,901,662,899,633,901,617,906,613,911,620,920"/>
-<area shape="rect" id="Node000027" href="$filecontent_8cpp.html#a6159791af25b399e08098b04e888f7f0" title="Whether value is written as a TOTP seed: base32 letters and the digits 2 to 7 only (either case; whit..." alt="" coords="878,895,990,922"/>
-<area shape="poly" id="edge31_Node000026_Node000027" title=" " alt="" coords="722,926,865,914,860,916,723,931"/>
-<area shape="rect" id="Node000033" href="$class_file_content.html#a5f014b99069094d17a41fce67a3a9b8f" title="Whether a field name designates the one&#45;time password field." alt="" coords="1095,976,1302,1004"/>
-<area shape="poly" id="edge38_Node000026_Node000033" title=" " alt="" coords="722,937,1081,977,1076,978,722,943"/>
-<area shape="poly" id="edge32_Node000027_Node000027" title=" " alt="" coords="889,893,882,886,888,876,905,870,934,868,965,870,983,879,978,879,964,876,934,873,906,875,891,880,887,885,894,895"/>
-<area shape="rect" id="Node000028" href="$class_totp.html#af023ce3487d15c2e290419ddd1ea0699" title="Convenience validity test, for UI feedback." alt="" coords="1149,919,1248,946"/>
-<area shape="poly" id="edge33_Node000027_Node000028" title=" " alt="" coords="991,911,1136,926,1131,927,991,916"/>
-<area shape="poly" id="edge34_Node000028_Node000029" title=" " alt="" coords="1249,944,1303,962,1403,1002,1398,1002,1301,967,1248,950"/>
-<area shape="rect" id="Node000030" href="$class_base32.html#aab3feed3644b481794685b42410cf1e1" title="Decode strict RFC 4648 base32 data." alt="" coords="1650,1033,1774,1061"/>
-<area shape="poly" id="edge35_Node000029_Node000030" title=" " alt="" coords="1498,1024,1637,1040,1631,1040,1497,1029"/>
-<area shape="rect" id="Node000031" href="$class_base32.html#a251fbe9bbf3a490d0660690182de2fcb" title="Make human&#45;entered base32 text decodable." alt="" coords="1631,981,1793,1009"/>
-<area shape="poly" id="edge36_Node000029_Node000031" title=" " alt="" coords="1497,1015,1618,1005,1613,1005,1498,1020"/>
-<area shape="rect" id="Node000032" href="$class_base32.html#a7d94c98c53b66296c785fe80dbe1c0f0" title="Append &#39;=&#39; padding up to a multiple of 8 characters." alt="" coords="1872,981,2024,1009"/>
-<area shape="poly" id="edge37_Node000031_Node000032" title=" " alt="" coords="1793,993,1859,995,1854,995,1793,998"/>
-<area shape="poly" id="edge41_Node000034_Node000034" title=" " alt="" coords="615,995,608,987,614,977,632,971,662,969,693,972,712,981,707,981,692,977,662,975,633,977,617,982,613,987,620,996"/>
-<area shape="rect" id="Node000035" href="$class_file_content.html#a722f8a24e019518e36039dc423edeffc" title="Whether line carries a TOTP shared secret: a bare otpauth:// line, an OTP:/TOTP: field,..." alt="" coords="852,996,1016,1024"/>
-<area shape="poly" id="edge42_Node000034_Node000035" title=" " alt="" coords="715,1007,839,1009,834,1010,715,1012"/>
-<area shape="poly" id="edge43_Node000035_Node000024" title=" " alt="" coords="1017,1021,1099,1037,1094,1037,1017,1026"/>
-<area shape="poly" id="edge44_Node000035_Node000033" title=" " alt="" coords="1016,1001,1082,999,1077,999,1017,1006"/>
-<area shape="poly" id="edge47_Node000036_Node000021" title=" " alt="" coords="710,842,869,801,864,803,712,847"/>
-<area shape="poly" id="edge48_Node000036_Node000036" title=" " alt="" coords="615,843,608,835,614,825,632,819,662,817,693,820,712,829,707,829,692,825,662,823,633,825,617,830,613,835,620,844"/>
-<area shape="rect" id="Node000039" href="$class_main_window.html#a37c3f03eee7961428579d2f3a9c77df5" title="Show Push and Pull only when Git is in use; enable them only while the interface is." alt="" coords="552,350,771,395"/>
-<area shape="poly" id="edge52_Node000038_Node000039" title=" " alt="" coords="482,392,539,386,535,389,485,397"/>
-<area shape="rect" id="Node000044" href="$class_main_window.html#a9211cb7acf62af3c66fec54ba813da4e" title="Refresh the OTP toolbar action from settings." alt="" coords="550,420,773,464"/>
-<area shape="poly" id="edge59_Node000038_Node000044" title=" " alt="" coords="483,417,537,425,532,427,485,422"/>
-<area shape="rect" id="Node000046" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="562,281,761,326"/>
-<area shape="poly" id="edge62_Node000038_Node000046" title=" " alt="" coords="472,382,501,370,524,353,549,336,565,330,561,333,551,340,528,357,503,375,475,386"/>
-<area shape="rect" id="Node000040" href="$class_main_window.html#a1a3647880d3bf6d3e5d3584add2e8d49" title="Enable or disable the Push and Pull actions together." alt="" coords="821,387,1047,414"/>
-<area shape="poly" id="edge53_Node000039_Node000040" title=" " alt="" coords="771,381,808,386,803,388,773,386"/>
-<area shape="rect" id="Node000041" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="828,335,1040,362"/>
-<area shape="poly" id="edge54_Node000039_Node000041" title=" " alt="" coords="771,360,815,358,810,360,773,365"/>
-<area shape="poly" id="edge58_Node000041_Node000013" title=" " alt="" coords="1025,360,1048,373,1067,395,1073,418,1080,440,1096,461,1110,472,1105,472,1093,465,1075,443,1068,420,1062,398,1045,377,1025,366"/>
-<area shape="rect" id="Node000042" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="1101,361,1296,389"/>
-<area shape="poly" id="edge55_Node000041_Node000042" title=" " alt="" coords="1040,357,1087,363,1082,365,1041,362"/>
-<area shape="poly" id="edge57_Node000042_Node000014" title=" " alt="" coords="1258,387,1379,418,1374,419,1259,392"/>
-<area shape="rect" id="Node000043" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="1368,361,1534,389"/>
-<area shape="poly" id="edge56_Node000042_Node000043" title=" " alt="" coords="1296,373,1355,374,1350,376,1297,378"/>
-<area shape="rect" id="Node000045" href="$class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e" title="Check whether OTP support is enabled." alt="" coords="1106,424,1291,452"/>
-<area shape="poly" id="edge60_Node000044_Node000045" title=" " alt="" coords="773,438,1093,437,1088,440,774,444"/>
-<area shape="poly" id="edge61_Node000045_Node000014" title=" " alt="" coords="1291,435,1337,436,1332,438,1292,440"/>
-<area shape="rect" id="Node000047" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="828,283,1040,310"/>
-<area shape="poly" id="edge63_Node000046_Node000047" title=" " alt="" coords="760,298,815,298,810,301,762,303"/>
-<area shape="rect" id="Node000048" href="$class_pass_backend_factory.html#aa8ab517b87e5b6923eed8a963cca3706" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="1122,274,1274,319"/>
-<area shape="poly" id="edge64_Node000047_Node000048" title=" " alt="" coords="1039,294,1109,296,1104,297,1041,299"/>
+<area shape="rect" id="Node000009" href="$class_totp.html#a48931c8c589844c1b5c6334287931594" title="Generate the code for the current wall&#45;clock time." alt="" coords="308,281,451,309"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="208,310,294,302,290,306,211,314"/>
+<area shape="rect" id="Node000013" href="$class_file_content.html#ad196088dd0d816ee3c1311a4448940d2" title="The entry&#39;s raw one&#45;time password configuration, if it has one." alt="" coords="296,333,462,361"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="208,329,283,336,279,340,211,334"/>
+<area shape="rect" id="Node000014" href="$class_qt_pass_settings.html#a7028a40e120bf6fc152ad1eb8e476667" title="Load all flat settings into an AppSettings value object." alt="" coords="1121,392,1276,420"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="162,342,209,358,257,370,375,388,495,401,733,414,944,414,1108,410,1103,413,945,419,733,419,495,406,374,393,256,375,207,363,164,347"/>
+<area shape="rect" id="Node000020" href="$class_file_content.html#a91861b1faa5ba9da9f27202262bfd94e" title="parse parses the given fileContent in a FileContent object. The password is accessible through getPas..." alt="" coords="310,880,449,908"/>
+<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="121,342,367,865,362,866,117,347"/>
+<area shape="rect" id="Node000030" href="$class_totp.html#a6acbc69133a69635bd907e037a001fda" title="Parse an OTP configuration string." alt="" coords="1405,1121,1497,1149"/>
+<area shape="poly" id="edge52_Node000001_Node000030" title=" " alt="" coords="109,342,119,441,141,588,160,671,185,756,218,840,259,918,340,1043,379,1093,421,1135,467,1167,521,1191,584,1205,660,1210,935,1210,1063,1203,1189,1187,1301,1167,1387,1150,1393,1150,1302,1172,1190,1192,1063,1209,935,1215,660,1215,584,1210,519,1196,465,1172,417,1139,375,1097,335,1046,254,921,213,842,180,758,155,673,136,589,114,441,109,347"/>
+<area shape="rect" id="Node000039" href="$class_main_window.html#ac240119ea67a770e5d997a5aa0fe47a3" title="Enable or disable the main UI elements." alt="" coords="276,470,483,515"/>
+<area shape="poly" id="edge53_Node000001_Node000039" title=" " alt="" coords="143,342,258,414,331,461,326,463,255,419,144,347"/>
+<area shape="rect" id="Node000050" href="$class_main_window.html#a69f4a122336a6fc3875fc94741e4d1cf" title="Show a message in the status bar for the given duration." alt="" coords="257,1249,502,1277"/>
+<area shape="poly" id="edge67_Node000001_Node000050" title=" " alt="" coords="109,342,119,518,127,645,140,784,159,924,185,1053,200,1109,217,1158,237,1199,259,1229,270,1242,265,1240,255,1233,232,1202,213,1160,195,1111,179,1054,154,925,135,785,122,646,113,518,109,347"/>
+<area shape="rect" id="Node000007" href="$class_util.html#a2c23d8b7193efd20c8ef55c77b0f6542" title="Whether text holds more than kMaxUnbrokenRun characters in a row without white space Qt wraps at (a n..." alt="" coords="565,153,758,181"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="457,227,501,214,549,191,579,184,575,187,551,196,503,219,460,231"/>
+<area shape="rect" id="Node000008" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="590,229,733,257"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="464,241,577,242,573,245,466,246"/>
+<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="615,229,608,220,614,211,632,205,662,203,693,205,712,213,707,215,692,210,662,208,633,210,617,215,613,220,620,229"/>
+<area shape="rect" id="Node000010" href="$class_totp.html#a84866e76305152267035b917e7d84bdb" title="Current wall&#45;clock time." alt="" coords="579,281,744,309"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="450,293,566,294,561,297,453,298"/>
+<area shape="rect" id="Node000011" href="$class_totp.html#ab8caa914c714a205c21919b3ac09cf08" title="Generate the code for a given point in time." alt="" coords="604,333,719,361"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="451,306,591,333,587,335,453,311"/>
+<area shape="rect" id="Node000012" href="$class_totp.html#a47445f93d87ea47de27ab8045914686d" title="Time&#45;step counter for a point in time." alt="" coords="881,333,987,361"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="718,345,869,346,864,348,720,350"/>
+<area shape="rect" id="Node000015" href="$class_qt_pass_settings.html#a2483e7de01f9e312ee0fbf8a1637f29d" title="Get the singleton instance." alt="" coords="1350,500,1552,528"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="1266,418,1303,434,1319,447,1328,460,1337,473,1351,485,1366,494,1360,494,1349,489,1333,477,1324,464,1315,451,1301,439,1266,423"/>
+<area shape="rect" id="Node000017" href="$class_settings_serializer.html#afd33be02685dc57f2bf6d7e3664e2eeb" title="Read all flat settings from a QSettings store." alt="" coords="1384,380,1519,424"/>
+<area shape="poly" id="edge17_Node000014_Node000017" title=" " alt="" coords="1275,402,1371,402,1366,404,1277,407"/>
+<area shape="rect" id="Node000016" href="$class_qt_pass_settings.html#a8a41d974bdb898a9240be1342d134941" title="Deleted: QtPassSettings is used through its static functions and never instantiated...." alt="" coords="1600,500,1824,528"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="1552,511,1587,513,1582,514,1553,516"/>
+<area shape="rect" id="Node000018" href="$struct_app_settings.html#a56161e5ca9b77c88d36a90a634b47c05" title="The secret field names a new or emptied setting starts with: what an entry commonly holds besides its..." alt="" coords="1615,406,1809,451"/>
+<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="1519,406,1602,416,1597,418,1520,411"/>
+<area shape="rect" id="Node000019" href="$class_settings_serializer.html#ab97de3759c1b701eae9a1522435bbb96" title="Read only the password generation settings from a QSettings store." alt="" coords="1609,337,1815,382"/>
+<area shape="poly" id="edge19_Node000017_Node000019" title=" " alt="" coords="1518,388,1597,378,1592,379,1520,393"/>
+<area shape="rect" id="Node000021" href="$filecontent_8cpp.html#a722ae6894d3573e5dcec1f2568e8cf06" title="What follows a line&#39;s first colon; empty without one." alt="" coords="604,667,720,694"/>
+<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="388,878,412,844,449,799,495,751,549,710,591,694,586,697,551,715,499,755,453,802,416,847,392,881"/>
+<area shape="rect" id="Node000022" href="$filecontent_8cpp.html#a5bdca692129830dd78bdf3b23c6a6909" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="880,843,988,870"/>
+<area shape="poly" id="edge23_Node000020_Node000022" title=" " alt="" coords="449,886,550,879,867,860,863,862,550,884,450,891"/>
+<area shape="rect" id="Node000023" href="$filecontent_8cpp.html#a7986f3a7df9713a52e8ba0227e179230" title="Shorthand for the public FileContent::isOtpUriValue." alt="" coords="1161,843,1236,870"/>
+<area shape="poly" id="edge47_Node000020_Node000023" title=" " alt="" coords="390,878,415,850,452,814,498,780,549,754,591,742,634,733,721,727,809,732,895,747,975,767,1046,790,1157,836,1151,836,1045,795,973,772,893,752,809,738,721,732,635,738,592,747,551,759,500,784,455,818,419,853,394,882"/>
+<area shape="rect" id="Node000025" href="$class_file_content.html#ae7b71f0b3d4b07a54068afe8699abb9b" title="Whether text holds an otpauth URI anywhere: after a list dash, in quotes, behind other text or a seco..." alt="" coords="1104,1123,1293,1150"/>
+<area shape="poly" id="edge28_Node000020_Node000025" title=" " alt="" coords="386,905,406,954,439,1018,461,1052,487,1084,517,1112,551,1134,593,1149,650,1158,718,1162,793,1163,950,1157,1091,1148,1086,1149,950,1162,793,1169,718,1168,650,1163,592,1154,549,1139,514,1116,483,1087,457,1055,435,1021,401,956,384,910"/>
+<area shape="rect" id="Node000026" href="$class_file_content.html#a2deda004001faf4729b45cbc1aa5ca19" title="Assemble a parsed entry; only parse() calls this." alt="" coords="573,969,750,997"/>
+<area shape="poly" id="edge29_Node000020_Node000026" title=" " alt="" coords="416,906,551,954,583,965,578,965,549,959,416,911"/>
+<area shape="rect" id="Node000027" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="602,917,722,945"/>
+<area shape="poly" id="edge30_Node000020_Node000027" title=" " alt="" coords="449,900,588,920,583,922,450,906"/>
+<area shape="rect" id="Node000035" href="$filecontent_8cpp.html#a675927185d9a8c3fb4d0310af8c2198a" title="Whether a body line must stay out of the parsed display because it carries a TOTP shared secret (File..." alt="" coords="609,1097,714,1125"/>
+<area shape="poly" id="edge42_Node000020_Node000035" title=" " alt="" coords="393,905,457,977,502,1019,551,1058,609,1091,604,1091,549,1063,499,1023,453,980,392,911"/>
+<area shape="rect" id="Node000037" href="$filecontent_8cpp.html#a0d86769788e23564914f8cff635df3da" title="The OTP configuration an OTP line holds: the URI for a bare otpauth:// line (bareOtpUriOf()),..." alt="" coords="612,792,711,820"/>
+<area shape="poly" id="edge48_Node000020_Node000037" title=" " alt="" coords="422,877,549,835,600,822,595,825,551,840,424,882"/>
+<area shape="rect" id="Node000038" href="$class_file_content.html#a41f00506abcd1629b156219f4acb0f1a" title="The password of an entry: its first line, without the carriage return of a CRLF line end." alt="" coords="566,1021,758,1049"/>
+<area shape="poly" id="edge51_Node000020_Node000038" title=" " alt="" coords="397,905,463,955,506,983,551,1006,573,1016,568,1016,549,1011,503,987,460,959,397,911"/>
+<area shape="poly" id="edge22_Node000021_Node000021" title=" " alt="" coords="615,666,608,658,614,648,632,642,662,640,693,642,712,651,707,652,692,648,662,645,633,647,617,652,613,657,620,666"/>
+<area shape="poly" id="edge24_Node000022_Node000022" title=" " alt="" coords="889,842,882,834,888,824,905,818,934,816,965,818,983,827,978,827,964,824,934,821,906,823,891,828,887,833,894,843"/>
+<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="988,854,1148,856,1143,857,989,859"/>
+<area shape="poly" id="edge26_Node000023_Node000023" title=" " alt="" coords="1158,844,1149,836,1153,825,1170,818,1198,816,1234,820,1244,825,1248,833,1243,831,1241,829,1233,825,1198,821,1171,824,1156,829,1154,834,1163,845"/>
+<area shape="rect" id="Node000024" href="$class_file_content.html#af99e299f227bbdd4714c429004152742" title="Whether a field value is an otpauth URI, and therefore a secret." alt="" coords="1355,843,1547,870"/>
+<area shape="poly" id="edge27_Node000023_Node000024" title=" " alt="" coords="1236,854,1342,856,1337,857,1236,859"/>
+<area shape="poly" id="edge31_Node000027_Node000022" title=" " alt="" coords="714,914,868,874,863,876,716,919"/>
+<area shape="poly" id="edge41_Node000027_Node000023" title=" " alt="" coords="722,922,1046,879,1148,865,1143,866,1047,884,723,927"/>
+<area shape="poly" id="edge32_Node000027_Node000027" title=" " alt="" coords="615,916,608,908,614,899,632,893,662,891,693,893,712,902,707,902,692,898,662,896,633,898,617,903,613,908,620,917"/>
+<area shape="rect" id="Node000028" href="$filecontent_8cpp.html#a6159791af25b399e08098b04e888f7f0" title="Whether value is written as a TOTP seed: base32 letters and the digits 2 to 7 only (either case; whit..." alt="" coords="878,981,990,1009"/>
+<area shape="poly" id="edge33_Node000027_Node000028" title=" " alt="" coords="722,943,865,978,860,979,722,948"/>
+<area shape="rect" id="Node000034" href="$class_file_content.html#a5f014b99069094d17a41fce67a3a9b8f" title="Whether a field name designates the one&#45;time password field." alt="" coords="1095,1071,1302,1098"/>
+<area shape="poly" id="edge40_Node000027_Node000034" title=" " alt="" coords="722,935,750,943,775,956,791,972,799,988,807,1004,823,1018,884,1047,951,1067,1017,1078,1082,1086,1076,1086,1016,1084,949,1072,882,1052,820,1023,803,1007,795,991,787,975,772,960,748,948,722,940"/>
+<area shape="poly" id="edge34_Node000028_Node000028" title=" " alt="" coords="889,980,882,972,888,963,905,957,934,955,965,957,983,966,978,966,964,962,934,960,906,962,891,967,887,972,894,982"/>
+<area shape="rect" id="Node000029" href="$class_totp.html#af023ce3487d15c2e290419ddd1ea0699" title="Convenience validity test, for UI feedback." alt="" coords="1149,1019,1248,1046"/>
+<area shape="poly" id="edge35_Node000028_Node000029" title=" " alt="" coords="991,1000,1136,1023,1131,1024,991,1006"/>
+<area shape="poly" id="edge36_Node000029_Node000030" title=" " alt="" coords="1248,1040,1303,1057,1362,1083,1415,1114,1410,1113,1360,1088,1301,1062,1248,1045"/>
+<area shape="rect" id="Node000031" href="$class_base32.html#aab3feed3644b481794685b42410cf1e1" title="Decode strict RFC 4648 base32 data." alt="" coords="1650,1147,1774,1174"/>
+<area shape="poly" id="edge37_Node000030_Node000031" title=" " alt="" coords="1498,1137,1637,1153,1631,1153,1497,1142"/>
+<area shape="rect" id="Node000032" href="$class_base32.html#a251fbe9bbf3a490d0660690182de2fcb" title="Make human&#45;entered base32 text decodable." alt="" coords="1631,1095,1793,1122"/>
+<area shape="poly" id="edge38_Node000030_Node000032" title=" " alt="" coords="1497,1128,1613,1119,1618,1118,1498,1133"/>
+<area shape="rect" id="Node000033" href="$class_base32.html#a7d94c98c53b66296c785fe80dbe1c0f0" title="Append &#39;=&#39; padding up to a multiple of 8 characters." alt="" coords="1872,1095,2024,1122"/>
+<area shape="poly" id="edge39_Node000032_Node000033" title=" " alt="" coords="1793,1106,1859,1108,1854,1109,1793,1111"/>
+<area shape="poly" id="edge43_Node000035_Node000035" title=" " alt="" coords="615,1096,608,1088,614,1079,632,1073,662,1071,693,1073,712,1082,707,1082,692,1078,662,1076,633,1078,617,1083,613,1088,620,1098"/>
+<area shape="rect" id="Node000036" href="$class_file_content.html#a722f8a24e019518e36039dc423edeffc" title="Whether line carries a TOTP shared secret: a bare otpauth:// line, an OTP:/TOTP: field,..." alt="" coords="852,1097,1016,1125"/>
+<area shape="poly" id="edge44_Node000035_Node000036" title=" " alt="" coords="715,1109,839,1111,834,1112,715,1114"/>
+<area shape="poly" id="edge45_Node000036_Node000025" title=" " alt="" coords="1017,1116,1091,1126,1086,1126,1017,1122"/>
+<area shape="poly" id="edge46_Node000036_Node000034" title=" " alt="" coords="1016,1100,1082,1096,1077,1097,1017,1106"/>
+<area shape="poly" id="edge49_Node000037_Node000022" title=" " alt="" coords="711,812,867,843,862,844,711,818"/>
+<area shape="poly" id="edge50_Node000037_Node000037" title=" " alt="" coords="615,791,608,783,614,773,632,767,662,765,693,768,712,776,707,777,692,773,662,771,633,773,617,778,613,783,620,792"/>
+<area shape="rect" id="Node000040" href="$class_main_window.html#a37c3f03eee7961428579d2f3a9c77df5" title="Show Push and Pull only when Git is in use; enable them only while the interface is." alt="" coords="552,436,771,480"/>
+<area shape="poly" id="edge54_Node000039_Node000040" title=" " alt="" coords="482,477,539,472,535,475,485,482"/>
+<area shape="rect" id="Node000045" href="$class_main_window.html#a9211cb7acf62af3c66fec54ba813da4e" title="Refresh the OTP toolbar action from settings." alt="" coords="550,505,773,550"/>
+<area shape="poly" id="edge61_Node000039_Node000045" title=" " alt="" coords="483,503,537,510,532,513,485,508"/>
+<area shape="rect" id="Node000047" href="$class_main_window.html#a86ff9b9b01ed40f6040b68ed2777d824" title="Enable the profile box only when there is more than one profile, the interface is enabled and the bac..." alt="" coords="562,574,761,619"/>
+<area shape="poly" id="edge64_Node000039_Node000047" title=" " alt="" coords="433,513,551,559,573,568,568,570,549,564,434,518"/>
+<area shape="rect" id="Node000041" href="$class_main_window.html#a1a3647880d3bf6d3e5d3584add2e8d49" title="Enable or disable the Push and Pull actions together." alt="" coords="821,487,1047,514"/>
+<area shape="poly" id="edge55_Node000040_Node000041" title=" " alt="" coords="771,473,829,483,824,485,773,478"/>
+<area shape="rect" id="Node000042" href="$class_qt_pass_settings.html#afcd37ef7fbe678c9d812619e1dfa68ea" title="load() with the active profile&#39;s own Git flags applied: what the backends and the Git actions run wit..." alt="" coords="828,435,1040,462"/>
+<area shape="poly" id="edge56_Node000040_Node000042" title=" " alt="" coords="771,452,815,452,810,454,773,457"/>
+<area shape="poly" id="edge60_Node000042_Node000014" title=" " alt="" coords="1023,432,1108,420,1103,422,1025,437"/>
+<area shape="rect" id="Node000043" href="$class_qt_pass_settings.html#a8f6dce3f604c71b3e269e404ca28cd9c" title="Get all configured profiles." alt="" coords="1101,448,1296,476"/>
+<area shape="poly" id="edge57_Node000042_Node000043" title=" " alt="" coords="1039,451,1087,455,1082,457,1041,456"/>
+<area shape="poly" id="edge59_Node000043_Node000015" title=" " alt="" coords="1269,474,1368,496,1363,497,1270,479"/>
+<area shape="rect" id="Node000044" href="$struct_profile.html#a89364a3e36a6f8b6197adc385854e023" title="Parse the on&#45;disk tri&#45;state." alt="" coords="1368,448,1534,476"/>
+<area shape="poly" id="edge58_Node000043_Node000044" title=" " alt="" coords="1296,459,1355,461,1350,463,1297,464"/>
+<area shape="rect" id="Node000046" href="$class_qt_pass_settings.html#a4f2809fcff961ee1beecaa16951a6e4e" title="Check whether OTP support is enabled." alt="" coords="1106,508,1291,536"/>
+<area shape="poly" id="edge62_Node000045_Node000046" title=" " alt="" coords="773,525,1047,523,1093,524,1088,526,1047,528,775,530"/>
+<area shape="poly" id="edge63_Node000046_Node000015" title=" " alt="" coords="1291,516,1337,517,1332,518,1292,521"/>
+<area shape="rect" id="Node000048" href="$class_qt_pass_settings.html#afeb532f63d4dfa060f2ca012de89b5d9" title="Whether no backend, the active one or one kept from before a switch, runs or waits for anything (Pass..." alt="" coords="828,588,1040,616"/>
+<area shape="poly" id="edge65_Node000047_Node000048" title=" " alt="" coords="760,596,815,598,810,600,762,601"/>
+<area shape="rect" id="Node000049" href="$class_pass_backend_factory.html#aa8ab517b87e5b6923eed8a963cca3706" title="Whether neither backend runs or waits for anything: after a switch of backend the previous one is kep..." alt="" coords="1122,580,1274,624"/>
+<area shape="poly" id="edge66_Node000048_Node000049" title=" " alt="" coords="1040,599,1109,601,1104,603,1041,604"/>
 </map>

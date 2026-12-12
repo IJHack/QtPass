@@ -1,25 +1,28 @@
 <map id="QtPass::processFinished" name="QtPass::processFinished">
-<area shape="rect" id="Node000001" title="Slot for Pass::finishedGitPull / finishedGitPush and the common tail of the other slots: emit the std..." alt="" coords="5,96,183,124"/>
+<area shape="rect" id="Node000001" title="Slot for Pass::finishedGitPull / finishedGitPush and the common tail of the other slots: emit the std..." alt="" coords="5,121,183,149"/>
 <area shape="rect" id="Node000002" href="$class_qt_pass.html#a2fc3d9a02bd9d7581661560a9b5c0e8c" title="Turn a process&#39; plain&#45;text output into the HTML the text browser shows: http(s) URLs become links,..." alt="" coords="468,57,629,85"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,93,172,72,230,55,287,48,346,46,455,56,450,57,346,52,288,53,231,60,174,77,125,98"/>
-<area shape="rect" id="Node000009" href="$class_qt_pass.html#a09c3a4f7b75656b6f79c90ffbabbf4cb" title="A backend operation is over, successfully or not; the interface can be enabled again." alt="" coords="231,69,420,97"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="183,97,218,95,212,97,184,102"/>
-<area shape="rect" id="Node000010" href="$class_qt_pass.html#a83ed57a1825df0802c51314eccb963c6" title="Formatted output (see formatOutput()) or an error rendered in colour, ready for the text browser." alt="" coords="470,147,627,174"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="125,122,174,142,231,158,288,165,347,169,452,169,457,169,347,174,288,171,230,163,173,147,124,127"/>
-<area shape="rect" id="Node000011" href="$class_qt_pass.html#a90e284bd33b10bf0407541d5c698f199" title="Show a process&#39; stderr in colour through outputReady(): red for a failure, dark grey for the chatter ..." alt="" coords="254,121,397,149"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="183,117,241,125,236,126,183,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,118,173,98,230,81,287,71,345,66,455,66,450,67,345,72,288,77,231,86,174,103,126,123"/>
+<area shape="rect" id="Node000009" href="$class_qt_pass.html#a09c3a4f7b75656b6f79c90ffbabbf4cb" title="A backend operation is over, successfully or not; the interface can be enabled again." alt="" coords="231,95,420,122"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="182,122,217,120,212,122,184,128"/>
+<area shape="rect" id="Node000010" href="$class_qt_pass.html#a83ed57a1825df0802c51314eccb963c6" title="Formatted output (see formatOutput()) or an error rendered in colour, ready for the text browser." alt="" coords="470,197,627,225"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="127,147,176,167,231,183,347,201,458,210,452,211,347,206,230,188,174,172,126,152"/>
+<area shape="rect" id="Node000011" href="$class_qt_pass.html#a90e284bd33b10bf0407541d5c698f199" title="Show a process&#39; stderr in colour through outputReady(): red for a failure, dark grey for the chatter ..." alt="" coords="254,147,397,174"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="183,142,241,150,236,152,183,148"/>
 <area shape="rect" id="Node000003" href="$class_util.html#a57fa6e612f022589f609d8b463111a48" title="text with every run of white space other than tabs and line feeds cut to kMaxSpaceRun characters,..." alt="" coords="705,5,868,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="615,54,702,37,707,36,616,59"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="615,54,707,36,702,38,616,59"/>
 <area shape="rect" id="Node000004" href="$class_util.html#ada742504985a1e8b2c6adb5e14b24794" title="Turn plain text into HTML with clickable links for safe web URLs." alt="" coords="727,57,846,85"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="629,69,714,71,709,71,630,74"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="629,69,714,71,709,72,630,74"/>
 <area shape="rect" id="Node000007" href="$class_util.html#a3495d95f8ec81a1be6d71efac07ca97e" title="text with every block break other than a line feed (isOtherBlockBreak()) shown as a space,..." alt="" coords="677,109,896,137"/>
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="616,83,707,105,702,105,615,88"/>
-<area shape="rect" id="Node000005" href="$class_util.html#a86864a9430f6903425908e76ba6079b5" title="Check whether a value is a safe, launchable web URL." alt="" coords="944,5,1128,33"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="846,56,948,37,954,36,847,61"/>
-<area shape="rect" id="Node000006" href="$class_util.html#a133c5da0c8a3f106c09977679bc615c3" title="Returns a regex to match URL protocols." alt="" coords="963,57,1109,85"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="846,69,950,71,945,71,846,74"/>
+<area shape="rect" id="Node000005" href="$class_util.html#a86864a9430f6903425908e76ba6079b5" title="Check whether a value is a safe, launchable web URL." alt="" coords="944,57,1128,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="846,69,931,71,926,71,846,74"/>
+<area shape="rect" id="Node000006" href="$class_util.html#a133c5da0c8a3f106c09977679bc615c3" title="Returns a regex to match URL protocols." alt="" coords="963,5,1109,33"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="846,56,948,37,954,36,847,61"/>
 <area shape="rect" id="Node000008" href="$class_util.html#ac44a8c32a9ac0fbb9d471dd115359064" title="Whether Qt&#39;s text document starts a new block at c, besides at a line feed: a carriage return,..." alt="" coords="949,109,1122,137"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="896,121,936,123,931,123,896,126"/>
-<area shape="poly" id="edge11_Node000011_Node000002" title=" " alt="" coords="377,118,419,106,481,90,487,89,421,111,378,123"/>
-<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="397,141,457,150,452,150,397,146"/>
+<area shape="poly" id="edge11_Node000011_Node000002" title=" " alt="" coords="383,144,419,131,467,107,501,93,506,91,469,112,421,136,384,149"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="390,172,472,193,467,193,389,178"/>
+<area shape="rect" id="Node000012" href="$namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb" title="The signal red." alt="" coords="478,145,620,173"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="397,157,465,159,459,160,397,163"/>
+<area shape="poly" id="edge14_Node000012_Node000012" title=" " alt="" coords="510,144,504,136,509,127,524,121,549,119,575,121,591,130,585,130,574,126,549,124,525,126,513,131,509,136,515,146"/>
 </map>

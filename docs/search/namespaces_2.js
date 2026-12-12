@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['windowstatestore_0',['WindowStateStore',['../namespace_window_state_store.html',1,'']]]
+  ['signalcolor_0',['SignalColor',['../namespace_signal_color.html',1,'']]]
 ];

@@ -1,6 +1,8 @@
 var group__ui =
 [
     [ "PlainMessageBox", "namespace_plain_message_box.html", null ],
+    [ "SignalColor", "namespace_signal_color.html", null ],
+    [ "ThemedIcon", "namespace_themed_icon.html", null ],
     [ "ConfigDialog", "class_config_dialog.html", [
       [ "ProfileEntry", "struct_config_dialog_1_1_profile_entry.html", [
         [ "name", "struct_config_dialog_1_1_profile_entry.html#a7c1d4007219cbc0903bfbac9da3fb205", null ],

@@ -10,6 +10,17 @@ var namespaces_dup =
       [ "show", "namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071", null ],
       [ "warning", "namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849", null ]
     ] ],
+    [ "SignalColor", "namespace_signal_color.html", [
+      [ "signal", "namespace_signal_color.html#afa7e7a890c9f52a67b5cbde9b26a44eb", null ]
+    ] ],
+    [ "ThemedIcon", "namespace_themed_icon.html", [
+      [ "Ink", "namespace_themed_icon.html#a5313d3d8d888043919070af5dfcdd841", [
+        [ "Text", "namespace_themed_icon.html#a5313d3d8d888043919070af5dfcdd841a9dffbf69ffba8bc38bc4e01abf4b1675", null ],
+        [ "Signal", "namespace_themed_icon.html#a5313d3d8d888043919070af5dfcdd841a085fea7abdc5d904fe69a3081efd7398", null ]
+      ] ],
+      [ "bundled", "namespace_themed_icon.html#a892e8297ff77fc8c25d7049a0bb45f39", null ],
+      [ "fromTheme", "namespace_themed_icon.html#a2ca6dd8ecbd329b8f4df05f3d1388b38", null ]
+    ] ],
     [ "WindowStateStore", "namespace_window_state_store.html", [
       [ "attach", "namespace_window_state_store.html#a616c71d3266f56a544106974e82d2289", null ],
       [ "centreOnCursorScreen", "namespace_window_state_store.html#a5297f0374c183534e9573d4cf06542b5", null ],

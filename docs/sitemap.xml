@@ -281,6 +281,9 @@
     <loc>https://qtpass.org/docs/settingsserializer_8h_source.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/signalcolor_8h_source.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/simpletransaction_8cpp_source.html</loc>
   </url>
   <url>
@@ -315,6 +318,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/templateio_8h_source.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/themedicon_8cpp_source.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/themedicon_8h_source.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/totp_8cpp_source.html</loc>
@@ -623,6 +632,9 @@
     <loc>https://qtpass.org/docs/settingsserializer_8h.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/signalcolor_8h.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/simpletransaction_8cpp.html</loc>
   </url>
   <url>
@@ -657,6 +669,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/templateio_8h.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/themedicon_8cpp.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/themedicon_8h.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/totp_8cpp.html</loc>
@@ -1280,6 +1298,12 @@
     <loc>https://qtpass.org/docs/namespace_plain_message_box.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/namespace_signal_color.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespace_themed_icon.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/namespace_window_state_store.html</loc>
   </url>
   <url>
@@ -1334,7 +1358,10 @@
     <loc>https://qtpass.org/docs/namespacemembers.html</loc>
   </url>
   <url>
-    <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
+    <loc>https://qtpass.org/docs/namespacemembers.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespacemembers.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
@@ -1350,6 +1377,18 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespacemembers_func.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/namespacemembers_enum.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/namespacemembers_enum.html</loc>
