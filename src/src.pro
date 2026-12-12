@@ -101,6 +101,7 @@ SOURCES   += mainwindow.cpp \
              qpushbuttonwithclipboard.cpp \
              qpushbuttonasqrcode.cpp \
              qpushbuttonshowpassword.cpp \
+             themedicon.cpp \
              qtpasssettings.cpp \
              settingsconstants.cpp \
              settingsserializer.cpp \
@@ -153,6 +154,8 @@ HEADERS   += mainwindow.h \
              qpushbuttonwithclipboard.h \
              qpushbuttonasqrcode.h \
              qpushbuttonshowpassword.h \
+             signalcolor.h \
+             themedicon.h \
              qtpasssettings.h \
              appsettings.h \
              enums.h \
