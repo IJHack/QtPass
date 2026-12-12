@@ -575,6 +575,12 @@ private slots:
    *        first match as onTimeoutSearch() does.
    */
   void onSearchRefreshed();
+  /**
+   * @brief Make the first match of a name search current when the search
+   *        had no entry to select yet (m_firstMatchOwed) and one shows now.
+   *        Expands only the folders that entry is in.
+   */
+  void selectOwedFirstMatch();
 
 private:
   /**
@@ -681,7 +687,7 @@ private:
   /// entry; QPointer so an ended or cancelled wait reads back as null.
   QPointer<QObject> m_pendingOpen;
   /// A name search had no entry to make current yet: the first match that
-  /// comes to show is made current (onSearchRefreshed()). Ends with any
+  /// comes to show is made current (selectOwedFirstMatch()). Ends with any
   /// entry made current and with deselect(), so a selection the user made
   /// or cleared is left alone.
   bool m_firstMatchOwed = false;

@@ -4977,6 +4977,21 @@ void tst_mainwindow::aSearchWordFromAnotherInstanceFindsUnopenedFolders() {
            "the collapsed folder is not expanded again");
   QVERIFY2(!treeView()->currentIndex().isValid(),
            "the cleared selection is not made again");
+
+  // A search without a match is still owed its first one: an entry a pull
+  // brings into a folder already listed comes with a reload, not as rows.
+  m_window->messageAvailable(QStringLiteral("zebra"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(!treeView()->currentIndex().isValid());
+  const QFileSystemModel *noMatch = &m_window->m_tree->fileSystem();
+  QFile third(QDir(web).filePath(QStringLiteral("zebra-crossing.gpg")));
+  QVERIFY(third.open(QIODevice::WriteOnly));
+  third.write("not really encrypted");
+  third.close();
+  QTRY_VERIFY_WITH_TIMEOUT(&m_window->m_tree->fileSystem() != noMatch, 10000);
+  QTRY_COMPARE_WITH_TIMEOUT(m_window->m_tree->currentFile(true),
+                            QStringLiteral("team/web/zebra-crossing"), 5000);
+  QVERIFY2(passwordName()->text().isEmpty(), "and is not opened");
 #endif
 }
 

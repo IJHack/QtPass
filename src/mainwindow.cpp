@@ -114,6 +114,10 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_tree->setPass(QtPassSettings::getPass());
   connect(m_tree, &StoreTree::searchRefreshed, this,
           &MainWindow::onSearchRefreshed);
+  // A reload swaps a model in without rows coming in: a match it brings is
+  // told by this alone.
+  connect(m_tree, &StoreTree::directoryLoaded, this,
+          &MainWindow::selectOwedFirstMatch);
   connect(ui->treeView->selectionModel(), &QItemSelectionModel::currentChanged,
           this, [this](const QModelIndex &current) {
             if (current.isValid()) {
@@ -1180,7 +1184,13 @@ void MainWindow::onSearchRefreshed() {
   }
   // Rows the filter hid before their folder was listed show collapsed.
   ui->treeView->expandAll();
-  if (m_firstMatchOwed && m_tree->proxy().rowCount() > 0) {
+  selectOwedFirstMatch();
+}
+
+void MainWindow::selectOwedFirstMatch() {
+  if (m_firstMatchOwed && !m_grep.inGrepMode() &&
+      !ui->lineEdit->text().isEmpty() && m_tree->proxy().rowCount() > 0) {
+    // Making an entry current expands the folders it is in.
     selectFirstFile();
   }
 }
