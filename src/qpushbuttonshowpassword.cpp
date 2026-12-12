@@ -6,14 +6,16 @@
  * matching icon and tooltip swap.
  */
 #include "qpushbuttonshowpassword.h"
+#include "themedicon.h"
 #include <QTimer>
 
 QPushButtonShowPassword::QPushButtonShowPassword(QLineEdit *line,
                                                  QWidget *parent)
     : QPushButton(parent),
-      iconEdit(QIcon::fromTheme("view-visible", QIcon(":/icons/view.svg"))),
-      iconEditPushed(
-          QIcon::fromTheme("view-hidden", QIcon(":/icons/hide.svg"))) {
+      iconEdit(ThemedIcon::fromTheme(QStringLiteral("view-visible"),
+                                     QStringLiteral("view"))),
+      iconEditPushed(ThemedIcon::fromTheme(QStringLiteral("view-hidden"),
+                                           QStringLiteral("hide"))) {
   setIcon(iconEdit);
   // Icon-only: give screen readers and hovering users a name.
   setToolTip(tr("Show password"));

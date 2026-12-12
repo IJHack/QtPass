@@ -17,6 +17,7 @@
 #include "secretlineedit.h"
 #include "secretplaintextedit.h"
 #include "templateio.h"
+#include "themedicon.h"
 #include "totp.h"
 #include "ui_passworddialog.h"
 #include "util.h"
@@ -902,10 +903,11 @@ auto PasswordDialog::addFieldRow(const NamedValue &field, QWidget *previous)
           [this, line] { removeField(line); });
   connect(label, &FieldLabel::copied, this, &PasswordDialog::copied);
   // The visible way to remove the field; the context menu is the other.
-  auto *remove = line->addAction(
-      QIcon::fromTheme(QStringLiteral("edit-delete"),
-                       QIcon(QStringLiteral(":/icons/edit-delete.svg"))),
-      QLineEdit::TrailingPosition);
+  auto *remove =
+      line->addAction(ThemedIcon::fromTheme(QStringLiteral("edit-delete"),
+                                            QStringLiteral("edit-delete"),
+                                            ThemedIcon::Ink::Signal),
+                      QLineEdit::TrailingPosition);
   remove->setObjectName(QStringLiteral("removeFieldAction"));
   remove->setToolTip(tr("Remove field"));
   connect(remove, &QAction::triggered, this,

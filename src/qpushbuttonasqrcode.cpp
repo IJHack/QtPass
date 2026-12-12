@@ -5,12 +5,14 @@
  * @brief Implements QPushButtonAsQRCode: icon setup and the click re-emit.
  */
 #include "qpushbuttonasqrcode.h"
+#include "themedicon.h"
 #include <QTimer>
 #include <utility>
 
 QPushButtonAsQRCode::QPushButtonAsQRCode(QString textToCopy, QWidget *parent)
     : QPushButton(parent), textToCopy(std::move(textToCopy)),
-      iconEdit(QIcon::fromTheme("qrcode", QIcon(":/icons/qrcode.svg"))) {
+      iconEdit(ThemedIcon::fromTheme(QStringLiteral("qrcode"),
+                                     QStringLiteral("qrcode"))) {
   setIcon(iconEdit);
   // Icon-only: give screen readers and hovering users a name.
   setToolTip(tr("Show as QR code"));

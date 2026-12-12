@@ -16,6 +16,7 @@
 #include "profileinit.h"
 #include "qtpasssettings.h"
 #include "sshauthsock.h"
+#include "themedicon.h"
 #include "ui_configdialog.h"
 #include "usersdialog.h"
 #include "util.h"
@@ -47,6 +48,14 @@
 ConfigDialog::ConfigDialog(QWidget *parent)
     : QDialog(parent), ui(new Ui::ConfigDialog) {
   ui->setupUi(this);
+
+  // The .ui names the bundled SVGs as fallbacks, which shows them in the
+  // one grey the files carry. These follow the palette instead.
+  ui->addButton->setIcon(ThemedIcon::fromTheme(QStringLiteral("list-add"),
+                                               QStringLiteral("document-new")));
+  ui->deleteButton->setIcon(ThemedIcon::fromTheme(QStringLiteral("list-remove"),
+                                                  QStringLiteral("edit-delete"),
+                                                  ThemedIcon::Ink::Signal));
 
   WindowStateStore::attach(*this, QStringLiteral("configDialog"));
 

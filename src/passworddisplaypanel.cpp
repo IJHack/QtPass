@@ -13,6 +13,7 @@
 #include "qpushbuttonwithclipboard.h"
 #include "secretlineedit.h"
 #include "secrettextbrowser.h"
+#include "themedicon.h"
 #include "totp.h"
 #include "util.h"
 
@@ -183,8 +184,8 @@ auto valueBrowser(const QString &field, const QString &value,
 /// An "open in browser" button for @p url, already validated.
 auto urlButton(const QString &url, QWidget *parent) -> QPushButton * {
   auto *button = new QPushButton(parent);
-  button->setIcon(QIcon::fromTheme(QStringLiteral("applications-internet"),
-                                   QIcon(":/icons/open-url.svg")));
+  button->setIcon(ThemedIcon::fromTheme(QStringLiteral("applications-internet"),
+                                        QStringLiteral("open-url")));
   // Escape for the tooltip only; the launched URL stays the validated value.
   // <qt> forces rich text: auto-detection would show `&amp;` literally, and
   // plain text misreads a URL containing `&lt;`. Rich text wraps, breaking

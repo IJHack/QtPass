@@ -10,6 +10,7 @@
 #include "imitatepass.h"
 #include "qtpasssettings.h"
 #include "settingsconstants.h"
+#include "signalcolor.h"
 #include "util.h"
 #include <QApplication>
 #include <QDialog>
@@ -104,7 +105,7 @@ void QtPass::reportError(int exitCode, const QString &error) {
     return;
   }
   const QString colour =
-      exitCode == 0 ? QStringLiteral("darkgray") : QStringLiteral("red");
+      exitCode == 0 ? QStringLiteral("darkgray") : SignalColor::signal().name();
   emit outputReady(formatOutput(
       error, QStringLiteral("<span style=\"color: %1;\">").arg(colour),
       QStringLiteral("</span><br />")));

@@ -21,7 +21,7 @@ SPDX-License-Identifier = "CC0-1.0"
 [[annotations]]
 path = "icons/*"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "jsimplicio"
+SPDX-FileCopyrightText = "IJHack"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]

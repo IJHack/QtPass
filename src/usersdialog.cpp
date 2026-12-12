@@ -10,6 +10,7 @@
 #include "pass.h"
 #include "plainmessagebox.h"
 #include "qtpasssettings.h"
+#include "signalcolor.h"
 #include "ui_usersdialog.h"
 #include "util.h"
 #include "windowstatestore.h"
@@ -123,7 +124,7 @@ void UsersDialog::showRecipientWarning(const QString &text,
   bold.setBold(true);
   banner->setFont(bold);
   QPalette palette = banner->palette();
-  palette.setColor(QPalette::WindowText, QColor(Qt::red));
+  palette.setColor(QPalette::WindowText, SignalColor::signal());
   banner->setPalette(palette);
   banner->setContentsMargins(4, 4, 4, 4);
   // In a scroll area of a few lines: the text quotes folder paths a

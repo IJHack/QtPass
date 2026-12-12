@@ -13,6 +13,7 @@
 #include "../../../src/qtpasssettings.h"
 #include "../../../src/realpass.h"
 #include "../../../src/settingsconstants.h"
+#include "../../../src/signalcolor.h"
 #include "../../../src/util.h"
 #include "../testsettings.h"
 
@@ -143,7 +144,8 @@ void tst_qtpass::failedProcessShowsRedErrorAndFinishes() {
 
   QCOMPARE(output.count(), 1);
   const QString html = output.first().first().toString();
-  QVERIFY2(html.startsWith(QStringLiteral("<span style=\"color: red;\">")),
+  QVERIFY2(html.startsWith(QStringLiteral("<span style=\"color: %1;\">")
+                               .arg(SignalColor::signal().name())),
            qPrintable(html));
   QVERIFY2(html.contains(QStringLiteral("decryption failed<br />No secret")),
            qPrintable(html));

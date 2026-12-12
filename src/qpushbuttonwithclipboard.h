@@ -71,7 +71,7 @@ private:
   QString textToCopy;
   /** @brief `edit-copy` icon shown at rest. */
   QIcon iconEdit;
-  /** @brief `document-new` icon flashed for 500 ms after a click. */
+  /** @brief Check mark flashed for 500 ms after a click to confirm it. */
   QIcon iconEditPushed;
 };
 
