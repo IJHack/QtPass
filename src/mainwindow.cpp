@@ -112,6 +112,18 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_tree = new StoreTree(ui->treeView, this);
   m_tree->setStore(QtPassSettings::getPassStore(Util::findPasswordStore()));
   m_tree->setPass(QtPassSettings::getPass());
+  connect(m_tree, &StoreTree::searchRefreshed, this,
+          &MainWindow::onSearchRefreshed);
+  // A reload swaps a model in without rows coming in: a match it brings is
+  // told by this alone.
+  connect(m_tree, &StoreTree::directoryLoaded, this,
+          &MainWindow::selectOwedFirstMatch);
+  connect(ui->treeView->selectionModel(), &QItemSelectionModel::currentChanged,
+          this, [this](const QModelIndex &current) {
+            if (current.isValid()) {
+              m_firstMatchOwed = false;
+            }
+          });
   connect(ui->treeView, &QWidget::customContextMenuRequested, this,
           &MainWindow::showContextMenu);
   connect(ui->treeView, &DeselectableTreeView::emptyClicked, this,
@@ -843,6 +855,7 @@ void MainWindow::on_treeView_doubleClicked(const QModelIndex &index) {
 }
 
 void MainWindow::deselect() {
+  m_firstMatchOwed = false;
   m_shownFile.clear();
   cancelOtpRequest();
   m_qtPass->clipboard().clear();
@@ -1159,6 +1172,26 @@ void MainWindow::onTimeoutSearch() {
   } else {
     ui->actionEdit->setEnabled(false);
     ui->actionDelete->setEnabled(false);
+  }
+  // Folders not listed yet may hold the first match.
+  m_firstMatchOwed =
+      !query.isEmpty() && !ui->treeView->currentIndex().isValid();
+}
+
+void MainWindow::onSearchRefreshed() {
+  if (m_grep.inGrepMode() || ui->lineEdit->text().isEmpty()) {
+    return;
+  }
+  // Rows the filter hid before their folder was listed show collapsed.
+  ui->treeView->expandAll();
+  selectOwedFirstMatch();
+}
+
+void MainWindow::selectOwedFirstMatch() {
+  if (m_firstMatchOwed && !m_grep.inGrepMode() &&
+      !ui->lineEdit->text().isEmpty() && m_tree->proxy().rowCount() > 0) {
+    // Making an entry current expands the folders it is in.
+    selectFirstFile();
   }
 }
 

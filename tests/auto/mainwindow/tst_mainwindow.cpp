@@ -494,6 +494,7 @@ private Q_SLOTS:
   void enterInsideTheSearchDelayUsesTheTypedText();
   void downThenEnterInsideTheSearchDelayUsesTheTypedText();
   void messageFromAnotherInstanceShowsAndSearches();
+  void aSearchWordFromAnotherInstanceFindsUnopenedFolders();
   void messageFromAnotherInstanceOpensOnlyAnExactMatch();
   void anExactMatchKeepsSpacesInTheName();
   void messageFromAnotherInstanceLeavesContentSearch();
@@ -4918,6 +4919,79 @@ void tst_mainwindow::messageFromAnotherInstanceShowsAndSearches() {
   QVERIFY2(treeView()->currentIndex().isValid(), "the opened entry is current");
   QVERIFY2(shown.count() >= 1 || shown.wait(5000), "and decrypted it");
   QCOMPARE(shown.first().at(1).toString(), passwordName()->text());
+#endif
+}
+
+/**
+ * @brief A search word from a second instance (`qtpass needle`) finds an
+ *        entry in folders nobody opened in this window: the tree lists
+ *        them for the search, expands what matches and selects the first
+ *        match without opening it. It showed an empty tree, as a folder
+ *        not listed yet was judged by its name alone.
+ */
+void tst_mainwindow::aSearchWordFromAnotherInstanceFindsUnopenedFolders() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  const QString deep =
+      QDir(m_storeDir.path())
+          .filePath(QStringLiteral("team/web/needle-site.gpg"));
+  QVERIFY(QDir().mkpath(QFileInfo(deep).path()));
+  QFile entry(deep);
+  QVERIFY(entry.open(QIODevice::WriteOnly));
+  entry.write("not really encrypted");
+  entry.close();
+  // A window that starts with the store as it is: only its root is listed.
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  QVERIFY(!rebuildWithFakeGpg(scratch).isEmpty());
+  QVERIFY(waitForQuietTree());
+  passwordName()->clear();
+
+  m_window->messageAvailable(QStringLiteral("needle"));
+  QTRY_COMPARE_WITH_TIMEOUT(m_window->m_tree->currentFile(true),
+                            QStringLiteral("team/web/needle-site"), 5000);
+  QVERIFY2(treeView()->isExpanded(treeView()->currentIndex().parent()),
+           "the folders of the match are expanded");
+  QVERIFY2(passwordName()->text().isEmpty(), "no exact match: nothing opened");
+
+  // What the user does next is left alone when the tree changes again: a
+  // folder collapsed stays so over a reload, and a selection cleared by a
+  // click on the empty part is not made again.
+  const QString web = QFileInfo(deep).path();
+  QVERIFY(waitForQuietTree());
+  treeView()->collapse(shownIndexFor(treeView(), web));
+  m_window->deselect();
+  QVERIFY(!treeView()->currentIndex().isValid());
+  const QFileSystemModel *before = &m_window->m_tree->fileSystem();
+  // Written behind the tree's back, as a pull does: looking the new entry
+  // up in the model would add its row there.
+  QFile second(QDir(web).filePath(QStringLiteral("needle-two.gpg")));
+  QVERIFY(second.open(QIODevice::WriteOnly));
+  second.write("not really encrypted");
+  second.close();
+  QTRY_VERIFY_WITH_TIMEOUT(&m_window->m_tree->fileSystem() != before, 10000);
+  QVERIFY(waitForQuietTree());
+  QVERIFY(shownIndexFor(treeView(), web).isValid());
+  QVERIFY2(!treeView()->isExpanded(shownIndexFor(treeView(), web)),
+           "the collapsed folder is not expanded again");
+  QVERIFY2(!treeView()->currentIndex().isValid(),
+           "the cleared selection is not made again");
+
+  // A search without a match is still owed its first one: an entry a pull
+  // brings into a folder already listed comes with a reload, not as rows.
+  m_window->messageAvailable(QStringLiteral("zebra"));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(!treeView()->currentIndex().isValid());
+  const QFileSystemModel *noMatch = &m_window->m_tree->fileSystem();
+  QFile third(QDir(web).filePath(QStringLiteral("zebra-crossing.gpg")));
+  QVERIFY(third.open(QIODevice::WriteOnly));
+  third.write("not really encrypted");
+  third.close();
+  QTRY_VERIFY_WITH_TIMEOUT(&m_window->m_tree->fileSystem() != noMatch, 10000);
+  QTRY_COMPARE_WITH_TIMEOUT(m_window->m_tree->currentFile(true),
+                            QStringLiteral("team/web/zebra-crossing"), 5000);
+  QVERIFY2(passwordName()->text().isEmpty(), "and is not opened");
 #endif
 }
 

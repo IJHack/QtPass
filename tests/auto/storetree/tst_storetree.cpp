@@ -44,6 +44,9 @@ private slots:
   void aPickAfterTheSwapEndsTheRestore();
   void aRestoreEndsWithTheLateListings();
   void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
+  void aSearchFindsEntriesInFoldersNeverListed();
+  void aSearchListsNothingBehindALink();
+  void aStoreAFilterHidWholeIsTheRootAgain();
 
 private:
   auto makeEntry(const QString &relative) -> QString;
@@ -729,6 +732,140 @@ void tst_storetree::aCurrentHiddenAfterAFullSwapIsNotWaitedFor() {
   QVERIFY(tree.m_restoreCurrent.isEmpty());
   tree.setFilter(QRegularExpression());
   QVERIFY2(!view.currentIndex().isValid(), "not made current later");
+}
+
+namespace {
+/**
+ * @brief The paths the view shows below its root, by walking the rows.
+ *
+ * Not by StoreTree::indexFor(): looking a path up has the file system model
+ * list it, which is what these tests must not do for the tree.
+ * @param tree The tree.
+ * @param view Its view.
+ * @return Absolute paths of every row shown.
+ */
+auto shownPaths(StoreTree &tree, const QTreeView &view) -> QStringList {
+  QStringList shown;
+  QList<QModelIndex> todo{view.rootIndex()};
+  while (!todo.isEmpty()) {
+    const QModelIndex parent = todo.takeLast();
+    for (int row = 0; row < tree.proxy().rowCount(parent); ++row) {
+      const QModelIndex child = tree.proxy().index(row, 0, parent);
+      shown << tree.fileSystem().filePath(tree.proxy().mapToSource(child));
+      todo.append(child);
+    }
+  }
+  return shown;
+}
+} // namespace
+
+/**
+ * @brief A search on a tree nobody expanded finds an entry two folders
+ *        down. The file system model lists a folder only when asked, and
+ *        the filter judged one it had not listed by its name alone, so a
+ *        word handed over by a second %QtPass (`qtpass leaf`) or pasted
+ *        into the search box showed an empty tree.
+ */
+void tst_storetree::aSearchFindsEntriesInFoldersNeverListed() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString leaf = m_store + QStringLiteral("/folder/deeper/leaf.gpg");
+  QTRY_VERIFY(
+      shownPaths(tree, view).contains(m_store + QStringLiteral("/top.gpg")));
+  QFileSystemModel &fs = tree.fileSystem();
+  QVERIFY2(fs.canFetchMore(fs.index(m_store + QStringLiteral("/folder"))),
+           "the folder is not listed yet");
+
+  QSignalSpy refreshed(&tree, &StoreTree::searchRefreshed);
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("leaf")));
+  QTRY_VERIFY2_WITH_TIMEOUT(
+      shownPaths(tree, view).contains(leaf),
+      qPrintable(shownPaths(tree, view).join(QStringLiteral(", "))), 5000);
+  QTRY_VERIFY2_WITH_TIMEOUT(refreshed.count() >= 1,
+                            "and says so, for the view to expand", 3000);
+  QVERIFY(
+      !shownPaths(tree, view).contains(m_store + QStringLiteral("/top.gpg")));
+
+  // Without a search nothing is listed ahead of the user.
+  QTreeView other;
+  StoreTree lazy(&other);
+  lazy.setStore(m_store);
+  QTRY_VERIFY(
+      shownPaths(lazy, other).contains(m_store + QStringLiteral("/top.gpg")));
+  lazy.setFilter(QRegularExpression());
+  QTest::qWait(300);
+  QFileSystemModel &lazyFs = lazy.fileSystem();
+  QVERIFY(
+      lazyFs.canFetchMore(lazyFs.index(m_store + QStringLiteral("/folder"))));
+}
+
+/**
+ * @brief The folders a search lists end at a link, as the tree never shows
+ *        what is behind one: a planted `loop -> .` would be listed level
+ *        after level without end.
+ */
+void tst_storetree::aSearchListsNothingBehindALink() {
+#ifdef Q_OS_WIN
+  QSKIP("symbolic links need privileges on Windows");
+#else
+  const QString loop = QDir(m_store).filePath(QStringLiteral("loop"));
+  // The store outlives a test function: an earlier one may have left it.
+  QVERIFY(QFileInfo(loop).isSymLink() ||
+          QFile::link(QStringLiteral("."), loop));
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  QTRY_VERIFY(shownPaths(tree, view).contains(loop));
+
+  QSignalSpy listed(&tree, &StoreTree::directoryLoaded);
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("leaf")));
+  QTRY_VERIFY_WITH_TIMEOUT(
+      shownPaths(tree, view)
+          .contains(m_store + QStringLiteral("/folder/deeper/leaf.gpg")),
+      5000);
+  QTest::qWait(500);
+  QFileSystemModel &fs = tree.fileSystem();
+  QCOMPARE(fs.rowCount(fs.index(loop)), 0);
+  for (const QList<QVariant> &signal : std::as_const(listed)) {
+    QVERIFY2(!signal.first().toString().contains(QStringLiteral("/loop")),
+             qPrintable(signal.first().toString()));
+  }
+#endif
+}
+
+/**
+ * @brief A filter that hides the whole store leaves the view without its
+ *        root; when rows of the store show again without a new filter, the
+ *        view is rooted at the store again. With Qt 6.8 a second %QtPass
+ *        that named an entry exactly (`qtpass folder/deeper/leaf`) left the
+ *        tree showing the file system from "/" down.
+ */
+void tst_storetree::aStoreAFilterHidWholeIsTheRootAgain() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString leaf = m_store + QStringLiteral("/folder/deeper/leaf.gpg");
+  QTRY_VERIFY(
+      shownPaths(tree, view).contains(m_store + QStringLiteral("/top.gpg")));
+
+  // As MainWindow does for a name from a second instance: the filter, then
+  // the look-up of the entry named exactly.
+  tree.setFilter(StoreModel::wordsFilter(QStringLiteral("folder/deeper/leaf")));
+  QVERIFY2(!view.rootIndex().isValid(), "nothing listed matches yet");
+  // Qt 6.8 maps the entry although the filter still hides its folders; a
+  // later Qt has the model show the store for the look-up.
+  (void)tree.indexFor(leaf);
+  if (tree.rootIndex().isValid()) {
+    QCOMPARE(view.rootIndex(), tree.rootIndex());
+  }
+  // The search lists the folders: the store shows, as the view's root.
+  QTRY_VERIFY_WITH_TIMEOUT(tree.rootIndex().isValid(), 5000);
+  QCOMPARE(view.rootIndex(), tree.rootIndex());
+  const QStringList onlyTheMatch{m_store + QStringLiteral("/folder"),
+                                 m_store + QStringLiteral("/folder/deeper"),
+                                 leaf};
+  QTRY_COMPARE_WITH_TIMEOUT(shownPaths(tree, view), onlyTheMatch, 5000);
 }
 
 QTEST_MAIN(tst_storetree)

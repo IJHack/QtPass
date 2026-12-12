@@ -568,6 +568,19 @@ private slots:
    *        match; an empty query collapses the tree and deselects.
    */
   void onTimeoutSearch();
+  /**
+   * @brief The tree filtered again during a name search, as folders it had
+   *        not listed came in: expand what shows now and, when the search
+   *        found no entry to select before (m_firstMatchOwed), select the
+   *        first match as onTimeoutSearch() does.
+   */
+  void onSearchRefreshed();
+  /**
+   * @brief Make the first match of a name search current when the search
+   *        had no entry to select yet (m_firstMatchOwed) and one shows now.
+   *        Expands only the folders that entry is in.
+   */
+  void selectOwedFirstMatch();
 
 private:
   /**
@@ -673,6 +686,11 @@ private:
   /// The open applySearchText() waits to make until the tree has loaded the
   /// entry; QPointer so an ended or cancelled wait reads back as null.
   QPointer<QObject> m_pendingOpen;
+  /// A name search had no entry to make current yet: the first match that
+  /// comes to show is made current (selectOwedFirstMatch()). Ends with any
+  /// entry made current and with deselect(), so a selection the user made
+  /// or cleared is left alone.
+  bool m_firstMatchOwed = false;
   /// True between startReencryptPath() and endReencryptPath(). While set,
   /// setUiElementsEnabled(true) is ignored so the git completions queued by
   /// Init/Move/Copy (or the UI watchdog) cannot re-enable the interface

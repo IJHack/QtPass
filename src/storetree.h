@@ -42,6 +42,11 @@ class QTreeView;
  * watches the folders the model has listed instead and, once they have
  * been quiet for a moment, builds a fresh model (reload()), which costs
  * time linear in what it lists.
+ *
+ * The file system model lists a folder only when asked. A search judges a
+ * folder that was never listed by its name alone, so while a filter is set
+ * StoreTree has every folder of the store listed, and filters again as the
+ * listings come in (searchRefreshed()).
  */
 class StoreTree : public QObject {
   Q_OBJECT
@@ -79,7 +84,9 @@ public:
   void setPass(Pass *pass);
 
   /**
-   * @brief Filter the visible entries.
+   * @brief Filter the visible entries. With a pattern, the folders of the
+   *        store not listed yet are listed too, and searchRefreshed() tells
+   *        when what they hold has been filtered in.
    * @param pattern Regular expression matched against entry names; an
    *                invalid or empty one shows everything.
    */
@@ -130,7 +137,9 @@ public:
 
   /**
    * @brief The view index for an absolute path, or invalid when the file
-   *        system model does not (yet) know it.
+   *        system model does not (yet) know it. Looking a path up can make
+   *        the model list it, and so show a store a filter had hidden
+   *        whole: the view is rooted at the store again then.
    * @param path Absolute path inside the store.
    * @return Proxy index.
    */
@@ -174,6 +183,11 @@ signals:
    * @param path Absolute path the current entry had.
    */
   void currentEntryLost(const QString &path);
+  /**
+   * @brief While a filter is set, folders finished listing and the filter
+   *        ran again: rows it hid may show now, collapsed.
+   */
+  void searchRefreshed();
 
 private:
   friend class tst_storetree;
@@ -216,6 +230,33 @@ private:
    */
   void shownListed(const QString &path);
   /**
+   * @brief Have the shown model list every folder at or below @p folder
+   *        that it has not listed yet, for a search. A folder still to be
+   *        listed is asked for; its own folders follow from shownListed()
+   *        when it is in. A link is not entered, as the proxy never shows
+   *        what is behind one.
+   * @param folder Index in the shown file system model.
+   */
+  void listFoldersBelow(const QModelIndex &folder);
+  /**
+   * @brief m_searchRefresh fired: filter again when listings came in since
+   *        the last pass, and tell with searchRefreshed().
+   */
+  void refreshSearch();
+  /**
+   * @brief The proxy shows more rows: keepRoot(), and during a search have
+   *        searchRefreshed() follow, as rows that come to show are
+   *        collapsed.
+   */
+  void shownRowsInserted();
+  /**
+   * @brief Root the view at the store again when it lost that root: a
+   *        filter that hides the whole store leaves the view without one,
+   *        and rows shown later would appear from the file system root
+   *        down.
+   */
+  void keepRoot() const;
+  /**
    * @brief Make the entry a swap could not show current again, once it
    *        shows. The wait ends when the listings the swap did not wait for
    *        are in, or when another entry is made current, even one
@@ -254,6 +295,15 @@ private:
   QFileSystemWatcher m_watcher;
   /** @brief Waits for the watched folders to be quiet, then reload(). */
   QTimer m_reloadTimer;
+  /**
+   * @brief Gathers the listings and the rows that come in during a search
+   *        into one refreshSearch().
+   */
+  QTimer m_searchRefresh;
+  /** @brief A folder was listed since the filter last ran. */
+  bool m_searchStale = false;
+  /** @brief refreshSearch() is filtering: its own row changes do not count. */
+  bool m_refreshing = false;
   /**
    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the
    *        search filter and handles drag and drop.

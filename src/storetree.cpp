@@ -46,6 +46,21 @@ StoreTree::StoreTree(QTreeView *view, QObject *parent)
   m_freshDeadline.setSingleShot(true);
   m_freshDeadline.setInterval(3000);
   connect(&m_freshDeadline, &QTimer::timeout, this, &StoreTree::swapInFresh);
+  // A search lists many folders in a burst: one filter pass for a burst,
+  // not one for each folder.
+  m_searchRefresh.setSingleShot(true);
+  m_searchRefresh.setInterval(100);
+  connect(&m_searchRefresh, &QTimer::timeout, this, &StoreTree::refreshSearch);
+  // However rows come to show under a view that lost its root.
+  connect(&m_proxy, &QAbstractItemModel::layoutChanged, this,
+          &StoreTree::keepRoot);
+  connect(&m_proxy, &QAbstractItemModel::modelReset, this,
+          &StoreTree::keepRoot);
+  // Rows that come in during a search show collapsed. Not a swapped-in
+  // model (a reset): it keeps what was expanded, and what the user
+  // collapsed meanwhile stays so.
+  connect(&m_proxy, &QAbstractItemModel::rowsInserted, this,
+          &StoreTree::shownRowsInserted);
 }
 
 auto StoreTree::makeModel() -> std::unique_ptr<QFileSystemModel> {
@@ -113,7 +128,76 @@ void StoreTree::shownListed(const QString &path) {
     // then is not made current later, steps after the user left it.
     m_restoreCurrent.clear();
   }
+  if (!m_proxy.filterRegularExpression().pattern().isEmpty()) {
+    // A search goes on: the folders in this one are listed too, and what
+    // the filter judged by a folder's name alone is filtered again.
+    listFoldersBelow(m_fs->index(clean));
+    m_searchStale = true;
+    if (!m_searchRefresh.isActive()) {
+      m_searchRefresh.start();
+    }
+  }
   emit directoryLoaded(path);
+}
+
+void StoreTree::listFoldersBelow(const QModelIndex &folder) {
+  QList<QModelIndex> todo{folder};
+  while (!todo.isEmpty()) {
+    const QModelIndex index = todo.takeLast();
+    if (!index.isValid()) {
+      continue;
+    }
+    if (m_fs->canFetchMore(index)) {
+      m_fs->fetchMore(index);
+      continue;
+    }
+    const int rows = m_fs->rowCount(index);
+    for (int row = 0; row < rows; ++row) {
+      const QModelIndex child = m_fs->index(row, 0, index);
+      if (m_fs->isDir(child) && !Util::isLinkedFolder(m_fs->filePath(child))) {
+        todo.append(child);
+      }
+    }
+  }
+}
+
+void StoreTree::refreshSearch() {
+  if (m_store.isEmpty() ||
+      m_proxy.filterRegularExpression().pattern().isEmpty()) {
+    return;
+  }
+  if (m_searchStale) {
+    m_searchStale = false;
+    // Not taken for rows that came by themselves: shownRowsInserted().
+    m_refreshing = true;
+    m_proxy.invalidate();
+    m_refreshing = false;
+    m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
+    restoreCurrent();
+  }
+  emit searchRefreshed();
+}
+
+void StoreTree::shownRowsInserted() {
+  keepRoot();
+  if (m_refreshing || m_store.isEmpty() ||
+      m_proxy.filterRegularExpression().pattern().isEmpty()) {
+    return;
+  }
+  if (!m_searchRefresh.isActive()) {
+    m_searchRefresh.start();
+  }
+}
+
+void StoreTree::keepRoot() const {
+  if (m_store.isEmpty() || m_view->rootIndex().isValid()) {
+    return;
+  }
+  const QModelIndex root =
+      m_proxy.mapFromSource(m_fs->index(QDir::cleanPath(m_store)));
+  if (root.isValid()) {
+    m_view->setRootIndex(root);
+  }
 }
 
 void StoreTree::restoreCurrent() {
@@ -246,6 +330,10 @@ void StoreTree::swapInFresh() {
     // Every listing is in: what does not show now is not waited for.
     m_restoreCurrent.clear();
   }
+  if (!m_proxy.filterRegularExpression().pattern().isEmpty()) {
+    // A search goes on: it has the fresh model list the rest too.
+    listFoldersBelow(m_fs->index(QDir::cleanPath(m_store)));
+  }
   emit directoryLoaded(m_store);
   if (m_reloadAgain) {
     m_reloadAgain = false;
@@ -263,6 +351,8 @@ void StoreTree::setStore(const QString &path) {
   m_stillListing.clear();
   m_restoreCurrent.clear();
   m_reloadAgain = false;
+  m_searchRefresh.stop();
+  m_searchStale = false;
   if (const QStringList watched = m_watcher.directories(); !watched.isEmpty()) {
     m_watcher.removePaths(watched);
   }
@@ -288,10 +378,18 @@ void StoreTree::setStore(const QString &path) {
 void StoreTree::setPass(Pass *pass) { m_proxy.setPass(pass); }
 
 void StoreTree::setFilter(const QRegularExpression &pattern) {
+  const bool sameSearch = pattern == m_proxy.filterRegularExpression();
   m_proxy.setFilterRegularExpression(pattern);
   // Filtering re-derives the mapping; the root must be looked up again.
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
   restoreCurrent();
+  if (!sameSearch && !pattern.pattern().isEmpty() && !m_store.isEmpty()) {
+    // A folder never listed is judged by its name alone, and one the
+    // filter hides cannot be expanded to list it. Once for a search: a
+    // waiting open sets the same filter again for every folder listed, and
+    // shownListed() goes on from the folders this walk asked for.
+    listFoldersBelow(m_fs->index(QDir::cleanPath(m_store)));
+  }
 }
 
 auto StoreTree::dirFor(const QModelIndex &index, bool forPass) const
@@ -338,7 +436,12 @@ auto StoreTree::fileInfo(const QModelIndex &index) const -> QFileInfo {
 
 auto StoreTree::indexFor(const QString &path) const -> QModelIndex {
   const QModelIndex src = m_fs->index(path);
-  return src.isValid() ? m_proxy.mapFromSource(src) : QModelIndex();
+  const QModelIndex shown =
+      src.isValid() ? m_proxy.mapFromSource(src) : QModelIndex();
+  if (shown.isValid()) {
+    keepRoot();
+  }
+  return shown;
 }
 
 auto StoreTree::rootIndex() -> QModelIndex {
