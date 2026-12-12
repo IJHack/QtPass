@@ -111,6 +111,7 @@ void tst_themedicon::everyBundledIconRenders_data() {
   QTest::addColumn<QString>("name");
   const QStringList names = {
       "applications-system",
+      "dialog-ok-apply",
       "document-new",
       "document-properties",
       "edit-clear",

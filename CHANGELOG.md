@@ -954,15 +954,16 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Changed
 
-- The bundled icons are one set. Fourteen line drawings on one grid replace
+- The bundled icons are one set. Fifteen line drawings on one grid replace
   icons added in four rounds since 2016, which no longer matched each other
   or the platform's own icons they sit between on Windows and macOS. They
   are drawn in the palette's button text colour each time they are painted
   (`ThemedIcon`), so they read on light and dark themes and follow a switch
   while QtPass runs. Delete is a waste bin instead of a cross and is the
   one icon with a colour of its own: the red of error messages, now a
-  single `SignalColor`. An icon theme that has the icon still wins, so
-  nothing changes on KDE
+  single `SignalColor`. The copy button confirms with a check mark; it
+  used to flash the add-password icon. An icon theme that has the icon
+  still wins, so little changes on KDE
 - The settings dialog has fewer controls for the same choices. Clipboard and
   panel autoclear are one number each, where 0 reads "Never", instead of a
   checkbox next to a number. "Use template" and "Show all fields templated"

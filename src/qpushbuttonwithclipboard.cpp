@@ -15,8 +15,8 @@ QPushButtonWithClipboard::QPushButtonWithClipboard(QString textToCopy,
     : QPushButton(parent), textToCopy(std::move(textToCopy)),
       iconEdit(ThemedIcon::fromTheme(QStringLiteral("edit-copy"),
                                      QStringLiteral("edit-copy"))),
-      iconEditPushed(ThemedIcon::fromTheme(QStringLiteral("document-new"),
-                                           QStringLiteral("document-new"))) {
+      iconEditPushed(ThemedIcon::fromTheme(QStringLiteral("dialog-ok-apply"),
+                                           QStringLiteral("dialog-ok-apply"))) {
   setIcon(iconEdit);
   // Icon-only: give screen readers and hovering users a name.
   setToolTip(tr("Copy to clipboard"));
