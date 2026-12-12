@@ -5,6 +5,7 @@
 #include <QApplication>
 #include <QImage>
 #include <QImageReader>
+#include <QPainter>
 #include <QPalette>
 
 #include "../../../src/signalcolor.h"
@@ -24,7 +25,10 @@ private Q_SLOTS:
   void everyBundledIconRenders();
   void followsPaletteWithoutBeingSetAgain();
   void disabledUsesDisabledText();
+  void selectedUsesHighlightedText();
   void signalInkIgnoresPalette();
+  void disabledSignalInkIsFaded();
+  void paintsCentredAtTheDevicesRatio();
   void scalesWithDevicePixelRatio();
   void fromThemeFallsBackToBundled();
   void unknownNameIsNull();
@@ -157,6 +161,21 @@ void tst_themedicon::disabledUsesDisabledText() {
 }
 
 /**
+ * @brief On a selected row the icon takes the colour of the selected text,
+ *        not the button text colour it would vanish into the highlight
+ *        with.
+ */
+void tst_themedicon::selectedUsesHighlightedText() {
+  setButtonText(kFirstInk, kFirstInk);
+  QPalette palette = QApplication::palette();
+  palette.setColor(QPalette::Active, QPalette::HighlightedText, kSecondInk);
+  QApplication::setPalette(palette);
+  const QIcon icon = ThemedIcon::bundled(QStringLiteral("view"));
+  QVERIFY(drawnIn(icon, kSecondInk, QIcon::Selected));
+  QVERIFY(drawnIn(icon, kFirstInk, QIcon::Active));
+}
+
+/**
  * @brief Delete is the one icon with a colour of its own, the same red as
  *        the error text.
  */
@@ -165,6 +184,76 @@ void tst_themedicon::signalInkIgnoresPalette() {
   const QIcon icon = ThemedIcon::bundled(QStringLiteral("edit-delete"),
                                          ThemedIcon::Ink::Signal);
   QVERIFY(drawnIn(icon, SignalColor::signal()));
+}
+
+/**
+ * @brief A disabled delete keeps its red and fades: the same shape, at less
+ *        than half the opacity of the enabled one.
+ */
+void tst_themedicon::disabledSignalInkIsFaded() {
+  const QIcon icon = ThemedIcon::bundled(QStringLiteral("edit-delete"),
+                                         ThemedIcon::Ink::Signal);
+  const QImage enabled = icon.pixmap(QSize(24, 24), 1.0, QIcon::Normal)
+                             .toImage()
+                             .convertToFormat(QImage::Format_ARGB32);
+  const QImage disabled = icon.pixmap(QSize(24, 24), 1.0, QIcon::Disabled)
+                              .toImage()
+                              .convertToFormat(QImage::Format_ARGB32);
+  QCOMPARE(disabled.size(), enabled.size());
+  const QColor red = SignalColor::signal();
+  int compared = 0;
+  for (int y = 0; y < enabled.height(); ++y) {
+    for (int x = 0; x < enabled.width(); ++x) {
+      const QRgb before = enabled.pixel(x, y);
+      const QRgb after = disabled.pixel(x, y);
+      QVERIFY(qAlpha(after) <= qAlpha(before));
+      if (qAlpha(before) < 250) {
+        continue;
+      }
+      ++compared;
+      QVERIFY2(qAlpha(after) > 64 && qAlpha(after) < 128,
+               qPrintable(QString::number(qAlpha(after))));
+      QVERIFY(qAbs(qRed(after) - red.red()) <= 4);
+      QVERIFY(qAbs(qGreen(after) - red.green()) <= 4);
+      QVERIFY(qAbs(qBlue(after) - red.blue()) <= 4);
+    }
+  }
+  QVERIFY(compared > 0);
+}
+
+/**
+ * @brief Painted on a high-DPI device, the icon lands in the middle of the
+ *        rectangle it was given, at the device's resolution and nowhere
+ *        else: the same pixels as pixmap() gives for that ratio.
+ */
+void tst_themedicon::paintsCentredAtTheDevicesRatio() {
+  setButtonText(kFirstInk, kSecondInk);
+  const QIcon icon = ThemedIcon::bundled(QStringLiteral("qrcode"));
+
+  // 24 by 24 logical pixels on a device with two device pixels to one.
+  QImage canvas(QSize(48, 48), QImage::Format_ARGB32_Premultiplied);
+  canvas.setDevicePixelRatio(2.0);
+  canvas.fill(Qt::transparent);
+  QPainter painter(&canvas);
+  icon.paint(&painter, QRect(4, 4, 16, 16));
+  painter.end();
+
+  // The logical rectangle (4,4 16x16) is device pixels (8,8 32x32).
+  const QRect target(8, 8, 32, 32);
+  for (int y = 0; y < canvas.height(); ++y) {
+    for (int x = 0; x < canvas.width(); ++x) {
+      if (!target.contains(x, y)) {
+        QCOMPARE(qAlpha(canvas.pixel(x, y)), 0);
+      }
+    }
+  }
+  QImage expected = icon.pixmap(QSize(16, 16), 2.0)
+                        .toImage()
+                        .convertToFormat(QImage::Format_ARGB32_Premultiplied);
+  QImage painted = canvas.copy(target);
+  expected.setDevicePixelRatio(1.0);
+  painted.setDevicePixelRatio(1.0);
+  QCOMPARE(painted, expected);
 }
 
 /**
