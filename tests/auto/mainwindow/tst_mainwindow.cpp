@@ -494,6 +494,7 @@ private Q_SLOTS:
   void enterInsideTheSearchDelayUsesTheTypedText();
   void downThenEnterInsideTheSearchDelayUsesTheTypedText();
   void messageFromAnotherInstanceShowsAndSearches();
+  void aSearchWordFromAnotherInstanceFindsUnopenedFolders();
   void messageFromAnotherInstanceOpensOnlyAnExactMatch();
   void anExactMatchKeepsSpacesInTheName();
   void messageFromAnotherInstanceLeavesContentSearch();
@@ -4918,6 +4919,41 @@ void tst_mainwindow::messageFromAnotherInstanceShowsAndSearches() {
   QVERIFY2(treeView()->currentIndex().isValid(), "the opened entry is current");
   QVERIFY2(shown.count() >= 1 || shown.wait(5000), "and decrypted it");
   QCOMPARE(shown.first().at(1).toString(), passwordName()->text());
+#endif
+}
+
+/**
+ * @brief A search word from a second instance (`qtpass needle`) finds an
+ *        entry in folders nobody opened in this window: the tree lists
+ *        them for the search, expands what matches and selects the first
+ *        match without opening it. It showed an empty tree, as a folder
+ *        not listed yet was judged by its name alone.
+ */
+void tst_mainwindow::aSearchWordFromAnotherInstanceFindsUnopenedFolders() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  const QString deep =
+      QDir(m_storeDir.path())
+          .filePath(QStringLiteral("team/web/needle-site.gpg"));
+  QVERIFY(QDir().mkpath(QFileInfo(deep).path()));
+  QFile entry(deep);
+  QVERIFY(entry.open(QIODevice::WriteOnly));
+  entry.write("not really encrypted");
+  entry.close();
+  // A window that starts with the store as it is: only its root is listed.
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  QVERIFY(!rebuildWithFakeGpg(scratch).isEmpty());
+  QVERIFY(waitForQuietTree());
+  passwordName()->clear();
+
+  m_window->messageAvailable(QStringLiteral("needle"));
+  QTRY_COMPARE_WITH_TIMEOUT(m_window->m_tree->currentFile(true),
+                            QStringLiteral("team/web/needle-site"), 5000);
+  QVERIFY2(treeView()->isExpanded(treeView()->currentIndex().parent()),
+           "the folders of the match are expanded");
+  QVERIFY2(passwordName()->text().isEmpty(), "no exact match: nothing opened");
 #endif
 }
 

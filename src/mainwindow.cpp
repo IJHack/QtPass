@@ -112,6 +112,8 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_tree = new StoreTree(ui->treeView, this);
   m_tree->setStore(QtPassSettings::getPassStore(Util::findPasswordStore()));
   m_tree->setPass(QtPassSettings::getPass());
+  connect(m_tree, &StoreTree::searchRefreshed, this,
+          &MainWindow::onSearchRefreshed);
   connect(ui->treeView, &QWidget::customContextMenuRequested, this,
           &MainWindow::showContextMenu);
   connect(ui->treeView, &DeselectableTreeView::emptyClicked, this,
@@ -1159,6 +1161,18 @@ void MainWindow::onTimeoutSearch() {
   } else {
     ui->actionEdit->setEnabled(false);
     ui->actionDelete->setEnabled(false);
+  }
+}
+
+void MainWindow::onSearchRefreshed() {
+  if (m_grep.inGrepMode() || ui->lineEdit->text().isEmpty()) {
+    return;
+  }
+  // Rows the filter hid before their folder was listed show collapsed.
+  ui->treeView->expandAll();
+  if (!ui->treeView->currentIndex().isValid() &&
+      m_tree->proxy().rowCount() > 0) {
+    selectFirstFile();
   }
 }
 

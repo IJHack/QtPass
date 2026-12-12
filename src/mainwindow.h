@@ -568,6 +568,12 @@ private slots:
    *        match; an empty query collapses the tree and deselects.
    */
   void onTimeoutSearch();
+  /**
+   * @brief The tree filtered again during a name search, as folders it had
+   *        not listed came in: expand what shows now and, with nothing
+   *        current, select the first match as onTimeoutSearch() does.
+   */
+  void onSearchRefreshed();
 
 private:
   /**

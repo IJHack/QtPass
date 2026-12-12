@@ -1374,6 +1374,17 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   running QtPass, is filtered at once and opens only an entry named exactly
   so, as qtpass(1) says; at first start it opened nothing, and from a second
   instance it opened whatever entry came first.
+- A search finds entries in folders the tree has not opened yet. A search
+  word handed to a running QtPass (`qtpass bank`), given at start, or
+  pasted into the search box showed an empty tree, however many entries
+  matched: a folder not listed yet was judged by its own name. Typing found
+  them only because every key opened one more level of folders. The tree
+  now lists the store's folders for a search and filters again as they come
+  in.
+- An entry opened by its exact name from a second instance no longer leaves
+  the tree showing the whole file system ("/" or a drive) instead of the
+  store, as it did in builds with Qt 6.8 (the Windows installer and the
+  AppImage).
 - Down and then Return right after typing in the search box opens an
   entry that matches what you typed. Down moved to the tree before the
   search had run, so Return opened the first entry of the tree as the
