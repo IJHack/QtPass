@@ -7,6 +7,8 @@
  *        rendering in passShowHandler().
  */
 #include "mainwindow.h"
+#include "signalcolor.h"
+#include "themedicon.h"
 
 #include "qtpasslogging.h"
 
@@ -542,22 +544,28 @@ void MainWindow::initToolBarButtons() {
   connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::showAbout);
   connect(ui->actionAboutQt, &QAction::triggered, qApp, &QApplication::aboutQt);
 
-  ui->actionAddPassword->setIcon(
-      QIcon::fromTheme("document-new", QIcon(":/icons/document-new.svg")));
-  ui->actionAddFolder->setIcon(
-      QIcon::fromTheme("folder-new", QIcon(":/icons/folder-new.svg")));
-  ui->actionEdit->setIcon(QIcon::fromTheme(
-      "document-properties", QIcon(":/icons/document-properties.svg")));
-  ui->actionDelete->setIcon(
-      QIcon::fromTheme("edit-delete", QIcon(":/icons/edit-delete.svg")));
+  // The bundled fallbacks take the palette's colour (ThemedIcon), so they
+  // read on light and dark themes; only delete keeps a colour of its own.
+  ui->actionAddPassword->setIcon(ThemedIcon::fromTheme(
+      QStringLiteral("document-new"), QStringLiteral("document-new")));
+  ui->actionAddFolder->setIcon(ThemedIcon::fromTheme(
+      QStringLiteral("folder-new"), QStringLiteral("folder-new")));
+  ui->actionEdit->setIcon(
+      ThemedIcon::fromTheme(QStringLiteral("document-properties"),
+                            QStringLiteral("document-properties")));
+  ui->actionDelete->setIcon(ThemedIcon::fromTheme(QStringLiteral("edit-delete"),
+                                                  QStringLiteral("edit-delete"),
+                                                  ThemedIcon::Ink::Signal));
   ui->actionPush->setIcon(
-      QIcon::fromTheme("go-up", QIcon(":/icons/go-top.svg")));
-  ui->actionUpdate->setIcon(
-      QIcon::fromTheme("go-down", QIcon(":/icons/go-bottom.svg")));
-  ui->actionUsers->setIcon(QIcon::fromTheme(
-      "x-office-address-book", QIcon(":/icons/x-office-address-book.svg")));
-  ui->actionConfig->setIcon(QIcon::fromTheme(
-      "applications-system", QIcon(":/icons/applications-system.svg")));
+      ThemedIcon::fromTheme(QStringLiteral("go-up"), QStringLiteral("go-top")));
+  ui->actionUpdate->setIcon(ThemedIcon::fromTheme(QStringLiteral("go-down"),
+                                                  QStringLiteral("go-bottom")));
+  ui->actionUsers->setIcon(
+      ThemedIcon::fromTheme(QStringLiteral("x-office-address-book"),
+                            QStringLiteral("x-office-address-book")));
+  ui->actionConfig->setIcon(
+      ThemedIcon::fromTheme(QStringLiteral("applications-system"),
+                            QStringLiteral("applications-system")));
 }
 
 void MainWindow::initStatusBar() {
@@ -628,7 +636,7 @@ void MainWindow::flashText(const QString &text, const bool isError,
   ui->textBrowser->setTextCursor(cursor);
   QTextCharFormat format;
   if (isError) {
-    format.setForeground(QColor(Qt::red));
+    format.setForeground(SignalColor::signal());
   }
   ui->textBrowser->setCurrentCharFormat(format);
 

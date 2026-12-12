@@ -6,15 +6,17 @@
  * icon flash.
  */
 #include "qpushbuttonwithclipboard.h"
+#include "themedicon.h"
 #include <QTimer>
 #include <utility>
 
 QPushButtonWithClipboard::QPushButtonWithClipboard(QString textToCopy,
                                                    QWidget *parent)
     : QPushButton(parent), textToCopy(std::move(textToCopy)),
-      iconEdit(QIcon::fromTheme("edit-copy", QIcon(":/icons/edit-copy.svg"))),
-      iconEditPushed(
-          QIcon::fromTheme("document-new", QIcon(":/icons/document-new.svg"))) {
+      iconEdit(ThemedIcon::fromTheme(QStringLiteral("edit-copy"),
+                                     QStringLiteral("edit-copy"))),
+      iconEditPushed(ThemedIcon::fromTheme(QStringLiteral("document-new"),
+                                           QStringLiteral("document-new"))) {
   setIcon(iconEdit);
   // Icon-only: give screen readers and hovering users a name.
   setToolTip(tr("Copy to clipboard"));

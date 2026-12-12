@@ -7,6 +7,7 @@
  */
 #include "processoutputpanel.h"
 #include "processinfo.h"
+#include "signalcolor.h"
 #include <QHBoxLayout>
 #include <QScrollBar>
 #include <QTextCursor>
@@ -81,7 +82,7 @@ void ProcessOutputPanel::append(const QString &output, bool isError,
   const qsizetype skipped = qMax<qsizetype>(0, kept.size() - MaxLines);
   m_counter += static_cast<int>(skipped);
   const QColor textColor =
-      isError ? QColor(Qt::red) : m_edit->palette().color(QPalette::Text);
+      isError ? SignalColor::signal() : m_edit->palette().color(QPalette::Text);
   for (qsizetype i = skipped; i < kept.size(); ++i) {
     m_counter++;
     // Apply the optional prefix per line so multi-line output stays
