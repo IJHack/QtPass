@@ -74,7 +74,7 @@ public:
       -> QPixmap override {
     const QPixmap shape = m_shape.pixmap(size, 1.0, QIcon::Normal, state);
     if (shape.isNull()) {
-      return shape;
+      return {};
     }
     QImage image =
         shape.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
