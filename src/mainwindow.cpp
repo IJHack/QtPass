@@ -114,6 +114,12 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   m_tree->setPass(QtPassSettings::getPass());
   connect(m_tree, &StoreTree::searchRefreshed, this,
           &MainWindow::onSearchRefreshed);
+  connect(ui->treeView->selectionModel(), &QItemSelectionModel::currentChanged,
+          this, [this](const QModelIndex &current) {
+            if (current.isValid()) {
+              m_firstMatchOwed = false;
+            }
+          });
   connect(ui->treeView, &QWidget::customContextMenuRequested, this,
           &MainWindow::showContextMenu);
   connect(ui->treeView, &DeselectableTreeView::emptyClicked, this,
@@ -845,6 +851,7 @@ void MainWindow::on_treeView_doubleClicked(const QModelIndex &index) {
 }
 
 void MainWindow::deselect() {
+  m_firstMatchOwed = false;
   m_shownFile.clear();
   cancelOtpRequest();
   m_qtPass->clipboard().clear();
@@ -1162,6 +1169,9 @@ void MainWindow::onTimeoutSearch() {
     ui->actionEdit->setEnabled(false);
     ui->actionDelete->setEnabled(false);
   }
+  // Folders not listed yet may hold the first match.
+  m_firstMatchOwed =
+      !query.isEmpty() && !ui->treeView->currentIndex().isValid();
 }
 
 void MainWindow::onSearchRefreshed() {
@@ -1170,8 +1180,7 @@ void MainWindow::onSearchRefreshed() {
   }
   // Rows the filter hid before their folder was listed show collapsed.
   ui->treeView->expandAll();
-  if (!ui->treeView->currentIndex().isValid() &&
-      m_tree->proxy().rowCount() > 0) {
+  if (m_firstMatchOwed && m_tree->proxy().rowCount() > 0) {
     selectFirstFile();
   }
 }

@@ -244,11 +244,11 @@ private:
    */
   void refreshSearch();
   /**
-   * @brief The proxy shows other rows than before: keepRoot(), and during
-   *        a search have searchRefreshed() follow, as rows that come to
-   *        show are collapsed.
+   * @brief The proxy shows more rows: keepRoot(), and during a search have
+   *        searchRefreshed() follow, as rows that come to show are
+   *        collapsed.
    */
-  void shownRowsChanged();
+  void shownRowsInserted();
   /**
    * @brief Root the view at the store again when it lost that root: a
    *        filter that hides the whole store leaves the view without one,

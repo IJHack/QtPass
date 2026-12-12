@@ -4954,6 +4954,29 @@ void tst_mainwindow::aSearchWordFromAnotherInstanceFindsUnopenedFolders() {
   QVERIFY2(treeView()->isExpanded(treeView()->currentIndex().parent()),
            "the folders of the match are expanded");
   QVERIFY2(passwordName()->text().isEmpty(), "no exact match: nothing opened");
+
+  // What the user does next is left alone when the tree changes again: a
+  // folder collapsed stays so over a reload, and a selection cleared by a
+  // click on the empty part is not made again.
+  const QString web = QFileInfo(deep).path();
+  QVERIFY(waitForQuietTree());
+  treeView()->collapse(shownIndexFor(treeView(), web));
+  m_window->deselect();
+  QVERIFY(!treeView()->currentIndex().isValid());
+  const QFileSystemModel *before = &m_window->m_tree->fileSystem();
+  // Written behind the tree's back, as a pull does: looking the new entry
+  // up in the model would add its row there.
+  QFile second(QDir(web).filePath(QStringLiteral("needle-two.gpg")));
+  QVERIFY(second.open(QIODevice::WriteOnly));
+  second.write("not really encrypted");
+  second.close();
+  QTRY_VERIFY_WITH_TIMEOUT(&m_window->m_tree->fileSystem() != before, 10000);
+  QVERIFY(waitForQuietTree());
+  QVERIFY(shownIndexFor(treeView(), web).isValid());
+  QVERIFY2(!treeView()->isExpanded(shownIndexFor(treeView(), web)),
+           "the collapsed folder is not expanded again");
+  QVERIFY2(!treeView()->currentIndex().isValid(),
+           "the cleared selection is not made again");
 #endif
 }
 

@@ -51,14 +51,16 @@ StoreTree::StoreTree(QTreeView *view, QObject *parent)
   m_searchRefresh.setSingleShot(true);
   m_searchRefresh.setInterval(100);
   connect(&m_searchRefresh, &QTimer::timeout, this, &StoreTree::refreshSearch);
-  // However rows come to show: under a view that lost its root, or during
-  // a search, where they show collapsed.
-  connect(&m_proxy, &QAbstractItemModel::rowsInserted, this,
-          &StoreTree::shownRowsChanged);
+  // However rows come to show under a view that lost its root.
   connect(&m_proxy, &QAbstractItemModel::layoutChanged, this,
-          &StoreTree::shownRowsChanged);
+          &StoreTree::keepRoot);
   connect(&m_proxy, &QAbstractItemModel::modelReset, this,
-          &StoreTree::shownRowsChanged);
+          &StoreTree::keepRoot);
+  // Rows that come in during a search show collapsed. Not a swapped-in
+  // model (a reset): it keeps what was expanded, and what the user
+  // collapsed meanwhile stays so.
+  connect(&m_proxy, &QAbstractItemModel::rowsInserted, this,
+          &StoreTree::shownRowsInserted);
 }
 
 auto StoreTree::makeModel() -> std::unique_ptr<QFileSystemModel> {
@@ -166,7 +168,7 @@ void StoreTree::refreshSearch() {
   }
   if (m_searchStale) {
     m_searchStale = false;
-    // Not taken for rows that came by themselves: shownRowsChanged().
+    // Not taken for rows that came by themselves: shownRowsInserted().
     m_refreshing = true;
     m_proxy.invalidate();
     m_refreshing = false;
@@ -176,7 +178,7 @@ void StoreTree::refreshSearch() {
   emit searchRefreshed();
 }
 
-void StoreTree::shownRowsChanged() {
+void StoreTree::shownRowsInserted() {
   keepRoot();
   if (m_refreshing || m_store.isEmpty() ||
       m_proxy.filterRegularExpression().pattern().isEmpty()) {
@@ -376,13 +378,16 @@ void StoreTree::setStore(const QString &path) {
 void StoreTree::setPass(Pass *pass) { m_proxy.setPass(pass); }
 
 void StoreTree::setFilter(const QRegularExpression &pattern) {
+  const bool sameSearch = pattern == m_proxy.filterRegularExpression();
   m_proxy.setFilterRegularExpression(pattern);
   // Filtering re-derives the mapping; the root must be looked up again.
   m_view->setRootIndex(m_proxy.rootIndexFor(m_store));
   restoreCurrent();
-  if (!pattern.pattern().isEmpty() && !m_store.isEmpty()) {
+  if (!sameSearch && !pattern.pattern().isEmpty() && !m_store.isEmpty()) {
     // A folder never listed is judged by its name alone, and one the
-    // filter hides cannot be expanded to list it.
+    // filter hides cannot be expanded to list it. Once for a search: a
+    // waiting open sets the same filter again for every folder listed, and
+    // shownListed() goes on from the folders this walk asked for.
     listFoldersBelow(m_fs->index(QDir::cleanPath(m_store)));
   }
 }
