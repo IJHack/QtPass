@@ -1,5 +1,16 @@
 var NAVTREEINDEX8 =
 {
+"storemodel_8h.html#a01d90624450509e29439dd6107a14292":[4,0,1,99,0],
+"storemodel_8h.html#aeff1e047c108fb607829d3b97a254123":[4,0,1,99,1],
+"storemodel_8h_source.html":[4,0,1,99],
+"storetree_8cpp.html":[4,0,1,100],
+"storetree_8cpp_source.html":[4,0,1,100],
+"storetree_8h.html":[4,0,1,101],
+"storetree_8h_source.html":[4,0,1,101],
+"struct_app_settings.html":[1,4,1],
+"struct_app_settings.html#a0155acdb11aac2b6b8a88d1ed392365d":[1,4,1,11],
+"struct_app_settings.html#a089999182d33c9d008917be239f553a4":[1,4,1,12],
+"struct_app_settings.html#a0cd6f1f365fafe779fbb047bc10453d7":[1,4,1,42],
 "struct_app_settings.html#a0d19db5f33a7d4728142617f99cb55db":[1,4,1,15],
 "struct_app_settings.html#a0fed2d2dfaaaa0835fa767451eff7882":[1,4,1,30],
 "struct_app_settings.html#a175df77744647e5759f0e2f1a0d177a1":[1,4,1,36],
@@ -238,16 +249,5 @@ var NAVTREEINDEX8 =
 "struct_user_info.html#a0779dd42b6e6810c191b08b788ebaf99":[1,2,9,7],
 "struct_user_info.html#a163a4e36d5d12cbfc3c13c60f33c5f1f":[1,2,9,5],
 "struct_user_info.html#a1bd803884a9f1fb8a954d891c14bf2fd":[1,2,9,3],
-"struct_user_info.html#a35d486c5ff04dfaa13556ab1f9ce73c8":[1,2,9,11],
-"struct_user_info.html#a45a5e129d7d3c237ec3e3a891f0b37c4":[1,2,9,0],
-"struct_user_info.html#a77c6983769010c5c9ad8967f75e14187":[1,2,9,10],
-"struct_user_info.html#a7ea1df76d75ada608ce5a641bd53f7e6":[1,2,9,8],
-"struct_user_info.html#a93677d46e6641eb4148c5f09ed5850a5":[1,2,9,1],
-"struct_user_info.html#aa5b7b2f037ffc50ade5b78f09599d43a":[1,2,9,2],
-"struct_user_info.html#ac7919fbe53ce83369fc4bcfef8934ff6":[1,2,9,4],
-"struct_user_info.html#acf06e7727153cca2cd8b4a912517a2bb":[1,2,9,9],
-"struct_user_info.html#af09fb1cdf748f23cb6a74fa7e2972766":[1,2,9,12],
-"struct_user_info.html#af6b3e6dc6e34553f764e577d2994f5aa":[1,2,9,6],
-"templateio_8cpp.html":[4,0,1,102],
-"templateio_8cpp_source.html":[4,0,1,102]
+"struct_user_info.html#a35d486c5ff04dfaa13556ab1f9ce73c8":[1,2,9,11]
 };

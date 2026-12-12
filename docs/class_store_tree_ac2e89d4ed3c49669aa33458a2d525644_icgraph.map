@@ -1,47 +1,46 @@
 <map id="StoreTree::watchDir" name="StoreTree::watchDir">
-<area shape="rect" id="Node000001" title="Watch dir from now on, as the shown model has listed it." alt="" coords="2838,81,2987,109"/>
-<area shape="rect" id="Node000002" href="$class_store_tree.html#ad9e7bd3f2ed64547882cbec40acd4420" title="After a reload() the current entry or folder could not be shown again: it was removed or renamed,..." alt="" coords="2374,56,2571,84"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2820,90,2571,78,2571,73,2826,90"/>
-<area shape="rect" id="Node000003" href="$class_store_tree.html#a257949e8588be4692744e1a98630cc04" title="Swap in the model reload() built, restoring the view." alt="" coords="2154,107,2326,134"/>
-<area shape="poly" id="edge29_Node000001_Node000003" title=" " alt="" coords="2820,99,2326,120,2326,115,2826,98"/>
-<area shape="rect" id="Node000006" href="$class_store_tree.html#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt..." alt="" coords="1748,132,1892,160"/>
-<area shape="poly" id="edge25_Node000001_Node000006" title=" " alt="" coords="2849,113,2772,135,2679,153,2577,168,2474,174,2239,174,2051,167,1892,155,1892,150,2051,162,2239,169,2474,169,2576,163,2678,148,2771,129,2844,114"/>
-<area shape="rect" id="Node000016" href="$class_store_tree.html#a108f2dc2ddfff8c0010640c253707680" title="The shown model listed path: watch it, list it in a model being built too, and filter again once the ..." alt="" coords="2619,5,2790,33"/>
-<area shape="poly" id="edge26_Node000001_Node000016" title=" " alt="" coords="2855,75,2745,36,2745,31,2861,76"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2424,88,2327,113,2326,108,2419,89"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="2291,99,2371,83,2376,82,2292,105"/>
-<area shape="rect" id="Node000004" href="$class_store_tree.html#acde0f437ed625c18a43c284b562c1d02" title="A file system model as the tree uses it: *.gpg only, and not watching (see the class description)." alt="" coords="1940,63,2106,90"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="2151,103,2095,94,2095,88,2156,103"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="2122,72,2376,71,2370,71,2122,78"/>
-<area shape="rect" id="Node000005" href="$class_store_tree.html#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder..." alt="" coords="1754,19,1886,46"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="1939,59,1886,49,1886,44,1944,59"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="1969,95,1864,134,1862,129,1963,96"/>
-<area shape="rect" id="Node000015" href="$class_store_tree.html#a9be3c4a12104973c27e721e08564f6eb" title="Attach the proxy model to the view and set its look: hidden header, indentation, scroll bars,..." alt="" coords="1523,69,1675,97"/>
-<area shape="poly" id="edge23_Node000004_Node000015" title=" " alt="" coords="1922,78,1675,85,1675,79,1927,78"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,196,483,224"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="1730,143,1552,139,1340,136,894,136,768,143,643,159,532,179,445,198,444,193,531,174,642,154,767,138,894,131,1340,131,1552,134,1735,142"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1498,172,1700,216"/>
-<area shape="poly" id="edge14_Node000006_Node000010" title=" " alt="" coords="1741,163,1700,175,1700,169,1736,164"/>
-<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="428,181,414,177,385,175,357,177,342,182,338,187,345,196,340,195,333,187,339,177,356,171,385,169,415,172,434,181"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,196,239,224"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="269,219,239,221,238,216,274,218"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,284,232,312"/>
-<area shape="poly" id="edge12_Node000007_Node000009" title=" " alt="" coords="329,231,167,286,165,281,325,227"/>
-<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="254,198,289,200,284,202,255,203"/>
-<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="166,269,151,265,122,263,94,265,79,270,75,275,82,284,77,283,70,275,76,265,93,259,122,257,153,260,171,269"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="1227,180,1450,208"/>
-<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="1480,194,1451,196,1451,191,1485,194"/>
-<area shape="poly" id="edge22_Node000011_Node000007" title=" " alt="" coords="1211,199,484,211,483,206,1212,193"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1028,247,1179,274"/>
-<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="1275,212,1156,249,1155,243,1270,213"/>
-<area shape="poly" id="edge17_Node000012_Node000007" title=" " alt="" coords="1015,270,913,279,792,282,661,278,531,263,469,247,417,227,418,222,471,242,531,258,661,273,792,277,913,274,1010,270"/>
-<area shape="poly" id="edge21_Node000012_Node000009" title=" " alt="" coords="1027,278,980,287,773,303,567,309,380,308,232,305,232,300,380,303,567,303,773,297,979,282,1022,278"/>
-<area shape="rect" id="Node000013" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="810,221,980,249"/>
-<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="1010,249,980,248,980,243,1015,250"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,221,762,249"/>
-<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="792,235,763,238,763,233,797,235"/>
-<area shape="poly" id="edge20_Node000014_Node000007" title=" " alt="" coords="513,223,484,222,483,217,518,222"/>
-<area shape="poly" id="edge24_Node000015_Node000007" title=" " alt="" coords="1505,84,1105,86,894,86,709,82,630,90,532,118,494,135,458,156,403,198,401,193,455,152,491,130,530,113,629,85,709,77,894,81,1105,80,1510,83"/>
-<area shape="poly" id="edge27_Node000016_Node000002" title=" " alt="" coords="2626,36,2539,58,2539,53,2621,37"/>
-<area shape="poly" id="edge28_Node000016_Node000004" title=" " alt="" coords="2601,23,2396,37,2155,58,2105,65,2105,59,2154,53,2396,31,2606,23"/>
+<area shape="rect" id="Node000001" title="Watch dir from now on, as the shown model has listed it." alt="" coords="1963,67,2111,95"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#ab898d4a4b1ffba5513040eb82d12e183" title="While a filter is set, folders finished listing and the filter ran again: rows it hid may show now,..." alt="" coords="1282,14,1481,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1994,59,1957,45,1914,31,1800,14,1683,8,1574,11,1482,18,1482,12,1574,6,1683,3,1800,9,1916,26,1959,40,2000,60"/>
+<area shape="rect" id="Node000007" href="$class_store_tree.html#aae9afb31b40b43ba2dcbc006f9e8e8bb" title="Point everything at path: file system root, proxy store and view root index. Also drops a search filt..." alt="" coords="1310,170,1454,197"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1997,101,1957,120,1916,134,1790,159,1663,175,1547,183,1454,186,1454,181,1547,178,1663,170,1789,154,1914,129,1955,115,1992,102"/>
+<area shape="rect" id="Node000013" href="$class_store_tree.html#a108f2dc2ddfff8c0010640c253707680" title="The shown model listed path: watch it, list it in a model being built too, and filter again once the ..." alt="" coords="1744,92,1915,120"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="1950,91,1916,98,1915,93,1945,92"/>
+<area shape="rect" id="Node000017" href="$class_store_tree.html#a257949e8588be4692744e1a98630cc04" title="Swap in the model reload() built, restoring the view." alt="" coords="1744,40,1915,68"/>
+<area shape="poly" id="edge25_Node000001_Node000017" title=" " alt="" coords="1944,69,1915,68,1916,62,1950,69"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="1035,114,1232,141"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1308,45,1283,57,1216,86,1160,116,1159,111,1214,82,1281,52,1303,47"/>
+<area shape="rect" id="Node000006" href="$class_store_tree.html#a196c5302a44f75383d4b9e5b3e105f1b" title="m_searchRefresh fired: filter again when listings came in since the last pass, and tell with searchRe..." alt="" coords="1043,14,1224,41"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="1263,37,1224,39,1224,33,1269,36"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="1174,98,1161,95,1133,92,1107,94,1093,99,1089,104,1096,114,1091,112,1084,105,1090,95,1106,89,1133,87,1162,89,1180,99"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="751,122,985,149"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="1017,131,985,135,985,129,1022,131"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="285,83,504,111"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="1017,113,984,113,726,101,505,99,504,93,726,96,985,107,1022,113"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="433,67,420,64,394,62,370,64,357,68,353,74,359,83,354,82,348,74,353,64,369,58,394,56,422,59,438,68"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="1239,16,1284,18,1279,19,1239,21"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="1300,165,1198,144,1198,139,1305,166"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a434f0bb3f122a0d8bb614f8f097a4136" title="The user picked another profile: save its store, key and Git flags as the active settings,..." alt="" coords="1033,165,1234,210"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="1291,185,1234,188,1234,183,1297,185"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a91bfea12c6549f4eb243b4d41a1e3895" title="Fill the profile box from the settings, the active profile selected, without switching profiles while..." alt="" coords="756,174,980,201"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="1015,187,980,190,980,185,1020,187"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="552,160,703,188"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="738,180,704,181,704,176,744,180"/>
+<area shape="poly" id="edge16_Node000010_Node000005" title=" " alt="" coords="567,155,438,114,439,108,572,155"/>
+<area shape="rect" id="Node000011" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="310,160,479,188"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="534,174,479,177,479,171,539,174"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,160,237,188"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="291,174,237,177,237,171,297,174"/>
+<area shape="poly" id="edge24_Node000013_Node000002" title=" " alt="" coords="1729,89,1465,45,1465,39,1734,89"/>
+<area shape="rect" id="Node000014" href="$class_store_tree.html#acde0f437ed625c18a43c284b562c1d02" title="A file system model as the tree uses it: *.gpg only, and not watching (see the class description)." alt="" coords="1529,116,1696,144"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="1731,117,1696,123,1696,118,1726,117"/>
+<area shape="poly" id="edge20_Node000014_Node000002" title=" " alt="" coords="1549,109,1528,100,1513,89,1504,77,1494,67,1480,56,1452,44,1453,39,1483,52,1498,63,1508,74,1517,85,1531,96,1554,110"/>
+<area shape="poly" id="edge21_Node000014_Node000007" title=" " alt="" coords="1537,148,1445,172,1444,166,1532,148"/>
+<area shape="rect" id="Node000015" href="$class_store_tree.html#acfad6eb534eb0d38decff720e83fdef6" title="List the store again in a fresh file system model and swap it in once the store root and every folder..." alt="" coords="1316,66,1447,93"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="1529,112,1448,96,1448,91,1534,113"/>
+<area shape="rect" id="Node000016" href="$class_store_tree.html#a9be3c4a12104973c27e721e08564f6eb" title="Attach the proxy model to the view and set its look: hidden header, indentation, scroll bars,..." alt="" coords="1306,118,1457,145"/>
+<area shape="poly" id="edge22_Node000014_Node000016" title=" " alt="" coords="1511,131,1458,134,1458,128,1517,131"/>
+<area shape="poly" id="edge23_Node000016_Node000003" title=" " alt="" coords="1288,130,1232,132,1232,126,1293,130"/>
+<area shape="poly" id="edge27_Node000017_Node000002" title=" " alt="" coords="1725,48,1482,36,1482,31,1731,48"/>
+<area shape="poly" id="edge26_Node000017_Node000014" title=" " alt="" coords="1769,73,1745,83,1651,118,1649,113,1743,78,1764,74"/>
 </map>

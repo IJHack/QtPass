@@ -1,36 +1,34 @@
 <map id="Util::initialiseEnvironment" name="Util::initialiseEnvironment">
-<area shape="rect" id="Node000001" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG..." alt="" coords="1285,208,1476,236"/>
-<area shape="rect" id="Node000002" href="$class_util.html#aee9122a528c60168a0c105bfbed062d5" title="Locate an executable by searching the process PATH and (on Windows) falling back to WSL." alt="" coords="1079,152,1237,180"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1305,204,1216,183,1216,178,1311,204"/>
-<area shape="rect" id="Node000013" href="$class_util.html#a503abb6ccbf2aa18056c220b9b45284e" title="Locate the password store directory." alt="" coords="832,264,1004,292"/>
-<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="1272,235,1005,271,1004,265,1267,236"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1194,137,1183,133,1158,131,1135,133,1122,138,1119,143,1124,153,1119,151,1113,144,1118,134,1133,128,1158,126,1184,128,1200,137"/>
-<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#a64ffdab0605be803054150d438254c56" title="Initialize executable paths by auto&#45;detecting them." alt="" coords="805,212,1031,240"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="1094,184,1031,204,985,215,984,209,1030,198,1089,185"/>
-<area shape="rect" id="Node000009" href="$class_programs_wizard_page.html#a5c226f7f248f361f28d7e560b8322449" title="Fill the fields from the settings (autodetection already ran)." alt="" coords="838,144,998,189"/>
-<area shape="poly" id="edge12_Node000002_Node000009" title=" " alt="" coords="1061,167,998,169,998,164,1066,166"/>
-<area shape="rect" id="Node000010" href="$class_config_dialog.html#ae4d11811206b82326dca209f35910052" title="Whether qrencode can run: configuredPath when it is an executable file, else a qrencode on Util&#39;s PAT..." alt="" coords="825,75,1011,119"/>
-<area shape="poly" id="edge13_Node000002_Node000010" title=" " alt="" coords="1090,148,998,123,998,117,1095,148"/>
-<area shape="rect" id="Node000012" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="815,5,1021,50"/>
-<area shape="poly" id="edge16_Node000002_Node000012" title=" " alt="" coords="1130,141,1086,103,1029,65,1005,53,1005,48,1032,60,1089,99,1135,142"/>
-<area shape="rect" id="Node000004" href="$class_qt_pass.html#aa247e023d75a86e72f96617f3e8f2b65" title="Resolve the password store and the executables and migrate the settings of an older version (fresh&#45;in..." alt="" coords="597,212,691,240"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="787,227,692,229,692,224,793,226"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,264,483,292"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="579,239,458,266,457,261,584,238"/>
-<area shape="rect" id="Node000008" href="$class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" title="Destroy the QtPass instance and clean up signal connections." alt="" coords="321,188,449,216"/>
-<area shape="poly" id="edge11_Node000004_Node000008" title=" " alt="" coords="579,221,449,211,449,206,584,220"/>
-<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="428,249,414,246,385,243,358,245,343,250,339,255,346,265,340,263,334,256,339,246,357,240,385,238,415,240,433,249"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,264,239,292"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="269,288,239,290,239,285,274,287"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,340,232,368"/>
-<area shape="poly" id="edge9_Node000005_Node000007" title=" " alt="" coords="322,297,173,342,172,337,317,296"/>
-<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="254,267,289,269,284,270,255,272"/>
-<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="166,325,151,322,122,319,94,321,79,326,75,331,82,340,77,340,70,332,76,322,93,316,122,314,153,316,171,325"/>
-<area shape="rect" id="Node000011" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="546,83,742,111"/>
-<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="807,98,743,100,742,94,812,96"/>
-<area shape="poly" id="edge15_Node000011_Node000011" title=" " alt="" coords="687,68,673,64,644,62,617,64,602,69,598,74,605,83,600,82,593,74,599,64,616,59,644,57,674,59,692,68"/>
-<area shape="poly" id="edge18_Node000013_Node000004" title=" " alt="" coords="824,261,692,238,692,233,829,261"/>
-<area shape="poly" id="edge20_Node000013_Node000005" title=" " alt="" coords="815,279,484,281,483,276,820,278"/>
-<area shape="rect" id="Node000014" href="$class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" title="Show the configured store path." alt="" coords="531,315,757,343"/>
-<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="827,295,723,317,723,312,822,296"/>
+<area shape="rect" id="Node000001" title="Fill _env once: the process environment with the usual GPG install directories appended to PATH (MacG..." alt="" coords="957,246,1148,274"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aee9122a528c60168a0c105bfbed062d5" title="Locate an executable by searching the process PATH and (on Windows) falling back to WSL." alt="" coords="744,152,902,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1000,240,859,183,860,178,1005,240"/>
+<area shape="rect" id="Node000010" href="$class_util.html#a503abb6ccbf2aa18056c220b9b45284e" title="Locate the password store directory." alt="" coords="737,300,909,328"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="979,277,885,302,884,297,974,278"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="861,137,849,134,823,131,799,133,786,138,783,143,789,153,784,151,777,144,782,134,798,128,823,126,850,128,866,137"/>
+<area shape="rect" id="Node000003" href="$class_qt_pass_settings.html#a64ffdab0605be803054150d438254c56" title="Initialize executable paths by auto&#45;detecting them." alt="" coords="464,212,689,240"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="751,185,690,204,643,215,642,209,689,198,756,184"/>
+<area shape="rect" id="Node000006" href="$class_programs_wizard_page.html#a5c226f7f248f361f28d7e560b8322449" title="Fill the fields from the settings (autodetection already ran)." alt="" coords="496,5,656,50"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="793,141,747,103,688,65,656,51,656,45,691,60,750,99,799,142"/>
+<area shape="rect" id="Node000007" href="$class_config_dialog.html#ae4d11811206b82326dca209f35910052" title="Whether qrencode can run: configuredPath when it is an executable file, else a qrencode on Util&#39;s PAT..." alt="" coords="484,75,669,119"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="754,148,658,123,658,117,759,147"/>
+<area shape="rect" id="Node000009" href="$class_config_dialog.html#a6e92d229bd1e70a1f4e7e8976a469a6a" title="Fill the pass, gpg (gpg2 first), git and pwgen paths from PATH, keeping a field as it is when nothing..." alt="" coords="474,144,679,189"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="726,167,680,169,679,164,731,166"/>
+<area shape="rect" id="Node000004" href="$class_qt_pass.html#aa247e023d75a86e72f96617f3e8f2b65" title="Resolve the password store and the executables and migrate the settings of an older version (fresh&#45;in..." alt="" coords="251,236,346,264"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="445,238,346,249,345,244,450,237"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" title="Destroy the QtPass instance and clean up signal connections." alt="" coords="5,236,134,264"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="233,252,135,253,134,248,237,249"/>
+<area shape="rect" id="Node000008" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="201,83,396,111"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="465,98,397,100,396,94,470,96"/>
+<area shape="poly" id="edge9_Node000008_Node000008" title=" " alt="" coords="336,68,324,64,298,62,274,64,261,69,258,74,264,83,259,83,253,74,258,65,273,59,298,57,325,59,341,67"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="720,304,346,259,346,253,724,300"/>
+<area shape="rect" id="Node000011" href="$class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" title="Show the configured store path." alt="" coords="463,390,689,418"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="785,335,739,360,690,380,648,392,647,387,688,374,737,355,780,336"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="478,338,674,366"/>
+<area shape="poly" id="edge14_Node000010_Node000012" title=" " alt="" coords="725,329,672,340,672,335,719,330"/>
+<area shape="poly" id="edge15_Node000012_Node000012" title=" " alt="" coords="617,322,604,319,576,316,550,318,536,323,533,329,539,338,534,336,527,329,533,319,549,313,576,311,605,314,622,323"/>
+<area shape="rect" id="Node000013" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="182,378,415,406"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="465,368,400,380,399,375,460,368"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="189,326,408,354"/>
+<area shape="poly" id="edge17_Node000012_Node000014" title=" " alt="" coords="460,347,409,347,409,342,465,347"/>
+<area shape="poly" id="edge18_Node000014_Node000014" title=" " alt="" coords="336,310,324,307,298,304,274,306,261,311,258,317,264,326,259,325,253,317,258,307,273,301,298,299,325,302,341,311"/>
 </map>

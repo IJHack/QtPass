@@ -1,19 +1,10 @@
 <map id="MainWindow::openExactMatch" name="MainWindow::openExactMatch">
-<area shape="rect" id="Node000001" title="Makes index current and opens it, as a click on it would." alt="" coords="833,83,1054,110"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="566,83,785,110"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="815,97,786,99,786,94,820,96"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="304,44,500,72"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="555,80,501,74,501,69,561,80"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="287,108,518,136"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="548,108,519,114,518,108,553,108"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="448,29,433,25,402,23,374,25,358,30,354,35,361,44,356,43,348,35,354,25,373,19,402,17,434,20,453,29"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,5,239,33"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="287,52,176,36,175,31,291,50"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,81,232,109"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="286,74,231,83,230,78,291,72"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,26,351,42,346,44,254,31"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="169,67,154,62,122,60,93,62,76,67,72,72,79,80,74,81,67,72,73,63,92,57,122,55,155,57,174,66"/>
-<area shape="rect" id="Node000007" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="95,157,149,185"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="306,141,150,169,149,164,304,137"/>
-<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="163,156,172,149,169,143,153,138,122,136,88,139,73,146,72,148,75,152,97,164,92,165,71,156,67,149,69,142,86,134,122,131,154,133,172,140,177,150,165,161"/>
+<area shape="rect" id="Node000001" title="Makes index current and opens it, as a click on it would." alt="" coords="663,29,884,57"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a2a80222ef73eb5c6d9350db559787488" title="Searches for text as qtpass(1) promises for the command line and for text handed over by another qtpa..." alt="" coords="396,29,615,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="645,43,616,46,616,41,651,43"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a4fad7c4dec11ceaebcb8a0141280ba4b" title="Handle an incoming inter&#45;process message (single&#45;instance mode)." alt="" coords="117,29,348,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="378,43,349,46,349,41,383,43"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#a7114aa2dd6837734db57667a298dfcc4" title="Application entry point: parses arguments and launches the main window." alt="" coords="14,29,69,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,44,69,46,69,41,104,43"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="75,19,67,12,42,8,21,10,10,15,9,22,17,30,12,33,4,23,6,12,19,5,42,3,69,7,80,19"/>
 </map>

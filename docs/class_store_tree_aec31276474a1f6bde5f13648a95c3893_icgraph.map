@@ -1,0 +1,16 @@
+<map id="StoreTree::shownRowsInserted" name="StoreTree::shownRowsInserted">
+<area shape="rect" id="Node000001" title="The proxy shows more rows: keepRoot(), and during a search have searchRefreshed() follow,..." alt="" coords="778,95,999,122"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#ab898d4a4b1ffba5513040eb82d12e183" title="While a filter is set, folders finished listing and the filter ran again: rows it hid may show now,..." alt="" coords="531,95,730,122"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="760,109,731,111,731,106,765,108"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,43,483,70"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="544,91,454,74,454,68,549,91"/>
+<area shape="rect" id="Node000006" href="$class_store_tree.html#a196c5302a44f75383d4b9e5b3e105f1b" title="m_searchRefresh fired: filter again when listings came in since the last pass, and tell with searchRe..." alt="" coords="295,95,475,122"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="513,117,476,120,476,115,518,117"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="425,27,412,24,385,21,359,23,345,28,341,33,348,43,343,41,336,34,342,24,358,18,385,16,414,18,431,28"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,5,239,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,41,224,36,224,31,274,40"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,81,232,109"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="269,74,221,83,220,78,274,73"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="166,66,151,62,122,60,94,62,79,67,75,72,82,81,77,81,70,72,76,63,93,57,122,55,153,57,171,66"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="491,97,533,100,528,100,491,102"/>
+</map>

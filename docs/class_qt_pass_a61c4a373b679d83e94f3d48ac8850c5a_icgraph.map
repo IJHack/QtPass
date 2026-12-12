@@ -1,26 +1,25 @@
 <map id="QtPass::pushRequested" name="QtPass::pushRequested">
-<area shape="rect" id="Node000001" title="The store changed and the settings ask for an automatic push." alt="" coords="1399,31,1573,58"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="696,5,922,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1381,41,922,26,922,21,1387,40"/>
-<area shape="rect" id="Node000006" href="$class_qt_pass.html#ab7c71f983556835691ab2da4a51f5f9b" title="Emit pushRequested() when the settings ask for automatic push." alt="" coords="1212,56,1351,84"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="1387,57,1352,64,1351,59,1381,57"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,36,483,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="678,29,484,45,483,40,683,28"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="418,21,408,17,385,15,364,17,352,21,349,27,354,36,349,35,344,27,348,17,362,11,385,9,409,12,424,21"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,36,239,64"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,59,239,61,239,56,274,58"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,112,232,140"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="322,69,173,114,172,109,317,68"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,38,289,41,284,42,255,43"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="166,97,151,93,122,91,94,93,79,98,75,103,82,112,77,111,70,103,76,93,93,87,122,85,153,88,171,97"/>
-<area shape="rect" id="Node000007" href="$class_qt_pass.html#a8f03731a98c5de1cc086c10479d63dbb" title="Slot for Pass::finishedInsert: like passStoreChanged(), then emit entryInserted() so the window refre..." alt="" coords="986,56,1148,84"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="1194,70,1148,72,1148,67,1199,70"/>
-<area shape="rect" id="Node000010" href="$class_qt_pass.html#aa1153ea591126774caa31920020d188e" title="Slot for the backend signals that change the store on disk (git init, remove, init,..." alt="" coords="970,108,1164,136"/>
-<area shape="poly" id="edge13_Node000006_Node000010" title=" " alt="" coords="1209,88,1128,110,1127,105,1204,88"/>
-<area shape="rect" id="Node000008" href="$class_qt_pass.html#a81e0207207f490616dd442837a2469d4" title="Connect the completion signals of one backend to the slots that turn them into output,..." alt="" coords="712,57,906,102"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="968,73,906,78,906,73,973,73"/>
-<area shape="rect" id="Node000009" href="$class_qt_pass.html#aa74fc7422261b27a790a0ea0d875fc7b" title="Construct the glue and connect it to both pass backends." alt="" coords="531,61,648,89"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="694,77,649,79,649,74,699,77"/>
-<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="513,66,483,65,483,59,518,66"/>
-<area shape="poly" id="edge14_Node000010_Node000008" title=" " alt="" coords="961,105,906,98,906,93,967,105"/>
+<area shape="rect" id="Node000001" title="The store changed and the settings ask for an automatic push." alt="" coords="1399,39,1573,66"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="696,13,922,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1381,49,922,34,922,29,1387,48"/>
+<area shape="rect" id="Node000006" href="$class_qt_pass.html#ab7c71f983556835691ab2da4a51f5f9b" title="Emit pushRequested() when the settings ask for automatic push." alt="" coords="1212,64,1351,92"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="1387,65,1352,72,1351,67,1381,65"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,44,483,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="678,37,484,53,483,48,683,36"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="418,28,408,25,385,23,364,25,352,29,349,35,354,44,349,43,344,35,348,25,362,19,385,17,409,20,424,29"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,5,239,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,42,221,36,221,31,274,41"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,81,232,109"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="269,75,225,83,224,78,274,73"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="166,66,151,62,122,60,94,62,79,67,75,72,82,81,77,81,70,72,76,63,93,57,122,55,153,57,171,66"/>
+<area shape="rect" id="Node000007" href="$class_qt_pass.html#a8f03731a98c5de1cc086c10479d63dbb" title="Slot for Pass::finishedInsert: like passStoreChanged(), then emit entryInserted() so the window refre..." alt="" coords="986,64,1148,92"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="1194,78,1148,80,1148,75,1199,78"/>
+<area shape="rect" id="Node000010" href="$class_qt_pass.html#aa1153ea591126774caa31920020d188e" title="Slot for the backend signals that change the store on disk (git init, remove, init,..." alt="" coords="970,116,1164,144"/>
+<area shape="poly" id="edge12_Node000006_Node000010" title=" " alt="" coords="1209,96,1128,118,1127,113,1204,96"/>
+<area shape="rect" id="Node000008" href="$class_qt_pass.html#a81e0207207f490616dd442837a2469d4" title="Connect the completion signals of one backend to the slots that turn them into output,..." alt="" coords="712,65,906,110"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="968,81,906,86,906,81,973,81"/>
+<area shape="rect" id="Node000009" href="$class_qt_pass.html#aa74fc7422261b27a790a0ea0d875fc7b" title="Construct the glue and connect it to both pass backends." alt="" coords="531,69,648,97"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="694,85,649,87,649,82,699,85"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="513,74,483,73,483,67,518,74"/>
+<area shape="poly" id="edge13_Node000010_Node000008" title=" " alt="" coords="961,113,906,106,906,101,967,113"/>
 </map>

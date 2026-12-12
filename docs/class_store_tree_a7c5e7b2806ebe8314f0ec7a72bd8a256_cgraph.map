@@ -1,9 +1,15 @@
 <map id="StoreTree::setFilter" name="StoreTree::setFilter">
-<area shape="rect" id="Node000001" title="Filter the visible entries." alt="" coords="5,32,149,60"/>
-<area shape="rect" id="Node000002" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th..." alt="" coords="197,5,382,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,34,184,32,179,33,150,39"/>
-<area shape="rect" id="Node000004" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="197,57,382,85"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,52,184,58,178,58,149,57"/>
-<area shape="rect" id="Node000003" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it." alt="" coords="430,5,576,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,17,417,19,411,19,382,22"/>
+<area shape="rect" id="Node000001" title="Filter the visible entries. With a pattern, the folders of the store not listed yet are listed too,..." alt="" coords="5,57,149,85"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#ae050334a88f5a3a672235f2b8b20f8b1" title="Have the shown model list every folder at or below folder that it has not listed yet,..." alt="" coords="197,5,394,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,54,221,36,217,39,139,59"/>
+<area shape="rect" id="Node000004" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th..." alt="" coords="203,57,388,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="149,69,190,70,185,72,149,74"/>
+<area shape="rect" id="Node000007" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="203,109,388,137"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="139,83,222,104,217,106,138,88"/>
+<area shape="rect" id="Node000003" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="442,5,588,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,17,429,19,424,20,395,22"/>
+<area shape="rect" id="Node000005" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it...." alt="" coords="442,57,588,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="388,69,429,71,424,71,388,74"/>
+<area shape="rect" id="Node000006" href="$class_store_tree.html#a064a3e4030477824c7620b75fd91cab3" title="Root the view at the store again when it lost that root: a filter that hides the whole store leaves t..." alt="" coords="636,57,788,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="589,69,623,71,618,71,589,74"/>
 </map>

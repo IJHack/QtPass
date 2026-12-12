@@ -1,101 +1,98 @@
 <map id="bareOtpUriOf" name="bareOtpUriOf">
-<area shape="rect" id="Node000001" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="4417,228,4524,256"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="4497,213,4488,209,4471,207,4454,209,4445,214,4443,219,4447,229,4442,227,4438,220,4441,210,4453,204,4471,202,4490,204,4502,214"/>
-<area shape="rect" id="Node000002" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="4249,152,4369,180"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="4424,221,4368,195,4342,183,4343,178,4370,191,4430,222"/>
-<area shape="rect" id="Node000013" href="$class_file_content.html#a91861b1faa5ba9da9f27202262bfd94e" title="parse parses the given fileContent in a FileContent object. The password is accessible through getPas..." alt="" coords="4018,246,4158,274"/>
-<area shape="poly" id="edge65_Node000001_Node000013" title=" " alt="" coords="4410,260,4369,270,4314,275,4258,275,4158,270,4158,265,4258,270,4314,269,4369,265,4405,261"/>
-<area shape="rect" id="Node000034" href="$filecontent_8cpp.html#a0d86769788e23564914f8cff635df3da" title="The OTP configuration an OTP line holds: the URI for a bare otpauth:// line (bareOtpUriOf()),..." alt="" coords="4260,228,4358,256"/>
-<area shape="poly" id="edge62_Node000001_Node000034" title=" " alt="" coords="4399,242,4358,245,4358,240,4405,242"/>
-<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="4335,137,4326,133,4309,131,4292,133,4283,138,4281,143,4285,153,4280,151,4276,144,4279,134,4291,128,4309,126,4328,128,4340,138"/>
-<area shape="rect" id="Node000003" href="$class_file_content.html#ad4c28b38d683a03cff0dd83ab23afee7" title="Whether an entry&#39;s first line holds a TOTP shared secret rather than a password." alt="" coords="3975,136,4201,164"/>
-<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="4231,161,4201,161,4201,156,4236,161"/>
-<area shape="poly" id="edge19_Node000002_Node000013" title=" " alt="" coords="4263,186,4124,248,4122,243,4257,187"/>
-<area shape="rect" id="Node000004" href="$class_password_display_panel.html#a46f59667a2e7a14abfadd8372ce88a4f" title="Render the password and template fields of a decrypted entry." alt="" coords="3738,5,3904,50"/>
-<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="4049,128,3993,98,3926,65,3897,53,3898,48,3928,60,3995,93,4054,129"/>
-<area shape="rect" id="Node000011" href="$class_file_content.html#ae2d4131533e5e1eee2a5af47fdb653d4" title="Like getPassword but empty when the password line holds a TOTP shared secret (isOtpPasswordLine())." alt="" coords="3728,75,3913,119"/>
-<area shape="poly" id="edge15_Node000003_Node000011" title=" " alt="" coords="3997,133,3914,118,3914,113,4003,133"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a7d0d5451438004ab31c4d9d48a869378" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="3717,144,3924,189"/>
-<area shape="poly" id="edge17_Node000003_Node000012" title=" " alt="" coords="3957,158,3925,163,3924,157,3962,158"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="3438,87,3666,115"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="3725,54,3606,89,3605,84,3720,55"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="3150,99,3390,127"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="3420,107,3390,111,3390,105,3425,106"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="2350,99,2576,127"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="3132,113,2576,116,2576,110,3137,113"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,326,483,354"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="2332,127,2137,146,1914,154,906,154,829,160,752,175,678,197,608,224,488,282,410,327,407,323,486,277,606,219,676,192,751,170,828,155,906,149,1914,149,2137,141,2338,127"/>
-<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="428,311,414,307,385,304,357,306,342,311,338,317,345,325,340,325,333,317,339,307,356,301,385,299,415,302,434,310"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,326,239,354"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="269,350,240,351,238,346,274,347"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,402,232,430"/>
-<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="318,360,174,404,172,399,322,356"/>
-<area shape="poly" id="edge12_Node000009_Node000008" title=" " alt="" coords="253,328,289,330,284,332,255,333"/>
-<area shape="poly" id="edge14_Node000010_Node000010" title=" " alt="" coords="166,387,151,383,122,380,94,382,79,387,75,393,82,401,77,402,70,393,76,383,93,377,122,375,153,378,171,386"/>
-<area shape="poly" id="edge16_Node000011_Node000005" title=" " alt="" coords="3710,99,3666,102,3666,97,3715,98"/>
-<area shape="poly" id="edge18_Node000012_Node000006" title=" " alt="" coords="3699,155,3390,127,3390,122,3705,155"/>
-<area shape="poly" id="edge22_Node000013_Node000005" title=" " alt="" coords="4000,250,3842,231,3767,218,3713,204,3670,184,3630,161,3570,118,3571,113,3633,156,3673,179,3715,198,3768,213,3843,226,4006,250"/>
-<area shape="rect" id="Node000014" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="3450,224,3654,269"/>
-<area shape="poly" id="edge20_Node000013_Node000014" title=" " alt="" coords="4000,258,3654,252,3654,246,4005,257"/>
-<area shape="rect" id="Node000015" href="$class_password_dialog.html#a2beae0dab7b339ce55d7f2bebe80a172" title="Populate the dialog&#39;s password field with the given text." alt="" coords="3714,339,3927,367"/>
-<area shape="poly" id="edge23_Node000013_Node000015" title=" " alt="" coords="4034,279,3863,341,3862,336,4029,280"/>
-<area shape="poly" id="edge21_Node000014_Node000006" title=" " alt="" coords="3494,215,3436,182,3413,163,3388,147,3341,130,3341,125,3391,143,3416,159,3439,177,3499,216"/>
-<area shape="rect" id="Node000016" href="$class_password_dialog.html#acddd50947c80336ac71442d186e7c6ff" title="Connected to QDialog::rejected: blanks the password and field widgets so the decrypted secret does no..." alt="" coords="3478,377,3626,422"/>
-<area shape="poly" id="edge24_Node000015_Node000016" title=" " alt="" coords="3725,370,3627,389,3626,384,3720,370"/>
-<area shape="rect" id="Node000033" href="$class_password_dialog.html#aa3ae11c8655a48bfa12621d81b2b6571" title="Populate the dialog from a decrypted entry (Pass::finishedShow)." alt="" coords="3461,326,3642,354"/>
-<area shape="poly" id="edge58_Node000015_Node000033" title=" " alt="" coords="3696,347,3643,347,3643,341,3701,347"/>
-<area shape="rect" id="Node000017" href="$class_password_dialog.html#aa09071e9cbd91dddfdaa865ec1b54687" title="Text was copied out of the password, a field or the body, marked as a secret: for ClipboardManager::t..." alt="" coords="3182,427,3358,455"/>
-<area shape="poly" id="edge25_Node000016_Node000017" title=" " alt="" coords="3465,412,3358,431,3358,426,3460,413"/>
-<area shape="rect" id="Node000030" href="$class_password_dialog.html#a1795ae0584aa5d5237e8819aca573d4c" title="Construct a PasswordDialog for editing an existing password file." alt="" coords="2092,277,2285,322"/>
-<area shape="poly" id="edge57_Node000016_Node000030" title=" " alt="" coords="3460,373,3437,368,3370,343,3313,317,3219,268,3174,248,3124,231,3066,221,2996,217,2730,217,2607,223,2485,239,2373,259,2280,279,2279,274,2372,254,2484,233,2607,218,2730,212,2996,212,3067,216,3125,226,3176,243,3222,263,3316,312,3372,338,3439,362,3466,373"/>
-<area shape="rect" id="Node000018" href="$class_password_dialog.html#a591e5449bf04ce02f98c7aceca3c5da5" title="Adds a row for a field outside the template: a FieldLabel that can be renamed or removed,..." alt="" coords="2624,547,2839,575"/>
-<area shape="poly" id="edge26_Node000017_Node000018" title=" " alt="" coords="3244,463,3180,497,3103,525,3036,541,2967,553,2839,566,2839,561,2966,547,3035,535,3102,520,3178,492,3239,464"/>
-<area shape="rect" id="Node000023" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="1298,496,1491,524"/>
-<area shape="poly" id="edge56_Node000017_Node000023" title=" " alt="" coords="3171,457,3103,469,2784,503,2644,511,2464,513,1912,513,1492,513,1492,508,1912,508,2464,508,2644,505,2784,497,3102,464,3166,458"/>
-<area shape="poly" id="edge46_Node000017_Node000030" title=" " alt="" coords="3217,421,3101,378,2972,327,2914,309,2839,293,2779,287,2732,287,2624,293,2285,300,2285,294,2624,288,2732,282,2779,281,2839,288,2916,303,2974,322,3103,373,3223,421"/>
-<area shape="rect" id="Node000031" href="$class_password_dialog.html#a61ddeb0b0a60558c150a6fbe35306c2e" title="Construct a PasswordDialog for entering a new password." alt="" coords="2635,327,2828,371"/>
-<area shape="poly" id="edge47_Node000017_Node000031" title=" " alt="" coords="3167,424,2828,368,2828,363,3172,424"/>
-<area shape="rect" id="Node000032" href="$class_password_dialog.html#ac720352c9c25b6b05d48ab29d553dc78" title="Forwards the line edit&#39;s SecretLineEdit::copied to this dialog&#39;s copied(), so every copy out of any f..." alt="" coords="2887,427,3102,455"/>
-<area shape="poly" id="edge50_Node000017_Node000032" title=" " alt="" coords="3164,450,3103,452,3102,447,3170,450"/>
-<area shape="poly" id="edge28_Node000018_Node000015" title=" " alt="" coords="2854,561,2975,560,3102,550,3264,532,3389,513,3511,483,3665,432,3738,398,3795,368,3800,366,3741,403,3667,437,3513,488,3390,518,3264,537,3103,556,2975,565,2855,567"/>
-<area shape="poly" id="edge27_Node000018_Node000017" title=" " alt="" coords="2830,542,2960,525,3032,512,3102,496,3163,475,3216,456,3222,455,3165,480,3103,501,3033,517,2961,530,2830,547"/>
-<area shape="rect" id="Node000019" href="$class_password_dialog.html#ac157ada38d02eb47d7038b2edb1a2e9e" title="Set the template fields and whether templating is enabled." alt="" coords="2357,547,2569,575"/>
-<area shape="poly" id="edge29_Node000018_Node000019" title=" " alt="" coords="2605,561,2570,564,2570,558,2611,561"/>
-<area shape="rect" id="Node000020" href="$class_password_dialog.html#ae2040e83c9d4ddf49ccdc7ce23388ef3" title="Switch to a named template: records it, selects it in the combo box and rebuilds the field rows throu..." alt="" coords="2074,547,2302,575"/>
-<area shape="poly" id="edge30_Node000019_Node000020" title=" " alt="" coords="2339,561,2303,564,2303,558,2344,561"/>
-<area shape="poly" id="edge45_Node000019_Node000030" title=" " alt="" coords="2433,536,2212,325,2214,320,2438,537"/>
-<area shape="rect" id="Node000021" href="$class_password_dialog.html#a3be525fe15b6af1939dad714e3244733" title="Cycle to next template (Ctrl+T)." alt="" coords="1800,598,2026,626"/>
-<area shape="poly" id="edge31_Node000020_Node000021" title=" " alt="" coords="2097,578,1992,600,1992,595,2091,578"/>
-<area shape="rect" id="Node000022" href="$class_password_dialog.html#a3bf288e273871a79ae041830fa82ae6a" title="Set available templates from file and select default." alt="" coords="1539,548,1752,593"/>
-<area shape="poly" id="edge44_Node000020_Node000022" title=" " alt="" coords="2056,563,1752,571,1752,566,2061,563"/>
-<area shape="poly" id="edge32_Node000021_Node000017" title=" " alt="" coords="2042,611,2462,614,2733,614,2839,613,2922,606,3002,587,3101,551,3146,529,3188,502,3250,456,3255,454,3191,506,3149,533,3103,555,3004,592,2922,611,2839,618,2733,620,2462,620,2042,616"/>
-<area shape="poly" id="edge33_Node000021_Node000022" title=" " alt="" coords="1801,595,1752,589,1752,584,1807,595"/>
-<area shape="poly" id="edge34_Node000022_Node000023" title=" " alt="" coords="1532,544,1455,527,1456,522,1537,544"/>
-<area shape="rect" id="Node000024" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="1052,496,1250,524"/>
-<area shape="poly" id="edge35_Node000023_Node000024" title=" " alt="" coords="1280,510,1250,513,1250,508,1285,510"/>
-<area shape="rect" id="Node000026" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1052,415,1250,443"/>
-<area shape="poly" id="edge38_Node000023_Node000026" title=" " alt="" coords="1334,491,1195,446,1195,441,1339,491"/>
-<area shape="rect" id="Node000025" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,446,762,474"/>
-<area shape="poly" id="edge36_Node000024_Node000025" title=" " alt="" coords="1034,504,810,488,732,477,732,471,811,482,1039,504"/>
-<area shape="poly" id="edge37_Node000025_Node000008" title=" " alt="" coords="598,440,417,357,418,351,603,438"/>
-<area shape="rect" id="Node000027" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="538,326,755,354"/>
-<area shape="poly" id="edge39_Node000026_Node000027" title=" " alt="" coords="1108,407,1060,387,1003,368,940,355,876,347,756,340,755,335,876,342,941,350,1004,362,1062,382,1113,408"/>
-<area shape="rect" id="Node000028" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="810,377,1004,422"/>
-<area shape="poly" id="edge41_Node000026_Node000028" title=" " alt="" coords="1033,415,1004,414,1004,409,1039,415"/>
-<area shape="rect" id="Node000029" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="830,446,984,474"/>
-<area shape="poly" id="edge42_Node000026_Node000029" title=" " alt="" coords="1034,444,985,453,984,447,1039,443"/>
-<area shape="poly" id="edge40_Node000027_Node000008" title=" " alt="" coords="520,340,484,342,483,337,525,339"/>
-<area shape="poly" id="edge43_Node000029_Node000025" title=" " alt="" coords="812,460,763,462,762,457,817,459"/>
-<area shape="poly" id="edge48_Node000031_Node000030" title=" " alt="" coords="2617,339,2285,311,2285,306,2622,339"/>
-<area shape="poly" id="edge49_Node000031_Node000031" title=" " alt="" coords="2773,311,2758,308,2731,305,2707,307,2691,312,2685,318,2686,328,2682,325,2680,316,2688,308,2706,302,2731,300,2760,302,2778,312"/>
-<area shape="poly" id="edge52_Node000032_Node000017" title=" " alt="" coords="3117,429,3185,432,3179,433,3118,435"/>
-<area shape="poly" id="edge51_Node000032_Node000018" title=" " alt="" coords="2951,461,2764,549,2763,544,2946,462"/>
-<area shape="poly" id="edge55_Node000032_Node000019" title=" " alt="" coords="2917,459,2528,549,2528,544,2912,459"/>
-<area shape="poly" id="edge53_Node000032_Node000030" title=" " alt="" coords="2869,425,2629,392,2350,342,2276,325,2276,320,2351,337,2630,387,2874,425"/>
-<area shape="poly" id="edge54_Node000032_Node000031" title=" " alt="" coords="2925,422,2886,412,2791,375,2792,369,2888,406,2930,422"/>
-<area shape="poly" id="edge59_Node000033_Node000017" title=" " alt="" coords="3464,357,3439,368,3362,398,3299,429,3298,424,3360,393,3437,362,3459,358"/>
-<area shape="poly" id="edge60_Node000033_Node000030" title=" " alt="" coords="3494,319,3464,305,3436,283,3420,259,3413,237,3406,216,3388,198,3336,170,3290,153,3246,147,3203,147,3111,158,3057,164,2996,166,2730,166,2537,162,2454,170,2406,181,2351,198,2313,215,2276,236,2217,279,2215,274,2273,231,2310,210,2349,193,2405,176,2453,165,2537,156,2730,161,2996,161,3057,158,3110,153,3203,141,3247,141,3291,148,3339,165,3391,194,3410,213,3418,235,3425,257,3440,279,3467,300,3499,320"/>
-<area shape="poly" id="edge61_Node000033_Node000031" title=" " alt="" coords="3443,341,2828,351,2828,345,3448,341"/>
-<area shape="poly" id="edge64_Node000034_Node000013" title=" " alt="" coords="4241,248,4159,257,4158,252,4247,247"/>
-<area shape="poly" id="edge63_Node000034_Node000034" title=" " alt="" coords="4335,213,4326,209,4309,207,4292,209,4283,214,4281,219,4285,229,4280,227,4276,220,4279,210,4291,204,4309,202,4328,204,4340,214"/>
+<area shape="rect" id="Node000001" title="The otpauth URI a line is written as: a bare otpauth:// line, or the split otpauth: //...." alt="" coords="3933,211,4041,239"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="4013,195,4005,192,3987,190,3971,192,3962,196,3959,202,3963,212,3959,209,3954,202,3958,193,3969,187,3987,185,4006,187,4018,196"/>
+<area shape="rect" id="Node000002" href="$filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9" title="Whether a first line is written as an OTP configuration that otpConfigOf() can read: a bare otpauth U..." alt="" coords="3765,160,3885,188"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="3923,206,3872,191,3872,186,3929,206"/>
+<area shape="rect" id="Node000013" href="$class_file_content.html#a91861b1faa5ba9da9f27202262bfd94e" title="parse parses the given fileContent in a FileContent object. The password is accessible through getPas..." alt="" coords="3535,250,3674,278"/>
+<area shape="poly" id="edge62_Node000001_Node000013" title=" " alt="" coords="3915,232,3675,259,3674,254,3921,232"/>
+<area shape="rect" id="Node000034" href="$filecontent_8cpp.html#a0d86769788e23564914f8cff635df3da" title="The OTP configuration an OTP line holds: the URI for a bare otpauth:// line (bareOtpUriOf()),..." alt="" coords="3776,286,3874,314"/>
+<area shape="poly" id="edge59_Node000001_Node000034" title=" " alt="" coords="3944,245,3858,288,3856,283,3939,247"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="3851,145,3843,141,3825,139,3809,141,3800,146,3798,151,3801,161,3797,159,3792,152,3796,142,3807,136,3825,134,3845,136,3856,146"/>
+<area shape="rect" id="Node000003" href="$class_file_content.html#ad4c28b38d683a03cff0dd83ab23afee7" title="Whether an entry&#39;s first line holds a TOTP shared secret rather than a password." alt="" coords="3492,158,3717,186"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="3747,174,3717,176,3717,170,3752,173"/>
+<area shape="poly" id="edge18_Node000002_Node000013" title=" " alt="" coords="3777,194,3642,252,3640,247,3772,195"/>
+<area shape="rect" id="Node000004" href="$class_password_display_panel.html#a46f59667a2e7a14abfadd8372ce88a4f" title="Render the password and template fields of a decrypted entry." alt="" coords="3254,5,3420,50"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="3571,147,3514,107,3442,65,3416,53,3417,48,3445,60,3517,103,3577,149"/>
+<area shape="rect" id="Node000011" href="$class_file_content.html#ae2d4131533e5e1eee2a5af47fdb653d4" title="Like getPassword but empty when the password line holds a TOTP shared secret (isOtpPasswordLine())." alt="" coords="3244,75,3430,119"/>
+<area shape="poly" id="edge14_Node000003_Node000011" title=" " alt="" coords="3535,153,3419,123,3420,117,3540,153"/>
+<area shape="rect" id="Node000012" href="$class_main_window.html#a7d0d5451438004ab31c4d9d48a869378" title="Copy the first line of a decrypted entry (Ctrl+C). Ignores decrypts of anything but the entry copyPas..." alt="" coords="2964,161,3172,206"/>
+<area shape="poly" id="edge16_Node000003_Node000012" title=" " alt="" coords="3473,175,3172,184,3172,179,3479,174"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#ad8dfb7651169c5fe73440315926d6abc" title="Render a decrypted entry: fields into the display panel, the rest into the text browser,..." alt="" coords="2954,95,3182,123"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="3249,54,3118,97,3116,92,3244,56"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a53a99014ce1d19698aadd735b6af0284" title="Connect the signals of one backend that the window answers itself: errors, critical messages,..." alt="" coords="2667,159,2906,187"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="2992,126,2851,161,2850,156,2987,127"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="2393,159,2619,187"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="2648,173,2619,176,2619,170,2654,173"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="2140,159,2336,187"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="2375,173,2337,176,2336,170,2380,173"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="2282,144,2268,140,2238,138,2210,140,2194,145,2190,150,2197,159,2192,158,2185,150,2191,140,2209,135,2238,133,2269,135,2288,144"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="1849,83,2082,111"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="2178,154,2081,126,2033,114,2033,109,2083,121,2183,154"/>
+<area shape="rect" id="Node000010" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="1856,159,2075,187"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="2121,173,2076,176,2075,170,2126,173"/>
+<area shape="poly" id="edge13_Node000010_Node000010" title=" " alt="" coords="2011,144,1996,140,1965,138,1937,140,1921,145,1917,150,1924,159,1919,158,1912,150,1918,140,1936,135,1965,133,1997,135,2016,144"/>
+<area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="3226,102,3183,107,3182,101,3231,101"/>
+<area shape="poly" id="edge17_Node000012_Node000006" title=" " alt="" coords="2946,179,2906,180,2906,175,2952,179"/>
+<area shape="poly" id="edge21_Node000013_Node000005" title=" " alt="" coords="3536,245,3119,126,3120,121,3541,245"/>
+<area shape="rect" id="Node000014" href="$class_main_window.html#ab7a805923a61f2441932d8d358fb040e" title="Generate a one&#45;time password from decrypted content and copy it. Ignores decrypts of anything but the..." alt="" coords="3235,245,3439,290"/>
+<area shape="poly" id="edge19_Node000013_Node000014" title=" " alt="" coords="3516,265,3439,269,3439,263,3522,265"/>
+<area shape="rect" id="Node000015" href="$class_password_dialog.html#a2beae0dab7b339ce55d7f2bebe80a172" title="Populate the dialog&#39;s password field with the given text." alt="" coords="3230,336,3444,364"/>
+<area shape="poly" id="edge22_Node000013_Node000015" title=" " alt="" coords="3547,282,3383,338,3382,333,3542,283"/>
+<area shape="poly" id="edge20_Node000014_Node000006" title=" " alt="" coords="3217,257,3091,244,2953,221,2905,208,2841,190,2841,185,2907,202,2955,216,3092,239,3223,257"/>
+<area shape="rect" id="Node000016" href="$class_password_dialog.html#acddd50947c80336ac71442d186e7c6ff" title="Connected to QDialog::rejected: blanks the password and field widgets so the decrypted secret does no..." alt="" coords="2994,363,3142,407"/>
+<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="3217,366,3143,378,3142,373,3212,366"/>
+<area shape="rect" id="Node000033" href="$class_password_dialog.html#aa3ae11c8655a48bfa12621d81b2b6571" title="Populate the dialog from a decrypted entry (Pass::finishedShow)." alt="" coords="2978,311,3159,339"/>
+<area shape="poly" id="edge55_Node000015_Node000033" title=" " alt="" coords="3212,339,3159,336,3159,331,3217,339"/>
+<area shape="rect" id="Node000017" href="$class_password_dialog.html#aa09071e9cbd91dddfdaa865ec1b54687" title="Text was copied out of the password, a field or the body, marked as a secret: for ClipboardManager::t..." alt="" coords="2699,472,2874,500"/>
+<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="2992,413,2828,474,2827,469,2986,414"/>
+<area shape="rect" id="Node000030" href="$class_password_dialog.html#a1795ae0584aa5d5237e8819aca573d4c" title="Construct a PasswordDialog for editing an existing password file." alt="" coords="1590,368,1783,413"/>
+<area shape="poly" id="edge54_Node000016_Node000030" title=" " alt="" coords="2976,366,2820,340,2609,311,2492,301,2371,295,2249,295,2130,302,2034,315,1938,332,1774,370,1772,365,1937,327,2033,310,2130,297,2249,290,2371,290,2492,296,2610,306,2821,334,2982,366"/>
+<area shape="rect" id="Node000018" href="$class_password_dialog.html#a591e5449bf04ce02f98c7aceca3c5da5" title="Adds a row for a field outside the template: a FieldLabel that can be renamed or removed,..." alt="" coords="2130,556,2345,584"/>
+<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="2716,503,2536,536,2346,564,2345,559,2535,531,2711,504"/>
+<area shape="rect" id="Node000023" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="796,628,990,656"/>
+<area shape="poly" id="edge53_Node000017_Node000023" title=" " alt="" coords="2763,511,2701,567,2662,594,2620,617,2518,654,2434,671,2348,675,2239,674,1410,674,1184,667,990,654,990,648,1184,662,1410,669,2239,669,2348,669,2434,665,2516,649,2618,612,2659,590,2698,563,2758,513"/>
+<area shape="poly" id="edge43_Node000017_Node000030" title=" " alt="" coords="2681,470,2618,464,2383,440,2150,421,1784,398,1783,393,2151,416,2384,435,2619,458,2686,470"/>
+<area shape="rect" id="Node000031" href="$class_password_dialog.html#a61ddeb0b0a60558c150a6fbe35306c2e" title="Construct a PasswordDialog for entering a new password." alt="" coords="2141,336,2334,381"/>
+<area shape="poly" id="edge44_Node000017_Node000031" title=" " alt="" coords="2746,464,2688,437,2618,410,2545,392,2470,379,2335,365,2335,360,2471,374,2546,387,2619,405,2690,432,2751,465"/>
+<area shape="rect" id="Node000032" href="$class_password_dialog.html#ac720352c9c25b6b05d48ab29d553dc78" title="Forwards the line edit&#39;s SecretLineEdit::copied to this dialog&#39;s copied(), so every copy out of any f..." alt="" coords="2398,472,2614,500"/>
+<area shape="poly" id="edge47_Node000017_Node000032" title=" " alt="" coords="2680,495,2614,498,2614,492,2686,495"/>
+<area shape="poly" id="edge27_Node000018_Node000015" title=" " alt="" coords="2361,564,2618,548,2763,535,2826,526,2905,509,2985,489,3045,470,3181,417,3304,365,3309,364,3183,422,3047,475,2986,494,2907,514,2827,531,2764,540,2619,553,2361,569"/>
+<area shape="poly" id="edge26_Node000018_Node000017" title=" " alt="" coords="2310,550,2501,518,2696,493,2701,493,2502,524,2311,556"/>
+<area shape="rect" id="Node000019" href="$class_password_dialog.html#ac157ada38d02eb47d7038b2edb1a2e9e" title="Set the template fields and whether templating is enabled." alt="" coords="1859,528,2072,556"/>
+<area shape="poly" id="edge28_Node000018_Node000019" title=" " alt="" coords="2111,558,2072,556,2072,551,2117,558"/>
+<area shape="rect" id="Node000020" href="$class_password_dialog.html#ae2040e83c9d4ddf49ccdc7ce23388ef3" title="Switch to a named template: records it, selects it in the combo box and rebuilds the field rows throu..." alt="" coords="1572,551,1801,579"/>
+<area shape="poly" id="edge29_Node000019_Node000020" title=" " alt="" coords="1841,552,1801,558,1801,553,1846,552"/>
+<area shape="poly" id="edge42_Node000019_Node000030" title=" " alt="" coords="1915,521,1847,490,1722,416,1724,410,1850,485,1920,522"/>
+<area shape="rect" id="Node000021" href="$class_password_dialog.html#a3be525fe15b6af1939dad714e3244733" title="Cycle to next template (Ctrl+T)." alt="" coords="1298,602,1524,630"/>
+<area shape="poly" id="edge30_Node000020_Node000021" title=" " alt="" coords="1595,582,1491,604,1490,599,1590,583"/>
+<area shape="rect" id="Node000022" href="$class_password_dialog.html#a3bf288e273871a79ae041830fa82ae6a" title="Set available templates from file and select default." alt="" coords="1038,589,1250,634"/>
+<area shape="poly" id="edge41_Node000020_Node000022" title=" " alt="" coords="1554,571,1298,593,1251,599,1250,593,1298,588,1559,571"/>
+<area shape="poly" id="edge31_Node000021_Node000017" title=" " alt="" coords="1540,615,1964,618,2239,618,2347,614,2431,601,2513,579,2618,548,2691,523,2750,501,2756,500,2692,528,2619,553,2515,584,2432,606,2348,619,2239,624,1964,624,1540,620"/>
+<area shape="poly" id="edge32_Node000021_Node000022" title=" " alt="" coords="1280,614,1251,616,1250,611,1285,614"/>
+<area shape="poly" id="edge33_Node000022_Node000023" title=" " alt="" coords="1020,627,991,633,990,628,1025,626"/>
+<area shape="rect" id="Node000024" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="550,590,748,618"/>
+<area shape="poly" id="edge34_Node000023_Node000024" title=" " alt="" coords="784,626,741,621,741,615,789,625"/>
+<area shape="rect" id="Node000026" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="550,654,748,682"/>
+<area shape="poly" id="edge36_Node000023_Node000026" title=" " alt="" coords="778,654,749,660,748,655,784,654"/>
+<area shape="rect" id="Node000025" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,602,237,630"/>
+<area shape="poly" id="edge35_Node000024_Node000025" title=" " alt="" coords="534,608,238,616,237,610,537,604"/>
+<area shape="rect" id="Node000027" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="285,679,502,707"/>
+<area shape="poly" id="edge37_Node000026_Node000027" title=" " alt="" coords="532,679,503,685,502,680,537,679"/>
+<area shape="rect" id="Node000028" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="297,731,490,775"/>
+<area shape="poly" id="edge38_Node000026_Node000028" title=" " alt="" coords="595,687,503,721,467,733,466,727,501,716,590,688"/>
+<area shape="rect" id="Node000029" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="317,627,470,655"/>
+<area shape="poly" id="edge39_Node000026_Node000029" title=" " alt="" coords="532,656,471,652,470,646,537,655"/>
+<area shape="poly" id="edge40_Node000029_Node000025" title=" " alt="" coords="299,633,237,629,237,624,304,632"/>
+<area shape="poly" id="edge45_Node000031_Node000030" title=" " alt="" coords="2123,365,1784,387,1783,382,2128,364"/>
+<area shape="poly" id="edge46_Node000031_Node000031" title=" " alt="" coords="2280,321,2265,317,2238,315,2212,317,2197,321,2190,327,2192,337,2187,334,2185,326,2194,317,2211,311,2238,309,2267,312,2285,321"/>
+<area shape="poly" id="edge49_Node000032_Node000017" title=" " alt="" coords="2629,475,2701,478,2696,478,2629,480"/>
+<area shape="poly" id="edge48_Node000032_Node000018" title=" " alt="" coords="2448,505,2394,525,2346,541,2288,559,2287,553,2345,536,2392,520,2443,506"/>
+<area shape="poly" id="edge52_Node000032_Node000019" title=" " alt="" coords="2380,499,2072,534,2072,529,2386,499"/>
+<area shape="poly" id="edge50_Node000032_Node000030" title=" " alt="" coords="2380,485,2135,475,1991,461,1848,440,1755,416,1755,411,1849,434,1992,455,2135,469,2385,485"/>
+<area shape="poly" id="edge51_Node000032_Node000031" title=" " alt="" coords="2459,465,2286,384,2287,378,2464,466"/>
+<area shape="poly" id="edge56_Node000033_Node000017" title=" " alt="" coords="2970,344,2955,353,2908,381,2865,414,2802,474,2800,469,2861,410,2905,377,2953,348,2965,345"/>
+<area shape="poly" id="edge57_Node000033_Node000030" title=" " alt="" coords="3003,306,2910,284,2787,257,2648,235,2577,229,2507,226,2236,226,2125,231,2039,246,1955,272,1850,310,1784,339,1727,370,1725,365,1781,334,1848,305,1954,267,2038,241,2124,226,2236,221,2507,221,2577,223,2649,230,2787,251,2911,279,3008,307"/>
+<area shape="poly" id="edge58_Node000033_Node000031" title=" " alt="" coords="2959,330,2335,357,2335,352,2964,329"/>
+<area shape="poly" id="edge61_Node000034_Node000013" title=" " alt="" coords="3758,289,3675,278,3675,272,3763,289"/>
+<area shape="poly" id="edge60_Node000034_Node000034" title=" " alt="" coords="3851,270,3843,267,3825,264,3809,266,3800,271,3798,277,3801,287,3797,284,3792,277,3796,267,3807,261,3825,259,3845,262,3856,271"/>
 </map>

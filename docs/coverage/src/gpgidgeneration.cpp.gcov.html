@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-12 14:18:53</td>
+            <td class="headerValue">2026-12-12 16:25:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -451,8 +451,8 @@
 <span id="L363"><span class="lineNum">     363</span>                 :<span class="tlaGNC">          21 :   [[nodiscard]] auto heldByAnotherStore(const QString &amp;key,</span></span>
 <span id="L364"><span class="lineNum">     364</span>                 :             :                                         const QString &amp;id) const -&gt; bool {</span>
 <span id="L365"><span class="lineNum">     365</span>                 :             :     const Stores &amp;stores = record().stores;</span>
-<span id="L366"><span class="lineNum">     366</span>         [<span class="tlaGBC" title="Branch 0 was taken 54 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          67 :     for (auto it = stores.constBegin(); it != stores.constEnd(); ++it) {</span></span>
-<span id="L367"><span class="lineNum">     367</span>   [<span class="tlaGBC" title="Branch 0 was taken 54 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 46 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">          54 :       if (it.key() != key &amp;&amp; it.value() == id) {</span></span>
+<span id="L366"><span class="lineNum">     366</span>         [<span class="tlaGBC" title="Branch 0 was taken 76 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          89 :     for (auto it = stores.constBegin(); it != stores.constEnd(); ++it) {</span></span>
+<span id="L367"><span class="lineNum">     367</span>   [<span class="tlaGBC" title="Branch 0 was taken 76 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 68 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">          76 :       if (it.key() != key &amp;&amp; it.value() == id) {</span></span>
 <span id="L368"><span class="lineNum">     368</span>                 :             :         return true;</span>
 <span id="L369"><span class="lineNum">     369</span>                 :             :       }</span>
 <span id="L370"><span class="lineNum">     370</span>                 :             :     }</span>
@@ -736,14 +736,14 @@
 <span id="L646"><span class="lineNum">     646</span>                 :<span class="tlaGNC">         193 :   return relativeFolder(gpgIdFile, storeRoot);</span></span>
 <span id="L647"><span class="lineNum">     647</span>                 :             : }</span>
 <span id="L648"><span class="lineNum">     648</span>                 :             : </span>
-<span id="L649"><span class="lineNum">     649</span>                 :<span class="tlaGNC">        1300 : auto GpgIdGeneration::key(const QString &amp;gpgIdFile) -&gt; QString {</span></span>
-<span id="L650"><span class="lineNum">     650</span>                 :<span class="tlaGNC">        1300 :   const QFileInfo info(gpgIdFile);</span></span>
+<span id="L649"><span class="lineNum">     649</span>                 :<span class="tlaGNC">        1303 : auto GpgIdGeneration::key(const QString &amp;gpgIdFile) -&gt; QString {</span></span>
+<span id="L650"><span class="lineNum">     650</span>                 :<span class="tlaGNC">        1303 :   const QFileInfo info(gpgIdFile);</span></span>
 <span id="L651"><span class="lineNum">     651</span>                 :             :   // canonicalFilePath() is empty for a file that does not exist (a new</span>
 <span id="L652"><span class="lineNum">     652</span>                 :             :   // profile's list, or one whose folder was removed with it): canonicalise</span>
 <span id="L653"><span class="lineNum">     653</span>                 :             :   // the nearest folder that does exist and append the rest, so that the</span>
 <span id="L654"><span class="lineNum">     654</span>                 :             :   // key is the one the list had while it was there.</span>
-<span id="L655"><span class="lineNum">     655</span>                 :<span class="tlaGNC">        1300 :   QString canonical = info.canonicalFilePath();</span></span>
-<span id="L656"><span class="lineNum">     656</span>         [<span class="tlaGBC" title="Branch 0 was taken 515 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 785 times"> + </span>]:<span class="tlaGNC">        1300 :   if (canonical.isEmpty()) {</span></span>
+<span id="L655"><span class="lineNum">     655</span>                 :<span class="tlaGNC">        1303 :   QString canonical = info.canonicalFilePath();</span></span>
+<span id="L656"><span class="lineNum">     656</span>         [<span class="tlaGBC" title="Branch 0 was taken 515 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 788 times"> + </span>]:<span class="tlaGNC">        1303 :   if (canonical.isEmpty()) {</span></span>
 <span id="L657"><span class="lineNum">     657</span>                 :<span class="tlaGNC">         515 :     QString existing = QDir::cleanPath(info.absolutePath());</span></span>
 <span id="L658"><span class="lineNum">     658</span>                 :<span class="tlaGNC">         515 :     QString rest = info.fileName();</span></span>
 <span id="L659"><span class="lineNum">     659</span>   [<span class="tlaGBC" title="Branch 0 was taken 529 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 529 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 515 times"> + </span>]:<span class="tlaGNC">         529 :     while (!QFileInfo(existing).isDir()) {</span></span>
@@ -761,14 +761,14 @@
 <span id="L671"><span class="lineNum">     671</span>                 :             :     }</span>
 <span id="L672"><span class="lineNum">     672</span>                 :<span class="tlaGNC">        1030 :     canonical = QDir::cleanPath(dir + QLatin1Char('/') + rest);</span></span>
 <span id="L673"><span class="lineNum">     673</span>                 :             :   }</span>
-<span id="L674"><span class="lineNum">     674</span>                 :<span class="tlaGNC">        2600 :   canonical = QDir::fromNativeSeparators(canonical);</span></span>
+<span id="L674"><span class="lineNum">     674</span>                 :<span class="tlaGNC">        2606 :   canonical = QDir::fromNativeSeparators(canonical);</span></span>
 <span id="L675"><span class="lineNum">     675</span>                 :             : #ifdef Q_OS_WIN</span>
 <span id="L676"><span class="lineNum">     676</span>                 :             :   canonical = canonical.toLower();</span>
 <span id="L677"><span class="lineNum">     677</span>                 :             : #endif</span>
 <span id="L678"><span class="lineNum">     678</span>                 :             :   return QString::fromLatin1(</span>
-<span id="L679"><span class="lineNum">     679</span>                 :<span class="tlaGNC">        1300 :       QCryptographicHash::hash(canonical.toUtf8(), QCryptographicHash::Sha256)</span></span>
-<span id="L680"><span class="lineNum">     680</span>                 :<span class="tlaGNC">        3900 :           .toHex());</span></span>
-<span id="L681"><span class="lineNum">     681</span>                 :<span class="tlaGNC">        1300 : }</span></span>
+<span id="L679"><span class="lineNum">     679</span>                 :<span class="tlaGNC">        1303 :       QCryptographicHash::hash(canonical.toUtf8(), QCryptographicHash::Sha256)</span></span>
+<span id="L680"><span class="lineNum">     680</span>                 :<span class="tlaGNC">        3909 :           .toHex());</span></span>
+<span id="L681"><span class="lineNum">     681</span>                 :<span class="tlaGNC">        1303 : }</span></span>
 <span id="L682"><span class="lineNum">     682</span>                 :             : </span>
 <span id="L683"><span class="lineNum">     683</span>                 :<span class="tlaGNC">         846 : auto GpgIdGeneration::recordFile() -&gt; QString { return recordPath(); }</span></span>
 <span id="L684"><span class="lineNum">     684</span>                 :             : </span>

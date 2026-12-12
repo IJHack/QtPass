@@ -1,0 +1,11 @@
+<map id="MainWindow::onSearchRefreshed" name="MainWindow::onSearchRefreshed">
+<area shape="rect" id="Node000001" title="The tree filtered again during a name search, as folders it had not listed came in: expand what shows..." alt="" coords="531,44,769,72"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,44,483,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="513,58,483,60,483,55,518,58"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="428,29,414,25,385,23,357,25,342,30,338,35,345,44,340,43,333,35,339,25,356,19,385,17,416,20,434,29"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,5,239,33"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="269,42,221,36,221,31,274,41"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,81,232,109"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="274,74,225,83,224,78,269,74"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="166,66,151,62,122,60,94,62,79,67,75,72,82,81,77,80,70,72,76,63,93,57,122,55,153,57,171,66"/>
+</map>

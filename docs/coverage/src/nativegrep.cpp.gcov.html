@@ -42,13 +42,13 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">94.5&nbsp;%</td>
+            <td class="headerCovTableEntryHi">93.8&nbsp;%</td>
             <td class="headerCovTableEntry">146</td>
-            <td class="headerCovTableEntry">138</td>
+            <td class="headerCovTableEntry">137</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-12 14:18:53</td>
+            <td class="headerValue">2026-12-12 16:25:41</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">92.9&nbsp;%</td>
@@ -60,9 +60,9 @@
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">81.5&nbsp;%</td>
+            <td class="headerCovTableEntryMed">77.3&nbsp;%</td>
             <td class="headerCovTableEntry">119</td>
-            <td class="headerCovTableEntry">97</td>
+            <td class="headerCovTableEntry">92</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -109,8 +109,8 @@
 <span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">         386 :   cancel();</span></span>
 <span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">         386 :   QElapsedTimer elapsed;</span></span>
 <span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">         386 :   elapsed.start();</span></span>
-<span id="L30"><span class="lineNum">      30</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 386 times"> + </span>]:<span class="tlaGNC">         387 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
-<span id="L31"><span class="lineNum">      31</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           1 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning()) {</span></span>
+<span id="L30"><span class="lineNum">      30</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 386 times"> + </span>]:<span class="tlaGNC">         386 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
+<span id="L31"><span class="lineNum">      31</span>   [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span><span class="tlaUNC" title="Branch 2 was not executed"> # </span><span class="tlaUNC" title="Branch 3 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning()) {</span></span>
 <span id="L32"><span class="lineNum">      32</span>                 :             :       const int remaining =</span>
 <span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaUNC">           0 :           kThreadTimeoutMs - static_cast&lt;int&gt;(elapsed.elapsed());</span></span>
 <span id="L34"><span class="lineNum">      34</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :       if (remaining &gt; 0)</span></span>
@@ -134,7 +134,7 @@
 <span id="L52"><span class="lineNum">      52</span>                 :             :  *        link; empty to read @p filePath as it is named.</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             :  * @return The plaintext, or empty when it could not be read or decrypted.</span>
 <span id="L54"><span class="lineNum">      54</span>                 :             :  */</span>
-<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         436 : auto decryptForSearch(const QProcessEnvironment &amp;env, const QString &amp;gpgExe,</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         439 : auto decryptForSearch(const QProcessEnvironment &amp;env, const QString &amp;gpgExe,</span></span>
 <span id="L56"><span class="lineNum">      56</span>                 :             :                       const QString &amp;filePath, const std::atomic_bool *cancel,</span>
 <span id="L57"><span class="lineNum">      57</span>                 :             :                       const QString &amp;storeDir) -&gt; QString {</span>
 <span id="L58"><span class="lineNum">      58</span>                 :             :   // Read here, without following a link, and handed to gpg on stdin: the</span>
@@ -150,30 +150,30 @@
 <span id="L68"><span class="lineNum">      68</span>                 :             :       Pass::kMaxPlaintextBytes + kCiphertextMargin;</span>
 <span id="L69"><span class="lineNum">      69</span>                 :             :   const std::optional&lt;QByteArray&gt; ciphertext =</span>
 <span id="L70"><span class="lineNum">      70</span>                 :             :       storeDir.isEmpty()</span>
-<span id="L71"><span class="lineNum">      71</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 427 times"> + </span>]:<span class="tlaGNC">         436 :           ? Util::readRegularFile(filePath, kMaxCiphertext)</span></span>
-<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         436 :           : Util::readRegularFileUnder(storeDir, filePath, kMaxCiphertext);</span></span>
-<span id="L73"><span class="lineNum">      73</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 432 times"> + </span>]:<span class="tlaGNC">         436 :   if (!ciphertext) {</span></span>
+<span id="L71"><span class="lineNum">      71</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 430 times"> + </span>]:<span class="tlaGNC">         439 :           ? Util::readRegularFile(filePath, kMaxCiphertext)</span></span>
+<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         439 :           : Util::readRegularFileUnder(storeDir, filePath, kMaxCiphertext);</span></span>
+<span id="L73"><span class="lineNum">      73</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 435 times"> + </span>]:<span class="tlaGNC">         439 :   if (!ciphertext) {</span></span>
 <span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">           4 :     return {};</span></span>
 <span id="L75"><span class="lineNum">      75</span>                 :             :   }</span>
-<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         432 :   QByteArray decrypted;</span></span>
+<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         435 :   QByteArray decrypted;</span></span>
 <span id="L77"><span class="lineNum">      77</span>                 :             :   // The QProcess overload is the one that takes the cancel flag; it polls</span>
 <span id="L78"><span class="lineNum">      78</span>                 :             :   // the flag while waiting and terminates (then kills) gpg from this thread,</span>
 <span id="L79"><span class="lineNum">      79</span>                 :             :   // the one that owns the process.</span>
-<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         432 :   QProcess gpg;</span></span>
-<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         432 :   gpg.setProcessEnvironment(env);</span></span>
-<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">         432 :   const int rc = Executor::executeBlockingRaw(</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         435 :   QProcess gpg;</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         435 :   gpg.setProcessEnvironment(env);</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">         435 :   const int rc = Executor::executeBlockingRaw(</span></span>
 <span id="L83"><span class="lineNum">      83</span>                 :             :       gpg, gpgExe,</span>
-<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         432 :       QStringList{&quot;-d&quot;, &quot;--quiet&quot;, &quot;--yes&quot;, &quot;--no-encrypt-to&quot;, &quot;--batch&quot;,</span></span>
-<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">        6048 :                   &quot;--use-agent&quot;} +</span></span>
-<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         864 :           Pass::maxOutputArgs(),</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 :<span class="tlaGNC">         435 :       QStringList{&quot;-d&quot;, &quot;--quiet&quot;, &quot;--yes&quot;, &quot;--no-encrypt-to&quot;, &quot;--batch&quot;,</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">        6090 :                   &quot;--use-agent&quot;} +</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         870 :           Pass::maxOutputArgs(),</span></span>
 <span id="L87"><span class="lineNum">      87</span>                 :             :       *ciphertext, &amp;decrypted, nullptr, cancel);</span>
-<span id="L88"><span class="lineNum">      88</span>         [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 387 times"> + </span>]:<span class="tlaGNC">         432 :   if (rc != 0) {</span></span>
-<span id="L89"><span class="lineNum">      89</span>                 :<span class="tlaGNC">          45 :     return {};</span></span>
+<span id="L88"><span class="lineNum">      88</span>         [<span class="tlaGBC" title="Branch 0 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 387 times"> + </span>]:<span class="tlaGNC">         435 :   if (rc != 0) {</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :<span class="tlaGNC">          48 :     return {};</span></span>
 <span id="L90"><span class="lineNum">      90</span>                 :             :   }</span>
 <span id="L91"><span class="lineNum">      91</span>                 :             :   // Decoded as executeBlocking() decoded it before: UTF-8, else the system</span>
 <span id="L92"><span class="lineNum">      92</span>                 :             :   // encoding, so an entry in a Windows code page is still searched.</span>
 <span id="L93"><span class="lineNum">      93</span>                 :<span class="tlaGNC">         387 :   return Executor::decodeText(decrypted);</span></span>
-<span id="L94"><span class="lineNum">      94</span>                 :<span class="tlaGNC">         432 : }</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :<span class="tlaGNC">         435 : }</span></span>
 <span id="L95"><span class="lineNum">      95</span>                 :             : </span>
 <span id="L96"><span class="lineNum">      96</span>                 :             : /**</span>
 <span id="L97"><span class="lineNum">      97</span>                 :             :  * @brief The part of a long line a result shows: up to</span>
@@ -256,15 +256,15 @@
 <span id="L173"><span class="lineNum">     173</span>                 :             : }</span>
 <span id="L174"><span class="lineNum">     174</span>                 :             : } // namespace</span>
 <span id="L175"><span class="lineNum">     175</span>                 :             : </span>
-<span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">         436 : auto NativeGrep::matchFile(const QProcessEnvironment &amp;env,</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">         439 : auto NativeGrep::matchFile(const QProcessEnvironment &amp;env,</span></span>
 <span id="L177"><span class="lineNum">     177</span>                 :             :                            const QString &amp;gpgExe, const QString &amp;filePath,</span>
 <span id="L178"><span class="lineNum">     178</span>                 :             :                            const QRegularExpression &amp;rx,</span>
 <span id="L179"><span class="lineNum">     179</span>                 :             :                            const std::atomic_bool *cancel,</span>
 <span id="L180"><span class="lineNum">     180</span>                 :             :                            const QString &amp;storeDir) -&gt; QStringList {</span>
 <span id="L181"><span class="lineNum">     181</span>                 :             :   const QString plaintext =</span>
-<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">         436 :       decryptForSearch(env, gpgExe, filePath, cancel, storeDir);</span></span>
-<span id="L183"><span class="lineNum">     183</span>         [<span class="tlaGBC" title="Branch 0 was taken 49 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 387 times"> + </span>]:<span class="tlaGNC">         436 :   if (plaintext.isEmpty())</span></span>
-<span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">          49 :     return {};</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">         439 :       decryptForSearch(env, gpgExe, filePath, cancel, storeDir);</span></span>
+<span id="L183"><span class="lineNum">     183</span>         [<span class="tlaGBC" title="Branch 0 was taken 52 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 387 times"> + </span>]:<span class="tlaGNC">         439 :   if (plaintext.isEmpty())</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">          52 :     return {};</span></span>
 <span id="L185"><span class="lineNum">     185</span>                 :             :   // Line by line over the text, never a list of every line (a compressed</span>
 <span id="L186"><span class="lineNum">     186</span>                 :             :   // entry can expand into tens of millions), and a bounded number taken.</span>
 <span id="L187"><span class="lineNum">     187</span>                 :<span class="tlaGNC">         387 :   QStringList matches;</span></span>
@@ -303,19 +303,19 @@
 <span id="L220"><span class="lineNum">     220</span>                 :             :   // through one would decrypt files outside the store.</span>
 <span id="L221"><span class="lineNum">     221</span>                 :             :   const QStringList files =</span>
 <span id="L222"><span class="lineNum">     222</span>                 :<span class="tlaGNC">          60 :       Util::regularFilesUnder(storeDir, QStringList() &lt;&lt; &quot;*.gpg&quot;);</span></span>
-<span id="L223"><span class="lineNum">     223</span>         [<span class="tlaGBC" title="Branch 0 was taken 435 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 11 times"> + </span>]:<span class="tlaGNC">         446 :   for (const QString &amp;filePath : files) {</span></span>
-<span id="L224"><span class="lineNum">     224</span>   [<span class="tlaGBC" title="Branch 0 was taken 435 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 435 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 428 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 7 times"> + </span> :<span class="tlaGNC">         435 :     if (QThread::currentThread()-&gt;isInterruptionRequested() ||</span></span>
-<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch &quot;6&quot; was taken 81 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 347 times"> + </span>]
-<span id="L225"><span class="lineNum">     225</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 81 times"> + </span>]:<span class="tlaGNC">          81 :         (cancel != nullptr &amp;&amp; cancel-&gt;load()))</span></span>
+<span id="L223"><span class="lineNum">     223</span>         [<span class="tlaGBC" title="Branch 0 was taken 438 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 11 times"> + </span>]:<span class="tlaGNC">         449 :   for (const QString &amp;filePath : files) {</span></span>
+<span id="L224"><span class="lineNum">     224</span>   [<span class="tlaGBC" title="Branch 0 was taken 438 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 438 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 431 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 7 times"> + </span> :<span class="tlaGNC">         438 :     if (QThread::currentThread()-&gt;isInterruptionRequested() ||</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch &quot;6&quot; was taken 84 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 347 times"> + </span>]
+<span id="L225"><span class="lineNum">     225</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 84 times"> + </span>]:<span class="tlaGNC">          84 :         (cancel != nullptr &amp;&amp; cancel-&gt;load()))</span></span>
 <span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">           7 :       return {};</span></span>
-<span id="L227"><span class="lineNum">     227</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 426 times"> + </span>]:<span class="tlaGNC">         428 :     if (total == kMaxMatches) {</span></span>
+<span id="L227"><span class="lineNum">     227</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 429 times"> + </span>]:<span class="tlaGNC">         431 :     if (total == kMaxMatches) {</span></span>
 <span id="L228"><span class="lineNum">     228</span>                 :             :       // The budget is spent and entries remain: the search stopped here.</span>
 <span id="L229"><span class="lineNum">     229</span>                 :<span class="tlaGNC">           4 :       results.append({QString(), {}});</span></span>
 <span id="L230"><span class="lineNum">     230</span>                 :<span class="tlaGNC">           2 :       break;</span></span>
 <span id="L231"><span class="lineNum">     231</span>                 :             :     }</span>
 <span id="L232"><span class="lineNum">     232</span>                 :             :     QStringList matches =</span>
-<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaGNC">         426 :         matchFile(env, gpgExe, filePath, rx, cancel, storeDir);</span></span>
-<span id="L234"><span class="lineNum">     234</span>         [<span class="tlaGBC" title="Branch 0 was taken 46 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 380 times"> + </span>]:<span class="tlaGNC">         426 :     if (matches.isEmpty())</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaGNC">         429 :         matchFile(env, gpgExe, filePath, rx, cancel, storeDir);</span></span>
+<span id="L234"><span class="lineNum">     234</span>         [<span class="tlaGBC" title="Branch 0 was taken 49 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 380 times"> + </span>]:<span class="tlaGNC">         429 :     if (matches.isEmpty())</span></span>
 <span id="L235"><span class="lineNum">     235</span>                 :             :       continue;</span>
 <span id="L236"><span class="lineNum">     236</span>                 :             :     const bool more = isMoreMarker(matches.constLast());</span>
 <span id="L237"><span class="lineNum">     237</span>         [<span class="tlaGBC" title="Branch 0 was taken 100 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 280 times"> + </span>]:<span class="tlaGNC">         380 :     if (more)</span></span>
@@ -410,16 +410,16 @@
 <span id="L326"><span class="lineNum">     326</span>                 :<span class="tlaGNC">          30 :   m_workers.append({thread, std::move(cancelFlag)});</span></span>
 <span id="L327"><span class="lineNum">     327</span>                 :<span class="tlaGNC">          15 :   connect(thread, &amp;QThread::finished, thread, &amp;QObject::deleteLater);</span></span>
 <span id="L328"><span class="lineNum">     328</span>      [<span class="tlaGBC" title="Branch 0 was taken 15 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          15 :   connect(thread, &amp;QThread::finished, this, [this, thread]() {</span></span>
-<span id="L329"><span class="lineNum">     329</span>                 :<span class="tlaGNC">          14 :     m_workers.removeIf(</span></span>
-<span id="L330"><span class="lineNum">     330</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          15 :         [thread](const Worker &amp;w) { return w.thread == thread; });</span></span>
+<span id="L329"><span class="lineNum">     329</span>                 :<span class="tlaGNC">          15 :     m_workers.removeIf(</span></span>
+<span id="L330"><span class="lineNum">     330</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 15 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          15 :         [thread](const Worker &amp;w) { return w.thread == thread; });</span></span>
 <span id="L331"><span class="lineNum">     331</span>                 :             :   });</span>
 <span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">          15 :   thread-&gt;start();</span></span>
 <span id="L333"><span class="lineNum">     333</span>                 :<span class="tlaGNC">          31 : }</span></span>
 <span id="L334"><span class="lineNum">     334</span>                 :             : </span>
 <span id="L335"><span class="lineNum">     335</span>                 :<span class="tlaGNC">         844 : void NativeGrep::cancel() {</span></span>
-<span id="L336"><span class="lineNum">     336</span>         [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 844 times"> + </span>]:<span class="tlaGNC">         854 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
+<span id="L336"><span class="lineNum">     336</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 844 times"> + </span>]:<span class="tlaGNC">         852 :   for (const Worker &amp;w : std::as_const(m_workers)) {</span></span>
 <span id="L337"><span class="lineNum">     337</span>                 :             :     w.cancel-&gt;store(true);</span>
-<span id="L338"><span class="lineNum">     338</span>   [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span>]:<span class="tlaGNC">          10 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning())</span></span>
+<span id="L338"><span class="lineNum">     338</span>   [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           8 :     if (w.thread &amp;&amp; w.thread-&gt;isRunning())</span></span>
 <span id="L339"><span class="lineNum">     339</span>                 :<span class="tlaGNC">           8 :       w.thread-&gt;requestInterruption();</span></span>
 <span id="L340"><span class="lineNum">     340</span>                 :             :   }</span>
 <span id="L341"><span class="lineNum">     341</span>                 :<span class="tlaGNC">         844 : }</span></span>

@@ -1,31 +1,21 @@
 <map id="ClipboardManager::makeRoomInOtherCopies" name="ClipboardManager::makeRoomInOtherCopies">
-<area shape="rect" id="Node000001" title="Keep m_otherCopies below its cap before trackCopied() appends: drop the oldest text that is neither o..." alt="" coords="1838,32,2060,76"/>
-<area shape="rect" id="Node000002" href="$class_clipboard_manager.html#a17f2c6bd33ca83f2044ef232b8edf65a" title="Track text that got onto the clipboard some other way." alt="" coords="1563,40,1790,68"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1819,54,1790,56,1790,51,1824,54"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="810,5,1028,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1545,48,1028,27,1028,21,1550,48"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="1322,65,1515,93"/>
-<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="1550,66,1516,72,1516,67,1545,67"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,100,483,128"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="819,37,468,102,467,97,824,36"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,85,414,81,385,79,357,81,342,86,338,91,345,100,340,99,333,91,339,81,356,75,385,73,415,76,434,85"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,100,239,128"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,123,239,125,239,120,274,122"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,176,232,204"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="322,133,173,178,172,173,317,132"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,102,289,105,284,106,255,107"/>
-<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,161,151,157,122,155,94,157,79,162,75,167,82,176,77,175,70,167,76,157,93,151,122,149,153,152,171,161"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="1076,147,1274,174"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="1363,98,1220,149,1219,143,1358,99"/>
-<area shape="rect" id="Node000010" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="1076,65,1274,93"/>
-<area shape="poly" id="edge13_Node000007_Node000010" title=" " alt="" coords="1304,79,1275,82,1274,77,1309,79"/>
-<area shape="rect" id="Node000009" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,125,762,153"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="1058,164,1028,167,919,170,810,167,724,156,725,151,811,162,919,165,1028,162,1063,164"/>
-<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="513,127,484,126,483,121,518,126"/>
-<area shape="poly" id="edge14_Node000010_Node000003" title=" " alt="" coords="1096,61,1027,47,982,36,982,31,1028,42,1101,61"/>
-<area shape="rect" id="Node000011" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="822,57,1016,102"/>
-<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="1057,79,1016,82,1016,77,1063,79"/>
-<area shape="rect" id="Node000012" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="842,125,996,153"/>
-<area shape="poly" id="edge16_Node000010_Node000012" title=" " alt="" coords="1101,97,1028,116,982,127,981,122,1027,111,1096,97"/>
-<area shape="poly" id="edge17_Node000012_Node000009" title=" " alt="" coords="824,139,763,142,762,137,830,139"/>
+<area shape="rect" id="Node000001" title="Keep m_otherCopies below its cap before trackCopied() appends: drop the oldest text that is neither o..." alt="" coords="1312,32,1534,76"/>
+<area shape="rect" id="Node000002" href="$class_clipboard_manager.html#a17f2c6bd33ca83f2044ef232b8edf65a" title="Track text that got onto the clipboard some other way." alt="" coords="1038,40,1264,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1293,54,1265,56,1265,51,1299,54"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#ab393d6375319b66d4c72f72e320940ae" title="The grid of decrypted fields and what its buttons ask for." alt="" coords="285,5,502,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1020,50,503,27,503,21,1024,46"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a2b0351f339c894215610f1b3557c8630" title="Run PasswordDialog for a new or existing entry. For a new one the dialog gets the store&#39;s real folder..." alt="" coords="796,65,990,93"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1019,67,991,72,990,67,1025,66"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a03b4f9d80c2f9e80c9e4acfa72346554" title="Toolbar/context&#45;menu &quot;Add password&quot;: open PasswordDialog for a new entry in the current folder." alt="" coords="550,147,748,174"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="838,98,694,149,693,143,832,99"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a4106ad4ec9fe0cbc62c4a604f91d88fe" title="Open PasswordDialog on an existing entry, after a blocking pull when auto&#45;pull is on...." alt="" coords="550,65,748,93"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="778,79,749,82,749,77,784,79"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,151,237,178"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="532,164,502,167,237,168,237,163,502,162,538,164"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="570,61,501,47,456,36,456,31,503,42,575,61"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a5a951938ec2d2a1e10579cd1f2889439" title="A double&#45;click on a tree entry opens it for editing; folders are left to the view." alt="" coords="297,57,490,102"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="532,79,491,82,490,77,537,79"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a9480c0a26284df09cf4d595b0d1952fe" title="Toolbar &quot;Edit&quot; or a double&#45;click: editPassword() on the current entry." alt="" coords="317,125,470,153"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="575,97,503,116,456,127,455,122,501,111,570,98"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="299,148,237,156,237,151,304,147"/>
 </map>

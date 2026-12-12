@@ -1,21 +1,20 @@
 <map id="MainWindow::startReencryptPath" name="MainWindow::startReencryptPath">
-<area shape="rect" id="Node000001" title="Begin a re&#45;encryption pass on the current path." alt="" coords="1055,74,1291,102"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="805,5,1006,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1090,70,1006,53,1007,48,1096,70"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,43,756,71"/>
-<area shape="poly" id="edge9_Node000001_Node000003" title=" " alt="" coords="1037,80,757,66,757,61,1042,80"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="804,124,1007,152"/>
-<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="1084,105,983,127,982,121,1078,105"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="787,41,757,47,757,42,792,40"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,43,483,71"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="513,57,484,60,483,54,518,57"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,28,414,24,385,22,358,24,343,29,339,34,346,43,341,42,334,34,339,24,357,19,385,17,415,19,433,28"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,43,239,71"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,66,239,69,239,63,274,65"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,119,232,147"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="322,76,173,121,172,116,317,75"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="254,45,289,48,284,49,255,51"/>
-<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="166,104,151,100,122,98,94,100,79,105,75,110,82,119,77,118,70,110,76,100,93,95,122,93,153,95,171,104"/>
-<area shape="rect" id="Node000008" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="539,124,748,152"/>
-<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="786,138,749,141,749,136,792,138"/>
+<area shape="rect" id="Node000001" title="Begin a re&#45;encryption pass on the current path." alt="" coords="1055,75,1291,102"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a160d3f39317769c411799998839f5ab5" title="Ask whether entries a re&#45;encryption left alone, being encrypted to other keys than their folder had,..." alt="" coords="805,6,1006,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1090,71,1006,54,1007,48,1096,71"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#aaeb359b178b860a18c188edaf996ed4c" title=" " alt="" coords="531,44,756,72"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="1037,81,757,67,757,62,1042,81"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a7cf82cedc4d5f790a8ed0bb4fadbbb16" title="Share menu &quot;Re&#45;encrypt all passwords&quot;: confirm, lock the UI via startReencryptPath() and have Imitate..." alt="" coords="804,125,1007,153"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1084,106,983,127,982,122,1078,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="787,42,757,48,757,43,792,41"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,44,483,72"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="513,58,484,60,483,55,518,58"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="428,29,414,25,385,23,358,25,343,29,339,35,346,44,341,43,334,35,339,25,357,19,385,17,415,20,433,29"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,5,239,33"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="269,42,221,36,221,31,274,41"/>
+<area shape="rect" id="Node000006" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,81,232,109"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="269,75,225,83,224,78,274,73"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="166,66,151,62,122,60,94,62,79,67,75,72,82,81,77,81,70,72,76,63,93,57,122,55,153,57,171,66"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a5890dfd116d4da96689e7114dd4e5494" title="Add the Share submenu for the folder under the cursor: the entries are enabled only where a recipient..." alt="" coords="539,125,748,153"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="786,139,749,142,749,137,792,139"/>
 </map>

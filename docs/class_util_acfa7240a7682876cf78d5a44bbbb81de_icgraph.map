@@ -1,37 +1,35 @@
 <map id="Util::normalizeFolderPath" name="Util::normalizeFolderPath">
-<area shape="rect" id="Node000001" title="Ensure a folder path always ends with &#39;/&#39;." alt="" coords="1025,132,1210,160"/>
-<area shape="rect" id="Node000002" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="806,28,976,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1078,123,1031,98,976,71,944,59,944,54,978,66,1033,93,1083,124"/>
-<area shape="rect" id="Node000003" href="$class_util.html#a503abb6ccbf2aa18056c220b9b45284e" title="Locate the password store directory." alt="" coords="805,80,977,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1036,128,955,111,955,106,1041,128"/>
-<area shape="rect" id="Node000010" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="828,132,954,160"/>
-<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="1007,146,955,148,955,143,1012,146"/>
-<area shape="rect" id="Node000011" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="807,184,975,228"/>
-<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="1051,164,976,186,975,181,1045,165"/>
-<area shape="rect" id="Node000015" href="$class_config_dialog.html#ae849e5a0ad73c5a191987b4cb5354410" title="Build an AppSettings struct from the dialog&#39;s widgets." alt="" coords="547,252,741,280"/>
-<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="1092,169,1041,210,1010,229,978,243,918,259,856,269,742,274,742,269,856,264,917,254,976,238,1008,224,1038,206,1087,171"/>
-<area shape="rect" id="Node000004" href="$class_qt_pass.html#aa247e023d75a86e72f96617f3e8f2b65" title="Resolve the password store and the executables and migrate the settings of an older version (fresh&#45;in..." alt="" coords="597,80,691,108"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="787,94,692,96,691,91,793,93"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,29,483,57"/>
-<area shape="poly" id="edge12_Node000003_Node000005" title=" " alt="" coords="805,77,757,71,614,57,484,49,483,44,614,52,758,66,810,76"/>
-<area shape="rect" id="Node000009" href="$class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" title="Show the configured store path." alt="" coords="531,132,757,160"/>
-<area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="809,111,714,134,713,129,804,112"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="579,82,460,60,459,55,584,81"/>
-<area shape="rect" id="Node000008" href="$class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" title="Destroy the QtPass instance and clean up signal connections." alt="" coords="321,81,449,109"/>
-<area shape="poly" id="edge10_Node000004_Node000008" title=" " alt="" coords="579,95,450,97,449,92,584,93"/>
-<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="428,14,414,10,385,8,358,10,343,15,339,20,346,29,340,29,334,20,339,11,357,5,385,3,415,5,433,14"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,29,239,57"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="269,53,240,55,238,50,274,51"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,105,232,133"/>
-<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="313,63,287,72,171,107,169,102,286,67,318,60"/>
-<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="253,32,289,33,284,36,255,37"/>
-<area shape="poly" id="edge9_Node000007_Node000007" title=" " alt="" coords="166,91,151,86,122,84,94,86,79,91,75,96,82,104,77,105,70,96,76,87,93,81,122,79,153,81,171,89"/>
-<area shape="rect" id="Node000012" href="$class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create..." alt="" coords="560,184,728,228"/>
-<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="789,206,729,208,729,203,794,206"/>
-<area shape="rect" id="Node000013" href="$class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,..." alt="" coords="288,221,482,249"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="542,217,483,227,482,222,547,217"/>
-<area shape="rect" id="Node000014" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="24,221,220,249"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="270,236,220,238,220,233,275,235"/>
-<area shape="poly" id="edge18_Node000014_Node000014" title=" " alt="" coords="166,206,151,202,122,200,94,202,79,207,75,212,82,221,77,221,70,212,76,203,93,197,122,195,153,197,171,206"/>
-<area shape="poly" id="edge20_Node000015_Node000013" title=" " alt="" coords="529,253,482,249,483,244,534,253"/>
+<area shape="rect" id="Node000001" title="Ensure a folder path always ends with &#39;/&#39;." alt="" coords="1024,133,1209,161"/>
+<area shape="rect" id="Node000002" href="$class_first_run_wizard.html#a2b0cd285b53af8212ecd0d7d82624180" title="Write the settings and, when the chosen store has no .gpg&#45;id yet, create and initialise it for the ch..." alt="" coords="805,29,975,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1077,125,1030,99,975,72,943,60,943,55,977,67,1032,95,1082,125"/>
+<area shape="rect" id="Node000003" href="$class_util.html#a503abb6ccbf2aa18056c220b9b45284e" title="Locate the password store directory." alt="" coords="804,81,976,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1035,129,954,112,954,107,1040,129"/>
+<area shape="rect" id="Node000010" href="$class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store." alt="" coords="827,133,953,161"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1006,147,954,150,954,145,1011,147"/>
+<area shape="rect" id="Node000011" href="$class_config_dialog.html#a9a6ab8bd9026c852b5f4e3831db0a6a2" title="Ask for a new profile&#39;s recipients and initialise its store with them, keeping the active backend&#39;s s..." alt="" coords="806,185,974,230"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="1050,165,975,187,974,182,1044,166"/>
+<area shape="rect" id="Node000015" href="$class_config_dialog.html#ae849e5a0ad73c5a191987b4cb5354410" title="Build an AppSettings struct from the dialog&#39;s widgets." alt="" coords="546,253,740,281"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="1091,171,1040,212,1009,230,977,244,917,261,855,270,741,275,741,270,855,265,916,255,975,239,1007,225,1037,207,1086,172"/>
+<area shape="rect" id="Node000004" href="$class_qt_pass.html#aa247e023d75a86e72f96617f3e8f2b65" title="Resolve the password store and the executables and migrate the settings of an older version (fresh&#45;in..." alt="" coords="596,5,690,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="822,76,803,71,755,48,691,31,691,25,757,43,805,66,828,76"/>
+<area shape="rect" id="Node000006" href="$class_store_wizard_page.html#a550b05a051e81404ff1c71bb5a9229f8" title="Show the configured store path." alt="" coords="530,57,756,85"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="786,86,757,85,756,80,792,85"/>
+<area shape="rect" id="Node000007" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="545,133,741,161"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="808,112,713,135,712,130,803,113"/>
+<area shape="rect" id="Node000005" href="$class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5" title="Destroy the QtPass instance and clean up signal connections." alt="" coords="301,5,430,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="578,20,430,22,429,17,583,18"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="684,118,671,114,643,112,617,114,603,119,600,124,606,134,601,132,594,124,600,115,616,109,643,107,672,109,689,118"/>
+<area shape="rect" id="Node000008" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="249,76,482,104"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="555,130,436,107,436,102,560,129"/>
+<area shape="rect" id="Node000009" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="256,152,475,180"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="527,155,476,161,475,156,532,154"/>
+<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="409,137,395,133,365,131,338,133,323,138,319,143,326,152,320,151,314,143,319,133,337,127,365,125,396,128,414,137"/>
+<area shape="rect" id="Node000012" href="$class_config_dialog.html#a885fd334b9fd0a95ee6ce855afea9d8e" title="For every saved profile whose store was not a profile&#39;s store when the dialog opened: offer to create..." alt="" coords="559,185,727,230"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="788,207,728,210,728,205,793,207"/>
+<area shape="rect" id="Node000013" href="$class_config_dialog.html#abcea9914e341675611d83dff8b9b3163" title="On OK: warn about a dubious SSH_AUTH_SOCK override, save the settings and the profiles,..." alt="" coords="268,223,462,250"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="541,218,463,229,462,224,546,217"/>
+<area shape="rect" id="Node000014" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="5,223,201,250"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="250,237,201,239,201,234,255,236"/>
+<area shape="poly" id="edge16_Node000014_Node000014" title=" " alt="" coords="147,208,132,204,103,201,76,203,60,208,57,213,63,222,58,222,51,214,57,204,74,198,103,196,134,198,152,207"/>
+<area shape="poly" id="edge18_Node000015_Node000013" title=" " alt="" coords="528,255,463,250,463,245,534,255"/>
 </map>

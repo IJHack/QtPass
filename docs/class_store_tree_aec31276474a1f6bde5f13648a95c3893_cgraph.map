@@ -1,0 +1,5 @@
+<map id="StoreTree::shownRowsInserted" name="StoreTree::shownRowsInserted">
+<area shape="rect" id="Node000001" title="The proxy shows more rows: keepRoot(), and during a search have searchRefreshed() follow,..." alt="" coords="5,5,226,33"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#a064a3e4030477824c7620b75fd91cab3" title="Root the view at the store again when it lost that root: a filter that hides the whole store leaves t..." alt="" coords="274,5,425,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,17,261,19,255,19,226,22"/>
+</map>

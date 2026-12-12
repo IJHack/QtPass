@@ -1,24 +1,15 @@
 <map id="Util::configIsValid" name="Util::configIsValid">
-<area shape="rect" id="Node000001" title="Verify that the required configuration is complete." alt="" coords="1271,63,1405,90"/>
-<area shape="rect" id="Node000002" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="1050,63,1201,90"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1252,77,1202,79,1201,74,1258,76"/>
-<area shape="rect" id="Node000003" href="$class_main_window.html#a52e97245b2f88492071e639395c4a15a" title="Construct the main window." alt="" coords="287,44,483,72"/>
-<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="1261,59,1223,54,1029,24,878,10,726,11,531,29,439,46,438,41,531,23,725,6,878,5,1030,19,1223,49,1266,59"/>
-<area shape="rect" id="Node000008" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="1028,139,1223,166"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="1285,96,1167,141,1166,136,1280,97"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1031,80,806,87,668,85,531,79,483,75,483,69,531,74,668,80,806,81,1037,80"/>
-<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="12,127,232,154"/>
-<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="1037,85,980,93,566,120,232,138,232,133,566,114,979,87,1032,86"/>
-<area shape="rect" id="Node000006" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="810,37,980,65"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="1032,67,980,63,980,58,1037,67"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="428,29,414,25,385,23,357,25,342,30,338,35,345,44,340,43,333,35,339,25,356,19,385,17,415,20,434,29"/>
-<area shape="rect" id="Node000004" href="$class_main_window.html#a856c67c50c07ca0b0f4c81b818a0f742" title="Build and show the tree&#39;s context menu for the item under the cursor: folder actions (open,..." alt="" coords="5,44,239,72"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="269,67,239,69,238,64,274,66"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="327,78,169,129,168,124,322,76"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="254,46,289,49,284,50,255,52"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="166,112,151,108,122,105,94,107,79,112,75,118,82,126,77,126,70,118,76,108,93,102,122,100,153,103,171,111"/>
-<area shape="rect" id="Node000007" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="531,37,762,65"/>
-<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="792,51,763,54,763,49,797,51"/>
-<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="513,55,484,58,483,53,518,54"/>
-<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="1160,123,1149,120,1125,117,1103,119,1091,124,1088,130,1093,139,1089,137,1083,130,1088,120,1102,114,1125,112,1150,115,1165,124"/>
+<area shape="rect" id="Node000001" title="Verify that the required configuration is complete." alt="" coords="795,81,930,109"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#acc003e9dd04952c5069f87839d708073" title="Open the configuration dialog." alt="" coords="574,43,725,70"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="777,80,726,73,726,68,783,80"/>
+<area shape="rect" id="Node000006" href="$class_config_dialog.html#a88795eefbcfcdd86776d1d26a1eee347" title="Construct a ConfigDialog associated with the given main window." alt="" coords="552,119,747,146"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="783,109,733,121,732,115,777,110"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a1a9f8db082fd90bdd667e5b7ebca8f44" title="Toolbar &quot;Config&quot;: config(), ignoring its result; refused while a backend still runs or waits,..." alt="" coords="310,5,479,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="556,43,480,34,480,29,561,43"/>
+<area shape="rect" id="Node000005" href="$class_main_window.html#a466b14a2f28266813d3d6098c8dc88ae" title="Drives exportPublicKey(), which only a context menu reaches." alt="" coords="285,81,504,109"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="561,70,490,83,490,78,556,71"/>
+<area shape="rect" id="Node000004" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,5,237,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="291,20,238,22,237,17,296,18"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="437,66,423,62,394,60,368,62,353,67,349,72,356,82,351,80,344,72,349,63,367,57,394,55,424,57,442,66"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="684,103,673,100,650,97,628,99,615,104,612,109,618,119,613,117,607,110,612,100,626,94,650,92,675,95,690,104"/>
 </map>
