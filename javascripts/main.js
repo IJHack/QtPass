@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       var script = document.createElement("script");
-      script.src = "/javascripts/unlock.js?v=1.8.5-1";
+      script.src = "/javascripts/unlock.js?v=1.8.5-2";
       script.onload = function () {
         window.qtpassUnlock();
       };
@@ -262,7 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       var script = document.createElement("script");
-      script.src = "/javascripts/admin.js?v=1.8.5-1";
+      script.src = "/javascripts/admin.js?v=1.8.5-2";
       script.onload = function () {
         window.qtpassAdmin(office[0]);
       };
@@ -291,9 +291,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // The screenshots page can show its pictures in either scheme: the dark
   // <source>s get media "all" (dark) or "not all" (light), and their own
-  // media query back for the reader's scheme.
-  var schemeSwitch = document.querySelector(".shot-scheme");
-  if (schemeSwitch) {
+  // media query back for the reader's scheme. Each release block has its
+  // own switch, which acts on the pictures in that block only.
+  document.querySelectorAll(".shot-scheme").forEach(function (schemeSwitch) {
     var schemeScope = schemeSwitch.closest(".release") || document;
     var darkSources = Array.prototype.slice.call(
       schemeScope.querySelectorAll(
@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
         b.setAttribute("aria-pressed", String(b === picked));
       });
     });
-  }
+  });
 
   // Screenshots open full size in a lightbox instead of a bare image
   // page; the links still point at the PNG, so they work without script.

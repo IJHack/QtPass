@@ -892,6 +892,10 @@ header ul a:active {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* The 2.0 comparison has four desktops: two rows of two. */
+.gallery .shootout.four figure {
+  grid-column: span 3;
+}
 .shootout figcaption strong {
   display: block;
   color: var(--ink-strong);
@@ -908,6 +912,12 @@ header ul a:active {
     grid-column: 1 / -1;
     justify-self: center;
     width: calc(50% - 0.5rem);
+  }
+  .gallery .shootout.four figure,
+  .gallery .shootout.four figure:last-child {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
   }
 }
 @media (max-width: 30rem) {
