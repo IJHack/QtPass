@@ -7,6 +7,7 @@
     </qresource>
     <qresource prefix="/icons">
         <file alias="dialog-ok-apply.svg">icons/dialog-ok-apply.svg</file>
+        <file alias="dialog-warning.svg">icons/dialog-warning.svg</file>
         <file alias="document-new.svg">icons/document-new.svg</file>
         <file alias="document-properties.svg">icons/document-properties.svg</file>
         <file alias="edit-delete.svg">icons/edit-delete.svg</file>

@@ -954,16 +954,15 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Changed
 
-- The bundled icons are one set. Fifteen line drawings on one grid replace
-  icons added in four rounds since 2016, which no longer matched each other
-  or the platform's own icons they sit between on Windows and macOS. They
-  are drawn in the palette's button text colour each time they are painted
-  (`ThemedIcon`), so they read on light and dark themes and follow a switch
-  while QtPass runs. Delete is a waste bin instead of a cross and is the
-  one icon with a colour of its own: the red of error messages, now a
-  single `SignalColor`. The copy button confirms with a check mark; it
-  used to flash the add-password icon. An icon theme that has the icon
-  still wins, so little changes on KDE
+- The bundled icons are one set. Sixteen line drawings on one grid replace
+  icons added in four rounds since 2016, which no longer matched each
+  other. They are drawn in the palette's button text colour each time they
+  are painted (`ThemedIcon`), so they read on light and dark themes and
+  follow a switch while QtPass runs. Delete is a waste bin instead of a
+  cross. It and the warning are the two icons with a colour of their own:
+  the red of error messages, now a single `SignalColor`. The copy button
+  confirms with a check mark; it used to flash the add-password icon. An
+  icon theme that has the icon still wins, so little changes on KDE
 - The settings dialog has fewer controls for the same choices. Clipboard and
   panel autoclear are one number each, where 0 reads "Never", instead of a
   checkbox next to a number. "Use template" and "Show all fields templated"
@@ -1106,6 +1105,15 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- On Windows and macOS every toolbar and entry button shows its bundled
+  icon. Qt answered most icon names there from the platform's symbol font
+  (a wrench for Edit, a laptop or a gear for Settings, a delete that was
+  not red) and left the rest to the bundled drawings, so two kinds of icon
+  stood side by side. Where an icon theme is active, as on KDE, its icons
+  still win
+- The warning in the OTP field of the entry dialog shows where the icon
+  theme has no warning icon. It asked the icon theme alone, so on GNOME it
+  drew nothing
 - The show/hide password, QR code and open-link buttons are visible on a
   dark theme without an icon theme (GNOME, Windows, macOS). Their bundled
   icons were black and nothing recoloured them, so the eye next to a

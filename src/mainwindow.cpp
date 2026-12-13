@@ -556,7 +556,7 @@ void MainWindow::initToolBarButtons() {
   connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::showAbout);
   connect(ui->actionAboutQt, &QAction::triggered, qApp, &QApplication::aboutQt);
 
-  // The bundled fallbacks take the palette's colour (ThemedIcon), so they
+  // The bundled icons take the palette's colour (ThemedIcon), so they
   // read on light and dark themes; only delete keeps a colour of its own.
   ui->actionAddPassword->setIcon(ThemedIcon::fromTheme(
       QStringLiteral("document-new"), QStringLiteral("document-new")));

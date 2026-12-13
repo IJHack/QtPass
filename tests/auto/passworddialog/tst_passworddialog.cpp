@@ -22,6 +22,7 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFormLayout>
+#include <QImageReader>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -2674,6 +2675,11 @@ void tst_passworddialog::otpWarningSurvivesAReloadOnlyOnce() {
 
   otp->setText(QStringLiteral("otpauth://broken"));
   QCOMPARE(otp->actions().size(), plainActions + 1);
+  // The warning has a picture without an icon theme too: asked from the
+  // theme alone it was an action with nothing to draw.
+  if (QImageReader::supportedImageFormats().contains("svg")) {
+    QVERIFY(!otp->actions().constLast()->icon().pixmap(QSize(16, 16)).isNull());
+  }
 
   pass.deliverShow(QStringLiteral("secret\nOTP: otpauth://also broken\n"));
   QCOMPARE(otp->text(), QStringLiteral("otpauth://also broken"));

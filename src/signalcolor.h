@@ -3,7 +3,7 @@
 /**
  * @file
  * @brief The one red %QtPass signals with: error text, warnings and the
- *        delete icon.
+ *        delete and warning icons.
  */
 #ifndef SRC_SIGNALCOLOR_H_
 #define SRC_SIGNALCOLOR_H_
@@ -12,7 +12,7 @@
 
 /**
  * @brief The colour of everything that signals: error lines, warning
- *        banners and the bundled delete icon.
+ *        banners and the bundled delete and warning icons.
  * @ingroup ui
  *
  * QPalette has no role for an error or a destructive action, so this is a

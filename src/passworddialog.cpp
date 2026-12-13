@@ -712,9 +712,14 @@ void PasswordDialog::validateOtpField() {
   const bool bad = !text.isEmpty() && !Totp::parse(text, &why).has_value();
   if (bad) {
     if (m_otpWarning.isNull()) {
-      // Theme-aware indicator: no hardcoded colours and no extra layout row.
+      // In the field itself, so no extra layout row. The icon theme's
+      // warning where the theme has one, else the bundled one in the signal
+      // red: asked from the theme alone, it drew nothing where the theme
+      // lacks it, as GNOME's does.
       m_otpWarning =
-          otp->addAction(QIcon::fromTheme(QStringLiteral("dialog-warning")),
+          otp->addAction(ThemedIcon::fromTheme(QStringLiteral("dialog-warning"),
+                                               QStringLiteral("dialog-warning"),
+                                               ThemedIcon::Ink::Signal),
                          QLineEdit::TrailingPosition);
     }
     // The reason, where parse() names one: "invalid" alone left the user

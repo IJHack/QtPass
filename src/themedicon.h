@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /**
  * @file
- * @brief ThemedIcon: the bundled fallback icons, drawn in the colours of
- *        the current palette.
+ * @brief ThemedIcon: the bundled icons, drawn in the colours of the current
+ *        palette.
  */
 #ifndef SRC_THEMEDICON_H_
 #define SRC_THEMEDICON_H_
@@ -12,8 +12,8 @@
 #include <QString>
 
 /**
- * @brief The icons in `icons/`, used where the platform's icon theme has
- *        none of its own.
+ * @brief The icons in `icons/`: the whole set where there is no icon theme,
+ *        the missing ones where a theme lacks an icon.
  * @ingroup ui
  *
  * The bundled icons are single-ink line drawings. Shown as they are in the
@@ -29,7 +29,7 @@ namespace ThemedIcon {
  */
 enum class Ink {
   Text,   /**< The palette's button text colour; the default. */
-  Signal, /**< SignalColor::signal(), for the delete icon. */
+  Signal, /**< SignalColor::signal(), for the delete and warning icons. */
 };
 
 /**
@@ -38,22 +38,29 @@ enum class Ink {
  *        "edit-copy".
  * @param ink The colour to draw it in.
  * @return The icon; it yields null pixmaps when Qt's SVG image plugin is
- *         not installed, as a plain QIcon of the file would.
+ *         not installed, as a plain QIcon of the file would. A text-ink
+ *         icon is marked as a mask (QIcon::isMask()), so the macOS menu
+ *         bar tints it like the system's own symbols.
  */
 auto bundled(const QString &name, Ink ink = Ink::Text) -> QIcon;
 
 /**
- * @brief The platform theme's icon, or the bundled one when the theme has
- *        none.
- * @param themeName The freedesktop icon name to look up.
- * @param bundledName The fallback's file name in `icons/` without the
+ * @brief The icon theme's icon, or the bundled one.
+ *
+ * Where no icon theme is active (QIcon::themeName() is empty, as on Windows,
+ * macOS and Android unless a theme is set there) the bundled icon is used
+ * for every name. Qt would otherwise answer some names from the platform's
+ * symbol font and leave the rest to the bundled set. The check is made on
+ * each call.
+ * @param iconName The freedesktop icon name to look up.
+ * @param bundledName The bundled icon's file name in `icons/` without the
  *        extension.
- * @param ink The colour to draw the fallback in; a theme icon is never
+ * @param ink The colour to draw the bundled icon in; a theme icon is never
  *        recoloured.
- * @return The theme's icon when it has one, else bundled(@p bundledName,
- *         @p ink).
+ * @return The theme's icon when a theme is active and has one, else
+ *         bundled(@p bundledName, @p ink).
  */
-auto fromTheme(const QString &themeName, const QString &bundledName,
+auto fromTheme(const QString &iconName, const QString &bundledName,
                Ink ink = Ink::Text) -> QIcon;
 
 } // namespace ThemedIcon
