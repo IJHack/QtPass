@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-13 19:33:30</td>
+            <td class="headerValue">2026-12-13 23:39:30</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -106,7 +106,7 @@
 <span id="L24"><span class="lineNum">      24</span>                 :             :  * @return true when it is an `otpauth://` URI.</span>
 <span id="L25"><span class="lineNum">      25</span>                 :             :  */</span>
 <span id="L26"><span class="lineNum">      26</span>                 :             : static auto isOtpUri(const QString &amp;value) -&gt; bool {</span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">       31203 :   return FileContent::isOtpUriValue(value);</span></span>
+<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">       31204 :   return FileContent::isOtpUriValue(value);</span></span>
 <span id="L28"><span class="lineNum">      28</span>                 :             : }</span>
 <span id="L29"><span class="lineNum">      29</span>                 :             : </span>
 <span id="L30"><span class="lineNum">      30</span>                 :             : /**</span>
@@ -116,14 +116,14 @@
 <span id="L34"><span class="lineNum">      34</span>                 :             :  * @param line One line of the entry.</span>
 <span id="L35"><span class="lineNum">      35</span>                 :             :  * @return The URI, trimmed, or an empty string when the line is not one.</span>
 <span id="L36"><span class="lineNum">      36</span>                 :             :  */</span>
-<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">       31079 : static auto bareOtpUriOf(const QString &amp;line) -&gt; QString {</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">       31080 : static auto bareOtpUriOf(const QString &amp;line) -&gt; QString {</span></span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :   QString trimmed = line.trimmed();</span>
-<span id="L39"><span class="lineNum">      39</span>         [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 31051 times"> + </span>]:<span class="tlaGNC">       31079 :   if (isOtpUri(trimmed)) {</span></span>
+<span id="L39"><span class="lineNum">      39</span>         [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 31052 times"> + </span>]:<span class="tlaGNC">       31080 :   if (isOtpUri(trimmed)) {</span></span>
 <span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          28 :     return trimmed;</span></span>
 <span id="L41"><span class="lineNum">      41</span>                 :             :   }</span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">       31067 :   static const QString scheme = QStringLiteral(&quot;otpauth:&quot;);</span></span>
-<span id="L43"><span class="lineNum">      43</span>      [<span class="tlaGBC" title="Branch 0 was taken 31051 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 31036 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 15 times"> + </span>]:<span class="tlaGNC">       31051 :   if (!trimmed.startsWith(scheme, Qt::CaseInsensitive)) {</span></span>
-<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">       31036 :     return {};</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">       31068 :   static const QString scheme = QStringLiteral(&quot;otpauth:&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span>      [<span class="tlaGBC" title="Branch 0 was taken 31052 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 31037 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 15 times"> + </span>]:<span class="tlaGNC">       31052 :   if (!trimmed.startsWith(scheme, Qt::CaseInsensitive)) {</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">       31037 :     return {};</span></span>
 <span id="L45"><span class="lineNum">      45</span>                 :             :   }</span>
 <span id="L46"><span class="lineNum">      46</span>                 :             :   qsizetype i = scheme.size();</span>
 <span id="L47"><span class="lineNum">      47</span>   [<span class="tlaGBC" title="Branch 0 was taken 30 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 15 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 15 times"> + </span>]:<span class="tlaGNC">          30 :   while (i &lt; trimmed.size() &amp;&amp; trimmed.at(i).isSpace()) {</span></span>
@@ -196,12 +196,12 @@
 <span id="L114"><span class="lineNum">     114</span>                 :             :  * @param line The entry's first line.</span>
 <span id="L115"><span class="lineNum">     115</span>                 :             :  * @return true when the line is read as the OTP configuration.</span>
 <span id="L116"><span class="lineNum">     116</span>                 :             :  */</span>
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         797 : static auto holdsOtpConfig(const QString &amp;line) -&gt; bool {</span></span>
-<span id="L118"><span class="lineNum">     118</span>         [<span class="tlaGBC" title="Branch 0 was taken 790 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">        1594 :   if (!bareOtpUriOf(line).isEmpty()) {</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         798 : static auto holdsOtpConfig(const QString &amp;line) -&gt; bool {</span></span>
+<span id="L118"><span class="lineNum">     118</span>         [<span class="tlaGBC" title="Branch 0 was taken 791 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">        1596 :   if (!bareOtpUriOf(line).isEmpty()) {</span></span>
 <span id="L119"><span class="lineNum">     119</span>                 :             :     return true;</span>
 <span id="L120"><span class="lineNum">     120</span>                 :             :   }</span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         790 :   const qsizetype colon = line.indexOf(u':');</span></span>
-<span id="L122"><span class="lineNum">     122</span>         [<span class="tlaGBC" title="Branch 0 was taken 69 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 721 times"> + </span>]:<span class="tlaGNC">         790 :   if (colon &lt; 0) {</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         791 :   const qsizetype colon = line.indexOf(u':');</span></span>
+<span id="L122"><span class="lineNum">     122</span>         [<span class="tlaGBC" title="Branch 0 was taken 69 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 722 times"> + </span>]:<span class="tlaGNC">         791 :   if (colon &lt; 0) {</span></span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :     return false;</span>
 <span id="L124"><span class="lineNum">     124</span>                 :             :   }</span>
 <span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">          69 :   const QString value = line.mid(colon + 1);</span></span>
@@ -469,10 +469,10 @@
 <span id="L379"><span class="lineNum">     379</span>                 :<span class="tlaGNC">        1000 :           otp.pick(),          remaining.lines};</span></span>
 <span id="L380"><span class="lineNum">     380</span>                 :<span class="tlaGNC">         250 : }</span></span>
 <span id="L381"><span class="lineNum">     381</span>                 :             : </span>
-<span id="L382"><span class="lineNum">     382</span>                 :<span class="tlaGNC">        3605 : auto FileContent::isOtpFieldName(const QString &amp;name) -&gt; bool {</span></span>
+<span id="L382"><span class="lineNum">     382</span>                 :<span class="tlaGNC">        3606 : auto FileContent::isOtpFieldName(const QString &amp;name) -&gt; bool {</span></span>
 <span id="L383"><span class="lineNum">     383</span>                 :             :   const QString trimmed = name.trimmed();</span>
-<span id="L384"><span class="lineNum">     384</span>   [<span class="tlaGBC" title="Branch 0 was taken 3503 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 102 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3451 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 52 times"> + </span>]:<span class="tlaGNC">       10713 :   return trimmed.compare(QStringLiteral(&quot;OTP&quot;), Qt::CaseInsensitive) == 0 ||</span></span>
-<span id="L385"><span class="lineNum">     385</span>         [<span class="tlaGBC" title="Branch 0 was taken 3503 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 102 times"> + </span>]:<span class="tlaGNC">        7108 :          trimmed.compare(QStringLiteral(&quot;TOTP&quot;), Qt::CaseInsensitive) == 0;</span></span>
+<span id="L384"><span class="lineNum">     384</span>   [<span class="tlaGBC" title="Branch 0 was taken 3503 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3451 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 52 times"> + </span>]:<span class="tlaGNC">       10715 :   return trimmed.compare(QStringLiteral(&quot;OTP&quot;), Qt::CaseInsensitive) == 0 ||</span></span>
+<span id="L385"><span class="lineNum">     385</span>         [<span class="tlaGBC" title="Branch 0 was taken 3503 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span>]:<span class="tlaGNC">        7109 :          trimmed.compare(QStringLiteral(&quot;TOTP&quot;), Qt::CaseInsensitive) == 0;</span></span>
 <span id="L386"><span class="lineNum">     386</span>                 :             : }</span>
 <span id="L387"><span class="lineNum">     387</span>                 :             : </span>
 <span id="L388"><span class="lineNum">     388</span>                 :<span class="tlaGNC">         114 : auto FileContent::isSecretFieldName(const QString &amp;name,</span></span>
@@ -553,19 +553,19 @@
 <span id="L456"><span class="lineNum">     456</span>                 :<span class="tlaGNC">           4 :                      });</span></span>
 <span id="L457"><span class="lineNum">     457</span>                 :             : }</span>
 <span id="L458"><span class="lineNum">     458</span>                 :             : </span>
-<span id="L459"><span class="lineNum">     459</span>                 :<span class="tlaGNC">       34344 : auto FileContent::isOtpUriValue(const QString &amp;value) -&gt; bool {</span></span>
-<span id="L460"><span class="lineNum">     460</span>                 :<span class="tlaGNC">       68688 :   return value.trimmed().startsWith(QStringLiteral(&quot;otpauth://&quot;),</span></span>
-<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">       34344 :                                     Qt::CaseInsensitive);</span></span>
+<span id="L459"><span class="lineNum">     459</span>                 :<span class="tlaGNC">       34345 : auto FileContent::isOtpUriValue(const QString &amp;value) -&gt; bool {</span></span>
+<span id="L460"><span class="lineNum">     460</span>                 :<span class="tlaGNC">       68690 :   return value.trimmed().startsWith(QStringLiteral(&quot;otpauth://&quot;),</span></span>
+<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">       34345 :                                     Qt::CaseInsensitive);</span></span>
 <span id="L462"><span class="lineNum">     462</span>                 :             : }</span>
 <span id="L463"><span class="lineNum">     463</span>                 :             : </span>
-<span id="L464"><span class="lineNum">     464</span>                 :<span class="tlaGNC">       94123 : auto FileContent::carriesOtpUri(const QString &amp;text) -&gt; bool {</span></span>
+<span id="L464"><span class="lineNum">     464</span>                 :<span class="tlaGNC">       94124 : auto FileContent::carriesOtpUri(const QString &amp;text) -&gt; bool {</span></span>
 <span id="L465"><span class="lineNum">     465</span>                 :             :   // Not only at the start: &quot;- otpauth://&quot;, &quot;\&quot;otpauth://...\&quot;&quot;, &quot;old token</span>
 <span id="L466"><span class="lineNum">     466</span>                 :             :   // otpauth://&quot;, &quot;AWS: backup phone: otpauth://&quot; and the split &quot;otpauth:</span>
 <span id="L467"><span class="lineNum">     467</span>                 :             :   // //totp/&quot; all showed the seed, being neither a bare line nor the value</span>
 <span id="L468"><span class="lineNum">     468</span>                 :             :   // after the first colon. By hand, not a regular expression: parse() asks</span>
 <span id="L469"><span class="lineNum">     469</span>                 :             :   // this for every line of an entry, up to 64 MiB of them.</span>
-<span id="L470"><span class="lineNum">     470</span>                 :<span class="tlaGNC">       94131 :   static const QString scheme = QStringLiteral(&quot;otpauth:&quot;);</span></span>
-<span id="L471"><span class="lineNum">     471</span>         [<span class="tlaGBC" title="Branch 0 was taken 139 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 93996 times"> + </span>]:<span class="tlaGNC">       94135 :   for (qsizetype at = text.indexOf(scheme, 0, Qt::CaseInsensitive); at &gt;= 0;</span></span>
+<span id="L470"><span class="lineNum">     470</span>                 :<span class="tlaGNC">       94132 :   static const QString scheme = QStringLiteral(&quot;otpauth:&quot;);</span></span>
+<span id="L471"><span class="lineNum">     471</span>         [<span class="tlaGBC" title="Branch 0 was taken 139 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 93997 times"> + </span>]:<span class="tlaGNC">       94136 :   for (qsizetype at = text.indexOf(scheme, 0, Qt::CaseInsensitive); at &gt;= 0;</span></span>
 <span id="L472"><span class="lineNum">     472</span>                 :<span class="tlaGNC">          12 :        at = text.indexOf(scheme, at + 1, Qt::CaseInsensitive)) {</span></span>
 <span id="L473"><span class="lineNum">     473</span>                 :<span class="tlaGNC">         139 :     qsizetype i = at + scheme.size();</span></span>
 <span id="L474"><span class="lineNum">     474</span>   [<span class="tlaGBC" title="Branch 0 was taken 169 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 30 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 139 times"> + </span>]:<span class="tlaGNC">         169 :     while (i &lt; text.size() &amp;&amp; text.at(i).isSpace()) {</span></span>
@@ -595,8 +595,8 @@
 <span id="L498"><span class="lineNum">     498</span>      [<span class="tlaGBC" title="Branch 0 was taken 69 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 59947 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 69 times"> + </span>]:<span class="tlaGNC">       60085 :   return colon &gt;= 0 &amp;&amp; isOtpFieldName(line.left(colon));</span></span>
 <span id="L499"><span class="lineNum">     499</span>                 :             : }</span>
 <span id="L500"><span class="lineNum">     500</span>                 :             : </span>
-<span id="L501"><span class="lineNum">     501</span>                 :<span class="tlaGNC">         568 : auto FileContent::isOtpPasswordLine(const QString &amp;line) -&gt; bool {</span></span>
-<span id="L502"><span class="lineNum">     502</span>   [<span class="tlaGBC" title="Branch 0 was taken 547 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 21 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 18 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 529 times"> + </span>]:<span class="tlaGNC">         568 :   return carriesOtpUri(line) || holdsOtpConfig(line);</span></span>
+<span id="L501"><span class="lineNum">     501</span>                 :<span class="tlaGNC">         569 : auto FileContent::isOtpPasswordLine(const QString &amp;line) -&gt; bool {</span></span>
+<span id="L502"><span class="lineNum">     502</span>   [<span class="tlaGBC" title="Branch 0 was taken 548 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 21 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 18 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 530 times"> + </span>]:<span class="tlaGNC">         569 :   return carriesOtpUri(line) || holdsOtpConfig(line);</span></span>
 <span id="L503"><span class="lineNum">     503</span>                 :             : }</span>
 <span id="L504"><span class="lineNum">     504</span>                 :             : </span>
 <span id="L505"><span class="lineNum">     505</span>                 :<span class="tlaGNC">         136 : auto FileContent::getPassword() const -&gt; QString { return this-&gt;password; }</span></span>
@@ -647,8 +647,8 @@
 <span id="L550"><span class="lineNum">     550</span>                 :             : </span>
 <span id="L551"><span class="lineNum">     551</span>                 :<span class="tlaGNC">         678 : NamedValues::NamedValues() = default;</span></span>
 <span id="L552"><span class="lineNum">     552</span>                 :             : </span>
-<span id="L553"><span class="lineNum">     553</span>                 :<span class="tlaGNC">          56 : NamedValues::NamedValues(std::initializer_list&lt;NamedValue&gt; values)</span></span>
-<span id="L554"><span class="lineNum">     554</span>                 :<span class="tlaGNC">          56 :     : QList(values) {}</span></span>
+<span id="L553"><span class="lineNum">     553</span>                 :<span class="tlaGNC">          57 : NamedValues::NamedValues(std::initializer_list&lt;NamedValue&gt; values)</span></span>
+<span id="L554"><span class="lineNum">     554</span>                 :<span class="tlaGNC">          57 :     : QList(values) {}</span></span>
 <span id="L555"><span class="lineNum">     555</span>                 :             : </span>
 <span id="L556"><span class="lineNum">     556</span>                 :<span class="tlaGNC">          11 : auto NamedValues::takeValue(const QString &amp;name) -&gt; QString {</span></span>
 <span id="L557"><span class="lineNum">     557</span>                 :<span class="tlaGNC">          11 :   return takeNamedValue(name).value;</span></span>

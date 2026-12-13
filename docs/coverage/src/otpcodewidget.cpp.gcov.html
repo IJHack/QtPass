@@ -42,27 +42,27 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">98.0&nbsp;%</td>
-            <td class="headerCovTableEntry">50</td>
-            <td class="headerCovTableEntry">49</td>
+            <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
+            <td class="headerCovTableEntry">120</td>
+            <td class="headerCovTableEntry">119</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-13 19:33:30</td>
+            <td class="headerValue">2026-12-13 23:39:30</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">5</td>
-            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry">13</td>
           </tr>
           <tr>
             <td></td>
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">80.0&nbsp;%</td>
-            <td class="headerCovTableEntry">10</td>
-            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntryHi">90.3&nbsp;%</td>
+            <td class="headerCovTableEntry">31</td>
+            <td class="headerCovTableEntry">28</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -86,7 +86,7 @@
 <span id="L4"><span class="lineNum">       4</span>                 :             : /**</span>
 <span id="L5"><span class="lineNum">       5</span>                 :             :  * @file</span>
 <span id="L6"><span class="lineNum">       6</span>                 :             :  * @brief Implements OtpCodeWidget: builds the code label, copy button and</span>
-<span id="L7"><span class="lineNum">       7</span>                 :             :  * countdown bar, and owns the one-second refresh timer.</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             :  * countdown, paints the countdown, and owns the one-second refresh timer.</span>
 <span id="L8"><span class="lineNum">       8</span>                 :             :  *</span>
 <span id="L9"><span class="lineNum">       9</span>                 :             :  * @see otpcodewidget.h</span>
 <span id="L10"><span class="lineNum">      10</span>                 :             :  */</span>
@@ -96,95 +96,297 @@
 <span id="L14"><span class="lineNum">      14</span>                 :             : </span>
 <span id="L15"><span class="lineNum">      15</span>                 :             : #include &lt;QHBoxLayout&gt;</span>
 <span id="L16"><span class="lineNum">      16</span>                 :             : #include &lt;QLabel&gt;</span>
-<span id="L17"><span class="lineNum">      17</span>                 :             : #include &lt;QProgressBar&gt;</span>
-<span id="L18"><span class="lineNum">      18</span>                 :             : #include &lt;QTimer&gt;</span>
-<span id="L19"><span class="lineNum">      19</span>                 :             : #include &lt;utility&gt;</span>
-<span id="L20"><span class="lineNum">      20</span>                 :             : </span>
-<span id="L21"><span class="lineNum">      21</span>                 :             : namespace {</span>
-<span id="L22"><span class="lineNum">      22</span>                 :             : </span>
-<span id="L23"><span class="lineNum">      23</span>                 :             : /// Refresh cadence: the countdown is shown in whole seconds.</span>
-<span id="L24"><span class="lineNum">      24</span>                 :             : constexpr int kRefreshIntervalMs = 1000;</span>
-<span id="L25"><span class="lineNum">      25</span>                 :             : /// Matches the action-button visual height used elsewhere in the field rows.</span>
-<span id="L26"><span class="lineNum">      26</span>                 :             : constexpr int kProgressHeight = 18;</span>
-<span id="L27"><span class="lineNum">      27</span>                 :             : /// Enough for a three-digit countdown without the bar dominating the row.</span>
-<span id="L28"><span class="lineNum">      28</span>                 :             : constexpr int kProgressWidth = 52;</span>
-<span id="L29"><span class="lineNum">      29</span>                 :             : </span>
-<span id="L30"><span class="lineNum">      30</span>                 :             : } // namespace</span>
-<span id="L31"><span class="lineNum">      31</span>                 :             : </span>
-<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaGNC">          19 : OtpCodeWidget::OtpCodeWidget(Totp::Settings settings, bool withCopyButton,</span></span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">          19 :                              bool monospace, QWidget *parent)</span></span>
-<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">          19 :     : QWidget(parent), m_settings(std::move(settings)) {</span></span>
-<span id="L35"><span class="lineNum">      35</span>                 :             :   // Same borderless look as the action buttons PasswordDisplayPanel builds.</span>
-<span id="L36"><span class="lineNum">      36</span>                 :             :   const QString buttonStyle =</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             :       &quot;QPushButton { border-style: none; background: transparent; padding: 0; &quot;</span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">          19 :       &quot;margin: 0; icon-size: 16px; color: inherit; }&quot;;</span></span>
-<span id="L39"><span class="lineNum">      39</span>                 :             : </span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          19 :   auto *layout = new QHBoxLayout(this);</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          19 :   layout-&gt;setContentsMargins(0, 0, 0, 0);</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          19 :   layout-&gt;setSpacing(4);</span></span>
-<span id="L43"><span class="lineNum">      43</span>                 :             : </span>
-<span id="L44"><span class="lineNum">      44</span>         [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">          19 :   if (withCopyButton) {</span></span>
-<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">          10 :     m_copyButton = new QPushButtonWithClipboard(QString(), this);</span></span>
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">          10 :     m_copyButton-&gt;setStyleSheet(buttonStyle);</span></span>
-<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">          10 :     connect(m_copyButton, &amp;QPushButtonWithClipboard::textClicked, this,</span></span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">          10 :             &amp;OtpCodeWidget::copyRequested);</span></span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          10 :     layout-&gt;addWidget(m_copyButton);</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :             :   }</span>
-<span id="L51"><span class="lineNum">      51</span>                 :             : </span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">          19 :   m_codeLabel = new QLabel(this);</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">          38 :   m_codeLabel-&gt;setObjectName(QStringLiteral(&quot;OTP code&quot;));</span></span>
-<span id="L54"><span class="lineNum">      54</span>                 :             :   // Not selectable: the label's own Copy and the X11 selection put the code</span>
-<span id="L55"><span class="lineNum">      55</span>                 :             :   // out without the secret hint or the autoclear, and past &quot;never copy&quot;.</span>
-<span id="L56"><span class="lineNum">      56</span>                 :             :   // The copy button copies it the tracked way.</span>
-<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">          19 :   m_codeLabel-&gt;setTextInteractionFlags(Qt::NoTextInteraction);</span></span>
-<span id="L58"><span class="lineNum">      58</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 19 times"> + </span>]:<span class="tlaGNC">          19 :   if (monospace) {</span></span>
-<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaUNC">           0 :     m_codeLabel-&gt;setStyleSheet(&quot;QLabel { font-family: monospace; }&quot;);</span></span>
-<span id="L60"><span class="lineNum">      60</span>                 :             :   }</span>
-<span id="L61"><span class="lineNum">      61</span>                 :<span class="tlaGNC">          19 :   layout-&gt;addWidget(m_codeLabel);</span></span>
-<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">          19 :   layout-&gt;addStretch();</span></span>
-<span id="L63"><span class="lineNum">      63</span>                 :             : </span>
-<span id="L64"><span class="lineNum">      64</span>                 :<span class="tlaGNC">          19 :   m_progress = new QProgressBar(this);</span></span>
-<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">          38 :   m_progress-&gt;setObjectName(QStringLiteral(&quot;otpCountdown&quot;));</span></span>
-<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">          19 :   m_progress-&gt;setRange(0, static_cast&lt;int&gt;(m_settings.step));</span></span>
-<span id="L67"><span class="lineNum">      67</span>                 :             :   // Number-only format: no translatable string, and no unit to mistranslate.</span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">          38 :   m_progress-&gt;setFormat(QStringLiteral(&quot;%v&quot;));</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">          19 :   m_progress-&gt;setFixedWidth(kProgressWidth);</span></span>
-<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">          19 :   m_progress-&gt;setMaximumHeight(kProgressHeight);</span></span>
-<span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaGNC">          19 :   m_progress-&gt;setToolTip(tr(&quot;Seconds until the OTP code changes&quot;));</span></span>
-<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">          19 :   layout-&gt;addWidget(m_progress);</span></span>
-<span id="L73"><span class="lineNum">      73</span>                 :             : </span>
-<span id="L74"><span class="lineNum">      74</span>                 :             :   // The timer is a child of this widget: deleting the row stops it, so a</span>
-<span id="L75"><span class="lineNum">      75</span>                 :             :   // queued timeout can never reach a destroyed label.</span>
-<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">          19 :   auto *timer = new QTimer(this);</span></span>
-<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">          19 :   timer-&gt;setInterval(kRefreshIntervalMs);</span></span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">          19 :   connect(timer, &amp;QTimer::timeout, this,</span></span>
-<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">          19 :           [this]() { refresh(Totp::currentUnixTime()); });</span></span>
-<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">          19 :   timer-&gt;start();</span></span>
-<span id="L81"><span class="lineNum">      81</span>                 :             : </span>
-<span id="L82"><span class="lineNum">      82</span>                 :<span class="tlaGNC">          19 :   refresh(Totp::currentUnixTime());</span></span>
-<span id="L83"><span class="lineNum">      83</span>                 :<span class="tlaGNC">          19 : }</span></span>
-<span id="L84"><span class="lineNum">      84</span>                 :             : </span>
-<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">          24 : void OtpCodeWidget::refresh(quint64 unixTime) {</span></span>
-<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">          24 :   const quint64 counter = Totp::counter(m_settings, unixTime);</span></span>
-<span id="L87"><span class="lineNum">      87</span>   [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 19 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          24 :   if (!m_hasCode || counter != m_counter) {</span></span>
-<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">          24 :     m_counter = counter;</span></span>
-<span id="L89"><span class="lineNum">      89</span>                 :<span class="tlaGNC">          24 :     m_hasCode = true;</span></span>
-<span id="L90"><span class="lineNum">      90</span>                 :<span class="tlaGNC">          24 :     m_code = Totp::generate(m_settings, unixTime);</span></span>
-<span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">          24 :     m_codeLabel-&gt;setText(m_code);</span></span>
-<span id="L92"><span class="lineNum">      92</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 13 times"> + </span>]:<span class="tlaGNC">          24 :     if (m_copyButton != nullptr) {</span></span>
-<span id="L93"><span class="lineNum">      93</span>                 :<span class="tlaGNC">          11 :       m_copyButton-&gt;setTextToCopy(m_code);</span></span>
-<span id="L94"><span class="lineNum">      94</span>                 :             :     }</span>
-<span id="L95"><span class="lineNum">      95</span>                 :             :   }</span>
-<span id="L96"><span class="lineNum">      96</span>                 :             : </span>
-<span id="L97"><span class="lineNum">      97</span>                 :<span class="tlaGNC">          24 :   m_secondsRemaining = Totp::secondsRemaining(m_settings, unixTime);</span></span>
-<span id="L98"><span class="lineNum">      98</span>                 :<span class="tlaGNC">          24 :   m_progress-&gt;setValue(static_cast&lt;int&gt;(m_secondsRemaining));</span></span>
-<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">          24 : }</span></span>
-<span id="L100"><span class="lineNum">     100</span>                 :             : </span>
-<span id="L101"><span class="lineNum">     101</span>                 :<span class="tlaGNC">          10 : auto OtpCodeWidget::code() const -&gt; QString { return m_code; }</span></span>
-<span id="L102"><span class="lineNum">     102</span>                 :             : </span>
-<span id="L103"><span class="lineNum">     103</span>                 :<span class="tlaGNC">           2 : auto OtpCodeWidget::secondsRemaining() const -&gt; uint {</span></span>
-<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">           2 :   return m_secondsRemaining;</span></span>
-<span id="L105"><span class="lineNum">     105</span>                 :             : }</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : #include &lt;QLocale&gt;</span>
+<span id="L18"><span class="lineNum">      18</span>                 :             : #include &lt;QPainter&gt;</span>
+<span id="L19"><span class="lineNum">      19</span>                 :             : #include &lt;QPainterPath&gt;</span>
+<span id="L20"><span class="lineNum">      20</span>                 :             : #include &lt;QProgressBar&gt;</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : #include &lt;QStyle&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 :             : #include &lt;QTimer&gt;</span>
+<span id="L23"><span class="lineNum">      23</span>                 :             : #include &lt;QtMath&gt;</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             : #include &lt;algorithm&gt;</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             : #include &lt;utility&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : </span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : namespace {</span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : </span>
+<span id="L29"><span class="lineNum">      29</span>                 :             : /// Refresh cadence: the countdown is shown in whole seconds.</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : constexpr int kRefreshIntervalMs = 1000;</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             : /// Matches the action-button visual height used elsewhere in the field rows.</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : constexpr int kCountdownHeight = 18;</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             : /// Length of the bar: more than a pixel a second for the usual 30-second step.</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             : constexpr int kBarLength = 40;</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : /// Thickness of the bar; its ends are half circles.</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             : constexpr int kBarThickness = 8;</span>
+<span id="L37"><span class="lineNum">      37</span>                 :             : /// The least the bar shows while seconds remain, so it is never empty then.</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : constexpr int kMinimumFill = 3;</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : /// Space between the bar and the number.</span>
+<span id="L40"><span class="lineNum">      40</span>                 :             : constexpr int kNumberGap = 4;</span>
+<span id="L41"><span class="lineNum">      41</span>                 :             : /// Space after the number: the frame of the row leaves 2 pixels at that end,</span>
+<span id="L42"><span class="lineNum">      42</span>                 :             : /// fine for a button and too tight for a digit.</span>
+<span id="L43"><span class="lineNum">      43</span>                 :             : constexpr int kEndGap = 3;</span>
+<span id="L44"><span class="lineNum">      44</span>                 :             : /// Opacity of the window text colour in the part of the bar that is used up.</span>
+<span id="L45"><span class="lineNum">      45</span>                 :             : constexpr float kTrackAlpha = 0.2F;</span>
+<span id="L46"><span class="lineNum">      46</span>                 :             : </span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : /**</span>
+<span id="L48"><span class="lineNum">      48</span>                 :             :  * @brief How far two colours are apart in any one of red, green and blue:</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             :  *        what makes a filled area stand out, by hue as well as brightness.</span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :  * @param first One colour.</span>
+<span id="L51"><span class="lineNum">      51</span>                 :             :  * @param second The other colour.</span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :  * @return The largest difference of a channel, 0..255.</span>
+<span id="L53"><span class="lineNum">      53</span>                 :             :  */</span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">          42 : auto colourGap(const QColor &amp;first, const QColor &amp;second) -&gt; int {</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">          42 :   return std::max({qAbs(first.red() - second.red()),</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">          42 :                    qAbs(first.green() - second.green()),</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">          42 :                    qAbs(first.blue() - second.blue())});</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :             : }</span>
+<span id="L59"><span class="lineNum">      59</span>                 :             : </span>
+<span id="L60"><span class="lineNum">      60</span>                 :             : /**</span>
+<span id="L61"><span class="lineNum">      61</span>                 :             :  * @brief The colour the bar is filled with: Accent, or Highlight where that</span>
+<span id="L62"><span class="lineNum">      62</span>                 :             :  *        stands out more from the window.</span>
+<span id="L63"><span class="lineNum">      63</span>                 :             :  *</span>
+<span id="L64"><span class="lineNum">      64</span>                 :             :  * Accent is what the styles of Windows 11, macOS and KDE fill a progress bar</span>
+<span id="L65"><span class="lineNum">      65</span>                 :             :  * with. A palette that was built by hand, as for a custom dark theme, has</span>
+<span id="L66"><span class="lineNum">      66</span>                 :             :  * Qt's default there, a shade of Base that hardly shows on the window:</span>
+<span id="L67"><span class="lineNum">      67</span>                 :             :  * then Highlight is the colour to use.</span>
+<span id="L68"><span class="lineNum">      68</span>                 :             :  * @param palette The palette of the countdown.</span>
+<span id="L69"><span class="lineNum">      69</span>                 :             :  * @param group The colour group to read.</span>
+<span id="L70"><span class="lineNum">      70</span>                 :             :  * @return The fill colour.</span>
+<span id="L71"><span class="lineNum">      71</span>                 :             :  */</span>
+<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">          21 : auto fillColour(const QPalette &amp;palette, QPalette::ColorGroup group) -&gt; QColor {</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :<span class="tlaGNC">          21 :   const QColor window = palette.color(group, QPalette::Window);</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :<span class="tlaGNC">          21 :   const QColor accent = palette.color(group, QPalette::Accent);</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 :<span class="tlaGNC">          21 :   const QColor highlight = palette.color(group, QPalette::Highlight);</span></span>
+<span id="L76"><span class="lineNum">      76</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          21 :   return colourGap(accent, window) &gt;= colourGap(highlight, window) ? accent</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">          21 :                                                                    : highlight;</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :             : }</span>
+<span id="L79"><span class="lineNum">      79</span>                 :             : </span>
+<span id="L80"><span class="lineNum">      80</span>                 :             : /**</span>
+<span id="L81"><span class="lineNum">      81</span>                 :             :  * @brief Countdown of an OTP code: a bar that gets shorter, with the seconds</span>
+<span id="L82"><span class="lineNum">      82</span>                 :             :  *        left beside it.</span>
+<span id="L83"><span class="lineNum">      83</span>                 :             :  *</span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :  * It is a QProgressBar for the range, the value, the text and the</span>
+<span id="L85"><span class="lineNum">      85</span>                 :             :  * accessibility interface, but it paints itself. Every style lays a progress</span>
+<span id="L86"><span class="lineNum">      86</span>                 :             :  * bar out in its own way, and at this size that gave a number without a bar</span>
+<span id="L87"><span class="lineNum">      87</span>                 :             :  * (Windows 11 with Qt 6.8), a bar without a number (macOS) and a stub of a</span>
+<span id="L88"><span class="lineNum">      88</span>                 :             :  * bar (Breeze). Painted here it is the same everywhere, and the number is</span>
+<span id="L89"><span class="lineNum">      89</span>                 :             :  * on the window background, so it reads whatever the accent colour is.</span>
+<span id="L90"><span class="lineNum">      90</span>                 :             :  *</span>
+<span id="L91"><span class="lineNum">      91</span>                 :             :  * The colours come from the palette when it paints, so a change between a</span>
+<span id="L92"><span class="lineNum">      92</span>                 :             :  * light and a dark theme shows on the next repaint. There is no Q_OBJECT</span>
+<span id="L93"><span class="lineNum">      93</span>                 :             :  * macro on purpose: the class adds no signal, slot or property, and so it</span>
+<span id="L94"><span class="lineNum">      94</span>                 :             :  * stays a QProgressBar by name for findChild(), style sheets and tests.</span>
+<span id="L95"><span class="lineNum">      95</span>                 :             :  * Text visibility, alignment and orientation of the base class have no</span>
+<span id="L96"><span class="lineNum">      96</span>                 :             :  * effect.</span>
+<span id="L97"><span class="lineNum">      97</span>                 :             :  */</span>
+<span id="L98"><span class="lineNum">      98</span>                 :             : class CountdownBar : public QProgressBar {</span>
+<span id="L99"><span class="lineNum">      99</span>                 :             : public:</span>
+<span id="L100"><span class="lineNum">     100</span>                 :             :   /**</span>
+<span id="L101"><span class="lineNum">     101</span>                 :             :    * @brief Create a countdown that keeps the size it asks for.</span>
+<span id="L102"><span class="lineNum">     102</span>                 :             :    * @param parent Parent widget.</span>
+<span id="L103"><span class="lineNum">     103</span>                 :             :    */</span>
+<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">          31 :   explicit CountdownBar(QWidget *parent) : QProgressBar(parent) {</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :             :     // As high as the row, like the code label beside it, so the two centre</span>
+<span id="L106"><span class="lineNum">     106</span>                 :             :     // their text in the same height.</span>
+<span id="L107"><span class="lineNum">     107</span>                 :<span class="tlaGNC">          31 :     setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Minimum);</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :             :     // The layout places the widget, not what the style says a progress bar</span>
+<span id="L109"><span class="lineNum">     109</span>                 :             :     // covers: QMacStyle takes 1 pixel off the top and 3 off the bottom.</span>
+<span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">          31 :     setAttribute(Qt::WA_LayoutUsesWidgetRect);</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">          31 :   }</span></span>
+<span id="L112"><span class="lineNum">     112</span>                 :             : </span>
+<span id="L113"><span class="lineNum">     113</span>                 :             :   /**</span>
+<span id="L114"><span class="lineNum">     114</span>                 :             :    * @brief The bar, the gap, room for the longest number of the range and</span>
+<span id="L115"><span class="lineNum">     115</span>                 :             :    *        the gap after it.</span>
+<span id="L116"><span class="lineNum">     116</span>                 :             :    * @return The size in logical pixels; never lower than the font.</span>
+<span id="L117"><span class="lineNum">     117</span>                 :             :    */</span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">          48 :   [[nodiscard]] auto sizeHint() const -&gt; QSize override {</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">          48 :     ensurePolished();</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :<span class="tlaGNC">          48 :     return {kBarLength + kNumberGap + numberWidth() + kEndGap,</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">          48 :             qMax(kCountdownHeight, fontMetrics().height())};</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :             :   }</span>
+<span id="L123"><span class="lineNum">     123</span>                 :             : </span>
+<span id="L124"><span class="lineNum">     124</span>                 :             :   /**</span>
+<span id="L125"><span class="lineNum">     125</span>                 :             :    * @brief The countdown does not get smaller than its size hint.</span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :    * @return sizeHint().</span>
+<span id="L127"><span class="lineNum">     127</span>                 :             :    */</span>
+<span id="L128"><span class="lineNum">     128</span>                 :<span class="tlaGNC">          13 :   [[nodiscard]] auto minimumSizeHint() const -&gt; QSize override {</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :<span class="tlaGNC">          13 :     return sizeHint();</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :             :   }</span>
+<span id="L131"><span class="lineNum">     131</span>                 :             : </span>
+<span id="L132"><span class="lineNum">     132</span>                 :             : protected:</span>
+<span id="L133"><span class="lineNum">     133</span>                 :             :   /**</span>
+<span id="L134"><span class="lineNum">     134</span>                 :             :    * @brief Paint the bar and the number; the style is not asked.</span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :    * @param event Paint event; not used.</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :    */</span>
+<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">          21 :   void paintEvent(QPaintEvent *event) override {</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :     Q_UNUSED(event)</span>
+<span id="L139"><span class="lineNum">     139</span>                 :             :     // The window that shows the code is seldom the active one, because the</span>
+<span id="L140"><span class="lineNum">     140</span>                 :             :     // code is typed somewhere else. Windows gives an inactive window an</span>
+<span id="L141"><span class="lineNum">     141</span>                 :             :     // accent in the window colour, so the active colours are asked by name.</span>
+<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaGNC">          21 :     const QPalette colours = palette();</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :             :     const QPalette::ColorGroup group =</span>
+<span id="L144"><span class="lineNum">     144</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 20 times"> + </span>]:<span class="tlaGNC">          21 :         isEnabled() ? QPalette::Active : QPalette::Disabled;</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :<span class="tlaGNC">          21 :     const QColor ink = colours.color(group, QPalette::WindowText);</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :<span class="tlaGNC">          21 :     QColor track = ink;</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :<span class="tlaGNC">          21 :     track.setAlphaF(kTrackAlpha);</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :             : </span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :     // Laid out left to right, then mirrored for a right-to-left layout.</span>
+<span id="L150"><span class="lineNum">     150</span>                 :<span class="tlaGNC">          21 :     const QRect bar = QStyle::visualRect(</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :<span class="tlaGNC">          21 :         layoutDirection(), rect(),</span></span>
+<span id="L152"><span class="lineNum">     152</span>         [<span class="tlaGBC" title="Branch 0 was taken 21 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 21 times"> + </span>]:<span class="tlaGNC">          42 :         QRect(0, (height() - kBarThickness) / 2, kBarLength, kBarThickness));</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaGNC">          21 :     const QRect number = QStyle::visualRect(</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :<span class="tlaGNC">          21 :         layoutDirection(), rect(),</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">          21 :         QRect(kBarLength + kNumberGap, 0, numberWidth(), height()));</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :             : </span>
+<span id="L157"><span class="lineNum">     157</span>                 :<span class="tlaGNC">          21 :     const int span = maximum() - minimum();</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :             :     const qreal left =</span>
+<span id="L159"><span class="lineNum">     159</span>                 :             :         span &gt; 0</span>
+<span id="L160"><span class="lineNum">     160</span>   [<span class="tlaGBC" title="Branch 0 was taken 20 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 20 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 20 times"> + </span> :<span class="tlaGNC">          21 :             ? qBound(0.0, static_cast&lt;qreal&gt;(value() - minimum()) / span, 1.0)</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 20 times"> + </span>]
+<span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaGNC">          20 :             : 0.0;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :             : </span>
+<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">          21 :     QPainter painter(this);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :<span class="tlaGNC">          21 :     painter.setRenderHint(QPainter::Antialiasing);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :             :     // Edges on whole device pixels, so they are sharp. The widget itself can</span>
+<span id="L166"><span class="lineNum">     166</span>                 :             :     // start on a fraction of one at 125 % and 150 %, so the rounding is done</span>
+<span id="L167"><span class="lineNum">     167</span>                 :             :     // where it lands on the device, not in widget coordinates.</span>
+<span id="L168"><span class="lineNum">     168</span>                 :<span class="tlaGNC">          21 :     const QTransform toDevice = painter.deviceTransform();</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :<span class="tlaGNC">          21 :     const QTransform fromDevice = toDevice.inverted();</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :<span class="tlaGNC">          63 :     const auto snapped = [&amp;toDevice, &amp;fromDevice](const QPointF &amp;point) {</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">          63 :       const QPointF device = toDevice.map(point);</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :<span class="tlaGNC">          63 :       return fromDevice.map(QPointF(qRound(device.x()), qRound(device.y())));</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :<span class="tlaGNC">          21 :     };</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :             :     const QRectF pillRect(</span>
+<span id="L175"><span class="lineNum">     175</span>                 :<span class="tlaGNC">          21 :         snapped(QPointF(bar.topLeft())),</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">          21 :         snapped(QPointF(bar.x() + bar.width(), bar.y() + bar.height())));</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">          21 :     qreal fillWidth = pillRect.width() * left;</span></span>
+<span id="L178"><span class="lineNum">     178</span>         [<span class="tlaGBC" title="Branch 0 was taken 19 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          21 :     if (left &gt; 0) {</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">          19 :       fillWidth = qMax(fillWidth, static_cast&lt;qreal&gt;(kMinimumFill));</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :             :     }</span>
+<span id="L181"><span class="lineNum">     181</span>                 :             :     // The fill starts where reading starts and shrinks towards that side.</span>
+<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">          21 :     QRectF filled(pillRect);</span></span>
+<span id="L183"><span class="lineNum">     183</span>      [<span class="tlaGBC" title="Branch 0 was taken 21 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 20 times"> + </span>]:<span class="tlaGNC">          21 :     if (layoutDirection() == Qt::RightToLeft) {</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :<span class="tlaGNC">           1 :       filled.setLeft(snapped(QPointF(pillRect.right() - fillWidth, 0)).x());</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :             :     } else {</span>
+<span id="L186"><span class="lineNum">     186</span>                 :<span class="tlaGNC">          20 :       filled.setRight(snapped(QPointF(pillRect.left() + fillWidth, 0)).x());</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :             :     }</span>
+<span id="L188"><span class="lineNum">     188</span>                 :             : </span>
+<span id="L189"><span class="lineNum">     189</span>                 :<span class="tlaGNC">          21 :     QPainterPath pill;</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :<span class="tlaGNC">          21 :     pill.addRoundedRect(pillRect, pillRect.height() / 2.0,</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :             :                         pillRect.height() / 2.0);</span>
+<span id="L192"><span class="lineNum">     192</span>                 :<span class="tlaGNC">          21 :     painter.fillPath(pill, track);</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">          21 :     QPainterPath filledPart;</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">          21 :     filledPart.addRect(filled);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">          21 :     painter.fillPath(pill.intersected(filledPart), fillColour(colours, group));</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :             : </span>
+<span id="L197"><span class="lineNum">     197</span>                 :             :     // Against the right edge in both layout directions, so the last digit</span>
+<span id="L198"><span class="lineNum">     198</span>                 :             :     // does not move when the number gets a digit shorter. Not clipped to</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             :     // its slot: a digit wider than measured runs into the gap, not off.</span>
+<span id="L200"><span class="lineNum">     200</span>                 :<span class="tlaGNC">          21 :     painter.setPen(ink);</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :<span class="tlaGNC">          21 :     painter.drawText(number,</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :             :                      Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter |</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             :                          Qt::TextDontClip,</span>
+<span id="L204"><span class="lineNum">     204</span>                 :<span class="tlaGNC">          21 :                      text());</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :<span class="tlaGNC">          21 :   }</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :             : </span>
+<span id="L207"><span class="lineNum">     207</span>                 :             : private:</span>
+<span id="L208"><span class="lineNum">     208</span>                 :             :   /**</span>
+<span id="L209"><span class="lineNum">     209</span>                 :             :    * @brief Room the number needs at its longest.</span>
+<span id="L210"><span class="lineNum">     210</span>                 :             :    *</span>
+<span id="L211"><span class="lineNum">     211</span>                 :             :    * As many digits as the maximum has, each as wide as the widest digit of</span>
+<span id="L212"><span class="lineNum">     212</span>                 :             :    * the font, so the bar does not move when a digit changes. Measured in</span>
+<span id="L213"><span class="lineNum">     213</span>                 :             :    * fractions and rounded up once: digits are seldom a whole number of</span>
+<span id="L214"><span class="lineNum">     214</span>                 :             :    * pixels wide, and a slot rounded per digit cut off part of the first one.</span>
+<span id="L215"><span class="lineNum">     215</span>                 :             :    * @return The width in logical pixels.</span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :    */</span>
+<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaGNC">          69 :   [[nodiscard]] auto numberWidth() const -&gt; int {</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC">          69 :     const QFontMetricsF metrics(font());</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">          69 :     qreal widest = 0;</span></span>
+<span id="L220"><span class="lineNum">     220</span>         [<span class="tlaGBC" title="Branch 0 was taken 690 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 69 times"> + </span>]:<span class="tlaGNC">         759 :     for (int digit = 0; digit &lt;= 9; ++digit) {</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">         690 :       widest =</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 :<span class="tlaGNC">        2070 :           qMax(widest, metrics.horizontalAdvance(locale().toString(digit)));</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :             :     }</span>
+<span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaGNC">          69 :     return qCeil(widest *</span></span>
+<span id="L225"><span class="lineNum">     225</span>         [<span class="tlaGBC" title="Branch 0 was taken 69 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 69 times"> + </span>]:<span class="tlaGNC">         138 :                  static_cast&lt;qreal&gt;(QString::number(maximum()).size()));</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :<span class="tlaGNC">          69 :   }</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :             : };</span>
+<span id="L228"><span class="lineNum">     228</span>                 :             : </span>
+<span id="L229"><span class="lineNum">     229</span>                 :             : } // namespace</span>
+<span id="L230"><span class="lineNum">     230</span>                 :             : </span>
+<span id="L231"><span class="lineNum">     231</span>                 :<span class="tlaGNC">          31 : OtpCodeWidget::OtpCodeWidget(Totp::Settings settings, bool withCopyButton,</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :<span class="tlaGNC">          31 :                              bool monospace, QWidget *parent)</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaGNC">          31 :     : QWidget(parent), m_settings(std::move(settings)) {</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :             :   // Same borderless look as the action buttons PasswordDisplayPanel builds.</span>
+<span id="L235"><span class="lineNum">     235</span>                 :             :   const QString buttonStyle =</span>
+<span id="L236"><span class="lineNum">     236</span>                 :             :       &quot;QPushButton { border-style: none; background: transparent; padding: 0; &quot;</span>
+<span id="L237"><span class="lineNum">     237</span>                 :<span class="tlaGNC">          31 :       &quot;margin: 0; icon-size: 16px; color: inherit; }&quot;;</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :             : </span>
+<span id="L239"><span class="lineNum">     239</span>                 :<span class="tlaGNC">          31 :   auto *layout = new QHBoxLayout(this);</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaGNC">          31 :   layout-&gt;setContentsMargins(0, 0, 0, 0);</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :<span class="tlaGNC">          31 :   layout-&gt;setSpacing(4);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :             : </span>
+<span id="L243"><span class="lineNum">     243</span>         [<span class="tlaGBC" title="Branch 0 was taken 21 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10 times"> + </span>]:<span class="tlaGNC">          31 :   if (withCopyButton) {</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 :<span class="tlaGNC">          21 :     m_copyButton = new QPushButtonWithClipboard(QString(), this);</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaGNC">          21 :     m_copyButton-&gt;setStyleSheet(buttonStyle);</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaGNC">          21 :     connect(m_copyButton, &amp;QPushButtonWithClipboard::textClicked, this,</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :<span class="tlaGNC">          21 :             &amp;OtpCodeWidget::copyRequested);</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :<span class="tlaGNC">          21 :     layout-&gt;addWidget(m_copyButton);</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :   }</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             : </span>
+<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">          31 :   m_codeLabel = new QLabel(this);</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :<span class="tlaGNC">          62 :   m_codeLabel-&gt;setObjectName(QStringLiteral(&quot;OTP code&quot;));</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :             :   // Not selectable: the label's own Copy and the X11 selection put the code</span>
+<span id="L254"><span class="lineNum">     254</span>                 :             :   // out without the secret hint or the autoclear, and past &quot;never copy&quot;.</span>
+<span id="L255"><span class="lineNum">     255</span>                 :             :   // The copy button copies it the tracked way.</span>
+<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">          31 :   m_codeLabel-&gt;setTextInteractionFlags(Qt::NoTextInteraction);</span></span>
+<span id="L257"><span class="lineNum">     257</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 31 times"> + </span>]:<span class="tlaGNC">          31 :   if (monospace) {</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :<span class="tlaUNC">           0 :     m_codeLabel-&gt;setStyleSheet(&quot;QLabel { font-family: monospace; }&quot;);</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 :             :   }</span>
+<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">          31 :   layout-&gt;addWidget(m_codeLabel);</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :<span class="tlaGNC">          31 :   layout-&gt;addStretch();</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :             : </span>
+<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">          31 :   m_progress = new CountdownBar(this);</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">          62 :   m_progress-&gt;setObjectName(QStringLiteral(&quot;otpCountdown&quot;));</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaGNC">          31 :   m_progress-&gt;setRange(0, static_cast&lt;int&gt;(m_settings.step));</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :             :   // Number-only format: no translatable string, and no unit to mistranslate.</span>
+<span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaGNC">          62 :   m_progress-&gt;setFormat(QStringLiteral(&quot;%v&quot;));</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :             :   // The same words name the bar for a screen reader, which reads the seconds</span>
+<span id="L269"><span class="lineNum">     269</span>                 :             :   // as its value: the icon-only buttons of the row are named the same way.</span>
+<span id="L270"><span class="lineNum">     270</span>                 :             :   const QString purpose = tr(&quot;Seconds until the OTP code changes&quot;);</span>
+<span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">          31 :   m_progress-&gt;setToolTip(purpose);</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">          31 :   m_progress-&gt;setAccessibleName(purpose);</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :<span class="tlaGNC">          31 :   layout-&gt;addWidget(m_progress);</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :             : </span>
+<span id="L275"><span class="lineNum">     275</span>                 :             :   // The timer is a child of this widget: deleting the row stops it, so a</span>
+<span id="L276"><span class="lineNum">     276</span>                 :             :   // queued timeout can never reach a destroyed label.</span>
+<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">          31 :   auto *timer = new QTimer(this);</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :<span class="tlaGNC">          31 :   timer-&gt;setInterval(kRefreshIntervalMs);</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">          31 :   connect(timer, &amp;QTimer::timeout, this,</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">          31 :           [this]() { refresh(Totp::currentUnixTime()); });</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">          31 :   timer-&gt;start();</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :             : </span>
+<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">          31 :   refresh(Totp::currentUnixTime());</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">          31 : }</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :             : </span>
+<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">          38 : void OtpCodeWidget::refresh(quint64 unixTime) {</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">          38 :   const quint64 counter = Totp::counter(m_settings, unixTime);</span></span>
+<span id="L288"><span class="lineNum">     288</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 31 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          38 :   if (!m_hasCode || counter != m_counter) {</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">          38 :     m_counter = counter;</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">          38 :     m_hasCode = true;</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">          38 :     m_code = Totp::generate(m_settings, unixTime);</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">          38 :     m_codeLabel-&gt;setText(m_code);</span></span>
+<span id="L293"><span class="lineNum">     293</span>         [<span class="tlaGBC" title="Branch 0 was taken 23 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 15 times"> + </span>]:<span class="tlaGNC">          38 :     if (m_copyButton != nullptr) {</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">          23 :       m_copyButton-&gt;setTextToCopy(m_code);</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 :             :     }</span>
+<span id="L296"><span class="lineNum">     296</span>                 :             :   }</span>
+<span id="L297"><span class="lineNum">     297</span>                 :             : </span>
+<span id="L298"><span class="lineNum">     298</span>                 :<span class="tlaGNC">          38 :   m_secondsRemaining = Totp::secondsRemaining(m_settings, unixTime);</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaGNC">          38 :   m_progress-&gt;setValue(static_cast&lt;int&gt;(m_secondsRemaining));</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">          38 : }</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :             : </span>
+<span id="L302"><span class="lineNum">     302</span>                 :<span class="tlaGNC">          10 : auto OtpCodeWidget::code() const -&gt; QString { return m_code; }</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :             : </span>
+<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">           3 : auto OtpCodeWidget::secondsRemaining() const -&gt; uint {</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaGNC">           3 :   return m_secondsRemaining;</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :             : }</span>
         </pre>
               </td>
             </tr>
