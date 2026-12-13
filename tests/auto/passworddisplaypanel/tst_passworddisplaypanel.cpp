@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QtTest>
 
+#include <QAccessible>
 #include <QApplication>
 #include <QClipboard>
 #include <QContextMenuEvent>
@@ -15,10 +16,13 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QSignalSpy>
+#include <QStyle>
+#include <QStyleFactory>
 #include <QTextBrowser>
 #include <QTextDocument>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <memory>
 
 #include "../../../src/appsettings.h"
 #include "../../../src/filecontent.h"
@@ -61,6 +65,15 @@ private Q_SLOTS:
   void otpConfigFromBodyIsAppended();
   void invalidOtpConfigRendersPlaceholder();
   void otpCodeMatchesRfcVectorForPinnedTime();
+  void otpCountdownIsABarThatShrinks();
+  void otpCountdownShowsTheSecondsBesideTheBar();
+  void otpCountdownHasRoomForALongStep();
+  void otpCountdownMirrorsInARightToLeftLayout();
+  void otpCountdownTakesItsColoursFromThePalette();
+  void otpCountdownKeepsItsColourInAnInactiveWindow();
+  void otpCountdownFollowsAPaletteChange();
+  void otpCountdownLooksTheSameInEveryStyle();
+  void otpCountdownIsANamedProgressBarToAssistiveTools();
   void otpCopyButtonEmitsCurrentCode();
   void otpRowHonoursClipboardNever();
   void aShownSecretIsNeverALink();
@@ -618,6 +631,429 @@ void tst_passworddisplaypanel::otpCodeMatchesRfcVectorForPinnedTime() {
   // A different period must produce a different code.
   otp->refresh(1111111109ULL);
   QCOMPARE(otp->code(), QStringLiteral("081804"));
+}
+
+namespace {
+
+/// A colour no platform palette uses, so a match is not a coincidence.
+const QColor kCountdownAccent(1, 254, 3);
+/// A second such colour, for what must replace the first or stay unused.
+const QColor kCountdownOther(254, 1, 253);
+
+/**
+ * @brief The countdown of an OTP widget, with the test accent colour in
+ *        every colour group.
+ * @param otp The widget to look in.
+ * @return The countdown, or nullptr if there is none.
+ */
+auto countdownOf(OtpCodeWidget *otp) -> QProgressBar * {
+  auto *bar = otp->findChild<QProgressBar *>(QStringLiteral("otpCountdown"));
+  if (bar != nullptr) {
+    // The fill rule compares Accent and Highlight against Window, so all
+    // three are set: with a platform's own Highlight and Window the rule
+    // could pick that Highlight instead.
+    QPalette palette = bar->palette();
+    palette.setColor(QPalette::Window, Qt::white);
+    palette.setColor(QPalette::Accent, kCountdownAccent);
+    palette.setColor(QPalette::Highlight, kCountdownAccent);
+    bar->setPalette(palette);
+  }
+  return bar;
+}
+
+/**
+ * @brief Paint the countdown at its preferred size into a transparent image.
+ *        render() works on a hidden widget, and the flags leave the window
+ *        background out.
+ * @param bar The countdown.
+ * @return What it painted.
+ */
+auto renderCountdown(QProgressBar *bar) -> QImage {
+  bar->resize(bar->sizeHint());
+  QImage image(bar->size(), QImage::Format_ARGB32_Premultiplied);
+  image.fill(Qt::transparent);
+  bar->render(&image, QPoint(), QRegion(), QWidget::RenderFlags());
+  return image;
+}
+
+/**
+ * @brief The columns of an image that hold a fully opaque pixel of a colour.
+ * @param image The image to scan.
+ * @param colour The colour to look for.
+ * @return The x positions, in rising order.
+ */
+auto columnsOf(const QImage &image, const QColor &colour) -> QList<int> {
+  QList<int> columns;
+  for (int x = 0; x < image.width(); ++x) {
+    for (int y = 0; y < image.height(); ++y) {
+      const QRgb px = image.pixel(x, y);
+      if (qAlpha(px) == 255 && QColor(px).rgb() == colour.rgb()) {
+        columns.append(x);
+        break;
+      }
+    }
+  }
+  return columns;
+}
+
+/**
+ * @brief The columns that hold text drawn in a colour. Glyphs are smoothed,
+ *        so few of their pixels are fully opaque; the colour of a partly
+ *        covered one is still the pen's.
+ * @param image The image to scan.
+ * @param colour The pen colour to look for.
+ * @return The x positions, in rising order.
+ */
+auto textColumnsOf(const QImage &image, const QColor &colour) -> QList<int> {
+  QList<int> columns;
+  for (int x = 0; x < image.width(); ++x) {
+    for (int y = 0; y < image.height(); ++y) {
+      // The image is premultiplied, and so is what pixel() returns.
+      const QColor px = QColor::fromRgba(qUnpremultiply(image.pixel(x, y)));
+      if (px.alpha() >= 96 && qAbs(px.red() - colour.red()) <= 6 &&
+          qAbs(px.green() - colour.green()) <= 6 &&
+          qAbs(px.blue() - colour.blue()) <= 6) {
+        columns.append(x);
+        break;
+      }
+    }
+  }
+  return columns;
+}
+
+/**
+ * @brief Whether anything at all was painted in a range of columns.
+ * @param image The image to scan.
+ * @param from First column.
+ * @param to One past the last column.
+ * @return true if a pixel there is not transparent.
+ */
+auto paintedBetween(const QImage &image, int from, int to) -> bool {
+  for (int x = qMax(0, from); x < qMin(to, image.width()); ++x) {
+    for (int y = 0; y < image.height(); ++y) {
+      if (qAlpha(image.pixel(x, y)) > 0) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * @brief An OTP widget for a period, without a panel around it.
+ * @param period The time step in seconds.
+ * @return The widget; the caller owns it.
+ */
+auto otpWidgetForPeriod(int period) -> std::unique_ptr<OtpCodeWidget> {
+  const auto settings = Totp::parse(
+      QStringLiteral("otpauth://totp/Example:alice?secret=%1&period=%2")
+          .arg(kOtpSecret)
+          .arg(period));
+  if (!settings) {
+    return nullptr;
+  }
+  return std::make_unique<OtpCodeWidget>(*settings, true, false);
+}
+
+} // namespace
+
+/**
+ * @brief The countdown is a bar in the accent colour that gets shorter and
+ *        is never empty while a second remains. Qt's styles laid a
+ *        QProgressBar of this size out so differently that Windows 11
+ *        showed a number and no bar.
+ */
+void tst_passworddisplaypanel::otpCountdownIsABarThatShrinks() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+
+  bar->setValue(30);
+  const int full = columnsOf(renderCountdown(bar), kCountdownAccent).size();
+  bar->setValue(15);
+  const int half = columnsOf(renderCountdown(bar), kCountdownAccent).size();
+  bar->setValue(1);
+  const int last = columnsOf(renderCountdown(bar), kCountdownAccent).size();
+  bar->setValue(0);
+  const QImage empty = renderCountdown(bar);
+
+  QVERIFY2(
+      full > half && half > last && last > 0,
+      qPrintable(
+          QStringLiteral("%1, %2, %3 columns").arg(full).arg(half).arg(last)));
+  QVERIFY(full >= 24);
+  QVERIFY(qAbs(2 * half - full) <= 4);
+  // Used up, the bar is still there: a track without the accent.
+  QVERIFY(columnsOf(empty, kCountdownAccent).isEmpty());
+  QVERIFY(paintedBetween(empty, 0, full));
+
+  // One second of a day is far less than a pixel, and still shows.
+  const auto day = otpWidgetForPeriod(86400);
+  QVERIFY(day != nullptr);
+  QProgressBar *dayBar = countdownOf(day.get());
+  QVERIFY(dayBar != nullptr);
+  dayBar->setValue(1);
+  QVERIFY(!columnsOf(renderCountdown(dayBar), kCountdownAccent).isEmpty());
+
+  // A range without steps is a track and no fill, not a division by zero.
+  dayBar->setRange(0, 0);
+  QVERIFY(columnsOf(renderCountdown(dayBar), kCountdownAccent).isEmpty());
+}
+
+/**
+ * @brief The seconds are painted next to the bar, not on it, change with
+ *        the value and keep clear of the end of the row.
+ */
+void tst_passworddisplaypanel::otpCountdownShowsTheSecondsBesideTheBar() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+
+  bar->setValue(30);
+  const QImage full = renderCountdown(bar);
+  const QList<int> barColumns = columnsOf(full, kCountdownAccent);
+  QVERIFY(!barColumns.isEmpty());
+  const int barEnd = barColumns.last() + 1;
+  QVERIFY2(barEnd < full.width(), "the number needs room beside the bar");
+  QVERIFY2(paintedBetween(full, barEnd + 1, full.width()),
+           "the seconds must be painted beside the bar");
+  QVERIFY2(!paintedBetween(full, full.width() - 2, full.width()),
+           "the number must not touch the frame of the row");
+  QCOMPARE(bar->text(), bar->locale().toString(30));
+
+  // Right of the pill only, and a value with fewer digits: the end cap of
+  // the pill differs between two values whatever the number does, and two
+  // digits can be drawn alike where a font has no glyphs.
+  bar->setValue(7);
+  const QImage later = renderCountdown(bar);
+  QCOMPARE(bar->text(), bar->locale().toString(7));
+  const int from = barEnd + 1;
+  QVERIFY(full.copy(from, 0, full.width() - from, full.height()) !=
+          later.copy(from, 0, later.width() - from, later.height()));
+}
+
+/**
+ * @brief A step can be a day (86400 seconds): the countdown gets wider for
+ *        the number and the bar keeps its length.
+ */
+void tst_passworddisplaypanel::otpCountdownHasRoomForALongStep() {
+  const auto usual = otpWidgetForPeriod(30);
+  const auto day = otpWidgetForPeriod(86400);
+  QVERIFY(usual != nullptr && day != nullptr);
+  QProgressBar *usualBar = countdownOf(usual.get());
+  QProgressBar *dayBar = countdownOf(day.get());
+  QVERIFY(usualBar != nullptr && dayBar != nullptr);
+
+  const QFontMetrics metrics(dayBar->font());
+  QVERIFY(dayBar->sizeHint().width() > usualBar->sizeHint().width());
+  QCOMPARE(dayBar->minimumSizeHint(), dayBar->sizeHint());
+
+  usualBar->setValue(30);
+  dayBar->setValue(86400);
+  const QImage dayImage = renderCountdown(dayBar);
+  const QList<int> dayColumns = columnsOf(dayImage, kCountdownAccent);
+  QCOMPARE(dayColumns.size(),
+           columnsOf(renderCountdown(usualBar), kCountdownAccent).size());
+  QVERIFY(!dayColumns.isEmpty());
+  // What the bar paints: text() leaves out the group separator.
+  QVERIFY(dayImage.width() - dayColumns.last() - 1 >=
+          metrics.horizontalAdvance(dayBar->text()));
+}
+
+/**
+ * @brief In a right-to-left layout the bar is on the other side and empties
+ *        towards the other side.
+ */
+void tst_passworddisplaypanel::otpCountdownMirrorsInARightToLeftLayout() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+  bar->setValue(10);
+
+  const QImage leftToRight = renderCountdown(bar);
+  const QList<int> ltrColumns = columnsOf(leftToRight, kCountdownAccent);
+  QVERIFY(!ltrColumns.isEmpty());
+  QVERIFY(ltrColumns.last() < leftToRight.width() / 2);
+
+  otp->setLayoutDirection(Qt::RightToLeft);
+  const QImage rightToLeft = renderCountdown(bar);
+  const QList<int> rtlColumns = columnsOf(rightToLeft, kCountdownAccent);
+  QCOMPARE(rtlColumns.size(), ltrColumns.size());
+  QVERIFY(rtlColumns.first() > rightToLeft.width() / 2);
+  QCOMPARE(rtlColumns.last(), rightToLeft.width() - 1 - ltrColumns.first());
+}
+
+/**
+ * @brief The fill is the Accent of the palette. A palette that was built by
+ *        hand has Qt's default there, a shade of Base that does not show on
+ *        the window: then the fill is the Highlight. A disabled countdown
+ *        takes the disabled colours.
+ */
+void tst_passworddisplaypanel::otpCountdownTakesItsColoursFromThePalette() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+  bar->setValue(30);
+
+  // Both far from the window: the accent wins. The seconds are in the
+  // window text colour, right of the fill.
+  const QColor ink(2, 3, 120);
+  QPalette palette = bar->palette();
+  palette.setColor(QPalette::Window, Qt::white);
+  palette.setColor(QPalette::Highlight, kCountdownOther);
+  palette.setColor(QPalette::WindowText, ink);
+  bar->setPalette(palette);
+  QImage image = renderCountdown(bar);
+  const QList<int> fill = columnsOf(image, kCountdownAccent);
+  QVERIFY(!fill.isEmpty());
+  QVERIFY(columnsOf(image, kCountdownOther).isEmpty());
+  const QList<int> digits = textColumnsOf(image, ink);
+  QVERIFY(!digits.isEmpty());
+  QVERIFY(digits.first() > fill.last());
+
+  // An accent that is almost the window colour: the highlight shows.
+  palette.setColor(QPalette::Accent, QColor(250, 250, 250));
+  bar->setPalette(palette);
+  image = renderCountdown(bar);
+  QVERIFY(!columnsOf(image, kCountdownOther).isEmpty());
+
+  // Disabled, the disabled colours and no others.
+  const QColor disabledFill(3, 2, 250);
+  const QColor disabledInk(120, 3, 2);
+  palette.setColor(QPalette::Accent, kCountdownAccent);
+  palette.setColor(QPalette::Disabled, QPalette::Accent, disabledFill);
+  palette.setColor(QPalette::Disabled, QPalette::Highlight, disabledFill);
+  palette.setColor(QPalette::Disabled, QPalette::WindowText, disabledInk);
+  bar->setPalette(palette);
+  bar->setEnabled(false);
+  image = renderCountdown(bar);
+  QVERIFY(!columnsOf(image, disabledFill).isEmpty());
+  QVERIFY(columnsOf(image, kCountdownAccent).isEmpty());
+  QVERIFY(!textColumnsOf(image, disabledInk).isEmpty());
+  QVERIFY(textColumnsOf(image, ink).isEmpty());
+}
+
+/**
+ * @brief The code is typed in another window, so the countdown is read
+ *        while its own window is not the active one. Windows gives an
+ *        inactive window an accent in the window colour; the bar must not
+ *        go with it.
+ */
+void tst_passworddisplaypanel::otpCountdownKeepsItsColourInAnInactiveWindow() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+  QPalette palette = bar->palette();
+  palette.setColor(QPalette::Inactive, QPalette::Accent,
+                   palette.color(QPalette::Inactive, QPalette::Window));
+  palette.setColor(QPalette::Inactive, QPalette::Highlight,
+                   palette.color(QPalette::Inactive, QPalette::Window));
+  bar->setPalette(palette);
+  bar->setValue(30);
+
+  // A hidden widget reports the active colours; only a shown one in a
+  // window that is not the active one reports the inactive ones.
+  otp->show();
+  QVERIFY(QTest::qWaitForWindowExposed(otp.get()));
+  QWidget other;
+  other.show();
+  other.activateWindow();
+  if (!QTest::qWaitForWindowActive(&other) ||
+      bar->palette().currentColorGroup() != QPalette::Inactive) {
+    QSKIP("this platform does not hand the activation to another window");
+  }
+  QVERIFY(!columnsOf(renderCountdown(bar), kCountdownAccent).isEmpty());
+}
+
+/**
+ * @brief A change between a light and a dark theme reaches the countdown in
+ *        the panel: nothing is cached, and refreshPalette() hands the new
+ *        palette down, as MainWindow does on QEvent::PaletteChange.
+ */
+void tst_passworddisplaypanel::otpCountdownFollowsAPaletteChange() {
+  const QPalette paletteBefore = QApplication::palette();
+  const auto restore = qScopeGuard(
+      [&paletteBefore]() { QApplication::setPalette(paletteBefore); });
+  QPalette palette = paletteBefore;
+  palette.setColor(QPalette::Window, Qt::white);
+  palette.setColor(QPalette::Accent, kCountdownAccent);
+  palette.setColor(QPalette::Highlight, kCountdownAccent);
+  QApplication::setPalette(palette);
+
+  AppSettings s;
+  m_panel->displayFields(QStringLiteral("secret"),
+                         NamedValues{{"OTP", kOtpUri}}, s, kOtpUri);
+  OtpCodeWidget *otp = otpWidgetAt(1);
+  QVERIFY(otp != nullptr);
+  auto *bar = otp->findChild<QProgressBar *>(QStringLiteral("otpCountdown"));
+  QVERIFY(bar != nullptr);
+  otp->refresh(1234567890ULL);
+  QVERIFY(!columnsOf(renderCountdown(bar), kCountdownAccent).isEmpty());
+
+  palette.setColor(QPalette::Accent, kCountdownOther);
+  palette.setColor(QPalette::Highlight, kCountdownOther);
+  QApplication::setPalette(palette);
+  m_panel->refreshPalette();
+  const QImage after = renderCountdown(bar);
+  QVERIFY(!columnsOf(after, kCountdownOther).isEmpty());
+  QVERIFY(columnsOf(after, kCountdownAccent).isEmpty());
+}
+
+/**
+ * @brief The countdown asks no style to paint, so two styles give the same
+ *        picture to the pixel. Fusion and Windows are the two styles that
+ *        are part of Qt Widgets on every platform.
+ */
+void tst_passworddisplaypanel::otpCountdownLooksTheSameInEveryStyle() {
+  QImage reference;
+  const QStringList keys{QStringLiteral("Fusion"), QStringLiteral("Windows")};
+  for (const QString &key : keys) {
+    // Declared before the widget: the style must outlive it.
+    const std::unique_ptr<QStyle> style(QStyleFactory::create(key));
+    QVERIFY2(style != nullptr, qPrintable(key));
+    const auto otp = otpWidgetForPeriod(30);
+    QVERIFY(otp != nullptr);
+    QProgressBar *bar = countdownOf(otp.get());
+    QVERIFY(bar != nullptr);
+    bar->setStyle(style.get());
+    bar->setValue(19);
+    const QImage image = renderCountdown(bar);
+    QVERIFY2(!columnsOf(image, kCountdownAccent).isEmpty(), qPrintable(key));
+    if (reference.isNull()) {
+      reference = image;
+    }
+    QVERIFY2(image == reference, qPrintable(key));
+  }
+}
+
+/**
+ * @brief The countdown paints itself but stays a progress bar with a range
+ *        and a value for assistive tools. Like the icon-only buttons of the
+ *        row it has a name, the words of its tooltip.
+ */
+void tst_passworddisplaypanel::
+    otpCountdownIsANamedProgressBarToAssistiveTools() {
+  const auto otp = otpWidgetForPeriod(30);
+  QVERIFY(otp != nullptr);
+  QProgressBar *bar = countdownOf(otp.get());
+  QVERIFY(bar != nullptr);
+  otp->refresh(1234567890ULL);
+  QVERIFY(!bar->toolTip().isEmpty());
+  QCOMPARE(bar->accessibleName(), bar->toolTip());
+
+  QAccessibleInterface *iface = QAccessible::queryAccessibleInterface(bar);
+  QVERIFY(iface != nullptr);
+  QCOMPARE(iface->role(), QAccessible::ProgressBar);
+  QCOMPARE(iface->text(QAccessible::Name), bar->toolTip());
+  QCOMPARE(iface->text(QAccessible::Value),
+           QString::number(otp->secondsRemaining()));
+  QVERIFY(iface->valueInterface() != nullptr);
+  QCOMPARE(iface->valueInterface()->maximumValue().toInt(), 30);
 }
 
 void tst_passworddisplaypanel::otpCopyButtonEmitsCurrentCode() {

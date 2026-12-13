@@ -82,7 +82,9 @@ private:
   QPushButtonWithClipboard *m_copyButton{nullptr};
   /** @brief Shows the current code; child widget. */
   QLabel *m_codeLabel{nullptr};
-  /** @brief Countdown bar from `step` down to 1 second; child widget. */
+  /** @brief Countdown from `step` down to 1 second: a bar that gets shorter
+   * and the seconds beside it, painted the same in every style; child
+   * widget. */
   QProgressBar *m_progress{nullptr};
   /** @brief The code last rendered, ungrouped. */
   QString m_code;

@@ -1105,6 +1105,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Bugfixes
 
+- The OTP countdown looks the same on every platform: a bar that gets
+  shorter, with the seconds beside it. On Windows 11 it showed the number
+  and no bar, on macOS a bar without the number, and with the Breeze style
+  a bar too short to read. QtPass now paints it from the palette, so it follows
+  the accent colour and a light or dark theme, and it keeps its colour
+  while another window has the focus
 - On Windows and macOS every toolbar and entry button shows its bundled
   icon. Qt answered most icon names there from the platform's symbol font
   (a wrench for Edit, a laptop or a gear for Settings, a delete that was
