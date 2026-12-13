@@ -12,9 +12,9 @@
 <area shape="poly" id="edge252_Node000001_Node000025" title=" " alt="" coords="5845,20,5740,24,5618,33,5559,41,5508,51,5466,65,5437,83,5402,123,5391,144,5385,165,5384,186,5386,209,5405,259,5420,276,5436,284,5456,291,5476,306,5500,337,5517,371,5513,368,5495,340,5472,310,5453,296,5434,289,5416,280,5401,261,5381,210,5378,186,5380,164,5386,142,5397,120,5433,79,5464,61,5506,46,5559,35,5617,27,5739,19,5850,19"/>
 <area shape="rect" id="Node000027" title=" " alt="" coords="5850,308,5924,336"/>
 <area shape="poly" id="edge230_Node000001_Node000027" title=" " alt="" coords="5850,31,5806,52,5787,66,5772,83,5757,109,5751,133,5755,157,5770,183,5795,203,5821,211,5849,211,5878,206,5908,201,5937,200,5965,209,5991,231,5997,242,5997,253,5986,272,5965,290,5938,304,5936,299,5962,285,5982,269,5992,252,5991,243,5986,234,5962,213,5936,206,5908,206,5879,211,5849,216,5820,216,5792,208,5766,186,5750,159,5746,133,5752,107,5768,79,5784,62,5803,48,5845,33"/>
-<area shape="rect" id="Node000031" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete icon." alt="" coords="5962,81,6065,109"/>
+<area shape="rect" id="Node000031" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete and warning icons." alt="" coords="5962,81,6065,109"/>
 <area shape="poly" id="edge36_Node000001_Node000031" title=" " alt="" coords="5941,31,5989,72,5984,70,5940,36"/>
-<area shape="rect" id="Node000033" href="$themedicon_8h.html" title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette." alt="" coords="5465,81,5576,109"/>
+<area shape="rect" id="Node000033" href="$themedicon_8h.html" title="ThemedIcon: the bundled icons, drawn in the colours of the current palette." alt="" coords="5465,81,5576,109"/>
 <area shape="poly" id="edge38_Node000001_Node000033" title=" " alt="" coords="5854,33,5591,83,5590,78,5849,34"/>
 <area shape="rect" id="Node000035" href="$qtpasslogging_8h.html" title="The &quot;qtpass&quot; logging category." alt="" coords="6089,81,6213,109"/>
 <area shape="poly" id="edge41_Node000001_Node000035" title=" " alt="" coords="5965,31,6099,76,6094,76,5965,36"/>

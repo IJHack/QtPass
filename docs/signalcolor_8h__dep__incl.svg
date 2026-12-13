@@ -53,7 +53,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The one red QtPass signals with: error text, warnings and the delete icon.">
+<g id="a_Node000001"><a xlink:title="The one red QtPass signals with: error text, warnings and the delete and warning icons.">
 <polygon fill="#999999" stroke="#666666" points="390.88,-77.5 296.12,-77.5 296.12,-56.75 390.88,-56.75 390.88,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="343.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/signalcolor.h</text>
 </a>

@@ -22,7 +22,7 @@
 <area shape="poly" id="edge131_Node000001_Node000036" title=" " alt="" coords="4072,21,3943,27,3786,36,3638,54,3579,67,3536,83,3517,96,3501,111,3475,146,3472,141,3497,108,3514,92,3533,79,3578,62,3637,49,3786,31,3943,22,4077,21"/>
 <area shape="rect" id="Node000038" href="$qtpasssettings_8h.html" title="QtPassSettings, the QSettings singleton behind every saved setting, the profiles and the Pass backend..." alt="" coords="1428,81,1556,109"/>
 <area shape="poly" id="edge58_Node000001_Node000038" title=" " alt="" coords="4072,22,3164,45,1797,84,1572,93,1571,87,1797,78,3164,40,4077,22"/>
-<area shape="rect" id="Node000053" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete icon." alt="" coords="3743,81,3846,109"/>
+<area shape="rect" id="Node000053" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete and warning icons." alt="" coords="3743,81,3846,109"/>
 <area shape="poly" id="edge107_Node000001_Node000053" title=" " alt="" coords="4087,33,3862,82,3861,77,4082,34"/>
 <area shape="rect" id="Node000055" title=" " alt="" coords="3871,81,3998,109"/>
 <area shape="poly" id="edge109_Node000001_Node000055" title=" " alt="" coords="4112,33,3988,78,3987,73,4107,34"/>

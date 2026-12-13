@@ -1,5 +1,5 @@
 <map id="src/themedicon.h" name="src/themedicon.h">
-<area shape="rect" id="Node000001" title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette." alt="" coords="12,5,145,33"/>
+<area shape="rect" id="Node000001" title="ThemedIcon: the bundled icons, drawn in the colours of the current palette." alt="" coords="12,5,145,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,64,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,32,52,69,48,66,69,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="88,81,157,109"/>

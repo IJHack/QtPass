@@ -1,8 +1,8 @@
 <map id="src/themedicon.cpp" name="src/themedicon.cpp">
 <area shape="rect" id="Node000001" title="Implements ThemedIcon: an icon engine that recolours a bundled SVG with a palette colour at paint tim..." alt="" coords="492,5,641,33"/>
-<area shape="rect" id="Node000002" href="$themedicon_8h.html" title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette." alt="" coords="47,81,158,109"/>
+<area shape="rect" id="Node000002" href="$themedicon_8h.html" title="ThemedIcon: the bundled icons, drawn in the colours of the current palette." alt="" coords="47,81,158,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,34,173,83,172,78,492,28"/>
-<area shape="rect" id="Node000005" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete icon." alt="" coords="182,81,285,109"/>
+<area shape="rect" id="Node000005" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete and warning icons." alt="" coords="182,81,285,109"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="504,35,300,82,299,76,509,33"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="309,81,435,109"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="534,33,421,78,420,73,529,34"/>

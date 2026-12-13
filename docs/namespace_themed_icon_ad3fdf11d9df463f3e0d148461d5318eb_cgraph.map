@@ -1,5 +1,5 @@
 <map id="ThemedIcon::fromTheme" name="ThemedIcon::fromTheme">
-<area shape="rect" id="Node000001" title="The platform theme&#39;s icon, or the bundled one when the theme has none." alt="" coords="5,5,191,33"/>
+<area shape="rect" id="Node000001" title="The icon theme&#39;s icon, or the bundled one." alt="" coords="5,5,191,33"/>
 <area shape="rect" id="Node000002" href="$namespace_themed_icon.html#a892e8297ff77fc8c25d7049a0bb45f39" title="A bundled icon that follows the palette." alt="" coords="239,5,400,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,17,225,19,220,19,191,22"/>
 </map>

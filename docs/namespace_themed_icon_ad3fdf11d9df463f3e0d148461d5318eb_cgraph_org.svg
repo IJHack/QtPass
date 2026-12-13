@@ -6,23 +6,12 @@
 <!-- Title: ThemedIcon::fromTheme Pages: 1 -->
 <svg width="304pt" height="29pt"
  viewBox="0.00 0.00 304.00 29.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-
-<svg id="main" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
-
-<style type="text/css"><![CDATA[
-.node, .edge {opacity: 0.7;}
-.node.selected, .edge.selected {opacity: 1;}
-.edge:hover path { stroke: red; }
-.edge:hover polygon { stroke: red; fill: red; }
-]]></style>
-<script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 24.75)">
+<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 24.75)">
 <title>ThemedIcon::fromTheme</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The platform theme&#39;s icon, or the bundled one when the theme has none.">
+<g id="a_Node000001"><a xlink:title="The icon theme&#39;s icon, or the bundled one.">
 <polygon fill="#999999" stroke="#666666" points="139,-20.75 0,-20.75 0,0 139,0 139,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="69.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ThemedIcon::fromTheme</text>
 </a>
@@ -47,13 +36,4 @@
 </g>
 </g>
 </g>
-</svg>
-</svg>
-
-<style type='text/css'>
-<![CDATA[
-[data-mouse-over-selected='false'] { opacity: 0.7; }
-[data-mouse-over-selected='true']  { opacity: 1.0; }
-]]>
-</style>
 </svg>

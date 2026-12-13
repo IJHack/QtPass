@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="553,35,308,80,306,75,557,32"/>
 <area shape="rect" id="Node000007" href="$processinfo_8h.html" title="Enums::ProcessInfo, the one table that names each kind of subprocess and says whether its output may ..." alt="" coords="5,81,114,109"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="527,32,348,54,130,83,128,78,347,48,531,29"/>
-<area shape="rect" id="Node000008" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete icon." alt="" coords="322,81,426,109"/>
+<area shape="rect" id="Node000008" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete and warning icons." alt="" coords="322,81,426,109"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="581,35,435,79,433,74,586,33"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="450,81,560,109"/>
 <area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="609,32,541,75,539,70,604,35"/>

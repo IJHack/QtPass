@@ -14,7 +14,7 @@
 <area shape="poly" id="edge79_Node000001_Node000046" title=" " alt="" coords="1839,22,2635,87,2630,88,1839,28"/>
 <area shape="rect" id="Node000050" href="$settingsconstants_8h.html" title="Names of the keys QtPass stores its settings under." alt="" coords="1707,157,1856,184"/>
 <area shape="poly" id="edge104_Node000001_Node000050" title=" " alt="" coords="1783,31,1783,142,1779,139,1780,35"/>
-<area shape="rect" id="Node000053" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete icon." alt="" coords="2800,81,2904,109"/>
+<area shape="rect" id="Node000053" href="$signalcolor_8h.html" title="The one red QtPass signals with: error text, warnings and the delete and warning icons." alt="" coords="2800,81,2904,109"/>
 <area shape="poly" id="edge105_Node000001_Node000053" title=" " alt="" coords="1839,19,1999,23,2231,32,2504,50,2788,81,2782,81,2503,55,2231,38,1999,28,1839,24"/>
 <area shape="rect" id="Node000055" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="1137,232,1191,260"/>
 <area shape="poly" id="edge107_Node000001_Node000055" title=" " alt="" coords="1721,20,1606,24,1462,32,1391,39,1326,50,1274,65,1236,83,1209,112,1189,148,1177,185,1169,219,1166,215,1172,184,1184,146,1204,109,1233,79,1272,60,1325,45,1390,34,1461,26,1606,19,1727,19"/>

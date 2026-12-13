@@ -170,7 +170,7 @@
 <!-- Node31 -->
 <g id="Node000031" class="node">
 <title>Node31</title>
-<g id="a_Node000031"><a xlink:href="signalcolor_8h.html" target="_top" xlink:title="The one red QtPass signals with: error text, warnings and the delete icon.">
+<g id="a_Node000031"><a xlink:href="signalcolor_8h.html" target="_top" xlink:title="The one red QtPass signals with: error text, warnings and the delete and warning icons.">
 <polygon fill="white" stroke="#666666" points="4545.09,-304.5 4467.59,-304.5 4467.59,-283.75 4545.09,-283.75 4545.09,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4506.34" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">signalcolor.h</text>
 </a>
@@ -188,7 +188,7 @@
 <!-- Node33 -->
 <g id="Node000033" class="node">
 <title>Node33</title>
-<g id="a_Node000033"><a xlink:href="themedicon_8h.html" target="_top" xlink:title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette.">
+<g id="a_Node000033"><a xlink:href="themedicon_8h.html" target="_top" xlink:title="ThemedIcon: the bundled icons, drawn in the colours of the current palette.">
 <polygon fill="white" stroke="#666666" points="4177.72,-304.5 4094.97,-304.5 4094.97,-283.75 4177.72,-283.75 4177.72,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="4136.34" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">themedicon.h</text>
 </a>

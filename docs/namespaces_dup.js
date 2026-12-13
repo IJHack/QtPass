@@ -19,7 +19,7 @@ var namespaces_dup =
         [ "Signal", "namespace_themed_icon.html#a5313d3d8d888043919070af5dfcdd841a085fea7abdc5d904fe69a3081efd7398", null ]
       ] ],
       [ "bundled", "namespace_themed_icon.html#a892e8297ff77fc8c25d7049a0bb45f39", null ],
-      [ "fromTheme", "namespace_themed_icon.html#a2ca6dd8ecbd329b8f4df05f3d1388b38", null ]
+      [ "fromTheme", "namespace_themed_icon.html#ad3fdf11d9df463f3e0d148461d5318eb", null ]
     ] ],
     [ "WindowStateStore", "namespace_window_state_store.html", [
       [ "attach", "namespace_window_state_store.html#a616c71d3266f56a544106974e82d2289", null ],

@@ -162,7 +162,7 @@
 <!-- Node40 -->
 <g id="Node000040" class="node">
 <title>Node40</title>
-<g id="a_Node000040"><a xlink:href="namespace_themed_icon.html#a2ca6dd8ecbd329b8f4df05f3d1388b38" target="_top" xlink:title="The platform theme&#39;s icon, or the bundled one when the theme has none.">
+<g id="a_Node000040"><a xlink:href="namespace_themed_icon.html#ad3fdf11d9df463f3e0d148461d5318eb" target="_top" xlink:title="The icon theme&#39;s icon, or the bundled one.">
 <polygon fill="white" stroke="#666666" points="336.5,-314.27 197.5,-314.27 197.5,-293.52 336.5,-293.52 336.5,-314.27"/>
 <text xml:space="preserve" text-anchor="middle" x="267" y="-300.77" font-family="Helvetica,sans-Serif" font-size="10.00">ThemedIcon::fromTheme</text>
 </a>

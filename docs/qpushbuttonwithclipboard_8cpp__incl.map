@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Implements QPushButtonWithClipboard: click re&#45;emit and the 500 ms icon flash." alt="" coords="222,5,463,33"/>
 <area shape="rect" id="Node000002" href="$qpushbuttonwithclipboard_8h.html" title="Copy&#45;to&#45;clipboard icon button that carries the text of the field it sits next to." alt="" coords="5,81,208,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="298,35,164,79,162,74,302,32"/>
-<area shape="rect" id="Node000004" href="$themedicon_8h.html" title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette." alt="" coords="231,81,342,109"/>
+<area shape="rect" id="Node000004" href="$themedicon_8h.html" title="ThemedIcon: the bundled icons, drawn in the colours of the current palette." alt="" coords="231,81,342,109"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="335,32,307,71,304,67,330,35"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="365,81,434,109"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="354,31,383,69,378,68,352,36"/>

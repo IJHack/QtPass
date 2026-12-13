@@ -38,7 +38,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="themedicon_8h.html" target="_top" xlink:title="ThemedIcon: the bundled fallback icons, drawn in the colours of the current palette.">
+<g id="a_Node000004"><a xlink:href="themedicon_8h.html" target="_top" xlink:title="ThemedIcon: the bundled icons, drawn in the colours of the current palette.">
 <polygon fill="white" stroke="#666666" points="230.38,-77.5 147.62,-77.5 147.62,-56.75 230.38,-56.75 230.38,-77.5"/>
 <text xml:space="preserve" text-anchor="middle" x="189" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">themedicon.h</text>
 </a>

@@ -188,7 +188,7 @@
 <!-- Node53 -->
 <g id="Node000053" class="node">
 <title>Node53</title>
-<g id="a_Node000053"><a xlink:href="signalcolor_8h.html" target="_top" xlink:title="The one red QtPass signals with: error text, warnings and the delete icon.">
+<g id="a_Node000053"><a xlink:href="signalcolor_8h.html" target="_top" xlink:title="The one red QtPass signals with: error text, warnings and the delete and warning icons.">
 <polygon fill="white" stroke="#666666" points="2173.75,-304.5 2096.25,-304.5 2096.25,-283.75 2173.75,-283.75 2173.75,-304.5"/>
 <text xml:space="preserve" text-anchor="middle" x="2135" y="-291" font-family="Helvetica,sans-Serif" font-size="10.00">signalcolor.h</text>
 </a>
