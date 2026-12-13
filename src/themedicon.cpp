@@ -126,12 +126,29 @@ private:
 
 } // namespace
 
+// A text-ink icon is marked as a mask: only its shape matters. The one
+// place Qt hands an icon to the platform as a picture is the macOS menu bar
+// (macOS 26 shows icons in menus), and there a mask is tinted by the system
+// like its own symbols: on the highlighted row, when disabled, on a
+// light/dark switch. Unmarked it would keep the colour it was first drawn
+// in. The signal icons are not masks, or they would lose their red there.
 auto ThemedIcon::bundled(const QString &name, Ink ink) -> QIcon {
-  return QIcon(new PaletteIconEngine(
+  QIcon icon(new PaletteIconEngine(
       QStringLiteral(":/icons/") + name + QStringLiteral(".svg"), ink));
+  icon.setIsMask(ink == Ink::Text);
+  return icon;
 }
 
-auto ThemedIcon::fromTheme(const QString &themeName, const QString &bundledName,
+// Without an icon theme name Qt has no icon theme to look in. What still
+// answers QIcon::fromTheme() then is the platform's symbol font (Windows,
+// macOS, Android), and for some of the names only: a toolbar of two kinds of
+// icon. So no name, no lookup, and the whole set is the bundled one. Qt's
+// own styles make the same check before they ask the theme. Asked on every
+// call: a theme set later is used by the icons made after it.
+auto ThemedIcon::fromTheme(const QString &iconName, const QString &bundledName,
                            Ink ink) -> QIcon {
-  return QIcon::fromTheme(themeName, bundled(bundledName, ink));
+  if (QIcon::themeName().isEmpty()) {
+    return bundled(bundledName, ink);
+  }
+  return QIcon::fromTheme(iconName, bundled(bundledName, ink));
 }

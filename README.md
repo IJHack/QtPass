@@ -115,7 +115,7 @@ glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+, Fedora 40+) and `libfuse2`
 
 - QtPass requires Qt 6.8 or later (build with `qmake6`); Qt 5 support ended with QtPass 1.8
 - The Linguist package is required to compile translations
-- For fallback icons, the SVG library is required
+- The Qt SVG library is required for the bundled icons
 
 Runtime dependencies:
 
