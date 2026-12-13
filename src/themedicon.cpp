@@ -147,9 +147,8 @@ auto ThemedIcon::bundled(const QString &name, Ink ink) -> QIcon {
 // call: a theme set later is used by the icons made after it.
 auto ThemedIcon::fromTheme(const QString &iconName, const QString &bundledName,
                            Ink ink) -> QIcon {
-  const QIcon drawing = bundled(bundledName, ink);
   if (QIcon::themeName().isEmpty()) {
-    return drawing;
+    return bundled(bundledName, ink);
   }
-  return QIcon::fromTheme(iconName, drawing);
+  return QIcon::fromTheme(iconName, bundled(bundledName, ink));
 }
