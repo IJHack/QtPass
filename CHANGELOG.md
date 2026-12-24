@@ -4,6 +4,15 @@
 
 ### Security
 
+- The Windows installer ships the newest Qt 6.12 patch release instead of
+  Qt 6.8.3. Open-source Qt 6.8 gets no more patch releases, so Qt fixes no
+  longer reached it. This brings the Qt fixes for CVE-2026-131915
+  (`QXmlStreamReader`) and CVE-2026-95611 (Qt SVG), which the code of QtPass
+  itself does not reach. CVE-2026-124650 (a crash when Qt loads a crafted
+  font from the system) is not fixed yet in any open-source Qt release; the
+  installer gets that fix with the next build after Qt releases it in 6.12
+  ([#2589](https://github.com/IJHack/QtPass/issues/2589)). The macOS dmg
+  stays on Qt 6.11, so it still runs on macOS 13.
 - "Copy Link Location" in the right-click menu of an entry, or of one of its
   fields, copies the link as a secret: marked for clipboard history and
   cleared with the autoclear. Qt's own action put it on the clipboard bare,

@@ -80,8 +80,12 @@ jobs:
       - uses: jurplel/install-qt-action@v4.3.1
         if: steps.need_build.outputs.run_build == 'true'
         with:
-          # The Windows installer ships on Qt 6.8 (LTS).
-          version: "6.8"
+          # The Windows installer ships on the newest Qt 6.12 patch release,
+          # so a Qt security fix reaches it with the next build. Open-source
+          # Qt 6.8 stopped at 6.8.3; its later LTS patches are commercial
+          # only. Qt 6.12 is the last Qt that supports Windows 10. The macOS
+          # dmg stays on Qt 6.11, which still runs on macOS 13.
+          version: "6.12"
           cache: true
 
       - name: Install Inno Setup
