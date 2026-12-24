@@ -134,6 +134,11 @@ jobs:
           # stopped at 6.8.3; its later LTS patches are commercial only.
           # Qt 6.12 is the last Qt that supports Windows 10.
           version: "6.12"
+          # Since Qt 6.11 the Windows repository has one folder per compiler,
+          # which aqtinstall 3.3.0 (the newest release) cannot read; its
+          # master can (miurahr/aqtinstall#1000 and #1048). Pinned to a
+          # commit; go back to a PyPI aqtversion once a release has it.
+          aqtsource: "git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4"
           cache: true
 
       - name: Install Inno Setup
