@@ -325,12 +325,15 @@ jobs:
           TEST_CERTIFICATE: ${{ vars.SIGNPATH_TEST_CERTIFICATE }}
 
       # A broken installer still builds cleanly, so install it and start
-      # QtPass, as the AppImage job does: surviving 30 seconds is the pass
-      # condition, and any earlier exit means Qt, a plugin or a DLL that
-      # windeployqt copied failed to load. It runs after signing, so on a tag
-      # it tests the installer that ships.
+      # QtPass, as the AppImage job does. Surviving 30 seconds is not enough
+      # here: without a DLL or the platform plugin, Windows shows an error
+      # box and the process stays. So it must also have loaded qwindows.dll,
+      # and Qt from the installed folder alone. install-qt-action puts its Qt
+      # in the environment, where QtPass would find what windeployqt missed.
+      # It runs after signing, so on a tag it tests the installer that ships.
       - name: Smoke-test the installer
         if: steps.need_build.outputs.run_build == 'true'
+        timeout-minutes: 10
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
@@ -348,12 +351,27 @@ jobs:
           $exe = Join-Path $dir "qtpass.exe"
           if (-not (Test-Path $exe)) { Get-Content $log; throw "No qtpass.exe in $dir" }
 
+          $env:QT_PLUGIN_PATH = $null
+          $env:QML2_IMPORT_PATH = $null
+          $env:PATH = ($env:PATH -split ";" |
+            Where-Object { $_ -notlike "$env:QT_ROOT_DIR*" }) -join ";"
+
           $app = Start-Process $exe -PassThru
           Start-Sleep -Seconds 30
           if ($app.HasExited) {
             throw "qtpass.exe exited on its own with $($app.ExitCode)"
           }
+          $qt = (Get-Process -Id $app.Id).Modules |
+            Where-Object { $_.ModuleName -like "Qt6*.dll" -or $_.ModuleName -eq "qwindows.dll" }
           Stop-Process -Id $app.Id -Force
+          $qt | ForEach-Object { Write-Output $_.FileName }
+          if ($qt.ModuleName -notcontains "qwindows.dll") {
+            throw "qtpass.exe runs without the Qt platform plugin"
+          }
+          $foreign = $qt | Where-Object { $_.FileName -notlike "$dir\*" }
+          if ($foreign) {
+            throw "Qt loaded from outside the installation: $($foreign.FileName -join ', ')"
+          }
           Write-Output "QtPass installed and stayed running for 30 seconds."
 
       - name: Upload installer artifact
@@ -457,11 +475,12 @@ jobs:
           STEPS_VERSION_OUTPUTS_VERSION: ${{ steps.version.outputs.version }}
 
       # A broken bundle still packages cleanly, so mount the dmg and start
-      # the QtPass inside it, as the AppImage job does: surviving 30 seconds
-      # is the pass condition, and any earlier exit means Qt, a plugin or a
-      # framework that macdeployqt copied failed to load.
+      # the QtPass inside it, as the AppImage job does. It must survive 30
+      # seconds, and load the platform plugin and Qt from the bundle, not
+      # from the Qt that install-qt-action put on the runner.
       - name: Smoke-test the dmg
         if: steps.need_build.outputs.run_build == 'true'
+        timeout-minutes: 10
         shell: bash
         run: |
           set -euo pipefail
@@ -473,7 +492,7 @@ jobs:
           exe="$(find "$mnt/QtPass.app/Contents/MacOS" -type f -perm -u+x | head -1)"
           test -n "$exe" || { echo "No executable in the dmg's QtPass.app" >&2; exit 1; }
 
-          "$exe" > smoke-macos.log 2>&1 &
+          env -u QT_PLUGIN_PATH -u QML2_IMPORT_PATH "$exe" > smoke-macos.log 2>&1 &
           pid=$!
           sleep 30
           if ! kill -0 "$pid" 2>/dev/null; then
@@ -483,8 +502,18 @@ jobs:
             cat smoke-macos.log >&2
             exit 1
           fi
+          lsof -p "$pid" > smoke-macos.files || true
           kill "$pid"
           wait "$pid" 2>/dev/null || true
+          grep -F "$mnt/" smoke-macos.files | grep -F libqcocoa.dylib || {
+            echo "QtPass did not load the platform plugin of the bundle:" >&2
+            cat smoke-macos.files >&2
+            exit 1
+          }
+          if grep -F "$QT_ROOT_DIR/" smoke-macos.files; then
+            echo "QtPass loaded the files above from outside the bundle" >&2
+            exit 1
+          fi
           echo "QtPass from the dmg started and stayed running for 30 seconds."
         env:
           STEPS_VERSION_OUTPUTS_VERSION: ${{ steps.version.outputs.version }}
@@ -602,6 +631,10 @@ jobs:
           test -f "$platforms/libqwayland.so" ||
             test -f "$platforms/libqwayland-generic.so"
           test -d build-appimage/AppDir/usr/plugins/wayland-shell-integration
+
+          # install-qt-action puts its own Qt in these; without them the
+          # AppImage has to run on what it bundles.
+          unset QT_PLUGIN_PATH QML2_IMPORT_PATH LD_LIBRARY_PATH
 
           # No FUSE on the runner, so run the extracted payload.
           export APPIMAGE_EXTRACT_AND_RUN=1
