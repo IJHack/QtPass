@@ -28,7 +28,7 @@ struct NamedValue {
    * a field whose value is empty. Empty when the field has no source line
    * (a template field the file did not fill).
    */
-  QString originalLine;
+  QString originalLine = {};
 };
 
 inline bool operator==(const NamedValue &a, const NamedValue &b) {
