@@ -21,6 +21,7 @@ jobs:
       src: ${{ steps.filter.outputs.src }}
       tests: ${{ steps.filter.outputs.tests }}
       qt: ${{ steps.filter.outputs.qt }}
+      packaging: ${{ steps.filter.outputs.packaging }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -42,6 +43,10 @@ jobs:
             qt:
               - "**.pro"
               - "**.pri"
+            # A change to this workflow, such as the Qt version, changes no
+            # compiled source, so the filters above would miss it.
+            packaging:
+              - ".github/workflows/release-installers.yml"
 
   build-windows:
     needs: changes
@@ -54,6 +59,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
@@ -64,6 +70,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
@@ -80,8 +87,17 @@ jobs:
       - uses: jurplel/install-qt-action@v4.3.1
         if: steps.need_build.outputs.run_build == 'true'
         with:
-          # The Windows installer ships on Qt 6.8 (LTS).
-          version: "6.8"
+          # The Windows installer ships on the newest Qt 6.12 patch release,
+          # so a Qt security fix reaches it with the next build. Open-source
+          # Qt 6.8 stopped at 6.8.3; its later LTS patches are commercial
+          # only. Qt 6.12 is the last Qt that supports Windows 10. The macOS
+          # dmg stays on Qt 6.11, which still runs on macOS 13.
+          version: "6.12"
+          # Since Qt 6.11 the Windows repository has one folder per compiler,
+          # which aqtinstall 3.3.0 (the newest release) cannot read; its
+          # master can (miurahr/aqtinstall#1000 and #1048). Pinned to a
+          # commit; go back to a PyPI aqtversion once a release has it.
+          aqtsource: "git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4"
           cache: true
 
       - name: Install Inno Setup
@@ -153,6 +169,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
@@ -163,6 +180,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
