@@ -351,6 +351,8 @@ jobs:
           $exe = Join-Path $dir "qtpass.exe"
           if (-not (Test-Path $exe)) { Get-Content $log; throw "No qtpass.exe in $dir" }
 
+          # Empty, it would match every folder in PATH below.
+          if (-not $env:QT_ROOT_DIR) { throw "QT_ROOT_DIR is not set" }
           $env:QT_PLUGIN_PATH = $null
           $env:QML2_IMPORT_PATH = $null
           $env:PATH = ($env:PATH -split ";" |
@@ -484,6 +486,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Empty, it would match every file QtPass loads below.
+          : "${QT_ROOT_DIR:?is not set}"
           dmg="QtPass-${STEPS_VERSION_OUTPUTS_VERSION}.dmg"
           mnt="${RUNNER_TEMP}/qtpass-dmg"
           mkdir -p "$mnt"
