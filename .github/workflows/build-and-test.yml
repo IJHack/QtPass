@@ -80,8 +80,8 @@ jobs:
         # Qt 6.8 (LTS) is verified on Linux and Windows. macOS is not tested on
         # 6.8: the macos-latest runner's Xcode 26.x cannot compile Qt 6.8.x
         # (qyieldcpu.h uses the ARM __yield intrinsic, unfixed until 6.11.1).
-        # macOS is covered by the 6.11 entry. The installers ship Qt 6.12;
-        # their jobs build it, and the AppImage job also starts it.
+        # macOS is covered by the 6.11 entry. The installers ship Qt 6.12,
+        # so Linux and Windows run the tests on that too.
         # `name` is what the job is called (and what branch protection
         # requires): the platform, not the runner image.
         include:
@@ -104,9 +104,19 @@ jobs:
               CONFIG+=rnp CONFIG+=sanitizer CONFIG+=sanitize_address
               CONFIG+=sanitize_undefined
             extra_packages: librnp-dev
+          - name: Ubuntu
+            os: ubuntu-latest
+            qt: "6.12"
           - name: Windows
             os: windows-latest
             qt: "6.8"
+          # aqtinstall 3.3.0 cannot install Qt 6.11 or newer on Windows; its
+          # master can. The same pin as in release-installers.yml, to be
+          # replaced by a release in both (#2596).
+          - name: Windows
+            os: windows-latest
+            qt: "6.12"
+            aqtsource: "git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4"
           - name: macOS
             os: macos-latest
             qt: "6.11"
@@ -161,6 +171,8 @@ jobs:
           # served patch meanwhile, as #1918 did (the job name must stay
           # "Qt 6.11" for branch protection).
           version: ${{ matrix.qt }}
+          # Empty, the default, takes the released aqtinstall.
+          aqtsource: ${{ matrix.aqtsource }}
           # Restore the unpacked Qt from the Actions cache instead of pulling
           # ~600 MB from the Qt mirrors on every run. aqtinstall fetches the
           # .sha256 files from download.qt.io only (no mirror carries them, for
