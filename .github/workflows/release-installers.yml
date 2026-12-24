@@ -49,7 +49,7 @@ jobs:
             qt:
               - "**.pro"
               - "**.pri"
-            # The AppImage bundles these but no compiled source changes with
+            # The installers bundle these but no compiled source changes with
             # them, so the src/qt filters above would miss an edit to them.
             packaging:
               - "scripts/build-appimage.sh"
@@ -76,6 +76,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${{ github.event_name }}" == "workflow_dispatch" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
@@ -87,6 +88,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
@@ -336,6 +338,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
@@ -346,6 +349,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
@@ -360,7 +364,7 @@ jobs:
         if: steps.need_build.outputs.run_build == 'true'
         with:
           # The newest Qt 6.12 patch release, as for the Windows installer
-          # and the AppImage. Qt 6.12 needs macOS 14 or newer. Qt older than
+          # and the AppImage. Qt 6.12 needs macOS 14.4 or newer. Qt older than
           # 6.11.1 does not build on the macos-latest runner: its Xcode 26.x
           # clang rejects the ARM __yield intrinsic in Qt 6.8.x's qyieldcpu.h.
           # See the checksum note in build-and-test.yml if a new patch fails.
