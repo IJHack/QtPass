@@ -21,6 +21,7 @@ jobs:
       src: ${{ steps.filter.outputs.src }}
       tests: ${{ steps.filter.outputs.tests }}
       qt: ${{ steps.filter.outputs.qt }}
+      packaging: ${{ steps.filter.outputs.packaging }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -42,6 +43,10 @@ jobs:
             qt:
               - "**.pro"
               - "**.pri"
+            # A change to this workflow, such as the Qt version, changes no
+            # compiled source, so the filters above would miss it.
+            packaging:
+              - ".github/workflows/release-installers.yml"
 
   build-windows:
     needs: changes
@@ -54,6 +59,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
@@ -64,6 +70,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
@@ -157,6 +164,7 @@ jobs:
           if [[ "${NEEDS_CHANGES_OUTPUTS_SRC}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_TESTS}" == "true" ]] || \
              [[ "${NEEDS_CHANGES_OUTPUTS_QT}" == "true" ]] || \
+             [[ "${NEEDS_CHANGES_OUTPUTS_PACKAGING}" == "true" ]] || \
              [[ "${{ github.event_name }}" == "merge_group" ]] || \
              [[ "${GITHUB_REF}" =~ ^refs/tags/v ]]; then
             echo "run_build=true" >> "$GITHUB_OUTPUT"
@@ -167,6 +175,7 @@ jobs:
           NEEDS_CHANGES_OUTPUTS_SRC: ${{ needs.changes.outputs.src }}
           NEEDS_CHANGES_OUTPUTS_TESTS: ${{ needs.changes.outputs.tests }}
           NEEDS_CHANGES_OUTPUTS_QT: ${{ needs.changes.outputs.qt }}
+          NEEDS_CHANGES_OUTPUTS_PACKAGING: ${{ needs.changes.outputs.packaging }}
 
       - name: No changes - skipping
         if: steps.need_build.outputs.run_build != 'true'
