@@ -324,6 +324,38 @@ jobs:
         env:
           TEST_CERTIFICATE: ${{ vars.SIGNPATH_TEST_CERTIFICATE }}
 
+      # A broken installer still builds cleanly, so install it and start
+      # QtPass, as the AppImage job does: surviving 30 seconds is the pass
+      # condition, and any earlier exit means Qt, a plugin or a DLL that
+      # windeployqt copied failed to load. It runs after signing, so on a tag
+      # it tests the installer that ships.
+      - name: Smoke-test the installer
+        if: steps.need_build.outputs.run_build == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $setup = Get-ChildItem Output\qtpass-*.exe | Select-Object -First 1
+          if (-not $setup) { throw "No installer in Output" }
+          $dir = Join-Path $env:RUNNER_TEMP "qtpass-smoke"
+          $log = Join-Path $env:RUNNER_TEMP "qtpass-setup.log"
+          $install = Start-Process $setup.FullName -PassThru -Wait -ArgumentList `
+            "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", `
+            "/DIR=$dir", "/LOG=$log"
+          if ($install.ExitCode -ne 0) {
+            Get-Content $log
+            throw "Installer exited with $($install.ExitCode)"
+          }
+          $exe = Join-Path $dir "qtpass.exe"
+          if (-not (Test-Path $exe)) { Get-Content $log; throw "No qtpass.exe in $dir" }
+
+          $app = Start-Process $exe -PassThru
+          Start-Sleep -Seconds 30
+          if ($app.HasExited) {
+            throw "qtpass.exe exited on its own with $($app.ExitCode)"
+          }
+          Stop-Process -Id $app.Id -Force
+          Write-Output "QtPass installed and stayed running for 30 seconds."
+
       - name: Upload installer artifact
         if: steps.need_build.outputs.run_build == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -421,6 +453,39 @@ jobs:
 
           DMG_NAME="QtPass-${STEPS_VERSION_OUTPUTS_VERSION}.dmg"
           create-dmg "$DMG_NAME" "$APP_PATH"
+        env:
+          STEPS_VERSION_OUTPUTS_VERSION: ${{ steps.version.outputs.version }}
+
+      # A broken bundle still packages cleanly, so mount the dmg and start
+      # the QtPass inside it, as the AppImage job does: surviving 30 seconds
+      # is the pass condition, and any earlier exit means Qt, a plugin or a
+      # framework that macdeployqt copied failed to load.
+      - name: Smoke-test the dmg
+        if: steps.need_build.outputs.run_build == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="QtPass-${STEPS_VERSION_OUTPUTS_VERSION}.dmg"
+          mnt="${RUNNER_TEMP}/qtpass-dmg"
+          mkdir -p "$mnt"
+          hdiutil attach -nobrowse -readonly -mountpoint "$mnt" "$dmg"
+          trap 'hdiutil detach "$mnt" || true' EXIT
+          exe="$(find "$mnt/QtPass.app/Contents/MacOS" -type f -perm -u+x | head -1)"
+          test -n "$exe" || { echo "No executable in the dmg's QtPass.app" >&2; exit 1; }
+
+          "$exe" > smoke-macos.log 2>&1 &
+          pid=$!
+          sleep 30
+          if ! kill -0 "$pid" 2>/dev/null; then
+            rc=0
+            wait "$pid" || rc=$?
+            echo "QtPass exited on its own (rc=$rc); output follows:" >&2
+            cat smoke-macos.log >&2
+            exit 1
+          fi
+          kill "$pid"
+          wait "$pid" 2>/dev/null || true
+          echo "QtPass from the dmg started and stayed running for 30 seconds."
         env:
           STEPS_VERSION_OUTPUTS_VERSION: ${{ steps.version.outputs.version }}
 
