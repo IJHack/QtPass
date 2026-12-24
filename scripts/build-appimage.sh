@@ -176,11 +176,13 @@ extra_modules="svg"
 # packages do; a distribution Qt may keep them in a separate package such as
 # qt6-wayland). "waylandcompositor" is the name under which
 # linuxdeploy-plugin-qt bundles the client-side shell-integration and
-# decoration plugins that libqwayland-*.so load at runtime. Without all of
-# this the AppImage still runs on a Wayland desktop, through XWayland.
+# decoration plugins that the Wayland platform plugin loads at runtime.
+# Qt 6.12 has one such plugin, libqwayland.so; Qt 6.8 has two,
+# libqwayland-generic.so and libqwayland-egl.so. Without all of this the
+# AppImage still runs on a Wayland desktop, through XWayland.
 qt_platforms="$("${qmake_bin}" -query QT_INSTALL_PLUGINS)/platforms"
 platform_plugins=""
-for plugin in libqwayland-generic.so libqwayland-egl.so; do
+for plugin in libqwayland.so libqwayland-generic.so libqwayland-egl.so; do
 	if [ -f "${qt_platforms}/${plugin}" ]; then
 		platform_plugins="${platform_plugins:+${platform_plugins};}${plugin}"
 	fi

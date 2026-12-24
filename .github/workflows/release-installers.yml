@@ -127,8 +127,11 @@ jobs:
       - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         if: steps.need_build.outputs.run_build == 'true'
         with:
-          # The Windows installer ships on Qt 6.8 (LTS).
-          version: "6.8"
+          # The installers ship on the newest Qt 6.12 patch release, so a Qt
+          # security fix reaches them with the next build. Open-source Qt 6.8
+          # stopped at 6.8.3; its later LTS patches are commercial only.
+          # Qt 6.12 is the last Qt that supports Windows 10.
+          version: "6.12"
           cache: true
 
       - name: Install Inno Setup
@@ -356,12 +359,12 @@ jobs:
       - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         if: steps.need_build.outputs.run_build == 'true'
         with:
-          # Qt 6.11 (6.11.1+) is required to build on the macos-latest runner:
-          # its Xcode 26.x clang rejects the ARM __yield intrinsic used by
-          # Qt 6.8.x's qyieldcpu.h. 6.11 reordered that header to prefer
-          # __builtin_arm_yield, so it compiles cleanly.
+          # The newest Qt 6.12 patch release, as for the Windows installer
+          # and the AppImage. Qt 6.12 needs macOS 14 or newer. Qt older than
+          # 6.11.1 does not build on the macos-latest runner: its Xcode 26.x
+          # clang rejects the ARM __yield intrinsic in Qt 6.8.x's qyieldcpu.h.
           # See the checksum note in build-and-test.yml if a new patch fails.
-          version: "6.11"
+          version: "6.12"
           cache: true
 
       - name: Install dmg helper
@@ -456,9 +459,9 @@ jobs:
       - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
         if: steps.need_build.outputs.run_build == 'true'
         with:
-          # The AppImage ships on Qt 6.8 (LTS), like the Windows installer.
+          # The newest Qt 6.12 patch release, like the Windows installer.
           # Qt SVG is part of the base install; it is not an add-on module.
-          version: "6.8"
+          version: "6.12"
           cache: true
 
       # linuxdeploy and its Qt plugin are AppImages themselves. The build
@@ -505,7 +508,7 @@ jobs:
 
       # A broken bundle still packages cleanly, so prove it actually runs, on
       # X11 (Xvfb) and on Wayland (headless Weston, exercising the bundled
-      # libqwayland-generic.so, its shell-integration plugins and their
+      # Wayland platform plugin, its shell-integration plugins and their
       # libraries). QtPass builds its QApplication before looking at argv and
       # has no --version short-circuit, so each run has to be killed:
       # surviving the timeout is the pass condition, and any earlier exit
@@ -519,8 +522,11 @@ jobs:
           test -f "$appimage"
           chmod +x "$appimage"
           # Qt's own packages ship the Wayland client plugins, so the build
-          # script must have bundled them.
-          test -f build-appimage/AppDir/usr/plugins/platforms/libqwayland-generic.so
+          # script must have bundled them: libqwayland.so from Qt 6.12 on,
+          # libqwayland-generic.so before.
+          platforms=build-appimage/AppDir/usr/plugins/platforms
+          test -f "$platforms/libqwayland.so" ||
+            test -f "$platforms/libqwayland-generic.so"
           test -d build-appimage/AppDir/usr/plugins/wayland-shell-integration
 
           # No FUSE on the runner, so run the extracted payload.
