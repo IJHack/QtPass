@@ -80,7 +80,8 @@ jobs:
         # Qt 6.8 (LTS) is verified on Linux and Windows. macOS is not tested on
         # 6.8: the macos-latest runner's Xcode 26.x cannot compile Qt 6.8.x
         # (qyieldcpu.h uses the ARM __yield intrinsic, unfixed until 6.11.1).
-        # macOS is covered by the 6.11 entry, matching what the dmg ships.
+        # macOS is covered by the 6.11 entry. The installers ship Qt 6.12;
+        # their jobs build it, and the AppImage job also starts it.
         # `name` is what the job is called (and what branch protection
         # requires): the platform, not the runner image.
         include:

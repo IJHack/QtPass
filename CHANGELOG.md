@@ -60,6 +60,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 - **Qt 6.8 or newer.** Qt 5 support ended with 1.8; `qmake` refuses older Qt
   with a clear message. Packagers building 1.8.x against Qt 5 need the
   `1.8` branch for that.
+- **The macOS dmg needs macOS 14.4 or newer.** It ships Qt 6.12, which
+  supports macOS 14.4 and later; 1.8 and the 2.0 release candidates ran on
+  macOS 13. The Windows installer still runs on Windows 10.
 - **Ctrl+Q quits.** It used to close the window, which with "hide on close"
   meant hiding to the tray; that is Ctrl+W (File ▸ Close window) now. The
   window close button and Alt+F4 behave as before.
@@ -175,6 +178,16 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- The Windows installer, the macOS dmg and the AppImage ship the newest Qt
+  6.12 patch release instead of Qt 6.8.3 (Windows, AppImage) and 6.11
+  (macOS). Open-source Qt 6.8 gets no more patch releases, so Qt fixes no
+  longer reached those builds. This brings the Qt fixes for
+  CVE-2026-131915 (`QXmlStreamReader`) and CVE-2026-95611 (Qt SVG), which
+  the code of QtPass itself does not reach. CVE-2026-124650 (a crash when
+  Qt loads a crafted font from the system) is not fixed yet in any
+  open-source Qt release; the installers get that fix with the next build
+  after Qt releases it in 6.12
+  ([#2589](https://github.com/IJHack/QtPass/issues/2589)).
 - The pass backend says so when a delete was not committed. `pass rm` exits
   0 whatever its `git rm` and commit did, so an entry could be gone here
   while a pull, or a teammate's copy, still had it, and nothing told you.
