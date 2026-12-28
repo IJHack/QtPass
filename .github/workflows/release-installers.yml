@@ -532,7 +532,9 @@ jobs:
   build-appimage:
     name: Linux AppImage
     needs: changes
-    runs-on: ubuntu-latest
+    # Not ubuntu-latest: the bundled libraries come from the runner, and need
+    # its glibc or newer. 24.04 has 2.39, which README.md names as the oldest.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check if build needed
         id: need_build
@@ -612,6 +614,9 @@ jobs:
         run: ./scripts/build-appimage.sh dist
         env:
           VERSION: ${{ steps.version.outputs.version }}
+          # Fail rather than ship one that does not start where README.md
+          # says it does: the smoke test below runs on the same system.
+          MAX_GLIBC: "2.39"
 
       # A broken bundle still packages cleanly, so prove it actually runs, on
       # X11 (Xvfb) and on Wayland (headless Weston, exercising the bundled
