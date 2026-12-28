@@ -725,203 +725,205 @@ e-mail</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="863"/>
+        <location filename="../src/imitatepass.cpp" line="940"/>
         <source>Signature for %1 is invalid.</source>
         <translation>La signatura per a %1 no és vàlida.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="293"/>
-        <location filename="../src/imitatepass.cpp" line="997"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
+        <location filename="../src/imitatepass.cpp" line="1074"/>
         <source>Can not edit</source>
         <translation>No es pot editar</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="294"/>
-        <location filename="../src/imitatepass.cpp" line="998"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
+        <location filename="../src/imitatepass.cpp" line="1075"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>No s&apos;ha pogut llegir el fitxer que s&apos;ha d&apos;utilitzar per al xifratge, falta el fitxer .gpg-id o bé no és vàlid.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="525"/>
+        <location filename="../src/imitatepass.cpp" line="596"/>
         <source>GPG signing failed!</source>
         <translation>La signatura del GPG ha fallat!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="526"/>
+        <location filename="../src/imitatepass.cpp" line="597"/>
         <source>Failed to sign %1.</source>
         <translation>No s&apos;ha pogut signar %1.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="652"/>
+        <location filename="../src/imitatepass.cpp" line="723"/>
         <source>No signing key!</source>
         <translation>Sense clau de signatura!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="653"/>
+        <location filename="../src/imitatepass.cpp" line="724"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Cap de les claus secretes de signatura està disponible.
 No podràs canviar la llista d&apos;usuaris!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="466"/>
+        <location filename="../src/imitatepass.cpp" line="537"/>
         <source>Cannot update</source>
         <translation>No es pot actualitzar</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="211"/>
-        <location filename="../src/imitatepass.cpp" line="217"/>
-        <location filename="../src/imitatepass.cpp" line="231"/>
+        <location filename="../src/imitatepass.cpp" line="282"/>
+        <location filename="../src/imitatepass.cpp" line="288"/>
+        <location filename="../src/imitatepass.cpp" line="302"/>
         <source>Git pull failed</source>
         <translation>Ha fallat el Git pull</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="212"/>
+        <location filename="../src/imitatepass.cpp" line="283"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation>No s&apos;ha pogut comprovar si el magatzem té fitxers sense fusionar després del pull. Comproveu-ho amb git abans de tornar a xifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="218"/>
+        <location filename="../src/imitatepass.cpp" line="289"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation>El pull ha deixat el magatzem amb fitxers sense fusionar. Resoleu el conflicte abans de tornar a xifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="232"/>
+        <location filename="../src/imitatepass.cpp" line="303"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation>La baixada s&apos;ha aturat abans que el magatzem estigués al dia amb el seu remot, i és possible que hi hagi deixat fitxers dels commits baixats. Comproveu el magatzem amb git abans de rexifrar.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="238"/>
+        <location filename="../src/imitatepass.cpp" line="309"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation>Ha fallat el Git pull; es torna a xifrar el magatzem tal com està</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="286"/>
-        <location filename="../src/imitatepass.cpp" line="530"/>
-        <location filename="../src/imitatepass.cpp" line="884"/>
+        <location filename="../src/imitatepass.cpp" line="357"/>
+        <location filename="../src/imitatepass.cpp" line="601"/>
+        <location filename="../src/imitatepass.cpp" line="961"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Comproveu la signatura del fitxer .gpg-id!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="364"/>
+        <location filename="../src/imitatepass.cpp" line="435"/>
         <source>Refusing to delete through a link</source>
         <translation>Es refusa suprimir a través d&apos;un enllaç</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="365"/>
+        <location filename="../src/imitatepass.cpp" line="436"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>«%1» es troba sota un enllaç simbòlic, de manera que no és al magatzem i no s&apos;ha suprimit.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="408"/>
-        <location filename="../src/imitatepass.cpp" line="417"/>
+        <location filename="../src/imitatepass.cpp" line="479"/>
+        <location filename="../src/imitatepass.cpp" line="488"/>
         <source>Delete failed</source>
         <translation>No s&apos;ha pogut suprimir</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="409"/>
+        <location filename="../src/imitatepass.cpp" line="480"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>No s&apos;ha pogut suprimir %1 del tot. El que es podia suprimir ja no hi és; comproveu què hi queda.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="418"/>
+        <location filename="../src/imitatepass.cpp" line="489"/>
         <source>Could not remove %1: %2</source>
         <translation>No s&apos;ha pogut suprimir %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="467"/>
+        <location filename="../src/imitatepass.cpp" line="538"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>Ha fallat l&apos;obriment de .gpg-id per a l&apos;escriptura.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="486"/>
+        <location filename="../src/imitatepass.cpp" line="557"/>
         <source>Check selected users!</source>
         <translation>Comproveu els usuaris seleccionats!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="487"/>
+        <location filename="../src/imitatepass.cpp" line="558"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>Cap de les tecles seleccionades té una clau secreta disponible.
 Probablement no podreu desxifrar les contrasenyes afegides recentment!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="851"/>
+        <location filename="../src/imitatepass.cpp" line="928"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>La clau de signatura %1 correspon a més d&apos;una clau: %2. gpg pot jutjar una signatura amb qualsevol d&apos;elles, de manera que no s&apos;accepta cap llista de destinataris signada. Una clau que conté com a subclau la clau de signatura d&apos;una altra persona s&apos;ha creat així a propòsit: examineu-la i suprimiu-la si no l&apos;esperàveu.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1065"/>
-        <location filename="../src/imitatepass.cpp" line="1276"/>
-        <location filename="../src/imitatepass.cpp" line="1362"/>
+        <location filename="../src/imitatepass.cpp" line="1142"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
+        <location filename="../src/imitatepass.cpp" line="1480"/>
         <source>Re-encryption failed</source>
         <translation>El rexifratge ha fallat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1066"/>
+        <location filename="../src/imitatepass.cpp" line="1143"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>No s&apos;ha pogut substituir %1. L&apos;original s&apos;ha restaurat.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1096"/>
+        <location filename="../src/imitatepass.cpp" line="1173"/>
         <source>Creating backup commit</source>
         <translation>Creació de commit de còpia de seguretat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1112"/>
-        <location filename="../src/imitatepass.cpp" line="1122"/>
+        <location filename="../src/imitatepass.cpp" line="1189"/>
+        <location filename="../src/imitatepass.cpp" line="1199"/>
         <source>Backup commit failed</source>
         <translation>Ha fallat el commit de la còpia de seguretat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1113"/>
+        <location filename="../src/imitatepass.cpp" line="1190"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>No s&apos;ha pogut inspeccionar l&apos;estat de git. S&apos;ha avortat el rexifratge.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1123"/>
+        <location filename="../src/imitatepass.cpp" line="1200"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>El rexifratge s&apos;ha avortat perquè no s&apos;ha pogut crear una còpia de seguretat de git.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1175"/>
+        <location filename="../src/imitatepass.cpp" line="1252"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>qualsevol de la llista: no es pot saber qui pot llegir aquesta entrada</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1210"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Re-xifratge des de la carpeta %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="197"/>
-        <location filename="../src/imitatepass.cpp" line="1389"/>
+        <location filename="../src/imitatepass.cpp" line="268"/>
+        <location filename="../src/imitatepass.cpp" line="1507"/>
         <source>Updating password-store</source>
         <translation>Actualització del magatzem de contrasenyes</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1295"/>
+        <location filename="../src/imitatepass.cpp" line="1408"/>
         <source>GPG ID verification failed</source>
         <translation>La verificació de l&apos;ID de GPG ha fallat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1296"/>
+        <location filename="../src/imitatepass.cpp" line="1409"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>No s&apos;ha pogut verificar l&apos;identificador de fitxer .gpg-id per al directori.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1693"/>
+        <location filename="../src/imitatepass.cpp" line="1823"/>
         <source>Git executable not configured, skipping git</source>
         <translation>L&apos;executable de Git no està configurat; s&apos;omet git</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1277"/>
-        <location filename="../src/imitatepass.cpp" line="1363"/>
+        <location filename="../src/imitatepass.cpp" line="1381"/>
+        <location filename="../src/imitatepass.cpp" line="1390"/>
+        <location filename="../src/imitatepass.cpp" line="1481"/>
         <source>Failed to re-encrypt %1</source>
         <translation>No s&apos;ha pogut tornar a xifrar %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1369"/>
+        <location filename="../src/imitatepass.cpp" line="1487"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>El rexifratge ha deixat %n entrada tal com estava: guanyaria lectors. No es fa push.</numerusform>
@@ -929,38 +931,38 @@ Probablement no podreu desxifrar les contrasenyes afegides recentment!</translat
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1374"/>
+        <location filename="../src/imitatepass.cpp" line="1492"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Re-criptació completada: %1 correctes, %2 han fallat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1380"/>
+        <location filename="../src/imitatepass.cpp" line="1498"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Re-criptació completada: %1 fitxers re-encriptats</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1549"/>
+        <location filename="../src/imitatepass.cpp" line="1667"/>
         <source>Move failed</source>
         <translation>No s&apos;ha pogut moure</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1550"/>
+        <location filename="../src/imitatepass.cpp" line="1668"/>
         <source>Could not move %1 to %2.</source>
         <translation>No s&apos;ha pogut moure %1 a %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1613"/>
-        <location filename="../src/imitatepass.cpp" line="1621"/>
-        <location filename="../src/imitatepass.cpp" line="1628"/>
-        <location filename="../src/imitatepass.cpp" line="1638"/>
+        <location filename="../src/imitatepass.cpp" line="1731"/>
+        <location filename="../src/imitatepass.cpp" line="1739"/>
+        <location filename="../src/imitatepass.cpp" line="1746"/>
+        <location filename="../src/imitatepass.cpp" line="1756"/>
         <source>Copy failed</source>
         <translation>La còpia ha fallat</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1614"/>
-        <location filename="../src/imitatepass.cpp" line="1622"/>
-        <location filename="../src/imitatepass.cpp" line="1629"/>
-        <location filename="../src/imitatepass.cpp" line="1639"/>
+        <location filename="../src/imitatepass.cpp" line="1732"/>
+        <location filename="../src/imitatepass.cpp" line="1740"/>
+        <location filename="../src/imitatepass.cpp" line="1747"/>
+        <location filename="../src/imitatepass.cpp" line="1757"/>
         <source>Could not copy %1 to %2.</source>
         <translation>No s&apos;ha pogut copiar %1 a %2.</translation>
     </message>

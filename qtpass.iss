@@ -1,6 +1,6 @@
 #define MyAppName "QtPass"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.8.5"
+  #define MyAppVersion "1.8.6"
 #endif
 #define MyAppPublisher "IJHack"
 #define MyAppURL "https://qtpass.org/"

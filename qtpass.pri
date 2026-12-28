@@ -1,7 +1,7 @@
 # QtPass - GUI for pass
 # SPDX-FileCopyrightText: 2014 Anne Jan Brouwer
 
-VERSION    = 1.8.5
+VERSION    = 1.8.6
 
 CONFIG(coverage) {
 	QMAKE_LFLAGS += --coverage

@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] — 1.8.6
+## [1.8.6](https://github.com/IJHack/QtPass/tree/v1.8.6) (2026-12-29)
 
 ### Security
 
