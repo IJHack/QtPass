@@ -199,12 +199,22 @@ void ImitatePass::sendDeferredPush() {
 void ImitatePass::startMovedReencrypts() {
   // A run refused at its start (reencryptPath() said why) leaves the next.
   while (!m_reencryptActive && !m_movedToReencrypt.isEmpty()) {
-    const QString scope = m_movedToReencrypt.takeFirst();
-    // What the user moved is re-encrypted whatever it was encrypted to.
-    m_reencryptTrusted = {QDir::cleanPath(scope)};
+    const MovedReencrypt moved = m_movedToReencrypt.takeFirst();
+    const QString scope = moved.scope;
+    // An entry the user moved is re-encrypted whatever it was encrypted to. A
+    // folder is not taken whole: someone who can push may have put a copy of
+    // an entry they cannot read in it, in a hidden folder even. Only whom the
+    // move adds gains its entries without a question. Either way the list it
+    // came from tells who still reads an entry left as it is.
+    if (!moved.folder) {
+      m_reencryptTrusted = {
+          {scope, {moved.entries.value(scope), moved.toRecipients}}};
+    }
+    m_moved = moved;
     reencryptPath(scope);
     if (!m_reencryptActive) {
       m_reencryptTrusted.clear();
+      m_moved.reset();
       // What moved is still encrypted for the recipients it came from: the
       // automatic push after the move waits, as after a run that did not
       // finish. A push by hand still goes.
@@ -899,7 +909,24 @@ void ImitatePass::keepPreviousList(
   // by: it, not the one in between, tells whom the changes removed.
   if (!(m_previousList && m_previousList->gpgIdFile == gpgIdFile)) {
     m_previousList = previous;
+    return;
   }
+  if (!previous) {
+    return;
+  }
+  m_previousList->since << previous->recipients;
+  // The entries are the ones there now. One that is still as the earlier
+  // list had it goes by that list; one that run rewrote, or that came in
+  // since, by the list just replaced, which is all this save added to.
+  QHash<QString, PreviousList::Entry> entries = previous->entries;
+  for (auto it = entries.begin(); it != entries.end(); ++it) {
+    const auto earlier = m_previousList->entries.constFind(it.key());
+    if (earlier != m_previousList->entries.constEnd() &&
+        earlier->hash == it->hash) {
+      *it = *earlier;
+    }
+  }
+  m_previousList->entries = std::move(entries);
 }
 
 void ImitatePass::reencryptAfterFailedCommit(
@@ -959,13 +986,29 @@ auto ImitatePass::previousListOf(const QString &path, const QString &gpgIdFile)
     -> std::optional<PreviousList> {
   QStringList before;
   if (loadVerifiedRecipients(
-          Pass::getGpgIdPath(QDir(path).filePath(QStringLiteral("x.gpg")),
+          // With a separator: the folder's own list, whatever is in it.
+          Pass::getGpgIdPath(QDir::cleanPath(path) + QLatin1Char('/'),
                              m_settings.passStore),
           &before, nullptr) &&
       !before.isEmpty()) {
-    return PreviousList{gpgIdFile, std::move(before)};
+    PreviousList previous{gpgIdFile, before};
+    const QHash<QString, QByteArray> hashes = entryHashesUnder(path);
+    for (auto it = hashes.cbegin(); it != hashes.cend(); ++it) {
+      previous.entries.insert(it.key(), {it.value(), before});
+    }
+    return previous;
   }
   return std::nullopt;
+}
+
+auto ImitatePass::recipientsAt(const QString &path) -> QStringList {
+  QStringList recipients;
+  if (!loadVerifiedRecipients(getGpgIdPath(path, m_settings.passStore),
+                              &recipients, nullptr)) {
+    return {};
+  }
+  recipients.sort();
+  return recipients;
 }
 
 auto ImitatePass::loadVerifiedRecipients(const QString &gpgIdFile,
@@ -1298,6 +1341,27 @@ auto ImitatePass::entryHash(const QString &file) const -> QByteArray {
       m_settings.passStore, file, kMaxPlaintextBytes + 1024LL * 1024);
   return bytes ? QCryptographicHash::hash(*bytes, QCryptographicHash::Sha256)
                : QByteArray();
+}
+
+auto ImitatePass::entryHashesUnder(const QString &folder) const
+    -> QHash<QString, QByteArray> {
+  QHash<QString, QByteArray> hashes;
+  const QStringList entries =
+      Util::regularFilesUnder(folder, {QStringLiteral("*.gpg")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
+  const auto listOf = [this](const QString &file) {
+    return QDir::cleanPath(getGpgIdPath(file, m_settings.passStore));
+  };
+  // With a separator: the folder's own list, whatever is in it.
+  const QString list = listOf(QDir::cleanPath(folder) + QLatin1Char('/'));
+  for (const QString &entry : entries) {
+    // One under a list of its own is not given to whom this folder's adds,
+    // also not when the pull removes that list.
+    if (listOf(entry) == list) {
+      hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+    }
+  }
+  return hashes;
 }
 
 auto ImitatePass::keysEncryptedTo(const QStringList &recipients,
@@ -1828,8 +1892,11 @@ struct ImitatePass::ReencryptResult {
 struct ImitatePass::ListKeys {
   std::optional<QSet<QString>> now; ///< Encrypted to now, if gpg can.
   QSet<QString> before;             ///< Encrypted to before Init().
+  QSet<QString> since;              ///< On a list in between (PreviousList).
   bool beforeUnknown = false;       ///< Init() replaced a list gpg cannot
                                     ///< encrypt to: who left it is unknown.
+  bool replaced = false;            ///< Init() replaced it (m_previousList).
+  bool addsNobody = false;          ///< The pull changed it since the move.
 };
 
 /// What one run has learnt about who reads what: each key ID's primary
@@ -1838,6 +1905,8 @@ struct ImitatePass::WhoReads {
   QHash<QString, QString> primaries; ///< Key ID to primary fingerprint.
   QHash<QString, QString> names;     ///< Primary fingerprint to a name.
   QHash<QString, ListKeys> lists;    ///< `.gpg-id` path to its keys.
+  /// An earlier list's lines to its keys (keysBefore()).
+  QHash<QStringList, QSet<QString>> earlier;
 };
 
 /// How re-encrypting one entry changes who can read it.
@@ -2202,14 +2271,15 @@ auto ImitatePass::startReencryptRun(const QString &dir, ReencryptResult &result)
 }
 
 auto ImitatePass::isTrustedEntry(const QString &fileName,
+                                 const QStringList &gpgId,
                                  const QSet<QString> &listNow) const -> bool {
-  // What the user moved or copied in is taken as it is; what they agreed to
-  // in reencryptAlso() only while its bytes are the ones they were shown.
-  if (std::any_of(m_reencryptTrusted.cbegin(), m_reencryptTrusted.cend(),
-                  [&fileName](const QString &trusted) {
-                    return fileName == trusted ||
-                           fileName.startsWith(trusted + QLatin1Char('/'));
-                  })) {
+  // Both only while the bytes are the ones the user moved, copied or was
+  // shown: the run pulls first, and Git follows a local rename, so what was
+  // pushed to the entry's old path lands in the moved one. And only for the
+  // list that applied then, which the pull may have added someone to.
+  if (const auto trusted = m_reencryptTrusted.constFind(fileName);
+      trusted != m_reencryptTrusted.constEnd() && !trusted->hash.isEmpty() &&
+      trusted->recipients == gpgId && entryHash(fileName) == trusted->hash) {
     return true;
   }
   const auto agreed = m_reencryptAgreed.constFind(fileName);
@@ -2229,7 +2299,22 @@ auto ImitatePass::listKeysFor(const QString &gpgIdPath,
   ListKeys fresh;
   fresh.now = keysEncryptedTo(gpgId, who.primaries, who.names);
   std::optional<QSet<QString>> before = fresh.now;
-  if (m_previousList && m_previousList->gpgIdFile == gpgIdPath) {
+  if (m_moved) {
+    // A list inside the folder came along with it: it adds nobody and took
+    // nobody off. For any other, whoever was on the list the move came from
+    // may still read an entry left as it is, also when the pull put another
+    // list in the place of the one the user moved it to.
+    const QString list = QDir::cleanPath(gpgIdPath);
+    if (!list.startsWith(m_moved->scope + QLatin1Char('/'))) {
+      fresh.addsNobody =
+          list != m_moved->toList || gpgId != m_moved->toRecipients;
+      before = m_moved->fromRecipients.isEmpty()
+                   ? std::nullopt
+                   : keysEncryptedTo(m_moved->fromRecipients, who.primaries,
+                                     who.names, false);
+    }
+  } else if (m_previousList && m_previousList->gpgIdFile == gpgIdPath) {
+    fresh.replaced = true;
     before = keysEncryptedTo(m_previousList->recipients, who.primaries,
                              who.names, false);
   }
@@ -2241,7 +2326,36 @@ auto ImitatePass::listKeysFor(const QString &gpgIdPath,
   }
   fresh.before = before ? *before : fresh.now.value_or(QSet<QString>());
   fresh.beforeUnknown = !before;
+  if (fresh.replaced && m_previousList) {
+    for (const QStringList &list : std::as_const(m_previousList->since)) {
+      const std::optional<QSet<QString>> keys =
+          keysEncryptedTo(list, who.primaries, who.names, false);
+      if (keys && !keys->contains(kUnknownReader)) {
+        fresh.since.unite(*keys);
+      } else {
+        fresh.beforeUnknown = true;
+      }
+    }
+  }
   return *who.lists.insert(gpgIdPath, fresh);
+}
+
+auto ImitatePass::keysBefore(const QStringList &recipients, const ListKeys &lk,
+                             WhoReads &who) -> QSet<QString> {
+  if (const auto known = who.earlier.constFind(recipients);
+      known != who.earlier.constEnd()) {
+    return *known;
+  }
+  // A list gpg cannot encrypt to, or whose keys it cannot tell: nobody
+  // counts as added since.
+  std::optional<QSet<QString>> keys;
+  if (!recipients.isEmpty()) {
+    keys = keysEncryptedTo(recipients, who.primaries, who.names, false);
+  }
+  if (!keys || keys->contains(kUnknownReader)) {
+    keys = lk.now;
+  }
+  return *who.earlier.insert(recipients, keys.value_or(QSet<QString>()));
 }
 
 auto ImitatePass::readerChangeOf(const QString &fileName,
@@ -2258,13 +2372,34 @@ auto ImitatePass::readerChangeOf(const QString &fileName,
   // Whom this change added gains every entry of the folder, as it
   // should.
   QSet<QString> added = *lk.now;
-  added.subtract(lk.before);
+  QByteArray known;
+  if (lk.replaced && m_previousList) {
+    const PreviousList::Entry entry =
+        m_previousList->entries.value(QDir::cleanPath(fileName));
+    known = entry.hash;
+    added.subtract(entry.recipients == m_previousList->recipients
+                       ? lk.before
+                       : keysBefore(entry.recipients, lk, who));
+  } else {
+    if (m_moved) {
+      known = m_moved->entries.value(QDir::cleanPath(fileName));
+    }
+    added.subtract(lk.before);
+  }
+  // Not one the run's own pull put in the folder, or changed there: the
+  // user did not move it, or could not see it when adding someone. Nor for
+  // a list that pull changed: the user moved nothing to whom it added.
+  if (!added.isEmpty() &&
+      (lk.addsNobody || known.isEmpty() || entryHash(fileName) != known)) {
+    added.clear();
+  }
   change.gaining.subtract(added);
   change.gains = !change.gaining.isEmpty();
   // Who was taken off the list and still reads it, if it is skipped:
   // by this change, or by an earlier one that left it so (and is not
   // back on it now).
   QSet<QString> removed = lk.before;
+  removed.unite(lk.since);
   removed.unite(m_removedReaders.value(fileName));
   removed.subtract(*lk.now);
   if (lk.beforeUnknown) {
@@ -2401,7 +2536,7 @@ auto ImitatePass::reencryptEntry(const QString &fileName,
       return false;
     }
     QString why;
-    if (change.gains && !isTrustedEntry(fileName, change.listNow)) {
+    if (change.gains && !isTrustedEntry(fileName, gpgId, change.listNow)) {
       keepRecord = holdForAgreement(fileName, keys, change, who, result);
     } else if (reencryptSingleFile(fileName, gpgId, &why)) {
       result.reencrypted++;
@@ -2449,6 +2584,7 @@ void ImitatePass::finishReencrypt(const ReencryptResult &result) {
     m_previousList.reset();
   }
   m_reencryptTrusted.clear();
+  m_moved.reset();
   m_reencryptAgreed.clear();
   rememberUnexpected(result);
   // No push after a cancel or abort; otherwise one asked for meanwhile is
@@ -2518,7 +2654,10 @@ auto ImitatePass::settleAutoPushHold(const ReencryptResult &result,
   if (result.cancelled || result.aborted || !result.failed.isEmpty() ||
       stillRead) {
     holdAutoPush(m_reencryptScope);
-  } else if (!agreedRun) {
+  } else if (!agreedRun || (m_reencryptAgreed.contains(heldScope) &&
+                            result.unexpected.isEmpty())) {
+    // Agreed to a moved entry, and it was still that one: that is all its
+    // run had to cover.
     releaseAutoPush(m_reencryptScope);
   }
   return stillRead;
@@ -2768,9 +2907,16 @@ void ImitatePass::Move(const QString src, const QString dest,
   qCDebug(lcQtPass) << "Move Destination: " << destFile;
 
   const bool folder = QFileInfo(from).isDir();
-  PendingMove move{from, destFile,
+  PendingMove move{from,
+                   destFile,
                    QDir::cleanPath(getGpgIdPath(from, m_settings.passStore)),
+                   {},
                    std::nullopt};
+  // Read now: the list itself may be elsewhere once the move settles. One
+  // that does not verify adds nobody, so more is asked, not less.
+  if (!loadVerifiedRecipients(move.fromList, &move.fromRecipients, nullptr)) {
+    move.fromRecipients.clear();
+  }
 
   if (gitReady()) {
     // Settled in finished() once the move's commands have run: only then
@@ -2812,7 +2958,10 @@ auto ImitatePass::refuseOverlappingMove(const QString &src,
     return x.compare(y, cs) == 0 || x.startsWith(y + QLatin1Char('/'), cs) ||
            y.startsWith(x + QLatin1Char('/'), cs);
   };
-  QStringList busy = m_movedToReencrypt;
+  QStringList busy;
+  for (const MovedReencrypt &moved : std::as_const(m_movedToReencrypt)) {
+    busy << moved.scope;
+  }
   for (const PendingMove &move : std::as_const(m_pendingMoves)) {
     busy << move.src << move.destFile;
   }
@@ -2857,10 +3006,25 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   }
   // The entry alone, or the folder: not its neighbours, which this move
   // did not touch. One run at a time: behind the one in flight, if any.
-  const QString scope = QDir::cleanPath(move.destFile);
-  if (!m_movedToReencrypt.contains(scope)) {
-    m_movedToReencrypt << scope;
+  MovedReencrypt moved{QDir::cleanPath(move.destFile),
+                       {},
+                       toList,
+                       move.fromRecipients,
+                       recipientsAt(move.destFile),
+                       landed.isDir()};
+  if (std::any_of(m_movedToReencrypt.cbegin(), m_movedToReencrypt.cend(),
+                  [&moved](const MovedReencrypt &queued) {
+                    return queued.scope == moved.scope;
+                  })) {
+    return;
   }
+  // What moved, by its bytes: the run in flight, and this one, may pull.
+  if (moved.folder) {
+    moved.entries = entryHashesUnder(moved.scope);
+  } else {
+    moved.entries.insert(moved.scope, entryHash(moved.scope));
+  }
+  m_movedToReencrypt << std::move(moved);
 }
 
 auto ImitatePass::copyDestination(const QString &src, const QString &dest,
@@ -2930,11 +3094,13 @@ void ImitatePass::Copy(const QString src, const QString dest,
                             .arg(commitName(from), commitName(destFile)));
   }
   const QFileInfo written(destFile);
-  // What the user copied is re-encrypted whatever it was encrypted to. Not
-  // while a run is active: its worker reads the list (and refuses this one).
+  // The entry the user copied is re-encrypted whatever it was encrypted to,
+  // while it is still that copy. Not while a run is active: its worker reads
+  // the list (and refuses this one).
   const bool idle = !m_reencryptActive;
-  if (idle) {
-    m_reencryptTrusted = {QDir::cleanPath(written.absoluteFilePath())};
+  if (idle && written.isFile()) {
+    const QString copied = QDir::cleanPath(written.absoluteFilePath());
+    m_reencryptTrusted = {{copied, {entryHash(copied), recipientsAt(copied)}}};
   }
   if (written.isDir()) {
     reencryptPath(written.absoluteFilePath());

@@ -3416,6 +3416,18 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
       pass.entriesMoveWouldWiden(QDir(store).filePath("team"),
                                  QDir(store).filePath("team2")),
       QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Where a folder of that name exists, its own list counts, not that of a
+  // sub-folder named like an entry.
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/from/f")));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/to/f/x.gpg")));
+  QVERIFY(write(QStringLiteral("from/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("from/f/planted.gpg"), a));
+  QVERIFY(write(QStringLiteral("to/.gpg-id"), a + QLatin1Char('\n') + b));
+  QVERIFY(write(QStringLiteral("to/f/x.gpg/.gpg-id"), a));
+  QCOMPARE(
+      pass.entriesMoveWouldWiden(QDir(store).filePath("from/f"),
+                                 QDir(store).filePath("to")),
+      QStringList{QDir(store).filePath(QStringLiteral("from/f/planted.gpg"))});
   // An entry whose recipients gpg cannot list is asked about.
   QVERIFY(QDir().mkpath(store + QStringLiteral("/odd")));
   QVERIFY(write(QStringLiteral("odd/.gpg-id"), a));

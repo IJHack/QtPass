@@ -267,6 +267,15 @@ protected:
    */
   auto entryHash(const QString &file) const -> QByteArray;
   /**
+   * @brief entryHash() of the entries under a folder that its list applies
+   * to, hidden ones included, as the re-encryption walks them. Not those
+   * below a `.gpg-id` of their own.
+   * @param folder The folder, absolute.
+   * @return The hashes by cleaned path.
+   */
+  auto entryHashesUnder(const QString &folder) const
+      -> QHash<QString, QByteArray>;
+  /**
    * @brief Re-encrypt single file with new recipients.
    * @param fileName File to re-encrypt.
    * @param recipients New recipient key IDs.
@@ -732,14 +741,34 @@ private:
     QString src;      ///< What was moved.
     QString destFile; ///< Where to: the entry's `.gpg` file, or the folder.
     QString fromList; ///< The `.gpg-id` that applied to it before.
+    /// That list's recipients, if verified; empty otherwise.
+    QStringList fromRecipients;
     /// Whether its git mv succeeded, once that has run (finished()).
     std::optional<bool> landed;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
+  /**
+   * @brief The run a settled move still needs, with what the user moved.
+   */
+  struct MovedReencrypt {
+    QString scope; ///< The entry's `.gpg` file, or the folder, cleaned.
+    /// SHA-256 of each entry when the move settled, before any later pull.
+    QHash<QString, QByteArray> entries;
+    QString toList; ///< The `.gpg-id` that applies where it landed.
+    /// The recipients where it came from; empty when unknown.
+    QStringList fromRecipients;
+    /// Those where it landed, sorted, before any later pull: the move is for
+    /// them. Empty when unknown.
+    QStringList toRecipients;
+    bool folder = false; ///< Whether a folder was moved, not an entry.
+  };
   /// What settled moves still need re-encrypted: one run each, started by
   /// startMovedReencrypts() once no run is in flight. Pushes wait for them.
-  QStringList m_movedToReencrypt;
+  QList<MovedReencrypt> m_movedToReencrypt;
+  /// The moved entry or folder the current run is for. Same lifetime as
+  /// m_reencryptTrusted.
+  std::optional<MovedReencrypt> m_moved;
   /// The deferred push (m_pushAfterReencrypt) includes one asked for by
   /// hand, which a hold (autoPushHeld()) does not stop.
   bool m_deferredPushByHand = false;
@@ -883,27 +912,42 @@ private:
   auto startReencryptRun(const QString &dir, ReencryptResult &result) -> bool;
   /**
    * @brief Whether an entry that would gain readers is taken without a
-   * question: the user moved or copied it in, or agreed to it in
-   * reencryptAlso() while its bytes and its list's keys are unchanged.
+   * question: the user moved or copied that entry in, or agreed to it in
+   * reencryptAlso(), and its bytes and its list are still the ones they did
+   * that with.
    * @param fileName The entry.
+   * @param gpgId The recipients of its list now, sorted.
    * @param listNow The keys its list encrypts to now.
    * @return Whether it is re-encrypted without asking.
    */
   [[nodiscard]] auto isTrustedEntry(const QString &fileName,
+                                    const QStringList &gpgId,
                                     const QSet<QString> &listNow) const -> bool;
   /**
    * @brief The keys of the list at @p gpgIdPath, worked out once per run.
    * @param gpgIdPath The `.gpg-id` the entry falls under.
    * @param gpgId The recipients read from it.
    * @param who The run's record; the result is kept in it.
-   * @return Its keys now and before Init() replaced it.
+   * @return Its keys now, and before Init() replaced it or, for a moved
+   *         folder, those of the list where it came from.
    */
   auto listKeysFor(const QString &gpgIdPath, const QStringList &gpgId,
                    WhoReads &who) -> const ListKeys &;
   /**
+   * @brief The keys an earlier list was encrypted to, asked of gpg once per
+   * run.
+   * @param recipients The lines of that list.
+   * @param lk The keys of the list that applies now.
+   * @param who The run's record of key IDs and names.
+   * @return Its keys; those of the list now, so that nobody counts as added
+   *         since, when it is empty or gpg cannot tell.
+   */
+  auto keysBefore(const QStringList &recipients, const ListKeys &lk,
+                  WhoReads &who) -> QSet<QString>;
+  /**
    * @brief Who would gain an entry by re-encrypting it to its list, other
-   * than those this change added, and who was taken off and still reads
-   * it.
+   * than those this change added (only to the entries they
+   * were added to, unchanged since), and who was taken off and still reads it.
    * @param fileName The entry.
    * @param keys The recipient key IDs it is encrypted to.
    * @param lk Its list's keys (listKeysFor()).
@@ -1088,8 +1132,23 @@ private:
    * an entry gains anyone on the new list other than those added.
    */
   struct PreviousList {
+    /**
+     * @brief An entry as Init() found it, before the run's pull: whom the
+     * change added since these recipients gains it while its bytes are these.
+     */
+    struct Entry {
+      QByteArray hash;        ///< SHA-256 of its bytes.
+      QStringList recipients; ///< The lines that applied to it then.
+    };
     QString gpgIdFile;      ///< The list Init() wrote, which now applies.
     QStringList recipients; ///< The lines that applied there before.
+    /// The lists replaced since, when a run between did not finish: whoever
+    /// is on one of them may have been given an entry, and still read it.
+    QList<QStringList> since = {};
+    /// The entries its list applied to (entryHashesUnder()) when Init()
+    /// replaced the list. With more than one Init() since the last full run,
+    /// each as the first of them that found it with its bytes did.
+    QHash<QString, Entry> entries = {};
   };
   /// Set by Init() for the run it starts and cleared by finishReencrypt().
   /// Written only on the owning thread while no worker runs.
@@ -1141,11 +1200,25 @@ private:
                                   const QString &gitOut, const QString &gitErr,
                                   const QString &gpgIdFile,
                                   const std::optional<PreviousList> &previous);
-  /// Entries or folders the current run re-encrypts whatever they are
-  /// encrypted to: what the user moved or copied there. Cleared by
-  /// finishReencrypt(); written only on the owning thread while no worker
-  /// runs.
-  QStringList m_reencryptTrusted;
+  /**
+   * @brief An entry the user moved or copied, as it was when they did.
+   */
+  struct Trusted {
+    QByteArray hash;        ///< SHA-256 of its bytes.
+    QStringList recipients; ///< Its list where it landed, sorted.
+  };
+  /**
+   * @brief The recipients that apply to an entry or folder.
+   * @param path The entry or folder.
+   * @return Them, sorted; empty when there are none or they do not verify.
+   */
+  auto recipientsAt(const QString &path) -> QStringList;
+  /// Entries the current run re-encrypts whatever they are encrypted to,
+  /// while they and their list are this: what the user moved or copied there,
+  /// one by one. Never a folder (m_moved), whose entries the user may not have
+  /// seen. Cleared by finishReencrypt(); written only on the owning thread
+  /// while no worker runs.
+  QHash<QString, Trusted> m_reencryptTrusted;
   /// What the user was shown for an entry: its bytes and its folder's keys.
   struct Agreed {
     QByteArray hash;       ///< SHA-256 of the entry's bytes.
