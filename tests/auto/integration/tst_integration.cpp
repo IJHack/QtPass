@@ -429,6 +429,7 @@ class tst_integration : public QObject {
 private Q_SLOTS:
   void imitatePass_entryPulledWhileAddingAUserIsHeld();
   void imitatePass_agreedEntryChangedByThePullIsHeld();
+  void imitatePass_heldMovedEntryKeepsThePushWaiting_data();
   void imitatePass_heldMovedEntryKeepsThePushWaiting();
   void imitatePass_readerThePullAddsWhereItLandsIsAskedAbout_data();
   void imitatePass_readerThePullAddsWhereItLandsIsAskedAbout();
@@ -5431,11 +5432,22 @@ void tst_integration::imitatePass_agreedEntryChangedByThePullIsHeld() {
 }
 
 /**
+ * @brief Whether the pull also takes the list away where the entry landed, so
+ *        that the one above applies.
+ */
+void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting_data() {
+  QTest::addColumn<bool>("listGone");
+  QTest::newRow("list stays") << false;
+  QTest::newRow("list gone") << true;
+}
+
+/**
  * @brief A moved entry the pull changed is held, and whoever was only on the
  *        list it came from still reads it: the automatic push waits for the
- *        answer, and goes once the user agreed.
+ *        answer, and goes once the user agreed to what is there then.
  */
 void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting() {
+  QFETCH(bool, listGone);
   const QString gitExe = QStandardPaths::findExecutable("git");
   if (gitExe.isEmpty())
     QSKIP("git not installed");
@@ -5477,6 +5489,9 @@ void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting() {
   // Another entry key2 reads, in place of the one the user moves.
   QVERIFY(QFile::remove(clone + "/theirs/x.gpg"));
   QVERIFY(QFile::copy(clone + "/theirs/other.gpg", clone + "/theirs/x.gpg"));
+  if (listGone) {
+    QVERIFY(QFile::remove(clone + "/mine/.gpg-id"));
+  }
   QVERIFY(runGit(clone, gitExe, {"commit", "-q", "-a", "-m", "swap"}));
   QVERIFY(runGit(clone, gitExe, {"push", "-q"}));
 
@@ -5502,6 +5517,31 @@ void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting() {
   QVERIFY2(pass.autoPushHeld(), "key2, not on this list, still reads it");
   QTest::qWait(1000);
   QVERIFY2(!pushed(), "pushed before the user answered");
+
+  if (!listGone) {
+    // The run after the answer pulls yet another one, which only someone on
+    // neither list reads: not what the user agreed to, so it is asked about
+    // again and the push still waits.
+    const QString key4 = generateNamedTestKey(
+        m_gnupgHome.path(), "QtPass Fourth Key", "qtpass-test4@localhost");
+    QVERIFY(!key4.isEmpty());
+    QCOMPARE(runGpg(m_gnupgHome.path(),
+                    {"--batch", "--yes", "--trust-model", "always", "-r", key4,
+                     "-o", clone + "/theirs/x.gpg", "-e"},
+                    QStringLiteral("other\n")),
+             0);
+    QVERIFY(runGit(clone, gitExe, {"commit", "-q", "-a", "-m", "again"}));
+    QVERIFY(runGit(clone, gitExe, {"push", "-q"}));
+    const QByteArray replacement = readFileBytes(clone + "/theirs/x.gpg");
+    endSpy.clear();
+    pass.reencryptAlso(unexpected.first().at(0).toString(), {landed}, s);
+    QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+    QCOMPARE(readFileBytes(landed), replacement);
+    QCOMPARE(unexpected.count(), 2);
+    QVERIFY2(pass.autoPushHeld(), "the entry still waits for an answer");
+    QTest::qWait(1000);
+    QVERIFY2(!pushed(), "pushed before the user answered");
+  }
 
   endSpy.clear();
   pass.reencryptAlso(unexpected.first().at(0).toString(), {landed}, s);

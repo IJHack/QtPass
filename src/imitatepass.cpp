@@ -2290,9 +2290,14 @@ auto ImitatePass::listKeysFor(const QString &gpgIdPath,
   fresh.now = keysEncryptedTo(gpgId, who.primaries, who.names);
   std::optional<QSet<QString>> before = fresh.now;
   if (m_moved) {
-    // A list inside the folder came along with it, and adds nobody.
-    if (m_moved->toList == QDir::cleanPath(gpgIdPath)) {
-      fresh.addsNobody = gpgId != m_moved->toRecipients;
+    // A list inside the folder came along with it: it adds nobody and took
+    // nobody off. For any other, whoever was on the list the move came from
+    // may still read an entry left as it is, also when the pull put another
+    // list in the place of the one the user moved it to.
+    const QString list = QDir::cleanPath(gpgIdPath);
+    if (!list.startsWith(m_moved->scope + QLatin1Char('/'))) {
+      fresh.addsNobody =
+          list != m_moved->toList || gpgId != m_moved->toRecipients;
       before = m_moved->fromRecipients.isEmpty()
                    ? std::nullopt
                    : keysEncryptedTo(m_moved->fromRecipients, who.primaries,
@@ -2639,8 +2644,10 @@ auto ImitatePass::settleAutoPushHold(const ReencryptResult &result,
   if (result.cancelled || result.aborted || !result.failed.isEmpty() ||
       stillRead) {
     holdAutoPush(m_reencryptScope);
-  } else if (!agreedRun || m_reencryptAgreed.contains(heldScope)) {
-    // Agreed to a moved entry: that is all its run had to cover.
+  } else if (!agreedRun || (m_reencryptAgreed.contains(heldScope) &&
+                            result.unexpected.isEmpty())) {
+    // Agreed to a moved entry, and it was still that one: that is all its
+    // run had to cover.
     releaseAutoPush(m_reencryptScope);
   }
   return stillRead;
