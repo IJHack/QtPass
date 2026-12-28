@@ -61,8 +61,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   with a clear message. Packagers building 1.8.x against Qt 5 need the
   `1.8` branch for that.
 - **The macOS dmg needs macOS 14.4 or newer.** It ships Qt 6.12, which
-  supports macOS 14.4 and later; 1.8 and the 2.0 release candidates ran on
-  macOS 13. The Windows installer still runs on Windows 10.
+  supports macOS 14.4 and later; 1.8 and the 2.0 release candidates up to
+  rc4 run on macOS 13. The Windows installer still runs on Windows 10.
 - **Ctrl+Q quits.** It used to close the window, which with "hide on close"
   meant hiding to the tray; that is Ctrl+W (File ▸ Close window) now. The
   window close button and Alt+F4 behave as before.

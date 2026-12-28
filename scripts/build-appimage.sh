@@ -19,6 +19,9 @@
 #             linuxdeploy runs here and inspects the freshly built binary,
 #             so there is no cross-building an AppImage this way.
 #   JOBS      parallel make jobs (default: nproc)
+#   MAX_GLIBC fail when a bundled file needs a newer glibc than this, such as
+#             2.39 (default: only print what is needed). The libraries come
+#             from this machine, so the AppImage runs on its glibc or newer.
 
 set -euo pipefail
 
@@ -210,5 +213,29 @@ echo "==> Bundling Qt and packaging"
 		--plugin qt \
 		--output appimage
 )
+
+# 5. glibc itself is never bundled: say which version the bundled files need.
+needed_glibc=""
+needed_by=""
+while IFS= read -r -d '' file; do
+	# objdump fails on what is no ELF file, such as an icon.
+	version="$({ objdump -p "${file}" 2>/dev/null || true; } |
+		sed -n 's/.* GLIBC_\([0-9][0-9.]*\)$/\1/p' | sort -V | tail -n 1)"
+	[ -n "${version}" ] || continue
+	if [ "$(printf '%s\n' "${needed_glibc}" "${version}" | sort -V | tail -n 1)" != "${needed_glibc}" ]; then
+		needed_glibc="${version}"
+		needed_by="${file#"${appdir}"/}"
+	fi
+done < <(find "${appdir}/usr" -type f -print0)
+if [ -z "${needed_glibc}" ]; then
+	echo "Error: could not read which glibc the AppImage needs (is objdump installed?)." >&2
+	exit 1
+fi
+echo "==> Needs glibc ${needed_glibc} (${needed_by})"
+if [ -n "${MAX_GLIBC:-}" ] &&
+	[ "$(printf '%s\n' "${MAX_GLIBC}" "${needed_glibc}" | sort -V | tail -n 1)" != "${MAX_GLIBC}" ]; then
+	echo "Error: that is newer than glibc ${MAX_GLIBC}; build on an older system." >&2
+	exit 1
+fi
 
 echo "==> Wrote ${out_dir}/${OUTPUT}"
