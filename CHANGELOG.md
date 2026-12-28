@@ -2121,6 +2121,193 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   syncs or mounts — see the FAQ entry
   [#1752](https://github.com/IJHack/QtPass/pull/1752)
 
+## [1.8.6](https://github.com/IJHack/QtPass/tree/v1.8.6) (2026-12-29)
+
+### Security <!-- markdownlint-disable-line MD024 -->
+
+- **What the pull before a re-encryption changes is asked about.** With the
+  native backend and automatic pull on, saving the recipients of a folder, or
+  agreeing to re-encrypt an entry that would gain a reader, pulls first.
+  Someone who can push to a shared store could use that pull to put a copy of
+  an entry they cannot read in the folder, or in place of the entry you had
+  agreed to, and it was re-encrypted to them. Whom you add now gets the entries
+  the folder had when you saved, and an agreement holds for the entry as you
+  were shown it. Anything the pull brought in or changed is left as it is and
+  asked about, or reported when QtPass cannot read it. If the pull changed the
+  recipient list you just saved, every entry that would gain a reader is asked
+  about; so is an entry you copied or agreed to when the pull changed the list
+  it follows, and an entry in a sub-folder whose own list the pull removed.
+  Found while following up a report by
+  [Inanna Malick](https://github.com/inanna-malick).
+- The Windows installer ships the newest Qt 6.12 patch release instead of
+  Qt 6.8.3. Open-source Qt 6.8 gets no more patch releases, so Qt fixes no
+  longer reached it. This brings the Qt fixes for CVE-2026-131915
+  (`QXmlStreamReader`) and CVE-2026-95611 (Qt SVG), which the code of QtPass
+  itself does not reach. CVE-2026-124650 (a crash when Qt loads a crafted
+  font from the system) is not fixed yet in any open-source Qt release; the
+  installer gets that fix with the next build after Qt releases it in 6.12
+  ([#2589](https://github.com/IJHack/QtPass/issues/2589)). The macOS dmg
+  stays on Qt 6.11, so it still runs on macOS 13.
+- "Copy Link Location" in the right-click menu of an entry, or of one of its
+  fields, copies the link as a secret: marked for clipboard history and
+  cleared with the autoclear. Qt's own action put it on the clipboard bare,
+  and a link can carry a token (scan finding ANT-2026-F6XDGDW8).
+- Ctrl+Insert (and F16) on a content search result copies it as a secret.
+  Only Ctrl+C was taken over by QtPass, so the other Copy keys put the
+  decrypted line on the clipboard without the hint that keeps it out of
+  clipboard history, and without the autoclear. Every Copy key now copies
+  the current result line as a secret; Ctrl+C there used to copy the
+  password of the entry selected in the hidden tree (scan finding
+  ANT-2026-8O2CHMNT).
+- The autoclear also takes a secret left in the primary selection. Drag
+  over a PIN, then Select All and Copy by keyboard: the whole text went to
+  the clipboard and replaced the PIN in what QtPass tracks, while the PIN
+  was still in the selection (middle-click paste on X11 and Wayland). It
+  stayed there past the autoclear. Both are tracked now (scan finding
+  ANT-2026-4LOQS7PG).
+- A shown password is never a link. With "Hide password" off, or with the
+  entry shown as it is, a password that looks like a web address (a reset
+  link, a URL with a token) was a link in the main window, and a click
+  handed it to the browser, its history and the command line of the URL
+  handler. The password row and the as-is view now show plain text; a web
+  address in a field or in the notes is still a link (scan finding
+  ANT-2026-BSMYXPM7).
+- A key's user ID is shown as one line of plain text. A line or paragraph
+  separator (U+2028, U+2029) in the user ID of a key drew a second line in
+  the Users dialog that read as the key's own details, and passed through
+  into messages that name a key. Those characters, control characters and
+  the bidirectional overrides are now shown as U+FFFD in the list, and left
+  out of messages (scan finding ANT-2026-L5TYQ24U).
+- A web address becomes a link only when it is plain ASCII. The link text
+  is the address as stored, so a right-to-left letter, a bidirectional
+  override or a look-alike letter in the host made a link read as another
+  address than the one it opens. Such an address now stays plain text (scan
+  findings ANT-2026-T20GJXZU and ANT-2026-OVE9IV9D).
+- The pass backend refuses a recipient list that is a symbolic link to a
+  file that is not there. pass and QtPass both pass over such a `.gpg-id`,
+  so the check of 1.8.5 for lists pass reads differently saw nothing wrong.
+  A rename in the store can then give the link its target, and pass reads
+  that file's lines as recipients, or as gpg options. A save below such a
+  list, and a move, copy or re-encryption of a folder that holds one, is
+  now refused (scan finding ANT-2026-MYROPA32).
+- The Git attributes that keep encrypted files byte-for-byte now also
+  protect a store that is a Git worktree, or a folder inside a larger
+  repository. They were only written when the store had a `.git` folder of
+  its own, so in those layouts a pushed `.gitattributes` could still make
+  Git rewrite the files QtPass commits until they no longer decrypt. A
+  larger repository is used only with Git on in QtPass, found where Git
+  itself would look, and its lines name only the store's folder (scan
+  finding ANT-2026-JWPWADT4).
+- With the `pass` backend and Git on, a save that Git did not record is
+  reported ("Saved, not committed"). pass stages a new entry with a plain
+  `git add`, which a pushed `.gitignore` rule such as `*.gpg` turns into
+  nothing, and exits 0: the entry was not committed or pushed, and a pull
+  could delete it, without a word (scan finding ANT-2026-L2LXMCPM). The
+  same goes for a move or copy whose entry Git did not record where pass
+  wrote it, and a delete whose removal Git did not commit ("Deleted, not
+  committed"; scan finding ANT-2026-V9DS85ER).
+- With the `pass` backend, Users (pass init) and moving or copying a folder
+  are refused when the folder holds a file or folder whose name is not
+  valid UTF-8. QtPass cannot see what lies behind such a name, a recipient
+  list that gives gpg an option included, while pass re-encrypts there
+  (scan finding ANT-2026-MYROPA32).
+- A delete is refused while a Git pull is queued or running. QtPass checks
+  that what you delete is no symbolic link and lies under none, but it
+  checked when you asked: a pull still in flight could turn the folder into
+  a link after that, and `pass rm -rf`, queued behind the pull, then emptied
+  what the link points to. Delete now says "Update in progress" and does
+  nothing until the pull has finished, in both backends (scan finding
+  ANT-2026-PME28PZX).
+- The question before an edit is asked for an entry whose name starts with
+  `:` too. 1.8.5 made such a name a name in the store, but this one check
+  still built the path the old way, did not find the entry, and let the edit
+  go to a wider recipient list without asking (scan finding
+  ANT-2026-70DZK0Q9).
+- The Git runs QtPass waits for (the check whether Git knows a file, the
+  commit of a recipient list, the pull and the backup commit before
+  re-encryption, the commit of a re-encrypted entry) now carry
+  `safe.bareRepository=explicit`, as the queued ones have since 1.8.5. They
+  ran with QtPass's own environment, so the guard against a repository
+  pushed into the store did not reach them (scan finding
+  ANT-2026-HJOPH9D4).
+
+### Bugfixes <!-- markdownlint-disable-line MD024 -->
+
+- Add password, Add folder and both Rename actions refuse a name or folder
+  that starts with a dot. The list, like `pass ls`, never shows such a name,
+  so the entry, or the folder with everything in it, was gone from QtPass
+  with no way to rename it back (scan ANT-2026-6JZX4S27).
+- Generate says so when pwgen fails, or exits without printing a password.
+  The password field was left as it was without a word, so OK saved an
+  empty password, or on Edit the old one (scan finding ANT-2026-XSIWQDME).
+- With the `pass` backend, a push the remote rejected is reported as the
+  failure it is, and so is one that left your commits where they were (the
+  remote unreachable, a login refused). `pass git push` ends with exit 0
+  whatever Git did, so QtPass took it for done, and after a save the
+  entry's refresh cleared Git's error from the output before you could
+  read it. A pull that stopped on a conflict, or did not merge the
+  remote's changes at all, is reported as failed too, also the one before
+  an edit (scan finding ANT-2026-4PDU903C).
+- Return right after typing in the search box, and `qtpass NAME` handed to
+  a running QtPass, open an entry that matches the text. Both acted before
+  the search had run, on the tree as the previous text had left it, and
+  opened its first entry. Down and then Return did the same (scan finding
+  ANT-2026-ROR8PEWK).
+- The Users dialog and the key list of the first-run setup show the
+  keyring when one key holds something gpg cannot handle, such as a subkey
+  of an unknown algorithm. gpg then exits with an error after a complete
+  listing; the dialog said "Could not fetch list of available GPG keys"
+  and did not open, and setup offered no key. A search for named keys that
+  gpg ends with an error still gives nothing (scan finding
+  ANT-2026-S38OMDEL).
+- The edit dialog does not load an entry with a line longer than its fields
+  hold (1 MiB of characters). 1.8.5 raised that limit and still cut a
+  longer line without a word; OK then saved the cut value over the entry.
+  The dialog now says the entry is too long to edit and keeps OK locked.
+  Showing and copying such an entry are unchanged (scan finding
+  ANT-2026-0OJ00WWX).
+- Deleting a folder that Git holds nothing of works with Git on, in the
+  native backend. A folder just made and still empty, or one with only files
+  that were never committed, stayed in the tree: QtPass asked `git rm` to
+  remove it, and Git knows no such path. Such a folder is now removed as it
+  is without Git, and no commit is made
+  ([#181](https://github.com/IJHack/QtPass/issues/181), ported from
+  [#2506](https://github.com/IJHack/QtPass/pull/2506)).
+- With the native backend, changing the recipients re-encrypts entries
+  whose name starts with a dot (`.env`) and entries in hidden folders
+  (`.aws/credentials`) too, as `pass init` does. They were left encrypted to
+  the previous recipients, a key just removed among them, while the run
+  reported success. Only `.git` and `.extensions` are left out, as pass
+  leaves them out (scan finding ANT-2026-4DLI3Z4U, ported from
+  [#2267](https://github.com/IJHack/QtPass/pull/2267) and
+  [#2561](https://github.com/IJHack/QtPass/pull/2561)).
+- With the native backend and "Automatically pull" on, the pull before an
+  edit and before a re-encryption runs in the store. It ran in the folder
+  QtPass was started from, so it pulled another repository or none. A
+  re-encryption also stops when the pull before it stopped in a merge, or
+  part way with the store behind its remote: the backup commit took the
+  pulled files as your own change (scan finding ANT-2026-K22L035R, ported
+  from [#2261](https://github.com/IJHack/QtPass/pull/2261)).
+- Pressing OK in the edit dialog without changing the notes keeps them as
+  the entry held them. The editor turns a carriage return, a Windows line
+  end, U+2028, U+2029 or U+FDD0 into a plain line break, so such notes were
+  rewritten on every save, even when only the password changed (scan
+  finding ANT-2026-S22NOKXC, ported from
+  [#2551](https://github.com/IJHack/QtPass/pull/2551)).
+
+### macOS
+
+- `scripts/release-mac.sh` can sign and notarize the `.dmg`. Set
+  `MAC_SIGN_IDENTITY` to a "Developer ID Application" identity and
+  `MAC_NOTARY_PROFILE` to a saved `notarytool` profile; without them the
+  build is unsigned as before. The script now builds the `.dmg` with
+  `create-dmg`, as the release workflow does, and no longer needs `pandoc`
+  or `appdmg` (ported from
+  [#1943](https://github.com/IJHack/QtPass/pull/1943)).
+- The app bundle says it is an application (`CFBundlePackageType`) and
+  carries its full version, which Gatekeeper wants from a notarized app
+  (ported from [#1953](https://github.com/IJHack/QtPass/pull/1953)).
+
 ## [1.8.5](https://github.com/IJHack/QtPass/tree/v1.8.5) (2026-11-30)
 
 ### Upgrade Notes <!-- markdownlint-disable-line MD024 -->
