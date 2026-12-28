@@ -13,7 +13,8 @@
   entries the folder had when you saved, and an agreement holds for the entry
   as you were shown it. Anything the pull brought in or changed is left as it
   is and asked about. If the pull changed the recipient list you just saved,
-  every entry that would gain a reader is asked about. Found while following
+  every entry that would gain a reader is asked about; so is an entry you
+  copied or agreed to when the pull changed the list it follows. Found while following
   up a report by [Inanna Malick](https://github.com/inanna-malick).
 - The Windows installer ships the newest Qt 6.12 patch release instead of
   Qt 6.8.3. Open-source Qt 6.8 gets no more patch releases, so Qt fixes no

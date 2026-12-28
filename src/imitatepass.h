@@ -430,9 +430,10 @@ private:
   QHash<QString, QByteArray> m_previousEntries;
   /// What the user was shown, or copied, when they chose to re-encrypt it.
   struct Trusted {
-    QByteArray hash; ///< SHA-256 of the entry's bytes.
-    /// Primary keys its list encrypts to; empty for a copy, which follows
-    /// the list of its folder.
+    QByteArray hash;  ///< SHA-256 of the entry's bytes.
+    QStringList list; ///< The recipients that applied to it, sorted.
+    /// Primary keys that list encrypted to; empty when it was not probed (a
+    /// copy) or gpg could not tell.
     QSet<QString> readers;
   };
   /// Entries this run re-encrypts whatever they are encrypted to, while they

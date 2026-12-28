@@ -107,16 +107,36 @@ auto gpgIdBytes(const QString &path) -> QByteArray {
                                                               : QByteArray();
 }
 
+/// The most bytes of an entry that are hashed: somewhat over the 64 MiB of
+/// plaintext gpg may return.
+constexpr qint64 kMaxEntryBytes = 65LL * 1024 * 1024;
+
 /**
- * @brief SHA-256 of an entry's bytes.
+ * @brief SHA-256 of an entry's bytes. A link to a file is read, as gpg reads
+ * it; one to a device, which may never end, is not.
  * @param path The entry.
- * @return The hash; empty when it cannot be read.
+ * @return The hash; empty when it is no regular file, too large, or cannot be
+ *         read.
  */
 auto entryHash(const QString &path) -> QByteArray {
   QFile file(path);
+  if (!QFileInfo(path).isFile() || !file.open(QIODevice::ReadOnly)) {
+    return {};
+  }
   QCryptographicHash hash(QCryptographicHash::Sha256);
-  return file.open(QIODevice::ReadOnly) && hash.addData(&file) ? hash.result()
-                                                               : QByteArray();
+  qint64 total = 0;
+  while (true) {
+    const QByteArray chunk = file.read(64LL * 1024);
+    if (chunk.isEmpty()) {
+      break;
+    }
+    total += chunk.size();
+    if (total > kMaxEntryBytes) {
+      return {};
+    }
+    hash.addData(chunk);
+  }
+  return file.error() == QFileDevice::NoError ? hash.result() : QByteArray();
 }
 
 /**
@@ -1349,7 +1369,8 @@ void ImitatePass::reencryptPath(const QString &dir) {
   }
   while (gpgFiles.hasNext()) {
     QString fileName = gpgFiles.next();
-    if (pruned(gpgFiles.fileInfo().path())) {
+    // Nor a link to a device, which is no entry: gpg may read it for ever.
+    if (pruned(gpgFiles.fileInfo().path()) || !gpgFiles.fileInfo().isFile()) {
       continue;
     }
     if (gpgFiles.fileInfo().path() != currentDir.path()) {
@@ -1393,7 +1414,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
     const auto chosen = m_reencryptTrusted.constFind(cleaned);
     const bool trusted =
         chosen != m_reencryptTrusted.constEnd() && !hash.isEmpty() &&
-        chosen->hash == hash &&
+        chosen->hash == hash && chosen->list == gpgId &&
         (chosen->readers.isEmpty() || chosen->readers == nowKeys);
     // The entry's recipients from gpg's status lines, not its translated
     // messages, and every key by its primary, so a rotated subkey is the
@@ -1404,7 +1425,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // user, as a list the probe cannot read is.
     if (!trusted && readerIds.isEmpty()) {
       unexpected << fileName;
-      m_lastUnexpected.insert(cleaned, {hash, nowKeys});
+      m_lastUnexpected.insert(cleaned, {hash, gpgId, nowKeys});
       continue;
     }
     if (!readerIds.isEmpty()) {
@@ -1423,7 +1444,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
       // A list the probe cannot read gives no answer: left for the user.
       if (now.isEmpty() || !gaining.isEmpty()) {
         unexpected << fileName;
-        m_lastUnexpected.insert(cleaned, {hash, nowKeys});
+        m_lastUnexpected.insert(cleaned, {hash, gpgId, nowKeys});
         continue;
       }
     }
@@ -1721,10 +1742,14 @@ void ImitatePass::Copy(const QString src, const QString dest,
                       .arg(commitName(from), commitName(destFile)));
   }
   // reecrypt all files under the new folder. What the user copied is
-  // re-encrypted whatever it was encrypted to, unless a pull changes it.
+  // re-encrypted whatever it was encrypted to, unless a pull changes it or
+  // the list that applies to it.
   if (destFileInfo.isFile()) {
     const QString copied = destFileInfo.absoluteFilePath();
-    m_reencryptTrusted = {{QDir::cleanPath(copied), {entryHash(copied), {}}}};
+    QStringList list = getRecipientList(copied, m_settings.passStore);
+    list.sort();
+    m_reencryptTrusted = {
+        {QDir::cleanPath(copied), {entryHash(copied), list, {}}}};
   }
   if (destFileInfo.isDir()) {
     reencryptPath(destFileInfo.absoluteFilePath());
