@@ -186,8 +186,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   once the folder moved. Now only whom the move adds gains the entries that
   moved; any other entry that would gain a reader is left as it is and asked
   about, as the `pass` backend already did. A moved or copied entry is also
-  asked about when the pull before the re-encryption changed it. Reported by
-  [Inanna Malick](https://github.com/inanna-malick).
+  asked about when the pull before the re-encryption changed it, or changed
+  the recipient list where it landed. Reported by [Inanna Malick](https://github.com/inanna-malick).
 - **Adding someone in the Users dialog gives them the entries the folder had
   then.** With the native backend and automatic pull on, saving the list pulls
   before it re-encrypts, and whom you added also got the entries that pull
