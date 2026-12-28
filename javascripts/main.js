@@ -63,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       var script = document.createElement("script");
-      script.src = "/javascripts/unlock.js?v=1.8.5-2";
+      script.src = "/javascripts/unlock.js?v=1.8.6-1";
       script.onload = function () {
         window.qtpassUnlock();
       };
@@ -262,7 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       var script = document.createElement("script");
-      script.src = "/javascripts/admin.js?v=1.8.5-2";
+      script.src = "/javascripts/admin.js?v=1.8.6-1";
       script.onload = function () {
         window.qtpassAdmin(office[0]);
       };
