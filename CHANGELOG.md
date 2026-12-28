@@ -186,7 +186,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   once the folder moved. Now only whom the move adds gains the entries that
   moved; any other entry that would gain a reader is left as it is and asked
   about, as the `pass` backend already did. A moved or copied entry is also
-  asked about when the pull before the re-encryption changed it.
+  asked about when the pull before the re-encryption changed it. Reported by
+  [Inanna Malick](https://github.com/inanna-malick).
+- **Adding someone in the Users dialog gives them the entries the folder had
+  then.** With the native backend and automatic pull on, saving the list pulls
+  before it re-encrypts, and whom you added also got the entries that pull
+  brought in or changed. Someone who can push could have a copy of an entry
+  they cannot read land that way, after you had looked at the folder. Such an
+  entry is now left as it is and asked about.
 - The Windows installer, the macOS dmg and the AppImage ship the newest Qt
   6.12 patch release instead of Qt 6.8.3 (Windows, AppImage) and 6.11
   (macOS). Open-source Qt 6.8 gets no more patch releases, so Qt fixes no

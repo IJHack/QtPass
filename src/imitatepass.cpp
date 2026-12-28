@@ -972,7 +972,7 @@ auto ImitatePass::previousListOf(const QString &path, const QString &gpgIdFile)
                              m_settings.passStore),
           &before, nullptr) &&
       !before.isEmpty()) {
-    return PreviousList{gpgIdFile, std::move(before)};
+    return PreviousList{gpgIdFile, std::move(before), entryHashesUnder(path)};
   }
   return std::nullopt;
 }
@@ -1307,6 +1307,18 @@ auto ImitatePass::entryHash(const QString &file) const -> QByteArray {
       m_settings.passStore, file, kMaxPlaintextBytes + 1024LL * 1024);
   return bytes ? QCryptographicHash::hash(*bytes, QCryptographicHash::Sha256)
                : QByteArray();
+}
+
+auto ImitatePass::entryHashesUnder(const QString &folder) const
+    -> QHash<QString, QByteArray> {
+  QHash<QString, QByteArray> hashes;
+  const QStringList entries =
+      Util::regularFilesUnder(folder, {QStringLiteral("*.gpg")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
+  for (const QString &entry : entries) {
+    hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+  }
+  return hashes;
 }
 
 auto ImitatePass::keysEncryptedTo(const QStringList &recipients,
@@ -2274,11 +2286,17 @@ auto ImitatePass::readerChangeOf(const QString &fileName,
   // should.
   QSet<QString> added = *lk.now;
   added.subtract(lk.before);
-  if (m_movedFolder) {
-    // Not one the run's own pull put in the moved folder, or changed there:
-    // that is not what the user moved.
-    const QByteArray moved = m_movedFolder->entries.value(fileName);
-    if (!added.isEmpty() && (moved.isEmpty() || entryHash(fileName) != moved)) {
+  if (!added.isEmpty()) {
+    // Not one the run's own pull put in the folder, or changed there: the
+    // user did not move it, or could not see it when adding someone.
+    const QString entry = QDir::cleanPath(fileName);
+    QByteArray known;
+    if (m_movedFolder) {
+      known = m_movedFolder->entries.value(entry);
+    } else if (m_previousList) {
+      known = m_previousList->entries.value(entry);
+    }
+    if (known.isEmpty() || entryHash(fileName) != known) {
       added.clear();
     }
   }
@@ -2900,16 +2918,12 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
     return;
   }
   // What moved, by its bytes: the run in flight, and this one, may pull.
-  QStringList entries{moved.scope};
   if (landed.isDir()) {
     moved.toList = toList;
     moved.fromRecipients = move.fromRecipients;
-    entries =
-        Util::regularFilesUnder(moved.scope, {QStringLiteral("*.gpg")}, nullptr,
-                                Util::HiddenEntries::FilesAndFolders);
-  }
-  for (const QString &entry : std::as_const(entries)) {
-    moved.entries.insert(entry, entryHash(entry));
+    moved.entries = entryHashesUnder(moved.scope);
+  } else {
+    moved.entries.insert(moved.scope, entryHash(moved.scope));
   }
   m_movedToReencrypt << std::move(moved);
 }

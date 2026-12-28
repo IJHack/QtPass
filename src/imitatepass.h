@@ -267,6 +267,14 @@ protected:
    */
   auto entryHash(const QString &file) const -> QByteArray;
   /**
+   * @brief entryHash() of every entry under a folder, hidden ones included,
+   * as the re-encryption walks them.
+   * @param folder The folder, absolute.
+   * @return The hashes by cleaned path.
+   */
+  auto entryHashesUnder(const QString &folder) const
+      -> QHash<QString, QByteArray>;
+  /**
    * @brief Re-encrypt single file with new recipients.
    * @param fileName File to re-encrypt.
    * @param recipients New recipient key IDs.
@@ -1109,6 +1117,9 @@ private:
   struct PreviousList {
     QString gpgIdFile;      ///< The list Init() wrote, which now applies.
     QStringList recipients; ///< The lines that applied there before.
+    /// SHA-256 of each entry under the folder when Init() replaced the list,
+    /// before the run's pull: whom the change added gains these alone.
+    QHash<QString, QByteArray> entries;
   };
   /// Set by Init() for the run it starts and cleared by finishReencrypt().
   /// Written only on the owning thread while no worker runs.
