@@ -542,8 +542,8 @@ auto RealPass::entriesMoveWouldWiden(const QString &src, const QString &dest)
   // folder lands. Whom that adds gains every entry, as a move means.
   const QString from = QDir::cleanPath(srcInfo.absoluteFilePath());
   const QStringList landing =
-      getRecipientList(Util::joinPath(target.written, QStringLiteral("x.gpg")),
-                       m_settings.passStore);
+      // With a separator: the folder's own list, whatever is in it.
+      getRecipientList(target.written + QLatin1Char('/'), m_settings.passStore);
   for (const QString &sub : passFoldersUnder(from, unreadable)) {
     const QFileInfoList entries = QDir(sub).entryInfoList(
         {QStringLiteral("*.gpg")}, QDir::Files | QDir::Hidden);

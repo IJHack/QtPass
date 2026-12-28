@@ -986,7 +986,8 @@ auto ImitatePass::previousListOf(const QString &path, const QString &gpgIdFile)
     -> std::optional<PreviousList> {
   QStringList before;
   if (loadVerifiedRecipients(
-          Pass::getGpgIdPath(QDir(path).filePath(QStringLiteral("x.gpg")),
+          // With a separator: the folder's own list, whatever is in it.
+          Pass::getGpgIdPath(QDir::cleanPath(path) + QLatin1Char('/'),
                              m_settings.passStore),
           &before, nullptr) &&
       !before.isEmpty()) {
@@ -1351,7 +1352,8 @@ auto ImitatePass::entryHashesUnder(const QString &folder) const
   const auto listOf = [this](const QString &file) {
     return QDir::cleanPath(getGpgIdPath(file, m_settings.passStore));
   };
-  const QString list = listOf(QDir(folder).filePath(QStringLiteral("x.gpg")));
+  // With a separator: the folder's own list, whatever is in it.
+  const QString list = listOf(QDir::cleanPath(folder) + QLatin1Char('/'));
   for (const QString &entry : entries) {
     // One under a list of its own is not given to whom this folder's adds,
     // also not when the pull removes that list.
