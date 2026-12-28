@@ -665,203 +665,205 @@ Thamani bado itahifadhiwa kama ilivyowekwa.</translation>
 <context>
     <name>ImitatePass</name>
     <message>
-        <location filename="../src/imitatepass.cpp" line="286"/>
-        <location filename="../src/imitatepass.cpp" line="530"/>
-        <location filename="../src/imitatepass.cpp" line="884"/>
+        <location filename="../src/imitatepass.cpp" line="357"/>
+        <location filename="../src/imitatepass.cpp" line="601"/>
+        <location filename="../src/imitatepass.cpp" line="961"/>
         <source>Check .gpg-id file signature!</source>
         <translation>Angalia saini ya faili ya .gpg-id!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="863"/>
+        <location filename="../src/imitatepass.cpp" line="940"/>
         <source>Signature for %1 is invalid.</source>
         <translation>Saini kwa %1 si sahihi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="293"/>
-        <location filename="../src/imitatepass.cpp" line="997"/>
+        <location filename="../src/imitatepass.cpp" line="364"/>
+        <location filename="../src/imitatepass.cpp" line="1074"/>
         <source>Can not edit</source>
         <translation>Haiwezi kuhariri</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="211"/>
-        <location filename="../src/imitatepass.cpp" line="217"/>
-        <location filename="../src/imitatepass.cpp" line="231"/>
+        <location filename="../src/imitatepass.cpp" line="282"/>
+        <location filename="../src/imitatepass.cpp" line="288"/>
+        <location filename="../src/imitatepass.cpp" line="302"/>
         <source>Git pull failed</source>
         <translation>Git pull imeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="212"/>
+        <location filename="../src/imitatepass.cpp" line="283"/>
         <source>Could not check the store for unmerged files after the pull. Check it with git before re-encrypting.</source>
         <translation>Haikuweza kuangalia kama hifadhi ina faili ambazo hazijaunganishwa baada ya pull. Iangalie kwa git kabla ya kusimba upya.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="218"/>
+        <location filename="../src/imitatepass.cpp" line="289"/>
         <source>The pull left the store with unmerged files. Resolve the conflict before re-encrypting.</source>
         <translation>Pull imeacha hifadhi ikiwa na faili zisizounganishwa. Tatua mgongano kabla ya kusimba fiche tena.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="232"/>
+        <location filename="../src/imitatepass.cpp" line="303"/>
         <source>The pull stopped before the store was up to date with its remote, and may have left files of the pulled commits in it. Check the store with git before re-encrypting.</source>
         <translation>Pull ilisimama kabla hifadhi haijasasishwa sawa na remote yake, na huenda imeacha ndani yake faili za commit zilizovutwa. Kagua hifadhi kwa git kabla ya kusimba fiche tena.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="238"/>
+        <location filename="../src/imitatepass.cpp" line="309"/>
         <source>Git pull failed, re-encrypting the store as it is</source>
         <translation>Git pull imeshindwa, inasimba fiche tena hifadhi jinsi ilivyo</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="294"/>
-        <location filename="../src/imitatepass.cpp" line="998"/>
+        <location filename="../src/imitatepass.cpp" line="365"/>
+        <location filename="../src/imitatepass.cpp" line="1075"/>
         <source>Could not read encryption key to use, .gpg-id file missing or invalid.</source>
         <translation>Haikuweza kusoma funguo ya usimbaji fiche kutumia, faili ya .gpg-id inakosekana au si sahihi.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="364"/>
+        <location filename="../src/imitatepass.cpp" line="435"/>
         <source>Refusing to delete through a link</source>
         <translation>Inakataa kufuta kupitia kiungo</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="365"/>
+        <location filename="../src/imitatepass.cpp" line="436"/>
         <source>&quot;%1&quot; lies under a symbolic link, so it is not in the store and was not deleted.</source>
         <translation>&quot;%1&quot; iko chini ya kiungo ishara, kwa hivyo haiko kwenye hifadhi na haikufutwa.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="408"/>
-        <location filename="../src/imitatepass.cpp" line="417"/>
+        <location filename="../src/imitatepass.cpp" line="479"/>
+        <location filename="../src/imitatepass.cpp" line="488"/>
         <source>Delete failed</source>
         <translation>Kufuta kumeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="409"/>
+        <location filename="../src/imitatepass.cpp" line="480"/>
         <source>Could not remove all of %1. What could be removed is gone; check what is left in it.</source>
         <translation>Haikuweza kuondoa %1 yote. Kilichoweza kuondolewa kimeondoka; kagua kilichobaki ndani yake.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="418"/>
+        <location filename="../src/imitatepass.cpp" line="489"/>
         <source>Could not remove %1: %2</source>
         <translation>Haikuweza kuondoa %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="466"/>
+        <location filename="../src/imitatepass.cpp" line="537"/>
         <source>Cannot update</source>
         <translation>Haiwezi kusasisha</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="467"/>
+        <location filename="../src/imitatepass.cpp" line="538"/>
         <source>Failed to open .gpg-id for writing.</source>
         <translation>Imeshindwa kufungua .gpg-id kwa kuandika.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="486"/>
+        <location filename="../src/imitatepass.cpp" line="557"/>
         <source>Check selected users!</source>
         <translation>Angalia watumiaji waliochaguliwa!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="487"/>
+        <location filename="../src/imitatepass.cpp" line="558"/>
         <source>None of the selected keys have a secret key available.
 You will not be able to decrypt any newly added passwords!</source>
         <translation>Hakuna funguo yoyote kati ya zilizochaguliwa inayo funguo ya siri inayopatikana.
 Hutaweza kusimua nenosiri lolote lililoongezwa mpya!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="525"/>
+        <location filename="../src/imitatepass.cpp" line="596"/>
         <source>GPG signing failed!</source>
         <translation>Kusaini kwa GPG kumeshindwa!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="526"/>
+        <location filename="../src/imitatepass.cpp" line="597"/>
         <source>Failed to sign %1.</source>
         <translation>Imeshindwa kusaini %1.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="652"/>
+        <location filename="../src/imitatepass.cpp" line="723"/>
         <source>No signing key!</source>
         <translation>Hakuna funguo ya kusaini!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="653"/>
+        <location filename="../src/imitatepass.cpp" line="724"/>
         <source>None of the secret signing keys is available.
 You will not be able to change the user list!</source>
         <translation>Hakuna funguo yoyote ya siri ya kusaini inayopatikana.
 Hutaweza kubadilisha orodha ya watumiaji!</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="851"/>
+        <location filename="../src/imitatepass.cpp" line="928"/>
         <source>The signing key %1 is held by more than one key: %2. gpg may judge a signature by any of them, so no signed recipient list is accepted. A key that holds someone else&apos;s signing key as a subkey was made to do so: look at it, and delete it if you did not expect it.</source>
         <translation>Funguo ya kusaini %1 inashikiliwa na funguo zaidi ya moja: %2. gpg inaweza kuthibitisha sahihi kwa yoyote kati yake, kwa hivyo hakuna orodha ya wapokeaji iliyosainiwa inayokubaliwa. Funguo inayoshikilia funguo ya kusaini ya mtu mwingine kama funguo ndogo ilitengenezwa kufanya hivyo kwa makusudi: ichunguze, na uifute kama hukuitarajia.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1065"/>
-        <location filename="../src/imitatepass.cpp" line="1276"/>
-        <location filename="../src/imitatepass.cpp" line="1362"/>
+        <location filename="../src/imitatepass.cpp" line="1142"/>
+        <location filename="../src/imitatepass.cpp" line="1380"/>
+        <location filename="../src/imitatepass.cpp" line="1389"/>
+        <location filename="../src/imitatepass.cpp" line="1480"/>
         <source>Re-encryption failed</source>
         <translation>Usimbaji fiche tena umeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1066"/>
+        <location filename="../src/imitatepass.cpp" line="1143"/>
         <source>Failed to replace %1. Original has been restored.</source>
         <translation>Imeshindwa kubadilisha %1. Asili imerejeshwa.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1096"/>
+        <location filename="../src/imitatepass.cpp" line="1173"/>
         <source>Creating backup commit</source>
         <translation>Inaunda hifadhi ya nakala ya chelezo</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1112"/>
-        <location filename="../src/imitatepass.cpp" line="1122"/>
+        <location filename="../src/imitatepass.cpp" line="1189"/>
+        <location filename="../src/imitatepass.cpp" line="1199"/>
         <source>Backup commit failed</source>
         <translation>Hifadhi ya nakala ya chelezo imeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1113"/>
+        <location filename="../src/imitatepass.cpp" line="1190"/>
         <source>Could not inspect git status. Re-encryption was aborted.</source>
         <translation>Haikuweza kukagua hali ya git. Usimbaji fiche tena umesitishwa.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1123"/>
+        <location filename="../src/imitatepass.cpp" line="1200"/>
         <source>Re-encryption was aborted because a git backup could not be created.</source>
         <translation>Usimbaji fiche tena umesitishwa kwa sababu hifadhi ya nakala ya git haikuweza kuundwa.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1175"/>
+        <location filename="../src/imitatepass.cpp" line="1252"/>
         <source>anyone on the list: who may read this entry cannot be told</source>
         <translation>yeyote kwenye orodha: haiwezekani kujua nani anaweza kusoma ingizo hili</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1210"/>
+        <location filename="../src/imitatepass.cpp" line="1295"/>
         <source>Re-encrypting from folder %1</source>
         <translation>Inasimba fiche tena kutoka folda %1</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="197"/>
-        <location filename="../src/imitatepass.cpp" line="1389"/>
+        <location filename="../src/imitatepass.cpp" line="268"/>
+        <location filename="../src/imitatepass.cpp" line="1507"/>
         <source>Updating password-store</source>
         <translation>Inasasisha hifadhi ya nenosiri</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1295"/>
+        <location filename="../src/imitatepass.cpp" line="1408"/>
         <source>GPG ID verification failed</source>
         <translation>Uthibitishaji wa GPG ID umeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1296"/>
+        <location filename="../src/imitatepass.cpp" line="1409"/>
         <source>Could not verify .gpg-id for directory.</source>
         <translation>Haikuweza kuthibitisha .gpg-id kwa saraka.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1693"/>
+        <location filename="../src/imitatepass.cpp" line="1823"/>
         <source>Git executable not configured, skipping git</source>
         <translation>Programu tekelezi ya Git haijasanidiwa, inaruka git</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1277"/>
-        <location filename="../src/imitatepass.cpp" line="1363"/>
+        <location filename="../src/imitatepass.cpp" line="1381"/>
+        <location filename="../src/imitatepass.cpp" line="1390"/>
+        <location filename="../src/imitatepass.cpp" line="1481"/>
         <source>Failed to re-encrypt %1</source>
         <translation>Imeshindwa kusimba fiche tena %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/imitatepass.cpp" line="1369"/>
+        <location filename="../src/imitatepass.cpp" line="1487"/>
         <source>Re-encryption left %n entry(s) as they were: they would gain readers. Not pushing.</source>
         <translation>
             <numerusform>Usimbaji fiche tena umeacha ingizo %n kama lilivyokuwa: lingepata wasomaji wapya. Haisukumi.</numerusform>
@@ -869,38 +871,38 @@ Hutaweza kubadilisha orodha ya watumiaji!</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1374"/>
+        <location filename="../src/imitatepass.cpp" line="1492"/>
         <source>Re-encryption completed: %1 succeeded, %2 failed</source>
         <translation>Usimbaji fiche tena umekamilika: %1 imefanikiwa, %2 imeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1380"/>
+        <location filename="../src/imitatepass.cpp" line="1498"/>
         <source>Re-encryption completed: %1 files re-encrypted</source>
         <translation>Usimbaji fiche tena umekamilika: faili %1 zimesimbwa fiche tena</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1549"/>
+        <location filename="../src/imitatepass.cpp" line="1667"/>
         <source>Move failed</source>
         <translation>Kuhamisha kumeshindwa</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1550"/>
+        <location filename="../src/imitatepass.cpp" line="1668"/>
         <source>Could not move %1 to %2.</source>
         <translation>Haikuweza kuhamisha %1 hadi %2.</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1613"/>
-        <location filename="../src/imitatepass.cpp" line="1621"/>
-        <location filename="../src/imitatepass.cpp" line="1628"/>
-        <location filename="../src/imitatepass.cpp" line="1638"/>
+        <location filename="../src/imitatepass.cpp" line="1731"/>
+        <location filename="../src/imitatepass.cpp" line="1739"/>
+        <location filename="../src/imitatepass.cpp" line="1746"/>
+        <location filename="../src/imitatepass.cpp" line="1756"/>
         <source>Copy failed</source>
         <translation>Kunakili kumeshindikana</translation>
     </message>
     <message>
-        <location filename="../src/imitatepass.cpp" line="1614"/>
-        <location filename="../src/imitatepass.cpp" line="1622"/>
-        <location filename="../src/imitatepass.cpp" line="1629"/>
-        <location filename="../src/imitatepass.cpp" line="1639"/>
+        <location filename="../src/imitatepass.cpp" line="1732"/>
+        <location filename="../src/imitatepass.cpp" line="1740"/>
+        <location filename="../src/imitatepass.cpp" line="1747"/>
+        <location filename="../src/imitatepass.cpp" line="1757"/>
         <source>Could not copy %1 to %2.</source>
         <translation>Haikuweza kunakili %1 hadi %2.</translation>
     </message>
