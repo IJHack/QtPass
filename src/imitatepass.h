@@ -422,8 +422,27 @@ private:
   QStringList m_previousRecipients;
   /// Init()'s .gpg-id, cleaned; empty outside its run.
   QString m_previousGpgIdFile;
-  /// Entries the user agreed to re-encrypt (reencryptAlso()).
-  QStringList m_reencryptTrusted;
+  /// The bytes of Init()'s .gpg-id as written: another list after the pull
+  /// is not the user's choice, and exempts no one. Nor does one that could
+  /// not be read (empty).
+  QByteArray m_writtenGpgId;
+  /// SHA-256 of each entry under Init()'s folder, before the run's pull:
+  /// whom the change added gains these alone.
+  QHash<QString, QByteArray> m_previousEntries;
+  /// What the user was shown, or copied, when they chose to re-encrypt it.
+  struct Trusted {
+    QByteArray hash;  ///< SHA-256 of the entry's bytes.
+    QStringList list; ///< The recipients that applied to it, sorted.
+    /// Primary keys that list encrypted to; empty when it was not probed (a
+    /// copy) or gpg could not tell.
+    QSet<QString> readers;
+    bool copied = false; ///< A copy: taken whatever keys the list names.
+  };
+  /// Entries this run re-encrypts whatever they are encrypted to, while they
+  /// are still what the user agreed to (reencryptAlso()) or copied.
+  QHash<QString, Trusted> m_reencryptTrusted;
+  /// The entries the last run left (unexpectedRecipients()), as it saw them.
+  QHash<QString, Trusted> m_lastUnexpected;
   int m_grepSeq = 0;
   QList<QThread *> m_grepThreads;
   QString m_transactionOutput;
