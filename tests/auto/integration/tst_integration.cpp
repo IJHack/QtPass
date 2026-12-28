@@ -306,11 +306,13 @@ class tst_integration : public QObject {
 
 private Q_SLOTS:
   void imitatePass_entryPulledWhileAddingAUserIsHeld();
+  void imitatePass_subfolderWhoseListThePullRemovesIsHeld();
   void imitatePass_agreedEntryChangedByThePullIsHeld();
   void imitatePass_listChangedByThePullAddsNobody();
   void imitatePass_readerThePullAddsLaterIsAskedAbout_data();
   void imitatePass_readerThePullAddsLaterIsAskedAbout();
   void imitatePass_linkToADeviceDoesNotStopTheUsersDialog();
+  void imitatePass_entryTooLargeToHashIsReported();
   void initTestCase();
   void cleanupTestCase();
 
@@ -3914,6 +3916,111 @@ void tst_integration::imitatePass_linkToADeviceDoesNotStopTheUsersDialog() {
   pass.Init(storeDir.path() + QLatin1Char('/'), {user});
   QCOMPARE(endSpy.count(), 1);
 #endif
+}
+
+/**
+ * @brief The user adds key2 to a folder, not to a sub-folder that has a list
+ *        of its own. When the run's pull removes that list, the folder's
+ *        applies there too; key2 gains the entry only once the user agrees.
+ */
+void tst_integration::imitatePass_subfolderWhoseListThePullRemovesIsHeld() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed");
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QTemporaryDir other;
+  QVERIFY(storeDir.isValid() && other.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QString team = storeDir.path() + "/team";
+  for (const QString &dir : {storeDir.path(), team, team + "/sub"}) {
+    QVERIFY(QDir().mkpath(dir));
+    QFile f(dir + "/.gpg-id");
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write((m_keyFingerprint + "\n").toUtf8());
+  }
+  const auto user = [](const QString &key) {
+    UserInfo u;
+    u.key_id = key;
+    u.have_secret = true;
+    u.enabled = true;
+    return u;
+  };
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  for (const QString &name :
+       {QStringLiteral("team/own"), QStringLiteral("team/sub/x")}) {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  QVERIFY(initGitRepo(storeDir.path(), gitExe));
+  QVERIFY(probeGit(storeDir.path(), gitExe, {"add", "-A"}));
+  QVERIFY(probeGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "store"}));
+  QString clone;
+  QVERIFY(cloneBesideRemote(storeDir.path(), other.path(), gitExe, &clone));
+  QVERIFY(QFile::remove(clone + "/team/sub/.gpg-id"));
+  QVERIFY(probeGit(clone, gitExe, {"commit", "-q", "-a", "-m", "list"}));
+  QVERIFY(probeGit(clone, gitExe, {"push", "-q"}));
+  s.gitExecutable = gitExe;
+  s.useGit = true;
+  s.addGPGId = true;
+  s.autoPull = true;
+  s.autoPush = false;
+  pass.init(s);
+  pass.updateEnv();
+  QtPassSettings::save(s);
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  QVERIFY(!sub2.isEmpty());
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.Init(team + QLatin1Char('/'),
+            {user(m_keyFingerprint), user(m_keyFingerprint2)});
+  QVERIFY2(!QFile::exists(team + "/sub/.gpg-id"),
+           "the pull did not remove the list");
+  // Control: the folder's own entry did follow the list.
+  QVERIFY(
+      recipientKeyIds(m_gnupgHome.path(), team + "/own.gpg").contains(sub2));
+  const QString file = team + "/sub/x.gpg";
+  QVERIFY2(!recipientKeyIds(m_gnupgHome.path(), file).contains(sub2),
+           "handed to key2 without a question");
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{file});
+}
+
+/**
+ * @brief An entry too large to hash cannot be held to a yes: it is reported,
+ *        not asked about, or the question would come back every time.
+ */
+void tst_integration::imitatePass_entryTooLargeToHashIsReported() {
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  QFile list(storeDir.path() + "/.gpg-id");
+  QVERIFY(list.open(QIODevice::WriteOnly));
+  list.write((m_keyFingerprint + "\n").toUtf8());
+  list.close();
+  QFile large(storeDir.path() + "/large.gpg");
+  QVERIFY(large.open(QIODevice::WriteOnly) && large.resize(66LL * 1024 * 1024));
+  large.close();
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy critical(&pass, &Pass::critical);
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  pass.reencryptPath(storeDir.path());
+  QCOMPARE(unexpected.count(), 0);
+  QCOMPARE(critical.count(), 1);
+  QVERIFY(
+      critical.first().at(1).toString().contains(QStringLiteral("large.gpg")));
 }
 
 QTEST_MAIN(tst_integration)

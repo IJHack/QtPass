@@ -140,18 +140,28 @@ auto entryHash(const QString &path) -> QByteArray {
 }
 
 /**
- * @brief entryHash() of every entry under a folder, hidden ones included.
+ * @brief entryHash() of the entries under a folder that its list applies to,
+ * hidden ones included. One below a `.gpg-id` of its own is not given to whom
+ * the folder's list adds, also not when a pull removes that list.
  * @param folder The folder.
+ * @param store The password store.
  * @return The hashes by cleaned path.
  */
-auto entryHashesUnder(const QString &folder) -> QHash<QString, QByteArray> {
+auto entryHashesUnder(const QString &folder, const QString &store)
+    -> QHash<QString, QByteArray> {
+  const auto listOf = [&store](const QString &file) {
+    return QDir::cleanPath(Pass::getGpgIdPath(file, store));
+  };
+  const QString list = listOf(QDir(folder).filePath(QStringLiteral("x.gpg")));
   QHash<QString, QByteArray> hashes;
   QDirIterator entries(folder, {QStringLiteral("*.gpg")},
                        QDir::Files | QDir::Hidden,
                        QDirIterator::Subdirectories);
   while (entries.hasNext()) {
     const QString entry = entries.next();
-    hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+    if (listOf(entry) == list) {
+      hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+    }
   }
   return hashes;
 }
@@ -745,7 +755,8 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   const QStringList previous = Pass::getRecipientList(
       QDir(path).filePath(QStringLiteral("x.gpg")), m_settings.passStore);
   // Before the run pulls: what a pull brings in is not what they are given.
-  const QHash<QString, QByteArray> entries = entryHashesUnder(path);
+  const QHash<QString, QByteArray> entries =
+      entryHashesUnder(path, m_settings.passStore);
   writeGpgIdFile(gpgIdFile, users);
   const QByteArray written = gpgIdBytes(gpgIdFile);
 
@@ -1367,6 +1378,19 @@ void ImitatePass::reencryptPath(const QString &dir) {
     emit critical(tr("Re-encryption failed"),
                   tr("Failed to re-encrypt %1").arg(folder));
   }
+  // An entry left for the user. Without a hash (too large, or unreadable) a
+  // yes cannot be held to it, and the question would come back every time:
+  // that one is a failure.
+  const auto leave = [&](const QString &file, const Trusted &shown) {
+    if (shown.hash.isEmpty()) {
+      failCount++;
+      emit critical(tr("Re-encryption failed"),
+                    tr("Failed to re-encrypt %1").arg(file));
+      return;
+    }
+    unexpected << file;
+    m_lastUnexpected.insert(QDir::cleanPath(file), shown);
+  };
   while (gpgFiles.hasNext()) {
     QString fileName = gpgFiles.next();
     // Nor a link to a device, which is no entry: gpg may read it for ever.
@@ -1424,8 +1448,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // Recipients gpg could not list give no answer either: left for the
     // user, as a list the probe cannot read is.
     if (!trusted && readerIds.isEmpty()) {
-      unexpected << fileName;
-      m_lastUnexpected.insert(cleaned, {hash, gpgId, nowKeys});
+      leave(fileName, {hash, gpgId, nowKeys});
       continue;
     }
     if (!readerIds.isEmpty()) {
@@ -1443,8 +1466,7 @@ void ImitatePass::reencryptPath(const QString &dir) {
       }
       // A list the probe cannot read gives no answer: left for the user.
       if (now.isEmpty() || !gaining.isEmpty()) {
-        unexpected << fileName;
-        m_lastUnexpected.insert(cleaned, {hash, gpgId, nowKeys});
+        leave(fileName, {hash, gpgId, nowKeys});
         continue;
       }
     }
@@ -1746,8 +1768,14 @@ void ImitatePass::Copy(const QString src, const QString dest,
   // the list that applies to it.
   if (destFileInfo.isFile()) {
     const QString copied = destFileInfo.absoluteFilePath();
-    QStringList list = getRecipientList(copied, m_settings.passStore);
-    list.sort();
+    // Only a regular file of a sane size: the run refuses any other, but it
+    // comes after this.
+    const QFileInfo listFile(getGpgIdPath(copied, m_settings.passStore));
+    QStringList list;
+    if (listFile.isFile() && listFile.size() <= kMaxGpgIdBytes) {
+      list = getRecipientList(copied, m_settings.passStore);
+      list.sort();
+    }
     m_reencryptTrusted = {
         {QDir::cleanPath(copied), {entryHash(copied), list, {}}}};
   }
