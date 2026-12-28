@@ -732,14 +732,31 @@ private:
     QString src;      ///< What was moved.
     QString destFile; ///< Where to: the entry's `.gpg` file, or the folder.
     QString fromList; ///< The `.gpg-id` that applied to it before.
+    /// For a folder, that list's recipients, if verified; empty otherwise.
+    QStringList fromRecipients;
     /// Whether its git mv succeeded, once that has run (finished()).
     std::optional<bool> landed;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
+  /**
+   * @brief The run a settled move still needs, with what the user moved.
+   */
+  struct MovedReencrypt {
+    QString scope; ///< The entry's `.gpg` file, or the folder, cleaned.
+    /// SHA-256 of each entry when the move settled, before any later pull.
+    QHash<QString, QByteArray> entries;
+    /// For a folder: the `.gpg-id` that applies where it landed.
+    QString toList;
+    /// For a folder: the recipients where it came from; empty when unknown.
+    QStringList fromRecipients;
+  };
   /// What settled moves still need re-encrypted: one run each, started by
   /// startMovedReencrypts() once no run is in flight. Pushes wait for them.
-  QStringList m_movedToReencrypt;
+  QList<MovedReencrypt> m_movedToReencrypt;
+  /// The moved folder the current run is for. Same lifetime as
+  /// m_reencryptTrusted.
+  std::optional<MovedReencrypt> m_movedFolder;
   /// The deferred push (m_pushAfterReencrypt) includes one asked for by
   /// hand, which a hold (autoPushHeld()) does not stop.
   bool m_deferredPushByHand = false;
@@ -883,8 +900,9 @@ private:
   auto startReencryptRun(const QString &dir, ReencryptResult &result) -> bool;
   /**
    * @brief Whether an entry that would gain readers is taken without a
-   * question: the user moved or copied it in, or agreed to it in
-   * reencryptAlso() while its bytes and its list's keys are unchanged.
+   * question: the user moved or copied that entry in, or agreed to it in
+   * reencryptAlso() (its list's keys unchanged too), and its bytes are still
+   * the ones they did that with.
    * @param fileName The entry.
    * @param listNow The keys its list encrypts to now.
    * @return Whether it is re-encrypted without asking.
@@ -896,14 +914,15 @@ private:
    * @param gpgIdPath The `.gpg-id` the entry falls under.
    * @param gpgId The recipients read from it.
    * @param who The run's record; the result is kept in it.
-   * @return Its keys now and before Init() replaced it.
+   * @return Its keys now, and before Init() replaced it or, for a moved
+   *         folder, those of the list where it came from.
    */
   auto listKeysFor(const QString &gpgIdPath, const QStringList &gpgId,
                    WhoReads &who) -> const ListKeys &;
   /**
    * @brief Who would gain an entry by re-encrypting it to its list, other
-   * than those this change added, and who was taken off and still reads
-   * it.
+   * than those this change added (for a moved folder, only to the entries
+   * that moved), and who was taken off and still reads it.
    * @param fileName The entry.
    * @param keys The recipient key IDs it is encrypted to.
    * @param lk Its list's keys (listKeysFor()).
@@ -1141,11 +1160,12 @@ private:
                                   const QString &gitOut, const QString &gitErr,
                                   const QString &gpgIdFile,
                                   const std::optional<PreviousList> &previous);
-  /// Entries or folders the current run re-encrypts whatever they are
-  /// encrypted to: what the user moved or copied there. Cleared by
-  /// finishReencrypt(); written only on the owning thread while no worker
-  /// runs.
-  QStringList m_reencryptTrusted;
+  /// Entries the current run re-encrypts whatever they are encrypted to,
+  /// while their SHA-256 is this: what the user moved or copied there, one by
+  /// one. Never a folder (m_movedFolder), whose entries the user may not have
+  /// seen. Cleared by finishReencrypt(); written only on the owning thread
+  /// while no worker runs.
+  QHash<QString, QByteArray> m_reencryptTrusted;
   /// What the user was shown for an entry: its bytes and its folder's keys.
   struct Agreed {
     QByteArray hash;       ///< SHA-256 of the entry's bytes.
