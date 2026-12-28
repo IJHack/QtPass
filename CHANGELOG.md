@@ -4,6 +4,17 @@
 
 ### Security
 
+- **What the pull before a re-encryption changes is asked about.** With the
+  native backend and automatic pull on, saving the recipients of a folder, or
+  agreeing to re-encrypt an entry that would gain a reader, pulls first.
+  Someone who can push to a shared store could use that pull to put a copy of
+  an entry they cannot read in the folder, or in place of the entry you had
+  agreed to, and it was re-encrypted to them. Whom you add now gets the
+  entries the folder had when you saved, and an agreement holds for the entry
+  as you were shown it. Anything the pull brought in or changed is left as it
+  is and asked about. If the pull changed the recipient list you just saved,
+  every entry that would gain a reader is asked about. Found while following
+  up a report by [Inanna Malick](https://github.com/inanna-malick).
 - The Windows installer ships the newest Qt 6.12 patch release instead of
   Qt 6.8.3. Open-source Qt 6.8 gets no more patch releases, so Qt fixes no
   longer reached it. This brings the Qt fixes for CVE-2026-131915

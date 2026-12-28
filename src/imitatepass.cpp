@@ -3,6 +3,7 @@
 #include "imitatepass.h"
 #include "executor.h"
 #include "util.h"
+#include <QCryptographicHash>
 #include <QDirIterator>
 #include <QElapsedTimer>
 #include <QFile>
@@ -93,6 +94,46 @@ auto readBoundedRegularFile(const QString &path, qint64 maxBytes,
   *bytes = file.read(maxBytes + 1);
   return bytes->size() <= maxBytes;
 #endif
+}
+
+/**
+ * @brief The bytes of a recipients file.
+ * @param path The `.gpg-id`.
+ * @return Its bytes; empty when it is no regular file or cannot be read.
+ */
+auto gpgIdBytes(const QString &path) -> QByteArray {
+  QByteArray bytes;
+  return readBoundedRegularFile(path, kMaxGpgIdBytes, &bytes) ? bytes
+                                                              : QByteArray();
+}
+
+/**
+ * @brief SHA-256 of an entry's bytes.
+ * @param path The entry.
+ * @return The hash; empty when it cannot be read.
+ */
+auto entryHash(const QString &path) -> QByteArray {
+  QFile file(path);
+  QCryptographicHash hash(QCryptographicHash::Sha256);
+  return file.open(QIODevice::ReadOnly) && hash.addData(&file) ? hash.result()
+                                                               : QByteArray();
+}
+
+/**
+ * @brief entryHash() of every entry under a folder, hidden ones included.
+ * @param folder The folder.
+ * @return The hashes by cleaned path.
+ */
+auto entryHashesUnder(const QString &folder) -> QHash<QString, QByteArray> {
+  QHash<QString, QByteArray> hashes;
+  QDirIterator entries(folder, {QStringLiteral("*.gpg")},
+                       QDir::Files | QDir::Hidden,
+                       QDirIterator::Subdirectories);
+  while (entries.hasNext()) {
+    const QString entry = entries.next();
+    hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+  }
+  return hashes;
 }
 
 } // namespace
@@ -683,7 +724,10 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   // one is asked about (reencryptPath()).
   const QStringList previous = Pass::getRecipientList(
       QDir(path).filePath(QStringLiteral("x.gpg")), m_settings.passStore);
+  // Before the run pulls: what a pull brings in is not what they are given.
+  const QHash<QString, QByteArray> entries = entryHashesUnder(path);
   writeGpgIdFile(gpgIdFile, users);
+  const QByteArray written = gpgIdBytes(gpgIdFile);
 
   if (!signingKeys.isEmpty()) {
     if (!signGpgIdFile(gpgIdFile, signingKeys)) {
@@ -700,6 +744,8 @@ void ImitatePass::Init(QString path, const QList<UserInfo> &users) {
   }
   m_previousRecipients = previous;
   m_previousGpgIdFile = QDir::cleanPath(gpgIdFile);
+  m_previousEntries = entries;
+  m_writtenGpgId = written;
   reencryptPath(path);
   if (useGit) {
     // Same contract the asynchronous add/commit transaction used to provide:
@@ -1193,9 +1239,14 @@ auto ImitatePass::readersAnEditWouldAdd(const QString &file) -> QStringList {
 }
 
 void ImitatePass::reencryptAlso(const QString &dir, const QStringList &files) {
+  // Each as the user was shown it: one changed since (the run pulls first)
+  // is named again rather than taken.
   m_reencryptTrusted.clear();
   for (const QString &file : files) {
-    m_reencryptTrusted << QDir::cleanPath(file);
+    const auto shown = m_lastUnexpected.constFind(QDir::cleanPath(file));
+    if (shown != m_lastUnexpected.constEnd()) {
+      m_reencryptTrusted.insert(shown.key(), shown.value());
+    }
   }
   reencryptPath(dir);
 }
@@ -1205,13 +1256,22 @@ void ImitatePass::reencryptPath(const QString &dir) {
   const auto forget = qScopeGuard([this] {
     m_previousRecipients.clear();
     m_previousGpgIdFile.clear();
+    m_previousEntries.clear();
+    m_writtenGpgId.clear();
     m_reencryptTrusted.clear();
   });
+  m_lastUnexpected.clear();
   emit statusMsg(tr("Re-encrypting from folder %1").arg(dir), 3000);
   emit startReencryptPath();
   if (!pullBeforeReencrypt()) {
     emit endReencryptPath();
     return;
+  }
+
+  // A list the pull changed holds keys the user did not add here.
+  if (!m_previousGpgIdFile.isEmpty() &&
+      gpgIdBytes(m_previousGpgIdFile) != m_writtenGpgId) {
+    m_previousRecipients.clear();
   }
 
   // Create backup before re-encryption - abort if it fails
@@ -1328,11 +1388,13 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // otherwise be handed to them. Taking readers away, and what the user
     // agreed to, go on as before.
     const QString cleaned = QDir::cleanPath(fileName);
-    const bool trusted = std::any_of(
-        m_reencryptTrusted.cbegin(), m_reencryptTrusted.cend(),
-        [&cleaned](const QString &path) {
-          return cleaned == path || cleaned.startsWith(path + QLatin1Char('/'));
-        });
+    const QByteArray hash = entryHash(fileName);
+    const QSet<QString> nowKeys = primaryKeysOf(now, primaries, false);
+    const auto chosen = m_reencryptTrusted.constFind(cleaned);
+    const bool trusted =
+        chosen != m_reencryptTrusted.constEnd() && !hash.isEmpty() &&
+        chosen->hash == hash &&
+        (chosen->readers.isEmpty() || chosen->readers == nowKeys);
     // The entry's recipients from gpg's status lines, not its translated
     // messages, and every key by its primary, so a rotated subkey is the
     // same reader.
@@ -1342,21 +1404,26 @@ void ImitatePass::reencryptPath(const QString &dir) {
     // user, as a list the probe cannot read is.
     if (!trusted && readerIds.isEmpty()) {
       unexpected << fileName;
+      m_lastUnexpected.insert(cleaned, {hash, nowKeys});
       continue;
     }
     if (!readerIds.isEmpty()) {
       const QSet<QString> readers =
           primaryKeysOf(QSet<QString>(readerIds.cbegin(), readerIds.cend()),
                         primaries, false);
-      const QSet<QString> nowKeys = primaryKeysOf(now, primaries, false);
       QSet<QString> gaining = nowKeys;
       gaining.subtract(readers);
-      QSet<QString> added = nowKeys;
-      added.subtract(primaryKeysOf(before, primaries, false));
-      gaining.subtract(added);
+      // Whom Init() added gains the entries the folder had then, not one the
+      // pull brought in or changed.
+      if (!hash.isEmpty() && m_previousEntries.value(cleaned) == hash) {
+        QSet<QString> added = nowKeys;
+        added.subtract(primaryKeysOf(before, primaries, false));
+        gaining.subtract(added);
+      }
       // A list the probe cannot read gives no answer: left for the user.
       if (now.isEmpty() || !gaining.isEmpty()) {
         unexpected << fileName;
+        m_lastUnexpected.insert(cleaned, {hash, nowKeys});
         continue;
       }
     }
@@ -1654,9 +1721,11 @@ void ImitatePass::Copy(const QString src, const QString dest,
                       .arg(commitName(from), commitName(destFile)));
   }
   // reecrypt all files under the new folder. What the user copied is
-  // re-encrypted whatever it was encrypted to.
-  m_reencryptTrusted =
-      QStringList{QDir::cleanPath(destFileInfo.absoluteFilePath())};
+  // re-encrypted whatever it was encrypted to, unless a pull changes it.
+  if (destFileInfo.isFile()) {
+    const QString copied = destFileInfo.absoluteFilePath();
+    m_reencryptTrusted = {{QDir::cleanPath(copied), {entryHash(copied), {}}}};
+  }
   if (destFileInfo.isDir()) {
     reencryptPath(destFileInfo.absoluteFilePath());
   } else if (destFileInfo.isFile()) {
