@@ -193,7 +193,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   before it re-encrypts, and whom you added also got the entries that pull
   brought in or changed. Someone who can push could have a copy of an entry
   they cannot read land that way, after you had looked at the folder. Such an
-  entry is now left as it is and asked about.
+  entry is now left as it is and asked about, and so is one in a sub-folder
+  whose own recipient list that pull removed.
 - The Windows installer, the macOS dmg and the AppImage ship the newest Qt
   6.12 patch release instead of Qt 6.8.3 (Windows, AppImage) and 6.11
   (macOS). Open-source Qt 6.8 gets no more patch releases, so Qt fixes no

@@ -428,6 +428,7 @@ class tst_integration : public QObject {
 
 private Q_SLOTS:
   void imitatePass_entryPulledWhileAddingAUserIsHeld();
+  void imitatePass_subfolderWhoseListThePullRemovesIsHeld();
   void imitatePass_agreedEntryChangedByThePullIsHeld();
   void imitatePass_heldMovedEntryKeepsThePushWaiting_data();
   void imitatePass_heldMovedEntryKeepsThePushWaiting();
@@ -5814,6 +5815,82 @@ void tst_integration::imitatePass_whoALaterSaveRemovesKeepsThePushWaiting() {
     QVERIFY(!recipientKeyIds(m_gnupgHome.path(), team + name).contains(sub2));
   }
   QVERIFY2(pass.autoPushHeld(), "key2, removed again, still reads it");
+}
+
+/**
+ * @brief The user adds key2 to a folder, not to a sub-folder that has a list
+ *        of its own. When the run's pull removes that list, the folder's
+ *        applies there too; key2 gains the entry only once the user agrees.
+ */
+void tst_integration::imitatePass_subfolderWhoseListThePullRemovesIsHeld() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed");
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QTemporaryDir other;
+  QVERIFY(storeDir.isValid() && other.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QString team = storeDir.path() + "/team";
+  for (const QString &dir : {storeDir.path(), team, team + "/sub"}) {
+    QVERIFY(QDir().mkpath(dir));
+    QFile f(dir + "/.gpg-id");
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write((m_keyFingerprint + "\n").toUtf8());
+  }
+  const auto user = [](const QString &key) {
+    UserInfo u;
+    u.key_id = key;
+    u.have_secret = true;
+    u.enabled = true;
+    return u;
+  };
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  for (const QString &name :
+       {QStringLiteral("team/own"), QStringLiteral("team/sub/x")}) {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  QVERIFY(initGitRepo(storeDir.path(), gitExe));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"add", "-A"}));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "store"}));
+  QString clone;
+  QVERIFY(cloneBesideRemote(storeDir.path(), other.path(), gitExe, &clone));
+  QVERIFY(QFile::remove(clone + "/team/sub/.gpg-id"));
+  QVERIFY(runGit(clone, gitExe, {"commit", "-q", "-a", "-m", "list"}));
+  QVERIFY(runGit(clone, gitExe, {"push", "-q"}));
+  s.gitExecutable = gitExe;
+  s.useGit = true;
+  s.addGPGId = true;
+  s.autoPull = true;
+  s.autoPush = false;
+  pass.init(s);
+  pass.updateEnv();
+  QtPassSettings::save(s);
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  QVERIFY(!sub2.isEmpty());
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.Init(team + QLatin1Char('/'),
+            {user(m_keyFingerprint), user(m_keyFingerprint2)});
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+  QVERIFY2(!QFile::exists(team + "/sub/.gpg-id"),
+           "the pull did not remove the list");
+  // Control: the folder's own entry did follow the list.
+  QVERIFY(
+      recipientKeyIds(m_gnupgHome.path(), team + "/own.gpg").contains(sub2));
+  const QString file = team + "/sub/x.gpg";
+  QVERIFY2(!recipientKeyIds(m_gnupgHome.path(), file).contains(sub2),
+           "handed to key2 without a question");
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{file});
 }
 
 QTEST_MAIN(tst_integration)

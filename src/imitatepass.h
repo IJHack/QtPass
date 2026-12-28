@@ -267,8 +267,9 @@ protected:
    */
   auto entryHash(const QString &file) const -> QByteArray;
   /**
-   * @brief entryHash() of every entry under a folder, hidden ones included,
-   * as the re-encryption walks them.
+   * @brief entryHash() of the entries under a folder that its list applies
+   * to, hidden ones included, as the re-encryption walks them. Not those
+   * below a `.gpg-id` of their own.
    * @param folder The folder, absolute.
    * @return The hashes by cleaned path.
    */
@@ -1144,9 +1145,9 @@ private:
     /// The lists replaced since, when a run between did not finish: whoever
     /// is on one of them may have been given an entry, and still read it.
     QList<QStringList> since = {};
-    /// Every entry under the folder when Init() replaced the list. With more
-    /// than one Init() since the last full run, each as the first of them
-    /// that found it with its bytes did.
+    /// The entries its list applied to (entryHashesUnder()) when Init()
+    /// replaced the list. With more than one Init() since the last full run,
+    /// each as the first of them that found it with its bytes did.
     QHash<QString, Entry> entries = {};
   };
   /// Set by Init() for the run it starts and cleared by finishReencrypt().

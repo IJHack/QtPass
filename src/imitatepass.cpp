@@ -1348,8 +1348,16 @@ auto ImitatePass::entryHashesUnder(const QString &folder) const
   const QStringList entries =
       Util::regularFilesUnder(folder, {QStringLiteral("*.gpg")}, nullptr,
                               Util::HiddenEntries::FilesAndFolders);
+  const auto listOf = [this](const QString &file) {
+    return QDir::cleanPath(getGpgIdPath(file, m_settings.passStore));
+  };
+  const QString list = listOf(QDir(folder).filePath(QStringLiteral("x.gpg")));
   for (const QString &entry : entries) {
-    hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+    // One under a list of its own is not given to whom this folder's adds,
+    // also not when the pull removes that list.
+    if (listOf(entry) == list) {
+      hashes.insert(QDir::cleanPath(entry), entryHash(entry));
+    }
   }
   return hashes;
 }
