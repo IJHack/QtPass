@@ -890,6 +890,12 @@
     <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_pending_move-members.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_moved_reencrypt.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_moved_reencrypt-members.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_pending_insert.html</loc>
   </url>
   <url>
@@ -912,6 +918,18 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_previous_list-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_previous_list_1_1_entry.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_previous_list_1_1_entry-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_trusted.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_trusted-members.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/struct_imitate_pass_1_1_agreed.html</loc>

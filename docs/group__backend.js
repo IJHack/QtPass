@@ -10,8 +10,17 @@ var group__backend =
       [ "PendingMove", "struct_imitate_pass_1_1_pending_move.html", [
         [ "destFile", "struct_imitate_pass_1_1_pending_move.html#aa0f8e48e4e9dba13a43698c191e232fb", null ],
         [ "fromList", "struct_imitate_pass_1_1_pending_move.html#aae21844972c7a3dec073474296acbaca", null ],
+        [ "fromRecipients", "struct_imitate_pass_1_1_pending_move.html#ab055bdbacc7e4e07641f97d460397a51", null ],
         [ "landed", "struct_imitate_pass_1_1_pending_move.html#ab37e6953543c6864bdd9326e3f8f4165", null ],
         [ "src", "struct_imitate_pass_1_1_pending_move.html#a2d31b186e51a677de5bbb685bc8ed259", null ]
+      ] ],
+      [ "MovedReencrypt", "struct_imitate_pass_1_1_moved_reencrypt.html", [
+        [ "entries", "struct_imitate_pass_1_1_moved_reencrypt.html#ae3606fbcf20029687cbc2588b0fd66e1", null ],
+        [ "folder", "struct_imitate_pass_1_1_moved_reencrypt.html#a4cc5b0e9fbd384d7665bb4ee0b3511b0", null ],
+        [ "fromRecipients", "struct_imitate_pass_1_1_moved_reencrypt.html#ae9f4121300eefbabe1f76e6ea3e12f7c", null ],
+        [ "scope", "struct_imitate_pass_1_1_moved_reencrypt.html#a81d0680749134d6a4a64ba0153408bfa", null ],
+        [ "toList", "struct_imitate_pass_1_1_moved_reencrypt.html#a19e7be4d31d2f0ffbfdd0cd8bc024337", null ],
+        [ "toRecipients", "struct_imitate_pass_1_1_moved_reencrypt.html#aeb87272a7595f7847fcf8c37898fbbe0", null ]
       ] ],
       [ "PendingInsert", "struct_imitate_pass_1_1_pending_insert.html", [
         [ "file", "struct_imitate_pass_1_1_pending_insert.html#a84a8e10430f4315a1ecb383cd5806333", null ],
@@ -28,8 +37,18 @@ var group__backend =
         [ "file", "struct_imitate_pass_1_1_written_gpg_id.html#a56b7913301462eb9d5b7b0633c9531b4", null ]
       ] ],
       [ "PreviousList", "struct_imitate_pass_1_1_previous_list.html", [
+        [ "Entry", "struct_imitate_pass_1_1_previous_list_1_1_entry.html", [
+          [ "hash", "struct_imitate_pass_1_1_previous_list_1_1_entry.html#afbcd9e6d76769485e2335e688f95f149", null ],
+          [ "recipients", "struct_imitate_pass_1_1_previous_list_1_1_entry.html#a60e1151d7fb8a929cb317071e05b6b3f", null ]
+        ] ],
+        [ "entries", "struct_imitate_pass_1_1_previous_list.html#a012012bb96c676d5327d901260ead492", null ],
         [ "gpgIdFile", "struct_imitate_pass_1_1_previous_list.html#a397a7f826ae68d2c87149b85bf126d30", null ],
-        [ "recipients", "struct_imitate_pass_1_1_previous_list.html#a77a628d06cce5418271c94c74e7b5c9a", null ]
+        [ "recipients", "struct_imitate_pass_1_1_previous_list.html#a77a628d06cce5418271c94c74e7b5c9a", null ],
+        [ "since", "struct_imitate_pass_1_1_previous_list.html#aa56b0d9b7648566ebc54ea64617717b6", null ]
+      ] ],
+      [ "Trusted", "struct_imitate_pass_1_1_trusted.html", [
+        [ "hash", "struct_imitate_pass_1_1_trusted.html#a4dba11c34ffa0fcf1829005bcbbdf166", null ],
+        [ "recipients", "struct_imitate_pass_1_1_trusted.html#ad7a939ccb41f05e6b3adbcae17b9593b", null ]
       ] ],
       [ "Agreed", "struct_imitate_pass_1_1_agreed.html", [
         [ "hash", "struct_imitate_pass_1_1_agreed.html#a8b0bad277cf935edbfb9b1ff7325ebe6", null ],
@@ -51,11 +70,15 @@ var group__backend =
         [ "walked", "struct_imitate_pass_1_1_reencrypt_result.html#ae051387da6490e4d9da3b1d09b65b660", null ]
       ] ],
       [ "ListKeys", "struct_imitate_pass_1_1_list_keys.html", [
+        [ "addsNobody", "struct_imitate_pass_1_1_list_keys.html#a66472a0c09a2a7373bed1e4a6ddd465e", null ],
         [ "before", "struct_imitate_pass_1_1_list_keys.html#a1d1fdd55010db45c8b4c8f28e482c9a4", null ],
         [ "beforeUnknown", "struct_imitate_pass_1_1_list_keys.html#a2fc129d7d091d290b6267d9109fd7326", null ],
-        [ "now", "struct_imitate_pass_1_1_list_keys.html#a0d047d1ec3021614a7627e676e428f97", null ]
+        [ "now", "struct_imitate_pass_1_1_list_keys.html#a0d047d1ec3021614a7627e676e428f97", null ],
+        [ "replaced", "struct_imitate_pass_1_1_list_keys.html#ac8755e84efb5a2548dc6d2b795a1b038", null ],
+        [ "since", "struct_imitate_pass_1_1_list_keys.html#a31e24028ca5cf5fc22182b3c11205dff", null ]
       ] ],
       [ "WhoReads", "struct_imitate_pass_1_1_who_reads.html", [
+        [ "earlier", "struct_imitate_pass_1_1_who_reads.html#a89ea2db96bb10a2403b11aaf50a7b191", null ],
         [ "lists", "struct_imitate_pass_1_1_who_reads.html#ac63d8bb323bc5242b7f68e9991de45ae", null ],
         [ "names", "struct_imitate_pass_1_1_who_reads.html#a16c9afebee594e6439bed71530f7589c", null ],
         [ "primaries", "struct_imitate_pass_1_1_who_reads.html#a578d58b6c8790c24f98b1e247c27ae18", null ]
@@ -86,6 +109,7 @@ var group__backend =
       [ "endReencryptPath", "class_imitate_pass.html#a9df2c7246a8686cf92c442c00dc55af7", null ],
       [ "entriesToReencrypt", "class_imitate_pass.html#ad1c00346251a8ed6ea08bf7a27401660", null ],
       [ "entryHash", "class_imitate_pass.html#a8c757d0ad98e9808fca7b78bb82bf2b3", null ],
+      [ "entryHashesUnder", "class_imitate_pass.html#a494c83d9f8671766e2780da318408cb4", null ],
       [ "execBlocking", "class_imitate_pass.html#a24c6c475f51730a9e784ce3117e49ee0", null ],
       [ "execBlocking", "class_imitate_pass.html#af5d95620396e55814ba9dbf9a6e93fba", null ],
       [ "execBlockingRaw", "class_imitate_pass.html#a5ebe57567e3a2b016eb918efcc9e59f5", null ],
@@ -113,8 +137,9 @@ var group__backend =
       [ "Init", "class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206", null ],
       [ "Insert", "class_imitate_pass.html#a4c62fe3ae4f151582f6360599a610dd6", null ],
       [ "insertWritten", "class_imitate_pass.html#a54b0d821ced68089162fd3872087e7ec", null ],
-      [ "isTrustedEntry", "class_imitate_pass.html#acebfc6d8a71b5b6956a49c9545f80a91", null ],
+      [ "isTrustedEntry", "class_imitate_pass.html#a321f762b731c198a4068f1519cc57cc9", null ],
       [ "keepPreviousList", "class_imitate_pass.html#af7dcd875b5479b75584c65f430dab94a", null ],
+      [ "keysBefore", "class_imitate_pass.html#aefeb2c80ef709d81c7d950d8431c75cc", null ],
       [ "keysEncryptedTo", "class_imitate_pass.html#a3a0985e86f0f6f73d04fe3c1f560f0ba", null ],
       [ "listKeysFor", "class_imitate_pass.html#a6659609cca3ad9a257103359af7a7286", null ],
       [ "loadVerifiedRecipients", "class_imitate_pass.html#a70e0a1c01484ea4d62aa659bd444e89e", null ],
@@ -131,6 +156,7 @@ var group__backend =
       [ "readerChangeOf", "class_imitate_pass.html#a7684f965d88de35fc5024efafd6baa5e", null ],
       [ "readersAnEditWouldAdd", "class_imitate_pass.html#ad9968dac37227c6de32790235bcf64d1", null ],
       [ "readersANewEntryWouldGet", "class_imitate_pass.html#a001791f682869c0d470faf83d72b188a", null ],
+      [ "recipientsAt", "class_imitate_pass.html#a43ad2c90d70980ae58932757531d75bc", null ],
       [ "recipientsForDir", "class_imitate_pass.html#a55e5e5b17e7f57d387944c22921ede3e", null ],
       [ "recipientsForEntry", "class_imitate_pass.html#a2cd108bdff679ad6d03daf0c7dfd1aa3", null ],
       [ "recoverReencryptLeftovers", "class_imitate_pass.html#ae12b9655fdad620c3f6810aed04191ed", null ],
@@ -174,7 +200,8 @@ var group__backend =
       [ "m_grep", "class_imitate_pass.html#adf06adb6a787c9e7c6c19ed1da9d8b05", null ],
       [ "m_insertPlaced", "class_imitate_pass.html#a18b7e9be840532e83641ffada699e7ce", null ],
       [ "m_lastUnexpected", "class_imitate_pass.html#a347f21a3a7d563f8ccf4a580c3078ae0", null ],
-      [ "m_movedToReencrypt", "class_imitate_pass.html#a6fe07a85b0487c7e6e6802cc5a20fbf3", null ],
+      [ "m_moved", "class_imitate_pass.html#a2a3aa74bd4bfe5d3499fa493d2d83980", null ],
+      [ "m_movedToReencrypt", "class_imitate_pass.html#a443aeaae08f710bb0224e0ab11d127da", null ],
       [ "m_pendingInserts", "class_imitate_pass.html#ad632c7dbec6721c349ea86e21a75c744", null ],
       [ "m_pendingMoves", "class_imitate_pass.html#a7ff37a378b825fbec75268ce057be8a7", null ],
       [ "m_previousList", "class_imitate_pass.html#aec927e460f8383417c510ea90cc0e922", null ],
@@ -186,7 +213,7 @@ var group__backend =
       [ "m_reencryptPushing", "class_imitate_pass.html#a6b8a67f49441e5c0ff1b0f675135dbc5", null ],
       [ "m_reencryptScope", "class_imitate_pass.html#a87a4ffc08a27147e4e7cab892cc1ad90", null ],
       [ "m_reencryptThread", "class_imitate_pass.html#a783c34e41f2f2d3903d9c7d5cfe4935c", null ],
-      [ "m_reencryptTrusted", "class_imitate_pass.html#a5d2ec3eef36ce488438cae7fb629e9d7", null ],
+      [ "m_reencryptTrusted", "class_imitate_pass.html#ae30e893c692f39df581dcc89ce02399c", null ],
       [ "m_removedReaders", "class_imitate_pass.html#adb0d6720dd4e66cc14828edb9b365e8c", null ],
       [ "m_transaction", "class_imitate_pass.html#a8900e1dace8bc434e07b57d88901dc3d", null ],
       [ "m_transactionOutput", "class_imitate_pass.html#a1fb9d35f19a5a7b0ff56c3e1e4b398ee", null ],

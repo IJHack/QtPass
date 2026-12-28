@@ -126,13 +126,32 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a16c9afebee594e6439bed71530f7589c" id="r_a16c9afebee594e6439bed71530f7589c"><td class="memItemLeft">QHash&lt; QString, QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a16c9afebee594e6439bed71530f7589c">names</a></td></tr>
 <tr class="memdesc:a16c9afebee594e6439bed71530f7589c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Primary fingerprint to a name.  <br /></td></tr>
 <tr class="memitem:ac63d8bb323bc5242b7f68e9991de45ae" id="r_ac63d8bb323bc5242b7f68e9991de45ae"><td class="memItemLeft">QHash&lt; QString, <a class="el" href="struct_imitate_pass_1_1_list_keys.html">ListKeys</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac63d8bb323bc5242b7f68e9991de45ae">lists</a></td></tr>
-<tr class="memdesc:ac63d8bb323bc5242b7f68e9991de45ae"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">.gpg-id</span> path to its keys.  <br /></td></tr>
+<tr class="memitem:a89ea2db96bb10a2403b11aaf50a7b191" id="r_a89ea2db96bb10a2403b11aaf50a7b191"><td class="memItemLeft">QHash&lt; QStringList, QSet&lt; QString &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a89ea2db96bb10a2403b11aaf50a7b191">earlier</a></td></tr>
+<tr class="memdesc:a89ea2db96bb10a2403b11aaf50a7b191"><td class="mdescLeft">&#160;</td><td class="mdescRight">An earlier list's lines to its keys (<a class="el" href="class_imitate_pass.html#aefeb2c80ef709d81c7d950d8431c75cc" title="The keys an earlier list was encrypted to, asked of gpg once per run.">keysBefore()</a>).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What one run has learnt about who reads what: each key ID's primary key, a name for the question, and each list's keys. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01837">1837</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01904">1904</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a89ea2db96bb10a2403b11aaf50a7b191" name="a89ea2db96bb10a2403b11aaf50a7b191"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89ea2db96bb10a2403b11aaf50a7b191">&#9670;&#160;</a></span>earlier</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QHash&lt;QStringList, QSet&lt;QString&gt; &gt; ImitatePass::WhoReads::earlier</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>An earlier list's lines to its keys (<a class="el" href="class_imitate_pass.html#aefeb2c80ef709d81c7d950d8431c75cc" title="The keys an earlier list was encrypted to, asked of gpg once per run.">keysBefore()</a>). </p>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01909">1909</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+
+</div>
+</div>
 <a id="ac63d8bb323bc5242b7f68e9991de45ae" name="ac63d8bb323bc5242b7f68e9991de45ae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac63d8bb323bc5242b7f68e9991de45ae">&#9670;&#160;</a></span>lists</h2>
 
@@ -144,10 +163,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
 <p><span class="tt">.gpg-id</span> path to its keys. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01840">1840</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01907">1907</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -165,7 +183,7 @@ Public Attributes</h2></td></tr>
 
 <p>Primary fingerprint to a name. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01839">1839</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01906">1906</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -183,7 +201,7 @@ Public Attributes</h2></td></tr>
 
 <p>Key ID to primary fingerprint. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01838">1838</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01905">1905</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>

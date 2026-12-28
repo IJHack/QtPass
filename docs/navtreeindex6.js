@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"class_tray_icon.html#a8de3c98e95df06a2b2981dafb283e518":[1,5,17,8],
+"class_tray_icon.html#a937817b83e4f11e4f500608e3bc16e6b":[1,5,17,3],
+"class_tray_icon.html#a93823602fd2ec7d5a42ba98a9d542c47":[1,5,17,10],
+"class_tray_icon.html#ab6f2699cd4f3b60009bf47fcea1bc6eb":[1,5,17,11],
 "class_tray_icon.html#ac3ed465c5410c76e723497cad352665d":[1,5,17,15],
 "class_tray_icon.html#ac43b5d2538c69cfcf6399eb29b9ddb47":[1,5,17,4],
 "class_tray_icon.html#aea292382f17c685d67845a448729de80":[1,5,17,12],
@@ -245,9 +249,5 @@ var NAVTREEINDEX6 =
 "functions_w.html":[3,3,0,23],
 "functions_~.html":[3,3,0,24],
 "globals.html":[4,1,0],
-"globals_enum.html":[4,1,4],
-"globals_func.html":[4,1,1],
-"globals_type.html":[4,1,3],
-"globals_vars.html":[4,1,2],
-"gpgidgeneration_8cpp.html":[4,0,1,21]
+"globals_enum.html":[4,1,4]
 };

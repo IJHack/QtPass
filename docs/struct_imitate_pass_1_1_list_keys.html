@@ -125,13 +125,37 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a0d047d1ec3021614a7627e676e428f97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encrypted to now, if gpg can.  <br /></td></tr>
 <tr class="memitem:a1d1fdd55010db45c8b4c8f28e482c9a4" id="r_a1d1fdd55010db45c8b4c8f28e482c9a4"><td class="memItemLeft">QSet&lt; QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1d1fdd55010db45c8b4c8f28e482c9a4">before</a></td></tr>
 <tr class="memdesc:a1d1fdd55010db45c8b4c8f28e482c9a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Encrypted to before <a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a>.  <br /></td></tr>
+<tr class="memitem:a31e24028ca5cf5fc22182b3c11205dff" id="r_a31e24028ca5cf5fc22182b3c11205dff"><td class="memItemLeft">QSet&lt; QString &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a31e24028ca5cf5fc22182b3c11205dff">since</a></td></tr>
+<tr class="memdesc:a31e24028ca5cf5fc22182b3c11205dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">On a list in between (<a class="el" href="struct_imitate_pass_1_1_previous_list.html" title="The list a folder had before Init() replaced it, for the run it starts. It tells whom the change adde...">PreviousList</a>).  <br /></td></tr>
 <tr class="memitem:a2fc129d7d091d290b6267d9109fd7326" id="r_a2fc129d7d091d290b6267d9109fd7326"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2fc129d7d091d290b6267d9109fd7326">beforeUnknown</a> = false</td></tr>
+<tr class="memitem:ac8755e84efb5a2548dc6d2b795a1b038" id="r_ac8755e84efb5a2548dc6d2b795a1b038"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac8755e84efb5a2548dc6d2b795a1b038">replaced</a> = false</td></tr>
+<tr class="memdesc:ac8755e84efb5a2548dc6d2b795a1b038"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> replaced it (m_previousList).  <br /></td></tr>
+<tr class="memitem:a66472a0c09a2a7373bed1e4a6ddd465e" id="r_a66472a0c09a2a7373bed1e4a6ddd465e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a66472a0c09a2a7373bed1e4a6ddd465e">addsNobody</a> = false</td></tr>
+<tr class="memdesc:a66472a0c09a2a7373bed1e4a6ddd465e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pull changed it since the move.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Per list: the primary keys gpg encrypts to now (none when it cannot), and those it encrypted to before <a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> replaced the list (the same when it did not, or when the old list no longer resolves). </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01828">1828</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01892">1892</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a66472a0c09a2a7373bed1e4a6ddd465e" name="a66472a0c09a2a7373bed1e4a6ddd465e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66472a0c09a2a7373bed1e4a6ddd465e">&#9670;&#160;</a></span>addsNobody</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ImitatePass::ListKeys::addsNobody = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The pull changed it since the move. </p>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01899">1899</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a1d1fdd55010db45c8b4c8f28e482c9a4" name="a1d1fdd55010db45c8b4c8f28e482c9a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1d1fdd55010db45c8b4c8f28e482c9a4">&#9670;&#160;</a></span>before</h2>
 
@@ -146,7 +170,7 @@ Public Attributes</h2></td></tr>
 
 <p>Encrypted to before <a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01830">1830</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01894">1894</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -163,7 +187,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> replaced a list gpg cannot encrypt to: who left it is unknown. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01831">1831</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01896">1896</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>
@@ -181,7 +205,43 @@ Public Attributes</h2></td></tr>
 
 <p>Encrypted to now, if gpg can. </p>
 
-<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01829">1829</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01893">1893</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac8755e84efb5a2548dc6d2b795a1b038" name="ac8755e84efb5a2548dc6d2b795a1b038"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8755e84efb5a2548dc6d2b795a1b038">&#9670;&#160;</a></span>replaced</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ImitatePass::ListKeys::replaced = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="class_imitate_pass.html#a6fe6b48df3fb04071c8c2c1d5c1d1206" title="Initialize store.">Init()</a> replaced it (m_previousList). </p>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01898">1898</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a31e24028ca5cf5fc22182b3c11205dff" name="a31e24028ca5cf5fc22182b3c11205dff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31e24028ca5cf5fc22182b3c11205dff">&#9670;&#160;</a></span>since</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QSet&lt;QString&gt; ImitatePass::ListKeys::since</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>On a list in between (<a class="el" href="struct_imitate_pass_1_1_previous_list.html" title="The list a folder had before Init() replaced it, for the run it starts. It tells whom the change adde...">PreviousList</a>). </p>
+
+<p class="definition">Definition at line <a class="el" href="imitatepass_8cpp_source.html#l01895">1895</a> of file <a class="el" href="imitatepass_8cpp_source.html">imitatepass.cpp</a>.</p>
 
 </div>
 </div>

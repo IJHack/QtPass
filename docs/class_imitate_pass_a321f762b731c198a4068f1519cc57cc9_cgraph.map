@@ -1,5 +1,5 @@
 <map id="ImitatePass::isTrustedEntry" name="ImitatePass::isTrustedEntry">
-<area shape="rect" id="Node000001" title="Whether an entry that would gain readers is taken without a question: the user moved or copied it in,..." alt="" coords="5,5,203,33"/>
+<area shape="rect" id="Node000001" title="Whether an entry that would gain readers is taken without a question: the user moved or copied that e..." alt="" coords="5,5,203,33"/>
 <area shape="rect" id="Node000002" href="$class_imitate_pass.html#a8c757d0ad98e9808fca7b78bb82bf2b3" title="SHA&#45;256 of an entry&#39;s bytes, read as a regular file without following a link." alt="" coords="251,5,423,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,17,237,19,232,19,203,22"/>
 <area shape="rect" id="Node000003" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="471,5,671,33"/>

@@ -7,7 +7,7 @@ var searchData=
   ['handling_20secrets_20in_20the_20interface_4',['Handling secrets in the interface',['../group__secrets.html',1,'']]],
   ['hasbatchbreak_5',['hasBatchBreak',['../class_keygen_dialog.html#a366f3fe8a9b24f0359b3df12e0a93244',1,'KeygenDialog']]],
   ['haschildren_6',['hasChildren',['../class_store_model.html#aa3dee919cc1ea95f64adfdf55d68b988',1,'StoreModel']]],
-  ['hash_7',['hash',['../struct_imitate_pass_1_1_agreed.html#a8b0bad277cf935edbfb9b1ff7325ebe6',1,'ImitatePass::Agreed']]],
+  ['hash_7',['hash',['../struct_imitate_pass_1_1_previous_list_1_1_entry.html#afbcd9e6d76769485e2335e688f95f149',1,'ImitatePass::PreviousList::Entry::hash'],['../struct_imitate_pass_1_1_trusted.html#a4dba11c34ffa0fcf1829005bcbbdf166',1,'ImitatePass::Trusted::hash'],['../struct_imitate_pass_1_1_agreed.html#a8b0bad277cf935edbfb9b1ff7325ebe6',1,'ImitatePass::Agreed::hash']]],
   ['haslongunbrokenrun_8',['hasLongUnbrokenRun',['../class_util.html#a2c23d8b7193efd20c8ef55c77b0f6542',1,'Util']]],
   ['hasqueued_9',['hasQueued',['../class_executor.html#a77fc56acc6ba0d9efd0e50fbbd71b002',1,'Executor']]],
   ['hassecret_10',['hasSecret',['../struct_rnp_crypto_1_1_key_info.html#acd2bc15989e8f1fbca3e258cec5ae258',1,'RnpCrypto::KeyInfo']]],

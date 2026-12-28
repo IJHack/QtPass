@@ -77,7 +77,7 @@ var searchData=
   ['isstoppedmarker_74',['isStoppedMarker',['../class_native_grep.html#aa2bfb9a0d2fcdf94150d325e58e988d7',1,'NativeGrep']]],
   ['isstore_75',['isStore',['../class_first_run_wizard.html#a60461cf05ad3f52e132b9c3860c36848',1,'FirstRunWizard']]],
   ['istargetspelled_76',['isTargetSpelled',['../class_path_validator.html#aef01daad215a9c0ffb7b0bbaaada4fa7',1,'PathValidator']]],
-  ['istrustedentry_77',['isTrustedEntry',['../class_imitate_pass.html#acebfc6d8a71b5b6956a49c9545f80a91',1,'ImitatePass']]],
+  ['istrustedentry_77',['isTrustedEntry',['../class_imitate_pass.html#a321f762b731c198a4068f1519cc57cc9',1,'ImitatePass']]],
   ['isunderlink_78',['isUnderLink',['../class_util.html#a303cdce7f33f076823a0581defb52ca4',1,'Util']]],
   ['isusegit_79',['isUseGit',['../class_qt_pass_settings.html#a4519d1aa1f11653585e546dbfde7c8b3',1,'QtPassSettings']]],
   ['isusegrepsearch_80',['isUseGrepSearch',['../class_qt_pass_settings.html#a7a2c59796bc7da1e79ee9124a3ea29f4',1,'QtPassSettings']]],
