@@ -1299,9 +1299,11 @@ void ImitatePass::reencryptPath(const QString &dir) {
     return;
   }
 
-  // A list the pull changed holds keys the user did not add here.
+  // A list the pull changed holds keys the user did not add here. One that
+  // could not be read when it was saved (a link) cannot be compared.
   if (!m_previousGpgIdFile.isEmpty() &&
-      gpgIdBytes(m_previousGpgIdFile) != m_writtenGpgId) {
+      (m_writtenGpgId.isEmpty() ||
+       gpgIdBytes(m_previousGpgIdFile) != m_writtenGpgId)) {
     m_previousRecipients.clear();
   }
 
@@ -1436,10 +1438,10 @@ void ImitatePass::reencryptPath(const QString &dir) {
     const QByteArray hash = entryHash(fileName);
     const QSet<QString> nowKeys = primaryKeysOf(now, primaries, false);
     const auto chosen = m_reencryptTrusted.constFind(cleaned);
-    const bool trusted =
-        chosen != m_reencryptTrusted.constEnd() && !hash.isEmpty() &&
-        chosen->hash == hash && chosen->list == gpgId &&
-        (chosen->readers.isEmpty() || chosen->readers == nowKeys);
+    const bool trusted = chosen != m_reencryptTrusted.constEnd() &&
+                         !hash.isEmpty() && chosen->hash == hash &&
+                         chosen->list == gpgId &&
+                         (chosen->copied || chosen->readers == nowKeys);
     // The entry's recipients from gpg's status lines, not its translated
     // messages, and every key by its primary, so a rotated subkey is the
     // same reader.
@@ -1777,7 +1779,7 @@ void ImitatePass::Copy(const QString src, const QString dest,
       list.sort();
     }
     m_reencryptTrusted = {
-        {QDir::cleanPath(copied), {entryHash(copied), list, {}}}};
+        {QDir::cleanPath(copied), {entryHash(copied), list, {}, true}}};
   }
   if (destFileInfo.isDir()) {
     reencryptPath(destFileInfo.absoluteFilePath());

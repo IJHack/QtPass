@@ -423,7 +423,8 @@ private:
   /// Init()'s .gpg-id, cleaned; empty outside its run.
   QString m_previousGpgIdFile;
   /// The bytes of Init()'s .gpg-id as written: another list after the pull
-  /// is not the user's choice, and exempts no one.
+  /// is not the user's choice, and exempts no one. Nor does one that could
+  /// not be read (empty).
   QByteArray m_writtenGpgId;
   /// SHA-256 of each entry under Init()'s folder, before the run's pull:
   /// whom the change added gains these alone.
@@ -435,6 +436,7 @@ private:
     /// Primary keys that list encrypted to; empty when it was not probed (a
     /// copy) or gpg could not tell.
     QSet<QString> readers;
+    bool copied = false; ///< A copy: taken whatever keys the list names.
   };
   /// Entries this run re-encrypts whatever they are encrypted to, while they
   /// are still what the user agreed to (reencryptAlso()) or copied.

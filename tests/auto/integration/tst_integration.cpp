@@ -313,6 +313,8 @@ private Q_SLOTS:
   void imitatePass_readerThePullAddsLaterIsAskedAbout();
   void imitatePass_linkToADeviceDoesNotStopTheUsersDialog();
   void imitatePass_entryTooLargeToHashIsReported();
+  void imitatePass_linkedListThePullChangesIsAskedAbout();
+  void imitatePass_yesDoesNotCoverAKeyThatCameLater();
   void initTestCase();
   void cleanupTestCase();
 
@@ -4021,6 +4023,140 @@ void tst_integration::imitatePass_entryTooLargeToHashIsReported() {
   QCOMPARE(critical.count(), 1);
   QVERIFY(
       critical.first().at(1).toString().contains(QStringLiteral("large.gpg")));
+}
+
+/**
+ * @brief The folder's list is a link, which has no bytes to compare: whom the
+ *        pull adds by pointing it elsewhere is not taken for the user's.
+ */
+void tst_integration::imitatePass_linkedListThePullChangesIsAskedAbout() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed");
+#ifdef Q_OS_WIN
+  QSKIP("needs symbolic links");
+#endif
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QTemporaryDir other;
+  QVERIFY(storeDir.isValid() && other.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QDir store(storeDir.path());
+  QVERIFY(store.mkpath(QStringLiteral("team")));
+  const auto write = [&store](const QString &name, const QStringList &lines) {
+    QFile f(store.filePath(name));
+    const QByteArray payload = (lines.join('\n') + "\n").toUtf8();
+    return f.open(QIODevice::WriteOnly) && f.write(payload) == payload.size();
+  };
+  QVERIFY(write(QStringLiteral(".gpg-id"), {m_keyFingerprint}));
+  QVERIFY(write(QStringLiteral("one"), {m_keyFingerprint}));
+  QVERIFY(write(QStringLiteral("two"), {m_keyFingerprint, m_keyFingerprint2}));
+  QVERIFY(QFile::link(QStringLiteral("../one"),
+                      store.filePath(QStringLiteral("team/.gpg-id"))));
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("team/x"), QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  QVERIFY(initGitRepo(storeDir.path(), gitExe));
+  QVERIFY(probeGit(storeDir.path(), gitExe, {"add", "-A"}));
+  QVERIFY(probeGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "store"}));
+  QString clone;
+  QVERIFY(cloneBesideRemote(storeDir.path(), other.path(), gitExe, &clone));
+  QVERIFY(QFile::remove(clone + "/team/.gpg-id"));
+  QVERIFY(QFile::link(QStringLiteral("../two"), clone + "/team/.gpg-id"));
+  QVERIFY(probeGit(clone, gitExe, {"commit", "-q", "-a", "-m", "list"}));
+  QVERIFY(probeGit(clone, gitExe, {"push", "-q"}));
+  s.gitExecutable = gitExe;
+  s.useGit = true;
+  s.addGPGId = true;
+  s.autoPull = true;
+  s.autoPush = false;
+  pass.init(s);
+  pass.updateEnv();
+  QtPassSettings::save(s);
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  UserInfo user;
+  user.key_id = m_keyFingerprint;
+  user.have_secret = true;
+  user.enabled = true;
+  pass.Init(store.filePath("team") + QLatin1Char('/'), {user});
+  QCOMPARE(QFile(store.filePath("team/.gpg-id")).symLinkTarget(),
+           store.filePath("two"));
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  QVERIFY(!sub2.isEmpty());
+  const QString file = store.filePath("team/x.gpg");
+  QVERIFY2(!recipientKeyIds(m_gnupgHome.path(), file).contains(sub2),
+           "handed to whom the pull added, without a question");
+  QCOMPARE(unexpected.count(), 1);
+}
+
+/**
+ * @brief A yes to a list gpg could not encrypt to names no keys. Once the
+ *        missing key is there, the user is asked again, now with that key.
+ */
+void tst_integration::imitatePass_yesDoesNotCoverAKeyThatCameLater() {
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QDir store(storeDir.path());
+  const QString late = generateNamedTestKey(
+      m_gnupgHome.path(), "QtPass Late Key", "qtpass-late@localhost");
+  QVERIFY(!late.isEmpty());
+  const QString lateSub = encryptionSubkeyId(m_gnupgHome.path(), late);
+  QVERIFY(!lateSub.isEmpty());
+  QTemporaryDir exported;
+  const QString keyFile = exported.filePath(QStringLiteral("key"));
+  QCOMPARE(
+      runGpg(m_gnupgHome.path(), {"--batch", "-o", keyFile, "--export", late}),
+      0);
+  const QStringList drop{"--batch", "--yes", "--delete-secret-and-public-key",
+                         late};
+  QCOMPARE(runGpg(m_gnupgHome.path(), drop), 0);
+  const auto write = [&store](const QStringList &lines) {
+    QFile f(store.filePath(QStringLiteral(".gpg-id")));
+    const QByteArray payload = (lines.join('\n') + "\n").toUtf8();
+    return f.open(QIODevice::WriteOnly) && f.write(payload) == payload.size();
+  };
+  QVERIFY(write({m_keyFingerprint}));
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("x"), QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  QVERIFY(write({m_keyFingerprint, late}));
+  const QString file = store.filePath("x.gpg");
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  pass.reencryptPath(storeDir.path());
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(runGpg(m_gnupgHome.path(), {"--batch", "--import", keyFile}), 0);
+  QCOMPARE(runGpg(m_gnupgHome.path(), {"--batch", "--import-ownertrust"},
+                  late + ":6:\n"),
+           0);
+  pass.reencryptAlso(storeDir.path(), {file});
+  QVERIFY2(!recipientKeyIds(m_gnupgHome.path(), file).contains(lateSub),
+           "handed to a key the question did not cover");
+  QCOMPARE(unexpected.count(), 2);
+  pass.reencryptAlso(storeDir.path(), {file});
+  QCOMPARE(unexpected.count(), 2);
+  QVERIFY(recipientKeyIds(m_gnupgHome.path(), file).contains(lateSub));
+  QCOMPARE(
+      runGpg(m_gnupgHome.path(), {"--batch", "--yes", "--delete-key", late}),
+      0);
 }
 
 QTEST_MAIN(tst_integration)
