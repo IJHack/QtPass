@@ -386,8 +386,15 @@ class tst_integration : public QObject {
     return true;
   }
 
-  // A bare remote of the store, which pulls from it by merging, and a clone
-  // of that for someone else to push from; both in dir.
+  /**
+   * @brief Makes a bare remote of the store, which pulls from it by merging,
+   *        and a clone of that remote for someone else to push from.
+   * @param store The store, a Git repository with a commit.
+   * @param dir Where the remote and the clone go.
+   * @param gitExe The git executable.
+   * @param clone Set to the path of the clone.
+   * @return Whether every Git command succeeded.
+   */
   static auto cloneBesideRemote(const QString &store, const QString &dir,
                                 const QString &gitExe, QString *clone) -> bool {
     const QString bare = dir + QStringLiteral("/remote.git");
@@ -412,12 +419,18 @@ class tst_integration : public QObject {
            runGit(*clone, gitExe, {"config", "commit.gpgsign", "false"});
   }
 
-  /// The pull swaps the entry a move (or copy) just made; see its two tests.
+  /**
+   * @brief The pull swaps the entry a move (or copy) just made; see its two
+   *        tests.
+   * @param move Whether the entry is moved; copied otherwise.
+   */
   void pulledSubstitution(bool move);
 
 private Q_SLOTS:
   void imitatePass_entryPulledWhileAddingAUserIsHeld();
   void imitatePass_agreedEntryChangedByThePullIsHeld();
+  void imitatePass_heldMovedEntryKeepsThePushWaiting();
+  void imitatePass_savingAfterACancelledRunAsksOnlyWhatIsNew();
   void initTestCase();
   void cleanupTestCase();
 
@@ -1556,10 +1569,13 @@ void tst_integration::imitatePass_gitInitAndCommit() {
                           .arg(commitMsg)));
 }
 
-// A folder moved to where another list applies is re-encrypted for that list.
-// Whom the move adds gains every entry, as a move means; but a byte copy of an
-// entry neither folder's other recipient could read, planted in a hidden
-// folder below it, is held and named, as the pass backend does.
+/**
+ * @brief A folder moved to where another list applies is re-encrypted for that
+ *        list. Whom the move adds gains every entry, as a move means; but a
+ *        byte copy of an entry neither folder's other recipient could read,
+ *        planted in a hidden folder below it, is held and named, as the pass
+ *        backend does.
+ */
 void tst_integration::imitatePass_movedFolderHoldsAPlantedEntry() {
   QTemporaryDir storeDir;
   QVERIFY(storeDir.isValid());
@@ -1628,22 +1644,28 @@ void tst_integration::imitatePass_movedFolderHoldsAPlantedEntry() {
   QVERIFY(key2Reads(QStringLiteral("team_b/sub2/own.gpg")));
 }
 
-// The run after a move or copy pulls first. Git follows the local rename, so
-// what someone pushed to the entry's old path lands in the moved one: no
-// longer the bytes the user moved, so it is held.
+/**
+ * @brief The run after a move or copy pulls first. Git follows the local
+ *        rename, so what someone pushed to the entry's old path lands in the
+ *        moved one: no longer the bytes the user moved, so it is held.
+ */
 void tst_integration::imitatePass_movedEntryChangedByThePullIsHeld() {
   pulledSubstitution(true);
 }
 
-// The same for a copy, whose own commit adds the path. Whatever Git makes of
-// two versions of it, key2 is not handed the pushed one.
+/**
+ * @brief The same for a copy, whose own commit adds the path. Whatever Git
+ *        makes of two versions of it, key2 is not handed the pushed one.
+ */
 void tst_integration::imitatePass_copiedEntryChangedByThePullIsNotHandedOver() {
   pulledSubstitution(false);
 }
 
-// A folder only key1 reads moves to where key2 is added: key2 gains what
-// moved. What the run's own pull changes in it was not moved by the user, and
-// is held.
+/**
+ * @brief A folder only key1 reads moves to where key2 is added: key2 gains
+ *        what moved. What the run's own pull changes in it was not moved by
+ *        the user, and is held.
+ */
 void tst_integration::imitatePass_entryPulledIntoAMovedFolderIsHeld() {
   const QString gitExe = QStandardPaths::findExecutable("git");
   if (gitExe.isEmpty())
@@ -5403,6 +5425,173 @@ void tst_integration::imitatePass_agreedEntryChangedByThePullIsHeld() {
   QCOMPARE(readFileBytes(target), secret);
   QVERIFY(unexpected.count() == 1 &&
           unexpected.first().at(1).toStringList().contains(target));
+}
+
+/**
+ * @brief A moved entry the pull changed is held, and whoever was only on the
+ *        list it came from still reads it: the automatic push waits for the
+ *        answer, and goes once the user agreed.
+ */
+void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed");
+  RestoreUseGit restoreUseGit;
+  QTemporaryDir storeDir;
+  QTemporaryDir other;
+  QVERIFY(storeDir.isValid() && other.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QDir store(storeDir.path());
+  const auto writeGpgId = [&store](const QString &dir, const QString &fpr) {
+    if (!store.mkpath(dir)) {
+      return false;
+    }
+    QFile f(store.filePath(dir + "/.gpg-id"));
+    const QByteArray payload = (fpr + "\n").toUtf8();
+    return f.open(QIODevice::WriteOnly) && f.write(payload) == payload.size();
+  };
+  QVERIFY(writeGpgId(QStringLiteral("."), m_keyFingerprint));
+  QVERIFY(writeGpgId(QStringLiteral("theirs"), m_keyFingerprint2));
+  QVERIFY(writeGpgId(QStringLiteral("mine"), m_keyFingerprint));
+
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  for (const QString &name :
+       {QStringLiteral("theirs/x"), QStringLiteral("theirs/other")}) {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, name + QLatin1Char('\n'), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  QVERIFY(initGitRepo(storeDir.path(), gitExe));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"add", "-A"}));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "store"}));
+  QString clone;
+  QVERIFY(cloneBesideRemote(storeDir.path(), other.path(), gitExe, &clone));
+  // Another entry key2 reads, in place of the one the user moves.
+  QVERIFY(QFile::remove(clone + "/theirs/x.gpg"));
+  QVERIFY(QFile::copy(clone + "/theirs/other.gpg", clone + "/theirs/x.gpg"));
+  QVERIFY(runGit(clone, gitExe, {"commit", "-q", "-a", "-m", "swap"}));
+  QVERIFY(runGit(clone, gitExe, {"push", "-q"}));
+
+  s.gitExecutable = gitExe;
+  s.useGit = true;
+  s.autoPull = true;
+  s.autoPush = true;
+  pass.init(s);
+  pass.updateEnv();
+  const auto pushed = [&]() {
+    QString files;
+    return runGit(other.path() + "/remote.git", gitExe,
+                  {"ls-tree", "-r", "--name-only", "HEAD"}, &files) &&
+           files.contains(QStringLiteral("mine/x.gpg"));
+  };
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  pass.Move(store.filePath("theirs/x.gpg"), store.filePath("mine"), false);
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+  const QString landed = store.filePath("mine/x.gpg");
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{landed});
+  QVERIFY2(pass.autoPushHeld(), "key2, not on this list, still reads it");
+  QTest::qWait(1000);
+  QVERIFY2(!pushed(), "pushed before the user answered");
+
+  endSpy.clear();
+  pass.reencryptAlso(unexpected.first().at(0).toString(), {landed}, s);
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+  QVERIFY(!recipientKeyIds(m_gnupgHome.path(), landed)
+               .contains(
+                   encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2)));
+  QVERIFY2(!pass.autoPushHeld(), "nothing of the move is left to do");
+  QTRY_VERIFY_WITH_TIMEOUT(pushed(), 15000);
+}
+
+/**
+ * @brief The user saves a folder's list again after cancelling the run of an
+ *        earlier save: whom either save added gains the entries that save
+ *        found, rewritten by the first run or not. An entry that came in
+ *        between is new to whom the first one added, and is held.
+ */
+void tst_integration::imitatePass_savingAfterACancelledRunAsksOnlyWhatIsNew() {
+  RestoreUseGit restoreUseGit;
+  const QString key3 = generateNamedTestKey(
+      m_gnupgHome.path(), "QtPass Third Key", "qtpass-test3@localhost");
+  QVERIFY(!key3.isEmpty());
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  const QString team = storeDir.path() + "/team";
+  for (const QString &dir : {storeDir.path(), team}) {
+    QVERIFY(QDir().mkpath(dir));
+    QFile f(dir + "/.gpg-id");
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write((m_keyFingerprint + "\n").toUtf8());
+  }
+  const auto user = [](const QString &key) {
+    UserInfo u;
+    u.key_id = key;
+    u.have_secret = true;
+    u.enabled = true;
+    return u;
+  };
+  ImitatePass pass;
+  AppSettings s = QtPassSettings::load();
+  s.useGit = false;
+  pass.init(s);
+  pass.updateEnv();
+  QSignalSpy errorSpy(&pass, &Pass::processErrorExit);
+  for (const QString &name :
+       {QStringLiteral("secret"), QStringLiteral("team/a"),
+        QStringLiteral("team/b"), QStringLiteral("team/c")}) {
+    QSignalSpy spy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(spy), gpgInsertErrorMsg(errorSpy));
+  }
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  const QString sub3 = encryptionSubkeyId(m_gnupgHome.path(), key3);
+  QVERIFY(!sub2.isEmpty() && !sub3.isEmpty());
+  const QStringList own{team + "/a.gpg", team + "/b.gpg", team + "/c.gpg"};
+  const auto howManyRead = [&](const QString &sub) {
+    return std::count_if(own.cbegin(), own.cend(), [&](const QString &file) {
+      return recipientKeyIds(m_gnupgHome.path(), file).contains(sub);
+    });
+  };
+
+  QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
+  QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  // In the worker, so the run stops after its first entry.
+  const auto stop = connect(
+      &pass, &ImitatePass::reencryptProgress, &pass,
+      [&pass](int current) {
+        if (current == 1) {
+          pass.cancelReencryptPath();
+        }
+      },
+      Qt::DirectConnection);
+  pass.Init(team + QLatin1Char('/'),
+            {user(m_keyFingerprint), user(m_keyFingerprint2)});
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+  disconnect(stop);
+  QCOMPARE(howManyRead(sub2), 1);
+
+  // As if that run's pull had brought it in.
+  const QString planted = team + "/planted.gpg";
+  QVERIFY(QFile::copy(storeDir.path() + "/secret.gpg", planted));
+  unexpected.clear();
+  endSpy.clear();
+  pass.Init(team + QLatin1Char('/'),
+            {user(m_keyFingerprint), user(m_keyFingerprint2), user(key3)});
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
+  QCOMPARE(unexpected.count(), 1);
+  QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{planted});
+  QCOMPARE(howManyRead(sub2), 3);
+  QCOMPARE(howManyRead(sub3), 3);
+  QVERIFY(!recipientKeyIds(m_gnupgHome.path(), planted).contains(sub2));
 }
 
 QTEST_MAIN(tst_integration)
