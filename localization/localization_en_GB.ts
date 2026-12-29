@@ -1154,8 +1154,8 @@ e-mail</translation>
         <location filename="../src/filecontent.cpp" line="257"/>
         <source>… %n more line(s) not shown</source>
         <translation>
-            <numerusform>… %n more line(s) not shown</numerusform>
-            <numerusform>… %n more line(s) not shown</numerusform>
+            <numerusform>… %n more line not shown</numerusform>
+            <numerusform>… %n more lines not shown</numerusform>
         </translation>
     </message>
 </context>
@@ -1347,7 +1347,7 @@ e-mail</translation>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="837"/>
         <source>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</source>
-        <translation type="unfinished">The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</translation>
+        <translation>The signed recipient list %1 carries the store ID %2, which this device knows another password store by, and is not used. It may have been copied here from that store. If this store is that store, moved or copied to this folder, open it again (switch profiles or restart) and answer the question about it.</translation>
     </message>
     <message>
         <location filename="../src/gpgidgeneration.cpp" line="890"/>
@@ -1832,8 +1832,8 @@ You will not be able to decrypt any newly added passwords!</translation>
         <location filename="../src/imitatepass.cpp" line="1132"/>
         <source>%n leftover(s) of an earlier re-encryption need a look before the run can start:</source>
         <translation>
-            <numerusform>%n leftover(s) of an earlier re-encryption need a look before the run can start:</numerusform>
-            <numerusform>%n leftover(s) of an earlier re-encryption need a look before the run can start:</numerusform>
+            <numerusform>%n leftover of an earlier re-encryption need a look before the run can start:</numerusform>
+            <numerusform>%n leftovers of an earlier re-encryption need a look before the run can start:</numerusform>
         </translation>
     </message>
     <message>
@@ -2115,7 +2115,7 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <location filename="../src/importkeydialog.cpp" line="224"/>
         <source>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</source>
         <translation>
-            <numerusform>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</numerusform>
+            <numerusform>This text holds %n key. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</numerusform>
             <numerusform>This text holds %n keys. QtPass imports one key at a time and names it, so you can check its fingerprint: nothing was imported. Import each key on its own.</numerusform>
         </translation>
     </message>
@@ -2123,8 +2123,8 @@ Re-encryption did not complete, so some or all entries are still encrypted to th
         <location filename="../src/importkeydialog.cpp" line="268"/>
         <source>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</source>
         <translation>
-            <numerusform>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</numerusform>
-            <numerusform>gpg did not finish the import within %n second(s) and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</numerusform>
+            <numerusform>gpg did not finish the import within %n second and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</numerusform>
+            <numerusform>gpg did not finish the import within %n seconds and was stopped. Part of the key may be in your keyring already: check it with gpg --list-keys before you use it.</numerusform>
         </translation>
     </message>
     <message>
@@ -3060,7 +3060,7 @@ p, li { white-space: pre-wrap; }
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
 Is this the same store, moved or copied by you? With No, those lists stay refused until a holder of the signing key saves the recipients again from Users.</source>
-        <translation type="unfinished">The signed recipient lists of %1 carry the store ID of another password store this device knows (%2).
+        <translation>The signed recipient lists of %1 carry the store ID of another password store this device knows (%2).
 
 That is so when this is that store, moved or copied to this folder. It is also so when someone copied that store&apos;s signed lists into this one.
 
@@ -3069,7 +3069,7 @@ Is this the same store, moved or copied by you? With No, those lists stay refuse
     <message>
         <location filename="../src/mainwindow.cpp" line="455"/>
         <source>Same password store?</source>
-        <translation type="unfinished">Same password store?</translation>
+        <translation>Same password store?</translation>
     </message>
     <message>
         <location filename="../src/mainwindow.cpp" line="570"/>
@@ -3480,7 +3480,7 @@ Continue?</translation>
     <message>
         <location filename="../src/pass.cpp" line="276"/>
         <source>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</source>
-        <translation type="unfinished">pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</translation>
+        <translation>pwgen (&quot;%1&quot;) gave no password. Check the pwgen program in the settings, or turn &quot;Use pwgen&quot; off.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="288"/>
@@ -3516,7 +3516,7 @@ Continue?</translation>
     <message>
         <location filename="../src/pass.cpp" line="591"/>
         <source>A recipient key is only a subkey</source>
-        <translation type="unfinished">A recipient key is only a subkey</translation>
+        <translation>A recipient key is only a subkey</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="672"/>
@@ -3531,7 +3531,7 @@ Continue?</translation>
     <message>
         <location filename="../src/pass.cpp" line="687"/>
         <source>%1 is not a key in the keyring, only a subkey of %2</source>
-        <translation type="unfinished">%1 is not a key in the keyring, only a subkey of %2</translation>
+        <translation>%1 is not a key in the keyring, only a subkey of %2</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="693"/>
@@ -3541,7 +3541,7 @@ Continue?</translation>
     <message>
         <location filename="../src/pass.cpp" line="704"/>
         <source>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</source>
-        <translation type="unfinished">gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</translation>
+        <translation>gpg would encrypt to that other key, so nothing is encrypted to this list. If that key is not the one the line means, delete it from the keyring, then import the right key: importing alone leaves two keys holding the line. If that subkey itself is meant, end the line with &quot;!&quot;, or write the fingerprint of the key that holds it.</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="870"/>
@@ -3703,7 +3703,7 @@ Continue?</translation>
     <message>
         <location filename="../src/pass.cpp" line="2179"/>
         <source>Cannot update</source>
-        <translation type="unfinished">Cannot update</translation>
+        <translation>Cannot update</translation>
     </message>
     <message>
         <location filename="../src/pass.cpp" line="2222"/>
@@ -3886,7 +3886,7 @@ If you did not change who may read this folder, its recipient list may have been
         <source>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</source>
-        <translation type="unfinished">The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
+        <translation>The folder of %1 takes its recipients from a folder above it, and holds entries that were not saved from this device. Saving encrypts the new entry to: %2.
 
 If you did not expect this folder here, it may have been renamed or moved, and its own recipient list removed. Save anyway?</translation>
     </message>
@@ -4487,14 +4487,14 @@ Commit, remove or ignore them with Git first, then try again.</translation>
     <message>
         <location filename="../src/realpass.cpp" line="1012"/>
         <source>Deleted, not committed</source>
-        <translation type="unfinished">Deleted, not committed</translation>
+        <translation>Deleted, not committed</translation>
     </message>
     <message>
         <location filename="../src/realpass.cpp" line="1013"/>
         <source>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</source>
-        <translation type="unfinished">This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
+        <translation>This is gone from the store, but Git did not record the removal, so it is not pushed, and a pull or a teammate&apos;s copy still has it:
 
 %1</translation>
     </message>
@@ -4880,7 +4880,7 @@ Red entries are not valid, you will not be able to encrypt to these.</translatio
     <message>
         <location filename="../src/usersdialog.cpp" line="444"/>
         <source>Only a subkey of another key; kept as written</source>
-        <translation type="unfinished">Only a subkey of another key; kept as written</translation>
+        <translation>Only a subkey of another key; kept as written</translation>
     </message>
     <message>
         <location filename="../src/usersdialog.cpp" line="470"/>
