@@ -2257,8 +2257,8 @@ If you did not change who may read this folder, its recipient list may have been
         <location filename="../src/passworddialog.cpp" line="714"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation>
-            <numerusform>This entry has a line of %n character(s), too long to edit here.</numerusform>
-            <numerusform>This entry has a line of %n character(s), too long to edit here.</numerusform>
+            <numerusform>This entry has a line of %n character, too long to edit here.</numerusform>
+            <numerusform>This entry has a line of %n characters, too long to edit here.</numerusform>
         </translation>
     </message>
     <message>
