@@ -3285,8 +3285,8 @@ Stop it anyway?</translation>
         <location filename="../src/mainwindow.cpp" line="2491"/>
         <source>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</source>
         <translation>
-            <numerusform>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</numerusform>
-            <numerusform>%n entry(s) here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</numerusform>
+            <numerusform>%n entry here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</numerusform>
+            <numerusform>%n entrys here would become readable by people on this folder&apos;s list who cannot read them now, and whom you did not just add, so they were left as they are. Someone who can read this folder may have copied them in from a folder they cannot read.</numerusform>
         </translation>
     </message>
     <message>
@@ -3744,8 +3744,8 @@ Continue?</translation>
         <location filename="../src/pass.cpp" line="2295"/>
         <source>Git pull did not finish within %n second(s); editing the entry as it is here.</source>
         <translation>
-            <numerusform>Git pull did not finish within %n second(s); editing the entry as it is here.</numerusform>
-            <numerusform>Git pull did not finish within %n second(s); editing the entry as it is here.</numerusform>
+            <numerusform>Git pull did not finish within %n second; editing the entry as it is here.</numerusform>
+            <numerusform>Git pull did not finish within %n seconds; editing the entry as it is here.</numerusform>
         </translation>
     </message>
     <message>
@@ -3966,8 +3966,8 @@ If you did not expect this folder here, it may have been renamed or moved, and i
         <location filename="../src/passworddialog.cpp" line="1085"/>
         <source>This entry has a line of %n character(s), too long to edit here.</source>
         <translation>
-            <numerusform>This entry has a line of %n character(s), too long to edit here.</numerusform>
-            <numerusform>This entry has a line of %n character(s), too long to edit here.</numerusform>
+            <numerusform>This entry has a line of %n character, too long to edit here.</numerusform>
+            <numerusform>This entry has a line of %n characters, too long to edit here.</numerusform>
         </translation>
     </message>
     <message>
@@ -3994,8 +3994,8 @@ If you did not expect this folder here, it may have been renamed or moved, and i
         <location filename="../src/passworddialog.cpp" line="1068"/>
         <source>This entry has %n line(s), too many to edit here.</source>
         <translation>
-            <numerusform>This entry has %n line(s), too many to edit here.</numerusform>
-            <numerusform>This entry has %n line(s), too many to edit here.</numerusform>
+            <numerusform>This entry has %n line, too many to edit here.</numerusform>
+            <numerusform>This entry has %n lines, too many to edit here.</numerusform>
         </translation>
     </message>
 </context>
