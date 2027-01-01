@@ -1505,11 +1505,13 @@ void Pass::pinStoreGitAttributes() {
     if (existing.contains(block)) {
       return; // already pinned and unchanged
     }
-    // A file the user made read-only stays as it is, as before. (On
-    // Windows a read-only file cannot be replaced, and a staged file with
-    // its permissions could not be removed again.)
+    // A file made read-only stays as it is, as before. (On Windows a
+    // read-only file cannot be replaced, and a staged file with its
+    // permissions could not be removed again.) By the owner's write bit and
+    // not only by what this user may do: root may write any file.
     const QFileInfo old(attrPath);
-    if (old.isSymLink() || !old.isWritable()) {
+    if (old.isSymLink() || !old.isWritable() ||
+        !old.permission(QFileDevice::WriteOwner)) {
       qCWarning(lcQtPass) << attrPath
                           << "is a link or not writable: attributes not pinned";
       return;

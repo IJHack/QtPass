@@ -137,7 +137,8 @@ QtPass is a GUI for [pass](https://www.passwordstore.org/), the standard Unix pa
 - The configured store root itself may be a link (`~/.password-store` pointing at a synced folder is a normal setup): that is your configuration, not something found inside the store.
 - The same holds inside the store's `.git`, which everyone who can write a synced store folder can write too. At every start, with Git off as well, QtPass adds its lines to the repository's `info/attributes`.
   - It reads that file, a `.git` file and `commondir` only as regular files of bounded size, follows no link below the repository folder, and replaces the file without opening its name.
-  - A link under one of these names is left alone, as is a FIFO, a device or a very large file as `info/attributes` or `commondir`: QtPass then does not pin, and says so in the log.
+  - A `.git` or a `commondir` that links to a file is not followed, nor is a linked `info` or `info/attributes`. A FIFO, a device or a very large file as `info/attributes` or `commondir` is not read. QtPass then does not pin, and says so in the log.
+  - A `.git` that is neither a folder nor a file (a link that points nowhere, a FIFO) is no `.git` at all, for Git as for QtPass: where the folders above are searched, the repository found there is used.
   - Which repository a `.git` file or a `commondir` names is not checked yet.
 - **Nothing is logged that is fed to `gpg` or `pass` on standard input** (passwords, passphrases). With `QT_LOGGING_RULES=qtpass.debug=true` the commands and their arguments are logged; values of options such as `--passphrase` are redacted should they ever appear.
 
