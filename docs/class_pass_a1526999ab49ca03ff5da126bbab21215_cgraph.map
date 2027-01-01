@@ -1,0 +1,13 @@
+<map id="Pass::pinStoreGitAttributes" name="Pass::pinStoreGitAttributes">
+<area shape="rect" id="Node000001" title="Pin byte&#45;for&#45;byte Git attributes for the store&#39;s encrypted files." alt="" coords="5,57,201,85"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="273,5,418,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,54,265,36,260,38,172,59"/>
+<area shape="rect" id="Node000003" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="249,57,442,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,69,235,71,230,72,201,74"/>
+<area shape="rect" id="Node000005" href="$class_util.html#add1e4f70c6d7630ace5e350b30f78907" title="The staged write every file QtPass puts into a store goes through: a temporary created next to path (..." alt="" coords="258,109,433,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="171,83,265,105,260,106,171,88"/>
+<area shape="rect" id="Node000004" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="490,57,653,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="442,69,477,71,472,71,442,74"/>
+<area shape="rect" id="Node000006" href="$class_util.html#ab0e1c40d3ccc706e0d74d246361a2640" title="Give the file at from the name to, atomically and without following anything: the operating system&#39;s ..." alt="" coords="510,109,633,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="433,121,497,123,491,123,433,126"/>
+</map>

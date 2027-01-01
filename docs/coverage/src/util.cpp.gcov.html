@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-01 18:42:43</td>
+            <td class="headerValue">2027-01-01 21:56:54</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -185,8 +185,8 @@
 <span id="L103"><span class="lineNum">     103</span>                 :             :   return path;</span>
 <span id="L104"><span class="lineNum">     104</span>                 :             : }</span>
 <span id="L105"><span class="lineNum">     105</span>                 :             : </span>
-<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">      237958 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L107"><span class="lineNum">     107</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 237951 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">      237958 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">      242451 : auto Util::isAbsoluteFsPath(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L107"><span class="lineNum">     107</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 242444 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">      242451 :   return QDir::isAbsolutePath(path) &amp;&amp; !path.startsWith(QLatin1Char(':'));</span></span>
 <span id="L108"><span class="lineNum">     108</span>                 :             : }</span>
 <span id="L109"><span class="lineNum">     109</span>                 :             : </span>
 <span id="L110"><span class="lineNum">     110</span>                 :<span class="tlaGNC">        1796 : auto Util::joinPath(const QString &amp;dir, const QString &amp;name) -&gt; QString {</span></span>
@@ -235,15 +235,15 @@
 <span id="L152"><span class="lineNum">     152</span>                 :<span class="tlaGNC">           4 :   return value.toInt(nullptr, 8);</span></span>
 <span id="L153"><span class="lineNum">     153</span>                 :             : }</span>
 <span id="L154"><span class="lineNum">     154</span>                 :             : </span>
-<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">        4024 : auto Util::gitCeiling(const QString &amp;store) -&gt; QString {</span></span>
-<span id="L156"><span class="lineNum">     156</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4024 times"> + </span>]:<span class="tlaGNC">        4024 :   if (store.isEmpty()) {</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">        4041 : auto Util::gitCeiling(const QString &amp;store) -&gt; QString {</span></span>
+<span id="L156"><span class="lineNum">     156</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4041 times"> + </span>]:<span class="tlaGNC">        4041 :   if (store.isEmpty()) {</span></span>
 <span id="L157"><span class="lineNum">     157</span>                 :<span class="tlaUNC">           0 :     return {};</span></span>
 <span id="L158"><span class="lineNum">     158</span>                 :             :   }</span>
-<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">        4024 :   QString path = QFileInfo(store).canonicalFilePath();</span></span>
-<span id="L160"><span class="lineNum">     160</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4024 times"> + </span>]:<span class="tlaGNC">        4024 :   if (path.isEmpty()) {</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :<span class="tlaGNC">        4041 :   QString path = QFileInfo(store).canonicalFilePath();</span></span>
+<span id="L160"><span class="lineNum">     160</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4041 times"> + </span>]:<span class="tlaGNC">        4041 :   if (path.isEmpty()) {</span></span>
 <span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaUNC">           0 :     path = QDir::cleanPath(QDir(store).absolutePath());</span></span>
 <span id="L162"><span class="lineNum">     162</span>                 :             :   }</span>
-<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">        4024 :   return QFileInfo(path).absolutePath();</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">        4041 :   return QFileInfo(path).absolutePath();</span></span>
 <span id="L164"><span class="lineNum">     164</span>                 :             : }</span>
 <span id="L165"><span class="lineNum">     165</span>                 :             : </span>
 <span id="L166"><span class="lineNum">     166</span>                 :             : #ifndef Q_OS_WIN</span>
@@ -615,23 +615,23 @@
 <span id="L508"><span class="lineNum">     508</span>                 :             : } // namespace</span>
 <span id="L509"><span class="lineNum">     509</span>                 :             : #endif</span>
 <span id="L510"><span class="lineNum">     510</span>                 :             : </span>
-<span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC">         701 : void Util::requireExplicitBareRepository(QProcessEnvironment &amp;env) {</span></span>
-<span id="L512"><span class="lineNum">     512</span>                 :<span class="tlaGNC">         701 :   const QString key = QStringLiteral(&quot;safe.bareRepository&quot;);</span></span>
-<span id="L513"><span class="lineNum">     513</span>                 :<span class="tlaGNC">         701 :   const QString value = QStringLiteral(&quot;explicit&quot;);</span></span>
-<span id="L514"><span class="lineNum">     514</span>                 :<span class="tlaGNC">        1402 :   const QString countText = env.value(QStringLiteral(&quot;GIT_CONFIG_COUNT&quot;));</span></span>
-<span id="L515"><span class="lineNum">     515</span>                 :<span class="tlaGNC">         701 :   bool ok = countText.isEmpty();</span></span>
-<span id="L516"><span class="lineNum">     516</span>         [<span class="tlaGBC" title="Branch 0 was taken 459 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 242 times"> + </span>]:<span class="tlaGNC">         701 :   int count = countText.isEmpty() ? 0 : countText.toInt(&amp;ok);</span></span>
-<span id="L517"><span class="lineNum">     517</span>         [<span class="tlaGBC" title="Branch 0 was taken 700 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">         701 :   if (!ok || count &lt; 0) {</span></span>
+<span id="L511"><span class="lineNum">     511</span>                 :<span class="tlaGNC">         718 : void Util::requireExplicitBareRepository(QProcessEnvironment &amp;env) {</span></span>
+<span id="L512"><span class="lineNum">     512</span>                 :<span class="tlaGNC">         718 :   const QString key = QStringLiteral(&quot;safe.bareRepository&quot;);</span></span>
+<span id="L513"><span class="lineNum">     513</span>                 :<span class="tlaGNC">         718 :   const QString value = QStringLiteral(&quot;explicit&quot;);</span></span>
+<span id="L514"><span class="lineNum">     514</span>                 :<span class="tlaGNC">        1436 :   const QString countText = env.value(QStringLiteral(&quot;GIT_CONFIG_COUNT&quot;));</span></span>
+<span id="L515"><span class="lineNum">     515</span>                 :<span class="tlaGNC">         718 :   bool ok = countText.isEmpty();</span></span>
+<span id="L516"><span class="lineNum">     516</span>         [<span class="tlaGBC" title="Branch 0 was taken 475 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 243 times"> + </span>]:<span class="tlaGNC">         718 :   int count = countText.isEmpty() ? 0 : countText.toInt(&amp;ok);</span></span>
+<span id="L517"><span class="lineNum">     517</span>         [<span class="tlaGBC" title="Branch 0 was taken 717 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">         718 :   if (!ok || count &lt; 0) {</span></span>
 <span id="L518"><span class="lineNum">     518</span>                 :             :     // git refuses to start with a malformed count, so the entries it was</span>
 <span id="L519"><span class="lineNum">     519</span>                 :             :     // meant to cover never applied: start the list afresh.</span>
 <span id="L520"><span class="lineNum">     520</span>                 :             :     count = 0;</span>
 <span id="L521"><span class="lineNum">     521</span>                 :             :   }</span>
 <span id="L522"><span class="lineNum">     522</span>                 :             :   // Keys and these values are case-insensitive to git; the last entry wins.</span>
-<span id="L523"><span class="lineNum">     523</span>                 :<span class="tlaGNC">         701 :   QString last;</span></span>
-<span id="L524"><span class="lineNum">     524</span>         [<span class="tlaGBC" title="Branch 0 was taken 484 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 701 times"> + </span>]:<span class="tlaGNC">        1185 :   for (int i = 0; i &lt; count; ++i) {</span></span>
-<span id="L525"><span class="lineNum">     525</span>   [<span class="tlaGBC" title="Branch 0 was taken 484 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 484 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 379 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 105 times"> + </span>]:<span class="tlaGNC">         968 :     if (env.value(QStringLiteral(&quot;GIT_CONFIG_KEY_%1&quot;).arg(i))</span></span>
-<span id="L526"><span class="lineNum">     526</span>                 :<span class="tlaGNC">         484 :             .compare(key, Qt::CaseInsensitive) == 0) {</span></span>
-<span id="L527"><span class="lineNum">     527</span>                 :<span class="tlaGNC">         758 :       last = env.value(QStringLiteral(&quot;GIT_CONFIG_VALUE_%1&quot;).arg(i));</span></span>
+<span id="L523"><span class="lineNum">     523</span>                 :<span class="tlaGNC">         718 :   QString last;</span></span>
+<span id="L524"><span class="lineNum">     524</span>         [<span class="tlaGBC" title="Branch 0 was taken 500 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 718 times"> + </span>]:<span class="tlaGNC">        1218 :   for (int i = 0; i &lt; count; ++i) {</span></span>
+<span id="L525"><span class="lineNum">     525</span>   [<span class="tlaGBC" title="Branch 0 was taken 500 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 500 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 395 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 105 times"> + </span>]:<span class="tlaGNC">        1000 :     if (env.value(QStringLiteral(&quot;GIT_CONFIG_KEY_%1&quot;).arg(i))</span></span>
+<span id="L526"><span class="lineNum">     526</span>                 :<span class="tlaGNC">         500 :             .compare(key, Qt::CaseInsensitive) == 0) {</span></span>
+<span id="L527"><span class="lineNum">     527</span>                 :<span class="tlaGNC">         790 :       last = env.value(QStringLiteral(&quot;GIT_CONFIG_VALUE_%1&quot;).arg(i));</span></span>
 <span id="L528"><span class="lineNum">     528</span>                 :             :     }</span>
 <span id="L529"><span class="lineNum">     529</span>                 :             :   }</span>
 <span id="L530"><span class="lineNum">     530</span>                 :             :   // git reads GIT_CONFIG_PARAMETERS (`git -c`) after the numbered entries,</span>
@@ -639,33 +639,33 @@
 <span id="L532"><span class="lineNum">     532</span>                 :             :   // parsed: the string must end in this separate token, which a value</span>
 <span id="L533"><span class="lineNum">     533</span>                 :             :   // cannot fake (a quote inside one is written '\'', so it never follows a</span>
 <span id="L534"><span class="lineNum">     534</span>                 :             :   // blank); appending once too often does no harm.</span>
-<span id="L535"><span class="lineNum">     535</span>                 :<span class="tlaGNC">        1402 :   const QString parameters = env.value(QStringLiteral(&quot;GIT_CONFIG_PARAMETERS&quot;));</span></span>
+<span id="L535"><span class="lineNum">     535</span>                 :<span class="tlaGNC">        1436 :   const QString parameters = env.value(QStringLiteral(&quot;GIT_CONFIG_PARAMETERS&quot;));</span></span>
 <span id="L536"><span class="lineNum">     536</span>                 :             :   const QString explicitEntry =</span>
-<span id="L537"><span class="lineNum">     537</span>                 :<span class="tlaGNC">         701 :       QStringLiteral(&quot;'safe.bareRepository=explicit'&quot;);</span></span>
-<span id="L538"><span class="lineNum">     538</span>                 :<span class="tlaGNC">        1402 :   if (parameters.contains(QLatin1String(&quot;barerepository&quot;),</span></span>
+<span id="L537"><span class="lineNum">     537</span>                 :<span class="tlaGNC">         718 :       QStringLiteral(&quot;'safe.bareRepository=explicit'&quot;);</span></span>
+<span id="L538"><span class="lineNum">     538</span>                 :<span class="tlaGNC">        1436 :   if (parameters.contains(QLatin1String(&quot;barerepository&quot;),</span></span>
 <span id="L539"><span class="lineNum">     539</span>         [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          16 :                           Qt::CaseInsensitive) &amp;&amp;</span></span>
-<span id="L540"><span class="lineNum">     540</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 685 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">         715 :       parameters != explicitEntry &amp;&amp;</span></span>
-<span id="L541"><span class="lineNum">     541</span>   [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 695 times"> + </span>]:<span class="tlaGNC">         715 :       !parameters.endsWith(QLatin1Char(' ') + explicitEntry)) {</span></span>
+<span id="L540"><span class="lineNum">     540</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 702 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">         732 :       parameters != explicitEntry &amp;&amp;</span></span>
+<span id="L541"><span class="lineNum">     541</span>   [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 14 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 712 times"> + </span>]:<span class="tlaGNC">         732 :       !parameters.endsWith(QLatin1Char(' ') + explicitEntry)) {</span></span>
 <span id="L542"><span class="lineNum">     542</span>                 :<span class="tlaGNC">          12 :     env.insert(QStringLiteral(&quot;GIT_CONFIG_PARAMETERS&quot;),</span></span>
 <span id="L543"><span class="lineNum">     543</span>         [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span>]:<span class="tlaGNC">          12 :                parameters + QLatin1Char(' ') + explicitEntry);</span></span>
 <span id="L544"><span class="lineNum">     544</span>                 :             :   }</span>
-<span id="L545"><span class="lineNum">     545</span>         [<span class="tlaGBC" title="Branch 0 was taken 376 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 325 times"> + </span>]:<span class="tlaGNC">         701 :   if (last.compare(value, Qt::CaseInsensitive) == 0) {</span></span>
+<span id="L545"><span class="lineNum">     545</span>         [<span class="tlaGBC" title="Branch 0 was taken 392 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 326 times"> + </span>]:<span class="tlaGNC">         718 :   if (last.compare(value, Qt::CaseInsensitive) == 0) {</span></span>
 <span id="L546"><span class="lineNum">     546</span>                 :             :     return;</span>
 <span id="L547"><span class="lineNum">     547</span>                 :             :   }</span>
-<span id="L548"><span class="lineNum">     548</span>                 :<span class="tlaGNC">         650 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_KEY_%1&quot;).arg(count), key);</span></span>
-<span id="L549"><span class="lineNum">     549</span>                 :<span class="tlaGNC">         650 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_VALUE_%1&quot;).arg(count), value);</span></span>
-<span id="L550"><span class="lineNum">     550</span>                 :<span class="tlaGNC">         650 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_COUNT&quot;), QString::number(count + 1));</span></span>
+<span id="L548"><span class="lineNum">     548</span>                 :<span class="tlaGNC">         652 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_KEY_%1&quot;).arg(count), key);</span></span>
+<span id="L549"><span class="lineNum">     549</span>                 :<span class="tlaGNC">         652 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_VALUE_%1&quot;).arg(count), value);</span></span>
+<span id="L550"><span class="lineNum">     550</span>                 :<span class="tlaGNC">         652 :   env.insert(QStringLiteral(&quot;GIT_CONFIG_COUNT&quot;), QString::number(count + 1));</span></span>
 <span id="L551"><span class="lineNum">     551</span>                 :             : }</span>
 <span id="L552"><span class="lineNum">     552</span>                 :             : </span>
-<span id="L553"><span class="lineNum">     553</span>                 :<span class="tlaGNC">        4024 : auto Util::gitStoreVariables(const QString &amp;store, const QString &amp;git,</span></span>
+<span id="L553"><span class="lineNum">     553</span>                 :<span class="tlaGNC">        4041 : auto Util::gitStoreVariables(const QString &amp;store, const QString &amp;git,</span></span>
 <span id="L554"><span class="lineNum">     554</span>                 :             :                              std::optional&lt;uint&gt; asUser)</span>
 <span id="L555"><span class="lineNum">     555</span>                 :             :     -&gt; QList&lt;std::pair&lt;QString, QString&gt;&gt; {</span>
-<span id="L556"><span class="lineNum">     556</span>                 :<span class="tlaGNC">        4024 :   const QString ceiling = gitCeiling(store);</span></span>
-<span id="L557"><span class="lineNum">     557</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4024 times"> + </span>]:<span class="tlaGNC">        4024 :   if (ceiling.isEmpty()) {</span></span>
+<span id="L556"><span class="lineNum">     556</span>                 :<span class="tlaGNC">        4041 :   const QString ceiling = gitCeiling(store);</span></span>
+<span id="L557"><span class="lineNum">     557</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4041 times"> + </span>]:<span class="tlaGNC">        4041 :   if (ceiling.isEmpty()) {</span></span>
 <span id="L558"><span class="lineNum">     558</span>                 :<span class="tlaUNC">           0 :     return {};</span></span>
 <span id="L559"><span class="lineNum">     559</span>                 :             :   }</span>
 <span id="L560"><span class="lineNum">     560</span>                 :             :   QList&lt;std::pair&lt;QString, QString&gt;&gt; vars{</span>
-<span id="L561"><span class="lineNum">     561</span>                 :<span class="tlaGNC">       12072 :       {QStringLiteral(&quot;GIT_CEILING_DIRECTORIES&quot;), ceiling}};</span></span>
+<span id="L561"><span class="lineNum">     561</span>                 :<span class="tlaGNC">       12123 :       {QStringLiteral(&quot;GIT_CEILING_DIRECTORIES&quot;), ceiling}};</span></span>
 <span id="L562"><span class="lineNum">     562</span>                 :             : #ifdef Q_OS_WIN</span>
 <span id="L563"><span class="lineNum">     563</span>                 :             :   const QChar separator = QLatin1Char(';');</span>
 <span id="L564"><span class="lineNum">     564</span>                 :             : #else</span>
@@ -673,7 +673,7 @@
 <span id="L566"><span class="lineNum">     566</span>                 :             : #endif</span>
 <span id="L567"><span class="lineNum">     567</span>                 :             :   // git splits the ceiling list on the separator: &quot;/home/a:b&quot; would be</span>
 <span id="L568"><span class="lineNum">     568</span>                 :             :   // &quot;/home/a&quot; and &quot;b&quot;, neither of them the parent, and git would climb.</span>
-<span id="L569"><span class="lineNum">     569</span>         [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3996 times"> + </span>]:<span class="tlaGNC">        4024 :   if (ceiling.contains(separator)) {</span></span>
+<span id="L569"><span class="lineNum">     569</span>         [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4013 times"> + </span>]:<span class="tlaGNC">        4041 :   if (ceiling.contains(separator)) {</span></span>
 <span id="L570"><span class="lineNum">     570</span>                 :<span class="tlaGNC">          28 :     QString root = QFileInfo(store).canonicalFilePath();</span></span>
 <span id="L571"><span class="lineNum">     571</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 28 times"> + </span>]:<span class="tlaGNC">          28 :     if (root.isEmpty()) {</span></span>
 <span id="L572"><span class="lineNum">     572</span>                 :<span class="tlaUNC">           0 :       root = QDir::cleanPath(QDir(store).absolutePath());</span></span>
@@ -720,7 +720,7 @@
 <span id="L610"><span class="lineNum">     610</span>                 :<span class="tlaGNC">          56 :     vars.append({QStringLiteral(&quot;GIT_WORK_TREE&quot;), root});</span></span>
 <span id="L611"><span class="lineNum">     611</span>                 :             :   }</span>
 <span id="L612"><span class="lineNum">     612</span>                 :             :   return vars;</span>
-<span id="L613"><span class="lineNum">     613</span>                 :<span class="tlaGNC">        4024 : }</span></span>
+<span id="L613"><span class="lineNum">     613</span>                 :<span class="tlaGNC">        4041 : }</span></span>
 <span id="L614"><span class="lineNum">     614</span>                 :             : </span>
 <span id="L615"><span class="lineNum">     615</span>                 :<span class="tlaGNC">          54 : auto Util::mkpathForStore(const QString &amp;path) -&gt; bool {</span></span>
 <span id="L616"><span class="lineNum">     616</span>                 :<span class="tlaGNC">         108 :   const QString clean = QDir::cleanPath(QDir(path).absolutePath());</span></span>
@@ -870,9 +870,9 @@
 <span id="L756"><span class="lineNum">     756</span>                 :<span class="tlaGNC">         231 :   return QFile(executable).exists();</span></span>
 <span id="L757"><span class="lineNum">     757</span>                 :             : }</span>
 <span id="L758"><span class="lineNum">     758</span>                 :             : </span>
-<span id="L759"><span class="lineNum">     759</span>                 :<span class="tlaGNC">      233812 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
-<span id="L760"><span class="lineNum">     760</span>                 :<span class="tlaGNC">      233819 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
-<span id="L761"><span class="lineNum">     761</span>                 :<span class="tlaGNC">      233812 :   return expr;</span></span>
+<span id="L759"><span class="lineNum">     759</span>                 :<span class="tlaGNC">      238394 : auto Util::endsWithGpg() -&gt; const QRegularExpression &amp; {</span></span>
+<span id="L760"><span class="lineNum">     760</span>                 :<span class="tlaGNC">      238401 :   static const QRegularExpression expr{R&quot;(\.gpg$)&quot;};</span></span>
+<span id="L761"><span class="lineNum">     761</span>                 :<span class="tlaGNC">      238394 :   return expr;</span></span>
 <span id="L762"><span class="lineNum">     762</span>                 :             : }</span>
 <span id="L763"><span class="lineNum">     763</span>                 :             : </span>
 <span id="L764"><span class="lineNum">     764</span>                 :             : // Stops at whitespace, quotes and brackets so a URL on its own line keeps no</span>
@@ -1254,8 +1254,8 @@
 <span id="L1126"><span class="lineNum">    1126</span>                 :<span class="tlaGNC">        1160 : }</span></span>
 <span id="L1127"><span class="lineNum">    1127</span>                 :             : </span>
 <span id="L1128"><span class="lineNum">    1128</span>                 :             : /// A symlink or an NTFS junction: never entered, never listed.</span>
-<span id="L1129"><span class="lineNum">    1129</span>                 :<span class="tlaGNC">      256189 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
-<span id="L1130"><span class="lineNum">    1130</span>   [<span class="tlaGBC" title="Branch 0 was taken 255682 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 507 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 255682 times"> + </span>]:<span class="tlaGNC">      256189 :   return entry.isSymLink() || entry.isJunction();</span></span>
+<span id="L1129"><span class="lineNum">    1129</span>                 :<span class="tlaGNC">      260953 : auto isLink(const QFileInfo &amp;entry) -&gt; bool {</span></span>
+<span id="L1130"><span class="lineNum">    1130</span>   [<span class="tlaGBC" title="Branch 0 was taken 260440 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 512 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 260440 times"> + </span>]:<span class="tlaGNC">      260953 :   return entry.isSymLink() || entry.isJunction();</span></span>
 <span id="L1131"><span class="lineNum">    1131</span>                 :             : }</span>
 <span id="L1132"><span class="lineNum">    1132</span>                 :             : </span>
 <span id="L1133"><span class="lineNum">    1133</span>                 :             : /// Hidden by attribute, or by the dot convention on every platform: Qt 6.11</span>
@@ -1411,11 +1411,11 @@
 <span id="L1267"><span class="lineNum">    1267</span>                 :             : #endif</span>
 <span id="L1268"><span class="lineNum">    1268</span>                 :             : }</span>
 <span id="L1269"><span class="lineNum">    1269</span>                 :             : </span>
-<span id="L1270"><span class="lineNum">    1270</span>                 :<span class="tlaGNC">      240219 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
-<span id="L1271"><span class="lineNum">    1271</span>                 :<span class="tlaGNC">      480438 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
+<span id="L1270"><span class="lineNum">    1270</span>                 :<span class="tlaGNC">      244983 : auto Util::isLinkedFolder(const QString &amp;path) -&gt; bool {</span></span>
+<span id="L1271"><span class="lineNum">    1271</span>                 :<span class="tlaGNC">      489966 :   return isLink(QFileInfo(QDir::cleanPath(path)));</span></span>
 <span id="L1272"><span class="lineNum">    1272</span>                 :             : }</span>
 <span id="L1273"><span class="lineNum">    1273</span>                 :             : </span>
-<span id="L1274"><span class="lineNum">    1274</span>                 :<span class="tlaGNC">      232663 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
+<span id="L1274"><span class="lineNum">    1274</span>                 :<span class="tlaGNC">      237094 : auto Util::isUnderLink(const QString &amp;path, const QString &amp;storeRoot,</span></span>
 <span id="L1275"><span class="lineNum">    1275</span>                 :             :                        bool includeSelf) -&gt; bool {</span>
 <span id="L1276"><span class="lineNum">    1276</span>                 :             :   // &quot;C:/Store&quot; and &quot;c:/store&quot; are one directory on Windows; a path spelled</span>
 <span id="L1277"><span class="lineNum">    1277</span>                 :             :   // the other way must not skip the walk (as in Pass::getGpgIdPath).</span>
@@ -1424,26 +1424,26 @@
 <span id="L1280"><span class="lineNum">    1280</span>                 :             : #else</span>
 <span id="L1281"><span class="lineNum">    1281</span>                 :             :   constexpr auto cs = Qt::CaseSensitive;</span>
 <span id="L1282"><span class="lineNum">    1282</span>                 :             : #endif</span>
-<span id="L1283"><span class="lineNum">    1283</span>                 :<span class="tlaGNC">      232663 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
+<span id="L1283"><span class="lineNum">    1283</span>                 :<span class="tlaGNC">      237094 :   const QString root = QDir::cleanPath(storeRoot);</span></span>
 <span id="L1284"><span class="lineNum">    1284</span>                 :             :   // A root of &quot;/&quot; or &quot;C:/&quot; already ends in the separator.</span>
 <span id="L1285"><span class="lineNum">    1285</span>                 :             :   const QString prefix =</span>
-<span id="L1286"><span class="lineNum">    1286</span>   [<span class="tlaGBC" title="Branch 0 was taken 232663 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 232663 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 232663 times"> + </span>]:<span class="tlaGNC">      232663 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
+<span id="L1286"><span class="lineNum">    1286</span>   [<span class="tlaGBC" title="Branch 0 was taken 237094 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 237094 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 237094 times"> + </span>]:<span class="tlaGNC">      237094 :       root.endsWith(QLatin1Char('/')) ? root : root + QLatin1Char('/');</span></span>
 <span id="L1287"><span class="lineNum">    1287</span>                 :             :   const auto isRoot = [&amp;](const QString &amp;p) {</span>
-<span id="L1288"><span class="lineNum">    1288</span>                 :<span class="tlaGNC">      238715 :     return p.compare(root, cs) == 0;</span></span>
+<span id="L1288"><span class="lineNum">    1288</span>                 :<span class="tlaGNC">      243199 :     return p.compare(root, cs) == 0;</span></span>
 <span id="L1289"><span class="lineNum">    1289</span>                 :             :   };</span>
-<span id="L1290"><span class="lineNum">    1290</span>                 :<span class="tlaGNC">      232663 :   QString current = QDir::cleanPath(path);</span></span>
-<span id="L1291"><span class="lineNum">    1291</span>      [<span class="tlaGBC" title="Branch 0 was taken 232663 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 358 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 232305 times"> + </span>]:<span class="tlaGNC">      232663 :   if (!current.startsWith(prefix, cs)) {</span></span>
+<span id="L1290"><span class="lineNum">    1290</span>                 :<span class="tlaGNC">      237094 :   QString current = QDir::cleanPath(path);</span></span>
+<span id="L1291"><span class="lineNum">    1291</span>      [<span class="tlaGBC" title="Branch 0 was taken 237094 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 358 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 236736 times"> + </span>]:<span class="tlaGNC">      237094 :   if (!current.startsWith(prefix, cs)) {</span></span>
 <span id="L1292"><span class="lineNum">    1292</span>                 :             :     // Not under the store as named: only the entry itself can be judged.</span>
 <span id="L1293"><span class="lineNum">    1293</span>   [<span class="tlaGBC" title="Branch 0 was taken 358 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 30 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 328 times"> + </span> :<span class="tlaGNC">         716 :     return includeSelf &amp;&amp; !isRoot(current) &amp;&amp; isLinkedFolder(current);</span></span>
 <span class="lineNum">        </span>       <span class="tlaGBC" title="Branch 4 was taken 30 times"> + </span><span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 30 times"> + </span>]
 <span id="L1294"><span class="lineNum">    1294</span>                 :             :   }</span>
-<span id="L1295"><span class="lineNum">    1295</span>         [<span class="tlaGBC" title="Branch 0 was taken 230963 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1342 times"> + </span>]:<span class="tlaGNC">      232305 :   if (!includeSelf) {</span></span>
-<span id="L1296"><span class="lineNum">    1296</span>                 :<span class="tlaGNC">      461926 :     current = QFileInfo(current).path();</span></span>
+<span id="L1295"><span class="lineNum">    1295</span>         [<span class="tlaGBC" title="Branch 0 was taken 235394 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1342 times"> + </span>]:<span class="tlaGNC">      236736 :   if (!includeSelf) {</span></span>
+<span id="L1296"><span class="lineNum">    1296</span>                 :<span class="tlaGNC">      470788 :     current = QFileInfo(current).path();</span></span>
 <span id="L1297"><span class="lineNum">    1297</span>                 :             :   }</span>
-<span id="L1298"><span class="lineNum">    1298</span>   [<span class="tlaGBC" title="Branch 0 was taken 6107 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 232250 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6107 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6107 times"> + </span> :<span class="tlaGNC">      238357 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
+<span id="L1298"><span class="lineNum">    1298</span>   [<span class="tlaGBC" title="Branch 0 was taken 6160 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 236681 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6160 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 6160 times"> + </span> :<span class="tlaGNC">      242841 :   for (; !isRoot(current) &amp;&amp; current.startsWith(prefix, cs);</span></span>
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span>]
-<span id="L1299"><span class="lineNum">    1299</span>         [<span class="tlaGBC" title="Branch 0 was taken 6052 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6052 times"> + </span>]:<span class="tlaGNC">       12104 :        current = QFileInfo(current).path()) {</span></span>
-<span id="L1300"><span class="lineNum">    1300</span>      [<span class="tlaGBC" title="Branch 0 was taken 55 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6052 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6107 times"> + </span>]:<span class="tlaGNC">        6107 :     if (isLinkedFolder(current)) {</span></span>
+<span id="L1299"><span class="lineNum">    1299</span>         [<span class="tlaGBC" title="Branch 0 was taken 6105 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6105 times"> + </span>]:<span class="tlaGNC">       12210 :        current = QFileInfo(current).path()) {</span></span>
+<span id="L1300"><span class="lineNum">    1300</span>      [<span class="tlaGBC" title="Branch 0 was taken 55 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 6105 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6160 times"> + </span>]:<span class="tlaGNC">        6160 :     if (isLinkedFolder(current)) {</span></span>
 <span id="L1301"><span class="lineNum">    1301</span>                 :             :       return true;</span>
 <span id="L1302"><span class="lineNum">    1302</span>                 :             :     }</span>
 <span id="L1303"><span class="lineNum">    1303</span>                 :             :   }</span>
@@ -1533,7 +1533,7 @@
 <span id="L1387"><span class="lineNum">    1387</span>                 :             : } // namespace</span>
 <span id="L1388"><span class="lineNum">    1388</span>                 :             : #endif</span>
 <span id="L1389"><span class="lineNum">    1389</span>                 :             : </span>
-<span id="L1390"><span class="lineNum">    1390</span>                 :<span class="tlaGNC">         423 : auto Util::replaceFile(const QString &amp;from, const QString &amp;to, bool replace)</span></span>
+<span id="L1390"><span class="lineNum">    1390</span>                 :<span class="tlaGNC">         468 : auto Util::replaceFile(const QString &amp;from, const QString &amp;to, bool replace)</span></span>
 <span id="L1391"><span class="lineNum">    1391</span>                 :             :     -&gt; bool {</span>
 <span id="L1392"><span class="lineNum">    1392</span>                 :             : #ifdef Q_OS_WIN</span>
 <span id="L1393"><span class="lineNum">    1393</span>                 :             :   const std::wstring source =</span>
@@ -1548,8 +1548,8 @@
 <span id="L1402"><span class="lineNum">    1402</span>                 :             : #else</span>
 <span id="L1403"><span class="lineNum">    1403</span>                 :             :   const QByteArray source = QFile::encodeName(from);</span>
 <span id="L1404"><span class="lineNum">    1404</span>                 :             :   const QByteArray target = QFile::encodeName(to);</span>
-<span id="L1405"><span class="lineNum">    1405</span>         [<span class="tlaGBC" title="Branch 0 was taken 255 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 168 times"> + </span>]:<span class="tlaGNC">         423 :   if (replace) {</span></span>
-<span id="L1406"><span class="lineNum">    1406</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 252 times"> + </span>]:<span class="tlaGNC">         255 :     if (::rename(source.constData(), target.constData()) != 0) {</span></span>
+<span id="L1405"><span class="lineNum">    1405</span>         [<span class="tlaGBC" title="Branch 0 was taken 300 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 168 times"> + </span>]:<span class="tlaGNC">         468 :   if (replace) {</span></span>
+<span id="L1406"><span class="lineNum">    1406</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 297 times"> + </span>]:<span class="tlaGNC">         300 :     if (::rename(source.constData(), target.constData()) != 0) {</span></span>
 <span id="L1407"><span class="lineNum">    1407</span>                 :             :       return false;</span>
 <span id="L1408"><span class="lineNum">    1408</span>                 :             :     }</span>
 <span id="L1409"><span class="lineNum">    1409</span>                 :             :   } else {</span>
@@ -1560,14 +1560,14 @@
 <span id="L1414"><span class="lineNum">    1414</span>                 :             :   // Sync the directory entry so a crash does not lose the new name. Best</span>
 <span id="L1415"><span class="lineNum">    1415</span>                 :             :   // effort: the bytes are already synced, and some network filesystems</span>
 <span id="L1416"><span class="lineNum">    1416</span>                 :             :   // cannot sync a directory.</span>
-<span id="L1417"><span class="lineNum">    1417</span>                 :<span class="tlaGNC">         814 :   const int dir = ::open(QFile::encodeName(QFileInfo(to).path()).constData(),</span></span>
+<span id="L1417"><span class="lineNum">    1417</span>                 :<span class="tlaGNC">         904 :   const int dir = ::open(QFile::encodeName(QFileInfo(to).path()).constData(),</span></span>
 <span id="L1418"><span class="lineNum">    1418</span>                 :             :                          O_RDONLY | O_DIRECTORY | O_CLOEXEC);</span>
-<span id="L1419"><span class="lineNum">    1419</span>         [<span class="tlaGBC" title="Branch 0 was taken 407 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         407 :   if (dir &gt;= 0) {</span></span>
+<span id="L1419"><span class="lineNum">    1419</span>         [<span class="tlaGBC" title="Branch 0 was taken 452 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         452 :   if (dir &gt;= 0) {</span></span>
 <span id="L1420"><span class="lineNum">    1420</span>                 :             :     int rc;</span>
 <span id="L1421"><span class="lineNum">    1421</span>                 :             :     do {</span>
-<span id="L1422"><span class="lineNum">    1422</span>                 :<span class="tlaGNC">         407 :       rc = ::fsync(dir);</span></span>
-<span id="L1423"><span class="lineNum">    1423</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 407 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         407 :     } while (rc != 0 &amp;&amp; errno == EINTR);</span></span>
-<span id="L1424"><span class="lineNum">    1424</span>                 :<span class="tlaGNC">         407 :     ::close(dir);</span></span>
+<span id="L1422"><span class="lineNum">    1422</span>                 :<span class="tlaGNC">         452 :       rc = ::fsync(dir);</span></span>
+<span id="L1423"><span class="lineNum">    1423</span>   [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 452 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         452 :     } while (rc != 0 &amp;&amp; errno == EINTR);</span></span>
+<span id="L1424"><span class="lineNum">    1424</span>                 :<span class="tlaGNC">         452 :     ::close(dir);</span></span>
 <span id="L1425"><span class="lineNum">    1425</span>                 :             :   }</span>
 <span id="L1426"><span class="lineNum">    1426</span>                 :             :   return true;</span>
 <span id="L1427"><span class="lineNum">    1427</span>                 :             : #endif</span>
@@ -1693,11 +1693,11 @@
 <span id="L1547"><span class="lineNum">    1547</span>                 :             :  * @param file Receives the open file on success; untouched otherwise.</span>
 <span id="L1548"><span class="lineNum">    1548</span>                 :             :  * @return Whether @p file is open on a regular file.</span>
 <span id="L1549"><span class="lineNum">    1549</span>                 :             :  */</span>
-<span id="L1550"><span class="lineNum">    1550</span>                 :<span class="tlaGNC">        2391 : auto adoptRegularFd(int fd, QFile &amp;file) -&gt; bool {</span></span>
-<span id="L1551"><span class="lineNum">    1551</span>                 :<span class="tlaGNC">        2391 :   struct stat st{};</span></span>
-<span id="L1552"><span class="lineNum">    1552</span>   [<span class="tlaGBC" title="Branch 0 was taken 2391 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2382 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 9 times"> + </span>]:<span class="tlaGNC">        2391 :   if (::fstat(fd, &amp;st) != 0 || !S_ISREG(st.st_mode)) {</span></span>
-<span id="L1553"><span class="lineNum">    1553</span>                 :<span class="tlaGNC">           9 :     ::close(fd);</span></span>
-<span id="L1554"><span class="lineNum">    1554</span>                 :<span class="tlaGNC">           9 :     return false;</span></span>
+<span id="L1550"><span class="lineNum">    1550</span>                 :<span class="tlaGNC">        2493 : auto adoptRegularFd(int fd, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1551"><span class="lineNum">    1551</span>                 :<span class="tlaGNC">        2493 :   struct stat st{};</span></span>
+<span id="L1552"><span class="lineNum">    1552</span>   [<span class="tlaGBC" title="Branch 0 was taken 2493 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 2482 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 11 times"> + </span>]:<span class="tlaGNC">        2493 :   if (::fstat(fd, &amp;st) != 0 || !S_ISREG(st.st_mode)) {</span></span>
+<span id="L1553"><span class="lineNum">    1553</span>                 :<span class="tlaGNC">          11 :     ::close(fd);</span></span>
+<span id="L1554"><span class="lineNum">    1554</span>                 :<span class="tlaGNC">          11 :     return false;</span></span>
 <span id="L1555"><span class="lineNum">    1555</span>                 :             :   }</span>
 <span id="L1556"><span class="lineNum">    1556</span>                 :             :   // The descriptor, not the name, is what QFile opens here: the object</span>
 <span id="L1557"><span class="lineNum">    1557</span>                 :             :   // fstat() judged is the object read, so a name swapped between the check</span>
@@ -1706,7 +1706,7 @@
 <span id="L1560"><span class="lineNum">    1560</span>                 :             :   // check-then-use pattern matcher sees an open after a check and cannot</span>
 <span id="L1561"><span class="lineNum">    1561</span>                 :             :   // tell (its alert on this line is dismissed as a false positive; inline</span>
 <span id="L1562"><span class="lineNum">    1562</span>                 :             :   // suppression comments are not read by the default setup).</span>
-<span id="L1563"><span class="lineNum">    1563</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2382 times"> + </span>]:<span class="tlaGNC">        2382 :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span></span>
+<span id="L1563"><span class="lineNum">    1563</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2482 times"> + </span>]:<span class="tlaGNC">        2482 :   if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) {</span></span>
 <span id="L1564"><span class="lineNum">    1564</span>                 :<span class="tlaUNC">           0 :     ::close(fd);</span></span>
 <span id="L1565"><span class="lineNum">    1565</span>                 :<span class="tlaUNC">           0 :     return false;</span></span>
 <span id="L1566"><span class="lineNum">    1566</span>                 :             :   }</span>
@@ -1719,18 +1719,18 @@
 <span id="L1573"><span class="lineNum">    1573</span>                 :             :  * @param file Receives the open file on success; untouched otherwise.</span>
 <span id="L1574"><span class="lineNum">    1574</span>                 :             :  * @return Whether @p file is open on a regular file.</span>
 <span id="L1575"><span class="lineNum">    1575</span>                 :             :  */</span>
-<span id="L1576"><span class="lineNum">    1576</span>                 :<span class="tlaGNC">         828 : auto openRegularFileNative(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1576"><span class="lineNum">    1576</span>                 :<span class="tlaGNC">         978 : auto openRegularFileNative(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
 <span id="L1577"><span class="lineNum">    1577</span>                 :             :   // O_NOFOLLOW fails with ELOOP on a symbolic link; O_NONBLOCK keeps a FIFO</span>
 <span id="L1578"><span class="lineNum">    1578</span>                 :             :   // from blocking the open until fstat() can refuse it.</span>
-<span id="L1579"><span class="lineNum">    1579</span>                 :<span class="tlaGNC">         828 :   const int fd = ::open(QFile::encodeName(path).constData(),</span></span>
+<span id="L1579"><span class="lineNum">    1579</span>                 :<span class="tlaGNC">         978 :   const int fd = ::open(QFile::encodeName(path).constData(),</span></span>
 <span id="L1580"><span class="lineNum">    1580</span>                 :             :                         O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
-<span id="L1581"><span class="lineNum">    1581</span>   [<span class="tlaGBC" title="Branch 0 was taken 780 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 773 times"> + </span>]:<span class="tlaGNC">         883 :   return fd &gt;= 0 &amp;&amp; adoptRegularFd(fd, file);</span></span>
+<span id="L1581"><span class="lineNum">    1581</span>   [<span class="tlaGBC" title="Branch 0 was taken 829 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 149 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 821 times"> + </span>]:<span class="tlaGNC">        1135 :   return fd &gt;= 0 &amp;&amp; adoptRegularFd(fd, file);</span></span>
 <span id="L1582"><span class="lineNum">    1582</span>                 :             : }</span>
 <span id="L1583"><span class="lineNum">    1583</span>                 :             : #endif</span>
 <span id="L1584"><span class="lineNum">    1584</span>                 :             : } // namespace</span>
 <span id="L1585"><span class="lineNum">    1585</span>                 :             : </span>
-<span id="L1586"><span class="lineNum">    1586</span>                 :<span class="tlaGNC">         828 : auto Util::openRegularFile(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
-<span id="L1587"><span class="lineNum">    1587</span>                 :<span class="tlaGNC">         828 :   return openRegularFileNative(path, file);</span></span>
+<span id="L1586"><span class="lineNum">    1586</span>                 :<span class="tlaGNC">         978 : auto Util::openRegularFile(const QString &amp;path, QFile &amp;file) -&gt; bool {</span></span>
+<span id="L1587"><span class="lineNum">    1587</span>                 :<span class="tlaGNC">         978 :   return openRegularFileNative(path, file);</span></span>
 <span id="L1588"><span class="lineNum">    1588</span>                 :             : }</span>
 <span id="L1589"><span class="lineNum">    1589</span>                 :             : </span>
 <span id="L1590"><span class="lineNum">    1590</span>                 :             : namespace {</span>
@@ -1740,30 +1740,30 @@
 <span id="L1594"><span class="lineNum">    1594</span>                 :             :  * @param maxBytes The most bytes accepted.</span>
 <span id="L1595"><span class="lineNum">    1595</span>                 :             :  * @return The contents; nothing when larger or unreadable.</span>
 <span id="L1596"><span class="lineNum">    1596</span>                 :             :  */</span>
-<span id="L1597"><span class="lineNum">    1597</span>                 :<span class="tlaGNC">        1682 : auto readOpenFile(QFile &amp;file, qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span></span>
+<span id="L1597"><span class="lineNum">    1597</span>                 :<span class="tlaGNC">        1737 : auto readOpenFile(QFile &amp;file, qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span></span>
 <span id="L1598"><span class="lineNum">    1598</span>                 :             :   // A regular file's size is reliable, also when sparse: refuse a large one</span>
 <span id="L1599"><span class="lineNum">    1599</span>                 :             :   // before reading anything. One byte past the limit still guards a file</span>
 <span id="L1600"><span class="lineNum">    1600</span>                 :             :   // that grows meanwhile.</span>
-<span id="L1601"><span class="lineNum">    1601</span>         [<span class="tlaGBC" title="Branch 0 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1672 times"> + </span>]:<span class="tlaGNC">        1682 :   if (file.size() &gt; maxBytes) {</span></span>
-<span id="L1602"><span class="lineNum">    1602</span>                 :<span class="tlaGNC">          10 :     return std::nullopt;</span></span>
+<span id="L1601"><span class="lineNum">    1601</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1726 times"> + </span>]:<span class="tlaGNC">        1737 :   if (file.size() &gt; maxBytes) {</span></span>
+<span id="L1602"><span class="lineNum">    1602</span>                 :<span class="tlaGNC">          11 :     return std::nullopt;</span></span>
 <span id="L1603"><span class="lineNum">    1603</span>                 :             :   }</span>
-<span id="L1604"><span class="lineNum">    1604</span>                 :<span class="tlaGNC">        1672 :   QByteArray bytes = file.read(maxBytes + 1);</span></span>
-<span id="L1605"><span class="lineNum">    1605</span>   [<span class="tlaGBC" title="Branch 0 was taken 1672 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1672 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">        1672 :   if (bytes.size() &gt; maxBytes || file.error() != QFileDevice::NoError) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 1672 times"> + </span>]
+<span id="L1604"><span class="lineNum">    1604</span>                 :<span class="tlaGNC">        1726 :   QByteArray bytes = file.read(maxBytes + 1);</span></span>
+<span id="L1605"><span class="lineNum">    1605</span>   [<span class="tlaGBC" title="Branch 0 was taken 1726 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1726 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">        1726 :   if (bytes.size() &gt; maxBytes || file.error() != QFileDevice::NoError) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 1726 times"> + </span>]
 <span id="L1606"><span class="lineNum">    1606</span>                 :<span class="tlaUNC">           0 :     return std::nullopt;</span></span>
 <span id="L1607"><span class="lineNum">    1607</span>                 :             :   }</span>
 <span id="L1608"><span class="lineNum">    1608</span>                 :             :   return bytes;</span>
 <span id="L1609"><span class="lineNum">    1609</span>                 :             : }</span>
 <span id="L1610"><span class="lineNum">    1610</span>                 :             : } // namespace</span>
 <span id="L1611"><span class="lineNum">    1611</span>                 :             : </span>
-<span id="L1612"><span class="lineNum">    1612</span>                 :<span class="tlaGNC">          83 : auto Util::readRegularFile(const QString &amp;path, qint64 maxBytes)</span></span>
+<span id="L1612"><span class="lineNum">    1612</span>                 :<span class="tlaGNC">         188 : auto Util::readRegularFile(const QString &amp;path, qint64 maxBytes)</span></span>
 <span id="L1613"><span class="lineNum">    1613</span>                 :             :     -&gt; std::optional&lt;QByteArray&gt; {</span>
-<span id="L1614"><span class="lineNum">    1614</span>                 :<span class="tlaGNC">          83 :   QFile file;</span></span>
-<span id="L1615"><span class="lineNum">    1615</span>      [<span class="tlaGBC" title="Branch 0 was taken 83 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 10 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 73 times"> + </span>]:<span class="tlaGNC">          83 :   if (!openRegularFile(path, file)) {</span></span>
-<span id="L1616"><span class="lineNum">    1616</span>                 :<span class="tlaGNC">          10 :     return std::nullopt;</span></span>
+<span id="L1614"><span class="lineNum">    1614</span>                 :<span class="tlaGNC">         188 :   QFile file;</span></span>
+<span id="L1615"><span class="lineNum">    1615</span>      [<span class="tlaGBC" title="Branch 0 was taken 188 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 112 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 76 times"> + </span>]:<span class="tlaGNC">         188 :   if (!openRegularFile(path, file)) {</span></span>
+<span id="L1616"><span class="lineNum">    1616</span>                 :<span class="tlaGNC">         112 :     return std::nullopt;</span></span>
 <span id="L1617"><span class="lineNum">    1617</span>                 :             :   }</span>
-<span id="L1618"><span class="lineNum">    1618</span>                 :<span class="tlaGNC">          73 :   return readOpenFile(file, maxBytes);</span></span>
-<span id="L1619"><span class="lineNum">    1619</span>                 :<span class="tlaGNC">          83 : }</span></span>
+<span id="L1618"><span class="lineNum">    1618</span>                 :<span class="tlaGNC">          76 :   return readOpenFile(file, maxBytes);</span></span>
+<span id="L1619"><span class="lineNum">    1619</span>                 :<span class="tlaGNC">         188 : }</span></span>
 <span id="L1620"><span class="lineNum">    1620</span>                 :             : </span>
 <span id="L1621"><span class="lineNum">    1621</span>                 :<span class="tlaGNC">        1314 : auto Util::readRegularFileInStore(const QString &amp;store, const QString &amp;path,</span></span>
 <span id="L1622"><span class="lineNum">    1622</span>                 :             :                                   qint64 maxBytes)</span>
@@ -1880,66 +1880,66 @@
 <span id="L1729"><span class="lineNum">    1729</span>                 :             :  * @param maxBytes The most bytes accepted.</span>
 <span id="L1730"><span class="lineNum">    1730</span>                 :             :  * @return The contents; nothing when a folder or the file is refused.</span>
 <span id="L1731"><span class="lineNum">    1731</span>                 :             :  */</span>
-<span id="L1732"><span class="lineNum">    1732</span>                 :<span class="tlaGNC">        1753 : auto readUnderNative(const QString &amp;cleanRoot, const QStringList &amp;parts,</span></span>
+<span id="L1732"><span class="lineNum">    1732</span>                 :<span class="tlaGNC">        1809 : auto readUnderNative(const QString &amp;cleanRoot, const QStringList &amp;parts,</span></span>
 <span id="L1733"><span class="lineNum">    1733</span>                 :             :                      const QString &amp;path, qint64 maxBytes)</span>
 <span id="L1734"><span class="lineNum">    1734</span>                 :             :     -&gt; std::optional&lt;QByteArray&gt; {</span>
 <span id="L1735"><span class="lineNum">    1735</span>                 :             :   Q_UNUSED(path)</span>
 <span id="L1736"><span class="lineNum">    1736</span>                 :             :   // The root by name, followed if it is a link (the user's setup); below it</span>
 <span id="L1737"><span class="lineNum">    1737</span>                 :             :   // nothing is.</span>
-<span id="L1738"><span class="lineNum">    1738</span>                 :<span class="tlaGNC">        1753 :   int dir = ::open(QFile::encodeName(cleanRoot).constData(),</span></span>
+<span id="L1738"><span class="lineNum">    1738</span>                 :<span class="tlaGNC">        1809 :   int dir = ::open(QFile::encodeName(cleanRoot).constData(),</span></span>
 <span id="L1739"><span class="lineNum">    1739</span>                 :             :                    O_RDONLY | O_DIRECTORY | O_CLOEXEC);</span>
-<span id="L1740"><span class="lineNum">    1740</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 1753 times"> + </span>]:<span class="tlaGNC">        1753 :   if (dir &lt; 0) {</span></span>
+<span id="L1740"><span class="lineNum">    1740</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 1809 times"> + </span>]:<span class="tlaGNC">        1809 :   if (dir &lt; 0) {</span></span>
 <span id="L1741"><span class="lineNum">    1741</span>                 :<span class="tlaUNC">           0 :     return std::nullopt;</span></span>
 <span id="L1742"><span class="lineNum">    1742</span>                 :             :   }</span>
-<span id="L1743"><span class="lineNum">    1743</span>         [<span class="tlaGBC" title="Branch 0 was taken 491 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1744 times"> + </span>]:<span class="tlaGNC">        2235 :   for (qsizetype i = 0; i + 1 &lt; parts.size(); ++i) {</span></span>
-<span id="L1744"><span class="lineNum">    1744</span>                 :<span class="tlaGNC">         491 :     const int next = ::openat(dir, QFile::encodeName(parts.at(i)).constData(),</span></span>
+<span id="L1743"><span class="lineNum">    1743</span>         [<span class="tlaGBC" title="Branch 0 was taken 547 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1800 times"> + </span>]:<span class="tlaGNC">        2347 :   for (qsizetype i = 0; i + 1 &lt; parts.size(); ++i) {</span></span>
+<span id="L1744"><span class="lineNum">    1744</span>                 :<span class="tlaGNC">         547 :     const int next = ::openat(dir, QFile::encodeName(parts.at(i)).constData(),</span></span>
 <span id="L1745"><span class="lineNum">    1745</span>                 :             :                               O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);</span>
-<span id="L1746"><span class="lineNum">    1746</span>                 :<span class="tlaGNC">         491 :     ::close(dir);</span></span>
-<span id="L1747"><span class="lineNum">    1747</span>         [<span class="tlaGBC" title="Branch 0 was taken 482 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">         491 :     if (next &lt; 0) {</span></span>
+<span id="L1746"><span class="lineNum">    1746</span>                 :<span class="tlaGNC">         547 :     ::close(dir);</span></span>
+<span id="L1747"><span class="lineNum">    1747</span>         [<span class="tlaGBC" title="Branch 0 was taken 538 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 9 times"> + </span>]:<span class="tlaGNC">         547 :     if (next &lt; 0) {</span></span>
 <span id="L1748"><span class="lineNum">    1748</span>                 :<span class="tlaGNC">           9 :       return std::nullopt;</span></span>
 <span id="L1749"><span class="lineNum">    1749</span>                 :             :     }</span>
 <span id="L1750"><span class="lineNum">    1750</span>                 :             :     dir = next;</span>
 <span id="L1751"><span class="lineNum">    1751</span>                 :             :   }</span>
 <span id="L1752"><span class="lineNum">    1752</span>                 :             :   // As openRegularFile(): no link, no FIFO left blocking the open.</span>
-<span id="L1753"><span class="lineNum">    1753</span>                 :<span class="tlaGNC">        1744 :   const int fd = ::openat(dir, QFile::encodeName(parts.constLast()).constData(),</span></span>
+<span id="L1753"><span class="lineNum">    1753</span>                 :<span class="tlaGNC">        1800 :   const int fd = ::openat(dir, QFile::encodeName(parts.constLast()).constData(),</span></span>
 <span id="L1754"><span class="lineNum">    1754</span>                 :             :                           O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);</span>
-<span id="L1755"><span class="lineNum">    1755</span>                 :<span class="tlaGNC">        1744 :   ::close(dir);</span></span>
-<span id="L1756"><span class="lineNum">    1756</span>                 :<span class="tlaGNC">        1744 :   QFile file;</span></span>
-<span id="L1757"><span class="lineNum">    1757</span>   [<span class="tlaGBC" title="Branch 0 was taken 1611 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 133 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1611 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2 times"> + </span> :<span class="tlaGNC">        1744 :   if (fd &lt; 0 || !adoptRegularFd(fd, file)) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 1609 times"> + </span>]
-<span id="L1758"><span class="lineNum">    1758</span>                 :<span class="tlaGNC">         135 :     return std::nullopt;</span></span>
+<span id="L1755"><span class="lineNum">    1755</span>                 :<span class="tlaGNC">        1800 :   ::close(dir);</span></span>
+<span id="L1756"><span class="lineNum">    1756</span>                 :<span class="tlaGNC">        1800 :   QFile file;</span></span>
+<span id="L1757"><span class="lineNum">    1757</span>   [<span class="tlaGBC" title="Branch 0 was taken 1664 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 136 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1664 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 3 times"> + </span> :<span class="tlaGNC">        1800 :   if (fd &lt; 0 || !adoptRegularFd(fd, file)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 1661 times"> + </span>]
+<span id="L1758"><span class="lineNum">    1758</span>                 :<span class="tlaGNC">         139 :     return std::nullopt;</span></span>
 <span id="L1759"><span class="lineNum">    1759</span>                 :             :   }</span>
-<span id="L1760"><span class="lineNum">    1760</span>                 :<span class="tlaGNC">        1609 :   return readOpenFile(file, maxBytes);</span></span>
-<span id="L1761"><span class="lineNum">    1761</span>                 :<span class="tlaGNC">        1744 : }</span></span>
+<span id="L1760"><span class="lineNum">    1760</span>                 :<span class="tlaGNC">        1661 :   return readOpenFile(file, maxBytes);</span></span>
+<span id="L1761"><span class="lineNum">    1761</span>                 :<span class="tlaGNC">        1800 : }</span></span>
 <span id="L1762"><span class="lineNum">    1762</span>                 :             : #endif</span>
 <span id="L1763"><span class="lineNum">    1763</span>                 :             : } // namespace</span>
 <span id="L1764"><span class="lineNum">    1764</span>                 :             : </span>
-<span id="L1765"><span class="lineNum">    1765</span>                 :<span class="tlaGNC">        1756 : auto Util::readRegularFileUnder(const QString &amp;root, const QString &amp;path,</span></span>
+<span id="L1765"><span class="lineNum">    1765</span>                 :<span class="tlaGNC">        1812 : auto Util::readRegularFileUnder(const QString &amp;root, const QString &amp;path,</span></span>
 <span id="L1766"><span class="lineNum">    1766</span>                 :             :                                 qint64 maxBytes) -&gt; std::optional&lt;QByteArray&gt; {</span>
-<span id="L1767"><span class="lineNum">    1767</span>                 :<span class="tlaGNC">        1756 :   const QString cleanRoot = QDir::cleanPath(root);</span></span>
+<span id="L1767"><span class="lineNum">    1767</span>                 :<span class="tlaGNC">        1812 :   const QString cleanRoot = QDir::cleanPath(root);</span></span>
 <span id="L1768"><span class="lineNum">    1768</span>                 :             :   const QString relative =</span>
-<span id="L1769"><span class="lineNum">    1769</span>                 :<span class="tlaGNC">        3512 :       QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));</span></span>
-<span id="L1770"><span class="lineNum">    1770</span>                 :<span class="tlaGNC">        1756 :   const QStringList parts = relative.split(QLatin1Char('/'));</span></span>
-<span id="L1771"><span class="lineNum">    1771</span>   [<span class="tlaGBC" title="Branch 0 was taken 1756 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1756 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1754 times"> + </span> :<span class="tlaGNC">        3512 :   if (relative.isEmpty() || isAbsoluteFsPath(relative) ||</span></span>
+<span id="L1769"><span class="lineNum">    1769</span>                 :<span class="tlaGNC">        3624 :       QDir(cleanRoot).relativeFilePath(QDir::cleanPath(path));</span></span>
+<span id="L1770"><span class="lineNum">    1770</span>                 :<span class="tlaGNC">        1812 :   const QStringList parts = relative.split(QLatin1Char('/'));</span></span>
+<span id="L1771"><span class="lineNum">    1771</span>   [<span class="tlaGBC" title="Branch 0 was taken 1812 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 1812 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1810 times"> + </span> :<span class="tlaGNC">        3624 :   if (relative.isEmpty() || isAbsoluteFsPath(relative) ||</span></span>
 <span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 2 times"> + </span>]
-<span id="L1772"><span class="lineNum">    1772</span>   [<span class="tlaGBC" title="Branch 0 was taken 1753 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 1756 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">        3510 :       parts.contains(QStringLiteral(&quot;..&quot;)) ||</span></span>
-<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 1753 times"> + </span>]
-<span id="L1773"><span class="lineNum">    1773</span>   [<span class="tlaGBC" title="Branch 0 was taken 1756 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1754 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span> :<span class="tlaGNC">        7019 :       parts.contains(QStringLiteral(&quot;.&quot;)) || parts.contains(QString())) {</span></span>
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 1754 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 6 was taken 1756 times"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span>]
+<span id="L1772"><span class="lineNum">    1772</span>   [<span class="tlaGBC" title="Branch 0 was taken 1809 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 1812 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">        3622 :       parts.contains(QStringLiteral(&quot;..&quot;)) ||</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 1809 times"> + </span>]
+<span id="L1773"><span class="lineNum">    1773</span>   [<span class="tlaGBC" title="Branch 0 was taken 1812 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1810 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span> :<span class="tlaGNC">        7243 :       parts.contains(QStringLiteral(&quot;.&quot;)) || parts.contains(QString())) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 1810 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 6 was taken 1812 times"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span>]
 <span id="L1774"><span class="lineNum">    1774</span>                 :<span class="tlaGNC">           3 :     return std::nullopt;</span></span>
 <span id="L1775"><span class="lineNum">    1775</span>                 :             :   }</span>
-<span id="L1776"><span class="lineNum">    1776</span>                 :<span class="tlaGNC">        1753 :   return readUnderNative(cleanRoot, parts, path, maxBytes);</span></span>
+<span id="L1776"><span class="lineNum">    1776</span>                 :<span class="tlaGNC">        1809 :   return readUnderNative(cleanRoot, parts, path, maxBytes);</span></span>
 <span id="L1777"><span class="lineNum">    1777</span>                 :             : }</span>
 <span id="L1778"><span class="lineNum">    1778</span>                 :             : </span>
-<span id="L1779"><span class="lineNum">    1779</span>                 :<span class="tlaGNC">         405 : auto Util::syncToDisk(QFileDevice &amp;file) -&gt; bool {</span></span>
-<span id="L1780"><span class="lineNum">    1780</span>         [<span class="tlaGBC" title="Branch 0 was taken 405 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         405 :   if (!file.flush()) {</span></span>
+<span id="L1779"><span class="lineNum">    1779</span>                 :<span class="tlaGNC">         450 : auto Util::syncToDisk(QFileDevice &amp;file) -&gt; bool {</span></span>
+<span id="L1780"><span class="lineNum">    1780</span>         [<span class="tlaGBC" title="Branch 0 was taken 450 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         450 :   if (!file.flush()) {</span></span>
 <span id="L1781"><span class="lineNum">    1781</span>                 :             :     return false;</span>
 <span id="L1782"><span class="lineNum">    1782</span>                 :             :   }</span>
 <span id="L1783"><span class="lineNum">    1783</span>                 :             : #ifdef Q_OS_WIN</span>
 <span id="L1784"><span class="lineNum">    1784</span>                 :             :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
 <span id="L1785"><span class="lineNum">    1785</span>                 :             :   return handle != INVALID_HANDLE_VALUE &amp;&amp; FlushFileBuffers(handle) != 0;</span>
 <span id="L1786"><span class="lineNum">    1786</span>                 :             : #else</span>
-<span id="L1787"><span class="lineNum">    1787</span>                 :<span class="tlaGNC">         405 :   return ::fsync(file.handle()) == 0;</span></span>
+<span id="L1787"><span class="lineNum">    1787</span>                 :<span class="tlaGNC">         450 :   return ::fsync(file.handle()) == 0;</span></span>
 <span id="L1788"><span class="lineNum">    1788</span>                 :             : #endif</span>
 <span id="L1789"><span class="lineNum">    1789</span>                 :             : }</span>
 <span id="L1790"><span class="lineNum">    1790</span>                 :             : </span>
@@ -1955,13 +1955,13 @@
 <span id="L1800"><span class="lineNum">    1800</span>                 :             :   bool known = false;</span>
 <span id="L1801"><span class="lineNum">    1801</span>                 :             : };</span>
 <span id="L1802"><span class="lineNum">    1802</span>                 :             : </span>
-<span id="L1803"><span class="lineNum">    1803</span>                 :<span class="tlaGNC">         394 : auto operator==(const FileIdentity &amp;a, const FileIdentity &amp;b) -&gt; bool {</span></span>
-<span id="L1804"><span class="lineNum">    1804</span>   [<span class="tlaGBC" title="Branch 0 was taken 394 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 394 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">         394 :   return a.known &amp;&amp; b.known &amp;&amp; a.volume == b.volume &amp;&amp; a.index == b.index;</span></span>
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 394 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaGBC" title="Branch 6 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 7 was taken 391 times"> + </span>]
+<span id="L1803"><span class="lineNum">    1803</span>                 :<span class="tlaGNC">         439 : auto operator==(const FileIdentity &amp;a, const FileIdentity &amp;b) -&gt; bool {</span></span>
+<span id="L1804"><span class="lineNum">    1804</span>   [<span class="tlaGBC" title="Branch 0 was taken 439 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 439 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">         439 :   return a.known &amp;&amp; b.known &amp;&amp; a.volume == b.volume &amp;&amp; a.index == b.index;</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 439 times"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaGBC" title="Branch 6 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 7 was taken 436 times"> + </span>]
 <span id="L1805"><span class="lineNum">    1805</span>                 :             : }</span>
 <span id="L1806"><span class="lineNum">    1806</span>                 :             : </span>
 <span id="L1807"><span class="lineNum">    1807</span>                 :             : /// The identity of the object @p file is open on, or an unknown one.</span>
-<span id="L1808"><span class="lineNum">    1808</span>                 :<span class="tlaGNC">         799 : auto identityOf(const QFileDevice &amp;file) -&gt; FileIdentity {</span></span>
+<span id="L1808"><span class="lineNum">    1808</span>                 :<span class="tlaGNC">         889 : auto identityOf(const QFileDevice &amp;file) -&gt; FileIdentity {</span></span>
 <span id="L1809"><span class="lineNum">    1809</span>                 :             : #ifdef Q_OS_WIN</span>
 <span id="L1810"><span class="lineNum">    1810</span>                 :             :   const HANDLE handle = reinterpret_cast&lt;HANDLE&gt;(_get_osfhandle(file.handle()));</span>
 <span id="L1811"><span class="lineNum">    1811</span>                 :             :   BY_HANDLE_FILE_INFORMATION info;</span>
@@ -1983,12 +1983,12 @@
 <span id="L1827"><span class="lineNum">    1827</span>                 :             :               info.nFileIndexLow,</span>
 <span id="L1828"><span class="lineNum">    1828</span>                 :             :           true};</span>
 <span id="L1829"><span class="lineNum">    1829</span>                 :             : #else</span>
-<span id="L1830"><span class="lineNum">    1830</span>                 :<span class="tlaGNC">         799 :   struct stat st{};</span></span>
-<span id="L1831"><span class="lineNum">    1831</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 799 times"> + </span>]:<span class="tlaGNC">         799 :   if (::fstat(file.handle(), &amp;st) != 0) {</span></span>
+<span id="L1830"><span class="lineNum">    1830</span>                 :<span class="tlaGNC">         889 :   struct stat st{};</span></span>
+<span id="L1831"><span class="lineNum">    1831</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 889 times"> + </span>]:<span class="tlaGNC">         889 :   if (::fstat(file.handle(), &amp;st) != 0) {</span></span>
 <span id="L1832"><span class="lineNum">    1832</span>                 :<span class="tlaUNC">           0 :     return {};</span></span>
 <span id="L1833"><span class="lineNum">    1833</span>                 :             :   }</span>
-<span id="L1834"><span class="lineNum">    1834</span>                 :<span class="tlaGNC">         799 :   return {static_cast&lt;quint64&gt;(st.st_dev), static_cast&lt;quint64&gt;(st.st_ino),</span></span>
-<span id="L1835"><span class="lineNum">    1835</span>                 :<span class="tlaGNC">         799 :           true};</span></span>
+<span id="L1834"><span class="lineNum">    1834</span>                 :<span class="tlaGNC">         889 :   return {static_cast&lt;quint64&gt;(st.st_dev), static_cast&lt;quint64&gt;(st.st_ino),</span></span>
+<span id="L1835"><span class="lineNum">    1835</span>                 :<span class="tlaGNC">         889 :           true};</span></span>
 <span id="L1836"><span class="lineNum">    1836</span>                 :             : #endif</span>
 <span id="L1837"><span class="lineNum">    1837</span>                 :             : }</span>
 <span id="L1838"><span class="lineNum">    1838</span>                 :             : </span>
@@ -2002,7 +2002,7 @@
 <span id="L1845"><span class="lineNum">    1845</span>                 :             : }</span>
 <span id="L1846"><span class="lineNum">    1846</span>                 :             : </span>
 <span id="L1847"><span class="lineNum">    1847</span>                 :             : /// A filled, synced temporary next to its destination.</span>
-<span id="L1848"><span class="lineNum">    1848</span>                 :<span class="tlaGNC">         405 : struct Staged {</span></span>
+<span id="L1848"><span class="lineNum">    1848</span>                 :<span class="tlaGNC">         450 : struct Staged {</span></span>
 <span id="L1849"><span class="lineNum">    1849</span>                 :             :   QString path;</span>
 <span id="L1850"><span class="lineNum">    1850</span>                 :             :   FileIdentity identity;</span>
 <span id="L1851"><span class="lineNum">    1851</span>                 :             :   /// POSIX: a descriptor kept open on the temporary until the identity</span>
@@ -2016,48 +2016,48 @@
 <span id="L1859"><span class="lineNum">    1859</span>                 :             :  * goes out of scope before the caller renames: it keeps its handle open for</span>
 <span id="L1860"><span class="lineNum">    1860</span>                 :             :  * as long as it lives, and Windows does not rename an open file.</span>
 <span id="L1861"><span class="lineNum">    1861</span>                 :             :  */</span>
-<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">         413 : auto stageNextTo(const QString &amp;path, const Util::Filler &amp;fill, QString *why)</span></span>
+<span id="L1862"><span class="lineNum">    1862</span>                 :<span class="tlaGNC">         458 : auto stageNextTo(const QString &amp;path, const Util::Filler &amp;fill, QString *why)</span></span>
 <span id="L1863"><span class="lineNum">    1863</span>                 :             :     -&gt; std::optional&lt;Staged&gt; {</span>
-<span id="L1864"><span class="lineNum">    1864</span>                 :<span class="tlaGNC">         413 :   Staged staged;</span></span>
+<span id="L1864"><span class="lineNum">    1864</span>                 :<span class="tlaGNC">         458 :   Staged staged;</span></span>
 <span id="L1865"><span class="lineNum">    1865</span>                 :             :   {</span>
-<span id="L1866"><span class="lineNum">    1866</span>                 :<span class="tlaGNC">         826 :     QTemporaryFile file(QFileInfo(path).path() +</span></span>
-<span id="L1867"><span class="lineNum">    1867</span>         [<span class="tlaGBC" title="Branch 0 was taken 413 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 413 times"> + </span>]:<span class="tlaGNC">         826 :                         QStringLiteral(&quot;/.qtpass-XXXXXX.tmp&quot;));</span></span>
-<span id="L1868"><span class="lineNum">    1868</span>                 :<span class="tlaGNC">         413 :     file.setAutoRemove(false);</span></span>
-<span id="L1869"><span class="lineNum">    1869</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 405 times"> + </span>]:<span class="tlaGNC">         413 :     if (!file.open()) {</span></span>
+<span id="L1866"><span class="lineNum">    1866</span>                 :<span class="tlaGNC">         916 :     QTemporaryFile file(QFileInfo(path).path() +</span></span>
+<span id="L1867"><span class="lineNum">    1867</span>         [<span class="tlaGBC" title="Branch 0 was taken 458 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 458 times"> + </span>]:<span class="tlaGNC">         916 :                         QStringLiteral(&quot;/.qtpass-XXXXXX.tmp&quot;));</span></span>
+<span id="L1868"><span class="lineNum">    1868</span>                 :<span class="tlaGNC">         458 :     file.setAutoRemove(false);</span></span>
+<span id="L1869"><span class="lineNum">    1869</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 450 times"> + </span>]:<span class="tlaGNC">         458 :     if (!file.open()) {</span></span>
 <span id="L1870"><span class="lineNum">    1870</span>                 :<span class="tlaGNC">           8 :       *why = QCoreApplication::translate(</span></span>
 <span id="L1871"><span class="lineNum">    1871</span>                 :             :                  &quot;Util&quot;, &quot;Cannot create a temporary file next to %1: %2&quot;)</span>
 <span id="L1872"><span class="lineNum">    1872</span>                 :<span class="tlaGNC">          16 :                  .arg(path, file.errorString());</span></span>
 <span id="L1873"><span class="lineNum">    1873</span>                 :<span class="tlaGNC">           8 :       return std::nullopt;</span></span>
 <span id="L1874"><span class="lineNum">    1874</span>                 :             :     }</span>
-<span id="L1875"><span class="lineNum">    1875</span>                 :<span class="tlaGNC">         405 :     staged.path = file.fileName();</span></span>
+<span id="L1875"><span class="lineNum">    1875</span>                 :<span class="tlaGNC">         450 :     staged.path = file.fileName();</span></span>
 <span id="L1876"><span class="lineNum">    1876</span>                 :             :     // Owner-only: a .gpg-id names the keys a store is encrypted to, an</span>
 <span id="L1877"><span class="lineNum">    1877</span>                 :             :     // entry is an entry. QTemporaryFile creates 0600 already; say so for</span>
 <span id="L1878"><span class="lineNum">    1878</span>                 :             :     // platforms where it may not.</span>
-<span id="L1879"><span class="lineNum">    1879</span>                 :<span class="tlaGNC">         405 :     file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
-<span id="L1880"><span class="lineNum">    1880</span>                 :<span class="tlaGNC">         810 :     *why = fill(file);</span></span>
-<span id="L1881"><span class="lineNum">    1881</span>   [<span class="tlaGBC" title="Branch 0 was taken 405 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 405 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         405 :     if (why-&gt;isEmpty() &amp;&amp; !Util::syncToDisk(file)) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 405 times"> + </span>]
+<span id="L1879"><span class="lineNum">    1879</span>                 :<span class="tlaGNC">         450 :     file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
+<span id="L1880"><span class="lineNum">    1880</span>                 :<span class="tlaGNC">         900 :     *why = fill(file);</span></span>
+<span id="L1881"><span class="lineNum">    1881</span>   [<span class="tlaGBC" title="Branch 0 was taken 450 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 450 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         450 :     if (why-&gt;isEmpty() &amp;&amp; !Util::syncToDisk(file)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 450 times"> + </span>]
 <span id="L1882"><span class="lineNum">    1882</span>                 :<span class="tlaUNC">           0 :       *why = QCoreApplication::translate(&quot;Util&quot;, &quot;Cannot write %1: %2&quot;)</span></span>
 <span id="L1883"><span class="lineNum">    1883</span>                 :<span class="tlaUNC">           0 :                  .arg(path, file.errorString());</span></span>
 <span id="L1884"><span class="lineNum">    1884</span>                 :             :     }</span>
-<span id="L1885"><span class="lineNum">    1885</span>                 :<span class="tlaGNC">         405 :     staged.identity = identityOf(file);</span></span>
+<span id="L1885"><span class="lineNum">    1885</span>                 :<span class="tlaGNC">         450 :     staged.identity = identityOf(file);</span></span>
 <span id="L1886"><span class="lineNum">    1886</span>                 :             : #ifndef Q_OS_WIN</span>
 <span id="L1887"><span class="lineNum">    1887</span>                 :             :     // Closed and unlinked by a co-writer before the rename, the temporary's</span>
 <span id="L1888"><span class="lineNum">    1888</span>                 :             :     // inode number would be free, and ext4 hands it to the next file made:</span>
 <span id="L1889"><span class="lineNum">    1889</span>                 :             :     // the very file swapped in would then pass the check below. Windows</span>
 <span id="L1890"><span class="lineNum">    1890</span>                 :             :     // cannot rename an open file, and NTFS does not reuse a file index so.</span>
-<span id="L1891"><span class="lineNum">    1891</span>      [<span class="tlaGBC" title="Branch 0 was taken 405 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 405 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         405 :     if (const int fd = ::dup(file.handle()); fd &gt;= 0) {</span></span>
+<span id="L1891"><span class="lineNum">    1891</span>      [<span class="tlaGBC" title="Branch 0 was taken 450 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 450 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         450 :     if (const int fd = ::dup(file.handle()); fd &gt;= 0) {</span></span>
 <span id="L1892"><span class="lineNum">    1892</span>                 :             :       staged.pin =</span>
-<span id="L1893"><span class="lineNum">    1893</span>                 :<span class="tlaGNC">        1215 :           std::shared_ptr&lt;void&gt;(nullptr, [fd](void *) { ::close(fd); });</span></span>
+<span id="L1893"><span class="lineNum">    1893</span>                 :<span class="tlaGNC">        1350 :           std::shared_ptr&lt;void&gt;(nullptr, [fd](void *) { ::close(fd); });</span></span>
 <span id="L1894"><span class="lineNum">    1894</span>                 :             :     }</span>
 <span id="L1895"><span class="lineNum">    1895</span>                 :             : #endif</span>
-<span id="L1896"><span class="lineNum">    1896</span>                 :<span class="tlaGNC">         413 :   }</span></span>
-<span id="L1897"><span class="lineNum">    1897</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 405 times"> + </span>]:<span class="tlaGNC">         405 :   if (!why-&gt;isEmpty()) {</span></span>
+<span id="L1896"><span class="lineNum">    1896</span>                 :<span class="tlaGNC">         458 :   }</span></span>
+<span id="L1897"><span class="lineNum">    1897</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 450 times"> + </span>]:<span class="tlaGNC">         450 :   if (!why-&gt;isEmpty()) {</span></span>
 <span id="L1898"><span class="lineNum">    1898</span>                 :<span class="tlaUNC">           0 :     QFile::remove(staged.path);</span></span>
 <span id="L1899"><span class="lineNum">    1899</span>                 :<span class="tlaUNC">           0 :     return std::nullopt;</span></span>
 <span id="L1900"><span class="lineNum">    1900</span>                 :             :   }</span>
-<span id="L1901"><span class="lineNum">    1901</span>                 :<span class="tlaGNC">         405 :   return staged;</span></span>
-<span id="L1902"><span class="lineNum">    1902</span>                 :<span class="tlaGNC">         413 : }</span></span>
+<span id="L1901"><span class="lineNum">    1901</span>                 :<span class="tlaGNC">         450 :   return staged;</span></span>
+<span id="L1902"><span class="lineNum">    1902</span>                 :<span class="tlaGNC">         458 : }</span></span>
 <span id="L1903"><span class="lineNum">    1903</span>                 :             : </span>
 <span id="L1904"><span class="lineNum">    1904</span>                 :             : /// Why replaceFile() could not put the temporary under @p path.</span>
 <span id="L1905"><span class="lineNum">    1905</span>                 :<span class="tlaGNC">           9 : auto placementError(const QString &amp;path, bool replace) -&gt; QString {</span></span>
@@ -2080,40 +2080,40 @@
 <span id="L1922"><span class="lineNum">    1922</span>                 :             :  * by identity; only two known identities can prove a swap, otherwise every</span>
 <span id="L1923"><span class="lineNum">    1923</span>                 :             :  * write on such a store would be reported as tampering.</span>
 <span id="L1924"><span class="lineNum">    1924</span>                 :             :  */</span>
-<span id="L1925"><span class="lineNum">    1925</span>                 :<span class="tlaGNC">         396 : auto isTheFileWritten(const QString &amp;path, const FileIdentity &amp;written)</span></span>
+<span id="L1925"><span class="lineNum">    1925</span>                 :<span class="tlaGNC">         441 : auto isTheFileWritten(const QString &amp;path, const FileIdentity &amp;written)</span></span>
 <span id="L1926"><span class="lineNum">    1926</span>                 :             :     -&gt; bool {</span>
-<span id="L1927"><span class="lineNum">    1927</span>                 :<span class="tlaGNC">         396 :   QFile placed;</span></span>
-<span id="L1928"><span class="lineNum">    1928</span>      [<span class="tlaGBC" title="Branch 0 was taken 396 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 394 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 2 times"> + </span>]:<span class="tlaGNC">         396 :   if (!Util::openRegularFile(path, placed)) {</span></span>
+<span id="L1927"><span class="lineNum">    1927</span>                 :<span class="tlaGNC">         441 :   QFile placed;</span></span>
+<span id="L1928"><span class="lineNum">    1928</span>      [<span class="tlaGBC" title="Branch 0 was taken 441 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 439 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 2 times"> + </span>]:<span class="tlaGNC">         441 :   if (!Util::openRegularFile(path, placed)) {</span></span>
 <span id="L1929"><span class="lineNum">    1929</span>                 :             :     return false;</span>
 <span id="L1930"><span class="lineNum">    1930</span>                 :             :   }</span>
-<span id="L1931"><span class="lineNum">    1931</span>                 :<span class="tlaGNC">         394 :   const FileIdentity there = identityOf(placed);</span></span>
-<span id="L1932"><span class="lineNum">    1932</span>   [<span class="tlaGBC" title="Branch 0 was taken 394 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 394 times"> + </span>]:<span class="tlaGNC">         394 :   if (!written.known || !there.known) {</span></span>
+<span id="L1931"><span class="lineNum">    1931</span>                 :<span class="tlaGNC">         439 :   const FileIdentity there = identityOf(placed);</span></span>
+<span id="L1932"><span class="lineNum">    1932</span>   [<span class="tlaGBC" title="Branch 0 was taken 439 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 439 times"> + </span>]:<span class="tlaGNC">         439 :   if (!written.known || !there.known) {</span></span>
 <span id="L1933"><span class="lineNum">    1933</span>                 :<span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Cannot tell whether&quot; &lt;&lt; path</span></span>
 <span id="L1934"><span class="lineNum">    1934</span>                 :<span class="tlaUNC">           0 :                         &lt;&lt; &quot;is the file that was written here&quot;;</span></span>
 <span id="L1935"><span class="lineNum">    1935</span>                 :<span class="tlaUNC">           0 :     return true;</span></span>
 <span id="L1936"><span class="lineNum">    1936</span>                 :             :   }</span>
-<span id="L1937"><span class="lineNum">    1937</span>                 :<span class="tlaGNC">         394 :   return there == written;</span></span>
-<span id="L1938"><span class="lineNum">    1938</span>                 :<span class="tlaGNC">         396 : }</span></span>
+<span id="L1937"><span class="lineNum">    1937</span>                 :<span class="tlaGNC">         439 :   return there == written;</span></span>
+<span id="L1938"><span class="lineNum">    1938</span>                 :<span class="tlaGNC">         441 : }</span></span>
 <span id="L1939"><span class="lineNum">    1939</span>                 :             : </span>
 <span id="L1940"><span class="lineNum">    1940</span>                 :             : } // namespace</span>
 <span id="L1941"><span class="lineNum">    1941</span>                 :             : </span>
-<span id="L1942"><span class="lineNum">    1942</span>                 :<span class="tlaGNC">         413 : auto Util::stageFileReplacing(const QString &amp;path, bool replace,</span></span>
+<span id="L1942"><span class="lineNum">    1942</span>                 :<span class="tlaGNC">         458 : auto Util::stageFileReplacing(const QString &amp;path, bool replace,</span></span>
 <span id="L1943"><span class="lineNum">    1943</span>                 :             :                               const Filler &amp;fill, QString *error) -&gt; bool {</span>
-<span id="L1944"><span class="lineNum">    1944</span>                 :<span class="tlaGNC">         413 :   QString why;</span></span>
-<span id="L1945"><span class="lineNum">    1945</span>                 :<span class="tlaGNC">         413 :   const std::optional&lt;Staged&gt; staged = stageNextTo(path, fill, &amp;why);</span></span>
-<span id="L1946"><span class="lineNum">    1946</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 405 times"> + </span>]:<span class="tlaGNC">         413 :   if (!staged) {</span></span>
+<span id="L1944"><span class="lineNum">    1944</span>                 :<span class="tlaGNC">         458 :   QString why;</span></span>
+<span id="L1945"><span class="lineNum">    1945</span>                 :<span class="tlaGNC">         458 :   const std::optional&lt;Staged&gt; staged = stageNextTo(path, fill, &amp;why);</span></span>
+<span id="L1946"><span class="lineNum">    1946</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 450 times"> + </span>]:<span class="tlaGNC">         458 :   if (!staged) {</span></span>
 <span id="L1947"><span class="lineNum">    1947</span>                 :             :     return fail(error, why);</span>
 <span id="L1948"><span class="lineNum">    1948</span>                 :             :   }</span>
-<span id="L1949"><span class="lineNum">    1949</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 404 times"> + </span>]:<span class="tlaGNC">         405 :   if (s_beforePlacingForTests) {</span></span>
+<span id="L1949"><span class="lineNum">    1949</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 449 times"> + </span>]:<span class="tlaGNC">         450 :   if (s_beforePlacingForTests) {</span></span>
 <span id="L1950"><span class="lineNum">    1950</span>                 :<span class="tlaGNC">           1 :     s_beforePlacingForTests(staged-&gt;path);</span></span>
 <span id="L1951"><span class="lineNum">    1951</span>                 :             :   }</span>
-<span id="L1952"><span class="lineNum">    1952</span>      [<span class="tlaGBC" title="Branch 0 was taken 405 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 9 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 396 times"> + </span>]:<span class="tlaGNC">         405 :   if (!replaceFile(staged-&gt;path, path, replace)) {</span></span>
+<span id="L1952"><span class="lineNum">    1952</span>      [<span class="tlaGBC" title="Branch 0 was taken 450 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 9 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 441 times"> + </span>]:<span class="tlaGNC">         450 :   if (!replaceFile(staged-&gt;path, path, replace)) {</span></span>
 <span id="L1953"><span class="lineNum">    1953</span>                 :<span class="tlaGNC">           9 :     QFile::remove(staged-&gt;path);</span></span>
 <span id="L1954"><span class="lineNum">    1954</span>                 :<span class="tlaGNC">          18 :     return fail(error, placementError(path, replace));</span></span>
 <span id="L1955"><span class="lineNum">    1955</span>                 :             :   }</span>
 <span id="L1956"><span class="lineNum">    1956</span>                 :             :   // A mismatch is reported and left: removing by name could take another</span>
 <span id="L1957"><span class="lineNum">    1957</span>                 :             :   // writer's file.</span>
-<span id="L1958"><span class="lineNum">    1958</span>      [<span class="tlaGBC" title="Branch 0 was taken 396 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 391 times"> + </span>]:<span class="tlaGNC">         396 :   if (!isTheFileWritten(path, staged-&gt;identity)) {</span></span>
+<span id="L1958"><span class="lineNum">    1958</span>      [<span class="tlaGBC" title="Branch 0 was taken 441 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 436 times"> + </span>]:<span class="tlaGNC">         441 :   if (!isTheFileWritten(path, staged-&gt;identity)) {</span></span>
 <span id="L1959"><span class="lineNum">    1959</span>                 :             :     return fail(</span>
 <span id="L1960"><span class="lineNum">    1960</span>                 :             :         error,</span>
 <span id="L1961"><span class="lineNum">    1961</span>                 :<span class="tlaGNC">           5 :         QCoreApplication::translate(</span></span>
