@@ -200,6 +200,15 @@ private:
    */
   [[nodiscard]] auto listChangedSinceRead() const -> bool;
   /**
+   * @brief Say at the top which recipient list OK writes: the store's, or
+   *        a folder's by its path in the store.
+   *
+   * The key list looks the same for the store and for a folder that uses
+   * the store's list, and removing someone from one folder leaves them on
+   * the store's list.
+   */
+  void showFolder();
+  /**
    * @brief Show @p text above the key list in bold red, for a recipient list
    * that could not be verified.
    * @param text The warning, plain text.

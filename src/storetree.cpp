@@ -21,10 +21,12 @@ StoreTree::StoreTree(QTreeView *view, QObject *parent)
   m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
   m_view->setContextMenuPolicy(Qt::CustomContextMenu);
   // An entry picked after a swap ends a restore still waiting: a later
-  // listing must not undo that pick, or a deselect after it.
-  connect(m_view->selectionModel(), &QItemSelectionModel::currentChanged, this,
-          [this](const QModelIndex &current) {
-            if (current.isValid()) {
+  // listing must not undo that pick, or a deselect after it. A pick is a
+  // selected row: a click makes its row current before it selects it, and
+  // the keyboard focus makes a row current that nobody picked.
+  connect(m_view->selectionModel(), &QItemSelectionModel::selectionChanged,
+          this, [this]() {
+            if (selectedIndex().isValid()) {
               m_restoreCurrent.clear();
             }
           });
@@ -212,8 +214,8 @@ void StoreTree::restoreCurrent() {
   if (!shown.isValid()) {
     return;
   }
-  // Unless something else is current (a pick also ends the wait).
-  if (!m_view->currentIndex().isValid()) {
+  // Unless something else was picked (a pick also ends the wait).
+  if (!selectedIndex().isValid()) {
     m_view->setCurrentIndex(shown);
   }
   m_restoreCurrent.clear();
@@ -286,8 +288,9 @@ void StoreTree::swapInFresh() {
   }
   // What the view shows now, by path.
   const QStringList expanded = expandedDirs();
-  const QString current =
-      m_fs->filePath(m_proxy.mapToSource(m_view->currentIndex()));
+  // Only a picked row: putting it back selects it, and a row that was
+  // current without being selected would then show as chosen.
+  const QString current = m_fs->filePath(m_proxy.mapToSource(selectedIndex()));
   const int scroll = m_view->verticalScrollBar()->value();
 
   m_retired = std::move(m_fs);
@@ -409,7 +412,31 @@ auto StoreTree::dirFor(const QModelIndex &index, bool forPass) const
 }
 
 auto StoreTree::currentDir(bool forPass) const -> QString {
-  return dirFor(m_view->currentIndex(), forPass);
+  return dirFor(selectedIndex(), forPass);
+}
+
+auto StoreTree::selectedIndex() const -> QModelIndex {
+  const QModelIndex current = m_view->currentIndex();
+  const QItemSelectionModel *selection = m_view->selectionModel();
+  if (!current.isValid() || selection == nullptr ||
+      !selection->isSelected(current)) {
+    return {};
+  }
+  return current;
+}
+
+auto StoreTree::isShown(const QModelIndex &index) const -> bool {
+  if (!index.isValid()) {
+    return false;
+  }
+  const QModelIndex root = m_view->rootIndex();
+  for (QModelIndex above = index.parent(); above.isValid() && above != root;
+       above = above.parent()) {
+    if (!m_view->isExpanded(above)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 auto StoreTree::fileFor(const QModelIndex &index, bool forPass) const

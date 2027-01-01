@@ -1058,7 +1058,8 @@ void MainWindow::setUiElementsEnabled(bool state) {
   ui->lineEdit->setEnabled(state);
   ui->actionAddPassword->setEnabled(state);
   ui->actionAddFolder->setEnabled(state);
-  ui->actionUsers->setEnabled(state);
+  // Not over content search results: they hide the folder it would be for.
+  ui->actionUsers->setEnabled(state && !ui->treeView->isHidden());
   ui->actionConfig->setEnabled(state);
   m_uiEnabled = state;
   updateProfileBoxEnabled();
@@ -1407,11 +1408,17 @@ void MainWindow::showContentResults(bool shown) {
     // act on it, not on a result. Opening a result shows the tree again.
     ui->actionDelete->setEnabled(false);
     ui->actionEdit->setEnabled(false);
+    // Users would be for the tree's folder, which no result names.
+    ui->actionUsers->setEnabled(false);
     updateOtpButtonVisibility(false);
-  } else if (ui->treeView->selectionModel()->hasSelection()) {
-    // Only for an entry still selected: with nothing selected there is no
-    // entry for Edit and Delete to act on.
-    setUiElementsEnabled(m_uiEnabled);
+  } else {
+    // Users needs no entry: with nothing selected it is for the store.
+    ui->actionUsers->setEnabled(m_uiEnabled);
+    if (ui->treeView->selectionModel()->hasSelection()) {
+      // Only for an entry still selected: with nothing selected there is
+      // no entry for Edit and Delete to act on.
+      setUiElementsEnabled(m_uiEnabled);
+    }
   }
 }
 
@@ -1721,8 +1728,10 @@ void MainWindow::onDelete() {
   }
 
   const bool isDir = !m_tree->fileInfo(currentIndex).isFile();
+  // The current row itself, as the check above: currentDir() is the store
+  // for a row that is current without being selected.
   const QString file =
-      isDir ? m_tree->currentDir(true) : getFile(currentIndex, true);
+      isDir ? m_tree->dirFor(currentIndex, true) : getFile(currentIndex, true);
   const QString folder =
       m_tree->fileSystem().rootPath() + QDir::separator() + file;
   const bool linkedFolder = isDir && Util::isLinkedFolder(folder);
@@ -1804,7 +1813,19 @@ void MainWindow::onEdit() {
 }
 
 void MainWindow::onUsers() {
-  const QString dir = m_tree->currentDir(false);
+  // Content search results hide the tree (a shortcut comes here directly):
+  // the folder would be one the user does not see.
+  if (ui->treeView->isHidden()) {
+    return;
+  }
+  // The folder the tree shows as chosen, else the store: not a row that is
+  // only current (the focus a closed dialog handed back made the first row
+  // current), and not one selected inside a folder collapsed again. The
+  // list written for such a folder left the store's own list as it was, so
+  // someone removed "from the store" kept reading everything outside it.
+  const QModelIndex picked = m_tree->selectedIndex();
+  const QString dir =
+      m_tree->dirFor(m_tree->isShown(picked) ? picked : QModelIndex(), false);
   if (refuseLinkedFolder(dir)) {
     return;
   }
@@ -2081,14 +2102,15 @@ void MainWindow::addShareMenu(QMenu &contextMenu, const AppSettings &s) {
 }
 
 auto MainWindow::backOnMenuEntry(const QString &openedOn) -> bool {
-  const QModelIndex current = ui->treeView->currentIndex();
   if (openedOn.isEmpty()) {
     // Opened beside the entries: for the store itself.
-    if (current.isValid()) {
+    if (ui->treeView->currentIndex().isValid()) {
       ui->treeView->setCurrentIndex(QModelIndex());
     }
     return true;
   }
+  // Selected too: the folder actions go by the selected row.
+  const QModelIndex current = m_tree->selectedIndex();
   // Gone, also while the tree still lists it: the reload comes later. A
   // link that leads nowhere is still an entry.
   const QFileInfo entry(openedOn);

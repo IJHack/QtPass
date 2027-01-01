@@ -49,6 +49,7 @@ UsersDialog::UsersDialog(Pass *pass, const AppSettings &s, QString dir,
       m_dir(std::move(dir)), m_preselect(preselect) {
   Q_ASSERT(pass);
   ui->setupUi(this);
+  showFolder();
 
   restoreDialogState();
   if (!loadGpgKeys()) {
@@ -138,7 +139,33 @@ void UsersDialog::showRecipientWarning(const QString &text,
   area->setFrameShape(QFrame::NoFrame);
   area->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
   area->setMaximumHeight(banner->fontMetrics().lineSpacing() * 8 + 8);
-  ui->verticalLayout->insertWidget(1, area);
+  ui->verticalLayout->insertWidget(ui->verticalLayout->indexOf(ui->label) + 1,
+                                   area);
+}
+
+void UsersDialog::showFolder() {
+  const QString relative = QDir(QDir::cleanPath(m_passStore))
+                               .relativeFilePath(QDir::cleanPath(m_dir));
+  QString text;
+  if (relative.isEmpty() || relative == QLatin1Char('.')) {
+    text = tr("For the whole password store");
+  } else {
+    // A folder outside the store (no caller passes one) shows as it is.
+    const QString shown = relative.startsWith(QStringLiteral(".."))
+                              ? QDir::cleanPath(m_dir)
+                              : relative;
+    text = tr("For the folder %1")
+               .arg(Util::shownName(QDir::toNativeSeparators(shown)));
+  }
+  auto *where = new QLabel(this);
+  where->setObjectName(QStringLiteral("folderLabel"));
+  // Plain text: the name is one a co-writer of the store chose.
+  where->setTextFormat(Qt::PlainText);
+  where->setText(text);
+  QFont bold = where->font();
+  bold.setBold(true);
+  where->setFont(bold);
+  ui->verticalLayout->insertWidget(0, where);
 }
 
 void UsersDialog::showNestedLists() {

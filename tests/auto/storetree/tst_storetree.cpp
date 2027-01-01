@@ -42,6 +42,9 @@ private slots:
   void aFolderListedDuringABuildIsInTheFreshModel();
   void aCurrentFolderNotListedAtTheSwapComesBack();
   void aPickAfterTheSwapEndsTheRestore();
+  void aRowThatIsOnlyCurrentIsNotThePickedFolder();
+  void aRowInsideACollapsedFolderIsNotShown();
+  void spaceSelectsTheRowWithTheFocusFrame();
   void aRestoreEndsWithTheLateListings();
   void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
   void aSearchFindsEntriesInFoldersNeverListed();
@@ -672,6 +675,127 @@ void tst_storetree::aPickAfterTheSwapEndsTheRestore() {
   tree.m_restoreCurrent = folder;
   tree.setFilter(QRegularExpression());
   QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+}
+
+/**
+ * @brief The folder actions go by the selected row. A row can be current
+ *        without being selected (the keyboard focus makes the first row
+ *        current when it reaches the tree, a Ctrl+click deselects a row and
+ *        leaves it current), and nothing shows such a row as chosen:
+ *        currentDir() is the store then, a reload does not put the row back
+ *        selected, and it does not stand in the way of a restore.
+ */
+void tst_storetree::aRowThatIsOnlyCurrentIsNotThePickedFolder() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString root = QDir(m_store).absolutePath() + QDir::separator();
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QModelIndex shown = waitFor(tree, folder);
+  QVERIFY(shown.isValid());
+
+  view.selectionModel()->setCurrentIndex(shown, QItemSelectionModel::NoUpdate);
+  QCOMPARE(view.currentIndex(), shown);
+  QVERIFY(!view.selectionModel()->hasSelection());
+  QVERIFY(!tree.selectedIndex().isValid());
+  QCOMPARE(tree.currentDir(false), root);
+  QCOMPARE(tree.currentDir(true), QString());
+
+  // A restore still waiting takes the place of a row nobody picked.
+  const QString deeper = folder + QStringLiteral("/deeper");
+  QVERIFY(waitFor(tree, deeper).isValid());
+  view.setCurrentIndex(QModelIndex());
+  tree.m_restoreCurrent = deeper;
+  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
+                                         QItemSelectionModel::NoUpdate);
+  QCOMPARE(tree.m_restoreCurrent, deeper);
+  tree.setFilter(QRegularExpression());
+  QCOMPARE(tree.currentDir(false), deeper + QDir::separator());
+
+  // A reload keeps a picked row, and selects no row that was only current.
+  view.setCurrentIndex(QModelIndex());
+  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
+                                         QItemSelectionModel::NoUpdate);
+  QTest::qWait(500);
+  const QFileSystemModel *before = &tree.fileSystem();
+  makeEntry(QStringLiteral("beside-top.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != before, 10000);
+  QVERIFY2(!view.selectionModel()->hasSelection(),
+           "the reload selected a row nobody picked");
+  QCOMPARE(tree.currentDir(false), root);
+
+  view.setCurrentIndex(waitFor(tree, folder));
+  QCOMPARE(tree.selectedIndex(), view.currentIndex());
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+  const QFileSystemModel *listed = &tree.fileSystem();
+  makeEntry(QStringLiteral("beside-top-2.gpg"));
+  QTRY_VERIFY_WITH_TIMEOUT(&tree.fileSystem() != listed, 10000);
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+}
+
+/**
+ * @brief The way out for a row that only has the keyboard focus frame:
+ *        Space selects it, and an arrow key selects the row it moves to.
+ */
+void tst_storetree::spaceSelectsTheRowWithTheFocusFrame() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString root = QDir(m_store).absolutePath() + QDir::separator();
+  const QString folder = m_store + QStringLiteral("/folder");
+  QVERIFY(waitFor(tree, folder).isValid());
+  // Both top rows listed: the arrow key below needs a row to move to.
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  QTRY_VERIFY(view.model()->rowCount(view.rootIndex()) >= 2);
+
+  // Only current, as after Tab into the tree: Space selects that row.
+  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
+                                         QItemSelectionModel::NoUpdate);
+  QCOMPARE(tree.currentDir(false), root);
+  QTest::keyClick(&view, Qt::Key_Space);
+  QCOMPARE(tree.selectedIndex(), waitFor(tree, folder));
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+
+  // An arrow key selects the row it moves to, not the row with the frame.
+  view.setCurrentIndex(QModelIndex());
+  const QModelIndex framed = waitFor(tree, folder);
+  view.selectionModel()->setCurrentIndex(framed, QItemSelectionModel::NoUpdate);
+  const bool down = view.indexBelow(framed).isValid();
+  const QModelIndex next =
+      down ? view.indexBelow(framed) : view.indexAbove(framed);
+  QVERIFY2(next.isValid(), "the store has a row beside the folder");
+  QTest::keyClick(&view, down ? Qt::Key_Down : Qt::Key_Up);
+  QCOMPARE(tree.selectedIndex(), next);
+  QVERIFY(!view.selectionModel()->isSelected(framed));
+}
+
+/**
+ * @brief A row selected inside a folder stays selected when that folder is
+ *        collapsed again, out of sight: isShown() tells it from a row the
+ *        tree draws.
+ */
+void tst_storetree::aRowInsideACollapsedFolderIsNotShown() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  view.show();
+  const QString folder = m_store + QStringLiteral("/folder");
+  const QString deeper = folder + QStringLiteral("/deeper");
+  view.expand(waitFor(tree, folder));
+  view.setCurrentIndex(waitFor(tree, deeper));
+  QVERIFY(tree.isShown(tree.selectedIndex()));
+  QVERIFY(tree.isShown(waitFor(tree, folder)));
+  QVERIFY(!tree.isShown(QModelIndex()));
+
+  view.collapse(waitFor(tree, folder));
+  QCOMPARE(tree.selectedIndex(), waitFor(tree, deeper));
+  QVERIFY(!tree.isShown(tree.selectedIndex()));
+  QVERIFY(tree.isShown(waitFor(tree, folder)));
+  // The leaf two folders down, with only the upper one collapsed.
+  view.expand(waitFor(tree, deeper));
+  QVERIFY(!tree.isShown(waitFor(tree, deeper + QStringLiteral("/leaf.gpg"))));
+  view.expand(waitFor(tree, folder));
+  QVERIFY(tree.isShown(waitFor(tree, deeper + QStringLiteral("/leaf.gpg"))));
 }
 
 /**
