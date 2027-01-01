@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"sshauthsock_8cpp_source.html":[4,0,1,96],
 "sshauthsock_8h.html":[4,0,1,97],
 "sshauthsock_8h_source.html":[4,0,1,97],
 "storemodel_8cpp.html":[4,0,1,98],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "struct_rnp_crypto_1_1_key_info.html#a4385215e8fe04c72597970bd64b4c864":[1,0,6,0,1],
 "struct_rnp_crypto_1_1_key_info.html#a4b1cba6912f9edcbb4ef24ef74f83b5d":[1,0,6,0,0],
 "struct_rnp_crypto_1_1_key_info.html#a686e709d0a448165f7180fda6716504e":[1,0,6,0,9],
-"struct_rnp_crypto_1_1_key_info.html#a7d980ac8ea8a70dd00cb12f481c5d1d1":[1,0,6,0,3],
-"struct_rnp_crypto_1_1_key_info.html#a943cfdf357ad45a2230b93a9b292be21":[1,0,6,0,5]
+"struct_rnp_crypto_1_1_key_info.html#a7d980ac8ea8a70dd00cb12f481c5d1d1":[1,0,6,0,3]
 };

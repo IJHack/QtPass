@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"class_tray_icon.html#a6eeb738d4e2274fb8becf21726455db3":[1,5,17,9],
 "class_tray_icon.html#a750787ac94232be6bd714ea0d1b98ce3":[1,5,17,13],
 "class_tray_icon.html#a7fdcea2d29c8f9e9d51bff80c0f19d40":[1,5,17,17],
 "class_tray_icon.html#a8de3c98e95df06a2b2981dafb283e518":[1,5,17,8],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "functions_vars_t.html":[3,3,2,19],
 "functions_vars_u.html":[3,3,2,20],
 "functions_vars_v.html":[3,3,2,21],
-"functions_vars_w.html":[3,3,2,22],
-"functions_w.html":[3,3,0,23]
+"functions_vars_w.html":[3,3,2,22]
 };

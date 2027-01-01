@@ -9,5 +9,6 @@ var class_deselectable_tree_view =
     [ "mouseReleaseEvent", "class_deselectable_tree_view.html#a0209e85dea0f1cf67c70c9545500eca5", null ],
     [ "clickSelected", "class_deselectable_tree_view.html#a72e3ccd9a689aeb6273def627bc40783", null ],
     [ "deselectTimer", "class_deselectable_tree_view.html#a082a7e796636f38d6dafa209a7d7fa29", null ],
-    [ "doubleClickHappened", "class_deselectable_tree_view.html#a25d7d24dddf49ee15ef1b0870fa293f8", null ]
+    [ "doubleClickHappened", "class_deselectable_tree_view.html#a25d7d24dddf49ee15ef1b0870fa293f8", null ],
+    [ "expandedAtPress", "class_deselectable_tree_view.html#a764be1a9f0098e9338d9a9104565d3c5", null ]
 ];

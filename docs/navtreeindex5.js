@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"class_secret_text_browser.html#ad34b1f7e94471c2f9e1a4ddc74bec76d":[1,6,8,5],
 "class_secret_text_browser.html#aec3ccda72fda735063fe8286c818a81b":[1,6,8,2],
 "class_settings_constants.html":[1,4,5],
 "class_settings_constants.html#a053c1a12c4d9503e87de1750529bab4a":[1,4,5,38],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "class_tray_icon.html#a4b668e37495a62aae4f185f8eba96192":[1,5,17,14],
 "class_tray_icon.html#a510aaa56c5fef9b4b5ccf0c8c7cd6e3f":[1,5,17,1],
 "class_tray_icon.html#a587e1467cf97c27f4269f1c47c1e4ac5":[1,5,17,0],
-"class_tray_icon.html#a6863ce4e41778dc20d012f95660f35b9":[1,5,17,16],
-"class_tray_icon.html#a6eeb738d4e2274fb8becf21726455db3":[1,5,17,9]
+"class_tray_icon.html#a6863ce4e41778dc20d012f95660f35b9":[1,5,17,16]
 };

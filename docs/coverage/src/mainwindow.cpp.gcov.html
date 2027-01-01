@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-01 21:56:54</td>
+            <td class="headerValue">2027-01-01 22:29:22</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">99.2&nbsp;%</td>
@@ -203,7 +203,7 @@
 <span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaGNC">         217 :   connect(ui-&gt;treeView-&gt;selectionModel(), &amp;QItemSelectionModel::currentChanged,</span></span>
 <span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaGNC">         217 :           this, [this](const QModelIndex &amp;current) {</span></span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :             if (current.isValid()) {</span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">         118 :               m_firstMatchOwed = false;</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">         120 :               m_firstMatchOwed = false;</span></span>
 <span id="L125"><span class="lineNum">     125</span>                 :             :             }</span>
 <span id="L126"><span class="lineNum">     126</span>                 :             :           });</span>
 <span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">         217 :   connect(ui-&gt;treeView, &amp;QWidget::customContextMenuRequested, this,</span></span>
@@ -272,9 +272,9 @@
 <span id="L190"><span class="lineNum">     190</span>                 :             : </span>
 <span id="L191"><span class="lineNum">     191</span>                 :<span class="tlaGNC">         217 : void MainWindow::connectBackends() {</span></span>
 <span id="L192"><span class="lineNum">     192</span>                 :<span class="tlaGNC">         217 :   connect(m_qtPass, &amp;QtPass::outputReady, this,</span></span>
-<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         263 :           [this](const QString &amp;html) { flashText(html, false, true); });</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         264 :           [this](const QString &amp;html) { flashText(html, false, true); });</span></span>
 <span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">         217 :   connect(m_qtPass, &amp;QtPass::operationFinished, this,</span></span>
-<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">         288 :           [this]() { setUiElementsEnabled(true); });</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">         289 :           [this]() { setUiElementsEnabled(true); });</span></span>
 <span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">         217 :   connect(m_qtPass, &amp;QtPass::statusMessage, this,</span></span>
 <span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">         217 :           &amp;MainWindow::showStatusMessage);</span></span>
 <span id="L198"><span class="lineNum">     198</span>                 :<span class="tlaGNC">         217 :   connect(m_qtPass, &amp;QtPass::pushRequested, this, &amp;MainWindow::onAutoPush);</span></span>
@@ -507,31 +507,31 @@
 <span id="L422"><span class="lineNum">     422</span>                 :<span class="tlaGNC">         221 :   QtPassSettings::setSavestate(saveState());</span></span>
 <span id="L423"><span class="lineNum">     423</span>                 :<span class="tlaGNC">         221 : }</span></span>
 <span id="L424"><span class="lineNum">     424</span>                 :             : </span>
-<span id="L425"><span class="lineNum">     425</span>                 :<span class="tlaGNC">          92 : void MainWindow::focusInput() {</span></span>
+<span id="L425"><span class="lineNum">     425</span>                 :<span class="tlaGNC">          93 : void MainWindow::focusInput() {</span></span>
 <span id="L426"><span class="lineNum">     426</span>                 :             :   // findChild() rather than ui-&gt;lineEdit: on a fresh-config first launch</span>
 <span id="L427"><span class="lineNum">     427</span>                 :             :   // config() calls setWindowFlags(), which rebuilds the native window, and</span>
 <span id="L428"><span class="lineNum">     428</span>                 :             :   // under Qt 6.11 the QLineEdit was destroyed while ui-&gt;lineEdit kept its old</span>
 <span id="L429"><span class="lineNum">     429</span>                 :             :   // address (SIGSEGV in QWidget::testAttribute). findChild() returns null.</span>
-<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 92 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          92 :   if (!isVisible()) {</span></span>
+<span id="L430"><span class="lineNum">     430</span>         [<span class="tlaGBC" title="Branch 0 was taken 93 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          93 :   if (!isVisible()) {</span></span>
 <span id="L431"><span class="lineNum">     431</span>                 :             :     return;</span>
 <span id="L432"><span class="lineNum">     432</span>                 :             :   }</span>
-<span id="L433"><span class="lineNum">     433</span>                 :<span class="tlaGNC">          92 :   auto *lineEdit = findChild&lt;QLineEdit *&gt;(QStringLiteral(&quot;lineEdit&quot;));</span></span>
-<span id="L434"><span class="lineNum">     434</span>   [<span class="tlaGBC" title="Branch 0 was taken 92 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 92 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          92 :   if (lineEdit == nullptr || !lineEdit-&gt;isVisible()) {</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :<span class="tlaGNC">          93 :   auto *lineEdit = findChild&lt;QLineEdit *&gt;(QStringLiteral(&quot;lineEdit&quot;));</span></span>
+<span id="L434"><span class="lineNum">     434</span>   [<span class="tlaGBC" title="Branch 0 was taken 93 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 93 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          93 :   if (lineEdit == nullptr || !lineEdit-&gt;isVisible()) {</span></span>
 <span id="L435"><span class="lineNum">     435</span>                 :             :     return;</span>
 <span id="L436"><span class="lineNum">     436</span>                 :             :   }</span>
-<span id="L437"><span class="lineNum">     437</span>                 :<span class="tlaGNC">          92 :   lineEdit-&gt;selectAll();</span></span>
-<span id="L438"><span class="lineNum">     438</span>                 :<span class="tlaGNC">          92 :   lineEdit-&gt;setFocus();</span></span>
+<span id="L437"><span class="lineNum">     437</span>                 :<span class="tlaGNC">          93 :   lineEdit-&gt;selectAll();</span></span>
+<span id="L438"><span class="lineNum">     438</span>                 :<span class="tlaGNC">          93 :   lineEdit-&gt;setFocus();</span></span>
 <span id="L439"><span class="lineNum">     439</span>                 :             :   // Only once focus has landed: set in showEvent(), an early return above</span>
 <span id="L440"><span class="lineNum">     440</span>                 :             :   // would consume the one-shot and never retry.</span>
-<span id="L441"><span class="lineNum">     441</span>                 :<span class="tlaGNC">          92 :   m_firstShowCompleted = true;</span></span>
-<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">          92 :   askAboutSharedStoreId();</span></span>
+<span id="L441"><span class="lineNum">     441</span>                 :<span class="tlaGNC">          93 :   m_firstShowCompleted = true;</span></span>
+<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">          93 :   askAboutSharedStoreId();</span></span>
 <span id="L443"><span class="lineNum">     443</span>                 :             : }</span>
 <span id="L444"><span class="lineNum">     444</span>                 :             : </span>
-<span id="L445"><span class="lineNum">     445</span>                 :<span class="tlaGNC">          97 : void MainWindow::askAboutSharedStoreId() {</span></span>
+<span id="L445"><span class="lineNum">     445</span>                 :<span class="tlaGNC">          98 : void MainWindow::askAboutSharedStoreId() {</span></span>
 <span id="L446"><span class="lineNum">     446</span>                 :             :   // One question at a time: a store switch queued while it is open would</span>
 <span id="L447"><span class="lineNum">     447</span>                 :             :   // put a second one on top of it.</span>
-<span id="L448"><span class="lineNum">     448</span>         [<span class="tlaGBC" title="Branch 0 was taken 96 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">          97 :   if (m_askingAboutStoreId) {</span></span>
-<span id="L449"><span class="lineNum">     449</span>                 :<span class="tlaGNC">          95 :     return;</span></span>
+<span id="L448"><span class="lineNum">     448</span>         [<span class="tlaGBC" title="Branch 0 was taken 96 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          98 :   if (m_askingAboutStoreId) {</span></span>
+<span id="L449"><span class="lineNum">     449</span>                 :<span class="tlaGNC">          96 :     return;</span></span>
 <span id="L450"><span class="lineNum">     450</span>                 :             :   }</span>
 <span id="L451"><span class="lineNum">     451</span>                 :<span class="tlaGNC">          96 :   m_askingAboutStoreId = true;</span></span>
 <span id="L452"><span class="lineNum">     452</span>                 :<span class="tlaGNC">          96 :   const auto done = qScopeGuard([this] { m_askingAboutStoreId = false; });</span></span>
@@ -561,14 +561,14 @@
 <span id="L476"><span class="lineNum">     476</span>                 :             :   }</span>
 <span id="L477"><span class="lineNum">     477</span>                 :<span class="tlaGNC">           2 : }</span></span>
 <span id="L478"><span class="lineNum">     478</span>                 :             : </span>
-<span id="L479"><span class="lineNum">     479</span>                 :<span class="tlaGNC">       10338 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
-<span id="L480"><span class="lineNum">     480</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10327 times"> + </span>]:<span class="tlaGNC">       10338 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
+<span id="L479"><span class="lineNum">     479</span>                 :<span class="tlaGNC">       10336 : auto MainWindow::event(QEvent *event) -&gt; bool {</span></span>
+<span id="L480"><span class="lineNum">     480</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 10325 times"> + </span>]:<span class="tlaGNC">       10336 :   if (event-&gt;type() == QEvent::ApplicationPaletteChange) {</span></span>
 <span id="L481"><span class="lineNum">     481</span>                 :<span class="tlaGNC">          11 :     m_themeSwitched = true;</span></span>
 <span id="L482"><span class="lineNum">     482</span>                 :             :     // Breeze may re-stamp the bars before this arrives (Plasma 6 does):</span>
 <span id="L483"><span class="lineNum">     483</span>                 :             :     // their PaletteChange then found no switch yet, so check them now too.</span>
 <span id="L484"><span class="lineNum">     484</span>                 :<span class="tlaGNC">          11 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L485"><span class="lineNum">     485</span>                 :             :   }</span>
-<span id="L486"><span class="lineNum">     486</span>                 :<span class="tlaGNC">       10338 :   return QMainWindow::event(event);</span></span>
+<span id="L486"><span class="lineNum">     486</span>                 :<span class="tlaGNC">       10336 :   return QMainWindow::event(event);</span></span>
 <span id="L487"><span class="lineNum">     487</span>                 :             : }</span>
 <span id="L488"><span class="lineNum">     488</span>                 :             : </span>
 <span id="L489"><span class="lineNum">     489</span>                 :<span class="tlaGNC">         295 : void MainWindow::changeEvent(QEvent *event) {</span></span>
@@ -724,44 +724,44 @@
 <span id="L637"><span class="lineNum">     637</span>                 :<span class="tlaGNC">          11 :   return ui-&gt;treeView-&gt;currentIndex();</span></span>
 <span id="L638"><span class="lineNum">     638</span>                 :             : }</span>
 <span id="L639"><span class="lineNum">     639</span>                 :             : </span>
-<span id="L640"><span class="lineNum">     640</span>                 :<span class="tlaGNC">         303 : void MainWindow::flashText(const QString &amp;text, const bool isError,</span></span>
+<span id="L640"><span class="lineNum">     640</span>                 :<span class="tlaGNC">         304 : void MainWindow::flashText(const QString &amp;text, const bool isError,</span></span>
 <span id="L641"><span class="lineNum">     641</span>                 :             :                            const bool isHtml) {</span>
 <span id="L642"><span class="lineNum">     642</span>                 :             :   // setText() applies the current char format to the whole message. Start</span>
 <span id="L643"><span class="lineNum">     643</span>                 :             :   // from an empty one: inherited from a cursor on a linkified URL it carried</span>
 <span id="L644"><span class="lineNum">     644</span>                 :             :   // the anchor, and the message became a link to that address. No colour</span>
 <span id="L645"><span class="lineNum">     645</span>                 :             :   // but red for an error, so text follows runtime light/dark switches (#946).</span>
-<span id="L646"><span class="lineNum">     646</span>                 :<span class="tlaGNC">         303 :   QTextCursor cursor = ui-&gt;textBrowser-&gt;textCursor();</span></span>
-<span id="L647"><span class="lineNum">     647</span>                 :<span class="tlaGNC">         303 :   cursor.clearSelection();</span></span>
-<span id="L648"><span class="lineNum">     648</span>                 :<span class="tlaGNC">         303 :   ui-&gt;textBrowser-&gt;setTextCursor(cursor);</span></span>
-<span id="L649"><span class="lineNum">     649</span>                 :<span class="tlaGNC">         303 :   QTextCharFormat format;</span></span>
-<span id="L650"><span class="lineNum">     650</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 292 times"> + </span>]:<span class="tlaGNC">         303 :   if (isError) {</span></span>
+<span id="L646"><span class="lineNum">     646</span>                 :<span class="tlaGNC">         304 :   QTextCursor cursor = ui-&gt;textBrowser-&gt;textCursor();</span></span>
+<span id="L647"><span class="lineNum">     647</span>                 :<span class="tlaGNC">         304 :   cursor.clearSelection();</span></span>
+<span id="L648"><span class="lineNum">     648</span>                 :<span class="tlaGNC">         304 :   ui-&gt;textBrowser-&gt;setTextCursor(cursor);</span></span>
+<span id="L649"><span class="lineNum">     649</span>                 :<span class="tlaGNC">         304 :   QTextCharFormat format;</span></span>
+<span id="L650"><span class="lineNum">     650</span>         [<span class="tlaGBC" title="Branch 0 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 293 times"> + </span>]:<span class="tlaGNC">         304 :   if (isError) {</span></span>
 <span id="L651"><span class="lineNum">     651</span>                 :<span class="tlaGNC">          11 :     format.setForeground(SignalColor::signal());</span></span>
 <span id="L652"><span class="lineNum">     652</span>                 :             :   }</span>
-<span id="L653"><span class="lineNum">     653</span>                 :<span class="tlaGNC">         303 :   ui-&gt;textBrowser-&gt;setCurrentCharFormat(format);</span></span>
+<span id="L653"><span class="lineNum">     653</span>                 :<span class="tlaGNC">         304 :   ui-&gt;textBrowser-&gt;setCurrentCharFormat(format);</span></span>
 <span id="L654"><span class="lineNum">     654</span>                 :             : </span>
 <span id="L655"><span class="lineNum">     655</span>                 :             :   // Wrapped at word boundaries, a run of hundreds of thousands of letters</span>
 <span id="L656"><span class="lineNum">     656</span>                 :             :   // took Qt seconds to minutes; anywhere, it is linear. Anywhere while the</span>
 <span id="L657"><span class="lineNum">     657</span>                 :             :   // text goes in, then word wrap back unless what is shown has such a run:</span>
 <span id="L658"><span class="lineNum">     658</span>                 :             :   // markup (a link's &quot;&lt;a href&quot;) splits a run in the source, not on screen.</span>
-<span id="L659"><span class="lineNum">     659</span>                 :<span class="tlaGNC">         303 :   ui-&gt;textBrowser-&gt;setWordWrapMode(QTextOption::WrapAnywhere);</span></span>
-<span id="L660"><span class="lineNum">     660</span>         [<span class="tlaGBC" title="Branch 0 was taken 284 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 19 times"> + </span>]:<span class="tlaGNC">         303 :   if (isHtml) {</span></span>
+<span id="L659"><span class="lineNum">     659</span>                 :<span class="tlaGNC">         304 :   ui-&gt;textBrowser-&gt;setWordWrapMode(QTextOption::WrapAnywhere);</span></span>
+<span id="L660"><span class="lineNum">     660</span>         [<span class="tlaGBC" title="Branch 0 was taken 285 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 19 times"> + </span>]:<span class="tlaGNC">         304 :   if (isHtml) {</span></span>
 <span id="L661"><span class="lineNum">     661</span>                 :             :     QString _text = text;</span>
 <span id="L662"><span class="lineNum">     662</span>                 :             :     // What was shown before this message: the part the cap may remove.</span>
 <span id="L663"><span class="lineNum">     663</span>                 :             :     // The message itself is never cut, so an entry shown through here</span>
 <span id="L664"><span class="lineNum">     664</span>                 :             :     // (passShowHandler()) stays whole however long it is.</span>
-<span id="L665"><span class="lineNum">     665</span>                 :<span class="tlaGNC">         284 :     int older = 0;</span></span>
-<span id="L666"><span class="lineNum">     666</span>      [<span class="tlaGBC" title="Branch 0 was taken 284 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 223 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 61 times"> + </span>]:<span class="tlaGNC">         568 :     if (!ui-&gt;textBrowser-&gt;toPlainText().isEmpty()) {</span></span>
-<span id="L667"><span class="lineNum">     667</span>                 :<span class="tlaGNC">         223 :       older = ui-&gt;textBrowser-&gt;document()-&gt;characterCount() - 1;</span></span>
-<span id="L668"><span class="lineNum">     668</span>                 :<span class="tlaGNC">         446 :       _text = ui-&gt;textBrowser-&gt;toHtml() + _text;</span></span>
+<span id="L665"><span class="lineNum">     665</span>                 :<span class="tlaGNC">         285 :     int older = 0;</span></span>
+<span id="L666"><span class="lineNum">     666</span>      [<span class="tlaGBC" title="Branch 0 was taken 285 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 224 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 61 times"> + </span>]:<span class="tlaGNC">         570 :     if (!ui-&gt;textBrowser-&gt;toPlainText().isEmpty()) {</span></span>
+<span id="L667"><span class="lineNum">     667</span>                 :<span class="tlaGNC">         224 :       older = ui-&gt;textBrowser-&gt;document()-&gt;characterCount() - 1;</span></span>
+<span id="L668"><span class="lineNum">     668</span>                 :<span class="tlaGNC">         448 :       _text = ui-&gt;textBrowser-&gt;toHtml() + _text;</span></span>
 <span id="L669"><span class="lineNum">     669</span>                 :             :     }</span>
-<span id="L670"><span class="lineNum">     670</span>                 :<span class="tlaGNC">         284 :     ui-&gt;textBrowser-&gt;setHtml(_text);</span></span>
+<span id="L670"><span class="lineNum">     670</span>                 :<span class="tlaGNC">         285 :     ui-&gt;textBrowser-&gt;setHtml(_text);</span></span>
 <span id="L671"><span class="lineNum">     671</span>                 :             :     // Only the latest output: from the front, up to the start of the first</span>
 <span id="L672"><span class="lineNum">     672</span>                 :             :     // paragraph that ends the excess, within what was shown before (a</span>
 <span id="L673"><span class="lineNum">     673</span>                 :             :     // message that starts a paragraph starts one past it, after the</span>
 <span id="L674"><span class="lineNum">     674</span>                 :             :     // separator).</span>
-<span id="L675"><span class="lineNum">     675</span>                 :<span class="tlaGNC">         284 :     QTextDocument *doc = ui-&gt;textBrowser-&gt;document();</span></span>
-<span id="L676"><span class="lineNum">     676</span>                 :<span class="tlaGNC">         284 :     int cut = qMin(doc-&gt;characterCount() - kMaxFlashCharacters, older);</span></span>
-<span id="L677"><span class="lineNum">     677</span>         [<span class="tlaGBC" title="Branch 0 was taken 140 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 144 times"> + </span>]:<span class="tlaGNC">         284 :     if (cut &gt; 0) {</span></span>
+<span id="L675"><span class="lineNum">     675</span>                 :<span class="tlaGNC">         285 :     QTextDocument *doc = ui-&gt;textBrowser-&gt;document();</span></span>
+<span id="L676"><span class="lineNum">     676</span>                 :<span class="tlaGNC">         285 :     int cut = qMin(doc-&gt;characterCount() - kMaxFlashCharacters, older);</span></span>
+<span id="L677"><span class="lineNum">     677</span>         [<span class="tlaGBC" title="Branch 0 was taken 140 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 145 times"> + </span>]:<span class="tlaGNC">         285 :     if (cut &gt; 0) {</span></span>
 <span id="L678"><span class="lineNum">     678</span>                 :<span class="tlaGNC">         140 :       const QTextBlock block = doc-&gt;findBlock(cut);</span></span>
 <span id="L679"><span class="lineNum">     679</span>   [<span class="tlaGBC" title="Branch 0 was taken 140 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 140 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 140 times"> + </span> :<span class="tlaGNC">         140 :       if (block.isValid() &amp;&amp; cut &gt; block.position() &amp;&amp; block.next().isValid() &amp;&amp;</span></span>
 <span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 140 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 140 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 140 times"> + </span><span class="tlaGBC" title="Branch &quot;12&quot; was taken 140 times"> + </span> 
@@ -777,11 +777,11 @@
 <span id="L688"><span class="lineNum">     688</span>                 :<span class="tlaGNC">          19 :     ui-&gt;textBrowser-&gt;setText(text);</span></span>
 <span id="L689"><span class="lineNum">     689</span>                 :             :   }</span>
 <span id="L690"><span class="lineNum">     690</span>                 :             :   // The raw text: toPlainText() turns a no-break space into a plain one.</span>
-<span id="L691"><span class="lineNum">     691</span>   [<span class="tlaGBC" title="Branch 0 was taken 303 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 303 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 303 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 297 times"> + </span> :<span class="tlaGNC">         606 :   if (!Util::hasLongUnbrokenRun(ui-&gt;textBrowser-&gt;document()-&gt;toRawText())) {</span></span>
+<span id="L691"><span class="lineNum">     691</span>   [<span class="tlaGBC" title="Branch 0 was taken 304 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 304 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 304 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 298 times"> + </span> :<span class="tlaGNC">         608 :   if (!Util::hasLongUnbrokenRun(ui-&gt;textBrowser-&gt;document()-&gt;toRawText())) {</span></span>
 <span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;7&quot; was taken 6 times"> + </span>]
-<span id="L692"><span class="lineNum">     692</span>                 :<span class="tlaGNC">         297 :     ui-&gt;textBrowser-&gt;setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);</span></span>
+<span id="L692"><span class="lineNum">     692</span>                 :<span class="tlaGNC">         298 :     ui-&gt;textBrowser-&gt;setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);</span></span>
 <span id="L693"><span class="lineNum">     693</span>                 :             :   }</span>
-<span id="L694"><span class="lineNum">     694</span>                 :<span class="tlaGNC">         303 : }</span></span>
+<span id="L694"><span class="lineNum">     694</span>                 :<span class="tlaGNC">         304 : }</span></span>
 <span id="L695"><span class="lineNum">     695</span>                 :             : </span>
 <span id="L696"><span class="lineNum">     696</span>                 :<span class="tlaGNC">           5 : void MainWindow::applyTextBrowserSettings() {</span></span>
 <span id="L697"><span class="lineNum">     697</span>                 :<span class="tlaGNC">           5 :   const AppSettings s = QtPassSettings::load();</span></span>
@@ -971,19 +971,19 @@
 <span id="L881"><span class="lineNum">     881</span>                 :             :   }</span>
 <span id="L882"><span class="lineNum">     882</span>                 :<span class="tlaGNC">          79 : }</span></span>
 <span id="L883"><span class="lineNum">     883</span>                 :             : </span>
-<span id="L884"><span class="lineNum">     884</span>                 :<span class="tlaGNC">          43 : void MainWindow::passShowHandler(const QString &amp;p_output, const QString &amp;file) {</span></span>
+<span id="L884"><span class="lineNum">     884</span>                 :<span class="tlaGNC">          42 : void MainWindow::passShowHandler(const QString &amp;p_output, const QString &amp;file) {</span></span>
 <span id="L885"><span class="lineNum">     885</span>                 :             :   // Only the entry we most recently asked to show may repaint the panel; a</span>
 <span id="L886"><span class="lineNum">     886</span>                 :             :   // slower decrypt of an entry the user has since left is dropped, and so is</span>
 <span id="L887"><span class="lineNum">     887</span>                 :             :   // one that arrives after the selection was cleared (deselect, a profile</span>
 <span id="L888"><span class="lineNum">     888</span>                 :             :   // switch): nothing is asked to be shown then.</span>
-<span id="L889"><span class="lineNum">     889</span>   [<span class="tlaGBC" title="Branch 0 was taken 29 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 11 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 18 times"> + </span>]:<span class="tlaGNC">          43 :   if (!file.isEmpty() &amp;&amp; file != m_shownFile) {</span></span>
+<span id="L889"><span class="lineNum">     889</span>   [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 18 times"> + </span>]:<span class="tlaGNC">          42 :   if (!file.isEmpty() &amp;&amp; file != m_shownFile) {</span></span>
 <span id="L890"><span class="lineNum">     890</span>                 :             :     // A newer show is pending and releases the interface when it lands;</span>
 <span id="L891"><span class="lineNum">     891</span>                 :             :     // with none (the selection was cleared) nothing else would until the</span>
 <span id="L892"><span class="lineNum">     892</span>                 :             :     // watchdog. setUiElementsEnabled() keeps a re-encryption's lock.</span>
-<span id="L893"><span class="lineNum">     893</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">          11 :     if (m_shownFile.isEmpty()) {</span></span>
+<span id="L893"><span class="lineNum">     893</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          10 :     if (m_shownFile.isEmpty()) {</span></span>
 <span id="L894"><span class="lineNum">     894</span>                 :<span class="tlaGNC">           8 :       setUiElementsEnabled(true);</span></span>
 <span id="L895"><span class="lineNum">     895</span>                 :             :     }</span>
-<span id="L896"><span class="lineNum">     896</span>                 :<span class="tlaGNC">          11 :     return;</span></span>
+<span id="L896"><span class="lineNum">     896</span>                 :<span class="tlaGNC">          10 :     return;</span></span>
 <span id="L897"><span class="lineNum">     897</span>                 :             :   }</span>
 <span id="L898"><span class="lineNum">     898</span>                 :<span class="tlaGNC">          32 :   const AppSettings s = QtPassSettings::load();</span></span>
 <span id="L899"><span class="lineNum">     899</span>                 :<span class="tlaGNC">          32 :   refreshMarkedSecrets(s);</span></span>
@@ -1035,12 +1035,12 @@
 <span id="L945"><span class="lineNum">     945</span>                 :<span class="tlaGNC">          32 :   setUiElementsEnabled(true);</span></span>
 <span id="L946"><span class="lineNum">     946</span>                 :<span class="tlaGNC">          64 : }</span></span>
 <span id="L947"><span class="lineNum">     947</span>                 :             : </span>
-<span id="L948"><span class="lineNum">     948</span>                 :<span class="tlaGNC">          32 : void MainWindow::otpFromFileToClipboard(const QString &amp;p_output,</span></span>
+<span id="L948"><span class="lineNum">     948</span>                 :<span class="tlaGNC">          31 : void MainWindow::otpFromFileToClipboard(const QString &amp;p_output,</span></span>
 <span id="L949"><span class="lineNum">     949</span>                 :             :                                         const QString &amp;file) {</span>
 <span id="L950"><span class="lineNum">     950</span>                 :             :   // Permanently connected: only the decrypt of the entry onOtp() asked for</span>
 <span id="L951"><span class="lineNum">     951</span>                 :             :   // is ours, everything else belongs to a tree click or a Ctrl+C.</span>
-<span id="L952"><span class="lineNum">     952</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 25 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          32 :   if (m_otpRequestFile.isEmpty() || file != m_otpRequestFile) {</span></span>
-<span id="L953"><span class="lineNum">     953</span>                 :<span class="tlaGNC">          28 :     return;</span></span>
+<span id="L952"><span class="lineNum">     952</span>   [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 24 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          31 :   if (m_otpRequestFile.isEmpty() || file != m_otpRequestFile) {</span></span>
+<span id="L953"><span class="lineNum">     953</span>                 :<span class="tlaGNC">          27 :     return;</span></span>
 <span id="L954"><span class="lineNum">     954</span>                 :             :   }</span>
 <span id="L955"><span class="lineNum">     955</span>                 :<span class="tlaGNC">           6 :   m_otpRequestFile.clear();</span></span>
 <span id="L956"><span class="lineNum">     956</span>                 :             : </span>
@@ -1130,38 +1130,38 @@
 <span id="L1040"><span class="lineNum">    1040</span>                 :             :   }</span>
 <span id="L1041"><span class="lineNum">    1041</span>                 :<span class="tlaGNC">          75 : }</span></span>
 <span id="L1042"><span class="lineNum">    1042</span>                 :             : </span>
-<span id="L1043"><span class="lineNum">    1043</span>                 :<span class="tlaGNC">         492 : void MainWindow::setUiElementsEnabled(bool state) {</span></span>
+<span id="L1043"><span class="lineNum">    1043</span>                 :<span class="tlaGNC">         493 : void MainWindow::setUiElementsEnabled(bool state) {</span></span>
 <span id="L1044"><span class="lineNum">    1044</span>                 :             :   // A running re-encryption owns the UI state: the progress dialog's Cancel is</span>
 <span id="L1045"><span class="lineNum">    1045</span>                 :             :   // the user's escape hatch and endReencryptPath() releases the interface, so</span>
 <span id="L1046"><span class="lineNum">    1046</span>                 :             :   // neither an unrelated completion nor the watchdog may re-enable it early.</span>
-<span id="L1047"><span class="lineNum">    1047</span>   [<span class="tlaGBC" title="Branch 0 was taken 389 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 388 times"> + </span>]:<span class="tlaGNC">         492 :   if (state &amp;&amp; m_reencryptRunning) {</span></span>
+<span id="L1047"><span class="lineNum">    1047</span>   [<span class="tlaGBC" title="Branch 0 was taken 390 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 3 was taken 389 times"> + </span>]:<span class="tlaGNC">         493 :   if (state &amp;&amp; m_reencryptRunning) {</span></span>
 <span id="L1048"><span class="lineNum">    1048</span>                 :<span class="tlaGNC">           1 :     m_uiWatchdog.stop();</span></span>
 <span id="L1049"><span class="lineNum">    1049</span>                 :<span class="tlaGNC">           1 :     return;</span></span>
 <span id="L1050"><span class="lineNum">    1050</span>                 :             :   }</span>
 <span id="L1051"><span class="lineNum">    1051</span>                 :             :   // Arm the watchdog while the UI is disabled; disarm once re-enabled.</span>
 <span id="L1052"><span class="lineNum">    1052</span>                 :             :   if (state) {</span>
-<span id="L1053"><span class="lineNum">    1053</span>                 :<span class="tlaGNC">         388 :     m_uiWatchdog.stop();</span></span>
+<span id="L1053"><span class="lineNum">    1053</span>                 :<span class="tlaGNC">         389 :     m_uiWatchdog.stop();</span></span>
 <span id="L1054"><span class="lineNum">    1054</span>                 :             :   } else {</span>
 <span id="L1055"><span class="lineNum">    1055</span>                 :<span class="tlaGNC">         103 :     m_uiWatchdog.start();</span></span>
 <span id="L1056"><span class="lineNum">    1056</span>                 :             :   }</span>
-<span id="L1057"><span class="lineNum">    1057</span>                 :<span class="tlaGNC">         491 :   ui-&gt;treeView-&gt;setEnabled(state);</span></span>
-<span id="L1058"><span class="lineNum">    1058</span>                 :<span class="tlaGNC">         491 :   ui-&gt;lineEdit-&gt;setEnabled(state);</span></span>
-<span id="L1059"><span class="lineNum">    1059</span>                 :<span class="tlaGNC">         491 :   ui-&gt;actionAddPassword-&gt;setEnabled(state);</span></span>
-<span id="L1060"><span class="lineNum">    1060</span>                 :<span class="tlaGNC">         491 :   ui-&gt;actionAddFolder-&gt;setEnabled(state);</span></span>
+<span id="L1057"><span class="lineNum">    1057</span>                 :<span class="tlaGNC">         492 :   ui-&gt;treeView-&gt;setEnabled(state);</span></span>
+<span id="L1058"><span class="lineNum">    1058</span>                 :<span class="tlaGNC">         492 :   ui-&gt;lineEdit-&gt;setEnabled(state);</span></span>
+<span id="L1059"><span class="lineNum">    1059</span>                 :<span class="tlaGNC">         492 :   ui-&gt;actionAddPassword-&gt;setEnabled(state);</span></span>
+<span id="L1060"><span class="lineNum">    1060</span>                 :<span class="tlaGNC">         492 :   ui-&gt;actionAddFolder-&gt;setEnabled(state);</span></span>
 <span id="L1061"><span class="lineNum">    1061</span>                 :             :   // Not over content search results: they hide the folder it would be for.</span>
-<span id="L1062"><span class="lineNum">    1062</span>   [<span class="tlaGBC" title="Branch 0 was taken 388 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 385 times"> + </span>]:<span class="tlaGNC">         597 :   ui-&gt;actionUsers-&gt;setEnabled(state &amp;&amp; !ui-&gt;treeView-&gt;isHidden());</span></span>
-<span id="L1063"><span class="lineNum">    1063</span>                 :<span class="tlaGNC">         491 :   ui-&gt;actionConfig-&gt;setEnabled(state);</span></span>
-<span id="L1064"><span class="lineNum">    1064</span>                 :<span class="tlaGNC">         491 :   m_uiEnabled = state;</span></span>
-<span id="L1065"><span class="lineNum">    1065</span>                 :<span class="tlaGNC">         491 :   updateProfileBoxEnabled();</span></span>
+<span id="L1062"><span class="lineNum">    1062</span>   [<span class="tlaGBC" title="Branch 0 was taken 389 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 386 times"> + </span>]:<span class="tlaGNC">         598 :   ui-&gt;actionUsers-&gt;setEnabled(state &amp;&amp; !ui-&gt;treeView-&gt;isHidden());</span></span>
+<span id="L1063"><span class="lineNum">    1063</span>                 :<span class="tlaGNC">         492 :   ui-&gt;actionConfig-&gt;setEnabled(state);</span></span>
+<span id="L1064"><span class="lineNum">    1064</span>                 :<span class="tlaGNC">         492 :   m_uiEnabled = state;</span></span>
+<span id="L1065"><span class="lineNum">    1065</span>                 :<span class="tlaGNC">         492 :   updateProfileBoxEnabled();</span></span>
 <span id="L1066"><span class="lineNum">    1066</span>                 :             :   const bool uiEnabled = state;</span>
 <span id="L1067"><span class="lineNum">    1067</span>                 :             :   // is a file selected, and in sight (content search results hide the tree)?</span>
-<span id="L1068"><span class="lineNum">    1068</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 149 times"> + </span>]:<span class="tlaGNC">         985 :   state &amp;= ui-&gt;treeView-&gt;currentIndex().isValid() &amp;&amp; !ui-&gt;treeView-&gt;isHidden();</span></span>
-<span id="L1069"><span class="lineNum">    1069</span>                 :<span class="tlaGNC">         491 :   ui-&gt;actionDelete-&gt;setEnabled(state);</span></span>
-<span id="L1070"><span class="lineNum">    1070</span>                 :<span class="tlaGNC">         491 :   ui-&gt;actionEdit-&gt;setEnabled(state);</span></span>
-<span id="L1071"><span class="lineNum">    1071</span>                 :<span class="tlaGNC">         491 :   updateGitButtonVisibility(uiEnabled);</span></span>
+<span id="L1068"><span class="lineNum">    1068</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 150 times"> + </span>]:<span class="tlaGNC">         987 :   state &amp;= ui-&gt;treeView-&gt;currentIndex().isValid() &amp;&amp; !ui-&gt;treeView-&gt;isHidden();</span></span>
+<span id="L1069"><span class="lineNum">    1069</span>                 :<span class="tlaGNC">         492 :   ui-&gt;actionDelete-&gt;setEnabled(state);</span></span>
+<span id="L1070"><span class="lineNum">    1070</span>                 :<span class="tlaGNC">         492 :   ui-&gt;actionEdit-&gt;setEnabled(state);</span></span>
+<span id="L1071"><span class="lineNum">    1071</span>                 :<span class="tlaGNC">         492 :   updateGitButtonVisibility(uiEnabled);</span></span>
 <span id="L1072"><span class="lineNum">    1072</span>                 :             :   // `state` is now &quot;UI enabled AND a file is selected&quot;, which is exactly when</span>
 <span id="L1073"><span class="lineNum">    1073</span>                 :             :   // generating an OTP makes sense.</span>
-<span id="L1074"><span class="lineNum">    1074</span>                 :<span class="tlaGNC">         491 :   updateOtpButtonVisibility(state);</span></span>
+<span id="L1074"><span class="lineNum">    1074</span>                 :<span class="tlaGNC">         492 :   updateOtpButtonVisibility(state);</span></span>
 <span id="L1075"><span class="lineNum">    1075</span>                 :             : }</span>
 <span id="L1076"><span class="lineNum">    1076</span>                 :             : </span>
 <span id="L1077"><span class="lineNum">    1077</span>                 :<span class="tlaGNC">         228 : void MainWindow::restoreWindow() {</span></span>
@@ -1281,15 +1281,15 @@
 <span id="L1188"><span class="lineNum">    1188</span>                 :<span class="tlaGNC">           8 :   selectOwedFirstMatch();</span></span>
 <span id="L1189"><span class="lineNum">    1189</span>                 :             : }</span>
 <span id="L1190"><span class="lineNum">    1190</span>                 :             : </span>
-<span id="L1191"><span class="lineNum">    1191</span>                 :<span class="tlaGNC">         276 : void MainWindow::selectOwedFirstMatch() {</span></span>
-<span id="L1192"><span class="lineNum">    1192</span>   [<span class="tlaGBC" title="Branch 0 was taken 31 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 31 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          62 :   if (m_firstMatchOwed &amp;&amp; !m_grep.inGrepMode() &amp;&amp;</span></span>
-<span id="L1193"><span class="lineNum">    1193</span>   [<span class="tlaGBC" title="Branch 0 was taken 31 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 245 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 31 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 31 times"> + </span> :<span class="tlaGNC">         614 :       !ui-&gt;lineEdit-&gt;text().isEmpty() &amp;&amp; m_tree-&gt;proxy().rowCount() &gt; 0) {</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 26 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 271 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
+<span id="L1191"><span class="lineNum">    1191</span>                 :<span class="tlaGNC">         280 : void MainWindow::selectOwedFirstMatch() {</span></span>
+<span id="L1192"><span class="lineNum">    1192</span>   [<span class="tlaGBC" title="Branch 0 was taken 30 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 30 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          60 :   if (m_firstMatchOwed &amp;&amp; !m_grep.inGrepMode() &amp;&amp;</span></span>
+<span id="L1193"><span class="lineNum">    1193</span>   [<span class="tlaGBC" title="Branch 0 was taken 30 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 250 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 30 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 30 times"> + </span> :<span class="tlaGNC">         620 :       !ui-&gt;lineEdit-&gt;text().isEmpty() &amp;&amp; m_tree-&gt;proxy().rowCount() &gt; 0) {</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 25 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 5 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 275 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;11&quot; was not taken"> - </span>]
 <span id="L1194"><span class="lineNum">    1194</span>                 :             :     // Making an entry current expands the folders it is in.</span>
 <span id="L1195"><span class="lineNum">    1195</span>                 :<span class="tlaGNC">           5 :     selectFirstFile();</span></span>
 <span id="L1196"><span class="lineNum">    1196</span>                 :             :   }</span>
-<span id="L1197"><span class="lineNum">    1197</span>                 :<span class="tlaGNC">         276 : }</span></span>
+<span id="L1197"><span class="lineNum">    1197</span>                 :<span class="tlaGNC">         280 : }</span></span>
 <span id="L1198"><span class="lineNum">    1198</span>                 :             : </span>
 <span id="L1199"><span class="lineNum">    1199</span>                 :<span class="tlaGNC">          17 : void MainWindow::on_lineEdit_returnPressed() {</span></span>
 <span id="L1200"><span class="lineNum">    1200</span>                 :<span class="tlaGNC">          17 :   qCDebug(lcQtPass) &lt;&lt; &quot;on_lineEdit_returnPressed&quot;</span></span>
@@ -1852,22 +1852,22 @@
 <span id="L1748"><span class="lineNum">    1748</span>                 :<span class="tlaGNC">           6 :   QtPassSettings::getPass()-&gt;Remove(file, isDir);</span></span>
 <span id="L1749"><span class="lineNum">    1749</span>                 :             : }</span>
 <span id="L1750"><span class="lineNum">    1750</span>                 :             : </span>
-<span id="L1751"><span class="lineNum">    1751</span>                 :<span class="tlaGNC">         109 : void MainWindow::cancelOtpRequest() {</span></span>
-<span id="L1752"><span class="lineNum">    1752</span>                 :<span class="tlaGNC">         109 :   m_otpRequestFile.clear();</span></span>
-<span id="L1753"><span class="lineNum">    1753</span>                 :<span class="tlaGNC">         109 :   m_copyRequestFile.clear();</span></span>
-<span id="L1754"><span class="lineNum">    1754</span>                 :<span class="tlaGNC">         109 : }</span></span>
+<span id="L1751"><span class="lineNum">    1751</span>                 :<span class="tlaGNC">         110 : void MainWindow::cancelOtpRequest() {</span></span>
+<span id="L1752"><span class="lineNum">    1752</span>                 :<span class="tlaGNC">         110 :   m_otpRequestFile.clear();</span></span>
+<span id="L1753"><span class="lineNum">    1753</span>                 :<span class="tlaGNC">         110 :   m_copyRequestFile.clear();</span></span>
+<span id="L1754"><span class="lineNum">    1754</span>                 :<span class="tlaGNC">         110 : }</span></span>
 <span id="L1755"><span class="lineNum">    1755</span>                 :             : </span>
-<span id="L1756"><span class="lineNum">    1756</span>                 :<span class="tlaGNC">          39 : void MainWindow::onOperationError() {</span></span>
-<span id="L1757"><span class="lineNum">    1757</span>                 :<span class="tlaGNC">          39 :   cancelOtpRequest();</span></span>
+<span id="L1756"><span class="lineNum">    1756</span>                 :<span class="tlaGNC">          40 : void MainWindow::onOperationError() {</span></span>
+<span id="L1757"><span class="lineNum">    1757</span>                 :<span class="tlaGNC">          40 :   cancelOtpRequest();</span></span>
 <span id="L1758"><span class="lineNum">    1758</span>                 :             :   // executeWrapperStarted() emptied the panel and the browser when the</span>
 <span id="L1759"><span class="lineNum">    1759</span>                 :             :   // operation started (a refusal says so too); what is left to forget is</span>
 <span id="L1760"><span class="lineNum">    1760</span>                 :             :   // which entry the panel was about to show.</span>
-<span id="L1761"><span class="lineNum">    1761</span>                 :<span class="tlaGNC">          39 :   m_shownFile.clear();</span></span>
+<span id="L1761"><span class="lineNum">    1761</span>                 :<span class="tlaGNC">          40 :   m_shownFile.clear();</span></span>
 <span id="L1762"><span class="lineNum">    1762</span>                 :             :   // A save's refresh waiting for its push is dropped: it would clear the</span>
 <span id="L1763"><span class="lineNum">    1763</span>                 :             :   // push's error (or whatever failed before it) from the browser.</span>
-<span id="L1764"><span class="lineNum">    1764</span>                 :<span class="tlaGNC">          39 :   m_refreshAfterPush.clear();</span></span>
+<span id="L1764"><span class="lineNum">    1764</span>                 :<span class="tlaGNC">          40 :   m_refreshAfterPush.clear();</span></span>
 <span id="L1765"><span class="lineNum">    1765</span>                 :             :   m_refreshAfterPushOwner = nullptr;</span>
-<span id="L1766"><span class="lineNum">    1766</span>                 :<span class="tlaGNC">          39 : }</span></span>
+<span id="L1766"><span class="lineNum">    1766</span>                 :<span class="tlaGNC">          40 : }</span></span>
 <span id="L1767"><span class="lineNum">    1767</span>                 :             : </span>
 <span id="L1768"><span class="lineNum">    1768</span>                 :             : // Derives the code in-process from one decrypt, so it works with either</span>
 <span id="L1769"><span class="lineNum">    1769</span>                 :             : // backend on every platform; otpFromFileToClipboard() finishes the job.</span>
@@ -1986,7 +1986,7 @@
 <span id="L1882"><span class="lineNum">    1882</span>                 :<span class="tlaGNC">         226 :   updateProfileBoxEnabled();</span></span>
 <span id="L1883"><span class="lineNum">    1883</span>                 :<span class="tlaGNC">         226 : }</span></span>
 <span id="L1884"><span class="lineNum">    1884</span>                 :             : </span>
-<span id="L1885"><span class="lineNum">    1885</span>                 :<span class="tlaGNC">         769 : void MainWindow::updateProfileBoxEnabled() {</span></span>
+<span id="L1885"><span class="lineNum">    1885</span>                 :<span class="tlaGNC">         770 : void MainWindow::updateProfileBoxEnabled() {</span></span>
 <span id="L1886"><span class="lineNum">    1886</span>                 :             :   // No profile switch while anything of the store runs or waits: the</span>
 <span id="L1887"><span class="lineNum">    1887</span>                 :             :   // backend's store and environment would change under it, and what is</span>
 <span id="L1888"><span class="lineNum">    1888</span>                 :             :   // still queued (a push after a save, say) would finish for the other</span>
@@ -1994,10 +1994,10 @@
 <span id="L1890"><span class="lineNum">    1890</span>                 :             :   // watchdog releases the interface while a slow gpg or git still runs.</span>
 <span id="L1891"><span class="lineNum">    1891</span>                 :             :   // Every backend: one kept from before a switch of backend may still</span>
 <span id="L1892"><span class="lineNum">    1892</span>                 :             :   // run what was queued on it.</span>
-<span id="L1893"><span class="lineNum">    1893</span>   [<span class="tlaGBC" title="Branch 0 was taken 666 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 650 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 16 times"> + </span> :<span class="tlaGNC">        1540 :   ui-&gt;profileBox-&gt;setEnabled(m_uiEnabled &amp;&amp; ui-&gt;profileBox-&gt;count() &gt; 1 &amp;&amp;</span></span>
+<span id="L1893"><span class="lineNum">    1893</span>   [<span class="tlaGBC" title="Branch 0 was taken 667 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 103 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 651 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 16 times"> + </span> :<span class="tlaGNC">        1542 :   ui-&gt;profileBox-&gt;setEnabled(m_uiEnabled &amp;&amp; ui-&gt;profileBox-&gt;count() &gt; 1 &amp;&amp;</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 14 times"> + </span>]
 <span id="L1894"><span class="lineNum">    1894</span>                 :<span class="tlaGNC">          16 :                              QtPassSettings::backendsIdle());</span></span>
-<span id="L1895"><span class="lineNum">    1895</span>                 :<span class="tlaGNC">         769 : }</span></span>
+<span id="L1895"><span class="lineNum">    1895</span>                 :<span class="tlaGNC">         770 : }</span></span>
 <span id="L1896"><span class="lineNum">    1896</span>                 :             : </span>
 <span id="L1897"><span class="lineNum">    1897</span>                 :<span class="tlaGNC">           8 : void MainWindow::on_profileBox_currentTextChanged(const QString &amp;name) {</span></span>
 <span id="L1898"><span class="lineNum">    1898</span>   [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 8 times"> + </span> :<span class="tlaGNC">          24 :   if (m_freshStart || name == QtPassSettings::getProfile()) {</span></span>
@@ -2077,8 +2077,8 @@
 <span id="L1969"><span class="lineNum">    1969</span>                 :             :   }</span>
 <span id="L1970"><span class="lineNum">    1970</span>                 :<span class="tlaGNC">           4 : }</span></span>
 <span id="L1971"><span class="lineNum">    1971</span>                 :             : </span>
-<span id="L1972"><span class="lineNum">    1972</span>                 :<span class="tlaGNC">        9409 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
-<span id="L1973"><span class="lineNum">    1973</span>   [<span class="tlaGBC" title="Branch 0 was taken 3827 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5582 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1575 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2252 times"> + </span> :<span class="tlaGNC">        9409 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
+<span id="L1972"><span class="lineNum">    1972</span>                 :<span class="tlaGNC">        9412 : auto MainWindow::eventFilter(QObject *obj, QEvent *event) -&gt; bool {</span></span>
+<span id="L1973"><span class="lineNum">    1973</span>   [<span class="tlaGBC" title="Branch 0 was taken 3830 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5582 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 1575 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2255 times"> + </span> :<span class="tlaGNC">        9412 :   if ((obj == ui-&gt;toolBar || obj == menuBar()) &amp;&amp;</span></span>
 <span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 36 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 7121 times"> + </span>]
 <span id="L1974"><span class="lineNum">    1974</span>                 :             :       event-&gt;type() == QEvent::PaletteChange) {</span>
 <span id="L1975"><span class="lineNum">    1975</span>                 :             :     // Breeze gives these bars a &quot;header&quot; palette and, after a runtime</span>
@@ -2087,7 +2087,7 @@
 <span id="L1978"><span class="lineNum">    1978</span>                 :             :     // re-enter the style while it is still applying its palette.</span>
 <span id="L1979"><span class="lineNum">    1979</span>                 :<span class="tlaGNC">          36 :     QTimer::singleShot(0, this, &amp;MainWindow::dropStaleToolsAreaPalettes);</span></span>
 <span id="L1980"><span class="lineNum">    1980</span>                 :             :   }</span>
-<span id="L1981"><span class="lineNum">    1981</span>   [<span class="tlaGBC" title="Branch 0 was taken 2252 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7157 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2246 times"> + </span>]:<span class="tlaGNC">        9409 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
+<span id="L1981"><span class="lineNum">    1981</span>   [<span class="tlaGBC" title="Branch 0 was taken 2255 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 7157 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2249 times"> + </span>]:<span class="tlaGNC">        9412 :   if (obj == ui-&gt;lineEdit &amp;&amp; event-&gt;type() == QEvent::KeyPress) {</span></span>
 <span id="L1982"><span class="lineNum">    1982</span>                 :<span class="tlaGNC">           6 :     auto *key = dynamic_cast&lt;QKeyEvent *&gt;(event);</span></span>
 <span id="L1983"><span class="lineNum">    1983</span>   [<span class="tlaGBC" title="Branch 0 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 3 times"> + </span>]:<span class="tlaGNC">           6 :     if (key != nullptr &amp;&amp; key-&gt;key() == Qt::Key_Down) {</span></span>
 <span id="L1984"><span class="lineNum">    1984</span>                 :             :       // Into whichever list is in sight: the tree, or content search results.</span>
@@ -2113,7 +2113,7 @@
 <span id="L2004"><span class="lineNum">    2004</span>                 :<span class="tlaGNC">           3 :       return true;</span></span>
 <span id="L2005"><span class="lineNum">    2005</span>                 :             :     }</span>
 <span id="L2006"><span class="lineNum">    2006</span>                 :             :   }</span>
-<span id="L2007"><span class="lineNum">    2007</span>                 :<span class="tlaGNC">        9406 :   return QObject::eventFilter(obj, event);</span></span>
+<span id="L2007"><span class="lineNum">    2007</span>                 :<span class="tlaGNC">        9409 :   return QObject::eventFilter(obj, event);</span></span>
 <span id="L2008"><span class="lineNum">    2008</span>                 :             : }</span>
 <span id="L2009"><span class="lineNum">    2009</span>                 :             : </span>
 <span id="L2010"><span class="lineNum">    2010</span>                 :             : // Only once the application palette changed (see m_themeSwitched): a bar</span>
@@ -2524,10 +2524,10 @@
 <span id="L2407"><span class="lineNum">    2407</span>                 :             :   }</span>
 <span id="L2408"><span class="lineNum">    2408</span>                 :<span class="tlaGNC">           9 : }</span></span>
 <span id="L2409"><span class="lineNum">    2409</span>                 :             : </span>
-<span id="L2410"><span class="lineNum">    2410</span>                 :<span class="tlaGNC">          33 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
+<span id="L2410"><span class="lineNum">    2410</span>                 :<span class="tlaGNC">          32 : void MainWindow::passwordFromFileToClipboard(const QString &amp;text,</span></span>
 <span id="L2411"><span class="lineNum">    2411</span>                 :             :                                              const QString &amp;file) {</span>
-<span id="L2412"><span class="lineNum">    2412</span>   [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 24 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          33 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
-<span id="L2413"><span class="lineNum">    2413</span>                 :<span class="tlaGNC">          28 :     return;</span></span>
+<span id="L2412"><span class="lineNum">    2412</span>   [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 23 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">          32 :   if (m_copyRequestFile.isEmpty() || file != m_copyRequestFile) {</span></span>
+<span id="L2413"><span class="lineNum">    2413</span>                 :<span class="tlaGNC">          27 :     return;</span></span>
 <span id="L2414"><span class="lineNum">    2414</span>                 :             :   }</span>
 <span id="L2415"><span class="lineNum">    2415</span>                 :<span class="tlaGNC">           8 :   m_copyRequestFile.clear();</span></span>
 <span id="L2416"><span class="lineNum">    2416</span>                 :             :   // The first line, without a list of every line (an entry can expand into</span>
@@ -2782,33 +2782,33 @@
 <span id="L2665"><span class="lineNum">    2665</span>                 :             :          &quot;&lt;p&gt;See the FAQ for more details.&lt;/p&gt;&quot;));</span>
 <span id="L2666"><span class="lineNum">    2666</span>                 :<span class="tlaGNC">           1 : }</span></span>
 <span id="L2667"><span class="lineNum">    2667</span>                 :             : </span>
-<span id="L2668"><span class="lineNum">    2668</span>                 :<span class="tlaGNC">         496 : void MainWindow::updateGitButtonVisibility(bool uiEnabled) {</span></span>
-<span id="L2669"><span class="lineNum">    2669</span>                 :<span class="tlaGNC">         496 :   const AppSettings s = QtPassSettings::loadEffective();</span></span>
+<span id="L2668"><span class="lineNum">    2668</span>                 :<span class="tlaGNC">         497 : void MainWindow::updateGitButtonVisibility(bool uiEnabled) {</span></span>
+<span id="L2669"><span class="lineNum">    2669</span>                 :<span class="tlaGNC">         497 :   const AppSettings s = QtPassSettings::loadEffective();</span></span>
 <span id="L2670"><span class="lineNum">    2670</span>                 :             :   // Without Git there is nothing to push or pull, ever: the buttons go, not</span>
 <span id="L2671"><span class="lineNum">    2671</span>                 :             :   // grey out. While an operation runs they stay and are disabled.</span>
 <span id="L2672"><span class="lineNum">    2672</span>                 :             :   const bool usable =</span>
-<span id="L2673"><span class="lineNum">    2673</span>   [<span class="tlaGBC" title="Branch 0 was taken 106 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 390 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 106 times"> + </span> :<span class="tlaGNC">         496 :       s.useGit &amp;&amp; !(s.gitExecutable.isEmpty() &amp;&amp; s.passExecutable.isEmpty());</span></span>
+<span id="L2673"><span class="lineNum">    2673</span>   [<span class="tlaGBC" title="Branch 0 was taken 106 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 391 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 106 times"> + </span> :<span class="tlaGNC">         497 :       s.useGit &amp;&amp; !(s.gitExecutable.isEmpty() &amp;&amp; s.passExecutable.isEmpty());</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch 4 was not taken"> - </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span>]
-<span id="L2674"><span class="lineNum">    2674</span>                 :<span class="tlaGNC">         496 :   ui-&gt;actionPush-&gt;setVisible(usable);</span></span>
-<span id="L2675"><span class="lineNum">    2675</span>                 :<span class="tlaGNC">         496 :   ui-&gt;actionUpdate-&gt;setVisible(usable);</span></span>
+<span id="L2674"><span class="lineNum">    2674</span>                 :<span class="tlaGNC">         497 :   ui-&gt;actionPush-&gt;setVisible(usable);</span></span>
+<span id="L2675"><span class="lineNum">    2675</span>                 :<span class="tlaGNC">         497 :   ui-&gt;actionUpdate-&gt;setVisible(usable);</span></span>
 <span id="L2676"><span class="lineNum">    2676</span>                 :             :   // The separator in front of them would otherwise sit next to the next one.</span>
-<span id="L2677"><span class="lineNum">    2677</span>                 :<span class="tlaGNC">         496 :   const QList&lt;QAction *&gt; actions = ui-&gt;toolBar-&gt;actions();</span></span>
-<span id="L2678"><span class="lineNum">    2678</span>                 :<span class="tlaGNC">         496 :   const qsizetype at = actions.indexOf(ui-&gt;actionPush);</span></span>
-<span id="L2679"><span class="lineNum">    2679</span>   [<span class="tlaGBC" title="Branch 0 was taken 496 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 496 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 496 times"> + </span> :<span class="tlaGNC">         496 :   if (at &gt; 0 &amp;&amp; actions.at(at - 1)-&gt;isSeparator()) {</span></span>
+<span id="L2677"><span class="lineNum">    2677</span>                 :<span class="tlaGNC">         497 :   const QList&lt;QAction *&gt; actions = ui-&gt;toolBar-&gt;actions();</span></span>
+<span id="L2678"><span class="lineNum">    2678</span>                 :<span class="tlaGNC">         497 :   const qsizetype at = actions.indexOf(ui-&gt;actionPush);</span></span>
+<span id="L2679"><span class="lineNum">    2679</span>   [<span class="tlaGBC" title="Branch 0 was taken 497 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 497 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 497 times"> + </span> :<span class="tlaGNC">         497 :   if (at &gt; 0 &amp;&amp; actions.at(at - 1)-&gt;isSeparator()) {</span></span>
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span>]
-<span id="L2680"><span class="lineNum">    2680</span>                 :<span class="tlaGNC">         496 :     actions.at(at - 1)-&gt;setVisible(usable);</span></span>
+<span id="L2680"><span class="lineNum">    2680</span>                 :<span class="tlaGNC">         497 :     actions.at(at - 1)-&gt;setVisible(usable);</span></span>
 <span id="L2681"><span class="lineNum">    2681</span>                 :             :   }</span>
-<span id="L2682"><span class="lineNum">    2682</span>                 :<span class="tlaGNC">         496 :   enableGitButtons(usable &amp;&amp; uiEnabled);</span></span>
-<span id="L2683"><span class="lineNum">    2683</span>                 :<span class="tlaGNC">         496 : }</span></span>
+<span id="L2682"><span class="lineNum">    2682</span>                 :<span class="tlaGNC">         497 :   enableGitButtons(usable &amp;&amp; uiEnabled);</span></span>
+<span id="L2683"><span class="lineNum">    2683</span>                 :<span class="tlaGNC">         497 : }</span></span>
 <span id="L2684"><span class="lineNum">    2684</span>                 :             : </span>
-<span id="L2685"><span class="lineNum">    2685</span>                 :<span class="tlaGNC">         507 : void MainWindow::updateOtpButtonVisibility(bool uiEnabled) {</span></span>
+<span id="L2685"><span class="lineNum">    2685</span>                 :<span class="tlaGNC">         508 : void MainWindow::updateOtpButtonVisibility(bool uiEnabled) {</span></span>
 <span id="L2686"><span class="lineNum">    2686</span>                 :             :   // No platform gating: codes are generated in-process. Visible but disabled</span>
 <span id="L2687"><span class="lineNum">    2687</span>                 :             :   // when OTP is off: the panel never shows an OTP field (a secret), so hiding</span>
 <span id="L2688"><span class="lineNum">    2688</span>                 :             :   // this too would leave no trace of the feature. Honour uiEnabled, or the</span>
 <span id="L2689"><span class="lineNum">    2689</span>                 :             :   // user can stack Show calls while a decrypt is in flight.</span>
-<span id="L2690"><span class="lineNum">    2690</span>                 :<span class="tlaGNC">         507 :   ui-&gt;actionOtp-&gt;setVisible(true);</span></span>
-<span id="L2691"><span class="lineNum">    2691</span>         [<span class="tlaGBC" title="Branch 0 was taken 108 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 399 times"> + </span>]:<span class="tlaGNC">         615 :   ui-&gt;actionOtp-&gt;setEnabled(QtPassSettings::isUseOtp() &amp;&amp; uiEnabled);</span></span>
-<span id="L2692"><span class="lineNum">    2692</span>                 :<span class="tlaGNC">         507 : }</span></span>
+<span id="L2690"><span class="lineNum">    2690</span>                 :<span class="tlaGNC">         508 :   ui-&gt;actionOtp-&gt;setVisible(true);</span></span>
+<span id="L2691"><span class="lineNum">    2691</span>         [<span class="tlaGBC" title="Branch 0 was taken 108 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 400 times"> + </span>]:<span class="tlaGNC">         616 :   ui-&gt;actionOtp-&gt;setEnabled(QtPassSettings::isUseOtp() &amp;&amp; uiEnabled);</span></span>
+<span id="L2692"><span class="lineNum">    2692</span>                 :<span class="tlaGNC">         508 : }</span></span>
 <span id="L2693"><span class="lineNum">    2693</span>                 :             : </span>
 <span id="L2694"><span class="lineNum">    2694</span>                 :<span class="tlaGNC">         222 : void MainWindow::updateGrepButtonVisibility() {</span></span>
 <span id="L2695"><span class="lineNum">    2695</span>                 :<span class="tlaGNC">         222 :   const bool enabled = QtPassSettings::isUseGrepSearch();</span></span>
@@ -2819,10 +2819,10 @@
 <span id="L2700"><span class="lineNum">    2700</span>                 :             :   }</span>
 <span id="L2701"><span class="lineNum">    2701</span>                 :<span class="tlaGNC">         222 : }</span></span>
 <span id="L2702"><span class="lineNum">    2702</span>                 :             : </span>
-<span id="L2703"><span class="lineNum">    2703</span>                 :<span class="tlaGNC">         496 : void MainWindow::enableGitButtons(const bool &amp;state) {</span></span>
-<span id="L2704"><span class="lineNum">    2704</span>                 :<span class="tlaGNC">         496 :   ui-&gt;actionPush-&gt;setEnabled(state);</span></span>
-<span id="L2705"><span class="lineNum">    2705</span>                 :<span class="tlaGNC">         496 :   ui-&gt;actionUpdate-&gt;setEnabled(state);</span></span>
-<span id="L2706"><span class="lineNum">    2706</span>                 :<span class="tlaGNC">         496 : }</span></span>
+<span id="L2703"><span class="lineNum">    2703</span>                 :<span class="tlaGNC">         497 : void MainWindow::enableGitButtons(const bool &amp;state) {</span></span>
+<span id="L2704"><span class="lineNum">    2704</span>                 :<span class="tlaGNC">         497 :   ui-&gt;actionPush-&gt;setEnabled(state);</span></span>
+<span id="L2705"><span class="lineNum">    2705</span>                 :<span class="tlaGNC">         497 :   ui-&gt;actionUpdate-&gt;setEnabled(state);</span></span>
+<span id="L2706"><span class="lineNum">    2706</span>                 :<span class="tlaGNC">         497 : }</span></span>
 <span id="L2707"><span class="lineNum">    2707</span>                 :             : </span>
 <span id="L2708"><span class="lineNum">    2708</span>                 :<span class="tlaGNC">           4 : void MainWindow::critical(const QString &amp;title, const QString &amp;msg) {</span></span>
 <span id="L2709"><span class="lineNum">    2709</span>                 :             :   // Pass's messages quote store paths; see PlainMessageBox.</span>

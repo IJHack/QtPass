@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"functions_w.html":[3,3,0,23],
 "functions_~.html":[3,3,0,24],
 "globals.html":[4,1,0],
 "globals_enum.html":[4,1,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "singleapplication_8cpp_source.html":[4,0,1,94],
 "singleapplication_8h.html":[4,0,1,95],
 "singleapplication_8h_source.html":[4,0,1,95],
-"sshauthsock_8cpp.html":[4,0,1,96],
-"sshauthsock_8cpp_source.html":[4,0,1,96]
+"sshauthsock_8cpp.html":[4,0,1,96]
 };
