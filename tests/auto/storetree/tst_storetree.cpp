@@ -44,6 +44,7 @@ private slots:
   void aPickAfterTheSwapEndsTheRestore();
   void aRowThatIsOnlyCurrentIsNotThePickedFolder();
   void aRowInsideACollapsedFolderIsNotShown();
+  void spaceSelectsTheRowWithTheFocusFrame();
   void aRestoreEndsWithTheLateListings();
   void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
   void aSearchFindsEntriesInFoldersNeverListed();
@@ -737,6 +738,38 @@ void tst_storetree::aRowThatIsOnlyCurrentIsNotThePickedFolder() {
  *        collapsed again, out of sight: isShown() tells it from a row the
  *        tree draws.
  */
+void tst_storetree::spaceSelectsTheRowWithTheFocusFrame() {
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString root = QDir(m_store).absolutePath() + QDir::separator();
+  const QString folder = m_store + QStringLiteral("/folder");
+  QVERIFY(waitFor(tree, folder).isValid());
+  // Both top rows listed: the arrow key below needs a row to move to.
+  QVERIFY(waitFor(tree, m_store + QStringLiteral("/top.gpg")).isValid());
+  QTRY_VERIFY(view.model()->rowCount(view.rootIndex()) >= 2);
+
+  // Only current, as after Tab into the tree: Space selects that row.
+  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
+                                         QItemSelectionModel::NoUpdate);
+  QCOMPARE(tree.currentDir(false), root);
+  QTest::keyClick(&view, Qt::Key_Space);
+  QCOMPARE(tree.selectedIndex(), waitFor(tree, folder));
+  QCOMPARE(tree.currentDir(false), folder + QDir::separator());
+
+  // An arrow key selects the row it moves to, not the row with the frame.
+  view.setCurrentIndex(QModelIndex());
+  const QModelIndex framed = waitFor(tree, folder);
+  view.selectionModel()->setCurrentIndex(framed, QItemSelectionModel::NoUpdate);
+  const bool down = view.indexBelow(framed).isValid();
+  const QModelIndex next =
+      down ? view.indexBelow(framed) : view.indexAbove(framed);
+  QVERIFY2(next.isValid(), "the store has a row beside the folder");
+  QTest::keyClick(&view, down ? Qt::Key_Down : Qt::Key_Up);
+  QCOMPARE(tree.selectedIndex(), next);
+  QVERIFY(!view.selectionModel()->isSelected(framed));
+}
+
 void tst_storetree::aRowInsideACollapsedFolderIsNotShown() {
   QTreeView view;
   StoreTree tree(&view);

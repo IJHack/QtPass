@@ -192,8 +192,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   while content search results cover the tree, as Edit and Delete are. The
   dialog names the folder it is for, or says it is for the whole password
   store. A row that only has the keyboard focus frame (after Tab into the
-  tree) no longer counts as chosen: select it with Space or an arrow key.
-  A reload of the tree no longer selects such a row either.
+  tree) no longer counts as chosen: Space selects it. An arrow key selects
+  the row it moves to, not the row that had the frame. A reload of the tree
+  no longer selects such a row either.
 - **Moving a folder asks before a planted entry gains readers.** With the
   native backend, a folder moved to where another recipient list applies was
   re-encrypted whole, whatever its entries were encrypted to. Someone who can
