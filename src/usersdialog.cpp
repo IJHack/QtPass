@@ -503,8 +503,9 @@ auto UsersDialog::tickReached(const QStringList &ids, const QStringList &lines)
       // choose among all its subkeys, the one of another key included.
       const bool exactSubkey =
           considered.isEmpty() && line.endsWith(QLatin1Char('!'));
-      QStringList &written = m_writtenAs[*row];
-      const QString &text = exactSubkey ? line : m_userList.at(*row).key_id;
+      const QString keyId = m_userList.at(*row).key_id;
+      QStringList &written = m_writtenAs[keyId];
+      const QString &text = exactSubkey ? line : keyId;
       if (!written.contains(text)) {
         written << text;
       }
@@ -752,7 +753,10 @@ auto UsersDialog::selectedUsers() const -> QList<UserInfo> {
   users.reserve(m_userList.size());
   for (qsizetype row = 0; row < m_userList.size(); ++row) {
     const UserInfo &user = m_userList.at(row);
-    const QStringList written = m_writtenAs.value(row);
+    // Keyring rows only: a row after them holds a line, which could be
+    // written to look like a key's ID.
+    const QStringList written =
+        row < m_keyringRows ? m_writtenAs.value(user.key_id) : QStringList();
     if (!user.enabled || written.isEmpty()) {
       users << user;
       continue;

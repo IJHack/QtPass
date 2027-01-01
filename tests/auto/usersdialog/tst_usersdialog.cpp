@@ -114,6 +114,7 @@ private slots:
   void aFingerprintHeldByTwoKeysIsKeptAsWritten();
   void aLineKeptAsWrittenIsNotCountedAsAKey();
   void withASharedSubkeyALineNamingOneKeyTicksThatKey();
+  void anImportKeepsAnExactSubkeyLineWithItsKey();
   void withASharedSubkeyOnlyReachedKeysAreTicked();
   void okAsksBeforeAPassRunGivesEntriesNewReaders();
   void aLineNamingASubkeyOrAnotherUidTicksItsKey();
@@ -3263,6 +3264,95 @@ void tst_usersdialog::importingAKeyRefreshesTheListAndSelectsIt() {
   QCOMPARE(dialog.selectedUsers().size(), 2);
   QVERIFY2(QFile::exists(s.gpgExecutable + QStringLiteral(".imported")),
            "gpg --import must have run");
+}
+
+/**
+ * @brief An import reloads the keyring, and the new key may be listed
+ *        before the others: what OK writes for a ticked key stays with
+ *        that key, not with the row it stood on. Here Mallory is in the
+ *        list by one exact subkey, in a list with a subkey two keys hold.
+ */
+void tst_usersdialog::anImportKeepsAnExactSubkeyLineWithItsKey() {
+  const QString alice =
+      QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString ownSubkey =
+      QStringLiteral("9999AAAABBBBCCCCDDDDEEEE5555666677778888!");
+  const QString shared = QStringLiteral("1111222233334444");
+  const QString own = QStringLiteral("5555666677778888");
+  // Alice, and Mallory whose key holds Alice's subkey next to her own.
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::r::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n");
+  // Bob, the imported key, which the reloaded listing gives first.
+  const QString bob =
+      QStringLiteral("000011112222333344445555AAAA0000BBBB1111");
+  const QString bobListing = QStringLiteral(
+      "pub:f:255:22:AAAA0000BBBB1111:1795454642:::f:::scESC::::::23::0:\n"
+      "fpr:::::::::000011112222333344445555AAAA0000BBBB1111:\n"
+      "uid:f::::1795454642::0BB011711F27F6E08DF71653718C299A13B323A0::Bob "
+      "<bob@example.org>::::::::::0:\n");
+  QString body = probingGpg(listing, {},
+                            {{QStringLiteral("13A47CCE"), {shared}},
+                             {QStringLiteral("9999AAAA"), {shared, own}}});
+  const QString tail = QStringLiteral("cat <<'LISTING'\n");
+  QCOMPARE(body.count(tail), 1);
+  body.replace(tail, QStringLiteral("if [ -f \"$0.imported\" ]; then\n"
+                                    "cat <<'RELOADED'\n") +
+                         bobListing + listing +
+                         QStringLiteral("RELOADED\nexit 0\nfi\n") + tail);
+  body.prepend(
+      QStringLiteral("case \"$*\" in\n"
+                     "  *show-only*) cat > /dev/null; "
+                     "echo 'pub:-:255:22:AAAA0000BBBB1111:1795454642:::-:::"
+                     "scSC::::::::0:'; exit 0 ;;\n"
+                     "  *--import*) cat > /dev/null; touch \"$0.imported\"; "
+                     "printf '[GNUPG:] IMPORT_OK 1 %1\\n'; exit 0 ;;\n"
+                     "esac\n")
+          .arg(bob));
+  AppSettings s = m_settings;
+  s.gpgExecutable = writeGpg(QStringLiteral("gpg-shared-import"), body);
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  QFile::remove(s.gpgExecutable + QStringLiteral(".imported"));
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+  gpgId.write(
+      (alice + QLatin1Char('\n') + ownSubkey + QLatin1Char('\n')).toLatin1());
+  gpgId.close();
+  s.passStore = store.path() + QLatin1Char('/');
+  RecordingPass pass(s);
+  UsersDialog dialog(&pass, s, s.passStore);
+  auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+  QVERIFY(list != nullptr);
+  const QStringList asListed{alice, ownSubkey};
+  QCOMPARE(tickedLines(dialog), asListed);
+  QCOMPARE(list->count(), 2);
+
+  QCOMPARE(driveImport(&dialog, QStringLiteral(
+                                    "-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
+                                    "bob\n-----END PGP PUBLIC KEY BLOCK-----")),
+           1);
+  QCOMPARE(list->count(), 3);
+  QVERIFY2(dialog.selectedUsers().first().key_id == bob,
+           "the reloaded listing gives the new key first");
+  // Nobody was ticked or unticked: the same list is written.
+  QCOMPARE(tickedLines(dialog), asListed);
+  dialog.accept();
+  QCOMPARE(pass.initCalls.size(), 1);
+  QCOMPARE(enabledIds(pass.initCalls.first().second), asListed);
 }
 
 /**

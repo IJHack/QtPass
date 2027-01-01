@@ -149,13 +149,14 @@ private:
    */
   qsizetype m_keyringRows{0};
   /**
-   * @brief Per keyring row, what the lines that ticked it wrote: the row's
-   * own key ID for a line that named the key, the line itself for one that
-   * named one exact subkey (`...!`). Filled only where each line was given
-   * its row (tickReached() with a subkey two keys hold); a row without an
-   * entry is written as its key ID.
+   * @brief Per key, by the key ID of its keyring row, what the lines that
+   * ticked it wrote: that key ID for a line that named the key, the line
+   * itself for one that named one exact subkey (`...!`). By key ID and not
+   * by row: an import reloads the keyring, and the rows move. Filled only
+   * where each line was given its row (tickReached() with a subkey two keys
+   * hold); a key without an entry is written as its key ID.
    */
-  QHash<qsizetype, QStringList> m_writtenAs;
+  QHash<QString, QStringList> m_writtenAs;
   bool m_initOnAccept{true}; /**< Whether accept() runs Pass::Init. */
   /// Enable OK only while at least one key is ticked (hasSelection()).
   void updateOkButton();
