@@ -858,14 +858,15 @@ namespace {
  * its tabs and script changes, and the dialog hung for minutes. No user ID
  * or key ID is this long.
  * @param text A user ID or key ID.
- * @return The text, or its first 256 characters followed by an ellipsis;
- *         a surrogate pair is never split.
+ * @param maxShown How many characters of it to show at most.
+ * @return The text, or its first @p maxShown characters followed by an
+ *         ellipsis; a surrogate pair is never split.
  */
-auto shortened(const QString &text, qsizetype kMaxShown = 256) -> QString {
-  if (text.size() <= kMaxShown) {
+auto shortened(const QString &text, qsizetype maxShown = 256) -> QString {
+  if (text.size() <= maxShown) {
     return text;
   }
-  qsizetype cut = kMaxShown;
+  qsizetype cut = maxShown;
   if (text.at(cut - 1).isHighSurrogate()) {
     --cut;
   }

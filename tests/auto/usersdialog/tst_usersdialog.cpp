@@ -253,12 +253,18 @@ auto checkedNames(QListWidget *list) -> QStringList {
   return names;
 }
 
-/// The body of a stand-in gpg that answers the recipient probe per line,
-/// as gpg does: an encryption to a recipient holding one of @p refused
-/// fails, and the keys a readable one reaches are those @p reaches gives
-/// for each text found among its recipients. The encryption itself names,
-/// as KEY_CONSIDERED, the primary keys @p considers gives in the same way.
-/// Every other call prints @p listing.
+/**
+ * @brief The body of a stand-in gpg that answers the recipient probe per
+ *        line, as gpg does.
+ * @param listing The colon listing every call that is no probe prints.
+ * @param refused Recipient texts: an encryption to a recipient holding one
+ *        of them fails.
+ * @param reaches Per text found among the recipients of a readable probe,
+ *        the key IDs it reaches (its ENC_TO lines).
+ * @param considers Per text found among the recipients, the primary keys
+ *        the encryption names as KEY_CONSIDERED.
+ * @return The shell script body.
+ */
 auto probingGpg(const QString &listing, const QStringList &refused,
                 const QList<QPair<QString, QStringList>> &reaches,
                 const QList<QPair<QString, QStringList>> &considers = {})
@@ -307,8 +313,12 @@ auto probingGpg(const QString &listing, const QStringList &refused,
   return body;
 }
 
-/// What the row of @p dialog for @p line is named; empty when there is
-/// none.
+/**
+ * @brief What the row for a `.gpg-id` line is named.
+ * @param dialog The Users dialog.
+ * @param line The line, as written.
+ * @return The row's name; empty when no row holds that line.
+ */
 auto rowName(const UsersDialog &dialog, const QString &line) -> QString {
   const QList<UserInfo> users = dialog.selectedUsers();
   for (const UserInfo &user : users) {
@@ -319,8 +329,11 @@ auto rowName(const UsersDialog &dialog, const QString &line) -> QString {
   return {};
 }
 
-/// The `.gpg-id` lines OK would write for @p dialog: the key of each
-/// ticked row, sorted.
+/**
+ * @brief The `.gpg-id` lines OK would write.
+ * @param dialog The Users dialog.
+ * @return The key of each ticked row, sorted.
+ */
 auto tickedLines(const UsersDialog &dialog) -> QStringList {
   QStringList lines;
   const QList<UserInfo> users = dialog.selectedUsers();
@@ -333,8 +346,12 @@ auto tickedLines(const UsersDialog &dialog) -> QStringList {
   return lines;
 }
 
-/// Unticks the row of @p list whose text holds @p text; false when there is
-/// not exactly one.
+/**
+ * @brief Unticks the one row whose text holds a given text.
+ * @param list The dialog's list.
+ * @param text Text only that row shows.
+ * @return False when not exactly one row shows it; nothing is unticked then.
+ */
 auto untickRow(QListWidget *list, const QString &text) -> bool {
   QListWidgetItem *found = nullptr;
   for (int i = 0; i < list->count(); ++i) {
