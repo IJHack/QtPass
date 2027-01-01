@@ -193,9 +193,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   dialog names the folder it is for, or says it is for the whole password
   store. A row that only has the keyboard focus frame (after Tab into the
   tree) no longer counts as chosen: the row that shows as selected does.
-  Space selects the row with the frame, unless the tree shows a name that
-  starts with a space: then Space selects that row. An arrow key selects the
-  row it moves to. A reload of the tree no longer selects such a row either.
+  Space selects the row with the frame, and an arrow key the row it moves
+  to. Space is also the tree's type-to-find key: it can go to a name that
+  starts with a space instead. A reload of the tree no longer selects such a
+  row either.
 - **Moving a folder asks before a planted entry gains readers.** With the
   native backend, a folder moved to where another recipient list applies was
   re-encrypted whole, whatever its entries were encrypted to. Someone who can

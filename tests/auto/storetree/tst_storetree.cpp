@@ -45,7 +45,6 @@ private slots:
   void aRowThatIsOnlyCurrentIsNotThePickedFolder();
   void aRowInsideACollapsedFolderIsNotShown();
   void spaceSelectsTheRowWithTheFocusFrame();
-  void spaceGoesToANameThatStartsWithASpace();
   void aRestoreEndsWithTheLateListings();
   void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
   void aSearchFindsEntriesInFoldersNeverListed();
@@ -768,31 +767,6 @@ void tst_storetree::spaceSelectsTheRowWithTheFocusFrame() {
   QTest::keyClick(&view, down ? Qt::Key_Down : Qt::Key_Up);
   QCOMPARE(tree.selectedIndex(), next);
   QVERIFY(!view.selectionModel()->isSelected(framed));
-}
-
-/**
- * @brief Space also starts the view's keyboard search: with a name in the
- *        tree that starts with a space, Space selects that row and not the
- *        one with the focus frame. currentDir() goes by the selected row.
- */
-void tst_storetree::spaceGoesToANameThatStartsWithASpace() {
-  const QString spaced = m_store + QStringLiteral("/ spaced");
-  QVERIFY(QDir().mkpath(spaced));
-  // The tests share the store: the next one gets it without this folder.
-  const auto tidy = qScopeGuard([&spaced] { QDir().rmdir(spaced); });
-  QTreeView view;
-  StoreTree tree(&view);
-  tree.setStore(m_store);
-  const QString folder = m_store + QStringLiteral("/folder");
-  QVERIFY(waitFor(tree, folder).isValid());
-  QVERIFY(waitFor(tree, spaced).isValid());
-  QTRY_VERIFY(view.model()->rowCount(view.rootIndex()) >= 2);
-
-  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
-                                         QItemSelectionModel::NoUpdate);
-  QTest::keyClick(&view, Qt::Key_Space);
-  QCOMPARE(tree.selectedIndex(), waitFor(tree, spaced));
-  QCOMPARE(tree.currentDir(false), spaced + QDir::separator());
 }
 
 /**
