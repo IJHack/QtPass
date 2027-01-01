@@ -1181,13 +1181,13 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
 }
 
 /**
- * @brief Most bytes of a `.git` file or a `commondir` QtPass reads: one
+ * @brief Most bytes of a `.git` file or a `commondir` %QtPass reads: one
  *        line with a path. Git refuses a `.git` file beyond this size too.
  */
 constexpr qint64 kMaxGitFileBytes = qint64{1024} * 1024;
 
 /**
- * @brief Most bytes of an `info/attributes` QtPass reads to keep the
+ * @brief Most bytes of an `info/attributes` %QtPass reads to keep the
  *        user's own lines: a few lines by hand, far below this.
  */
 constexpr qint64 kMaxAttributesBytes = qint64{1024} * 1024;
@@ -1251,7 +1251,7 @@ auto attributesPermissions(const QString &infoDir) -> QFileDevice::Permissions {
  *
  * Both are read as the regular files they are (Util::readRegularFile()).
  * Everyone who can write a synced store folder can write the `.git` in it:
- * a FIFO as `commondir` kept QtPass from starting, and a link was read
+ * a FIFO as `commondir` kept %QtPass from starting, and a link was read
  * wherever it pointed. A refusal is logged. A `.git` that is neither a
  * folder nor a file (a FIFO, a link that points nowhere) is no `.git` at
  * all, for Git as here: the search goes on above when @p searchUp is set.
