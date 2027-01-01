@@ -27,6 +27,12 @@
 #include <dirent.h>
 #include <sys/time.h>
 #endif
+#ifdef Q_OS_UNIX
+#include <cerrno>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
 
 #ifdef QT_DEBUG
 #include "debughelper.h"
@@ -529,6 +535,53 @@ auto Util::newLinesRegex() -> const QRegularExpression & {
  */
 auto Util::isValidKeyId(const QString &keyId) -> bool {
   return !keyId.isEmpty() && !keyId.startsWith('-');
+}
+
+auto Util::readBoundedRegularFile(const QString &path, qint64 maxBytes,
+                                  QByteArray *bytes) -> bool {
+#ifdef Q_OS_UNIX
+  int fd;
+  do {
+    fd = ::open(QFile::encodeName(path).constData(),
+                O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+  } while (fd < 0 && errno == EINTR);
+  if (fd < 0) {
+    return false;
+  }
+  // Everything below goes through this descriptor: what was checked is
+  // what is read.
+  struct stat st{};
+  bool ok =
+      ::fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_size <= maxBytes;
+  QByteArray data;
+  while (ok) {
+    char buffer[4096];
+    const ssize_t n = ::read(fd, buffer, sizeof buffer);
+    if (n < 0 && errno == EINTR) {
+      continue;
+    }
+    if (n <= 0) {
+      ok = n == 0;
+      break;
+    }
+    data.append(buffer, static_cast<int>(n));
+    ok = data.size() <= maxBytes;
+  }
+  ::close(fd);
+  if (ok) {
+    *bytes = data;
+  }
+  return ok;
+#else
+  const QFileInfo info(path);
+  QFile file(path);
+  if (info.isSymLink() || !info.isFile() || info.size() > maxBytes ||
+      !file.open(QIODevice::ReadOnly)) {
+    return false;
+  }
+  *bytes = file.read(maxBytes + 1);
+  return bytes->size() <= maxBytes;
+#endif
 }
 
 auto Util::isBehindLink(const QString &path, const QString &storeRoot) -> bool {

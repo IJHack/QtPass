@@ -14,12 +14,15 @@
  */
 
 #include <algorithm>
+#include <atomic>
 #include <functional>
+#include <thread>
 
 #include <QAbstractItemModel>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
 #include <QLabel>
@@ -34,6 +37,7 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTextBrowser>
+#include <QThread>
 #include <QTimer>
 #include <QTreeView>
 #include <QtTest>
@@ -51,6 +55,8 @@
 #include "../testsettings.h"
 
 #ifndef Q_OS_WIN
+#include <fcntl.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 
@@ -352,6 +358,7 @@ private Q_SLOTS:
   void imitatePass_ignoredEntryIsStillCommitted();
   void imitatePass_gitAttributesPinnedForStore();
   void gitAttributesPinnedForWorktreeAndNestedStores();
+  void gitAttributesPinFollowsNoLink();
   void mainWindow_selectingEntryShowsDecryptedContent();
   void mainWindow_editEntryThroughModalDialogUpdatesContent();
   void mainWindow_failedAutoPushAfterSaveStaysOnScreen();
@@ -1322,6 +1329,195 @@ void tst_integration::imitatePass_gitAttributesPinnedForStore() {
   const QString diffOut = QString::fromUtf8(diffChk.readAll());
   QVERIFY2(diffOut.contains("diff: gpg"),
            qPrintable("pass's decrypted diffs must keep working: " + diffOut));
+}
+
+// The pin reads and writes `info/attributes` as the regular file it is,
+// under folders that are folders. A co-writer of a synced store folder can
+// plant a `.git` in it whose `info/attributes` is a link to a file of the
+// user's, a FIFO or a file of any size: a start of QtPass then copied that
+// file into the store, wrote into it, or never came up. Git is off here, as
+// by default: the pin runs all the same.
+void tst_integration::gitAttributesPinFollowsNoLink() {
+#ifdef Q_OS_WIN
+  QSKIP("plants symbolic links and a FIFO");
+#else
+  RestoreUseGit restoreUseGit;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    QtPassSettings::save(s);
+  }
+  QTemporaryDir storeDir;
+  ImitatePass pass;
+  INIT_IMITATE_STORE_OR_FAIL(storeDir, pass);
+  // Stands for a folder of the user's outside the store, such as ~/.gnupg.
+  QTemporaryDir outside;
+  QVERIFY(outside.isValid());
+  const QByteArray secret = "SECRET-KEY-MATERIAL\n";
+  const QString keyFile = outside.filePath(QStringLiteral("key.txt"));
+  const QString dotGit = storeDir.filePath(QStringLiteral(".git"));
+  const QString info = dotGit + QStringLiteral("/info");
+  const QString attributes = info + QStringLiteral("/attributes");
+  const QByteArray pinned = "*.gpg -text";
+
+  const auto put = [](const QString &path, const QByteArray &bytes) {
+    QFile file(path);
+    return file.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+           file.write(bytes) == bytes.size();
+  };
+  const auto bytesOf = [](const QString &path) {
+    QFile file(path);
+    return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+  };
+  const auto link = [](const QString &target, const QString &name) {
+    return ::symlink(QFile::encodeName(target).constData(),
+                     QFile::encodeName(name).constData()) == 0;
+  };
+  // A `.git` Git would take for a repository, and nothing else in it.
+  const auto plant = [&]() {
+    return QDir(dotGit).removeRecursively() && QDir().mkpath(info) &&
+           put(dotGit + QStringLiteral("/HEAD"), "ref: refs/heads/main\n");
+  };
+  // The regular files under the store that hold the secret; no link is
+  // followed or read.
+  const auto copiesInStore = [&]() {
+    QStringList found;
+    QDirIterator it(storeDir.path(),
+                    QDir::Files | QDir::Hidden | QDir::NoSymLinks,
+                    QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+      const QString path = it.next();
+      if (bytesOf(path).contains(secret.trimmed())) {
+        found << path;
+      }
+    }
+    return found;
+  };
+  // updateEnv() with a way out: a blocked open of a FIFO gets a writer after
+  // three seconds, so a failure is a failed check, not a hung suite.
+  const auto startsWithoutHelp = [&pass](const QString &fifo) {
+    std::atomic<bool> done{false};
+    std::atomic<bool> helped{false};
+    std::thread rescue([&done, &helped, name = QFile::encodeName(fifo)]() {
+      for (int i = 0; i < 60 && !done; ++i) {
+        QThread::msleep(50);
+      }
+      while (!done) {
+        const int fd = ::open(name.constData(), O_WRONLY | O_NONBLOCK);
+        if (fd >= 0) {
+          helped = true;
+          ::close(fd);
+        }
+        QThread::msleep(20);
+      }
+    });
+    pass.updateEnv();
+    done = true;
+    rescue.join();
+    return !helped;
+  };
+
+  // A plain repository folder gets the pin, as a regular file.
+  QVERIFY(plant());
+  pass.updateEnv();
+  QVERIFY2(bytesOf(attributes).contains(pinned), bytesOf(attributes));
+  QVERIFY(!QFileInfo(attributes).isSymLink());
+  // The user's own lines stay, and a pin with Windows line ends counts.
+  const QByteArray block = bytesOf(attributes);
+  QByteArray windows = "*.txt text\n" + block;
+  windows.replace("\n", "\r\n");
+  QVERIFY(put(attributes, windows));
+  pass.updateEnv();
+  QCOMPARE(bytesOf(attributes), windows);
+  QVERIFY(put(attributes, "*.txt text\n"));
+  pass.updateEnv();
+  QCOMPARE(bytesOf(attributes), "*.txt text\n" + block);
+
+  // A link that the kernel and a tidied path resolve differently: the read
+  // went to the key file, the write into the store.
+  QVERIFY(plant());
+  QVERIFY(put(keyFile, secret));
+  const QString outsideName = QFileInfo(outside.path()).fileName();
+  QVERIFY(link(outside.path(), info + QStringLiteral("/d")));
+  QVERIFY(QDir().mkpath(info + QLatin1Char('/') + outsideName));
+  QVERIFY(
+      link(QStringLiteral("d/../") + outsideName + QStringLiteral("/key.txt"),
+           attributes));
+  QCOMPARE(bytesOf(attributes), secret); // the link does reach the key
+  pass.updateEnv();
+  QVERIFY2(copiesInStore().isEmpty(),
+           qPrintable(copiesInStore().join(QLatin1Char(' '))));
+  QCOMPARE(bytesOf(keyFile), secret);
+
+  // A plain link: the pin was appended to the file it points to.
+  QVERIFY(plant());
+  QVERIFY(link(keyFile, attributes));
+  pass.updateEnv();
+  QCOMPARE(bytesOf(keyFile), secret);
+  QVERIFY(QFileInfo(attributes).isSymLink());
+
+  // A link that points nowhere is left as it is too: nothing is created
+  // where it points, and it is not taken for a missing file.
+  QVERIFY(plant());
+  const QString nowhere = outside.filePath(QStringLiteral("nowhere"));
+  QVERIFY(link(nowhere, attributes));
+  pass.updateEnv();
+  QVERIFY(!QFileInfo::exists(nowhere));
+  QVERIFY(QFileInfo(attributes).isSymLink());
+
+  // info itself a link: nothing is created or rewritten in its target.
+  QVERIFY(plant());
+  QVERIFY(QDir(info).removeRecursively());
+  QVERIFY(link(outside.path(), info));
+  pass.updateEnv();
+  QVERIFY(!QFileInfo::exists(outside.filePath(QStringLiteral("attributes"))));
+  QVERIFY(put(outside.filePath(QStringLiteral("attributes")), "*.txt text\n"));
+  pass.updateEnv();
+  QCOMPARE(bytesOf(outside.filePath(QStringLiteral("attributes"))),
+           QByteArray("*.txt text\n"));
+  QVERIFY(QFile::remove(outside.filePath(QStringLiteral("attributes"))));
+
+  // A FIFO under either name the pin reads: the start does not wait for it.
+  QVERIFY(plant());
+  QCOMPARE(::mkfifo(QFile::encodeName(attributes).constData(), 0600), 0);
+  QVERIFY2(startsWithoutHelp(attributes), "blocked on info/attributes");
+  QVERIFY(plant());
+  const QString commonDir = dotGit + QStringLiteral("/commondir");
+  QCOMPARE(::mkfifo(QFile::encodeName(commonDir).constData(), 0600), 0);
+  QVERIFY2(startsWithoutHelp(commonDir), "blocked on commondir");
+  QVERIFY2(!QFileInfo::exists(attributes), "no pin where commondir is unread");
+
+  // A file larger than any real one is left as it is, not read and rewritten.
+  QVERIFY(plant());
+  const QByteArray large(1024 * 1024 + 1, '#');
+  QVERIFY(put(attributes, large));
+  pass.updateEnv();
+  QCOMPARE(QFileInfo(attributes).size(), qint64(large.size()));
+
+  // A linked `.git` file or commondir names no repository of this store:
+  // the repository it points to is not written to.
+  QTemporaryDir other;
+  QVERIFY(other.isValid());
+  QVERIFY(QDir().mkpath(other.filePath(QStringLiteral(".git"))));
+  QVERIFY(put(other.filePath(QStringLiteral(".git/HEAD")),
+              "ref: refs/heads/main\n"));
+  const QString otherPin =
+      other.filePath(QStringLiteral(".git/info/attributes"));
+  QVERIFY(put(outside.filePath(QStringLiteral("gitfile")),
+              "gitdir: " + QFile::encodeName(other.filePath(".git")) + "\n"));
+  QVERIFY(QDir(dotGit).removeRecursively());
+  QVERIFY(link(outside.filePath(QStringLiteral("gitfile")), dotGit));
+  pass.updateEnv();
+  QVERIFY2(!QFileInfo::exists(otherPin), "a linked .git file was followed");
+  QVERIFY(QFile::remove(dotGit));
+  QVERIFY(plant());
+  QVERIFY(put(outside.filePath(QStringLiteral("common")),
+              QFile::encodeName(other.filePath(".git")) + "\n"));
+  QVERIFY(link(outside.filePath(QStringLiteral("common")), commonDir));
+  pass.updateEnv();
+  QVERIFY2(!QFileInfo::exists(otherPin), "a linked commondir was followed");
+  QVERIFY2(!QFileInfo::exists(attributes), "no pin where commondir is unread");
+#endif
 }
 
 // Scan finding ANT-2026-JWPWADT4 on 1.8: the pin was written only when the

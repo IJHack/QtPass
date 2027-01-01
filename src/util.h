@@ -186,6 +186,23 @@ public:
    */
   static auto isValidKeyId(const QString &keyId) -> bool;
   /**
+   * @brief Read @p path whole when it is a regular file of at most
+   *        @p maxBytes, without following a link and without blocking.
+   *
+   * A FIFO planted under the name would block the reader, and the GUI
+   * thread with it; a sparse file of gigabytes would be read whole. On Unix
+   * the file is opened with O_NONBLOCK and O_NOFOLLOW and checked with
+   * fstat(), so nothing swapped in after a check of the name is read. Only
+   * the last part of the name is not followed: a linked folder on the way
+   * is the caller's to refuse.
+   * @param path The file.
+   * @param maxBytes The most bytes accepted.
+   * @param bytes Set to the contents on success.
+   * @return true when the file was read.
+   */
+  static auto readBoundedRegularFile(const QString &path, qint64 maxBytes,
+                                     QByteArray *bytes) -> bool;
+  /**
    * @brief Join a store name onto a folder. Like QDir::filePath(), except
    *        that a name starting with ':' is a name, not a Qt resource path
    *        that QDir would take for absolute and hand back unjoined.
