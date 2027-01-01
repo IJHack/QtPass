@@ -26,7 +26,6 @@
 #include <QProcess>
 #include <QRandomGenerator>
 #include <QRegularExpression>
-#include <QSaveFile>
 #include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTextStream>
@@ -1182,17 +1181,60 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
 }
 
 /**
+ * @brief Most bytes of a `.git` file or a `commondir` %QtPass reads: one
+ *        line with a path. Git refuses a `.git` file beyond this size too.
+ */
+constexpr qint64 kMaxGitFileBytes = qint64{1024} * 1024;
+
+/**
+ * @brief Most bytes of an `info/attributes` %QtPass reads to keep the
+ *        user's own lines: a few lines by hand, far below this.
+ */
+constexpr qint64 kMaxAttributesBytes = qint64{1024} * 1024;
+
+/**
+ * @brief Whether something is under the name @p path: a file, a folder, or
+ *        a link, one that points nowhere included.
+ * @param path The name.
+ * @return true when the name is taken.
+ */
+auto nameTaken(const QString &path) -> bool {
+  return QFileInfo::exists(path) || Util::isLinkedFolder(path);
+}
+
+/**
  * @brief The first line of a file Git wrote, as Git reads it: only the line
  *        ending is dropped, white space in a path is kept.
- * @param file The open file.
+ * @param bytes The file's contents.
  * @return The line, its bytes decoded as a file name.
  */
-auto gitFileLine(QFile &file) -> QString {
-  QByteArray line = file.readLine(4096);
-  while (line.endsWith('\n') || line.endsWith('\r')) {
+auto gitFileLine(const QByteArray &bytes) -> QString {
+  const qsizetype end = bytes.indexOf('\n');
+  QByteArray line = bytes.left(end < 0 ? bytes.size() : end).left(4095);
+  while (line.endsWith('\r')) {
     line.chop(1);
   }
   return QFile::decodeName(line);
+}
+
+/**
+ * @brief Who may read and write a new `info/attributes`: whoever may list
+ *        and change @p infoDir, as a file Git creates there would be.
+ *
+ * The staged write makes its file owner-only; a repository shared with a
+ * group would then have a file its other users' Git cannot read.
+ * @param infoDir The repository's `info` folder, which exists.
+ * @return The read and write permissions of that folder, and no more; for
+ *         the owner always both, and never write for others: a folder all
+ *         may write (with the sticky bit, say) is no reason for a file all
+ *         may change.
+ */
+auto attributesPermissions(const QString &infoDir) -> QFileDevice::Permissions {
+  const QFileDevice::Permissions folder = QFileInfo(infoDir).permissions();
+  return (folder & (QFileDevice::ReadGroup | QFileDevice::WriteGroup |
+                    QFileDevice::ReadOther)) |
+         QFileDevice::ReadOwner | QFileDevice::WriteOwner |
+         QFileDevice::ReadUser | QFileDevice::WriteUser;
 }
 
 /**
@@ -1205,7 +1247,16 @@ auto gitFileLine(QFile &file) -> QString {
  * @param prefix Set to the store's path inside that repository's work
  *        tree, with '/' separators; empty when the store is its top.
  * @return The repository's common directory, where `info/attributes` is
- *         read for every worktree; empty when there is none.
+ *         read for every worktree; empty when there is none, when a `.git`
+ *         is a link to a file or a file beyond kMaxGitFileBytes, or when a
+ *         `commondir` is anything but a regular file of at most that size.
+ *
+ * Both are read as the regular files they are (Util::readRegularFile()).
+ * Everyone who can write a synced store folder can write the `.git` in it:
+ * a FIFO as `commondir` kept %QtPass from starting, and a link was read
+ * wherever it pointed. A refusal is logged. A `.git` that is neither a
+ * folder nor a file (a FIFO, a link that points nowhere) is no `.git` at
+ * all, for Git as here: the search goes on above when @p searchUp is set.
  */
 auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     -> QString {
@@ -1226,23 +1277,35 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
       gitDir = dotGit;
     } else if (info.isFile()) {
       // "gitdir: <path>", relative to the folder that holds the file.
-      QFile file(dotGit);
-      if (file.open(QIODevice::ReadOnly)) {
-        const QString line = gitFileLine(file);
-        if (line.startsWith(QLatin1String("gitdir: "))) {
-          gitDir = dir.absoluteFilePath(line.mid(8));
-        }
+      const auto bytes = Util::readRegularFile(dotGit, kMaxGitFileBytes);
+      if (!bytes) {
+        // Git would follow a link here. Where it leads is not this store's
+        // to say: no repository, and no search above either.
+        qCWarning(lcQtPass) << "Cannot read" << dotGit
+                            << "as a regular file: attributes not pinned";
+        return {};
+      }
+      const QString line = gitFileLine(*bytes);
+      if (line.startsWith(QLatin1String("gitdir: "))) {
+        gitDir = dir.absoluteFilePath(line.mid(8));
       }
     }
     if (!gitDir.isEmpty()) {
       // A worktree's own git directory names the shared one in commondir.
       common = gitDir;
-      QFile commonDir(gitDir + QStringLiteral("/commondir"));
-      if (commonDir.open(QIODevice::ReadOnly)) {
-        const QString rel = gitFileLine(commonDir);
+      const QString commonDir = gitDir + QStringLiteral("/commondir");
+      if (const auto bytes =
+              Util::readRegularFile(commonDir, kMaxGitFileBytes)) {
+        const QString rel = gitFileLine(*bytes);
         if (!rel.isEmpty()) {
           common = QDir(gitDir).absoluteFilePath(rel);
         }
+      } else if (nameTaken(commonDir)) {
+        // Git reads it, through a link too, and takes its attributes from
+        // the folder it names. Unread, that folder is unknown: no pin.
+        qCWarning(lcQtPass) << "Cannot read" << commonDir
+                            << "as a regular file: attributes not pinned";
+        return {};
       }
       common = QDir::cleanPath(common);
       if (!QFileInfo::exists(common + QStringLiteral("/HEAD"))) {
@@ -1411,20 +1474,55 @@ void Pass::pinStoreGitAttributes() {
   const QString infoDir = gitDir + QStringLiteral("/info");
   const QString attrPath = infoDir + QStringLiteral("/attributes");
 
+  // info/ and the file are what they are, not what a link under the name
+  // points to. Everyone who can write a synced store folder can write the
+  // .git in it, and this runs at every start, with Git off too: a linked
+  // attributes was read wherever it pointed and written back (a key file
+  // copied into the store, or the pin appended to it), a linked info/ got
+  // the file created in its target.
+  if (Util::isLinkedFolder(infoDir) ||
+      (QFileInfo::exists(infoDir) && !QFileInfo(infoDir).isDir())) {
+    qCWarning(lcQtPass) << infoDir
+                        << "is a link or no folder: attributes not pinned";
+    return;
+  }
   QString existing;
-  QFile attr(attrPath);
-  if (attr.exists()) {
-    // Unreadable: writing now would drop the user's own lines in it.
-    if (!attr.open(QIODevice::ReadOnly | QIODevice::Text)) {
+  std::optional<QFileDevice::Permissions> replaced;
+  if (nameTaken(attrPath)) {
+    // Read as a regular file of bounded size, with no link followed below
+    // the repository folder. Anything else is left alone: writing now
+    // would drop the user's own lines in it, or go through the link.
+    const auto bytes =
+        Util::readRegularFileUnder(gitDir, attrPath, kMaxAttributesBytes);
+    if (!bytes) {
       qCWarning(lcQtPass) << "Cannot read" << attrPath
-                          << "to pin attributes:" << attr.errorString();
+                          << "as a regular file: attributes not pinned";
       return;
     }
-    existing = QString::fromUtf8(attr.readAll());
-    attr.close();
+    existing = QString::fromUtf8(*bytes);
+    // A file written on Windows in text mode has CR LF line ends.
+    existing.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
     if (existing.contains(block)) {
       return; // already pinned and unchanged
     }
+    // A file made read-only stays as it is, as before. (On Windows a
+    // read-only file cannot be replaced, and a staged file with its
+    // permissions could not be removed again.) By its write bits and not
+    // only by what this user may do: root may write any file. Any write
+    // bit will do, as a member of the repository's group writes by the
+    // group's.
+    const QFileInfo old(attrPath);
+    const bool anyWriteBit =
+        (old.permissions() &
+         (QFileDevice::WriteOwner | QFileDevice::WriteGroup |
+          QFileDevice::WriteOther)) != 0;
+    if (old.isSymLink() || !old.isWritable() || !anyWriteBit) {
+      qCWarning(lcQtPass) << attrPath
+                          << "is a link or not writable: attributes not pinned";
+      return;
+    }
+    // The file it replaces says who may read the new one.
+    replaced = old.permissions();
   }
 
   if (!QDir().mkpath(infoDir)) {
@@ -1437,12 +1535,38 @@ void Pass::pinStoreGitAttributes() {
   // set of lines replaces an older one.
   const QString preserved = userAttributeLines(existing, marker, rules);
 
-  QSaveFile out(attrPath);
+  // The staged write never opens the name: a link planted under it since
+  // the read is replaced as an entry, not written through (QSaveFile
+  // resolves a link, and not the way the read did).
   const QByteArray payload = (preserved + block).toUtf8();
-  if (!out.open(QIODevice::WriteOnly | QIODevice::Text) ||
-      out.write(payload) != payload.size() || !out.commit()) {
+  // After mkpath(): a folder made just now has its permissions only now.
+  // Never less than the owner's own, whatever the replaced file said.
+  const QFileDevice::Permissions permissions =
+      replaced.value_or(attributesPermissions(infoDir)) |
+      QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ReadUser |
+      QFileDevice::WriteUser;
+  // The staging goes by name. Looked at again here, after the work above:
+  // a folder swapped for a link since the first look is caught, except in
+  // the instant before the temporary file is made.
+  if (Util::isLinkedFolder(infoDir)) {
+    qCWarning(lcQtPass) << infoDir << "is a link: attributes not pinned";
+    return;
+  }
+  QString error;
+  const bool written = Util::stageFileReplacing(
+      attrPath, true,
+      [&payload, permissions](QFileDevice &staged) -> QString {
+        if (staged.write(payload) != payload.size()) {
+          return staged.errorString();
+        }
+        // Not fatal: the file is then the owner's alone.
+        staged.setPermissions(permissions);
+        return {};
+      },
+      &error);
+  if (!written) {
     qCWarning(lcQtPass) << "Cannot write" << attrPath
-                        << "to pin attributes:" << out.errorString();
+                        << "to pin attributes:" << error;
   }
 }
 

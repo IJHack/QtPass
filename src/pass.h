@@ -1099,6 +1099,15 @@ protected:
    * larger repository the store lies in, where the lines name only the
    * store's folder. Idempotent: marked and rewritten only when absent or
    * changed.
+   *
+   * Runs at every updateEnv(), with Git off too, and everyone who can write
+   * a synced store folder can write the `.git` in it. So `info/attributes`,
+   * a `.git` file and `commondir` are read only as regular files of bounded
+   * size, no link is followed below the repository folder, and the file is
+   * replaced by a staged write that never opens its name. A link under one
+   * of these names, a FIFO, a device or a larger file as `info/attributes`
+   * or `commondir`, and an `info/attributes` that is not writable are left
+   * alone: nothing is pinned then, and the log says why.
    */
   void pinStoreGitAttributes();
 
