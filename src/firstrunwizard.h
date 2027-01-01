@@ -186,7 +186,8 @@ public:
    */
   explicit KeyWizardPage(FirstRunWizard *wizard);
   /**
-   * @brief List the secret keys for the gpg chosen on the previous page.
+   * @brief List the secret keys for the gpg chosen on the previous page. A
+   * key listed on this page before keeps the tick the user left it with.
    */
   void initializePage() override;
   /**
