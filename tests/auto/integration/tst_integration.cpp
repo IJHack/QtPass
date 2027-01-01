@@ -493,6 +493,7 @@ private Q_SLOTS:
   void gitAttributesPinnedForWorktreeAndNestedStores();
   void imitatePass_gitInitPinsAttributes();
   void gitAttributesPinFollowsNoLink();
+  void theProbeNamesTheKeysGpgLooksAtForALine();
   void imitatePass_ignoredEntryIsStillCommitted();
   void imitatePass_insertIgnoresGpgConfEncryptTo();
   void imitatePass_reencryptIgnoresGpgConfEncryptTo();
@@ -5026,6 +5027,77 @@ void tst_integration::gitAttributesPinnedForWorktreeAndNestedStores() {
   pin(worktree);
   const QString shared = git(worktree, {"check-attr", "text", "--", "x.gpg"});
   QVERIFY2(shared.contains("x.gpg: text: unset"), qPrintable(shared));
+}
+
+// Pass::encryptionConsiders() with real gpg: the Users dialog takes a line
+// that is no key ID for one key's row only when gpg looked at that key and
+// no other. A fingerprint and an address one key carries name that key; an
+// address two keys carry and a group in gpg.conf name both; a line gpg
+// cannot encrypt to gives nothing. A keyring of its own, so the group and
+// the second user ID touch no other test.
+void tst_integration::theProbeNamesTheKeysGpgLooksAtForALine() {
+  if (m_gpgExe.isEmpty())
+    QSKIP("gpg not installed");
+  QTemporaryDir home;
+  QVERIFY(home.isValid());
+  QVERIFY(QFile::setPermissions(home.path(), QFileDevice::ReadOwner |
+                                                 QFileDevice::WriteOwner |
+                                                 QFileDevice::ExeOwner));
+  const QByteArray homeBefore = qgetenv("GNUPGHOME");
+  const auto restore = qScopeGuard([&] {
+    QProcess kill;
+    kill.start(findGpgconf(),
+               {QStringLiteral("--homedir"), home.path(),
+                QStringLiteral("--kill"), QStringLiteral("all")});
+    kill.waitForFinished(5000);
+    qputenv("GNUPGHOME", homeBefore);
+  });
+  const QString alice =
+      generateNamedTestKey(home.path(), QStringLiteral("Alice"),
+                           QStringLiteral("alice@probe.invalid"));
+  const QString mallory =
+      generateNamedTestKey(home.path(), QStringLiteral("Mallory"),
+                           QStringLiteral("mallory@probe.invalid"));
+  QVERIFY2(!alice.isEmpty() && !mallory.isEmpty(),
+           "gpg could not make the keys");
+  // Mallory's key also carries Alice's address, and a group names both.
+  QCOMPARE(runGpg(home.path(),
+                  {QStringLiteral("--batch"), QStringLiteral("--pinentry-mode"),
+                   QStringLiteral("loopback"), QStringLiteral("--passphrase"),
+                   QString(), QStringLiteral("--quick-add-uid"), mallory,
+                   QStringLiteral("Alice Too <alice@probe.invalid>")}),
+           0);
+  {
+    QFile conf(QDir(home.path()).filePath(QStringLiteral("gpg.conf")));
+    QVERIFY(conf.open(QIODevice::WriteOnly | QIODevice::Text));
+    conf.write(QStringLiteral("trust-model always\ngroup probeteam=%1 %2\n")
+                   .arg(alice, mallory)
+                   .toLatin1());
+  }
+  qputenv("GNUPGHOME", home.path().toLocal8Bit());
+
+  AppSettings settings = QtPassSettings::load();
+  settings.gpgExecutable = m_gpgExe;
+  ImitatePass pass;
+  pass.init(settings);
+  const auto considered = [&pass](const QString &line) {
+    std::optional<QStringList> keys = pass.encryptionConsiders(line);
+    if (keys) {
+      keys->sort();
+    }
+    return keys;
+  };
+  QStringList both{alice, mallory};
+  both.sort();
+  QCOMPARE(considered(mallory), std::optional<QStringList>({mallory}));
+  QCOMPARE(considered(QStringLiteral("mallory@probe.invalid")),
+           std::optional<QStringList>({mallory}));
+  QCOMPARE(considered(QStringLiteral("alice@probe.invalid")),
+           std::optional<QStringList>(both));
+  QCOMPARE(considered(QStringLiteral("probeteam")),
+           std::optional<QStringList>(both));
+  QVERIFY(!considered(QStringLiteral("nobody@probe.invalid")).has_value());
+  QVERIFY(!considered(QString()).has_value());
 }
 
 // The pin reads and writes `info/attributes` as the regular file it is,

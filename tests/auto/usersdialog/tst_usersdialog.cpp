@@ -112,6 +112,10 @@ private slots:
   void aListWithAGoneKeyStillTicksOnlyWhatEachLineReaches();
   void perLineProbesTakeAddressesFirstAndKeepTheRest();
   void aFingerprintHeldByTwoKeysIsKeptAsWritten();
+  void aLineKeptAsWrittenIsNotCountedAsAKey();
+  void withASharedSubkeyALineNamingOneKeyTicksThatKey();
+  void anImportKeepsAnExactSubkeyLineWithItsKey();
+  void withASharedSubkeyOnlyReachedKeysAreTicked();
   void okAsksBeforeAPassRunGivesEntriesNewReaders();
   void aLineNamingASubkeyOrAnotherUidTicksItsKey();
   void unusualLinesPastTheLookupCapAreListedUnticked();
@@ -248,6 +252,122 @@ auto checkedNames(QListWidget *list) -> QStringList {
     }
   }
   return names;
+}
+
+/**
+ * @brief The body of a stand-in gpg that answers the recipient probe per
+ *        line, as gpg does.
+ * @param listing The colon listing every call that is no probe prints.
+ * @param refused Recipient texts: an encryption to a recipient holding one
+ *        of them fails.
+ * @param reaches Per text found among the recipients of a readable probe,
+ *        the key IDs it reaches (its ENC_TO lines).
+ * @param considers Per text found among the recipients, the primary keys
+ *        the encryption names as KEY_CONSIDERED.
+ * @return The shell script body.
+ */
+auto probingGpg(const QString &listing, const QStringList &refused,
+                const QList<QPair<QString, QStringList>> &reaches,
+                const QList<QPair<QString, QStringList>> &considers = {})
+    -> QString {
+  QString body = QStringLiteral("case \"$*\" in\n"
+                                "  *--list-secret-keys*) exit 0 ;;\n"
+                                "  *--encrypt*)\n"
+                                "    cat >/dev/null\n");
+  for (const QString &text : refused) {
+    body +=
+        QStringLiteral("    case \"$*\" in *'%1'*) exit 2 ;; esac\n").arg(text);
+  }
+  for (const auto &considered : considers) {
+    body +=
+        QStringLiteral("    if printf '%s\\n' \"$*\" | grep -q -- '%1'; then\n")
+            .arg(considered.first);
+    // Twice each, as gpg does for a line it has to search the keyring for.
+    for (const QString &key : considered.second) {
+      body += QStringLiteral("      echo '[GNUPG:] KEY_CONSIDERED %1 0'\n"
+                             "      echo '[GNUPG:] KEY_CONSIDERED %1 0'\n")
+                  .arg(key);
+    }
+    body += QStringLiteral("    fi\n");
+  }
+  body += QStringLiteral("    out=; prev=\n"
+                         "    for a in \"$@\"; do\n"
+                         "      [ \"$prev\" = --output ] && out=$a\n"
+                         "      prev=$a\n"
+                         "    done\n"
+                         "    printf '%s\\n' \"$*\" > \"$out\"\n"
+                         "    exit 0 ;;\n"
+                         "  *--list-only*)\n"
+                         "    for a in \"$@\"; do f=$a; done\n");
+  for (const auto &reach : reaches) {
+    body += QStringLiteral("    if grep -q -- '%1' \"$f\"; then\n")
+                .arg(reach.first);
+    for (const QString &id : reach.second) {
+      body += QStringLiteral("      echo '[GNUPG:] ENC_TO %1 1 0'\n").arg(id);
+    }
+    body += QStringLiteral("    fi\n");
+  }
+  body += QStringLiteral("    exit 0 ;;\n"
+                         "esac\n"
+                         "cat <<'LISTING'\n") +
+          listing + QStringLiteral("LISTING\nexit 0\n");
+  return body;
+}
+
+/**
+ * @brief What the row for a `.gpg-id` line is named.
+ * @param dialog The Users dialog.
+ * @param line The line, as written.
+ * @return The row's name; empty when no row holds that line.
+ */
+auto rowName(const UsersDialog &dialog, const QString &line) -> QString {
+  const QList<UserInfo> users = dialog.selectedUsers();
+  for (const UserInfo &user : users) {
+    if (user.key_id == line) {
+      return user.name;
+    }
+  }
+  return {};
+}
+
+/**
+ * @brief The `.gpg-id` lines OK would write.
+ * @param dialog The Users dialog.
+ * @return The key of each ticked row, sorted.
+ */
+auto tickedLines(const UsersDialog &dialog) -> QStringList {
+  QStringList lines;
+  const QList<UserInfo> users = dialog.selectedUsers();
+  for (const UserInfo &user : users) {
+    if (user.enabled) {
+      lines << user.key_id;
+    }
+  }
+  lines.sort();
+  return lines;
+}
+
+/**
+ * @brief Unticks the one row whose text holds a given text.
+ * @param list The dialog's list.
+ * @param text Text only that row shows.
+ * @return False when not exactly one row shows it; nothing is unticked then.
+ */
+auto untickRow(QListWidget *list, const QString &text) -> bool {
+  QListWidgetItem *found = nullptr;
+  for (int i = 0; i < list->count(); ++i) {
+    if (list->item(i)->text().contains(text)) {
+      if (found != nullptr) {
+        return false;
+      }
+      found = list->item(i);
+    }
+  }
+  if (found == nullptr) {
+    return false;
+  }
+  found->setCheckState(Qt::Unchecked);
+  return true;
 }
 } // namespace
 
@@ -536,6 +656,417 @@ void tst_usersdialog::perLineProbesTakeAddressesFirstAndKeepTheRest() {
   enabled.sort();
   expected.sort();
   QCOMPARE(enabled, expected);
+}
+
+/**
+ * @brief A `.gpg-id` line kept as written is a row, not a key: it does not
+ *        answer to a key ID the probe reached. A line of 20 hex digits names
+ *        no key, yet ends in the ID of Mallory's encryption subkey. Counted
+ *        as a second holder of that subkey, it made the line that does name
+ *        Mallory (here by keygrip) a ticked row of its own, "Matches more
+ *        than one key", next to an unticked Mallory: taking Mallory out left
+ *        the keygrip, and her, in the list.
+ */
+void tst_usersdialog::aLineKeptAsWrittenIsNotCountedAsAKey() {
+  const QString alice =
+      QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString mallory =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString junk = QStringLiteral("00005555666677778888");
+  const QString keygrip =
+      QStringLiteral("&BC0B68235369BEDD020A8379D52D95175B8BA43E");
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n");
+  AppSettings s = m_settings;
+  // gpg has no key for the junk line, so it refuses the whole list and each
+  // line is probed alone; the keygrip reaches Mallory's subkey.
+  s.gpgExecutable =
+      writeGpg(QStringLiteral("gpg-kept-line"),
+               probingGpg(listing, {junk},
+                          {{QStringLiteral("13A47CCE"),
+                            {QStringLiteral("1111222233334444")}},
+                           {QStringLiteral("BC0B6823"),
+                            {QStringLiteral("5555666677778888")}}}));
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+  gpgId.write((alice + '\n' + junk + '\n' + keygrip + '\n').toLatin1());
+  gpgId.close();
+  s.passStore = store.path() + QLatin1Char('/');
+  RecordingPass pass(s);
+  UsersDialog dialog(&pass, s, s.passStore);
+  auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+  QVERIFY(list != nullptr);
+
+  // The keygrip is Mallory's row; only the line gpg cannot read is kept.
+  QCOMPARE(tickedLines(dialog), QStringList({junk, alice, mallory}));
+  for (const UserInfo &user : dialog.selectedUsers()) {
+    QVERIFY2(!user.name.contains(QStringLiteral("more than one key")),
+             qPrintable(user.key_id));
+  }
+  // Taking Mallory out takes her out.
+  QVERIFY(untickRow(list, QStringLiteral("Mallory")));
+  QVERIFY(untickRow(list, junk));
+  QCOMPARE(tickedLines(dialog), QStringList{alice});
+
+  // The same with Mallory named by her subkey's ID.
+  s.gpgExecutable =
+      writeGpg(QStringLiteral("gpg-kept-line-id"),
+               probingGpg(listing, {junk},
+                          {{QStringLiteral("13A47CCE"),
+                            {QStringLiteral("1111222233334444")}},
+                           {QStringLiteral("5555666677778888!"),
+                            {QStringLiteral("5555666677778888")}}}));
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  QVERIFY(
+      gpgId.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate));
+  gpgId.write((alice + '\n' + junk + "\n5555666677778888!\n").toLatin1());
+  gpgId.close();
+  RecordingPass byId(s);
+  UsersDialog second(&byId, s, s.passStore);
+  QCOMPARE(tickedLines(second), QStringList({junk, alice, mallory}));
+}
+
+/**
+ * @brief With a subkey that two keys hold (Mallory bound Alice's encryption
+ *        subkey to her own key), a line that names one key still ticks that
+ *        key's row: Mallory's own subkey with "!", and her keygrip or her
+ *        address, for which gpg says which key it looked at. Each was a
+ *        ticked row of its own before, "Matches more than one key", that
+ *        unticking Mallory left in the list. A line gpg looked at two keys
+ *        for (a group in gpg.conf, an address two keys carry) is still kept
+ *        as written, and so is a line past the ten that gpg is asked about.
+ */
+void tst_usersdialog::withASharedSubkeyALineNamingOneKeyTicksThatKey() {
+  const QString alice =
+      QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString mallory =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString ownSubkey =
+      QStringLiteral("9999AAAABBBBCCCCDDDDEEEE5555666677778888!");
+  const QString keygrip =
+      QStringLiteral("&BC0B68235369BEDD020A8379D52D95175B8BA43E");
+  const QString shared = QStringLiteral("1111222233334444");
+  const QString own = QStringLiteral("5555666677778888");
+  // As gpg lists it: Mallory's key holds Alice's subkey with usage "r".
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::r::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n");
+  AppSettings s = m_settings;
+  // As gpg answers: whatever names Mallory's key reaches her own subkey and
+  // the one she bound; whatever names Alice's reaches the shared one alone.
+  // A group stands for both keys, and "shared@" is an address on both.
+  s.gpgExecutable =
+      writeGpg(QStringLiteral("gpg-shared-line"),
+               probingGpg(listing, {},
+                          {{QStringLiteral("13A47CCE"), {shared}},
+                           {QStringLiteral("alice@"), {shared}},
+                           {QStringLiteral("shared@"), {shared}},
+                           {QStringLiteral("4EF2550F"), {shared, own}},
+                           {QStringLiteral("9999AAAA"), {shared, own}},
+                           {QStringLiteral("BC0B6823"), {shared, own}},
+                           {QStringLiteral("team"), {shared, own}},
+                           {QStringLiteral("silent@"), {shared, own}},
+                           {QStringLiteral("mallory[0-9]*@"), {shared, own}}},
+                          {{QStringLiteral("BC0B6823"), {mallory}},
+                           {QStringLiteral("mallory[0-9]*@"), {mallory}},
+                           {QStringLiteral("alice@"), {alice}},
+                           {QStringLiteral("shared@"), {alice, mallory}},
+                           {QStringLiteral("team"), {alice, mallory}}}));
+  QVERIFY(!s.gpgExecutable.isEmpty());
+
+  const auto open = [&](const QStringList &lines, QStringList *ticked,
+                        QStringList *afterUntick, QString *keptName = nullptr,
+                        QStringList *written = nullptr) {
+    QTemporaryDir store;
+    QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+    if (!store.isValid() ||
+        !gpgId.open(QIODevice::WriteOnly | QIODevice::Text)) {
+      return false;
+    }
+    gpgId.write((lines.join(QLatin1Char('\n')) + '\n').toLatin1());
+    gpgId.close();
+    AppSettings settings = s;
+    settings.passStore = store.path() + QLatin1Char('/');
+    RecordingPass pass(settings);
+    UsersDialog dialog(&pass, settings, settings.passStore);
+    auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+    if (list == nullptr) {
+      return false;
+    }
+    *ticked = tickedLines(dialog);
+    if (keptName != nullptr) {
+      *keptName = rowName(dialog, lines.last());
+    }
+    if (afterUntick != nullptr) {
+      // Her own row: a line kept as written may name her too.
+      if (!untickRow(list, QStringLiteral("mallory@example.org>\n"))) {
+        return false;
+      }
+      *afterUntick = tickedLines(dialog);
+    }
+    if (written != nullptr) {
+      // What OK hands the backend to write.
+      dialog.accept();
+      if (pass.initCalls.size() != 1) {
+        return false;
+      }
+      for (const UserInfo &user : pass.initCalls.first().second) {
+        if (user.enabled) {
+          *written << user.key_id;
+        }
+      }
+      written->sort();
+    }
+    return true;
+  };
+
+  const QStringList both{alice, mallory};
+  QStringList ticked;
+  QStringList left;
+  QString kept;
+  // Mallory by her own subkey, next to her fingerprint and without it: her
+  // row, so that unticking her leaves Alice alone in the list. Left ticked,
+  // the line is written as it was: as her fingerprint, gpg would choose
+  // among all her key's subkeys, Alice's included.
+  QVERIFY(open({alice, mallory, ownSubkey}, &ticked, &left));
+  QCOMPARE(ticked, QStringList({alice, mallory, ownSubkey}));
+  QCOMPARE(left, QStringList{alice});
+  QVERIFY(open({alice, ownSubkey}, &ticked, &left));
+  QCOMPARE(ticked, QStringList({alice, ownSubkey}));
+  QCOMPARE(left, QStringList{alice});
+  QStringList written;
+  QVERIFY(
+      open({alice, ownSubkey, ownSubkey}, &ticked, nullptr, nullptr, &written));
+  QCOMPARE(ticked, QStringList({alice, ownSubkey}));
+  QCOMPARE(written, ticked);
+  // By keygrip, a form only gpg can read, and by address: gpg looked at
+  // Mallory's key and no other.
+  QVERIFY(open({alice, mallory, keygrip}, &ticked, &left));
+  QCOMPARE(ticked, both);
+  QCOMPARE(left, QStringList{alice});
+  QVERIFY(open({alice, keygrip}, &ticked, &left));
+  QCOMPARE(ticked, both);
+  QCOMPARE(left, QStringList{alice});
+  QVERIFY(open({alice, QStringLiteral("mallory@example.org")}, &ticked, &left));
+  QCOMPARE(ticked, both);
+  QCOMPARE(left, QStringList{alice});
+  // Alice's address reaches only the subkey both keys hold, but gpg looked
+  // at her key alone for it.
+  QVERIFY(
+      open({mallory, QStringLiteral("alice@example.org")}, &ticked, nullptr));
+  QCOMPARE(ticked, both);
+
+  // A group in gpg.conf stands for both keys: not Mallory's row alone,
+  // though hers holds every subkey reached. Kept as written.
+  const QString team = QStringLiteral("team");
+  QVERIFY(open({alice, mallory, team}, &ticked, &left, &kept));
+  QCOMPARE(ticked, QStringList({alice, mallory, team}));
+  QCOMPARE(left, QStringList({alice, team}));
+  // The row says whom: unticking Mallory's own row does not take her out.
+  QVERIFY2(kept.contains(QStringLiteral("Alice <alice@example.org>")) &&
+               kept.contains(QStringLiteral("Mallory <mallory@example.org>")),
+           qPrintable(kept));
+  QVERIFY(open({team}, &ticked, nullptr, &kept));
+  QCOMPARE(ticked, QStringList{team});
+  // An address both keys carry: gpg had a choice. Kept as written.
+  const QString address = QStringLiteral("shared@example.org");
+  QVERIFY(open({mallory, address}, &ticked, nullptr, &kept));
+  QCOMPARE(ticked, QStringList({mallory, address}));
+  QVERIFY2(kept.contains(QStringLiteral("Alice <alice@example.org>")) &&
+               kept.contains(QStringLiteral("Mallory <mallory@example.org>")),
+           qPrintable(kept));
+
+  // A gpg that names no key for a line (one before 2.1.13): unchecked,
+  // and said so.
+  const QString silent = QStringLiteral("silent@example.org");
+  QVERIFY(open({alice, mallory, silent}, &ticked, &left, &kept));
+  QCOMPARE(ticked, QStringList({alice, mallory, silent}));
+  QCOMPARE(left, QStringList({alice, silent}));
+  QVERIFY2(kept.contains(QStringLiteral("Not checked")), qPrintable(kept));
+
+  // gpg is asked about ten lines that are no key ID, a call each; the
+  // eleventh is kept as written, unchecked.
+  QStringList many{alice};
+  for (int i = 1; i <= 11; ++i) {
+    many << QStringLiteral("mallory%1@example.org").arg(i);
+  }
+  QVERIFY(open(many, &ticked, nullptr, &kept));
+  QCOMPARE(ticked, QStringList({alice, mallory, many.last()}));
+  QVERIFY2(kept.contains(QStringLiteral("Not checked")), qPrintable(kept));
+}
+
+/**
+ * @brief Where a subkey is on two rows, a line still ticks only a key the
+ *        probe of the list reached; a list gpg refuses as a whole is
+ *        settled line by line in the same way; and a second key that holds
+ *        Mallory's own subkey does not keep her address or keygrip line as
+ *        a row of its own.
+ */
+void tst_usersdialog::withASharedSubkeyOnlyReachedKeysAreTicked() {
+  const QString alice =
+      QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString mallory =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const QString carol =
+      QStringLiteral("0F0F0F0F0F0F0F0F0F0F0F0FC0C0C0C0C0C0C0C0");
+  const QString carolSub =
+      QStringLiteral("7777AAAABBBBCCCCDDDDEEEE7777888899990000!");
+  const QString keygrip =
+      QStringLiteral("&BC0B68235369BEDD020A8379D52D95175B8BA43E");
+  const QString shared = QStringLiteral("1111222233334444");
+  const QString own = QStringLiteral("5555666677778888");
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::r::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:C0C0C0C0C0C0C0C0:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::0F0F0F0F0F0F0F0F0F0F0F0FC0C0C0C0C0C0C0C0:\n"
+      "uid:f::::1775005968::7AA011711F27F6E08DF71653718C299A13B323A0::Carol "
+      "<carol@example.org>::::::::::0:\n"
+      "sub:f:4096:1:7777888899990000:1775005968::::::e::::::23:\n"
+      "fpr:::::::::7777AAAABBBBCCCCDDDDEEEE7777888899990000:\n");
+  const auto open = [&](const QString &gpg, const QStringList &lines,
+                        QStringList *ticked) {
+    QTemporaryDir store;
+    QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+    if (gpg.isEmpty() || !store.isValid() ||
+        !gpgId.open(QIODevice::WriteOnly | QIODevice::Text)) {
+      return false;
+    }
+    gpgId.write((lines.join(QLatin1Char('\n')) + '\n').toLatin1());
+    gpgId.close();
+    AppSettings settings = m_settings;
+    settings.gpgExecutable = gpg;
+    settings.passStore = store.path() + QLatin1Char('/');
+    RecordingPass pass(settings);
+    UsersDialog dialog(&pass, settings, settings.passStore);
+    *ticked = tickedLines(dialog);
+    return true;
+  };
+  QStringList ticked;
+
+  // A gpg that looks at Carol's key for her address, yet reaches only
+  // Alice's and Mallory's keys for the list, and says nothing of Carol's
+  // subkey line. Neither line may tick Carol; both are kept.
+  const QString partial =
+      writeGpg(QStringLiteral("gpg-shared-unreached"),
+               probingGpg(listing, {},
+                          {{QStringLiteral("13A47CCE"), {shared}},
+                           {QStringLiteral("4EF2550F"), {shared, own}}},
+                          {{QStringLiteral("carol@"), {carol}},
+                           {QStringLiteral("alice@"), {carol}}}));
+  const QString carolAddress = QStringLiteral("carol@example.org");
+  QVERIFY(open(partial, {carolAddress, carolSub, alice, mallory}, &ticked));
+  QStringList expected{alice, mallory, carolAddress, carolSub};
+  expected.sort();
+  QCOMPARE(ticked, expected);
+  QVERIFY(!ticked.contains(carol));
+  // The dialog takes gpg's word for a line, not its own reading of it: a
+  // line that reads as Alice's address, for which gpg looked at Carol's
+  // key, is not Alice's row.
+  const QString aliceAddress = QStringLiteral("alice@example.org");
+  QVERIFY(open(partial, {alice, mallory, aliceAddress}, &ticked));
+  QCOMPARE(ticked, QStringList({alice, mallory, aliceAddress}));
+
+  // A probe that reaches a key no row holds ticks nothing by itself: the
+  // keyring search then finds each line, so no recipient is dropped.
+  const QString stray =
+      writeGpg(QStringLiteral("gpg-shared-stray"),
+               probingGpg(QString::fromLatin1(kColonListing), {},
+                          {{QStringLiteral("13A47CCE"),
+                            {QStringLiteral("31850CF72D9CDDE9")}},
+                           {QStringLiteral("4EF2550F"),
+                            {QStringLiteral("FFFF000011112222")}}}));
+  QVERIFY(open(stray, {alice, mallory}, &ticked));
+  QCOMPARE(ticked, QStringList({alice, mallory}));
+
+  // gpg refuses the list for a key that is gone, so each line is probed
+  // alone: Mallory's keygrip reaches her own subkey and the shared one, and
+  // gpg looked at her key for it.
+  const QString gone = QStringLiteral("DEAD") + QString(36, QLatin1Char('0'));
+  const QString refusing =
+      writeGpg(QStringLiteral("gpg-shared-refused"),
+               probingGpg(listing, {gone},
+                          {{QStringLiteral("13A47CCE"), {shared}},
+                           {QStringLiteral("BC0B6823"), {shared, own}}},
+                          {{QStringLiteral("BC0B6823"), {mallory}}}));
+  QVERIFY(open(refusing, {alice, gone, keygrip}, &ticked));
+  QCOMPARE(ticked, QStringList({alice, mallory, gone}));
+
+  // Mallory's own subkey bound to a second key she made: it is on two
+  // rows, but gpg looks at her key alone for her address and her keygrip.
+  const QString decoyListing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n"
+      "pub:f:4096:1:D0D0D0D0D0D0D0D0:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::0E0E0E0E0E0E0E0E0E0E0E0ED0D0D0D0D0D0D0D0:\n"
+      "uid:f::::1775005968::6AA011711F27F6E08DF71653718C299A13B323A0::Decoy "
+      "<decoy@example.org>::::::::::0:\n"
+      "sub:f:4096:1:2222333344445555:1775005968::::::e::::::23:\n"
+      "fpr:::::::::6666AAAABBBBCCCCDDDDEEEE2222333344445555:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::r::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n");
+  const QString decoy =
+      writeGpg(QStringLiteral("gpg-shared-decoy"),
+               probingGpg(decoyListing, {},
+                          {{QStringLiteral("13A47CCE"), {shared}},
+                           {QStringLiteral("4EF2550F"), {own}},
+                           {QStringLiteral("BC0B6823"), {own}},
+                           {QStringLiteral("mallory@"), {own}}},
+                          {{QStringLiteral("BC0B6823"), {mallory}},
+                           {QStringLiteral("mallory@"), {mallory}}}));
+  QVERIFY(open(decoy, {alice, mallory, QStringLiteral("mallory@example.org")},
+               &ticked));
+  QCOMPARE(ticked, QStringList({alice, mallory}));
+  QVERIFY(open(decoy, {alice, keygrip}, &ticked));
+  QCOMPARE(ticked, QStringList({alice, mallory}));
 }
 
 /**
@@ -2733,6 +3264,95 @@ void tst_usersdialog::importingAKeyRefreshesTheListAndSelectsIt() {
   QCOMPARE(dialog.selectedUsers().size(), 2);
   QVERIFY2(QFile::exists(s.gpgExecutable + QStringLiteral(".imported")),
            "gpg --import must have run");
+}
+
+/**
+ * @brief An import reloads the keyring, and the new key may be listed
+ *        before the others: what OK writes for a ticked key stays with
+ *        that key, not with the row it stood on. Here Mallory is in the
+ *        list by one exact subkey, in a list with a subkey two keys hold.
+ */
+void tst_usersdialog::anImportKeepsAnExactSubkeyLineWithItsKey() {
+  const QString alice =
+      QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString ownSubkey =
+      QStringLiteral("9999AAAABBBBCCCCDDDDEEEE5555666677778888!");
+  const QString shared = QStringLiteral("1111222233334444");
+  const QString own = QStringLiteral("5555666677778888");
+  // Alice, and Mallory whose key holds Alice's subkey next to her own.
+  const QString listing = QStringLiteral(
+      "pub:u:4096:1:31850CF72D9CDDE9:1774947438:::u:::escarESCA::::::23::0:\n"
+      "fpr:::::::::13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9:\n"
+      "uid:u::::1774947438::CBF23008234AA5F88824CE76140F482FAE34923E::Alice "
+      "<alice@example.org>::::::::::0:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::e::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n"
+      "pub:f:4096:1:693A0AF3FA364E76:1775005968:::f:::escarESCA::::::23::0:\n"
+      "fpr:::::::::4EF2550F79F4E9E68B09F71D693A0AF3FA364E76:\n"
+      "uid:f::::1775005968::8AA011711F27F6E08DF71653718C299A13B323A0::Mallory "
+      "<mallory@example.org>::::::::::0:\n"
+      "sub:f:4096:1:5555666677778888:1775005968::::::e::::::23:\n"
+      "fpr:::::::::9999AAAABBBBCCCCDDDDEEEE5555666677778888:\n"
+      "sub:u:4096:1:1111222233334444:1774947438::::::r::::::23:\n"
+      "fpr:::::::::AAAABBBBCCCCDDDDEEEEFFFF1111222233334444:\n");
+  // Bob, the imported key, which the reloaded listing gives first.
+  const QString bob =
+      QStringLiteral("000011112222333344445555AAAA0000BBBB1111");
+  const QString bobListing = QStringLiteral(
+      "pub:f:255:22:AAAA0000BBBB1111:1795454642:::f:::scESC::::::23::0:\n"
+      "fpr:::::::::000011112222333344445555AAAA0000BBBB1111:\n"
+      "uid:f::::1795454642::0BB011711F27F6E08DF71653718C299A13B323A0::Bob "
+      "<bob@example.org>::::::::::0:\n");
+  QString body = probingGpg(listing, {},
+                            {{QStringLiteral("13A47CCE"), {shared}},
+                             {QStringLiteral("9999AAAA"), {shared, own}}});
+  const QString tail = QStringLiteral("cat <<'LISTING'\n");
+  QCOMPARE(body.count(tail), 1);
+  body.replace(tail, QStringLiteral("if [ -f \"$0.imported\" ]; then\n"
+                                    "cat <<'RELOADED'\n") +
+                         bobListing + listing +
+                         QStringLiteral("RELOADED\nexit 0\nfi\n") + tail);
+  body.prepend(
+      QStringLiteral("case \"$*\" in\n"
+                     "  *show-only*) cat > /dev/null; "
+                     "echo 'pub:-:255:22:AAAA0000BBBB1111:1795454642:::-:::"
+                     "scSC::::::::0:'; exit 0 ;;\n"
+                     "  *--import*) cat > /dev/null; touch \"$0.imported\"; "
+                     "printf '[GNUPG:] IMPORT_OK 1 %1\\n'; exit 0 ;;\n"
+                     "esac\n")
+          .arg(bob));
+  AppSettings s = m_settings;
+  s.gpgExecutable = writeGpg(QStringLiteral("gpg-shared-import"), body);
+  QVERIFY(!s.gpgExecutable.isEmpty());
+  QFile::remove(s.gpgExecutable + QStringLiteral(".imported"));
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
+  QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+  gpgId.write(
+      (alice + QLatin1Char('\n') + ownSubkey + QLatin1Char('\n')).toLatin1());
+  gpgId.close();
+  s.passStore = store.path() + QLatin1Char('/');
+  RecordingPass pass(s);
+  UsersDialog dialog(&pass, s, s.passStore);
+  auto *list = dialog.findChild<QListWidget *>(QStringLiteral("listWidget"));
+  QVERIFY(list != nullptr);
+  const QStringList asListed{alice, ownSubkey};
+  QCOMPARE(tickedLines(dialog), asListed);
+  QCOMPARE(list->count(), 2);
+
+  QCOMPARE(driveImport(&dialog, QStringLiteral(
+                                    "-----BEGIN PGP PUBLIC KEY BLOCK-----\n"
+                                    "bob\n-----END PGP PUBLIC KEY BLOCK-----")),
+           1);
+  QCOMPARE(list->count(), 3);
+  QVERIFY2(dialog.selectedUsers().first().key_id == bob,
+           "the reloaded listing gives the new key first");
+  // Nobody was ticked or unticked: the same list is written.
+  QCOMPARE(tickedLines(dialog), asListed);
+  dialog.accept();
+  QCOMPARE(pass.initCalls.size(), 1);
+  QCOMPARE(enabledIds(pass.initCalls.first().second), asListed);
 }
 
 /**

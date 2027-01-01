@@ -753,18 +753,8 @@ auto Pass::recipientArgument(const QString &line) const -> QString {
   return exactRecipientArg(line);
 }
 
-auto Pass::encryptionReaches(const QStringList &recipients)
-    -> std::optional<QStringList> {
-  if (recipients.isEmpty()) {
-    return std::nullopt;
-  }
-  QTemporaryDir scratch;
-  if (!scratch.isValid()) {
-    return std::nullopt;
-  }
-  const QString &gpg = m_settings.gpgExecutable;
-  const QString probe = Executor::translatePathForWsl(
-      scratch.filePath(QStringLiteral("probe.gpg")), gpg);
+auto Pass::probeArguments(const QString &probe,
+                          const QStringList &recipients) const -> QStringList {
   // --no-throw-keyids: with throw-keyids in gpg.conf the probe would name
   // no one.
   QStringList args{QStringLiteral("--batch"),
@@ -780,7 +770,23 @@ auto Pass::encryptionReaches(const QStringList &recipients)
   for (const QString &recipient : recipients) {
     args << QStringLiteral("-r") << recipientArgument(recipient);
   }
-  if (Executor::executeBlocking(gpg, args, QStringLiteral("probe")) != 0) {
+  return args;
+}
+
+auto Pass::encryptionReaches(const QStringList &recipients)
+    -> std::optional<QStringList> {
+  if (recipients.isEmpty()) {
+    return std::nullopt;
+  }
+  QTemporaryDir scratch;
+  if (!scratch.isValid()) {
+    return std::nullopt;
+  }
+  const QString &gpg = m_settings.gpgExecutable;
+  const QString probe = Executor::translatePathForWsl(
+      scratch.filePath(QStringLiteral("probe.gpg")), gpg);
+  if (Executor::executeBlocking(gpg, probeArguments(probe, recipients),
+                                QStringLiteral("probe")) != 0) {
     return std::nullopt;
   }
   // As ImitatePass::getKeysFromFile(): --decrypt --list-only, capped.
@@ -807,6 +813,39 @@ auto Pass::encryptionReaches(const QStringList &recipients)
     }
   }
   return ids;
+}
+
+auto Pass::encryptionConsiders(const QString &line)
+    -> std::optional<QStringList> {
+  QTemporaryDir scratch;
+  if (line.isEmpty() || !scratch.isValid()) {
+    return std::nullopt;
+  }
+  const QString &gpg = m_settings.gpgExecutable;
+  const QString probe = Executor::translatePathForWsl(
+      scratch.filePath(QStringLiteral("probe.gpg")), gpg);
+  // The ciphertext goes to --output, so stdout carries the status lines.
+  QStringList args = probeArguments(probe, {line});
+  args.prepend(QStringLiteral("--status-fd=1"));
+  QString status;
+  if (Executor::executeBlocking(gpg, args, QStringLiteral("probe"), &status) !=
+      0) {
+    return std::nullopt;
+  }
+  // Whatever the flags say: a key gpg looked at and did not take still
+  // makes the line one it had a choice for.
+  static const QRegularExpression considered(QStringLiteral(
+      "^\\[GNUPG:\\] KEY_CONSIDERED ([0-9A-Fa-f]{40}|[0-9A-Fa-f]{64})(?: |$)"));
+  QStringList keys;
+  const QStringList lines =
+      status.split(Util::newLinesRegex(), Qt::SkipEmptyParts);
+  for (const QString &statusLine : lines) {
+    const QRegularExpressionMatch match = considered.match(statusLine);
+    if (match.hasMatch() && !keys.contains(match.captured(1).toUpper())) {
+      keys << match.captured(1).toUpper();
+    }
+  }
+  return keys;
 }
 
 auto Pass::listKeys(QStringList keystrings, bool secret) -> QList<UserInfo> {

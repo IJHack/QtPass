@@ -267,6 +267,10 @@ The **Users** dialog ticks every key that a line in `.gpg-id` names, by fingerpr
 A subkey line without `!` is kept as written and named, see the question above. A line that names no key in your keyring is listed as a ticked "Key not found in keyring" row, so saving keeps that recipient. Import their key to see who it is, or untick the row to remove them.
 
 A line in a form QtPass does not read itself, such as a keygrip (`&...`) or a fingerprint written with spaces, needs a gpg lookup of its own while the dialog opens. After ten such lookups, further lines of that kind are listed unticked as "Not looked up in keyring", and **OK** leaves them out. Tick a row to keep it, or write those recipients as fingerprints.
+A list with a subkey that two keys hold goes the other way: there an address, name or keygrip line after the tenth stays a ticked row, "Not checked; kept as written", and **OK** writes it back.
+
+A row named "kept as written" is a line QtPass could not give to one key: gpg looks at more than one key for it, its key is held by two keys, or it was not checked. Where gpg named the keys, the row does too ("Matches Alice, Mallory; kept as written").
+**OK** writes such a line back as it is, whatever you untick elsewhere. When you take someone out, untick their own row and every "kept as written" row that names them, or that may: one that is not named after keys, or that you do not recognise. Then check that the people who stay still have a ticked row.
 
 ### How do I set up a one-time password (OTP/TOTP)?
 

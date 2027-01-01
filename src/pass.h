@@ -443,6 +443,22 @@ public:
   virtual auto encryptionReaches(const QStringList &recipients)
       -> std::optional<QStringList>;
   /**
+   * @brief The keys gpg looks at for one recipient line: the same throwaway
+   *        encryption as encryptionReaches(), read for gpg's
+   *        `KEY_CONSIDERED` status lines.
+   *
+   * The key gpg encrypts the line to is always one of them, so a line with
+   * one key here names that key. More than one is a line gpg had a choice
+   * for (an address that two keys carry) or that stands for several keys
+   * (a `group` in gpg.conf).
+   * @param line One recipient line.
+   * @return The fingerprints (upper case, each once) of the primary keys;
+   *         empty when gpg named none (a gpg before 2.1.13 does not);
+   *         nothing when gpg could not encrypt to the line.
+   */
+  virtual auto encryptionConsiders(const QString &line)
+      -> std::optional<QStringList>;
+  /**
    * @brief The `-r` argument for one recipient line, as this backend's
    *        encryption hands it to gpg: the probe (encryptionReaches()) must
    *        reach what the encryption will. The native backend matches a
@@ -1144,6 +1160,16 @@ protected slots:
                         const QString &err);
 
 private:
+  /**
+   * @brief The gpg arguments of the throwaway encryption that
+   *        encryptionReaches() and encryptionConsiders() run.
+   * @param probe Where the ciphertext goes, as gpg is to see the path.
+   * @param recipients The lines of a recipient list.
+   * @return The arguments, one `-r` per line (recipientArgument()).
+   */
+  [[nodiscard]] auto probeArguments(const QString &probe,
+                                    const QStringList &recipients) const
+      -> QStringList;
   /**
    * @brief What skippedGpgId() concludes at one folder on its way up.
    * @param dir Absolute folder path.

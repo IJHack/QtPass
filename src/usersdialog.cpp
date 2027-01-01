@@ -92,6 +92,7 @@ auto UsersDialog::loadGpgKeys() -> bool {
   markSecretKeys(users);
 
   m_userList = std::move(users);
+  m_keyringRows = m_userList.size();
   return true;
 }
 
@@ -397,31 +398,78 @@ void UsersDialog::keepAsWritten(const QString &line, const QString &why) {
   m_userList.append(kept);
 }
 
+auto UsersDialog::keyringRowsHolding(const QString &id) const -> QList<int> {
+  // Rows past the keyring's are lines kept as written: such a line is no
+  // key ID, whatever digits it ends in.
+  QList<int> rows;
+  const int count = static_cast<int>(qMin(m_keyringRows, m_userList.size()));
+  for (int row = 0; row < count; ++row) {
+    if (answersTo(m_userList.at(row), id)) {
+      rows << row;
+    }
+  }
+  return rows;
+}
+
+auto UsersDialog::rowNamedBy(const QString &line, const QSet<int> &reachedRows,
+                             const QStringList &considered) const
+    -> std::optional<int> {
+  // The key gpg encrypts a line to is one of those it looked at. One key
+  // looked at is that key; two are an address both carry, or a group in
+  // gpg.conf, and which keys the line then means is not for the dialog to
+  // guess from the subkeys reached: a key may hold another's.
+  const QString written = keyIdOfLine(line);
+  if (written.isEmpty() && considered.size() != 1) {
+    return std::nullopt;
+  }
+  // A reached key's own primary key: the one written, or the one gpg
+  // looked at. Several rows can only answer to a short ID that collides:
+  // those all hold it, so below the line names no one row.
+  const QString &keyId = written.isEmpty() ? considered.first() : written;
+  QList<int> primaries;
+  for (const int row : reachedRows) {
+    if (keyIdsMatch(m_userList.at(row).key_id, keyId)) {
+      primaries << row;
+    }
+  }
+  if (primaries.size() == 1) {
+    return primaries.first();
+  }
+  if (written.isEmpty()) {
+    return std::nullopt;
+  }
+  // Or the subkey of one key, written with "!". setAsideHeldTwice() took
+  // the lines that two keys hold before this, so the count is a second
+  // guard: two rows that hold the line are the shared subkey itself.
+  const QList<int> holders = keyringRowsHolding(line);
+  if (holders.size() == 1 && reachedRows.contains(holders.first())) {
+    return holders.first();
+  }
+  return std::nullopt;
+}
+
 // Ticks the rows @p ids (what a probe of @p lines reached) belong to;
 // false, ticking nothing, when one has no row. A long key ID is a line
 // answersTo() judges as gpg does: the key's or one of its subkeys'. An
 // ID on more than one row is a subkey bound to several keys, where the
-// probe cannot tell which key gpg chose: only a line naming a reached
-// key's own primary key ticks its row, and any other line is kept as
-// written, so OK neither adds the key that shares the subkey nor drops
-// the recipient the line meant. Ticks are only added: after a key import
-// the rows ticked before stay.
+// probe of the list cannot tell which key gpg chose for which line: each
+// line then ticks the one row it names (rowNamedBy()), and a line that
+// names no single row is kept as written, so OK neither adds the key that
+// shares the subkey nor drops the recipient the line meant. A line that
+// does name one row must tick it: kept as a row of its own, it stayed in
+// the list when the user unticked that key. Ticks are only added: after a
+// key import the rows ticked before stay.
 auto UsersDialog::tickReached(const QStringList &ids, const QStringList &lines)
     -> bool {
   bool shared = false;
   QSet<int> reachedRows;
   for (const QString &id : ids) {
-    QList<int> rows;
-    for (int row = 0; row < m_userList.size(); ++row) {
-      if (answersTo(m_userList.at(row), id)) {
-        rows << row;
-      }
-    }
+    const QList<int> rows = keyringRowsHolding(id);
     if (rows.isEmpty()) {
       return false;
     }
     shared = shared || rows.size() > 1;
-    for (const int row : std::as_const(rows)) {
+    for (const int row : rows) {
       reachedRows.insert(row);
     }
   }
@@ -431,19 +479,43 @@ auto UsersDialog::tickReached(const QStringList &ids, const QStringList &lines)
     }
     return true;
   }
+  // gpg is asked which key a line that is no key ID means, a blocking call
+  // each, so only for a few: past those a line is kept as written,
+  // unchecked, as is one gpg names no key for (a gpg before 2.1.13).
+  constexpr int kMaxLinesAsked = 10;
+  int asked = 0;
   for (const QString &line : lines) {
-    const QString keyId = keyIdOfLine(line);
-    bool ticked = false;
-    if (!keyId.isEmpty()) {
-      for (const int row : std::as_const(reachedRows)) {
-        if (keyIdsMatch(m_userList.at(row).key_id, keyId)) {
-          m_userList[row].enabled = true;
-          ticked = true;
-        }
+    QStringList considered;
+    if (keyIdOfLine(line).isEmpty()) {
+      const std::optional<QStringList> answer =
+          asked++ < kMaxLinesAsked ? m_pass->encryptionConsiders(line)
+                                   : std::nullopt;
+      if (!answer || answer->isEmpty()) {
+        keepAsWritten(line, tr("Not checked; kept as written"));
+        continue;
       }
+      considered = *answer;
     }
-    if (!ticked) {
+    if (const std::optional<int> row =
+            rowNamedBy(line, reachedRows, considered)) {
+      m_userList[*row].enabled = true;
+      // One exact subkey stays that line: written as the key, gpg would
+      // choose among all its subkeys, the one of another key included.
+      const bool exactSubkey =
+          considered.isEmpty() && line.endsWith(QLatin1Char('!'));
+      const QString keyId = m_userList.at(*row).key_id;
+      QStringList &written = m_writtenAs[keyId];
+      const QString &text = exactSubkey ? line : keyId;
+      if (!written.contains(text)) {
+        written << text;
+      }
+    } else if (considered.isEmpty()) {
       keepAsWritten(line, tr("Matches more than one key; kept as written"));
+    } else {
+      // Named after the keys gpg looked at: the row is a recipient that
+      // unticking those keys' own rows does not remove.
+      keepAsWritten(line,
+                    tr("Matches %1; kept as written").arg(namesOf(considered)));
     }
   }
   return true;
@@ -648,7 +720,7 @@ void UsersDialog::accept() {
     // The pass backend re-encrypts every entry itself: asked first when one
     // would gain a reader it does not have.
     if (!PlainMessageBox::confirmPassRun(this, m_passStore, [this] {
-          return m_pass->entriesInitWouldWiden(m_dir, m_userList);
+          return m_pass->entriesInitWouldWiden(m_dir, selectedUsers());
         })) {
       return;
     }
@@ -661,16 +733,41 @@ void UsersDialog::accept() {
       // Refused there (changed after all, or another operation runs): the
       // dialog stays open with the selection, as the message asks to save
       // again.
-      if (!m_pass->initIfUnchanged(m_dir, m_userList, m_dir, m_passStore,
+      if (!m_pass->initIfUnchanged(m_dir, selectedUsers(), m_dir, m_passStore,
                                    read)) {
         return;
       }
     } else {
-      m_pass->Init(m_dir, m_userList);
+      m_pass->Init(m_dir, selectedUsers());
     }
   }
 
   QDialog::accept();
+}
+
+auto UsersDialog::selectedUsers() const -> QList<UserInfo> {
+  if (m_writtenAs.isEmpty()) {
+    return m_userList;
+  }
+  QList<UserInfo> users;
+  users.reserve(m_userList.size());
+  for (qsizetype row = 0; row < m_userList.size(); ++row) {
+    const UserInfo &user = m_userList.at(row);
+    // Keyring rows only: a row after them holds a line, which could be
+    // written to look like a key's ID.
+    const QStringList written =
+        row < m_keyringRows ? m_writtenAs.value(user.key_id) : QStringList();
+    if (!user.enabled || written.isEmpty()) {
+      users << user;
+      continue;
+    }
+    for (const QString &text : written) {
+      UserInfo line = user;
+      line.key_id = text;
+      users << line;
+    }
+  }
+  return users;
 }
 
 auto UsersDialog::hasSelection() const -> bool {
@@ -796,21 +893,44 @@ namespace {
  * its tabs and script changes, and the dialog hung for minutes. No user ID
  * or key ID is this long.
  * @param text A user ID or key ID.
- * @return The text, or its first 256 characters followed by an ellipsis;
- *         a surrogate pair is never split.
+ * @param maxShown How many characters of it to show at most.
+ * @return The text, or its first @p maxShown characters followed by an
+ *         ellipsis; a surrogate pair is never split.
  */
-auto shortened(const QString &text) -> QString {
-  constexpr qsizetype kMaxShown = 256;
-  if (text.size() <= kMaxShown) {
+auto shortened(const QString &text, qsizetype maxShown = 256) -> QString {
+  if (text.size() <= maxShown) {
     return text;
   }
-  qsizetype cut = kMaxShown;
+  qsizetype cut = maxShown;
   if (text.at(cut - 1).isHighSurrogate()) {
     --cut;
   }
   return text.left(cut) + QChar(0x2026);
 }
 } // namespace
+
+// Each name cut short and only the first few given, so that one long user
+// ID cannot push the others out of the row's text.
+auto UsersDialog::namesOf(const QStringList &fingerprints) const -> QString {
+  constexpr qsizetype kMaxNames = 5;
+  constexpr qsizetype kMaxNameShown = 40;
+  QStringList names;
+  for (const QString &fingerprint : fingerprints.mid(0, kMaxNames)) {
+    QString name = fingerprint;
+    for (qsizetype row = 0; row < qMin(m_keyringRows, m_userList.size());
+         ++row) {
+      if (keyIdsMatch(m_userList.at(row).key_id, fingerprint)) {
+        name = m_userList.at(row).name;
+        break;
+      }
+    }
+    names << shortened(name, kMaxNameShown);
+  }
+  if (fingerprints.size() > kMaxNames) {
+    names << QString(QChar(0x2026));
+  }
+  return names.join(QStringLiteral(", "));
+}
 
 QString UsersDialog::buildUserText(const UserInfo &user) const {
   // One line for the user ID: a line separator in it (gpg escapes only

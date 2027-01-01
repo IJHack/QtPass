@@ -151,6 +151,7 @@ private slots:
   void initRefusesAChildListHeldByTwoKeys();
   void passRunsAreCheckedForEntriesThatWouldGainReaders();
   void theProbeHandsAddressesAsTheBackendEncrypts();
+  void theProbeReadsTheKeysGpgNames();
   void moveIsRefusedOverChangesGitHasNotRecorded();
   void anUnfinishedGitStatusRefusesTheInsert();
   void unfinishedIgnoredListingsAreNotTakenAsNone();
@@ -3485,6 +3486,78 @@ void tst_realpass::theProbeHandsAddressesAsTheBackendEncrypts() {
   RealPass pass;
   pass.init(settings);
   QCOMPARE(probedAs(pass), QStringLiteral("bob@example.com"));
+#endif
+}
+
+/**
+ * @brief Pass::encryptionConsiders() reads gpg's KEY_CONSIDERED status
+ *        lines: fingerprints of 40 and of 64 digits, whatever flags follow,
+ *        each key once, in upper case; nothing else on stdout counts. A gpg
+ *        that fails gives nothing, one that names no key an empty list.
+ */
+void tst_realpass::theProbeReadsTheKeysGpgNames() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir tmp;
+  QVERIFY(tmp.isValid());
+  const QString v4 = QStringLiteral("13A47CCE2B3DA3AC340A274A31850CF72D9CDDE9");
+  const QString v5 = QStringLiteral("ab12").repeated(16);
+  const QString unusable =
+      QStringLiteral("4EF2550F79F4E9E68B09F71D693A0AF3FA364E76");
+  const auto fakeGpg = [&tmp](const QString &name, const QByteArray &body) {
+    const QString path = QDir(tmp.path()).filePath(name);
+    QFile f(path);
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) {
+      return QString();
+    }
+    f.write("#!/bin/sh\ncat >/dev/null\n" + body);
+    f.close();
+    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    return path;
+  };
+  AppSettings settings = m_settings;
+  ImitatePass pass;
+
+  settings.gpgExecutable =
+      fakeGpg(QStringLiteral("gpg-names"),
+              "printf '[GNUPG:] KEY_CONSIDERED " + v5.toLatin1() +
+                  " 0\\n'\n"
+                  "printf '[GNUPG:] KEY_CONSIDERED " +
+                  v4.toLatin1() +
+                  " 2\\r\\n'\n"
+                  "printf '[GNUPG:] KEY_CONSIDERED " +
+                  v4.toLatin1() +
+                  " 0\\n'\n"
+                  "printf 'gpg: [GNUPG:] KEY_CONSIDERED " +
+                  QByteArray(40, 'C') +
+                  " 0\\n'\n"
+                  "printf '[GNUPG:] KEY_CONSIDERED 31850CF72D9CDDE9 0\\n'\n"
+                  "printf '[GNUPG:] KEY_CONSIDERED " +
+                  QByteArray(41, 'D') +
+                  " 0\\n'\n"
+                  "printf '[GNUPG:] KEY_CONSIDERED " +
+                  unusable.toLatin1() +
+                  " 3\\n'\n"
+                  "printf '[GNUPG:] BEGIN_ENCRYPTION 0 9 2\\n'\n"
+                  "exit 0\n");
+  QVERIFY(!settings.gpgExecutable.isEmpty());
+  pass.init(settings);
+  QCOMPARE(pass.encryptionConsiders(QStringLiteral("someone")),
+           std::optional<QStringList>({v5.toUpper(), v4, unusable}));
+
+  settings.gpgExecutable =
+      fakeGpg(QStringLiteral("gpg-silent"),
+              "printf '[GNUPG:] BEGIN_ENCRYPTION 0 9 2\\n'\nexit 0\n");
+  pass.init(settings);
+  QCOMPARE(pass.encryptionConsiders(QStringLiteral("someone")),
+           std::optional<QStringList>(QStringList{}));
+
+  settings.gpgExecutable = fakeGpg(QStringLiteral("gpg-refusing"),
+                                   "printf '[GNUPG:] KEY_CONSIDERED " +
+                                       v4.toLatin1() + " 0\\n'\nexit 2\n");
+  pass.init(settings);
+  QVERIFY(!pass.encryptionConsiders(QStringLiteral("someone")).has_value());
 #endif
 }
 
