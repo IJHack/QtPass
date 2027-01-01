@@ -705,8 +705,6 @@ auto MainWindow::getFile(const QModelIndex &index, bool forPass) -> QString {
  */
 void MainWindow::on_treeView_clicked(const QModelIndex &index) {
   bool cleared = ui->treeView->currentIndex().flags() == Qt::NoItemFlags;
-  m_currentDir = Util::getDir(ui->treeView->currentIndex(), false, model,
-                              proxyModel, QtPassSettings::getPassStore());
   QString file = getFile(index, true);
   ui->passwordName->setText(file);
   if (!file.isEmpty() && !cleared) {
@@ -780,7 +778,6 @@ void MainWindow::on_treeView_doubleClicked(const QModelIndex &index) {
  * @brief MainWindow::deselect clear the selection, password and copy buffer
  */
 void MainWindow::deselect() {
-  m_currentDir = "";
   m_shownFile.clear();
   cancelOtpRequest();
   m_qtPass->clearClipboard();
@@ -1559,23 +1556,61 @@ void MainWindow::onEdit() {
  * @param dir folder to edit users for.
  */
 void MainWindow::userDialog(const QString &dir) {
-  if (!dir.isEmpty()) {
-    m_currentDir = dir;
+  if (dir.isEmpty()) {
+    onUsers();
+    return;
   }
-  onUsers();
+  openUsers(dir);
 }
 
 /**
- * @brief MainWindow::onUsers edit users for the current
- * folder,
- * gets lists and opens UserDialog.
+ * @brief MainWindow::chosenIndex the row the tree shows as chosen.
+ *
+ * Current and selected, in a tree that is shown, with every folder above
+ * it open. A row can be current without being selected (Ctrl+click on a
+ * row that was not selected, Ctrl+Space on one that was), a selected row
+ * stays selected inside a folder collapsed again, and content search
+ * results cover the tree: nothing shows such a row as chosen.
+ * @return That row, or an invalid index.
+ */
+auto MainWindow::chosenIndex() const -> QModelIndex {
+  if (ui->treeView->isHidden()) {
+    return {};
+  }
+  const QModelIndex current = ui->treeView->currentIndex();
+  if (!current.isValid() ||
+      !ui->treeView->selectionModel()->isSelected(current)) {
+    return {};
+  }
+  const QModelIndex root = ui->treeView->rootIndex();
+  for (QModelIndex above = current.parent(); above.isValid() && above != root;
+       above = above.parent()) {
+    if (!ui->treeView->isExpanded(above)) {
+      return {};
+    }
+  }
+  return current;
+}
+
+/**
+ * @brief MainWindow::onUsers edit users for the folder the tree shows as
+ * chosen, or for the whole store when it shows none.
+ *
+ * Read from the tree each time. The folder of the last click used to be
+ * remembered, and it stayed when the selection moved without a click (the
+ * arrow keys, the context menu on another row): Users then opened for a
+ * folder other than the one selected.
  */
 void MainWindow::onUsers() {
-  QString dir = m_currentDir.isEmpty()
-                    ? Util::getDir(ui->treeView->currentIndex(), false, model,
-                                   proxyModel, QtPassSettings::getPassStore())
-                    : m_currentDir;
+  openUsers(Util::getDir(chosenIndex(), false, model, proxyModel,
+                         QtPassSettings::getPassStore()));
+}
 
+/**
+ * @brief MainWindow::openUsers open the Users dialog for a folder.
+ * @param dir Absolute path of the folder.
+ */
+void MainWindow::openUsers(const QString &dir) {
   UsersDialog d(QtPassSettings::getPass(), QtPassSettings::load(), dir, this);
   if (!d.exec()) {
     ui->treeView->setFocus();
@@ -1850,7 +1885,6 @@ void MainWindow::showContextMenu(const QPoint &pos) {
     ui->treeView->clearSelection();
     ui->actionDelete->setEnabled(false);
     ui->actionEdit->setEnabled(false);
-    m_currentDir = "";
     selected = false;
   }
 

@@ -62,6 +62,7 @@
 #include "../../../src/qtpasssettings.h"
 #include "../../../src/secrettextbrowser.h"
 #include "../../../src/trayicon.h"
+#include "../../../src/usersdialog.h"
 #include "../../../src/util.h"
 #include "../testsettings.h"
 
@@ -116,6 +117,7 @@ private Q_SLOTS:
   void downInsideTheSearchDelayUsesTheTypedText();
   void dotNamesAreRefusedOnEveryRoute();
   void profileGitFlagsDoNotReplaceTheGitPage();
+  void usersGoesByTheFolderTheTreeShowsAsChosen();
 
 private:
   void rebuildWithGrepSearch();
@@ -1145,6 +1147,148 @@ auto selectEntry(MainWindow *window, const QString &storeDir,
   return true;
 }
 } // namespace
+
+/**
+ * @brief Users is for the folder the tree shows as chosen, read from the
+ *        tree each time, and the dialog says which.
+ *
+ * The folder of the last click was remembered and stayed when the selection
+ * moved without a click (the context menu on another row, the arrow keys) or
+ * when another caller had named a folder: Users opened for a folder other
+ * than the selected one, and nothing in the dialog told. A row that is only
+ * current, one inside a folder collapsed again and one in a hidden tree
+ * counted as chosen too.
+ */
+void tst_mainwindow::usersGoesByTheFolderTheTreeShowsAsChosen() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  auto *users = m_window->findChild<QAction *>(QStringLiteral("actionUsers"));
+  QVERIFY(tree != nullptr && users != nullptr);
+  const QDir store(m_storeDir.path());
+  const QString turned =
+      QStringLiteral("team") + QChar(0x202E) + QStringLiteral("gpg");
+  QVERIFY(store.mkpath(QStringLiteral("chosen/inner")));
+  QVERIFY(store.mkpath(QStringLiteral("chosen-next")));
+  QVERIFY(store.mkpath(turned));
+  const auto tidy = qScopeGuard([&store, &turned] {
+    QDir(store.filePath(QStringLiteral("chosen"))).removeRecursively();
+    QDir(store.filePath(QStringLiteral("chosen-next"))).removeRecursively();
+    QDir(store.filePath(turned)).removeRecursively();
+    QDir(store.filePath(QStringLiteral("..dots"))).removeRecursively();
+  });
+  const QPersistentModelIndex chosen =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("chosen")),
+               QStringLiteral("one"))
+          .parent();
+  const QPersistentModelIndex inner =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("chosen/inner")),
+               QStringLiteral("deep"))
+          .parent();
+  const QPersistentModelIndex next =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("chosen-next")),
+               QStringLiteral("two"))
+          .parent();
+  QVERIFY(chosen.isValid() && inner.isValid() && next.isValid());
+  QCOMPARE(chosen.data().toString(), QStringLiteral("chosen"));
+
+  // The first line of the dialog that opens; empty when none opened.
+  const auto usersIsFor = [this](const std::function<void()> &open) {
+    QString where;
+    QTimer driver;
+    driver.setInterval(20);
+    connect(&driver, &QTimer::timeout, this, [&where]() {
+      QWidget *modal = QApplication::activeModalWidget();
+      if (auto *box = qobject_cast<QMessageBox *>(modal)) {
+        box->done(QMessageBox::Ok);
+      } else if (auto *dialog = qobject_cast<UsersDialog *>(modal)) {
+        // Only a plain-text label counts: the name is a co-writer's.
+        if (const auto *label =
+                dialog->findChild<QLabel *>(QStringLiteral("folderLabel"));
+            label != nullptr && label->textFormat() == Qt::PlainText) {
+          where = label->text();
+        }
+        dialog->reject();
+      }
+    });
+    driver.start();
+    open();
+    return where;
+  };
+  const auto button = [users]() { users->trigger(); };
+  const QString wholeStore = QStringLiteral("For the whole password store");
+  const QString folderPrefix = QStringLiteral("For the folder ");
+
+  // Nothing selected: the store.
+  m_window->deselect();
+  QCOMPARE(usersIsFor(button), wholeStore);
+
+  // A folder clicked, then another selected without a click, as the context
+  // menu on it does: Users is for the selected one.
+  tree->setCurrentIndex(chosen);
+  m_window->on_treeView_clicked(chosen);
+  QCOMPARE(usersIsFor(button), folderPrefix + QStringLiteral("chosen"));
+  tree->setCurrentIndex(next);
+  QCOMPARE(usersIsFor(button), folderPrefix + QStringLiteral("chosen-next"));
+
+  // The same with the arrow keys.
+  tree->setCurrentIndex(chosen);
+  m_window->on_treeView_clicked(chosen);
+  QTest::keyClick(tree, Qt::Key_Down);
+  QCOMPARE(QModelIndex(tree->currentIndex()), QModelIndex(next));
+  QCOMPARE(usersIsFor(button), folderPrefix + QStringLiteral("chosen-next"));
+
+  // A folder another caller named is not remembered for the next time.
+  m_window->deselect();
+  QCOMPARE(usersIsFor([this, &store]() {
+             m_window->userDialog(store.filePath(QStringLiteral("chosen")) +
+                                  QDir::separator());
+           }),
+           folderPrefix + QStringLiteral("chosen"));
+  QCOMPARE(usersIsFor(button), wholeStore);
+
+  // Current without being selected: nothing shows it as chosen.
+  tree->setCurrentIndex(QModelIndex());
+  tree->selectionModel()->setCurrentIndex(chosen,
+                                          QItemSelectionModel::NoUpdate);
+  QVERIFY(tree->currentIndex().isValid());
+  QVERIFY(!tree->selectionModel()->hasSelection());
+  QCOMPARE(usersIsFor(button), wholeStore);
+
+  // Selected inside a folder, then that folder collapsed again.
+  tree->expand(chosen);
+  tree->setCurrentIndex(inner);
+  QCOMPARE(usersIsFor(button),
+           folderPrefix +
+               QDir::toNativeSeparators(QStringLiteral("chosen/inner")));
+  tree->collapse(chosen);
+  QVERIFY2(tree->selectionModel()->isSelected(inner),
+           "the hidden row stays selected");
+  QCOMPARE(usersIsFor(button), wholeStore);
+
+  // Selected in a tree that content search results cover.
+  tree->setCurrentIndex(chosen);
+  tree->setVisible(false);
+  QCOMPARE(usersIsFor(button), wholeStore);
+  tree->setVisible(true);
+  QCOMPARE(usersIsFor(button), folderPrefix + QStringLiteral("chosen"));
+
+  // A name that starts with two dots is still a folder in the store.
+  QVERIFY(store.mkpath(QStringLiteral("..dots")));
+  QCOMPARE(usersIsFor([this, &store]() {
+             m_window->userDialog(store.filePath(QStringLiteral("..dots")) +
+                                  QDir::separator());
+           }),
+           folderPrefix + QStringLiteral("..dots"));
+
+  // The name is shown as one plain line that cannot turn the line around.
+  const QString text = usersIsFor([this, &store, &turned]() {
+    m_window->userDialog(store.filePath(turned) + QDir::separator());
+  });
+  QVERIFY2(text.startsWith(folderPrefix + QStringLiteral("team")) &&
+               text.contains(QChar(0xFFFD)) && !text.contains(QChar(0x202E)),
+           qPrintable(text));
+}
 
 /**
  * @brief Build the window again with content search enabled, and shown.

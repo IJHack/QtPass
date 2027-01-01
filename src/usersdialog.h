@@ -108,6 +108,16 @@ private slots:
   void on_importKeyButton_clicked();
 
 private:
+  /**
+   * @brief Say at the top which recipient list OK writes: the store's, or
+   *        a folder's by its path in the store.
+   *
+   * The key list looks the same for the store and for a folder that uses
+   * the store's list, and removing someone from one folder leaves them on
+   * the store's list.
+   */
+  void showFolder();
+
   Ui::UsersDialog *ui;
   Pass *m_pass;                          /**< Active Pass backend */
   QString m_passStore;                   /**< Password store root path */

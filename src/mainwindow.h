@@ -81,7 +81,8 @@ public:
 
   /**
    * @brief Open the user/recipient management dialog.
-   * @param dir Directory for which to manage recipients.
+   * @param dir Directory for which to manage recipients; empty for the
+   *            folder the tree shows as chosen, as onUsers() takes it.
    */
   void userDialog(const QString &dir = "");
 
@@ -413,7 +414,6 @@ private:
   // would dangle and cleanKeygenDialog()/onKeyGenerationComplete() would then
   // close freed memory.
   QPointer<QDialog> m_keyGenDialog;
-  QString m_currentDir;
   TrayIcon *m_tray{};
   /// Result of QtPass::init() from the constructor; main() consults it via
   /// initSucceeded() to decide whether the application should start at all.
@@ -431,6 +431,16 @@ private:
   void cancelContentSearch();
   auto firstFile(QModelIndex parentIndex) -> QModelIndex;
   auto getFile(const QModelIndex &, bool) -> QString;
+  /**
+   * @brief The row the tree shows as chosen: current, selected and in sight.
+   * @return That row, or an invalid index when the tree shows none.
+   */
+  [[nodiscard]] auto chosenIndex() const -> QModelIndex;
+  /**
+   * @brief Open the Users dialog for a folder.
+   * @param dir Absolute path of the folder.
+   */
+  void openUsers(const QString &dir);
   void setPassword(const QString &, bool isNew = true);
   auto confirmPathInStore(const QString &candidate) -> bool;
 

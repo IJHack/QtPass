@@ -387,6 +387,37 @@ auto Util::displayable(const QString &text, bool lineBreaks) -> QString {
 }
 
 /**
+ * @brief Util::shownName a name from the store as one bounded line.
+ * @param name The name or path.
+ * @param max Most characters to show.
+ * @return The name as shown.
+ */
+auto Util::shownName(const QString &name, qsizetype max) -> QString {
+  QString line = displayable(name, false);
+  line.replace(QLatin1Char('\t'), QLatin1Char(' '));
+  if (line.size() <= max) {
+    return line;
+  }
+  // Too short for an ellipsis between two ends: the head alone.
+  if (max < 3) {
+    qsizetype keep = std::max<qsizetype>(max, 0);
+    if (keep > 0 && line.at(keep - 1).isHighSurrogate()) {
+      --keep;
+    }
+    return line.left(keep);
+  }
+  qsizetype head = max / 3;
+  if (line.at(head - 1).isHighSurrogate()) {
+    --head;
+  }
+  qsizetype tail = max - max / 3 - 1;
+  if (line.at(line.size() - tail).isLowSurrogate()) {
+    --tail;
+  }
+  return line.left(head) + QChar(0x2026) + line.right(tail);
+}
+
+/**
  * @brief Escape text as HTML and link only launchable http(s) URLs.
  *
  * See util.h for the contract. Detection uses protocolRegex() so that the
