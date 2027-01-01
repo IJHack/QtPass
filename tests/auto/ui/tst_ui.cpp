@@ -11,6 +11,7 @@
 #include <QPointer>
 #include <QSignalSpy>
 #include <QSpinBox>
+#include <QStandardItemModel>
 #include <QtTest>
 
 #include "../../../src/usersdialog.h"
@@ -94,6 +95,7 @@ private Q_SLOTS:
   // DeselectableTreeView tests
   void deselectableTreeViewConstruction();
   void deselectableTreeViewHasEmptyClickedSignal();
+  void deselectableTreeViewArrowClickKeepsSelection();
   void usersDialogTicksOnlyExactMatches();
 };
 
@@ -756,6 +758,51 @@ void tst_ui::deselectableTreeViewHasEmptyClickedSignal() {
   QVERIFY(spy.isValid());
   // No click occurred yet, so count should be 0
   QCOMPARE(spy.count(), 0);
+}
+
+// A click on the arrow in front of a selected folder opens or closes the
+// folder and leaves it selected: for QTreeView that click is not a click on
+// the row, though indexAt() names the row there. Deselected, the folder was
+// no longer what Users went by.
+void tst_ui::deselectableTreeViewArrowClickKeepsSelection() {
+  DeselectableTreeView view(nullptr);
+  QStandardItemModel model;
+  auto *folder = new QStandardItem(QStringLiteral("folder"));
+  folder->appendRow(new QStandardItem(QStringLiteral("entry")));
+  model.appendRow(folder);
+  view.setModel(&model);
+  view.resize(200, 100);
+
+  const QModelIndex row = model.index(0, 0);
+  view.selectionModel()->setCurrentIndex(row,
+                                         QItemSelectionModel::ClearAndSelect);
+  QVERIFY(view.selectionModel()->isSelected(row));
+
+  QSignalSpy spy(&view, &DeselectableTreeView::emptyClicked);
+  const QRect rect = view.visualRect(row);
+  const QPoint arrow(rect.left() - view.indentation() / 2, rect.center().y());
+  QCOMPARE(view.indexAt(arrow), row);
+
+  // The release waits out the double-click time itself.
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QVERIFY(view.isExpanded(row));
+  QCOMPARE(int(spy.count()), 0);
+  QVERIFY(view.selectionModel()->isSelected(row));
+  QCOMPARE(view.currentIndex(), row);
+
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QVERIFY(!view.isExpanded(row));
+  QCOMPARE(int(spy.count()), 0);
+  QVERIFY(view.selectionModel()->isSelected(row));
+
+  // A click on the name of the selected folder still deselects it.
+  const QPoint name = rect.center();
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, name);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, name);
+  QCOMPARE(int(spy.count()), 1);
+  QVERIFY(!view.selectionModel()->isSelected(row));
 }
 
 /**
