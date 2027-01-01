@@ -539,6 +539,8 @@ private Q_SLOTS:
   void deleteFolderWarnsAboutAFolderItCannotRead();
   void deleteLinkedFolderRemovesOnlyTheLink();
   void usersDialogOpensForTheStoreButNotForALink();
+  void usersGoesByTheFolderTheTreeShowsAsChosen();
+  void usersIsOffWhileContentSearchResultsHideTheTree();
   void addPasswordOffersTheStoreFolders();
   void aWorkingStoreEndsTheFirstRun();
   void savingANewEntryDoesNotShowTheSelectedOneAgain();
@@ -7269,6 +7271,147 @@ void tst_mainwindow::usersDialogOpensForTheStoreButNotForALink() {
   QVERIFY2(driver.boxTexts.value(0).contains(QStringLiteral("users-link")),
            qPrintable(driver.boxTexts.value(0)));
 #endif
+}
+
+/**
+ * @brief Users is for the folder the tree shows as chosen, else for the
+ *        store, and the dialog says which. A row that is only current (the
+ *        focus a closed dialog hands back makes the first row current
+ *        without selecting it) and a row selected inside a folder that was
+ *        collapsed again both look like nothing chosen. A list written for
+ *        such a folder left the store's own list as it was, and whoever was
+ *        unticked kept reading the rest of the store. Delete still means
+ *        the current row, never the store.
+ */
+void tst_mainwindow::usersGoesByTheFolderTheTreeShowsAsChosen() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  QVERIFY(!rebuildWithFakeGpg(scratch).isEmpty());
+  const QDir store(m_storeDir.path());
+  const QString folder = store.filePath(QStringLiteral("chosen"));
+  const QString inner = store.filePath(QStringLiteral("chosen/inner"));
+  QVERIFY(store.mkpath(QStringLiteral("chosen/inner")));
+  const auto cleanup =
+      qScopeGuard([&folder] { QDir(folder).removeRecursively(); });
+  QVERIFY(selectPath(folder));
+  QVERIFY(waitForQuietTree());
+  auto *tree = treeView();
+  auto *users = m_window->findChild<QAction *>(QStringLiteral("actionUsers"));
+  QVERIFY(users != nullptr);
+  // The line at the top of the dialog Users opens; empty when none opened.
+  const auto usersIsFor = [users]() {
+    QString where;
+    ModalDriver driver([&where](QWidget *w) {
+      if (auto *dialog = qobject_cast<UsersDialog *>(w)) {
+        if (const auto *label =
+                dialog->findChild<QLabel *>(QStringLiteral("folderLabel"))) {
+          where = label->text();
+        }
+        dialog->reject();
+        return;
+      }
+      answerBox(QMessageBox::Ok)(w);
+    });
+    users->trigger();
+    return where;
+  };
+  const QString wholeStore = QStringLiteral("For the whole password store");
+
+  // Current without being selected: nothing shows it as chosen.
+  tree->setCurrentIndex(QModelIndex());
+  tree->selectionModel()->setCurrentIndex(shownIndexFor(tree, folder),
+                                          QItemSelectionModel::NoUpdate);
+  QVERIFY(tree->currentIndex().isValid());
+  QVERIFY(!tree->selectionModel()->hasSelection());
+  QCOMPARE(usersIsFor(), wholeStore);
+  {
+    ModalDriver driver(answerBox(QMessageBox::No));
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onDelete",
+                                      Qt::DirectConnection));
+    COMPARE_BOX_TITLES(driver.boxTitles,
+                       QStringList{QStringLiteral("Delete folder?")});
+    QVERIFY2(driver.boxTexts.value(0).contains(QStringLiteral("chosen")),
+             qPrintable(driver.boxTexts.value(0)));
+  }
+  QVERIFY2(QFileInfo(folder).isDir() && QFileInfo(m_storeDir.path()).isDir(),
+           "nothing was deleted");
+
+  // A menu action goes back to the entry its menu was opened on, selected:
+  // also when that entry is still current and only lost its selection.
+  QVERIFY(m_window->backOnMenuEntry(folder));
+  QVERIFY(tree->selectionModel()->isSelected(shownIndexFor(tree, folder)));
+  QCOMPARE(usersIsFor(), QStringLiteral("For the folder chosen"));
+
+  // Selected: that folder.
+  tree->setCurrentIndex(QModelIndex());
+  QVERIFY(selectPath(folder));
+  QCOMPARE(usersIsFor(), QStringLiteral("For the folder chosen"));
+
+  // Selected inside a folder, then that folder collapsed again.
+  tree->expand(shownIndexFor(tree, folder));
+  QVERIFY(selectPath(inner));
+  QCOMPARE(usersIsFor(),
+           QStringLiteral("For the folder ") +
+               QDir::toNativeSeparators(QStringLiteral("chosen/inner")));
+  tree->collapse(shownIndexFor(tree, folder));
+  QVERIFY2(tree->selectionModel()->isSelected(shownIndexFor(tree, inner)),
+           "the hidden row stays selected");
+  QCOMPARE(usersIsFor(), wholeStore);
+#endif
+}
+
+/**
+ * @brief While content search results cover the tree, Users is off, as
+ *        Delete and Edit are: it would be for the folder of the tree's
+ *        hidden row, which no result names. It is back with the tree.
+ */
+void tst_mainwindow::usersIsOffWhileContentSearchResultsHideTheTree() {
+  rebuildWindow([](AppSettings &s) {
+    s.useGrepSearch = true;
+    s.useAutoclearPanel = false;
+  });
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *grep = m_window->findChild<QToolButton *>(QStringLiteral("grepButton"));
+  auto *results =
+      m_window->findChild<QTreeWidget *>(QStringLiteral("grepResultsList"));
+  auto *users = m_window->findChild<QAction *>(QStringLiteral("actionUsers"));
+  QVERIFY(grep != nullptr && results != nullptr && users != nullptr);
+  m_window->setUiElementsEnabled(true);
+  QVERIFY(users->isEnabled());
+
+  grep->setChecked(true);
+  m_window->onGrepFinished(
+      {{QStringLiteral("work/acme/vpn"), {QStringLiteral("login: alice")}}});
+  QTRY_VERIFY(results->isVisible());
+  QVERIFY2(!users->isEnabled(), "Users is greyed out over the results");
+  // An operation that ends meanwhile does not switch it back on.
+  m_window->setUiElementsEnabled(true);
+  QVERIFY(!users->isEnabled());
+  // The slot itself, as a queued call reaches it.
+  bool usersSeen = false;
+  {
+    ModalDriver driver([&usersSeen](QWidget *w) {
+      if (auto *dialog = qobject_cast<UsersDialog *>(w)) {
+        usersSeen = true;
+        dialog->reject();
+        return;
+      }
+      answerBox(QMessageBox::Ok)(w);
+    });
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onUsers",
+                                      Qt::DirectConnection));
+    QVERIFY2(driver.boxTitles.isEmpty(),
+             qPrintable(driver.boxTitles.join(QStringLiteral(", "))));
+  }
+  QVERIFY2(!usersSeen, "no dialog for a folder out of sight");
+
+  m_window->deselect();
+  QVERIFY(treeView()->isVisible());
+  QVERIFY2(users->isEnabled(), "Users is back with the tree");
 }
 
 /**

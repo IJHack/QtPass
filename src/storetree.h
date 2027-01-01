@@ -104,11 +104,35 @@ public:
       -> QString;
 
   /**
-   * @brief dirFor() applied to the view's current index.
+   * @brief dirFor() applied to the row the user picked (selectedIndex()):
+   *        the store root when no row is selected.
    * @param forPass As in dirFor().
    * @return Folder path.
    */
   [[nodiscard]] auto currentDir(bool forPass) const -> QString;
+
+  /**
+   * @brief The row the user picked: the view's current index while it is
+   *        selected too.
+   *
+   * A row can be current without being selected, and then nothing shows
+   * it as chosen: the keyboard focus makes the first row current when it
+   * reaches the tree (Tab, or the focus a closed dialog hands back), and
+   * a Ctrl+click deselects a row but leaves it current. What acts on "the
+   * folder the user chose" goes by this, not by currentIndex().
+   * @return The selected current index, or an invalid one.
+   */
+  [[nodiscard]] auto selectedIndex() const -> QModelIndex;
+
+  /**
+   * @brief Whether the tree draws a row: every folder above it is
+   *        expanded. A row selected inside a folder that was collapsed
+   *        again stays selected, out of sight.
+   * @param index View index.
+   * @return False for an invalid index and for a row inside a collapsed
+   *         folder.
+   */
+  [[nodiscard]] auto isShown(const QModelIndex &index) const -> bool;
 
   /**
    * @brief The entry an index stands for.

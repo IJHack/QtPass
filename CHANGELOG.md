@@ -178,6 +178,22 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **Users is for the folder the tree shows as chosen, and says which.** With
+  nothing selected, Users is for the whole store. It went by the tree's
+  current row instead, and a row can be current without showing as chosen:
+  after Cancel in Users or in Add password, the keyboard focus made the first
+  row current, and a row selected inside a folder stays selected when that
+  folder is collapsed again. Unticking someone then wrote a recipient list for
+  that one folder and left the store's own list as it was, so they kept
+  reading every other entry and whatever was saved later; ticking someone
+  gave them only that folder. Nobody else has to do anything for this. Now
+  Users, Add password and Add folder go by the selected row. Users also takes
+  a row hidden in a collapsed folder as nothing chosen, and is greyed out
+  while content search results cover the tree, as Edit and Delete are. The
+  dialog names the folder it is for, or says it is for the whole password
+  store. A row that only has the keyboard focus frame (after Tab into the
+  tree) no longer counts as chosen: select it with Space or an arrow key.
+  A reload of the tree no longer selects such a row either.
 - **Moving a folder asks before a planted entry gains readers.** With the
   native backend, a folder moved to where another recipient list applies was
   re-encrypted whole, whatever its entries were encrypted to. Someone who can

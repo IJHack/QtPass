@@ -27,6 +27,7 @@
 #include "../../../src/pass.h"
 #include "../../../src/qtpasssettings.h"
 #include "../../../src/usersdialog.h"
+#include "../../../src/util.h"
 #include "../testpass.h"
 #include "../testsettings.h"
 
@@ -98,6 +99,7 @@ private slots:
   void aUserIdCannotDrawALineOfItsOwn();
   void anUnknownRecipientCannotDrawALineOfItsOwn();
   void aFolderNameCannotTurnTheWarningAround();
+  void theDialogSaysWhichFolderItIsFor();
   void emptyKeyringRejectsTheDialogWithACriticalBox();
   void unknownRecipientIsListedAsNotFoundAndTicked();
   void anOverlongRecipientIsShownShortAndKeptWhole();
@@ -718,6 +720,77 @@ void tst_usersdialog::foldersBelowWithTheirOwnListAreNamed() {
     UsersDialog dialog(&pass, s, root.filePath(QStringLiteral("plain")));
     QVERIFY(dialog.findChild<QLabel *>(QStringLiteral("nestedListsWarning")) ==
             nullptr);
+  }
+}
+
+/**
+ * @brief The dialog says at the top which recipient list OK writes: the
+ *        store's, or a folder's by its path in the store. The keys and
+ *        their ticks are the same for the store and for a folder that uses
+ *        the store's list, so nothing else tells the two apart. The name is
+ *        plain text, one bounded line, with what would change how the line
+ *        reads replaced.
+ */
+void tst_usersdialog::theDialogSaysWhichFolderItIsFor() {
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  const QDir root(store.path());
+  // A right-to-left override in a folder name mirrors what follows it.
+  const QString turned =
+      QStringLiteral("team") + QChar(0x202E) + QStringLiteral("erots");
+  const QString lengthy(400, QLatin1Char('w'));
+  QVERIFY(root.mkpath(QStringLiteral("work/bank")));
+  QVERIFY(root.mkpath(turned));
+  {
+    QFile gpgId(root.filePath(QStringLiteral(".gpg-id")));
+    QVERIFY(gpgId.open(QIODevice::WriteOnly | QIODevice::Text));
+    gpgId.write("31850CF72D9CDDE9\n");
+  }
+  AppSettings s = m_settings;
+  s.passStore = store.path() + QLatin1Char('/');
+  const auto where = [](const UsersDialog &dialog) -> QString {
+    const auto *label =
+        dialog.findChild<QLabel *>(QStringLiteral("folderLabel"));
+    if (label == nullptr || label->textFormat() != Qt::PlainText) {
+      return {};
+    }
+    return label->text();
+  };
+  const QString folderPrefix = QStringLiteral("For the folder ");
+  {
+    RecordingPass pass(s);
+    UsersDialog dialog(&pass, s, s.passStore);
+    QCOMPARE(where(dialog), QStringLiteral("For the whole password store"));
+  }
+  {
+    RecordingPass pass(s);
+    UsersDialog dialog(&pass, s, store.path());
+    QCOMPARE(where(dialog), QStringLiteral("For the whole password store"));
+  }
+  {
+    RecordingPass pass(s);
+    UsersDialog dialog(&pass, s,
+                       root.filePath(QStringLiteral("work/bank")) +
+                           QLatin1Char('/'));
+    QCOMPARE(where(dialog), folderPrefix + QDir::toNativeSeparators(
+                                               QStringLiteral("work/bank")));
+  }
+  {
+    RecordingPass pass(s);
+    UsersDialog dialog(&pass, s, root.filePath(turned));
+    const QString text = where(dialog);
+    QVERIFY2(text.startsWith(folderPrefix + QStringLiteral("team")) &&
+                 text.contains(QChar(0xFFFD)) && !text.contains(QChar(0x202E)),
+             qPrintable(text));
+  }
+  {
+    RecordingPass pass(s);
+    UsersDialog dialog(&pass, s, root.filePath(lengthy));
+    const QString text = where(dialog);
+    QVERIFY2(text.startsWith(folderPrefix) &&
+                 text.size() <= folderPrefix.size() + Util::kMaxShownName &&
+                 !text.contains(QLatin1Char('\n')),
+             qPrintable(text));
   }
 }
 
