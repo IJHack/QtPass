@@ -119,6 +119,23 @@ public:
    */
   [[nodiscard]] static auto displayable(const QString &text,
                                         bool lineBreaks = true) -> QString;
+  /** @brief Longest name shownName() leaves whole. */
+  static constexpr qsizetype kMaxShownName = 120;
+  /**
+   * @brief A name or path from the store, as a label shows it: one line, at
+   * most @p max characters.
+   *
+   * A label is as wide as its longest line, and its window grows with it.
+   * Line breaks and other controls show as U+FFFD (displayable()), a tab as
+   * a space, and a longer name is cut in the middle with an ellipsis, never
+   * between the halves of a surrogate pair. The full name stays where it is
+   * used; this is only what is shown.
+   * @param name The name or path.
+   * @param max Most characters to show.
+   * @return The name as shown.
+   */
+  [[nodiscard]] static auto shownName(const QString &name,
+                                      qsizetype max = kMaxShownName) -> QString;
   /**
    * @brief Turn plain text into HTML with clickable links for safe web URLs.
    *

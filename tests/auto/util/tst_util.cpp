@@ -197,6 +197,7 @@ private Q_SLOTS:
   void linkifyUrlsLeavesNonWebUrlsAsText();
   void linkifyUrlsLeavesNonAsciiUrlsAsText();
   void displayableShowsWhatTurnsTheTextAround();
+  void shownNameIsOneBoundedLine();
   void plainUserIdDropsLineSeparators();
   void listKeysKeepsAWholeListingOnExitTwo();
   void boundSpaceRunsCutsOnlyLongRuns();
@@ -1780,6 +1781,47 @@ void tst_util::linkifyUrlsLeavesNonAsciiUrlsAsText() {
       Util::linkifyUrls(QStringLiteral("https://example.com/a?b=c"), &linked)
           .contains(QStringLiteral("<a href=")));
   QVERIFY(linked);
+}
+
+/**
+ * @brief A store name is shown on one line of at most kMaxShownName
+ *        characters, cut in the middle, never inside a surrogate pair: a
+ *        label sizes its window.
+ */
+void tst_util::shownNameIsOneBoundedLine() {
+  QCOMPARE(Util::shownName(QStringLiteral("work/bank")),
+           QStringLiteral("work/bank"));
+  QCOMPARE(Util::shownName(QStringLiteral("a\tb")), QStringLiteral("a b"));
+  const QString broken = Util::shownName(QStringLiteral("a\nb") +
+                                         QChar(0x2028) + QStringLiteral("c") +
+                                         QChar(0x2029) + QStringLiteral("d"));
+  QVERIFY(!broken.contains(QLatin1Char('\n')));
+  QVERIFY(!broken.contains(QChar(0x2028)));
+  QVERIFY(!broken.contains(QChar(0x2029)));
+  const qsizetype max = Util::kMaxShownName;
+  QCOMPARE(Util::shownName(QString(max, QLatin1Char('w'))).size(), max);
+  const QString cut = Util::shownName(QStringLiteral("head") +
+                                      QString(60000, QLatin1Char('W')) +
+                                      QStringLiteral("tail"));
+  QVERIFY2(cut.size() <= max, qPrintable(QString::number(cut.size())));
+  QVERIFY(cut.startsWith(QStringLiteral("head")));
+  QVERIFY(cut.endsWith(QStringLiteral("tail")));
+  QVERIFY(cut.contains(QChar(0x2026)));
+  // A pair at either cut stays whole.
+  const QString key = QString::fromUcs4(U"\U0001F511", 1);
+  const QString pairs = QString(max / 3 - 1, QLatin1Char('h')) + key +
+                        QString(500, QLatin1Char('m')) + key +
+                        QString(max - max / 3 - 3, QLatin1Char('t'));
+  const QString shown = Util::shownName(pairs);
+  for (qsizetype i = 0; i < shown.size(); ++i) {
+    if (shown.at(i).isHighSurrogate()) {
+      QVERIFY(i + 1 < shown.size() && shown.at(i + 1).isLowSurrogate());
+    }
+    if (shown.at(i).isLowSurrogate()) {
+      QVERIFY(i > 0 && shown.at(i - 1).isHighSurrogate());
+    }
+  }
+  QVERIFY(Util::shownName(QStringLiteral("abcdef"), 2).size() <= 2);
 }
 
 /**

@@ -1,5 +1,24 @@
 # Changelog
 
+## [Unreleased] — 1.8.7
+
+### Security
+
+- **Users is for the folder the tree shows as chosen, and says which.**
+  **Users** opened for the folder of the last click, not for the folder
+  selected now. After a click on one folder, selecting another with the arrow
+  keys, or opening the right-click menu on another, still opened the list of
+  the first. Nothing in the dialog told: for a folder that uses the store's
+  list it shows the same keys as for the store. Removing someone there wrote a
+  list for that one folder and left them on the list you meant, so they kept
+  reading its other entries and everything saved later; adding someone gave
+  them a folder you did not mean. A row that was only current, a row inside a
+  folder collapsed again, and a row in the tree while content search results
+  cover it counted as chosen too. Users now reads the tree each time: the row
+  that shows as selected, or the whole store when there is none. The first
+  line of the dialog names the folder, or says "For the whole password
+  store".
+
 ## [1.8.6](https://github.com/IJHack/QtPass/tree/v1.8.6) (2026-12-29)
 
 ### Security

@@ -133,7 +133,7 @@ The submenu only appears on folders, not individual password files.
 
 ### I removed someone, but they can still read some passwords
 
-Saving recipients in the **Users** dialog changes the recipient list (`.gpg-id`) of that folder and re-encrypts the entries that use it. Some entries are not reached:
+Saving recipients in the **Users** dialog changes the recipient list (`.gpg-id`) of one folder and re-encrypts the entries that use it. The first line of the dialog says which: the folder selected in the tree, or the whole password store when no folder is selected. To remove someone from the whole store, check that this line says so. Some entries are not reached:
 
 - **Folders below with a list of their own.** For those, their own `.gpg-id` decides, not the one you saved. QtPass 1.8.4 and earlier gave every folder made with **Add folder** its own copy of the parent's list. To find every such list, run this with your own store path:
 
