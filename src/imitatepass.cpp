@@ -22,79 +22,13 @@
 #include "debughelper.h"
 #endif
 
-#ifdef Q_OS_UNIX
-#include <cerrno>
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#endif
-
 namespace {
 
-/// Most bytes of a .gpg-id.sig handed to gpg (see readBoundedRegularFile()).
+/// Most bytes of a .gpg-id.sig handed to gpg
+/// (see Util::readBoundedRegularFile()).
 constexpr qint64 kMaxSignatureBytes = 4 * 1024;
 /// Most bytes of a .gpg-id handed to gpg.
 constexpr qint64 kMaxGpgIdBytes = 1024 * 1024;
-
-/**
- * @brief Read @p path whole when it is a regular file of at most
- *        @p maxBytes, without following a link and without blocking.
- *
- * A FIFO planted under the name would block gpg, and the GUI thread
- * waiting for it; a sparse file of gigabytes would be read whole. On Unix
- * the file is opened with O_NONBLOCK and O_NOFOLLOW and checked with
- * fstat(), so nothing swapped in after a check of the name is read.
- * @param path The file.
- * @param maxBytes The most bytes accepted.
- * @param bytes Set to the contents on success.
- * @return true when the file was read.
- */
-auto readBoundedRegularFile(const QString &path, qint64 maxBytes,
-                            QByteArray *bytes) -> bool {
-#ifdef Q_OS_UNIX
-  int fd;
-  do {
-    fd = ::open(QFile::encodeName(path).constData(),
-                O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
-  } while (fd < 0 && errno == EINTR);
-  if (fd < 0) {
-    return false;
-  }
-  // Everything below goes through this descriptor: what was checked is
-  // what is read.
-  struct stat st{};
-  bool ok =
-      ::fstat(fd, &st) == 0 && S_ISREG(st.st_mode) && st.st_size <= maxBytes;
-  QByteArray data;
-  while (ok) {
-    char buffer[4096];
-    const ssize_t n = ::read(fd, buffer, sizeof buffer);
-    if (n < 0 && errno == EINTR) {
-      continue;
-    }
-    if (n <= 0) {
-      ok = n == 0;
-      break;
-    }
-    data.append(buffer, static_cast<int>(n));
-    ok = data.size() <= maxBytes;
-  }
-  ::close(fd);
-  if (ok) {
-    *bytes = data;
-  }
-  return ok;
-#else
-  const QFileInfo info(path);
-  QFile file(path);
-  if (info.isSymLink() || !info.isFile() || info.size() > maxBytes ||
-      !file.open(QIODevice::ReadOnly)) {
-    return false;
-  }
-  *bytes = file.read(maxBytes + 1);
-  return bytes->size() <= maxBytes;
-#endif
-}
 
 /**
  * @brief The bytes of a recipients file.
@@ -103,8 +37,9 @@ auto readBoundedRegularFile(const QString &path, qint64 maxBytes,
  */
 auto gpgIdBytes(const QString &path) -> QByteArray {
   QByteArray bytes;
-  return readBoundedRegularFile(path, kMaxGpgIdBytes, &bytes) ? bytes
-                                                              : QByteArray();
+  return Util::readBoundedRegularFile(path, kMaxGpgIdBytes, &bytes)
+             ? bytes
+             : QByteArray();
 }
 
 /// The most bytes of an entry that are hashed: somewhat over the 64 MiB of
@@ -810,8 +745,9 @@ auto ImitatePass::verifyGpgIdFile(const QString &file) -> bool {
   // (scan ANT-2026-XQUAU1HG).
   QByteArray list;
   QByteArray signature;
-  if (!readBoundedRegularFile(file, kMaxGpgIdBytes, &list) ||
-      !readBoundedRegularFile(file + ".sig", kMaxSignatureBytes, &signature)) {
+  if (!Util::readBoundedRegularFile(file, kMaxGpgIdBytes, &list) ||
+      !Util::readBoundedRegularFile(file + ".sig", kMaxSignatureBytes,
+                                    &signature)) {
     return false;
   }
   // git signs a commit or tag the same way a .gpg-id is signed: a detached

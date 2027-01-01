@@ -4,6 +4,22 @@
 
 ### Security
 
+- **The attributes pin follows no link.** At every start, with Git off too,
+  QtPass adds its byte-for-byte lines to the `info/attributes` of the store's
+  repository. It read and wrote that file by name. Someone who can write the
+  store folder through a tool that carries links and `.git` (a synced or
+  shared folder; `git pull` cannot deliver a `.git`) could make the name a
+  link to a file of yours. QtPass then appended its lines to that file. With
+  a link that the read and the write resolve differently, it copied the file
+  into the store instead, where the other writers read it: a private key file
+  of GnuPG, for example. A FIFO under that name, or as `commondir`, kept
+  QtPass from starting, and a very large file took all memory. QtPass now
+  reads `info/attributes`, a `.git` file and `commondir` only as regular files
+  of at most 1 MiB, without following a link, and does not write where `info`
+  or the file is a link. Where one of them is a link, or `info/attributes` or
+  `commondir` is no regular file of that size, QtPass leaves it alone and
+  does not pin. Not closed yet: a `.git` file or a `commondir` can still name
+  another repository, which then gets the lines.
 - **Users is for the folder the tree shows as chosen, and says which.**
   **Users** opened for the folder of the last click, not for the folder
   selected now. After a click on one folder, selecting another with the arrow

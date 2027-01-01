@@ -1243,14 +1243,51 @@ auto gitGoesUp(const QString &dir, const QString &parent) -> bool {
 }
 
 /**
+ * @brief Most bytes of a `.git` file or a `commondir` QtPass reads: one
+ *        line with a path. Git refuses a `.git` file beyond this size too.
+ */
+constexpr qint64 kMaxGitFileBytes = qint64{1024} * 1024;
+
+/**
+ * @brief Most bytes of an `info/attributes` QtPass reads to keep the
+ *        user's own lines: a few lines by hand, far below this.
+ */
+constexpr qint64 kMaxAttributesBytes = qint64{1024} * 1024;
+
+/**
+ * @brief Whether @p path names a symbolic link or an NTFS junction.
+ * @param path The name; a trailing separator does not make it the target.
+ * @return true for a link, one that points nowhere included.
+ */
+auto nameIsLink(const QString &path) -> bool {
+  const QFileInfo info(QDir::cleanPath(path));
+#if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
+  return info.isSymLink() || info.isJunction();
+#else
+  return info.isSymLink();
+#endif
+}
+
+/**
+ * @brief Whether something is under the name @p path: a file, a folder, or
+ *        a link, one that points nowhere included.
+ * @param path The name.
+ * @return true when the name is taken.
+ */
+auto nameTaken(const QString &path) -> bool {
+  return QFileInfo::exists(path) || nameIsLink(path);
+}
+
+/**
  * @brief The first line of a file Git wrote, as Git reads it: only the line
  *        ending is dropped, white space in a path is kept.
- * @param file The open file.
+ * @param bytes The file's contents.
  * @return The line, its bytes decoded as a file name.
  */
-auto gitFileLine(QFile &file) -> QString {
-  QByteArray line = file.readLine(4096);
-  while (line.endsWith('\n') || line.endsWith('\r')) {
+auto gitFileLine(const QByteArray &bytes) -> QString {
+  const auto end = bytes.indexOf('\n');
+  QByteArray line = bytes.left(end < 0 ? bytes.size() : end).left(4095);
+  while (line.endsWith('\r')) {
     line.chop(1);
   }
   return QFile::decodeName(line);
@@ -1265,6 +1302,14 @@ auto gitFileLine(QFile &file) -> QString {
  * @param searchUp Whether to look in the folders above the store.
  * @param prefix Set to the store's path inside that repository's work
  *        tree, with '/' separators; empty when the store is its top.
+ *
+ * A `.git` file and a `commondir` are read as the regular files they are
+ * (Util::readBoundedRegularFile()). Everyone who can write a synced store
+ * folder can write the `.git` in it: a FIFO as `commondir` kept QtPass
+ * from starting, and a link was read wherever it pointed. A `.git` that is
+ * neither a folder nor a file (a FIFO, a link that points nowhere) is no
+ * `.git` at all, for Git as here: the search goes on above when
+ * @p searchUp is set.
  * @return The repository's common directory, where `info/attributes` is
  *         read for every worktree; empty when there is none.
  */
@@ -1286,24 +1331,33 @@ auto storeRepository(const QString &store, bool searchUp, QString *prefix)
     if (info.isDir()) {
       gitDir = dotGit;
     } else if (info.isFile()) {
-      // "gitdir: <path>", relative to the folder that holds the file.
-      QFile file(dotGit);
-      if (file.open(QIODevice::ReadOnly)) {
-        const QString line = gitFileLine(file);
-        if (line.startsWith(QLatin1String("gitdir: "))) {
-          gitDir = dir.absoluteFilePath(line.mid(8));
-        }
+      // "gitdir: <path>", relative to the folder that holds the file. Read
+      // as the regular file it is: Git would follow a link here, and where
+      // it leads is not this store's to say. No repository then, and no
+      // search above either.
+      QByteArray bytes;
+      if (!Util::readBoundedRegularFile(dotGit, kMaxGitFileBytes, &bytes)) {
+        return {};
+      }
+      const QString line = gitFileLine(bytes);
+      if (line.startsWith(QLatin1String("gitdir: "))) {
+        gitDir = dir.absoluteFilePath(line.mid(8));
       }
     }
     if (!gitDir.isEmpty()) {
       // A worktree's own git directory names the shared one in commondir.
       common = gitDir;
-      QFile commonDir(gitDir + QStringLiteral("/commondir"));
-      if (commonDir.open(QIODevice::ReadOnly)) {
-        const QString rel = gitFileLine(commonDir);
+      const QString commonDir = gitDir + QStringLiteral("/commondir");
+      QByteArray bytes;
+      if (Util::readBoundedRegularFile(commonDir, kMaxGitFileBytes, &bytes)) {
+        const QString rel = gitFileLine(bytes);
         if (!rel.isEmpty()) {
           common = QDir(gitDir).absoluteFilePath(rel);
         }
+      } else if (nameTaken(commonDir)) {
+        // Git reads it, through a link too, and takes its attributes from
+        // the folder it names. Unread, that folder is unknown: no pin.
+        return {};
       }
       common = QDir::cleanPath(common);
       if (!QFileInfo::exists(common + QStringLiteral("/HEAD"))) {
@@ -1432,11 +1486,28 @@ void Pass::pinStoreGitAttributes() {
   const QString infoDir = gitDir + QStringLiteral("/info");
   const QString attrPath = infoDir + QStringLiteral("/attributes");
 
+  // info/ and the file are what they are, not what a link under the name
+  // points to. Everyone who can write a synced store folder can write the
+  // .git in it, and this runs at every start, with Git off too: a linked
+  // attributes was read wherever it pointed and written back (a key file
+  // copied into the store, or the pin appended to it), a linked info/ got
+  // the file created in its target.
+  if (nameIsLink(infoDir) ||
+      (QFileInfo::exists(infoDir) && !QFileInfo(infoDir).isDir())) {
+    return;
+  }
   QString existing;
-  QFile attr(attrPath);
-  if (attr.exists() && attr.open(QIODevice::ReadOnly | QIODevice::Text)) {
-    existing = QString::fromUtf8(attr.readAll());
-    attr.close();
+  if (nameTaken(attrPath)) {
+    // A regular file of bounded size, read without following a link.
+    // Anything else is left alone: writing now would drop the user's own
+    // lines in it, or go through the link.
+    QByteArray bytes;
+    if (!Util::readBoundedRegularFile(attrPath, kMaxAttributesBytes, &bytes)) {
+      return;
+    }
+    existing = QString::fromUtf8(bytes);
+    // A file written on Windows in text mode has CR LF line ends.
+    existing.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
     if (existing.contains(block)) {
       return; // already pinned and unchanged
     }
@@ -1473,6 +1544,13 @@ void Pass::pinStoreGitAttributes() {
     }
   }
 
+  // QSaveFile resolves a link under the name and writes what it points
+  // to. The read above found a regular file or nothing; a name swapped for
+  // a link since then is caught here, except in the instant before the
+  // open (main closes that too, with a staged write 1.8 does not have).
+  if (nameIsLink(infoDir) || nameIsLink(attrPath)) {
+    return;
+  }
   QSaveFile out(attrPath);
   if (!out.open(QIODevice::WriteOnly | QIODevice::Text)) {
     return;
