@@ -1225,12 +1225,14 @@ auto gitFileLine(const QByteArray &bytes) -> QString {
  * group would then have a file its other users' Git cannot read.
  * @param infoDir The repository's `info` folder, which exists.
  * @return The read and write permissions of that folder, and no more; for
- *         the owner always both.
+ *         the owner always both, and never write for others: a folder all
+ *         may write (with the sticky bit, say) is no reason for a file all
+ *         may change.
  */
 auto attributesPermissions(const QString &infoDir) -> QFileDevice::Permissions {
   const QFileDevice::Permissions folder = QFileInfo(infoDir).permissions();
   return (folder & (QFileDevice::ReadGroup | QFileDevice::WriteGroup |
-                    QFileDevice::ReadOther | QFileDevice::WriteOther)) |
+                    QFileDevice::ReadOther)) |
          QFileDevice::ReadOwner | QFileDevice::WriteOwner |
          QFileDevice::ReadUser | QFileDevice::WriteUser;
 }

@@ -5125,6 +5125,15 @@ void tst_integration::gitAttributesPinFollowsNoLink() {
                (QFileDevice::ReadGroup | QFileDevice::ReadOther |
                 QFileDevice::WriteGroup | QFileDevice::WriteOther),
            QFileDevice::Permissions(QFileDevice::ReadGroup));
+  // A folder that all may write does not make a file that all may write.
+  QVERIFY(plant());
+  QVERIFY(QFile::setPermissions(info, QFileDevice::Permissions(0x7777)));
+  pass.updateEnv();
+  QCOMPARE(QFileInfo(attributes).permissions() &
+               (QFileDevice::ReadGroup | QFileDevice::ReadOther |
+                QFileDevice::WriteGroup | QFileDevice::WriteOther),
+           QFileDevice::ReadGroup | QFileDevice::WriteGroup |
+               QFileDevice::ReadOther);
   // The user's own lines stay, and a pin with Windows line ends counts.
   const QByteArray block = bytesOf(attributes);
   QByteArray windows = "*.txt text\n" + block;
