@@ -21,7 +21,7 @@
 
 ## [1.8.6](https://github.com/IJHack/QtPass/tree/v1.8.6) (2026-12-29)
 
-### Security
+### Security <!-- markdownlint-disable-line MD024 -->
 
 - **What the pull before a re-encryption changes is asked about.** With the
   native backend and automatic pull on, saving the recipients of a folder, or

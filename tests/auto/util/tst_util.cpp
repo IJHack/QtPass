@@ -1799,7 +1799,9 @@ void tst_util::shownNameIsOneBoundedLine() {
   QVERIFY(!broken.contains(QChar(0x2028)));
   QVERIFY(!broken.contains(QChar(0x2029)));
   const qsizetype max = Util::kMaxShownName;
-  QCOMPARE(Util::shownName(QString(max, QLatin1Char('w'))).size(), max);
+  // size() is an int with Qt 5 and a qsizetype with Qt 6.
+  QCOMPARE(qsizetype(Util::shownName(QString(max, QLatin1Char('w'))).size()),
+           max);
   const QString cut = Util::shownName(QStringLiteral("head") +
                                       QString(60000, QLatin1Char('W')) +
                                       QStringLiteral("tail"));
