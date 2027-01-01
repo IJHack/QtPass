@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-28 20:23:27</td>
+            <td class="headerValue">2027-01-01 18:42:43</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">-</td>
@@ -177,216 +177,240 @@
 <span id="L104"><span class="lineNum">     104</span>              :       -&gt; QString;</span>
 <span id="L105"><span class="lineNum">     105</span>              : </span>
 <span id="L106"><span class="lineNum">     106</span>              :   /**</span>
-<span id="L107"><span class="lineNum">     107</span>              :    * @brief dirFor() applied to the view's current index.</span>
-<span id="L108"><span class="lineNum">     108</span>              :    * @param forPass As in dirFor().</span>
-<span id="L109"><span class="lineNum">     109</span>              :    * @return Folder path.</span>
-<span id="L110"><span class="lineNum">     110</span>              :    */</span>
-<span id="L111"><span class="lineNum">     111</span>              :   [[nodiscard]] auto currentDir(bool forPass) const -&gt; QString;</span>
-<span id="L112"><span class="lineNum">     112</span>              : </span>
-<span id="L113"><span class="lineNum">     113</span>              :   /**</span>
-<span id="L114"><span class="lineNum">     114</span>              :    * @brief The entry an index stands for.</span>
-<span id="L115"><span class="lineNum">     115</span>              :    * @param index View index; folders and invalid indexes yield an empty</span>
-<span id="L116"><span class="lineNum">     116</span>              :    *              string.</span>
-<span id="L117"><span class="lineNum">     117</span>              :    * @param forPass true for the pass name (store-relative, no .gpg),</span>
-<span id="L118"><span class="lineNum">     118</span>              :    *                false for the absolute .gpg path.</span>
-<span id="L119"><span class="lineNum">     119</span>              :    * @return Entry name or path, empty when @p index is not a file.</span>
-<span id="L120"><span class="lineNum">     120</span>              :    */</span>
-<span id="L121"><span class="lineNum">     121</span>              :   [[nodiscard]] auto fileFor(const QModelIndex &amp;index, bool forPass) const</span>
-<span id="L122"><span class="lineNum">     122</span>              :       -&gt; QString;</span>
-<span id="L123"><span class="lineNum">     123</span>              : </span>
-<span id="L124"><span class="lineNum">     124</span>              :   /**</span>
-<span id="L125"><span class="lineNum">     125</span>              :    * @brief fileFor() applied to the view's current index.</span>
-<span id="L126"><span class="lineNum">     126</span>              :    * @param forPass As in fileFor().</span>
-<span id="L127"><span class="lineNum">     127</span>              :    * @return Entry name or path.</span>
-<span id="L128"><span class="lineNum">     128</span>              :    */</span>
-<span id="L129"><span class="lineNum">     129</span>              :   [[nodiscard]] auto currentFile(bool forPass) const -&gt; QString;</span>
-<span id="L130"><span class="lineNum">     130</span>              : </span>
-<span id="L131"><span class="lineNum">     131</span>              :   /**</span>
-<span id="L132"><span class="lineNum">     132</span>              :    * @brief File system information for a view index.</span>
-<span id="L133"><span class="lineNum">     133</span>              :    * @param index View index.</span>
-<span id="L134"><span class="lineNum">     134</span>              :    * @return QFileInfo of the underlying path.</span>
-<span id="L135"><span class="lineNum">     135</span>              :    */</span>
-<span id="L136"><span class="lineNum">     136</span>              :   [[nodiscard]] auto fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo;</span>
-<span id="L137"><span class="lineNum">     137</span>              : </span>
-<span id="L138"><span class="lineNum">     138</span>              :   /**</span>
-<span id="L139"><span class="lineNum">     139</span>              :    * @brief The view index for an absolute path, or invalid when the file</span>
-<span id="L140"><span class="lineNum">     140</span>              :    *        system model does not (yet) know it. Looking a path up can make</span>
-<span id="L141"><span class="lineNum">     141</span>              :    *        the model list it, and so show a store a filter had hidden</span>
-<span id="L142"><span class="lineNum">     142</span>              :    *        whole: the view is rooted at the store again then.</span>
-<span id="L143"><span class="lineNum">     143</span>              :    * @param path Absolute path inside the store.</span>
-<span id="L144"><span class="lineNum">     144</span>              :    * @return Proxy index.</span>
-<span id="L145"><span class="lineNum">     145</span>              :    */</span>
-<span id="L146"><span class="lineNum">     146</span>              :   [[nodiscard]] auto indexFor(const QString &amp;path) const -&gt; QModelIndex;</span>
+<span id="L107"><span class="lineNum">     107</span>              :    * @brief dirFor() applied to the row the user picked (selectedIndex()):</span>
+<span id="L108"><span class="lineNum">     108</span>              :    *        the store root when no row is selected.</span>
+<span id="L109"><span class="lineNum">     109</span>              :    * @param forPass As in dirFor().</span>
+<span id="L110"><span class="lineNum">     110</span>              :    * @return Folder path.</span>
+<span id="L111"><span class="lineNum">     111</span>              :    */</span>
+<span id="L112"><span class="lineNum">     112</span>              :   [[nodiscard]] auto currentDir(bool forPass) const -&gt; QString;</span>
+<span id="L113"><span class="lineNum">     113</span>              : </span>
+<span id="L114"><span class="lineNum">     114</span>              :   /**</span>
+<span id="L115"><span class="lineNum">     115</span>              :    * @brief The row the user picked: the view's current index while it is</span>
+<span id="L116"><span class="lineNum">     116</span>              :    *        selected too.</span>
+<span id="L117"><span class="lineNum">     117</span>              :    *</span>
+<span id="L118"><span class="lineNum">     118</span>              :    * A row can be current without being selected, and then nothing shows</span>
+<span id="L119"><span class="lineNum">     119</span>              :    * it as chosen: the keyboard focus makes the first row current when it</span>
+<span id="L120"><span class="lineNum">     120</span>              :    * reaches the tree (Tab, or the focus a closed dialog hands back), and</span>
+<span id="L121"><span class="lineNum">     121</span>              :    * a Ctrl+click deselects a row but leaves it current. What acts on &quot;the</span>
+<span id="L122"><span class="lineNum">     122</span>              :    * folder the user chose&quot; goes by this, not by currentIndex().</span>
+<span id="L123"><span class="lineNum">     123</span>              :    * @return The selected current index, or an invalid one.</span>
+<span id="L124"><span class="lineNum">     124</span>              :    */</span>
+<span id="L125"><span class="lineNum">     125</span>              :   [[nodiscard]] auto selectedIndex() const -&gt; QModelIndex;</span>
+<span id="L126"><span class="lineNum">     126</span>              : </span>
+<span id="L127"><span class="lineNum">     127</span>              :   /**</span>
+<span id="L128"><span class="lineNum">     128</span>              :    * @brief Whether the tree draws a row: every folder above it is</span>
+<span id="L129"><span class="lineNum">     129</span>              :    *        expanded. A row selected inside a folder that was collapsed</span>
+<span id="L130"><span class="lineNum">     130</span>              :    *        again stays selected, out of sight.</span>
+<span id="L131"><span class="lineNum">     131</span>              :    * @param index View index.</span>
+<span id="L132"><span class="lineNum">     132</span>              :    * @return False for an invalid index and for a row inside a collapsed</span>
+<span id="L133"><span class="lineNum">     133</span>              :    *         folder.</span>
+<span id="L134"><span class="lineNum">     134</span>              :    */</span>
+<span id="L135"><span class="lineNum">     135</span>              :   [[nodiscard]] auto isShown(const QModelIndex &amp;index) const -&gt; bool;</span>
+<span id="L136"><span class="lineNum">     136</span>              : </span>
+<span id="L137"><span class="lineNum">     137</span>              :   /**</span>
+<span id="L138"><span class="lineNum">     138</span>              :    * @brief The entry an index stands for.</span>
+<span id="L139"><span class="lineNum">     139</span>              :    * @param index View index; folders and invalid indexes yield an empty</span>
+<span id="L140"><span class="lineNum">     140</span>              :    *              string.</span>
+<span id="L141"><span class="lineNum">     141</span>              :    * @param forPass true for the pass name (store-relative, no .gpg),</span>
+<span id="L142"><span class="lineNum">     142</span>              :    *                false for the absolute .gpg path.</span>
+<span id="L143"><span class="lineNum">     143</span>              :    * @return Entry name or path, empty when @p index is not a file.</span>
+<span id="L144"><span class="lineNum">     144</span>              :    */</span>
+<span id="L145"><span class="lineNum">     145</span>              :   [[nodiscard]] auto fileFor(const QModelIndex &amp;index, bool forPass) const</span>
+<span id="L146"><span class="lineNum">     146</span>              :       -&gt; QString;</span>
 <span id="L147"><span class="lineNum">     147</span>              : </span>
 <span id="L148"><span class="lineNum">     148</span>              :   /**</span>
-<span id="L149"><span class="lineNum">     149</span>              :    * @brief The proxy's root index for the current store.</span>
-<span id="L150"><span class="lineNum">     150</span>              :    * @return Proxy index of the store root.</span>
-<span id="L151"><span class="lineNum">     151</span>              :    */</span>
-<span id="L152"><span class="lineNum">     152</span>              :   [[nodiscard]] auto rootIndex() -&gt; QModelIndex;</span>
-<span id="L153"><span class="lineNum">     153</span>              : </span>
-<span id="L154"><span class="lineNum">     154</span>              :   /**</span>
-<span id="L155"><span class="lineNum">     155</span>              :    * @brief The view's current index.</span>
-<span id="L156"><span class="lineNum">     156</span>              :    * @return Proxy index, possibly invalid.</span>
-<span id="L157"><span class="lineNum">     157</span>              :    */</span>
-<span id="L158"><span class="lineNum">     158</span>              :   [[nodiscard]] auto currentIndex() const -&gt; QModelIndex;</span>
-<span id="L159"><span class="lineNum">     159</span>              : </span>
-<span id="L160"><span class="lineNum">     160</span>              :   /// @return The store directory set with setStore().</span>
-<span id="L161"><span class="lineNum">     161</span>              :   [[nodiscard]] auto store() const -&gt; QString { return m_store; }</span>
-<span id="L162"><span class="lineNum">     162</span>              :   /// @return The proxy the view shows.</span>
-<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          33 :   [[nodiscard]] auto proxy() -&gt; StoreModel &amp; { return m_proxy; }</span></span>
-<span id="L164"><span class="lineNum">     164</span>              :   /// @return The file system model under the proxy; reload() replaces it.</span>
-<span id="L165"><span class="lineNum">     165</span>              :   [[nodiscard]] auto fileSystem() -&gt; QFileSystemModel &amp; { return *m_fs; }</span>
-<span id="L166"><span class="lineNum">     166</span>              :   /// @return The tree view.</span>
-<span id="L167"><span class="lineNum">     167</span>              :   [[nodiscard]] auto view() const -&gt; QTreeView * { return m_view; }</span>
-<span id="L168"><span class="lineNum">     168</span>              : </span>
-<span id="L169"><span class="lineNum">     169</span>              : signals:</span>
-<span id="L170"><span class="lineNum">     170</span>              :   /**</span>
-<span id="L171"><span class="lineNum">     171</span>              :    * @brief The file system model the view shows finished listing a folder;</span>
-<span id="L172"><span class="lineNum">     172</span>              :    *        also once for the store root after reload() swapped models.</span>
-<span id="L173"><span class="lineNum">     173</span>              :    * @param path Absolute folder path.</span>
-<span id="L174"><span class="lineNum">     174</span>              :    */</span>
-<span id="L175"><span class="lineNum">     175</span>              :   void directoryLoaded(const QString &amp;path);</span>
-<span id="L176"><span class="lineNum">     176</span>              :   /**</span>
-<span id="L177"><span class="lineNum">     177</span>              :    * @brief After a reload() the current entry or folder could not be shown</span>
-<span id="L178"><span class="lineNum">     178</span>              :    *        again: it was removed or renamed, or its folder was not listed</span>
-<span id="L179"><span class="lineNum">     179</span>              :    *        yet. Nothing is current then, so currentDir() gives the store</span>
-<span id="L180"><span class="lineNum">     180</span>              :    *        root, and a menu opened on that entry must not act on the root</span>
-<span id="L181"><span class="lineNum">     181</span>              :    *        instead. One that still exists is made current again if it</span>
-<span id="L182"><span class="lineNum">     182</span>              :    *        shows once the listings still under way at the swap are in.</span>
-<span id="L183"><span class="lineNum">     183</span>              :    * @param path Absolute path the current entry had.</span>
-<span id="L184"><span class="lineNum">     184</span>              :    */</span>
-<span id="L185"><span class="lineNum">     185</span>              :   void currentEntryLost(const QString &amp;path);</span>
-<span id="L186"><span class="lineNum">     186</span>              :   /**</span>
-<span id="L187"><span class="lineNum">     187</span>              :    * @brief While a filter is set, folders finished listing and the filter</span>
-<span id="L188"><span class="lineNum">     188</span>              :    *        ran again: rows it hid may show now, collapsed.</span>
-<span id="L189"><span class="lineNum">     189</span>              :    */</span>
-<span id="L190"><span class="lineNum">     190</span>              :   void searchRefreshed();</span>
-<span id="L191"><span class="lineNum">     191</span>              : </span>
-<span id="L192"><span class="lineNum">     192</span>              : private:</span>
-<span id="L193"><span class="lineNum">     193</span>              :   friend class tst_storetree;</span>
-<span id="L194"><span class="lineNum">     194</span>              :   friend class tst_mainwindow;</span>
-<span id="L195"><span class="lineNum">     195</span>              : </span>
-<span id="L196"><span class="lineNum">     196</span>              :   /**</span>
-<span id="L197"><span class="lineNum">     197</span>              :    * @brief A file system model as the tree uses it: `*.gpg` only, and not</span>
-<span id="L198"><span class="lineNum">     198</span>              :    *        watching (see the class description).</span>
-<span id="L199"><span class="lineNum">     199</span>              :    * @return The new model, not rooted yet.</span>
-<span id="L200"><span class="lineNum">     200</span>              :    */</span>
-<span id="L201"><span class="lineNum">     201</span>              :   auto makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt;;</span>
-<span id="L202"><span class="lineNum">     202</span>              :   /**</span>
-<span id="L203"><span class="lineNum">     203</span>              :    * @brief Hide the size, type and date columns and sort by name, once a</span>
-<span id="L204"><span class="lineNum">     204</span>              :    *        source model is attached.</span>
-<span id="L205"><span class="lineNum">     205</span>              :    */</span>
-<span id="L206"><span class="lineNum">     206</span>              :   void setUpColumns();</span>
-<span id="L207"><span class="lineNum">     207</span>              :   /**</span>
-<span id="L208"><span class="lineNum">     208</span>              :    * @brief Watch @p dir from now on, as the shown model has listed it.</span>
-<span id="L209"><span class="lineNum">     209</span>              :    * @param dir Absolute folder path.</span>
-<span id="L210"><span class="lineNum">     210</span>              :    */</span>
-<span id="L211"><span class="lineNum">     211</span>              :   void watchDir(const QString &amp;dir);</span>
-<span id="L212"><span class="lineNum">     212</span>              :   /**</span>
-<span id="L213"><span class="lineNum">     213</span>              :    * @brief Swap in the model reload() built, restoring the view.</span>
-<span id="L214"><span class="lineNum">     214</span>              :    */</span>
-<span id="L215"><span class="lineNum">     215</span>              :   void swapInFresh();</span>
-<span id="L216"><span class="lineNum">     216</span>              :   /**</span>
-<span id="L217"><span class="lineNum">     217</span>              :    * @brief The watched folders the view shows expanded, for swapInFresh().</span>
-<span id="L218"><span class="lineNum">     218</span>              :    * @return Their absolute paths, parents before their children.</span>
-<span id="L219"><span class="lineNum">     219</span>              :    */</span>
-<span id="L220"><span class="lineNum">     220</span>              :   [[nodiscard]] auto expandedDirs() const -&gt; QStringList;</span>
-<span id="L221"><span class="lineNum">     221</span>              :   /**</span>
-<span id="L222"><span class="lineNum">     222</span>              :    * @brief Stop watching the folders that no longer exist.</span>
-<span id="L223"><span class="lineNum">     223</span>              :    */</span>
-<span id="L224"><span class="lineNum">     224</span>              :   void unwatchGoneDirs();</span>
-<span id="L225"><span class="lineNum">     225</span>              :   /**</span>
-<span id="L226"><span class="lineNum">     226</span>              :    * @brief The shown model listed @p path: watch it, list it in a model</span>
-<span id="L227"><span class="lineNum">     227</span>              :    *        being built too, and filter again once the listings a swap did</span>
-<span id="L228"><span class="lineNum">     228</span>              :    *        not wait for are done.</span>
-<span id="L229"><span class="lineNum">     229</span>              :    * @param path Absolute folder path.</span>
-<span id="L230"><span class="lineNum">     230</span>              :    */</span>
-<span id="L231"><span class="lineNum">     231</span>              :   void shownListed(const QString &amp;path);</span>
-<span id="L232"><span class="lineNum">     232</span>              :   /**</span>
-<span id="L233"><span class="lineNum">     233</span>              :    * @brief Have the shown model list every folder at or below @p folder</span>
-<span id="L234"><span class="lineNum">     234</span>              :    *        that it has not listed yet, for a search. A folder still to be</span>
-<span id="L235"><span class="lineNum">     235</span>              :    *        listed is asked for; its own folders follow from shownListed()</span>
-<span id="L236"><span class="lineNum">     236</span>              :    *        when it is in. A link is not entered, as the proxy never shows</span>
-<span id="L237"><span class="lineNum">     237</span>              :    *        what is behind one.</span>
-<span id="L238"><span class="lineNum">     238</span>              :    * @param folder Index in the shown file system model.</span>
-<span id="L239"><span class="lineNum">     239</span>              :    */</span>
-<span id="L240"><span class="lineNum">     240</span>              :   void listFoldersBelow(const QModelIndex &amp;folder);</span>
-<span id="L241"><span class="lineNum">     241</span>              :   /**</span>
-<span id="L242"><span class="lineNum">     242</span>              :    * @brief m_searchRefresh fired: filter again when listings came in since</span>
-<span id="L243"><span class="lineNum">     243</span>              :    *        the last pass, and tell with searchRefreshed().</span>
-<span id="L244"><span class="lineNum">     244</span>              :    */</span>
-<span id="L245"><span class="lineNum">     245</span>              :   void refreshSearch();</span>
-<span id="L246"><span class="lineNum">     246</span>              :   /**</span>
-<span id="L247"><span class="lineNum">     247</span>              :    * @brief The proxy shows more rows: keepRoot(), and during a search have</span>
-<span id="L248"><span class="lineNum">     248</span>              :    *        searchRefreshed() follow, as rows that come to show are</span>
-<span id="L249"><span class="lineNum">     249</span>              :    *        collapsed.</span>
-<span id="L250"><span class="lineNum">     250</span>              :    */</span>
-<span id="L251"><span class="lineNum">     251</span>              :   void shownRowsInserted();</span>
-<span id="L252"><span class="lineNum">     252</span>              :   /**</span>
-<span id="L253"><span class="lineNum">     253</span>              :    * @brief Root the view at the store again when it lost that root: a</span>
-<span id="L254"><span class="lineNum">     254</span>              :    *        filter that hides the whole store leaves the view without one,</span>
-<span id="L255"><span class="lineNum">     255</span>              :    *        and rows shown later would appear from the file system root</span>
-<span id="L256"><span class="lineNum">     256</span>              :    *        down.</span>
-<span id="L257"><span class="lineNum">     257</span>              :    */</span>
-<span id="L258"><span class="lineNum">     258</span>              :   void keepRoot() const;</span>
-<span id="L259"><span class="lineNum">     259</span>              :   /**</span>
-<span id="L260"><span class="lineNum">     260</span>              :    * @brief Make the entry a swap could not show current again, once it</span>
-<span id="L261"><span class="lineNum">     261</span>              :    *        shows. The wait ends when the listings the swap did not wait for</span>
-<span id="L262"><span class="lineNum">     262</span>              :    *        are in, or when another entry is made current, even one</span>
-<span id="L263"><span class="lineNum">     263</span>              :    *        deselected since.</span>
-<span id="L264"><span class="lineNum">     264</span>              :    */</span>
-<span id="L265"><span class="lineNum">     265</span>              :   void restoreCurrent();</span>
-<span id="L266"><span class="lineNum">     266</span>              : </span>
-<span id="L267"><span class="lineNum">     267</span>              :   /** @brief The tree view this object drives; owned by the main window. */</span>
-<span id="L268"><span class="lineNum">     268</span>              :   QTreeView *m_view;</span>
-<span id="L269"><span class="lineNum">     269</span>              :   /**</span>
-<span id="L270"><span class="lineNum">     270</span>              :    * @brief Source model over the store directory, filtered to `*.gpg`;</span>
-<span id="L271"><span class="lineNum">     271</span>              :    *        replaced by setStore() and reload().</span>
-<span id="L272"><span class="lineNum">     272</span>              :    */</span>
-<span id="L273"><span class="lineNum">     273</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fs;</span>
-<span id="L274"><span class="lineNum">     274</span>              :   /**</span>
-<span id="L275"><span class="lineNum">     275</span>              :    * @brief The model reload() replaced, kept until the next one: a caller</span>
-<span id="L276"><span class="lineNum">     276</span>              :    *        still holding it reads stale rows instead of freed memory.</span>
-<span id="L277"><span class="lineNum">     277</span>              :    */</span>
-<span id="L278"><span class="lineNum">     278</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_retired;</span>
-<span id="L279"><span class="lineNum">     279</span>              :   /** @brief The model reload() is building, until it is swapped in. */</span>
-<span id="L280"><span class="lineNum">     280</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fresh;</span>
-<span id="L281"><span class="lineNum">     281</span>              :   /** @brief Folders m_fresh still has to list before the swap. */</span>
-<span id="L282"><span class="lineNum">     282</span>              :   QSet&lt;QString&gt; m_freshPending;</span>
-<span id="L283"><span class="lineNum">     283</span>              :   /** @brief Folders still being listed when m_fresh was swapped in. */</span>
-<span id="L284"><span class="lineNum">     284</span>              :   QSet&lt;QString&gt; m_stillListing;</span>
-<span id="L285"><span class="lineNum">     285</span>              :   /** @brief The current entry a swap could not show yet. */</span>
-<span id="L286"><span class="lineNum">     286</span>              :   QString m_restoreCurrent;</span>
-<span id="L287"><span class="lineNum">     287</span>              :   /** @brief A reload() came while m_fresh was built: run one after it. */</span>
-<span id="L288"><span class="lineNum">     288</span>              :   bool m_reloadAgain = false;</span>
-<span id="L289"><span class="lineNum">     289</span>              :   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */</span>
-<span id="L290"><span class="lineNum">     290</span>              :   QTimer m_freshDeadline;</span>
-<span id="L291"><span class="lineNum">     291</span>              :   /**</span>
-<span id="L292"><span class="lineNum">     292</span>              :    * @brief The folders the shown model has listed; reload() lists all of</span>
-<span id="L293"><span class="lineNum">     293</span>              :    *        them again.</span>
-<span id="L294"><span class="lineNum">     294</span>              :    */</span>
-<span id="L295"><span class="lineNum">     295</span>              :   QFileSystemWatcher m_watcher;</span>
-<span id="L296"><span class="lineNum">     296</span>              :   /** @brief Waits for the watched folders to be quiet, then reload(). */</span>
-<span id="L297"><span class="lineNum">     297</span>              :   QTimer m_reloadTimer;</span>
+<span id="L149"><span class="lineNum">     149</span>              :    * @brief fileFor() applied to the view's current index.</span>
+<span id="L150"><span class="lineNum">     150</span>              :    * @param forPass As in fileFor().</span>
+<span id="L151"><span class="lineNum">     151</span>              :    * @return Entry name or path.</span>
+<span id="L152"><span class="lineNum">     152</span>              :    */</span>
+<span id="L153"><span class="lineNum">     153</span>              :   [[nodiscard]] auto currentFile(bool forPass) const -&gt; QString;</span>
+<span id="L154"><span class="lineNum">     154</span>              : </span>
+<span id="L155"><span class="lineNum">     155</span>              :   /**</span>
+<span id="L156"><span class="lineNum">     156</span>              :    * @brief File system information for a view index.</span>
+<span id="L157"><span class="lineNum">     157</span>              :    * @param index View index.</span>
+<span id="L158"><span class="lineNum">     158</span>              :    * @return QFileInfo of the underlying path.</span>
+<span id="L159"><span class="lineNum">     159</span>              :    */</span>
+<span id="L160"><span class="lineNum">     160</span>              :   [[nodiscard]] auto fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo;</span>
+<span id="L161"><span class="lineNum">     161</span>              : </span>
+<span id="L162"><span class="lineNum">     162</span>              :   /**</span>
+<span id="L163"><span class="lineNum">     163</span>              :    * @brief The view index for an absolute path, or invalid when the file</span>
+<span id="L164"><span class="lineNum">     164</span>              :    *        system model does not (yet) know it. Looking a path up can make</span>
+<span id="L165"><span class="lineNum">     165</span>              :    *        the model list it, and so show a store a filter had hidden</span>
+<span id="L166"><span class="lineNum">     166</span>              :    *        whole: the view is rooted at the store again then.</span>
+<span id="L167"><span class="lineNum">     167</span>              :    * @param path Absolute path inside the store.</span>
+<span id="L168"><span class="lineNum">     168</span>              :    * @return Proxy index.</span>
+<span id="L169"><span class="lineNum">     169</span>              :    */</span>
+<span id="L170"><span class="lineNum">     170</span>              :   [[nodiscard]] auto indexFor(const QString &amp;path) const -&gt; QModelIndex;</span>
+<span id="L171"><span class="lineNum">     171</span>              : </span>
+<span id="L172"><span class="lineNum">     172</span>              :   /**</span>
+<span id="L173"><span class="lineNum">     173</span>              :    * @brief The proxy's root index for the current store.</span>
+<span id="L174"><span class="lineNum">     174</span>              :    * @return Proxy index of the store root.</span>
+<span id="L175"><span class="lineNum">     175</span>              :    */</span>
+<span id="L176"><span class="lineNum">     176</span>              :   [[nodiscard]] auto rootIndex() -&gt; QModelIndex;</span>
+<span id="L177"><span class="lineNum">     177</span>              : </span>
+<span id="L178"><span class="lineNum">     178</span>              :   /**</span>
+<span id="L179"><span class="lineNum">     179</span>              :    * @brief The view's current index.</span>
+<span id="L180"><span class="lineNum">     180</span>              :    * @return Proxy index, possibly invalid.</span>
+<span id="L181"><span class="lineNum">     181</span>              :    */</span>
+<span id="L182"><span class="lineNum">     182</span>              :   [[nodiscard]] auto currentIndex() const -&gt; QModelIndex;</span>
+<span id="L183"><span class="lineNum">     183</span>              : </span>
+<span id="L184"><span class="lineNum">     184</span>              :   /// @return The store directory set with setStore().</span>
+<span id="L185"><span class="lineNum">     185</span>              :   [[nodiscard]] auto store() const -&gt; QString { return m_store; }</span>
+<span id="L186"><span class="lineNum">     186</span>              :   /// @return The proxy the view shows.</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          33 :   [[nodiscard]] auto proxy() -&gt; StoreModel &amp; { return m_proxy; }</span></span>
+<span id="L188"><span class="lineNum">     188</span>              :   /// @return The file system model under the proxy; reload() replaces it.</span>
+<span id="L189"><span class="lineNum">     189</span>              :   [[nodiscard]] auto fileSystem() -&gt; QFileSystemModel &amp; { return *m_fs; }</span>
+<span id="L190"><span class="lineNum">     190</span>              :   /// @return The tree view.</span>
+<span id="L191"><span class="lineNum">     191</span>              :   [[nodiscard]] auto view() const -&gt; QTreeView * { return m_view; }</span>
+<span id="L192"><span class="lineNum">     192</span>              : </span>
+<span id="L193"><span class="lineNum">     193</span>              : signals:</span>
+<span id="L194"><span class="lineNum">     194</span>              :   /**</span>
+<span id="L195"><span class="lineNum">     195</span>              :    * @brief The file system model the view shows finished listing a folder;</span>
+<span id="L196"><span class="lineNum">     196</span>              :    *        also once for the store root after reload() swapped models.</span>
+<span id="L197"><span class="lineNum">     197</span>              :    * @param path Absolute folder path.</span>
+<span id="L198"><span class="lineNum">     198</span>              :    */</span>
+<span id="L199"><span class="lineNum">     199</span>              :   void directoryLoaded(const QString &amp;path);</span>
+<span id="L200"><span class="lineNum">     200</span>              :   /**</span>
+<span id="L201"><span class="lineNum">     201</span>              :    * @brief After a reload() the current entry or folder could not be shown</span>
+<span id="L202"><span class="lineNum">     202</span>              :    *        again: it was removed or renamed, or its folder was not listed</span>
+<span id="L203"><span class="lineNum">     203</span>              :    *        yet. Nothing is current then, so currentDir() gives the store</span>
+<span id="L204"><span class="lineNum">     204</span>              :    *        root, and a menu opened on that entry must not act on the root</span>
+<span id="L205"><span class="lineNum">     205</span>              :    *        instead. One that still exists is made current again if it</span>
+<span id="L206"><span class="lineNum">     206</span>              :    *        shows once the listings still under way at the swap are in.</span>
+<span id="L207"><span class="lineNum">     207</span>              :    * @param path Absolute path the current entry had.</span>
+<span id="L208"><span class="lineNum">     208</span>              :    */</span>
+<span id="L209"><span class="lineNum">     209</span>              :   void currentEntryLost(const QString &amp;path);</span>
+<span id="L210"><span class="lineNum">     210</span>              :   /**</span>
+<span id="L211"><span class="lineNum">     211</span>              :    * @brief While a filter is set, folders finished listing and the filter</span>
+<span id="L212"><span class="lineNum">     212</span>              :    *        ran again: rows it hid may show now, collapsed.</span>
+<span id="L213"><span class="lineNum">     213</span>              :    */</span>
+<span id="L214"><span class="lineNum">     214</span>              :   void searchRefreshed();</span>
+<span id="L215"><span class="lineNum">     215</span>              : </span>
+<span id="L216"><span class="lineNum">     216</span>              : private:</span>
+<span id="L217"><span class="lineNum">     217</span>              :   friend class tst_storetree;</span>
+<span id="L218"><span class="lineNum">     218</span>              :   friend class tst_mainwindow;</span>
+<span id="L219"><span class="lineNum">     219</span>              : </span>
+<span id="L220"><span class="lineNum">     220</span>              :   /**</span>
+<span id="L221"><span class="lineNum">     221</span>              :    * @brief A file system model as the tree uses it: `*.gpg` only, and not</span>
+<span id="L222"><span class="lineNum">     222</span>              :    *        watching (see the class description).</span>
+<span id="L223"><span class="lineNum">     223</span>              :    * @return The new model, not rooted yet.</span>
+<span id="L224"><span class="lineNum">     224</span>              :    */</span>
+<span id="L225"><span class="lineNum">     225</span>              :   auto makeModel() -&gt; std::unique_ptr&lt;QFileSystemModel&gt;;</span>
+<span id="L226"><span class="lineNum">     226</span>              :   /**</span>
+<span id="L227"><span class="lineNum">     227</span>              :    * @brief Hide the size, type and date columns and sort by name, once a</span>
+<span id="L228"><span class="lineNum">     228</span>              :    *        source model is attached.</span>
+<span id="L229"><span class="lineNum">     229</span>              :    */</span>
+<span id="L230"><span class="lineNum">     230</span>              :   void setUpColumns();</span>
+<span id="L231"><span class="lineNum">     231</span>              :   /**</span>
+<span id="L232"><span class="lineNum">     232</span>              :    * @brief Watch @p dir from now on, as the shown model has listed it.</span>
+<span id="L233"><span class="lineNum">     233</span>              :    * @param dir Absolute folder path.</span>
+<span id="L234"><span class="lineNum">     234</span>              :    */</span>
+<span id="L235"><span class="lineNum">     235</span>              :   void watchDir(const QString &amp;dir);</span>
+<span id="L236"><span class="lineNum">     236</span>              :   /**</span>
+<span id="L237"><span class="lineNum">     237</span>              :    * @brief Swap in the model reload() built, restoring the view.</span>
+<span id="L238"><span class="lineNum">     238</span>              :    */</span>
+<span id="L239"><span class="lineNum">     239</span>              :   void swapInFresh();</span>
+<span id="L240"><span class="lineNum">     240</span>              :   /**</span>
+<span id="L241"><span class="lineNum">     241</span>              :    * @brief The watched folders the view shows expanded, for swapInFresh().</span>
+<span id="L242"><span class="lineNum">     242</span>              :    * @return Their absolute paths, parents before their children.</span>
+<span id="L243"><span class="lineNum">     243</span>              :    */</span>
+<span id="L244"><span class="lineNum">     244</span>              :   [[nodiscard]] auto expandedDirs() const -&gt; QStringList;</span>
+<span id="L245"><span class="lineNum">     245</span>              :   /**</span>
+<span id="L246"><span class="lineNum">     246</span>              :    * @brief Stop watching the folders that no longer exist.</span>
+<span id="L247"><span class="lineNum">     247</span>              :    */</span>
+<span id="L248"><span class="lineNum">     248</span>              :   void unwatchGoneDirs();</span>
+<span id="L249"><span class="lineNum">     249</span>              :   /**</span>
+<span id="L250"><span class="lineNum">     250</span>              :    * @brief The shown model listed @p path: watch it, list it in a model</span>
+<span id="L251"><span class="lineNum">     251</span>              :    *        being built too, and filter again once the listings a swap did</span>
+<span id="L252"><span class="lineNum">     252</span>              :    *        not wait for are done.</span>
+<span id="L253"><span class="lineNum">     253</span>              :    * @param path Absolute folder path.</span>
+<span id="L254"><span class="lineNum">     254</span>              :    */</span>
+<span id="L255"><span class="lineNum">     255</span>              :   void shownListed(const QString &amp;path);</span>
+<span id="L256"><span class="lineNum">     256</span>              :   /**</span>
+<span id="L257"><span class="lineNum">     257</span>              :    * @brief Have the shown model list every folder at or below @p folder</span>
+<span id="L258"><span class="lineNum">     258</span>              :    *        that it has not listed yet, for a search. A folder still to be</span>
+<span id="L259"><span class="lineNum">     259</span>              :    *        listed is asked for; its own folders follow from shownListed()</span>
+<span id="L260"><span class="lineNum">     260</span>              :    *        when it is in. A link is not entered, as the proxy never shows</span>
+<span id="L261"><span class="lineNum">     261</span>              :    *        what is behind one.</span>
+<span id="L262"><span class="lineNum">     262</span>              :    * @param folder Index in the shown file system model.</span>
+<span id="L263"><span class="lineNum">     263</span>              :    */</span>
+<span id="L264"><span class="lineNum">     264</span>              :   void listFoldersBelow(const QModelIndex &amp;folder);</span>
+<span id="L265"><span class="lineNum">     265</span>              :   /**</span>
+<span id="L266"><span class="lineNum">     266</span>              :    * @brief m_searchRefresh fired: filter again when listings came in since</span>
+<span id="L267"><span class="lineNum">     267</span>              :    *        the last pass, and tell with searchRefreshed().</span>
+<span id="L268"><span class="lineNum">     268</span>              :    */</span>
+<span id="L269"><span class="lineNum">     269</span>              :   void refreshSearch();</span>
+<span id="L270"><span class="lineNum">     270</span>              :   /**</span>
+<span id="L271"><span class="lineNum">     271</span>              :    * @brief The proxy shows more rows: keepRoot(), and during a search have</span>
+<span id="L272"><span class="lineNum">     272</span>              :    *        searchRefreshed() follow, as rows that come to show are</span>
+<span id="L273"><span class="lineNum">     273</span>              :    *        collapsed.</span>
+<span id="L274"><span class="lineNum">     274</span>              :    */</span>
+<span id="L275"><span class="lineNum">     275</span>              :   void shownRowsInserted();</span>
+<span id="L276"><span class="lineNum">     276</span>              :   /**</span>
+<span id="L277"><span class="lineNum">     277</span>              :    * @brief Root the view at the store again when it lost that root: a</span>
+<span id="L278"><span class="lineNum">     278</span>              :    *        filter that hides the whole store leaves the view without one,</span>
+<span id="L279"><span class="lineNum">     279</span>              :    *        and rows shown later would appear from the file system root</span>
+<span id="L280"><span class="lineNum">     280</span>              :    *        down.</span>
+<span id="L281"><span class="lineNum">     281</span>              :    */</span>
+<span id="L282"><span class="lineNum">     282</span>              :   void keepRoot() const;</span>
+<span id="L283"><span class="lineNum">     283</span>              :   /**</span>
+<span id="L284"><span class="lineNum">     284</span>              :    * @brief Make the entry a swap could not show current again, once it</span>
+<span id="L285"><span class="lineNum">     285</span>              :    *        shows. The wait ends when the listings the swap did not wait for</span>
+<span id="L286"><span class="lineNum">     286</span>              :    *        are in, or when another entry is made current, even one</span>
+<span id="L287"><span class="lineNum">     287</span>              :    *        deselected since.</span>
+<span id="L288"><span class="lineNum">     288</span>              :    */</span>
+<span id="L289"><span class="lineNum">     289</span>              :   void restoreCurrent();</span>
+<span id="L290"><span class="lineNum">     290</span>              : </span>
+<span id="L291"><span class="lineNum">     291</span>              :   /** @brief The tree view this object drives; owned by the main window. */</span>
+<span id="L292"><span class="lineNum">     292</span>              :   QTreeView *m_view;</span>
+<span id="L293"><span class="lineNum">     293</span>              :   /**</span>
+<span id="L294"><span class="lineNum">     294</span>              :    * @brief Source model over the store directory, filtered to `*.gpg`;</span>
+<span id="L295"><span class="lineNum">     295</span>              :    *        replaced by setStore() and reload().</span>
+<span id="L296"><span class="lineNum">     296</span>              :    */</span>
+<span id="L297"><span class="lineNum">     297</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fs;</span>
 <span id="L298"><span class="lineNum">     298</span>              :   /**</span>
-<span id="L299"><span class="lineNum">     299</span>              :    * @brief Gathers the listings and the rows that come in during a search</span>
-<span id="L300"><span class="lineNum">     300</span>              :    *        into one refreshSearch().</span>
+<span id="L299"><span class="lineNum">     299</span>              :    * @brief The model reload() replaced, kept until the next one: a caller</span>
+<span id="L300"><span class="lineNum">     300</span>              :    *        still holding it reads stale rows instead of freed memory.</span>
 <span id="L301"><span class="lineNum">     301</span>              :    */</span>
-<span id="L302"><span class="lineNum">     302</span>              :   QTimer m_searchRefresh;</span>
-<span id="L303"><span class="lineNum">     303</span>              :   /** @brief A folder was listed since the filter last ran. */</span>
-<span id="L304"><span class="lineNum">     304</span>              :   bool m_searchStale = false;</span>
-<span id="L305"><span class="lineNum">     305</span>              :   /** @brief refreshSearch() is filtering: its own row changes do not count. */</span>
-<span id="L306"><span class="lineNum">     306</span>              :   bool m_refreshing = false;</span>
-<span id="L307"><span class="lineNum">     307</span>              :   /**</span>
-<span id="L308"><span class="lineNum">     308</span>              :    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the</span>
-<span id="L309"><span class="lineNum">     309</span>              :    *        search filter and handles drag and drop.</span>
-<span id="L310"><span class="lineNum">     310</span>              :    */</span>
-<span id="L311"><span class="lineNum">     311</span>              :   StoreModel m_proxy;</span>
-<span id="L312"><span class="lineNum">     312</span>              :   /** @brief Absolute store directory last passed to setStore(). */</span>
-<span id="L313"><span class="lineNum">     313</span>              :   QString m_store;</span>
-<span id="L314"><span class="lineNum">     314</span>              : };</span>
-<span id="L315"><span class="lineNum">     315</span>              : </span>
-<span id="L316"><span class="lineNum">     316</span>              : #endif // SRC_STORETREE_H_</span>
+<span id="L302"><span class="lineNum">     302</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_retired;</span>
+<span id="L303"><span class="lineNum">     303</span>              :   /** @brief The model reload() is building, until it is swapped in. */</span>
+<span id="L304"><span class="lineNum">     304</span>              :   std::unique_ptr&lt;QFileSystemModel&gt; m_fresh;</span>
+<span id="L305"><span class="lineNum">     305</span>              :   /** @brief Folders m_fresh still has to list before the swap. */</span>
+<span id="L306"><span class="lineNum">     306</span>              :   QSet&lt;QString&gt; m_freshPending;</span>
+<span id="L307"><span class="lineNum">     307</span>              :   /** @brief Folders still being listed when m_fresh was swapped in. */</span>
+<span id="L308"><span class="lineNum">     308</span>              :   QSet&lt;QString&gt; m_stillListing;</span>
+<span id="L309"><span class="lineNum">     309</span>              :   /** @brief The current entry a swap could not show yet. */</span>
+<span id="L310"><span class="lineNum">     310</span>              :   QString m_restoreCurrent;</span>
+<span id="L311"><span class="lineNum">     311</span>              :   /** @brief A reload() came while m_fresh was built: run one after it. */</span>
+<span id="L312"><span class="lineNum">     312</span>              :   bool m_reloadAgain = false;</span>
+<span id="L313"><span class="lineNum">     313</span>              :   /** @brief Ends the wait for m_fresh: it is swapped in as it is. */</span>
+<span id="L314"><span class="lineNum">     314</span>              :   QTimer m_freshDeadline;</span>
+<span id="L315"><span class="lineNum">     315</span>              :   /**</span>
+<span id="L316"><span class="lineNum">     316</span>              :    * @brief The folders the shown model has listed; reload() lists all of</span>
+<span id="L317"><span class="lineNum">     317</span>              :    *        them again.</span>
+<span id="L318"><span class="lineNum">     318</span>              :    */</span>
+<span id="L319"><span class="lineNum">     319</span>              :   QFileSystemWatcher m_watcher;</span>
+<span id="L320"><span class="lineNum">     320</span>              :   /** @brief Waits for the watched folders to be quiet, then reload(). */</span>
+<span id="L321"><span class="lineNum">     321</span>              :   QTimer m_reloadTimer;</span>
+<span id="L322"><span class="lineNum">     322</span>              :   /**</span>
+<span id="L323"><span class="lineNum">     323</span>              :    * @brief Gathers the listings and the rows that come in during a search</span>
+<span id="L324"><span class="lineNum">     324</span>              :    *        into one refreshSearch().</span>
+<span id="L325"><span class="lineNum">     325</span>              :    */</span>
+<span id="L326"><span class="lineNum">     326</span>              :   QTimer m_searchRefresh;</span>
+<span id="L327"><span class="lineNum">     327</span>              :   /** @brief A folder was listed since the filter last ran. */</span>
+<span id="L328"><span class="lineNum">     328</span>              :   bool m_searchStale = false;</span>
+<span id="L329"><span class="lineNum">     329</span>              :   /** @brief refreshSearch() is filtering: its own row changes do not count. */</span>
+<span id="L330"><span class="lineNum">     330</span>              :   bool m_refreshing = false;</span>
+<span id="L331"><span class="lineNum">     331</span>              :   /**</span>
+<span id="L332"><span class="lineNum">     332</span>              :    * @brief Proxy the view shows: hides `.git`, strips `.gpg`, applies the</span>
+<span id="L333"><span class="lineNum">     333</span>              :    *        search filter and handles drag and drop.</span>
+<span id="L334"><span class="lineNum">     334</span>              :    */</span>
+<span id="L335"><span class="lineNum">     335</span>              :   StoreModel m_proxy;</span>
+<span id="L336"><span class="lineNum">     336</span>              :   /** @brief Absolute store directory last passed to setStore(). */</span>
+<span id="L337"><span class="lineNum">     337</span>              :   QString m_store;</span>
+<span id="L338"><span class="lineNum">     338</span>              : };</span>
+<span id="L339"><span class="lineNum">     339</span>              : </span>
+<span id="L340"><span class="lineNum">     340</span>              : #endif // SRC_STORETREE_H_</span>
         </pre>
               </td>
             </tr>

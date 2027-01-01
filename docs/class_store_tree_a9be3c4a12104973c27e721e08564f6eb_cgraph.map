@@ -1,42 +1,45 @@
 <map id="StoreTree::StoreTree" name="StoreTree::StoreTree">
-<area shape="rect" id="Node000001" title="Attach the proxy model to the view and set its look: hidden header, indentation, scroll bars,..." alt="" coords="5,201,157,229"/>
-<area shape="rect" id="Node000002" href="$class_store_tree.html#acde0f437ed625c18a43c284b562c1d02" title="A file system model as the tree uses it: *.gpg only, and not watching (see the class description)." alt="" coords="205,175,371,202"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,203,191,200,187,203,159,208"/>
-<area shape="rect" id="Node000018" href="$class_store_tree.html#aa93e44448a60d9e87d003529b5364ce1" title=" " alt="" coords="227,227,348,254"/>
-<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="156,222,215,230,210,233,158,227"/>
-<area shape="rect" id="Node000003" href="$class_store_tree.html#a108f2dc2ddfff8c0010640c253707680" title="The shown model listed path: watch it, list it in a model being built too, and filter again once the ..." alt="" coords="419,136,590,164"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,172,411,166,406,168,370,177"/>
-<area shape="rect" id="Node000012" href="$class_store_tree.html#a257949e8588be4692744e1a98630cc04" title="Swap in the model reload() built, restoring the view." alt="" coords="419,213,590,241"/>
-<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="368,200,411,209,406,211,369,206"/>
-<area shape="rect" id="Node000004" href="$class_store_tree.html#a81c25204e753e2bfd4baf4122282246d" title="The file system model the view shows finished listing a folder; also once for the store root after re..." alt="" coords="652,57,847,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="538,133,637,95,670,88,665,91,639,100,540,138"/>
-<area shape="rect" id="Node000005" href="$class_store_tree.html#ae050334a88f5a3a672235f2b8b20f8b1" title="Have the shown model list every folder at or below folder that it has not listed yet,..." alt="" coords="651,109,848,137"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="590,138,638,135,633,136,592,143"/>
-<area shape="rect" id="Node000007" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th..." alt="" coords="657,161,842,189"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="590,156,645,163,639,165,591,161"/>
-<area shape="rect" id="Node000010" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="657,213,842,241"/>
-<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="540,162,639,198,671,209,665,209,638,203,540,167"/>
-<area shape="rect" id="Node000011" href="$class_store_tree.html#ac2e89d4ed3c49669aa33458a2d525644" title="Watch dir from now on, as the shown model has listed it." alt="" coords="675,5,824,33"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="518,133,568,89,601,64,637,43,663,35,659,38,640,48,604,69,571,93,522,137"/>
-<area shape="rect" id="Node000006" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="909,109,1054,137"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="848,121,896,123,891,124,849,126"/>
-<area shape="rect" id="Node000008" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it...." alt="" coords="909,161,1055,189"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="842,173,896,175,891,176,843,178"/>
-<area shape="rect" id="Node000009" href="$class_store_tree.html#a064a3e4030477824c7620b75fd91cab3" title="Root the view at the store again when it lost that root: a filter that hides the whole store leaves t..." alt="" coords="1103,161,1254,189"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1055,173,1090,175,1085,176,1056,178"/>
-<area shape="poly" id="edge13_Node000012_Node000004" title=" " alt="" coords="535,211,562,194,588,173,603,153,610,134,619,114,637,96,645,94,649,91,640,100,623,117,615,136,608,156,592,177,566,199,538,215"/>
-<area shape="poly" id="edge15_Node000012_Node000005" title=" " alt="" coords="527,211,586,175,637,147,664,141,659,143,639,152,588,180,530,215"/>
-<area shape="poly" id="edge16_Node000012_Node000007" title=" " alt="" coords="573,210,668,192,663,194,574,215"/>
-<area shape="poly" id="edge17_Node000012_Node000010" title=" " alt="" coords="590,225,644,227,639,228,591,230"/>
-<area shape="poly" id="edge21_Node000012_Node000011" title=" " alt="" coords="539,210,565,195,588,173,599,156,605,140,609,108,614,76,623,60,637,44,663,30,658,33,640,48,627,63,620,77,614,108,610,141,604,159,592,177,568,199,542,215"/>
-<area shape="rect" id="Node000013" href="$class_store_tree.html#ad9e7bd3f2ed64547882cbec40acd4420" title="After a reload() the current entry or folder could not be shown again: it was removed or renamed,..." alt="" coords="651,265,848,293"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="573,239,668,261,663,262,574,244"/>
-<area shape="rect" id="Node000014" href="$class_store_tree.html#acde810181ddd80189e1a08aca1353b3f" title="The watched folders the view shows expanded, for swapInFresh()." alt="" coords="659,317,840,345"/>
-<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="526,239,577,271,639,302,664,313,659,313,637,307,575,275,526,244"/>
-<area shape="rect" id="Node000015" href="$class_store_model.html#a71787f93027b50575cfbdcbb1d8de071" title="Initialize model with source model and store path." alt="" coords="638,369,861,397"/>
-<area shape="poly" id="edge18_Node000012_Node000015" title=" " alt="" coords="517,239,566,296,601,328,640,354,655,364,650,363,637,359,598,332,563,300,515,244"/>
-<area shape="rect" id="Node000016" href="$class_store_tree.html#ad5614f60f33ac1a89e1f94bf52c09b13" title="Hide the size, type and date columns and sort by name, once a source model is attached." alt="" coords="657,421,842,449"/>
-<area shape="poly" id="edge19_Node000012_Node000016" title=" " alt="" coords="513,239,532,275,559,320,595,367,640,406,651,415,646,414,637,411,591,371,554,323,527,277,511,244"/>
-<area shape="rect" id="Node000017" href="$class_store_tree.html#a967132374ae9a9425cc864e7c9e1b87d" title="Stop watching the folders that no longer exist." alt="" coords="647,473,852,501"/>
-<area shape="poly" id="edge20_Node000012_Node000017" title=" " alt="" coords="511,239,526,284,551,343,589,406,613,434,640,458,649,467,644,465,637,463,609,438,585,409,547,345,521,286,509,244"/>
+<area shape="rect" id="Node000001" title="Attach the proxy model to the view and set its look: hidden header, indentation, scroll bars,..." alt="" coords="5,215,157,242"/>
+<area shape="rect" id="Node000002" href="$class_store_tree.html#acde0f437ed625c18a43c284b562c1d02" title="A file system model as the tree uses it: *.gpg only, and not watching (see the class description)." alt="" coords="205,188,371,216"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,216,191,213,187,216,159,221"/>
+<area shape="rect" id="Node000019" href="$class_store_tree.html#aa93e44448a60d9e87d003529b5364ce1" title=" " alt="" coords="227,240,348,268"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="156,235,214,243,210,246,158,240"/>
+<area shape="rect" id="Node000003" href="$class_store_tree.html#a108f2dc2ddfff8c0010640c253707680" title="The shown model listed path: watch it, list it in a model being built too, and filter again once the ..." alt="" coords="419,149,590,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,185,411,179,406,182,370,190"/>
+<area shape="rect" id="Node000013" href="$class_store_tree.html#a257949e8588be4692744e1a98630cc04" title="Swap in the model reload() built, restoring the view." alt="" coords="419,227,590,254"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="368,214,411,223,406,224,370,219"/>
+<area shape="rect" id="Node000004" href="$class_store_tree.html#a81c25204e753e2bfd4baf4122282246d" title="The file system model the view shows finished listing a folder; also once for the store root after re..." alt="" coords="652,213,847,241"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="555,175,639,198,675,209,670,210,638,203,556,180"/>
+<area shape="rect" id="Node000005" href="$class_store_tree.html#ae050334a88f5a3a672235f2b8b20f8b1" title="Have the shown model list every folder at or below folder that it has not listed yet,..." alt="" coords="651,5,848,33"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="516,147,565,96,599,68,637,43,657,37,652,40,640,48,602,72,569,100,520,151"/>
+<area shape="rect" id="Node000007" href="$class_store_tree.html#a8e6aa32dc18334b18fcf796e2615c1d8" title="Make the entry a swap could not show current again, once it shows. The wait ends when the listings th..." alt="" coords="657,57,842,85"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="530,146,579,121,637,95,667,88,662,91,639,100,581,125,533,151"/>
+<area shape="rect" id="Node000011" href="$class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" title="Set the source filesystem root and map it to a proxy index." alt="" coords="657,109,842,137"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="590,147,648,139,644,141,592,152"/>
+<area shape="rect" id="Node000012" href="$class_store_tree.html#ac2e89d4ed3c49669aa33458a2d525644" title="Watch dir from now on, as the shown model has listed it." alt="" coords="675,161,824,189"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="590,165,662,170,657,172,591,170"/>
+<area shape="rect" id="Node000006" href="$class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul..." alt="" coords="927,5,1072,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="848,17,914,18,908,20,849,22"/>
+<area shape="rect" id="Node000008" href="$class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" title="The view index for an absolute path, or invalid when the file system model does not (yet) know it...." alt="" coords="926,57,1072,85"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="842,69,913,70,908,72,843,74"/>
+<area shape="rect" id="Node000010" href="$class_store_tree.html#ab4eaac3815bc2d09b5002acdb26ad037" title="The row the user picked: the view&#39;s current index while it is selected too." alt="" coords="909,264,1090,292"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="836,83,862,96,904,130,939,172,967,213,987,251,982,249,962,216,935,175,900,134,859,100,836,88"/>
+<area shape="rect" id="Node000009" href="$class_store_tree.html#a064a3e4030477824c7620b75fd91cab3" title="Root the view at the store again when it lost that root: a filter that hides the whole store leaves t..." alt="" coords="1138,57,1289,85"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1072,69,1125,71,1120,72,1073,74"/>
+<area shape="poly" id="edge14_Node000013_Node000004" title=" " alt="" coords="590,233,639,233,634,234,591,238"/>
+<area shape="poly" id="edge16_Node000013_Node000005" title=" " alt="" coords="539,224,565,208,588,187,600,168,606,150,609,114,613,79,622,61,636,44,641,43,646,40,640,48,626,64,618,81,614,115,611,151,605,170,592,190,568,212,542,228"/>
+<area shape="poly" id="edge17_Node000013_Node000007" title=" " alt="" coords="536,224,563,208,588,187,603,163,610,140,618,118,637,96,648,91,644,94,640,100,622,120,615,142,608,165,592,190,566,212,539,228"/>
+<area shape="poly" id="edge19_Node000013_Node000010" title=" " alt="" coords="513,252,531,287,558,331,594,374,616,392,640,406,698,429,748,436,799,427,860,406,897,386,929,359,978,306,982,303,933,362,900,390,862,411,800,433,748,441,697,434,637,411,613,396,590,377,553,334,526,290,511,257"/>
+<area shape="poly" id="edge18_Node000013_Node000011" title=" " alt="" coords="530,224,589,186,612,166,637,148,658,141,653,144,640,152,615,170,592,191,533,228"/>
+<area shape="poly" id="edge23_Node000013_Node000012" title=" " alt="" coords="553,224,638,199,674,192,669,194,639,204,555,228"/>
+<area shape="rect" id="Node000014" href="$class_store_tree.html#ad9e7bd3f2ed64547882cbec40acd4420" title="After a reload() the current entry or folder could not be shown again: it was removed or renamed,..." alt="" coords="651,471,848,498"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="512,252,529,293,555,346,592,403,615,428,640,450,660,465,655,464,637,455,611,432,588,406,551,349,524,295,510,257"/>
+<area shape="rect" id="Node000015" href="$class_store_tree.html#acde810181ddd80189e1a08aca1353b3f" title="The watched folders the view shows expanded, for swapInFresh()." alt="" coords="659,523,840,550"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="510,253,523,303,547,372,564,409,585,446,610,479,640,508,648,516,643,514,637,512,606,483,581,449,559,412,542,374,518,305,507,257"/>
+<area shape="rect" id="Node000016" href="$class_store_model.html#a71787f93027b50575cfbdcbb1d8de071" title="Initialize model with source model and store path." alt="" coords="638,265,861,293"/>
+<area shape="poly" id="edge20_Node000013_Node000016" title=" " alt="" coords="590,251,645,262,640,263,591,257"/>
+<area shape="rect" id="Node000017" href="$class_store_tree.html#ad5614f60f33ac1a89e1f94bf52c09b13" title="Hide the size, type and date columns and sort by name, once a source model is attached." alt="" coords="657,317,842,345"/>
+<area shape="poly" id="edge21_Node000013_Node000017" title=" " alt="" coords="532,252,582,277,639,302,667,313,662,313,637,307,579,282,532,258"/>
+<area shape="rect" id="Node000018" href="$class_store_tree.html#a967132374ae9a9425cc864e7c9e1b87d" title="Stop watching the folders that no longer exist." alt="" coords="647,369,852,397"/>
+<area shape="poly" id="edge22_Node000013_Node000018" title=" " alt="" coords="519,252,569,303,602,331,640,354,657,364,652,364,637,359,599,335,565,307,517,257"/>
 </map>

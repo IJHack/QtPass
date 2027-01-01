@@ -1,0 +1,7 @@
+<map id="UsersDialog::showFolder" name="UsersDialog::showFolder">
+<area shape="rect" id="Node000001" title="Say at the top which recipient list OK writes: the store&#39;s, or a folder&#39;s by its path in the store." alt="" coords="5,5,188,33"/>
+<area shape="rect" id="Node000002" href="$class_util.html#ad56543fef6f716ae7acb2e201cdf965e" title="A name or path from the store, as a label or list shows it: one line, at most max characters." alt="" coords="236,5,369,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,17,223,19,218,19,188,22"/>
+<area shape="rect" id="Node000003" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="417,5,544,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,17,404,19,399,19,370,22"/>
+</map>

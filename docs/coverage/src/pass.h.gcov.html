@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-28 20:23:27</td>
+            <td class="headerValue">2027-01-01 18:42:43</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -204,8 +204,8 @@
 <span id="L122"><span class="lineNum">     122</span>                 :             :    * their own process.</span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :    * @return A copy of the environment.</span>
 <span id="L124"><span class="lineNum">     124</span>                 :             :    */</span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1341 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1341 :     return withCurrentGitPin(env);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1351 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1351 :     return withCurrentGitPin(env);</span></span>
 <span id="L127"><span class="lineNum">     127</span>                 :             :   }</span>
 <span id="L128"><span class="lineNum">     128</span>                 :             : </span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :   /**</span>
@@ -601,7 +601,7 @@
 <span id="L519"><span class="lineNum">     519</span>                 :             :    * @param secret Include secret keys.</span>
 <span id="L520"><span class="lineNum">     520</span>                 :             :    * @return List of matching keys.</span>
 <span id="L521"><span class="lineNum">     521</span>                 :             :    */</span>
-<span id="L522"><span class="lineNum">     522</span>                 :<span class="tlaGNC">         146 :   auto listKeys(const QString &amp;keystring = &quot;&quot;, bool secret = false)</span></span>
+<span id="L522"><span class="lineNum">     522</span>                 :<span class="tlaGNC">         166 :   auto listKeys(const QString &amp;keystring = &quot;&quot;, bool secret = false)</span></span>
 <span id="L523"><span class="lineNum">     523</span>                 :             :       -&gt; QList&lt;UserInfo&gt;;</span>
 <span id="L524"><span class="lineNum">     524</span>                 :             :   /**</span>
 <span id="L525"><span class="lineNum">     525</span>                 :             :    * @brief Update environment for subprocesses.</span>
@@ -710,7 +710,7 @@
 <span id="L628"><span class="lineNum">     628</span>                 :             :    * @brief What a dialog may do with the list of a folder</span>
 <span id="L629"><span class="lineNum">     629</span>                 :             :    * (recipientsForEditing()).</span>
 <span id="L630"><span class="lineNum">     630</span>                 :             :    */</span>
-<span id="L631"><span class="lineNum">     631</span>                 :<span class="tlaGNC">         177 :   struct RecipientsForEditing {</span></span>
+<span id="L631"><span class="lineNum">     631</span>                 :<span class="tlaGNC">         197 :   struct RecipientsForEditing {</span></span>
 <span id="L632"><span class="lineNum">     632</span>                 :             :     /** @brief How the list on disk stood up. */</span>
 <span id="L633"><span class="lineNum">     633</span>                 :             :     enum class State {</span>
 <span id="L634"><span class="lineNum">     634</span>                 :             :       /** @brief No signing key: the list as it is. */</span>

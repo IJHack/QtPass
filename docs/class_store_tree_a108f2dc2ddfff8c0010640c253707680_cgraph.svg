@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="616" data-view-height="185" data-section-id="dynsection-38">
+<svg id="graph" class="graph" data-view-width="642" data-view-height="185" data-section-id="dynsection-40">
 <g id="viewport">
 <title>StoreTree::shownListed</title>
 <!-- Node1 -->
@@ -113,30 +113,12 @@
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" target="_top" xlink:title="Set the source filesystem root and map it to a proxy index.">
-<polygon fill="white" stroke="#666666" points="308,-59.75 169,-59.75 169,-39 308,-39 308,-59.75"/>
-<text xml:space="preserve" text-anchor="middle" x="238.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::rootIndexFor</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node8 -->
-<g id="edge7_Node000001_Node000008" class="edge">
-<title>Node1&#45;&gt;Node8</title>
-<g id="a_edge7_Node000001_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M113.23,-77.51C133.4,-72.95 157.06,-67.59 178.3,-62.78"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="179.02,-66.2 188,-60.58 177.48,-59.38 179.02,-66.2"/>
-</a>
-</g>
-</g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="class_store_tree.html#ac2e89d4ed3c49669aa33458a2d525644" target="_top" xlink:title="Watch dir from now on, as the shown model has listed it.">
-<polygon fill="white" stroke="#666666" points="294.12,-20.75 182.88,-20.75 182.88,0 294.12,0 294.12,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="238.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::watchDir</text>
+<g id="a_Node000009"><a xlink:href="class_store_model.html#a9830413c7cf960e473adfa98311c3bcd" target="_top" xlink:title="Set the source filesystem root and map it to a proxy index.">
+<polygon fill="white" stroke="#666666" points="308,-59.75 169,-59.75 169,-39 308,-39 308,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="238.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::rootIndexFor</text>
 </a>
 </g>
 </g>
@@ -144,6 +126,24 @@
 <g id="edge8_Node000001_Node000009" class="edge">
 <title>Node1&#45;&gt;Node9</title>
 <g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M113.23,-77.51C133.4,-72.95 157.06,-67.59 178.3,-62.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="179.02,-66.2 188,-60.58 177.48,-59.38 179.02,-66.2"/>
+</a>
+</g>
+</g>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="class_store_tree.html#ac2e89d4ed3c49669aa33458a2d525644" target="_top" xlink:title="Watch dir from now on, as the shown model has listed it.">
+<polygon fill="white" stroke="#666666" points="294.12,-20.75 182.88,-20.75 182.88,0 294.12,0 294.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="238.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::watchDir</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node10 -->
+<g id="edge9_Node000001_Node000010" class="edge">
+<title>Node1&#45;&gt;Node10</title>
+<g id="a_edge9_Node000001_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M80.74,-77.59C99.72,-64.79 133.23,-43.53 164.5,-30.38 169.46,-28.29 174.71,-26.36 180.01,-24.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="180.98,-27.95 189.49,-21.62 178.9,-21.27 180.98,-27.95"/>
 </a>
@@ -153,8 +153,8 @@
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="class_util.html#aa9ae92951eb0e849c1e4f35d10c4192d" target="_top" xlink:title="Whether path names a symbolic link or NTFS junction, with or without a trailing separator (which woul...">
-<polygon fill="white" stroke="#666666" points="457.88,-137.75 348.88,-137.75 348.88,-117 457.88,-117 457.88,-137.75"/>
-<text xml:space="preserve" text-anchor="middle" x="403.38" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::isLinkedFolder</text>
+<polygon fill="white" stroke="#666666" points="471,-137.75 362,-137.75 362,-117 471,-117 471,-137.75"/>
+<text xml:space="preserve" text-anchor="middle" x="416.5" y="-124.25" font-family="Helvetica,sans-Serif" font-size="10.00">Util::isLinkedFolder</text>
 </a>
 </g>
 </g>
@@ -162,8 +162,8 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M312.84,-127.38C320.89,-127.38 329.06,-127.38 337.01,-127.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="336.95,-130.88 346.95,-127.38 336.95,-123.88 336.95,-130.88"/>
+<path fill="none" stroke="#63b8ff" d="M312.87,-127.38C325.23,-127.38 337.99,-127.38 350.14,-127.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="350.05,-130.88 360.05,-127.38 350.05,-123.88 350.05,-130.88"/>
 </a>
 </g>
 </g>
@@ -171,8 +171,8 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="class_store_tree.html#ad5caeb51eea88edf2233336ca8b59ea0" target="_top" xlink:title="The view index for an absolute path, or invalid when the file system model does not (yet) know it....">
-<polygon fill="white" stroke="#666666" points="458.25,-98.75 348.5,-98.75 348.5,-78 458.25,-78 458.25,-98.75"/>
-<text xml:space="preserve" text-anchor="middle" x="403.38" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::indexFor</text>
+<polygon fill="white" stroke="#666666" points="471.38,-98.75 361.62,-98.75 361.62,-78 471.38,-78 471.38,-98.75"/>
+<text xml:space="preserve" text-anchor="middle" x="416.5" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::indexFor</text>
 </a>
 </g>
 </g>
@@ -180,8 +180,26 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M308.1,-88.38C317.62,-88.38 327.38,-88.38 336.84,-88.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="336.68,-91.88 346.68,-88.38 336.68,-84.88 336.68,-91.88"/>
+<path fill="none" stroke="#63b8ff" d="M308.05,-88.38C321.85,-88.38 336.32,-88.38 350.01,-88.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="349.78,-91.88 359.78,-88.38 349.78,-84.88 349.78,-91.88"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="class_store_tree.html#ab4eaac3815bc2d09b5002acdb26ad037" target="_top" xlink:title="The row the user picked: the view&#39;s current index while it is selected too.">
+<polygon fill="white" stroke="#666666" points="484.5,-59.75 348.5,-59.75 348.5,-39 484.5,-39 484.5,-59.75"/>
+<text xml:space="preserve" text-anchor="middle" x="416.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::selectedIndex</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node8 -->
+<g id="edge7_Node000005_Node000008" class="edge">
+<title>Node5&#45;&gt;Node8</title>
+<g id="a_edge7_Node000005_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M288.53,-77.51C309.23,-72.92 333.53,-67.54 355.31,-62.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="355.95,-66.16 364.95,-60.58 354.43,-59.32 355.95,-66.16"/>
 </a>
 </g>
 </g>
@@ -189,8 +207,8 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="class_store_tree.html#a064a3e4030477824c7620b75fd91cab3" target="_top" xlink:title="Root the view at the store again when it lost that root: a filter that hides the whole store leaves t...">
-<polygon fill="white" stroke="#666666" points="607.75,-98.75 494.25,-98.75 494.25,-78 607.75,-78 607.75,-98.75"/>
-<text xml:space="preserve" text-anchor="middle" x="551" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::keepRoot</text>
+<polygon fill="white" stroke="#666666" points="634,-98.75 520.5,-98.75 520.5,-78 634,-78 634,-98.75"/>
+<text xml:space="preserve" text-anchor="middle" x="577.25" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreTree::keepRoot</text>
 </a>
 </g>
 </g>
@@ -198,8 +216,8 @@
 <g id="edge6_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge6_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M458.6,-88.38C466.41,-88.38 474.52,-88.38 482.54,-88.38"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="482.27,-91.88 492.27,-88.38 482.27,-84.88 482.27,-91.88"/>
+<path fill="none" stroke="#63b8ff" d="M471.69,-88.38C483.65,-88.38 496.47,-88.38 508.89,-88.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="508.63,-91.88 518.63,-88.38 508.63,-84.88 508.63,-91.88"/>
 </a>
 </g>
 </g>

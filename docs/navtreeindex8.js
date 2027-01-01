@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"sshauthsock_8h.html":[4,0,1,97],
+"sshauthsock_8h_source.html":[4,0,1,97],
+"storemodel_8cpp.html":[4,0,1,98],
 "storemodel_8cpp.html#ac3e5b3139465e9a3eb1001a9390af539":[4,0,1,98,1],
 "storemodel_8cpp.html#ad9d1e6111aaf0f70629c2e982542ad04":[4,0,1,98,0],
 "storemodel_8cpp_source.html":[4,0,1,98],
@@ -246,8 +249,5 @@ var NAVTREEINDEX8 =
 "struct_rnp_crypto_1_1_key_info.html#a4b1cba6912f9edcbb4ef24ef74f83b5d":[1,0,6,0,0],
 "struct_rnp_crypto_1_1_key_info.html#a686e709d0a448165f7180fda6716504e":[1,0,6,0,9],
 "struct_rnp_crypto_1_1_key_info.html#a7d980ac8ea8a70dd00cb12f481c5d1d1":[1,0,6,0,3],
-"struct_rnp_crypto_1_1_key_info.html#a943cfdf357ad45a2230b93a9b292be21":[1,0,6,0,5],
-"struct_rnp_crypto_1_1_key_info.html#aa29c2c1758aef96d507b8061ebff708a":[1,0,6,0,7],
-"struct_rnp_crypto_1_1_key_info.html#ab97fc32ba4f37998331578f144c268bc":[1,0,6,0,2],
-"struct_rnp_crypto_1_1_key_info.html#acd2bc15989e8f1fbca3e258cec5ae258":[1,0,6,0,6]
+"struct_rnp_crypto_1_1_key_info.html#a943cfdf357ad45a2230b93a9b292be21":[1,0,6,0,5]
 };

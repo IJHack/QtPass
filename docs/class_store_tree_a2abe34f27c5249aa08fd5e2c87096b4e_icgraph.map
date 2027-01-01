@@ -1,0 +1,7 @@
+<map id="StoreTree::isShown" name="StoreTree::isShown">
+<area shape="rect" id="Node000001" title="Whether the tree draws a row: every folder above it is expanded. A row selected inside a folder that ..." alt="" coords="498,5,642,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#ae65d3d151c79c84cedefbe6999ae89f3" title="Toolbar/context&#45;menu &quot;Users&quot;: open UsersDialog for the current folder, unless it lies behind a link." alt="" coords="285,5,450,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,19,451,22,450,17,485,19"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,5,237,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="266,19,237,22,237,17,272,19"/>
+</map>

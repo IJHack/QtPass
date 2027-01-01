@@ -1,0 +1,5 @@
+<map id="UsersDialog::showFolder" name="UsersDialog::showFolder">
+<area shape="rect" id="Node000001" title="Say at the top which recipient list OK writes: the store&#39;s, or a folder&#39;s by its path in the store." alt="" coords="241,5,423,33"/>
+<area shape="rect" id="Node000002" href="$class_users_dialog.html#a03e8b70497881510ffc82e753e6f8296" title="Construct users dialog, saying what to preselect." alt="" coords="5,5,193,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,19,193,22,193,17,228,19"/>
+</map>

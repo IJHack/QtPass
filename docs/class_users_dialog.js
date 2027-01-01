@@ -33,6 +33,7 @@ var class_users_dialog =
     [ "selectRecipients", "class_users_dialog.html#a3c3a5d0fdc783f2ad1b52f59a4903d31", null ],
     [ "setAsideHeldTwice", "class_users_dialog.html#a5b102b0beca4cd35f90e68dab491eda0", null ],
     [ "setInitOnAccept", "class_users_dialog.html#ab30de74144c09f81f4d3324207e911cd", null ],
+    [ "showFolder", "class_users_dialog.html#a8b2cc4386d02b4abf0f9f5107f373956", null ],
     [ "showNestedLists", "class_users_dialog.html#a9a6a4c61df81a43cf26fc0bfccedae01", null ],
     [ "showRecipientWarning", "class_users_dialog.html#a3af163e9ad85e7f272460ba74c6fccc4", null ],
     [ "tickReached", "class_users_dialog.html#a4f0e135f567507483704f68176265038", null ],

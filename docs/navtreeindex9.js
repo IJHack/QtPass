@@ -1,5 +1,8 @@
 var NAVTREEINDEX9 =
 {
+"struct_rnp_crypto_1_1_key_info.html#aa29c2c1758aef96d507b8061ebff708a":[1,0,6,0,7],
+"struct_rnp_crypto_1_1_key_info.html#ab97fc32ba4f37998331578f144c268bc":[1,0,6,0,2],
+"struct_rnp_crypto_1_1_key_info.html#acd2bc15989e8f1fbca3e258cec5ae258":[1,0,6,0,6],
 "struct_rnp_crypto_1_1_key_info.html#aee7afe54a18baecbe98430898727a882":[1,0,6,0,8],
 "struct_store_drag_item.html":[1,3,6],
 "struct_store_drag_item.html#a67b80e2d0b8d10ca06559f0551e7e106":[1,3,6,2],
