@@ -45,6 +45,7 @@ private slots:
   void aRowThatIsOnlyCurrentIsNotThePickedFolder();
   void aRowInsideACollapsedFolderIsNotShown();
   void spaceSelectsTheRowWithTheFocusFrame();
+  void spaceGoesToANameThatStartsWithASpace();
   void aRestoreEndsWithTheLateListings();
   void aCurrentHiddenAfterAFullSwapIsNotWaitedFor();
   void aSearchFindsEntriesInFoldersNeverListed();
@@ -734,9 +735,8 @@ void tst_storetree::aRowThatIsOnlyCurrentIsNotThePickedFolder() {
 }
 
 /**
- * @brief A row selected inside a folder stays selected when that folder is
- *        collapsed again, out of sight: isShown() tells it from a row the
- *        tree draws.
+ * @brief The way out for a row that only has the keyboard focus frame:
+ *        Space selects it, and an arrow key selects the row it moves to.
  */
 void tst_storetree::spaceSelectsTheRowWithTheFocusFrame() {
   QTreeView view;
@@ -770,6 +770,36 @@ void tst_storetree::spaceSelectsTheRowWithTheFocusFrame() {
   QVERIFY(!view.selectionModel()->isSelected(framed));
 }
 
+/**
+ * @brief Space also starts the view's keyboard search: with a name in the
+ *        tree that starts with a space, Space selects that row and not the
+ *        one with the focus frame. currentDir() goes by the selected row.
+ */
+void tst_storetree::spaceGoesToANameThatStartsWithASpace() {
+  const QString spaced = m_store + QStringLiteral("/ spaced");
+  QVERIFY(QDir().mkpath(spaced));
+  // The tests share the store: the next one gets it without this folder.
+  const auto tidy = qScopeGuard([&spaced] { QDir().rmdir(spaced); });
+  QTreeView view;
+  StoreTree tree(&view);
+  tree.setStore(m_store);
+  const QString folder = m_store + QStringLiteral("/folder");
+  QVERIFY(waitFor(tree, folder).isValid());
+  QVERIFY(waitFor(tree, spaced).isValid());
+  QTRY_VERIFY(view.model()->rowCount(view.rootIndex()) >= 2);
+
+  view.selectionModel()->setCurrentIndex(waitFor(tree, folder),
+                                         QItemSelectionModel::NoUpdate);
+  QTest::keyClick(&view, Qt::Key_Space);
+  QCOMPARE(tree.selectedIndex(), waitFor(tree, spaced));
+  QCOMPARE(tree.currentDir(false), spaced + QDir::separator());
+}
+
+/**
+ * @brief A row selected inside a folder stays selected when that folder is
+ *        collapsed again, out of sight: isShown() tells it from a row the
+ *        tree draws.
+ */
 void tst_storetree::aRowInsideACollapsedFolderIsNotShown() {
   QTreeView view;
   StoreTree tree(&view);
