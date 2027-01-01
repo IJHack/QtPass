@@ -499,6 +499,15 @@ auto UsersDialog::tickReached(const QStringList &ids, const QStringList &lines)
     if (const std::optional<int> row =
             rowNamedBy(line, reachedRows, considered)) {
       m_userList[*row].enabled = true;
+      // One exact subkey stays that line: written as the key, gpg would
+      // choose among all its subkeys, the one of another key included.
+      const bool exactSubkey =
+          considered.isEmpty() && line.endsWith(QLatin1Char('!'));
+      QStringList &written = m_writtenAs[*row];
+      const QString &text = exactSubkey ? line : m_userList.at(*row).key_id;
+      if (!written.contains(text)) {
+        written << text;
+      }
     } else if (considered.isEmpty()) {
       keepAsWritten(line, tr("Matches more than one key; kept as written"));
     } else {
@@ -710,7 +719,7 @@ void UsersDialog::accept() {
     // The pass backend re-encrypts every entry itself: asked first when one
     // would gain a reader it does not have.
     if (!PlainMessageBox::confirmPassRun(this, m_passStore, [this] {
-          return m_pass->entriesInitWouldWiden(m_dir, m_userList);
+          return m_pass->entriesInitWouldWiden(m_dir, selectedUsers());
         })) {
       return;
     }
@@ -723,16 +732,38 @@ void UsersDialog::accept() {
       // Refused there (changed after all, or another operation runs): the
       // dialog stays open with the selection, as the message asks to save
       // again.
-      if (!m_pass->initIfUnchanged(m_dir, m_userList, m_dir, m_passStore,
+      if (!m_pass->initIfUnchanged(m_dir, selectedUsers(), m_dir, m_passStore,
                                    read)) {
         return;
       }
     } else {
-      m_pass->Init(m_dir, m_userList);
+      m_pass->Init(m_dir, selectedUsers());
     }
   }
 
   QDialog::accept();
+}
+
+auto UsersDialog::selectedUsers() const -> QList<UserInfo> {
+  if (m_writtenAs.isEmpty()) {
+    return m_userList;
+  }
+  QList<UserInfo> users;
+  users.reserve(m_userList.size());
+  for (qsizetype row = 0; row < m_userList.size(); ++row) {
+    const UserInfo &user = m_userList.at(row);
+    const QStringList written = m_writtenAs.value(row);
+    if (!user.enabled || written.isEmpty()) {
+      users << user;
+      continue;
+    }
+    for (const QString &text : written) {
+      UserInfo line = user;
+      line.key_id = text;
+      users << line;
+    }
+  }
+  return users;
 }
 
 auto UsersDialog::hasSelection() const -> bool {

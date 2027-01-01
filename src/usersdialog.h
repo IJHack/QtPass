@@ -11,6 +11,7 @@
 #include "userinfo.h"
 
 #include <QDialog>
+#include <QHash>
 #include <QList>
 #include <QRegularExpression>
 #include <QScopedPointer>
@@ -80,11 +81,13 @@ public:
 
   /**
    * @brief The key list with the user's choice in each entry's enabled flag.
+   *
+   * What OK writes: the key_id of each enabled entry. A ticked key that a
+   * line named by one exact subkey (`...!`) is given with that line as its
+   * key_id, so that saving does not widen the line to the whole key.
    * @return All listed users; the selected ones have enabled == true.
    */
-  [[nodiscard]] auto selectedUsers() const -> QList<UserInfo> {
-    return m_userList;
-  }
+  [[nodiscard]] auto selectedUsers() const -> QList<UserInfo>;
 
   /**
    * @brief Whether at least one key is ticked.
@@ -145,6 +148,14 @@ private:
    * not found, whose key_id is the line and no key ID.
    */
   qsizetype m_keyringRows{0};
+  /**
+   * @brief Per keyring row, what the lines that ticked it wrote: the row's
+   * own key ID for a line that named the key, the line itself for one that
+   * named one exact subkey (`...!`). Filled only where each line was given
+   * its row (tickReached() with a subkey two keys hold); a row without an
+   * entry is written as its key ID.
+   */
+  QHash<qsizetype, QStringList> m_writtenAs;
   bool m_initOnAccept{true}; /**< Whether accept() runs Pass::Init. */
   /// Enable OK only while at least one key is ticked (hasSelection()).
   void updateOkButton();

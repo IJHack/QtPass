@@ -800,7 +800,8 @@ void tst_usersdialog::withASharedSubkeyALineNamingOneKeyTicksThatKey() {
   QVERIFY(!s.gpgExecutable.isEmpty());
 
   const auto open = [&](const QStringList &lines, QStringList *ticked,
-                        QStringList *afterUntick, QString *keptName = nullptr) {
+                        QStringList *afterUntick, QString *keptName = nullptr,
+                        QStringList *written = nullptr) {
     QTemporaryDir store;
     QFile gpgId(QDir(store.path()).filePath(QStringLiteral(".gpg-id")));
     if (!store.isValid() ||
@@ -828,6 +829,19 @@ void tst_usersdialog::withASharedSubkeyALineNamingOneKeyTicksThatKey() {
       }
       *afterUntick = tickedLines(dialog);
     }
+    if (written != nullptr) {
+      // What OK hands the backend to write.
+      dialog.accept();
+      if (pass.initCalls.size() != 1) {
+        return false;
+      }
+      for (const UserInfo &user : pass.initCalls.first().second) {
+        if (user.enabled) {
+          *written << user.key_id;
+        }
+      }
+      written->sort();
+    }
     return true;
   };
 
@@ -836,13 +850,20 @@ void tst_usersdialog::withASharedSubkeyALineNamingOneKeyTicksThatKey() {
   QStringList left;
   QString kept;
   // Mallory by her own subkey, next to her fingerprint and without it: her
-  // row, so that unticking her leaves Alice alone in the list.
+  // row, so that unticking her leaves Alice alone in the list. Left ticked,
+  // the line is written as it was: as her fingerprint, gpg would choose
+  // among all her key's subkeys, Alice's included.
   QVERIFY(open({alice, mallory, ownSubkey}, &ticked, &left));
-  QCOMPARE(ticked, both);
+  QCOMPARE(ticked, QStringList({alice, mallory, ownSubkey}));
   QCOMPARE(left, QStringList{alice});
   QVERIFY(open({alice, ownSubkey}, &ticked, &left));
-  QCOMPARE(ticked, both);
+  QCOMPARE(ticked, QStringList({alice, ownSubkey}));
   QCOMPARE(left, QStringList{alice});
+  QStringList written;
+  QVERIFY(
+      open({alice, ownSubkey, ownSubkey}, &ticked, nullptr, nullptr, &written));
+  QCOMPARE(ticked, QStringList({alice, ownSubkey}));
+  QCOMPARE(written, ticked);
   // By keygrip, a form only gpg can read, and by address: gpg looked at
   // Mallory's key and no other.
   QVERIFY(open({alice, mallory, keygrip}, &ticked, &left));

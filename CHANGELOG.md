@@ -191,7 +191,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
     to their own key), every line except a key's own fingerprint was kept
     as written. Now a key ID or fingerprint ticks the one key that holds
     it, and for any other line QtPass asks gpg which keys it looks at: one
-    key is that key's row.
+    key is that key's row. A line for one exact subkey (`...!`) is still
+    written as that line while its row stays ticked.
 
   What still stays a ticked row of its own, in the list until that row
   itself is unticked:
