@@ -268,6 +268,9 @@ A subkey line without `!` is kept as written and named, see the question above. 
 
 A line in a form QtPass does not read itself, such as a keygrip (`&...`) or a fingerprint written with spaces, needs a gpg lookup of its own while the dialog opens. After ten such lookups, further lines of that kind are listed unticked as "Not looked up in keyring", and **OK** leaves them out. Tick a row to keep it, or write those recipients as fingerprints.
 
+A row named "kept as written" is a line QtPass could not give to one key: gpg looks at more than one key for it, its key is held by two keys, or it was not checked. Where gpg named the keys, the row does too ("Matches Alice, Mallory; kept as written").
+**OK** writes such a line back as it is, whatever you untick elsewhere. When you take someone out, untick every "kept as written" row you do not recognise as well.
+
 ### How do I set up a one-time password (OTP/TOTP)?
 
 QtPass generates TOTP codes itself (RFC 6238), so you no longer need the

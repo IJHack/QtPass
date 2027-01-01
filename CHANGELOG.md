@@ -178,6 +178,35 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **Users: a second line that names someone is their row, not a nameless
+  row of its own.** Two lists a member of an unsigned store could push left
+  that member in `.gpg-id` after the user unticked them. In both, a second
+  line naming the member (their keygrip, their address, their own subkey
+  with `!`) was shown as a ticked row of its own, "Matches more than one
+  key; kept as written", with no name on it, and OK wrote it back.
+  - A line of 20 hex digits names no key, but one that ended in the ID of
+    the member's subkey was counted as a second key holding that subkey. A
+    line kept as written is no longer looked at as a key.
+  - With a subkey that two keys hold (the member bound a colleague's subkey
+    to their own key), every line except a key's own fingerprint was kept
+    as written. Now a key ID or fingerprint ticks the one key that holds
+    it, and for any other line QtPass asks gpg which keys it looks at: one
+    key is that key's row.
+
+  What still stays a ticked row of its own, in the list until that row
+  itself is unticked:
+  - A line gpg looks at more than one key for: an address two keys carry, a
+    `group` in gpg.conf, the keygrip of a subkey that a second key holds
+    too, or any line when gpg.conf adds a recipient of its own. The row is
+    now named after those keys ("Matches Alice, Mallory; kept as written"),
+    so it shows whom it may keep in the list.
+  - In a list with a shared subkey, every address, name or keygrip line
+    after the tenth, and any such line gpg names no key for ("Not checked;
+    kept as written"). gpg is asked about ten lines at most, and opening
+    Users for such a list takes a little longer for those calls.
+  - A key ID or fingerprint that two keys hold ("Held by more than one key;
+    kept as written"), with the warning that names both, as before.
+
 - **A click on a folder's arrow no longer deselects the folder.** Opening or
   closing the selected folder with the arrow in front of its name counted as
   a second click on it, and a moment later the folder was deselected. Users
