@@ -178,6 +178,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **A click on a folder's arrow no longer deselects the folder.** Opening or
+  closing the selected folder with the arrow in front of its name counted as
+  a second click on it, and a moment later the folder was deselected. Users
+  from the toolbar was then for the whole store: ticking someone there gave
+  them every entry, not the one folder. Nobody else has to do anything for
+  this. The highlight did go away, and the dialog now says which folder it
+  is for. Now the arrow opens or closes the folder and leaves the selection
+  as it is. A click on the name of the selected folder still deselects it.
 - **The attributes pin follows no link.** At every start, with Git off too,
   QtPass adds its byte-for-byte lines to the `info/attributes` of the store's
   repository. It read and wrote that file by name. Someone who can write the

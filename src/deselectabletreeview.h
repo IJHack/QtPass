@@ -26,6 +26,9 @@
  * platform's double-click interval, and only when no double-click arrives in
  * that time does deselect() clear the selection. Opening an entry by
  * double-click therefore always wins over deselecting it.
+ *
+ * A click on the arrow in front of a folder is not a click on its row: it
+ * opens or closes the folder and leaves the selection as it is.
  */
 class DeselectableTreeView : public QTreeView {
   Q_OBJECT
@@ -65,6 +68,11 @@ private:
    */
   bool clickSelected = false;
   /**
+   * @brief Whether the row under the last press was expanded before that
+   *        press; compared after the release to see a click on its arrow.
+   */
+  bool expandedAtPress = false;
+  /**
    * @brief Single-shot timer, started by a qualifying release for one
    *        double-click interval; its timeout runs deselect().
    */
@@ -79,15 +87,17 @@ private:
     // A new press belongs to a new click: whatever the previous release left
     // pending must not clear the selection this press is about to make.
     deselectTimer.stop();
-    clickSelected =
-        selectionModel()->isSelected(indexAt(event->position().toPoint()));
+    const QModelIndex pressed = indexAt(event->position().toPoint());
+    clickSelected = selectionModel()->isSelected(pressed);
+    expandedAtPress = isExpanded(pressed);
     QTreeView::mousePressEvent(event);
   }
 
   /**
    * @brief Let QTreeView handle the release at once, then, if the press was
    *        on a selected row and the release is over empty space or a still
-   *        selected row, start deselectTimer.
+   *        selected row, start deselectTimer. Not when the click opened or
+   *        closed the row: that was a click on its arrow.
    * @param event The mouse release; forwarded to QTreeView first.
    */
   void mouseReleaseEvent(QMouseEvent *event) override {
@@ -106,6 +116,13 @@ private:
     const bool emptyOrSelected =
         !item.isValid() || selectionModel()->isSelected(item);
     if (!pressWasOnSelection || !emptyOrSelected)
+      return;
+    // indexAt() names the row for its arrow too, but QTreeView takes a click
+    // there for the arrow alone: it opens or closes the folder (at the press
+    // or at the release, as the style has it) and selects nothing. Counting
+    // it as a second click on the row deselected the folder the user had
+    // just picked, and Users then went by the whole store.
+    if (item.isValid() && isExpanded(item) != expandedAtPress)
       return;
 
     // Deselecting is the one decision that must wait: a double-click starts

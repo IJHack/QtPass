@@ -123,6 +123,7 @@ private Q_SLOTS:
   void deselectableTreeViewDoubleClickKeepsSelection();
   void deselectableTreeViewFollowsTheRowAClickHandlerMoves();
   void deselectableTreeViewSecondClickCancelsPendingDeselect();
+  void deselectableTreeViewArrowClickKeepsSelection();
 };
 
 /**
@@ -1201,6 +1202,52 @@ void tst_ui::deselectableTreeViewClearsSelectionAfterDoubleClickInterval() {
 
   QVERIFY2(spy.wait(5000), "emptyClicked should fire after the interval");
   QVERIFY(!view.selectionModel()->isSelected(first));
+}
+
+/// A click on the arrow in front of a selected folder opens or closes the
+/// folder and leaves it selected: for QTreeView that click is not a click on
+/// the row, though indexAt() names the row there. Deselected, the folder was
+/// no longer what Users, Add and the other folder actions went by.
+void tst_ui::deselectableTreeViewArrowClickKeepsSelection() {
+  DeselectableTreeView view(nullptr);
+  QStandardItemModel model;
+  auto *folder = new QStandardItem(QStringLiteral("folder"));
+  folder->appendRow(new QStandardItem(QStringLiteral("entry")));
+  model.appendRow(folder);
+  view.setModel(&model);
+  view.resize(200, 100);
+
+  const QModelIndex row = model.index(0, 0);
+  view.selectionModel()->setCurrentIndex(row,
+                                         QItemSelectionModel::ClearAndSelect);
+  QVERIFY(view.selectionModel()->isSelected(row));
+
+  QSignalSpy spy(&view, &DeselectableTreeView::emptyClicked);
+  const int wait =
+      QGuiApplication::styleHints()->mouseDoubleClickInterval() + 300;
+  const QRect rect = view.visualRect(row);
+  const QPoint arrow(rect.left() - view.indentation() / 2, rect.center().y());
+  QCOMPARE(view.indexAt(arrow), row);
+
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QVERIFY(view.isExpanded(row));
+  QVERIFY2(!spy.wait(wait), "opening a folder by its arrow deselected it");
+  QVERIFY(view.selectionModel()->isSelected(row));
+  QCOMPARE(view.currentIndex(), row);
+
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, arrow);
+  QVERIFY(!view.isExpanded(row));
+  QVERIFY2(!spy.wait(wait), "closing a folder by its arrow deselected it");
+  QVERIFY(view.selectionModel()->isSelected(row));
+
+  // A click on the name of the selected folder still deselects it.
+  const QPoint name = rect.center();
+  QTest::mousePress(view.viewport(), Qt::LeftButton, Qt::NoModifier, name);
+  QTest::mouseRelease(view.viewport(), Qt::LeftButton, Qt::NoModifier, name);
+  QVERIFY2(spy.wait(5000), "a click on the name must still deselect");
+  QVERIFY(!view.selectionModel()->isSelected(row));
 }
 
 /// The released row is followed when what clicked() runs changes the model
