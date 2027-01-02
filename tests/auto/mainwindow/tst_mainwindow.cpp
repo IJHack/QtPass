@@ -118,6 +118,7 @@ private Q_SLOTS:
   void dotNamesAreRefusedOnEveryRoute();
   void profileGitFlagsDoNotReplaceTheGitPage();
   void usersGoesByTheFolderTheTreeShowsAsChosen();
+  void questionsShowNamesAsTheyAreWritten();
 
 private:
   void rebuildWithGrepSearch();
@@ -1963,6 +1964,56 @@ void tst_mainwindow::theWatchdogOffersToStopARunThatStillGoes() {
   QTRY_COMPARE_WITH_TIMEOUT(boxTexts.size(), asked + 2, 5000);
   QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 10000);
   m_window->m_uiWatchdog.setInterval(MainWindow::UiWatchdogMs);
+#endif
+}
+
+/**
+ * @brief The questions before a delete and before a re-encryption name an
+ *        entry or a folder. The name comes from the store, which others
+ *        can write: markup in it is shown, not followed.
+ */
+void tst_mainwindow::questionsShowNamesAsTheyAreWritten() {
+#ifdef Q_OS_WIN
+  QSKIP("< and > cannot be in a file name on Windows");
+#else
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  QList<Qt::TextFormat> formats;
+  QStringList texts;
+  QTimer poker;
+  poker.setInterval(20);
+  connect(&poker, &QTimer::timeout, &poker, [&answer, &formats, &texts]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_answered").toBool()) {
+      return;
+    }
+    box->setProperty("tst_answered", true);
+    formats << box->textFormat();
+    texts << box->text();
+    box->button(answer)->click();
+  });
+  poker.start();
+
+  const QString name = QStringLiteral("<i>two  spaces");
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(), name));
+  QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onDelete",
+                                    Qt::DirectConnection));
+  QCOMPARE(texts.size(), 1);
+  // Rich text for the warning a folder can get; the name is escaped.
+  QCOMPARE(formats.first(), Qt::RichText);
+  QVERIFY2(texts.first().contains(QStringLiteral("&lt;i&gt;two  spaces")),
+           qPrintable(texts.first()));
+  QVERIFY2(!texts.first().contains(QStringLiteral("<i>")),
+           qPrintable(texts.first()));
+  QVERIFY2(QFile::exists(QDir(m_storeDir.path()).filePath(name + ".gpg")),
+           "No deletes nothing");
+
+  const QString folder = QDir(m_storeDir.path()).filePath("<b>team");
+  QVERIFY(QDir().mkpath(folder));
+  m_window->reencryptPath(folder);
+  QCOMPARE(texts.size(), 2);
+  QCOMPARE(formats.last(), Qt::PlainText);
+  QVERIFY2(texts.last().contains(QStringLiteral("<b>team")),
+           qPrintable(texts.last()));
 #endif
 }
 

@@ -1453,11 +1453,19 @@ void MainWindow::onDelete() {
     }
   }
 
-  if (QMessageBox::question(
-          this, isDir ? tr("Delete folder?") : tr("Delete password?"),
-          tr("Are you sure you want to delete %1%2?")
-              .arg(QDir::separator() + file, isDir ? dirMessage : "?"),
-          QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes) {
+  // The warning above has markup, so the text is rich text. The name comes
+  // from the store, which others can write: it is shown as it is written,
+  // its spaces too.
+  const QString shownName =
+      QStringLiteral("<span style=\"white-space: pre-wrap;\">%1</span>")
+          .arg(QString(QDir::separator() + file).toHtmlEscaped());
+  QMessageBox question(QMessageBox::Question,
+                       isDir ? tr("Delete folder?") : tr("Delete password?"),
+                       QString(), QMessageBox::Yes | QMessageBox::No, this);
+  question.setTextFormat(Qt::RichText);
+  question.setText(tr("Are you sure you want to delete %1%2?")
+                       .arg(shownName, isDir ? dirMessage : "?"));
+  if (question.exec() != QMessageBox::Yes) {
     return;
   }
 
@@ -2234,15 +2242,18 @@ void MainWindow::reencryptPath(const QString &dir) {
     return;
   }
 
-  int ret = QMessageBox::question(
-      this, tr("Re-encrypt passwords"),
+  // Plain text: the folder's name comes from the store.
+  QMessageBox question(QMessageBox::Question, tr("Re-encrypt passwords"),
+                       QString(), QMessageBox::Yes | QMessageBox::No, this);
+  question.setTextFormat(Qt::PlainText);
+  question.setText(
       tr("Re-encrypt all passwords in %1?\n\n"
          "This will re-encrypt ALL password files in this folder "
          "using the current recipients defined in .gpg-id.\n\n"
          "This may rewrite many files and cannot be undone easily.\n\n"
          "Continue?")
-          .arg(QDir(dir).dirName()),
-      QMessageBox::Yes | QMessageBox::No);
+          .arg(QDir(dir).dirName()));
+  const int ret = question.exec();
 
   if (ret != QMessageBox::Yes)
     return;

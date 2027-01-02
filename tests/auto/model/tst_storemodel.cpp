@@ -1035,7 +1035,14 @@ public:
  */
 void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   DropFixture fx;
-  const QString other = fx.tempDir.path() + QStringLiteral("/other.gpg");
+  // A name with markup in it where the platform allows one: the question
+  // shows it as it is written.
+#ifdef Q_OS_WIN
+  const QString otherName = QStringLiteral("other.gpg");
+#else
+  const QString otherName = QStringLiteral("<i>other.gpg");
+#endif
+  const QString other = fx.tempDir.path() + QLatin1Char('/') + otherName;
   {
     QFile f(other);
     QVERIFY(f.open(QIODevice::WriteOnly));
@@ -1044,17 +1051,22 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   fx.sm.setPass(&pass);
   QMessageBox::StandardButton answer = QMessageBox::No;
   int asked = 0;
+  bool allPlain = true;
   QTimer poker;
   poker.setInterval(20);
-  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer]() {
-    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
-    if (box == nullptr || box->property("tst_driven").toBool()) {
-      return;
-    }
-    box->setProperty("tst_driven", true);
-    ++asked;
-    box->button(answer)->click();
-  });
+  QObject::connect(
+      &poker, &QTimer::timeout, [&asked, &answer, &allPlain, &otherName]() {
+        auto *box =
+            qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+        if (box == nullptr || box->property("tst_driven").toBool()) {
+          return;
+        }
+        box->setProperty("tst_driven", true);
+        ++asked;
+        allPlain = allPlain && box->textFormat() == Qt::PlainText &&
+                   box->text().contains(otherName);
+        box->button(answer)->click();
+      });
   poker.start();
   for (const Qt::DropAction action : {Qt::MoveAction, Qt::CopyAction}) {
     auto mime =
@@ -1068,6 +1080,7 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   QVERIFY(
       fx.sm.dropMimeData(mime.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
   QCOMPARE(asked, 3);
+  QVERIFY2(allPlain, "the question must show the names as plain text");
   QCOMPARE(pass.calls,
            QStringList{
                QStringLiteral("move %1 1").arg(QDir::cleanPath(fx.filePath))});
