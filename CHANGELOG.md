@@ -204,6 +204,29 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   the first open and was removed again before this device saved in or below
   its folder.
 
+- **An entry you move, copy or re-encrypt does not count as saved here.**
+  With a signing key, the native backend asks "Give this entry new readers?"
+  before a save over an entry this device never saved, or a new entry in a
+  folder of such entries: someone who can push may have renamed the folder
+  past its own recipient list. Renaming, moving or copying such an entry, or
+  a folder it was in, and every re-encryption counted it as saved here, and
+  the question did not come. A path you had moved an entry away from or
+  deleted it at also counted for good, so what was pushed back under the old
+  name was not asked about either. Now only a save counts. What you saved
+  still counts after you move or copy it, and a path you emptied no longer
+  does.
+
+  A folder whose signed recipient list is missing can no longer be moved or
+  renamed, alone or inside another folder, and its entries cannot be moved
+  or copied: under the new name nothing would have told that a list was
+  gone. You get "Recipient list missing", as on a save there.
+
+  What changes for you: the question comes more often. An entry a teammate
+  made is asked about at your first edit, also after you moved it or
+  re-encrypted the store. So is an entry of your own after you move it into
+  a folder that holds only entries this device never saved. What a 2.0
+  release candidate already counted as saved stays so.
+
 - **A click meant for something else is not taken by the tree.** A click on
   a content search result shows the tree where the results were. The second
   click of a double-click, or a third, landed on the tree row under the

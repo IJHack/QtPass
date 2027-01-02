@@ -2797,6 +2797,29 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
              qPrintable(fresh));
   }
 
+  // Moved, copied or re-encrypted from this device, it is still not one that
+  // was saved here: both questions come.
+  const auto stillAsked = [&](const QString &folder) {
+    return pass.readersAnEditWouldAdd(folder + QStringLiteral("/root-pw"))
+               .notSavedHere &&
+           !pass.readersANewEntryWouldGet(folder + QStringLiteral("/new"))
+                .isEmpty();
+  };
+  pass.Move(renamed, QDir(storeDir.path()).filePath("moved"), false);
+  QVERIFY2(stillAsked(QStringLiteral("moved")), "after a move");
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Copy(QDir(storeDir.path()).filePath("moved/root-pw.gpg"),
+              QDir(storeDir.path()).filePath("moved/copy.gpg"), false);
+    QVERIFY(waitForSignal(endSpy, 60000));
+  }
+  QVERIFY2(stillAsked(QStringLiteral("moved")), "after a copy");
+  QVERIFY(initAndWait(storeDir.path(), {enabledUser(m_keyFingerprint),
+                                        enabledUser(m_keyFingerprint2)}));
+  QVERIFY2(stillAsked(QStringLiteral("moved")), "after a re-encryption");
+  pass.Move(QDir(storeDir.path()).filePath("moved"), renamed, false);
+  QVERIFY(QFile::exists(entry));
+
   // Checked only after the rename above, as a user would: the first check
   // must not record what it finds. An entry saved from this device in a
   // folder that takes the top list is recorded when written, not asked.
@@ -2808,6 +2831,25 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(
       pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty(),
       "an entry saved from this device is not asked about");
+  // Nor after a rename from this device and back. What is put back under
+  // the name it had meanwhile is asked about.
+  {
+    const QString web = QDir(storeDir.path()).filePath(QStringLiteral("web"));
+    const QString site = QDir(storeDir.path()).filePath(QStringLiteral("site"));
+    pass.Move(web, site, false);
+    QVERIFY(pass.readersAnEditWouldAdd(QStringLiteral("site/site"))
+                .names.isEmpty());
+    QVERIFY(QDir().mkpath(web));
+    QVERIFY(QFile::copy(entry, QDir(web).filePath("site.gpg")));
+    QVERIFY(
+        pass.readersAnEditWouldAdd(QStringLiteral("web/site")).notSavedHere);
+    QVERIFY(
+        !pass.readersANewEntryWouldGet(QStringLiteral("web/new")).isEmpty());
+    QVERIFY(QDir(web).removeRecursively());
+    pass.Move(site, web, false);
+    QVERIFY(
+        pass.readersAnEditWouldAdd(QStringLiteral("web/site")).names.isEmpty());
+  }
   // An entry this device never saw beside it (a colleague's, pulled in)
   // does not make the folder a stranger.
   QVERIFY(QFile::copy(entry, QDir(storeDir.path()).filePath("web/pulled.gpg")));

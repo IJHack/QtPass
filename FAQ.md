@@ -289,6 +289,8 @@ With the native backend, QtPass asks before some saves that may hand an entry to
 
 "Know" means: saved from this device, or found when this device first opened the store. That first walk leaves out links and names that start with a dot. If it could not write its record, or could not note the recipient lists the folders have then, no entry of the store is known until this device saves it.
 
+Moving, renaming, copying or re-encrypting an entry is not saving it. An entry this device knows stays known where you move or copy it, except in a folder that holds only entries this device does not know. One it does not know stays unknown, so the question comes after such a move too. A name you moved an entry away from, or deleted it at, is no longer known.
+
 A folder that someone renamed after removing its own recipient list looks like the last two cases. So does a folder a teammate made and filled after you first opened the store: there the question is a false alarm.
 It comes once per entry you edit. For new entries it stops when every folder between the entry and its list holds an entry saved from this device.
 

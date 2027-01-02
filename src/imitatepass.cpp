@@ -374,27 +374,10 @@ auto ImitatePass::readersANewEntryWouldGet(const QString &file) -> QStringList {
   if (entry.exists() || entry.isSymLink()) {
     return {};
   }
-  const QString gpgIdPath = Pass::getGpgIdPath(path, m_settings.passStore);
-  const QString listFolder = QDir::cleanPath(QFileInfo(gpgIdPath).path());
-  // The folders between the entry and the list it takes. One that holds
-  // entries (in it or below it), none of them saved here or there when the
-  // store was first opened, appeared under its name since: a folder renamed
-  // past its own list moves every entry to a path this device never saw. A
-  // folder of no entries (one just made for this entry) says nothing.
-  bool unseen = false;
-  for (QString folder = QDir::cleanPath(entry.absolutePath());
-       !unseen && folder != listFolder &&
-       folder.startsWith(listFolder + QLatin1Char('/'));
-       folder = QDir::cleanPath(QFileInfo(folder).path())) {
-    // Everything below it counts: a folder of folders (team/service/...)
-    // holds no entry directly. Dot-named entries too; links are left out.
-    const QStringList held = Util::regularFilesUnder(
-        folder, {QStringLiteral("*.gpg")}, nullptr, Util::HiddenEntries::Files);
-    unseen = !held.isEmpty() && !EntryRecord::anyKnown(held);
-  }
-  if (!unseen) {
+  if (!inUnseenFolder(path)) {
     return {};
   }
+  const QString gpgIdPath = Pass::getGpgIdPath(path, m_settings.passStore);
   QStringList recipients;
   QString why;
   if (!loadVerifiedRecipients(gpgIdPath, &recipients, &why) ||
@@ -409,6 +392,28 @@ auto ImitatePass::readersANewEntryWouldGet(const QString &file) -> QStringList {
     return {};
   }
   return readerNames(*now, names);
+}
+
+auto ImitatePass::inUnseenFolder(const QString &path) const -> bool {
+  const QString listFolder = QDir::cleanPath(
+      QFileInfo(Pass::getGpgIdPath(path, m_settings.passStore)).path());
+  // The folders between the entry and the list it takes. One that holds
+  // entries (in it or below it), none of them saved here or there when the
+  // store was first opened, appeared under its name since: a folder renamed
+  // past its own list moves every entry to a path this device never saw. A
+  // folder of no entries (one just made for this entry) says nothing.
+  for (QString folder = QDir::cleanPath(QFileInfo(path).absolutePath());
+       folder != listFolder && folder.startsWith(listFolder + QLatin1Char('/'));
+       folder = QDir::cleanPath(QFileInfo(folder).path())) {
+    // Everything below it counts: a folder of folders (team/service/...)
+    // holds no entry directly. Dot-named entries too; links are left out.
+    const QStringList held = Util::regularFilesUnder(
+        folder, {QStringLiteral("*.gpg")}, nullptr, Util::HiddenEntries::Files);
+    if (!held.isEmpty() && !EntryRecord::anyKnown(held)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 void ImitatePass::Insert(QString file, QString newValue, bool overwrite) {
@@ -524,6 +529,8 @@ void ImitatePass::Remove(QString file, bool isDir) {
     // committed) exits 1 and reads as a failed removal. ls-files reads the
     // index, so it still answers now that the link is gone.
     if (gitReady() && gitTracks(file)) {
+      // Nothing behind a link is on the record; one for every PASS_REMOVE.
+      m_pendingRemovals.enqueue({});
       TransactionHelper trans(&m_transaction, PASS_REMOVE);
       executeGit(GIT_RM, {"rm", "-q", "--cached", "--", pgit(file)});
       gitCommit(file, "Remove for " + path + " using QtPass.");
@@ -537,7 +544,11 @@ void ImitatePass::Remove(QString file, bool isDir) {
   // Only on git's own word: a probe that failed (a damaged or locked index)
   // says nothing, and the folder then goes to git rm, which reports it.
   const bool unknownToGit = isDir && gitReady() && gitTracksNothingAt(file);
+  // Saved here, until it is gone: what someone pushes back under the name
+  // afterwards is not.
+  const EntryRecord::Snapshot known = EntryRecord::snapshot(file);
   if (gitReady() && !unknownToGit) {
+    m_pendingRemovals.enqueue(known);
     TransactionHelper trans(&m_transaction, PASS_REMOVE);
     executeGit(GIT_RM, {"rm", (isDir ? "-rf" : "-f"), "--", pgit(file)});
     gitCommit(file, "Remove for " + path + " using QtPass.");
@@ -562,6 +573,7 @@ void ImitatePass::Remove(QString file, bool isDir) {
             tr("Could not remove %1: %2").arg(file, entry.errorString()));
       }
     }
+    EntryRecord::settle(known, {}, false);
   }
 }
 
@@ -1865,7 +1877,7 @@ struct ImitatePass::ReencryptResult {
   int total = 0;          ///< `.gpg` files found under the directory.
   int checked = 0;        ///< Files whose recipients were inspected.
   int reencrypted = 0;    ///< Files rewritten for the current recipients.
-  QStringList rewritten;  ///< Those files, for EntryRecord.
+  QStringList rewritten;  ///< Those files, whose lists are noted.
   QStringList failed;     ///< One line per file that could not be
                           ///< re-encrypted: its path, or the reason (which
                           ///< names the path) when there is one to give.
@@ -2561,8 +2573,10 @@ auto ImitatePass::reencryptEntry(const QString &fileName,
 // No push after a cancel, abort or per-file failure: a partially re-encrypted
 // store must not reach the remote before the user inspects it.
 void ImitatePass::finishReencrypt(const ReencryptResult &result) {
-  // Written by this device now, under the list they were re-encrypted to.
-  rememberSaved(result.rewritten);
+  // Not on the entry record: a run goes over whatever the folder holds, also
+  // what someone else put there. The lists they were encrypted under are
+  // noted, so one that is removed is missed.
+  noteLists(result.rewritten);
   reportFailedEntries(result.failed);
   // A run of only the entries the user agreed to settles those, not the
   // rest of the folder's holds (settleAutoPushHold()).
@@ -3013,7 +3027,7 @@ void ImitatePass::Move(const QString src, const QString dest,
     }
     return;
   }
-  if (refuseLinkedPath(destFile)) {
+  if (refuseLinkedPath(destFile) || refuseMissingLists(from)) {
     return;
   }
 
@@ -3027,7 +3041,9 @@ void ImitatePass::Move(const QString src, const QString dest,
                    {},
                    std::nullopt,
                    folder,
-                   folder ? entriesBelow(from) : QHash<QString, QByteArray>()};
+                   folder ? entriesBelow(from) : QHash<QString, QByteArray>(),
+                   EntryRecord::snapshot(from),
+                   !inUnseenFolder(destFile)};
   // Read now: the list itself may be elsewhere once the move settles. One
   // that does not verify adds nobody, so more is asked, not less.
   if (!loadVerifiedRecipients(move.fromList, &move.fromRecipients, nullptr)) {
@@ -3058,6 +3074,32 @@ void ImitatePass::Move(const QString src, const QString dest,
   move.landed = true;
   reencryptMoved(move);
   startMovedReencrypts();
+}
+
+auto ImitatePass::refuseMissingLists(const QString &src) -> bool {
+  if (!gpgIdSigner().enabled()) {
+    return false;
+  }
+  SkippedWalks walks;
+  if (refuseSkippedGpgId(src, true, {}, &walks)) {
+    return true;
+  }
+  if (!QFileInfo(src).isDir()) {
+    return false;
+  }
+  // The folders in it, and the hidden ones that hold entries.
+  QStringList folders = Util::directoriesUnder(src);
+  const QStringList files =
+      Util::regularFilesUnder(src, {QStringLiteral("*.gpg")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
+  for (const QString &file : files) {
+    folders << QFileInfo(file).absolutePath();
+  }
+  folders.removeDuplicates();
+  return std::any_of(folders.cbegin(), folders.cend(),
+                     [this, &walks](const QString &folder) {
+                       return refuseSkippedGpgId(folder, true, {}, &walks);
+                     });
 }
 
 auto ImitatePass::refuseOverlappingMove(const QString &src,
@@ -3116,6 +3158,7 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   if (landed.exists() &&
       (landed.isDir() != move.folder ||
        (move.folder && holdsAnotherEntry(move.destFile, move.entries)))) {
+    EntryRecord::settle(move.known, {}, false);
     holdAutoPush(move.destFile);
     emit critical(
         tr("Moved, but not where you meant"),
@@ -3126,8 +3169,10 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
             .arg(QDir::toNativeSeparators(move.destFile)));
     return;
   }
-  // The user moved it here: a path saved from this device.
-  rememberSaved({move.destFile});
+  // What this device had saved it still has, here. What someone else put in
+  // the folder is no more the user's for having been moved.
+  const bool noted = noteLists({move.destFile});
+  EntryRecord::settle(move.known, move.destFile, move.carry && noted);
   if (!landed.exists() || Util::isLinkedFolder(move.destFile)) {
     return;
   }
@@ -3207,9 +3252,11 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // As in Move(): no message box inside the transaction.
   const QString destFile = copyDestination(from, to, force);
-  if (destFile.isEmpty()) {
+  if (destFile.isEmpty() || refuseMissingLists(from)) {
     return;
   }
+  const EntryRecord::Snapshot known = EntryRecord::snapshot(from);
+  const bool carry = !inUnseenFolder(destFile);
   // git has no "cp": copy on disk in both modes, then stage. Synchronous and
   // atomic (Util::copyFileReplacing follows no link), so it exists before the
   // re-encryption below and a forced overwrite survives a half-way failure;
@@ -3221,8 +3268,9 @@ void ImitatePass::Copy(const QString src, const QString dest,
                       why);
     return;
   }
-  // The user copied it here: a path saved from this device.
-  rememberSaved({destFile});
+  // Saved here when the original was.
+  const bool noted = noteLists({destFile});
+  EntryRecord::settle(known, destFile, carry && noted);
   if (gitReady()) {
     TransactionHelper trans(&m_transaction, PASS_COPY);
     executeGit(GIT_COPY, {"add", "-f", "--", pgit(destFile)});
@@ -3325,6 +3373,10 @@ void ImitatePass::finished(int id, int exitCode, const QString &out,
     reencryptMoved(m_pendingMoves.dequeue());
     startMovedReencrypts();
   }
+  // Failed or not: only what is gone is forgotten.
+  if (pid == PASS_REMOVE && !m_pendingRemovals.isEmpty()) {
+    EntryRecord::settle(m_pendingRemovals.dequeue(), {}, false);
+  }
 }
 
 auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
@@ -3353,21 +3405,24 @@ auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
   if (!m_insertPlaced) {
     return 1;
   }
-  rememberSaved({pending.file});
+  // The lists first: what counts as saved here relies on the lists above it,
+  // so one of those that is removed later must be missed, not passed over
+  // for a parent's.
+  if (noteLists({pending.file})) {
+    EntryRecord::remember({pending.file});
+  }
   return 0;
 }
 
-// The lists first: what counts as saved here relies on the lists above it
-// (and, for a folder, inside it), so one of those that is removed later must
-// be missed, not passed over for a parent's.
-void ImitatePass::rememberSaved(const QStringList &paths) {
-  if (QString why; gpgIdSigner().enabled() &&
-                   !noteListsAt(paths, m_settings.passStore, &why)) {
-    qCWarning(lcQtPass) << "Recipient lists not noted, not remembered as saved:"
-                        << why;
-    return;
+auto ImitatePass::noteLists(const QStringList &paths) -> bool {
+  QString why;
+  if (!gpgIdSigner().enabled() ||
+      noteListsAt(paths, m_settings.passStore, &why)) {
+    return true;
   }
-  EntryRecord::remember(paths);
+  qCWarning(lcQtPass) << "Recipient lists not noted, not remembered as saved:"
+                      << why;
+  return false;
 }
 
 auto ImitatePass::placeEncryptedFile(const QString &output, const QString &file,

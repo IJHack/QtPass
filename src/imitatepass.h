@@ -8,6 +8,7 @@
 #ifndef SRC_IMITATEPASS_H_
 #define SRC_IMITATEPASS_H_
 
+#include "entryrecord.h"
 #include "gpgidsigner.h"
 #include "nativegrep.h"
 #include "pass.h"
@@ -799,9 +800,17 @@ private:
     /// For a folder: the entries in it when Move() was called
     /// (entriesBelow()), to know it again where it landed.
     QHash<QString, QByteArray> entries;
+    /// What was on the entry record of it when Move() was called.
+    EntryRecord::Snapshot known;
+    /// Whether what was known stays known where it goes: not in a folder
+    /// of entries this device never saw (inUnseenFolder()).
+    bool carry = true;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
+  /// What was on the entry record of what each removal through Git takes
+  /// away, in order, settled when its PASS_REMOVE ends.
+  QQueue<EntryRecord::Snapshot> m_pendingRemovals;
   /**
    * @brief The run a settled move still needs, with what the user moved.
    */
@@ -913,12 +922,30 @@ private:
    */
   auto placePendingInsert(int exitCode, QString *error) -> int;
   /**
-   * @brief Count what is at @p paths as saved from this device. With signed
-   * lists, the lists that apply to it are noted first (noteListsAt()); when
-   * they cannot be, nothing is remembered.
-   * @param paths Entries, or folders this device moved.
+   * @brief With signed lists, note those that apply at @p paths
+   * (noteListsAt()): what counts as saved here relies on them.
+   * @param paths Entries and folders this device wrote, moved or copied.
+   * @return false when they could not be noted, which is logged: nothing
+   * there is to count as saved here then.
    */
-  void rememberSaved(const QStringList &paths);
+  auto noteLists(const QStringList &paths) -> bool;
+  /**
+   * @brief Whether a folder between @p path and the recipient list it takes
+   * holds entries, in it or below it, none of which this device saved or
+   * found when it first opened the store: one that may have been renamed
+   * past its own list.
+   * @param path An entry or folder, there or not.
+   * @return false also when every such folder is empty.
+   */
+  auto inUnseenFolder(const QString &path) const -> bool;
+  /**
+   * @brief Refuse to move or copy @p src while it, or a folder in it, has
+   * lost its signed recipient list: under another name nothing would tell
+   * that one is missing.
+   * @param src The entry or folder.
+   * @return true when refused; critical() was emitted.
+   */
+  auto refuseMissingLists(const QString &src) -> bool;
 
   /**
    * @brief Outcome of one reencryptPath() run; filled on the worker thread and
