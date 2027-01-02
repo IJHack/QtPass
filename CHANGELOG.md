@@ -21,7 +21,9 @@
   "Re-encrypt passwords" name an entry or a folder. A name with markup in it
   (`<b>`, `<br>`, a table) was laid out as such, so the question could show
   another name than the one it was about. Names come from the store, which
-  others can write. They are now shown character for character.
+  others can write. They are now shown character for character, with a
+  line break or a direction-changing character in a name as a replacement
+  character.
 - **No to "Force overwrite?" moves nothing.** An entry dropped on another
   entry asks before it replaces that one. After a No, the drop was still
   handed to the backend as "not forced", which looked at the store again:

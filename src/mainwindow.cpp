@@ -1455,10 +1455,11 @@ void MainWindow::onDelete() {
 
   // The warning above has markup, so the text is rich text. The name comes
   // from the store, which others can write: it is shown as it is written,
-  // its spaces too.
+  // its spaces too, with a line break or a direction control as U+FFFD.
   const QString shownName =
       QStringLiteral("<span style=\"white-space: pre-wrap;\">%1</span>")
-          .arg(QString(QDir::separator() + file).toHtmlEscaped());
+          .arg(Util::displayable(QDir::separator() + file, false)
+                   .toHtmlEscaped());
   QMessageBox question(QMessageBox::Question,
                        isDir ? tr("Delete folder?") : tr("Delete password?"),
                        QString(), QMessageBox::Yes | QMessageBox::No, this);
@@ -2252,7 +2253,7 @@ void MainWindow::reencryptPath(const QString &dir) {
          "using the current recipients defined in .gpg-id.\n\n"
          "This may rewrite many files and cannot be undone easily.\n\n"
          "Continue?")
-          .arg(QDir(dir).dirName()));
+          .arg(Util::displayable(QDir(dir).dirName(), false)));
   const int ret = question.exec();
 
   if (ret != QMessageBox::Yes)
