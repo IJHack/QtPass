@@ -116,6 +116,7 @@ private Q_SLOTS:
   void returnInsideTheSearchDelayUsesTheTypedText();
   void downInsideTheSearchDelayUsesTheTypedText();
   void dotNamesAreRefusedOnEveryRoute();
+  void renameToTheNameOfAFolderIsRefused();
   void profileGitFlagsDoNotReplaceTheGitPage();
   void usersGoesByTheFolderTheTreeShowsAsChosen();
   void questionsShowNamesAsTheyAreWritten();
@@ -1711,6 +1712,152 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
            qPrintable(texts.first()));
   QVERIFY(store.exists(QStringLiteral("visible/inside.gpg")));
   QVERIFY(!store.exists(QStringLiteral(".visible")));
+  driver.stop();
+}
+
+/**
+ * @brief The name typed in "Rename" is a name. Both backends take a name
+ *        that a folder already has for "put it in there", and `pass` then
+ *        re-encrypts for that folder's readers: such a rename is refused
+ *        before a backend is asked, for an entry (with and without .gpg
+ *        typed) and for a folder. OK on the name it has does nothing.
+ */
+void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  QVERIFY(tree != nullptr);
+  const QDir store(m_storeDir.path());
+  const auto cleanup = qScopeGuard([&store] {
+    for (const char *name : {"rt-team", "rt-other", "rt-named.gpg", "rt-named",
+                             "rt-twice.gpg.gpg"}) {
+      QDir(store.filePath(QLatin1String(name))).removeRecursively();
+    }
+    for (const char *name :
+         {"rt-entry.gpg", "rt-free.gpg", "rt-team.gpg", "rt-second.gpg"}) {
+      QFile::remove(store.filePath(QLatin1String(name)));
+    }
+  });
+  QVERIFY(store.mkpath(QStringLiteral("rt-team")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-named.gpg")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-other")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-twice.gpg.gpg")));
+  QVERIFY(
+      addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("rt-second"))
+          .isValid());
+
+  QStringList inputs;
+  QStringList texts;
+  int asked = 0;
+  QTimer driver;
+  driver.setInterval(20);
+  connect(&driver, &QTimer::timeout, this, [&]() {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *input = qobject_cast<QInputDialog *>(modal)) {
+      ++asked;
+      input->setTextValue(inputs.isEmpty() ? QString() : inputs.takeFirst());
+      input->accept();
+    } else if (auto *box = qobject_cast<QMessageBox *>(modal)) {
+      texts << box->text();
+      box->done(QMessageBox::Ok);
+    } else if (auto *dialog = qobject_cast<QDialog *>(modal)) {
+      dialog->reject();
+    }
+  });
+  driver.start();
+  const auto run = [&](const QString &name, void (MainWindow::*route)()) {
+    inputs = QStringList{name};
+    texts.clear();
+    asked = 0;
+    (m_window.data()->*route)();
+  };
+  const auto refusedFor = [&texts](const QString &folder) {
+    return texts.size() == 1 &&
+           texts.first().startsWith(QStringLiteral("A folder named ")) &&
+           texts.first().contains(QDir::toNativeSeparators(folder),
+                                  Qt::CaseInsensitive);
+  };
+  const auto listing = [&store](const char *folder) {
+    return QDir(store.filePath(QLatin1String(folder)))
+        .entryList(QDir::AllEntries | QDir::NoDotAndDotDot);
+  };
+
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("rt-entry")));
+  // The name it has: the input dialog and nothing else.
+  run(QStringLiteral("rt-entry"), &MainWindow::renamePassword);
+  QCOMPARE(asked, 1);
+  QCOMPARE(texts, QStringList());
+  // The name of a folder beside it.
+  run(QStringLiteral("rt-team"), &MainWindow::renamePassword);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-team"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  // A folder named like the entry's file. The backends append ".gpg" to
+  // the name typed, so the bare name goes there too, and so does ".GPG",
+  // which the native backend respells (and which is that folder itself
+  // where the file system ignores case: the refusal then names it as
+  // typed).
+  for (const char *typed : {"rt-named.gpg", "rt-named", "rt-named.GPG"}) {
+    run(QLatin1String(typed), &MainWindow::renamePassword);
+    QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-named.gpg"))),
+             qPrintable(QString::fromLatin1(typed) + QLatin1String(": ") +
+                        texts.join(QLatin1Char('|'))));
+  }
+  // pass appends ".gpg" to a name that has it already.
+  run(QStringLiteral("rt-twice.gpg"), &MainWindow::renamePassword);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-twice.gpg.gpg"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  // The name of another entry is not this refusal: the backend has it,
+  // and says that it could not move.
+  run(QStringLiteral("rt-second"), &MainWindow::renamePassword);
+  QVERIFY2(texts.size() == 1 &&
+               !texts.first().contains(QStringLiteral("A folder named")),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  QVERIFY(store.exists(QStringLiteral("rt-entry.gpg")));
+  QVERIFY(store.exists(QStringLiteral("rt-second.gpg")));
+  QCOMPARE(listing("rt-team"), QStringList());
+  QCOMPARE(listing("rt-named.gpg"), QStringList());
+  QCOMPARE(listing("rt-twice.gpg.gpg"), QStringList());
+
+  // A folder, to the name of a folder and to its own.
+  const QModelIndex inside =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("rt-other")),
+               QStringLiteral("inside"));
+  QVERIFY(inside.isValid());
+  tree->setCurrentIndex(inside.parent());
+  QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("rt-other"));
+  run(QStringLiteral("rt-team"), &MainWindow::renameFolder);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-team"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  run(QStringLiteral("rt-other"), &MainWindow::renameFolder);
+  QCOMPARE(asked, 1);
+  QCOMPARE(texts, QStringList());
+  QVERIFY(store.exists(QStringLiteral("rt-other/inside.gpg")));
+  QCOMPARE(listing("rt-team"), QStringList());
+
+  // A name that is free is still a rename, for a folder and for an entry.
+  // No backend appends ".gpg" to a folder's name, so the folder rt-named.gpg
+  // is not in a folder's way.
+  run(QStringLiteral("rt-named"), &MainWindow::renameFolder);
+  QCOMPARE(texts, QStringList());
+  QTRY_VERIFY(store.exists(QStringLiteral("rt-named/inside.gpg")));
+  QCOMPARE(listing("rt-named.gpg"), QStringList());
+  QVERIFY(!store.exists(QStringLiteral("rt-other")));
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("rt-entry")));
+  run(QStringLiteral("rt-free"), &MainWindow::renamePassword);
+  QCOMPARE(texts, QStringList());
+  QTRY_VERIFY(store.exists(QStringLiteral("rt-free.gpg")));
+  QVERIFY(!store.exists(QStringLiteral("rt-entry.gpg")));
+  // With .gpg typed the name is the entry's file: it goes beside the
+  // folder of that name, not into it.
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("rt-free")));
+  run(QStringLiteral("rt-team.gpg"), &MainWindow::renamePassword);
+  QCOMPARE(texts, QStringList());
+  QTRY_VERIFY(store.exists(QStringLiteral("rt-team.gpg")));
+  QVERIFY(QFileInfo(store.filePath(QStringLiteral("rt-team.gpg"))).isFile());
+  QCOMPARE(listing("rt-team"), QStringList());
   driver.stop();
 }
 

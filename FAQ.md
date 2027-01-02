@@ -146,6 +146,15 @@ Saving recipients in the **Users** dialog changes the recipient list (`.gpg-id`)
 
 - **Copies elsewhere.** Re-encrypting does not take back what the person could already read: Git history, backups and synced copies keep the old files. Change the passwords that matter.
 
+### A rename says "A folder named ... already exists"
+
+The name you type in "Rename" is the new name, never a folder to move into. Both backends read a name that a folder already has as "put it in there", and `pass` then re-encrypts what it moved for that folder's readers. That goes for a folder named like the entry's file too: `x` typed beside a folder `x.gpg`.
+
+QtPass refuses such a rename, and a drop onto a folder that already holds a folder of that name.
+
+- To move something into a folder, drag it there, or type `folder/name`.
+- Otherwise rename one of the two first.
+
 ### How do I set up a one-time password (OTP/TOTP)?
 
 QtPass generates TOTP codes itself (RFC 6238), so you no longer need the

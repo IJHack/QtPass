@@ -2994,8 +2994,12 @@ void tst_integration::realPass_moveJudgedWherePassWrites() {
   }
   QVERIFY(store.mkpath("team/sub"));
   QVERIFY(store.mkpath("drop/sub/sub"));
+  // Pushed by a co-writer too: a folder beside the entry z, and a folder
+  // named like an entry's file.
+  QVERIFY(store.mkpath("z"));
+  QVERIFY(store.mkpath("w.gpg"));
   for (const char *name : {"team/sub/e.gpg", "team.gpg", "x.gpg", "y.gpg",
-                           "keep.gpg", "drop/x.gpg"}) {
+                           "z.gpg", "keep.gpg", "drop/x.gpg"}) {
     QFile f(store.filePath(QString::fromLatin1(name)));
     QVERIFY(f.open(QIODevice::WriteOnly));
     QVERIFY(f.write("ciphertext") > 0);
@@ -3033,7 +3037,22 @@ void tst_integration::realPass_moveJudgedWherePassWrites() {
   pass.Move(store.filePath("x.gpg"), store.filePath("x"), false);
   pass.Copy(store.filePath("x.gpg"), storeDir.path(), false);
   QCOMPARE(criticalSpy.count(), 5);
+  // A confirmed drop onto z.gpg with a folder z beside it, and a rename to
+  // "w" with a folder w.gpg: pass would put the entry inside, and encrypt
+  // it for that folder's readers.
+  pass.Move(store.filePath("x.gpg"), store.filePath("z.gpg"), true);
+  pass.Copy(store.filePath("x.gpg"), store.filePath("z.gpg"), true);
+  pass.Move(store.filePath("x.gpg"), store.filePath("w"), false);
+  QCOMPARE(criticalSpy.count(), 8);
+  for (int i = 5; i < 8; ++i) {
+    QVERIFY2(criticalSpy.at(i).at(1).toString().startsWith(
+                 QStringLiteral("A folder named ")),
+             qPrintable(criticalSpy.at(i).at(1).toString()));
+  }
   QTest::qWait(500); // nothing should be queued; give a stray pass a chance
+  QVERIFY(QDir(store.filePath("z")).isEmpty());
+  QVERIFY(QDir(store.filePath("w.gpg")).isEmpty());
+  QCOMPARE(readFileBytes(store.filePath("z.gpg")), QByteArray("ciphertext"));
   QVERIFY(QFile::exists(store.filePath("x.gpg")));
   QVERIFY(!QFile::exists(outsideDir.path() + "/x.gpg"));
   QCOMPARE(readFileBytes(outsideFile), QByteArray("precious"));
@@ -3043,7 +3062,7 @@ void tst_integration::realPass_moveJudgedWherePassWrites() {
   copySpy.clear();
   pass.Copy(store.filePath("team"), store.filePath("copy"), false);
   QVERIFY2(waitForSignal(copySpy, 30000), "pass cp did not finish");
-  QCOMPARE(criticalSpy.count(), 5);
+  QCOMPARE(criticalSpy.count(), 8);
   QVERIFY(QFile::exists(store.filePath("copy/sub/e.gpg")));
   QVERIFY(!QFile::exists(store.filePath("copy.gpg")));
 
@@ -3059,7 +3078,17 @@ void tst_integration::realPass_moveJudgedWherePassWrites() {
   pass.Move(store.filePath("x.gpg"), store.filePath("alias"), false);
   QVERIFY(QTest::qWaitFor([&] { return moveSpy.count() + exitSpy.count() > 0; },
                           30000));
-  QCOMPARE(criticalSpy.count(), 5);
+  QCOMPARE(criticalSpy.count(), 8);
+
+  // An entry dropped on a folder that has nothing of its name: pass gets
+  // it, and puts it in there.
+  moveSpy.clear();
+  exitSpy.clear();
+  pass.Move(store.filePath("keep.gpg"), store.filePath("z"), false);
+  QVERIFY(QTest::qWaitFor([&] { return moveSpy.count() + exitSpy.count() > 0; },
+                          30000));
+  QCOMPARE(criticalSpy.count(), 8);
+  QVERIFY(QFile::exists(store.filePath("z/keep.gpg")));
 
   QtPassSettings::setUsePass(false);
 #endif

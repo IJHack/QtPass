@@ -465,6 +465,25 @@ auto StoreModel::parseDropData(const QMimeData *data,
   return true;
 }
 
+void StoreModel::warnTaken(const QString &path, Qt::DropAction action) const {
+  // Plain text: the name comes from the store, which others can write.
+  QMessageBox box(QMessageBox::Warning,
+                  action == Qt::MoveAction ? tr("Not moved") : tr("Not copied"),
+                  QString(), QMessageBox::Ok,
+                  qobject_cast<QWidget *>(QObject::parent()));
+  box.setTextFormat(Qt::PlainText);
+  const QString shown =
+      Util::displayable(QDir::toNativeSeparators(path), false);
+  box.setText(QFileInfo(path).isDir()
+                  ? tr("A folder named %1 already exists. Nothing was "
+                       "changed; rename one of them first.")
+                        .arg(shown)
+                  : tr("%1 already exists. Nothing was changed; rename one "
+                       "of them first.")
+                        .arg(shown));
+  box.exec();
+}
+
 auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
                                    Qt::DropAction action,
                                    const QModelIndex &parent) -> bool {
@@ -496,12 +515,30 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
     }
     const QString destDir =
         QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
+    if (destDir == cleanedSrc) {
+      // Dropped on the folder it is in: nothing to do.
+      return false;
+    }
+    // A folder of that name already in there: both backends would put the
+    // dragged folder inside that one, not beside it.
+    if (QFileInfo::exists(destDir) || QFileInfo(destDir).isSymLink()) {
+      warnTaken(destDir, action);
+      return false;
+    }
     return performDrop(cleanedSrc, destDir, action, false);
   }
   case dragAndDropInfoPasswordStore::ItemKind::File:
     // File onto a folder drops into it (no clash); file onto an existing
     // file asks before overwriting.
     if (destFileinfo.isDir()) {
+      // A folder in there that has the entry's file name: Git would put
+      // the entry inside it, under the list that folder has.
+      const QString inFolder =
+          QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
+      if (QFileInfo(inFolder).isDir()) {
+        warnTaken(inFolder, action);
+        return false;
+      }
       return performDrop(cleanedSrc, cleanedDest, action, false);
     }
     // No is no: the backend is not called at all. Handed on as "not

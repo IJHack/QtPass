@@ -1374,6 +1374,47 @@ void warnPlain(QWidget *parent, const QString &title, const QString &text) {
   box.setText(text);
   box.exec();
 }
+
+/**
+ * @brief The folder a rename to @p newPath would go into, not become: both
+ *        backends take a name that a folder already has for "put it in
+ *        there". For an entry they look at the name with ".gpg" as well,
+ *        which they append: the native one after removing a ".gpg" typed in
+ *        any case, pass to the name as typed.
+ * @param newPath The path the item is to have, as built from the typed
+ *        name.
+ * @param entry true for an entry, false for a folder.
+ * @return That folder's path, or an empty string when there is none.
+ */
+auto folderOfThatName(const QString &newPath, bool entry) -> QString {
+  const QString cleaned = QDir::cleanPath(newPath);
+  QStringList names{cleaned};
+  if (entry) {
+    const QLatin1String suffix(".gpg");
+    QString bare = cleaned;
+    if (bare.endsWith(suffix, Qt::CaseInsensitive)) {
+      bare.chop(4);
+    }
+    names << bare + suffix << cleaned + suffix;
+  }
+  for (const QString &name : std::as_const(names)) {
+    if (QFileInfo(name).isDir()) {
+      return name;
+    }
+  }
+  return {};
+}
+
+/**
+ * @brief What a rename to the name of an existing folder is told.
+ * @param folder The folder of that name.
+ * @return The text, with the folder's path shown safely.
+ */
+auto folderOfThatNameText(const QString &folder) -> QString {
+  return MainWindow::tr("A folder named %1 already exists. Nothing was "
+                        "changed; rename one of them first.")
+      .arg(Util::displayable(QDir::toNativeSeparators(folder), false));
+}
 } // namespace
 
 /**
@@ -2051,12 +2092,20 @@ void MainWindow::renameFolder() {
   QString newName =
       QInputDialog::getText(this, tr("Rename file"), tr("Rename Folder To: "),
                             QLineEdit::Normal, srcDirName, &ok);
-  if (!ok || newName.isEmpty()) {
+  if (!ok || newName.isEmpty() || newName == srcDirName) {
     return;
   }
   QString destDir = srcDir;
   destDir.replace(srcDir.lastIndexOf(srcDirName), srcDirName.length(), newName);
   if (!confirmPathInStore(destDir)) {
+    return;
+  }
+  // The name typed here is a name: a folder that already has it would get
+  // this folder put inside it, with pass re-encrypted for that folder's
+  // readers.
+  if (const QString taken = folderOfThatName(destDir, false);
+      !taken.isEmpty()) {
+    warnPlain(this, tr("Rename file"), folderOfThatNameText(taken));
     return;
   }
   // As "New folder" refuses it: renamed so, the folder and every entry in
@@ -2107,11 +2156,18 @@ void MainWindow::renamePassword() {
   QString newName =
       QInputDialog::getText(this, tr("Rename file"), tr("Rename File To: "),
                             QLineEdit::Normal, fileName, &ok);
-  if (!ok || newName.isEmpty()) {
+  if (!ok || newName.isEmpty() || newName == fileName) {
     return;
   }
   QString newFile = Util::joinPath(filePath, newName);
   if (!confirmPathInStore(newFile)) {
+    return;
+  }
+  // The name typed here is a name: a folder that already has it would get
+  // the entry put inside it, with pass re-encrypted for that folder's
+  // readers. To move it there, it is dragged.
+  if (const QString taken = folderOfThatName(newFile, true); !taken.isEmpty()) {
+    warnPlain(this, tr("Rename file"), folderOfThatNameText(taken));
     return;
   }
   // As a new entry is refused, in the same words.

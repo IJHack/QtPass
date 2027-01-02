@@ -14,6 +14,7 @@
 #include <QtTest>
 
 #include <functional>
+#include <utility>
 
 #include "../../../src/pass.h"
 #include "../../../src/storemodel.h"
@@ -65,6 +66,7 @@ private Q_SLOTS:
   void filterAcceptsAColonName();
   void dropAsksBeforeAPassRunGivesEntriesNewReaders();
   void noToForceOverwriteCallsNoBackend();
+  void folderDroppedWhereOneOfItsNameIsCallsNoBackend();
 };
 
 /**
@@ -1096,6 +1098,122 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   QCOMPARE(pass.calls,
            QStringList{
                QStringLiteral("move %1 1").arg(QDir::cleanPath(fx.filePath))});
+}
+
+/**
+ * @brief A folder dropped on a folder that already holds a folder of its
+ *        name: both backends would put it inside that one. The user is
+ *        told, for a move and for a copy, and no backend is called. A
+ *        folder dropped on the folder it is in does nothing, without a
+ *        word. With the name free the backend gets the path in the folder.
+ */
+void tst_storemodel::folderDroppedWhereOneOfItsNameIsCallsNoBackend() {
+  DropFixture fx;
+  const QDir root(fx.tempDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("private")));
+  QVERIFY(root.mkpath(QStringLiteral("folder/private")));
+  QVERIFY(root.mkpath(QStringLiteral("free")));
+  const QString dragged = root.filePath(QStringLiteral("private"));
+  const QString inside = root.filePath(QStringLiteral("folder/private"));
+  QTRY_VERIFY(fx.fsm.index(dragged).isValid());
+  MoveCopyPass pass;
+  fx.sm.setPass(&pass);
+  QStringList titles;
+  QStringList texts;
+  bool allPlain = true;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&titles, &texts, &allPlain]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    titles << box->windowTitle();
+    texts << box->text();
+    allPlain = allPlain && box->textFormat() == Qt::PlainText;
+    box->accept();
+  });
+  poker.start();
+  for (const Qt::DropAction action : {Qt::MoveAction, Qt::CopyAction}) {
+    auto mime = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory,
+                             dragged);
+    QVERIFY(!fx.sm.dropMimeData(mime.get(), action, -1, 0, fx.folderProxy()));
+  }
+  QCOMPARE(texts.size(), 2);
+#ifndef Q_OS_MACOS
+  // A message box on macOS has no title.
+  QCOMPARE(titles, (QStringList{QStringLiteral("Not moved"),
+                                QStringLiteral("Not copied")}));
+#endif
+  for (const QString &text : std::as_const(texts)) {
+    QVERIFY2(text.startsWith(QStringLiteral("A folder named ")) &&
+                 text.contains(QDir::toNativeSeparators(inside)),
+             qPrintable(text));
+  }
+  QVERIFY(allPlain);
+
+  // Dropped on the folder it is in.
+  auto own =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory, inside);
+  QVERIFY(
+      !fx.sm.dropMimeData(own.get(), Qt::MoveAction, -1, 0, fx.folderProxy()));
+  QCOMPARE(texts.size(), 2);
+  QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(QLatin1Char('|'))));
+
+  // An entry dropped on a folder that holds an entry of its name is the
+  // backend's to judge, as before.
+  {
+    QFile taken(root.filePath(QStringLiteral("folder/file.gpg")));
+    QVERIFY(taken.open(QIODevice::WriteOnly));
+  }
+  auto onEntry =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  fx.sm.dropMimeData(onEntry.get(), Qt::MoveAction, -1, 0, fx.folderProxy());
+  QCOMPARE(texts.size(), 2);
+  QCOMPARE(pass.calls.size(), 1);
+  pass.calls.clear();
+  QVERIFY(QFile::remove(root.filePath(QStringLiteral("folder/file.gpg"))));
+
+  // An entry dropped on a folder that holds a folder with the entry's file
+  // name: Git would put the entry inside that one.
+  QVERIFY(root.mkpath(QStringLiteral("folder/file.gpg")));
+  auto entry =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  QVERIFY(!fx.sm.dropMimeData(entry.get(), Qt::MoveAction, -1, 0,
+                              fx.folderProxy()));
+  QCOMPARE(texts.size(), 3);
+  QVERIFY2(texts.last().startsWith(QStringLiteral("A folder named ")) &&
+               texts.last().contains(QDir::toNativeSeparators(
+                   root.filePath(QStringLiteral("folder/file.gpg")))),
+           qPrintable(texts.last()));
+  // A folder dropped where a file has its name: refused, and not called a
+  // folder.
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  {
+    QFile f(root.filePath(QStringLiteral("folder/plain")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+  }
+  auto plain = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory,
+                            root.filePath(QStringLiteral("plain")));
+  QVERIFY(!fx.sm.dropMimeData(plain.get(), Qt::CopyAction, -1, 0,
+                              fx.folderProxy()));
+  QCOMPARE(texts.size(), 4);
+  QVERIFY2(!texts.last().contains(QStringLiteral("A folder named")) &&
+               texts.last().contains(QStringLiteral("already exists")),
+           qPrintable(texts.last()));
+  QVERIFY(allPlain);
+  QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(QLatin1Char('|'))));
+
+  // The name is free: handed over as the path in that folder.
+  auto free = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory,
+                           root.filePath(QStringLiteral("free")));
+  QVERIFY(
+      fx.sm.dropMimeData(free.get(), Qt::MoveAction, -1, 0, fx.folderProxy()));
+  QCOMPARE(pass.calls,
+           QStringList{QStringLiteral("move %1 0")
+                           .arg(QDir::cleanPath(fx.folderPath + "/free"))});
+  QCOMPARE(texts.size(), 4);
 }
 
 QTEST_MAIN(tst_storemodel)
