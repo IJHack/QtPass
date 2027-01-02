@@ -3105,20 +3105,43 @@ auto ImitatePass::refuseMissingLists(const QString &src, const QString &dest)
                      });
 }
 
-auto ImitatePass::refuseOverlappingMove(const QString &src,
-                                        const QString &destFile) -> bool {
+namespace {
+/**
+ * @brief Whether two paths are the same, or one is inside the other.
+ * @param a One path.
+ * @param b The other.
+ * @return true if so.
+ */
+auto overlap(const QString &a, const QString &b) -> bool {
 #ifdef Q_OS_WIN
   constexpr auto cs = Qt::CaseInsensitive;
 #else
   constexpr auto cs = Qt::CaseSensitive;
 #endif
-  // The same path, or one inside the other.
-  const auto overlap = [](const QString &a, const QString &b) {
-    const QString x = QDir::cleanPath(a);
-    const QString y = QDir::cleanPath(b);
-    return x.compare(y, cs) == 0 || x.startsWith(y + QLatin1Char('/'), cs) ||
-           y.startsWith(x + QLatin1Char('/'), cs);
-  };
+  const QString x = QDir::cleanPath(a);
+  const QString y = QDir::cleanPath(b);
+  return x.compare(y, cs) == 0 || x.startsWith(y + QLatin1Char('/'), cs) ||
+         y.startsWith(x + QLatin1Char('/'), cs);
+}
+} // namespace
+
+auto ImitatePass::refuseCopyOntoMove(const QString &destFile) -> bool {
+  for (const PendingMove &move : std::as_const(m_pendingMoves)) {
+    for (const QString &path : {move.src, move.destFile}) {
+      if (overlap(path, destFile)) {
+        emit critical(tr("Copy failed"),
+                      tr("%1 is still being moved. Copy again once that has "
+                         "finished.")
+                          .arg(QDir::toNativeSeparators(path)));
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+auto ImitatePass::refuseOverlappingMove(const QString &src,
+                                        const QString &destFile) -> bool {
   QStringList busy;
   for (const MovedReencrypt &moved : std::as_const(m_movedToReencrypt)) {
     busy << moved.scope;
@@ -3256,7 +3279,8 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // As in Move(): no message box inside the transaction.
   const QString destFile = copyDestination(from, to, force);
-  if (destFile.isEmpty() || refuseMissingLists(from, destFile)) {
+  if (destFile.isEmpty() || refuseCopyOntoMove(destFile) ||
+      refuseMissingLists(from, destFile)) {
     return;
   }
   const EntryRecord::Snapshot known = EntryRecord::snapshot(from);
@@ -3275,7 +3299,6 @@ void ImitatePass::Copy(const QString src, const QString dest,
   const bool noted = noteLists({destFile});
   EntryRecord::settle(known, destFile,
                       noted && !inUnseenFolder(destFile, known));
-  tellQueuedOf(destFile);
   if (gitReady()) {
     TransactionHelper trans(&m_transaction, PASS_COPY);
     executeGit(GIT_COPY, {"add", "-f", "--", pgit(destFile)});

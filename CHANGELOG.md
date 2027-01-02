@@ -221,7 +221,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   can no longer be moved or renamed, alone or inside another folder, and its
   entries cannot be moved or copied: under the new name nothing would have
   told that a list was gone. Nothing can be moved or copied into it either.
-  You get "Recipient list missing", as on a save there.
+  You get "Recipient list missing", as on a save there. And nothing is
+  copied over something that is still being moved.
 
   What changes for you: in those folders the question comes more often. An
   entry a teammate made after this device first opened the store is asked

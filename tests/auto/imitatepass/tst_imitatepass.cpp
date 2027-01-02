@@ -28,6 +28,7 @@
  * metadata that does not match all encrypted files.
  */
 
+#include <QDeadlineTimer>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
@@ -6295,17 +6296,40 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
     QVERIFY(QFile::exists(at("both/own.gpg")));
     QVERIFY(!known("both/other.gpg") && !known("both/own.gpg"));
 
-    // A copy of such an entry over one that waits to be moved.
-    QVERIFY(save("mine"));
+    // No copy of such an entry over one that is being moved, nor to where
+    // it goes, or into a folder that is: also not once git mv has run and
+    // only the commit is left.
+    QVERIFY(root.mkpath(QStringLiteral("dir")));
+    QVERIFY(save("mine") && save("dir/in"));
+    const auto refusedCopy = [&](const char *to) {
+      criticalSpy.clear();
+      pass.Copy(at("both/other.gpg"), at(to), true);
+      return criticalSpy.count() == 1 &&
+             criticalSpy.first().at(1).toString().contains(
+                 QStringLiteral("still being moved"));
+    };
     {
       QSignalSpy done(&pass, &Pass::finishedMove);
       pass.Move(at("mine.gpg"), at("mine2.gpg"), false);
-      pass.Copy(at("both/other.gpg"), at("mine.gpg"), true);
-      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 1, 15000);
+      pass.Move(at("dir"), at("dir2"), false);
+      QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
+      QVERIFY(refusedCopy("dir/new.gpg"));
+      // No QTRY here: between two of its looks the commit could be done too.
+      QDeadlineTimer deadline(15000);
+      while (!QFile::exists(at("mine2.gpg")) && !deadline.hasExpired()) {
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 1);
+      }
+      QVERIFY(QFile::exists(at("mine2.gpg")));
+      QCOMPARE(done.count(), 0);
+      QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 2, 15000);
     }
-    QFile copied(at("mine2.gpg"));
-    QVERIFY(copied.open(QIODevice::ReadOnly));
-    QVERIFY2(!known("mine2.gpg"), copied.readAll().constData());
+    QVERIFY(known("mine2.gpg") && known("dir2/in.gpg"));
+    // Once it has settled the name is free.
+    criticalSpy.clear();
+    pass.Copy(at("both/other.gpg"), at("mine.gpg"), false);
+    QVERIFY(criticalSpy.isEmpty() && QFile::exists(at("mine.gpg")));
+    QVERIFY(!known("mine.gpg"));
   }
 #endif
 }

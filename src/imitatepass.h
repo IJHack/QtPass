@@ -851,6 +851,14 @@ private:
    */
   void reencryptMoved(const PendingMove &move);
   /**
+   * @brief Refuse a copy to @p destFile while a move from or to there, or a
+   * folder around or in it, has not settled: the move would then vouch for
+   * the copy, or the copy's state would be taken for that of what moved.
+   * @param destFile The path the copy is to have.
+   * @return true if refused (the user told).
+   */
+  auto refuseCopyOntoMove(const QString &destFile) -> bool;
+  /**
    * @brief Refuse a move of @p src to @p destFile that touches what an
    * earlier move or a re-encryption still has to settle: moving it again
    * meanwhile would leave the run for the place it is no longer at.
@@ -941,8 +949,10 @@ private:
                       const EntryRecord::Snapshot &moved = {}) const -> bool;
   /**
    * @brief Tell the moves and removals still waiting for Git that this
-   * device wrote an entry: they looked at it when they were asked for, and
-   * take what is there when their turn comes.
+   * device saved an entry: they looked at it when they were asked for, and
+   * take what is there when their turn comes. None of them has begun: a
+   * save is placed before what was asked for after it, and after what was
+   * asked for before it has settled.
    * @param file The entry, written and settled on the entry record.
    */
   void tellQueuedOf(const QString &file);
