@@ -2907,9 +2907,7 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
   // with .gpg appended it lies beside the store.
   if (const QString store = QDir::cleanPath(m_settings.passStore);
       !m_settings.passStore.isEmpty() &&
-      PathValidator::storeRelativePath(store, destFile)
-          .value_or(QString())
-          .isEmpty()) {
+      !PathValidator::isPathInStore(store, destFile)) {
     return refuse(
         tr("%1 is not inside the password store. Nothing was changed.")
             .arg(shown));
