@@ -496,6 +496,26 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
     }
     const QString destDir =
         QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
+    // A folder of that name already in there: both backends would put the
+    // dragged folder inside that one, not beside it.
+    if (destDir == cleanedSrc) {
+      // Dropped on the folder it is in: nothing to do.
+      return false;
+    }
+    if (QFileInfo::exists(destDir) || QFileInfo(destDir).isSymLink()) {
+      QMessageBox box(QMessageBox::Warning,
+                      action == Qt::MoveAction ? tr("Not moved")
+                                               : tr("Not copied"),
+                      QString(), QMessageBox::Ok,
+                      qobject_cast<QWidget *>(QObject::parent()));
+      box.setTextFormat(Qt::PlainText);
+      box.setText(tr("A folder named %1 already exists. Nothing was changed; "
+                     "rename one of them first.")
+                      .arg(Util::displayable(QDir::toNativeSeparators(destDir),
+                                             false)));
+      box.exec();
+      return false;
+    }
     return performDrop(cleanedSrc, destDir, action, false);
   }
   case dragAndDropInfoPasswordStore::ItemKind::File:

@@ -116,6 +116,7 @@ private Q_SLOTS:
   void returnInsideTheSearchDelayUsesTheTypedText();
   void downInsideTheSearchDelayUsesTheTypedText();
   void dotNamesAreRefusedOnEveryRoute();
+  void renameToTheNameOfAFolderIsRefused();
   void profileGitFlagsDoNotReplaceTheGitPage();
   void usersGoesByTheFolderTheTreeShowsAsChosen();
   void questionsShowNamesAsTheyAreWritten();
@@ -1711,6 +1712,102 @@ void tst_mainwindow::dotNamesAreRefusedOnEveryRoute() {
            qPrintable(texts.first()));
   QVERIFY(store.exists(QStringLiteral("visible/inside.gpg")));
   QVERIFY(!store.exists(QStringLiteral(".visible")));
+  driver.stop();
+}
+
+/**
+ * @brief The name typed in "Rename" is a name. Both backends take a name
+ *        that a folder already has for "put it in there", and `pass` then
+ *        re-encrypts for that folder's readers: such a rename is refused
+ *        before a backend is asked, for an entry (with and without .gpg
+ *        typed) and for a folder. OK on the name it has does nothing.
+ */
+void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  auto *tree = m_window->findChild<QTreeView *>(QStringLiteral("treeView"));
+  QVERIFY(tree != nullptr);
+  const QDir store(m_storeDir.path());
+  const auto cleanup = qScopeGuard([&store] {
+    for (const char *name : {"rt-team", "rt-other", "rt-named.gpg"}) {
+      QDir(store.filePath(QLatin1String(name))).removeRecursively();
+    }
+    QFile::remove(store.filePath(QStringLiteral("rt-entry.gpg")));
+  });
+  QVERIFY(store.mkpath(QStringLiteral("rt-team")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-named.gpg")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-other")));
+
+  QStringList inputs;
+  QStringList texts;
+  int asked = 0;
+  QTimer driver;
+  driver.setInterval(20);
+  connect(&driver, &QTimer::timeout, this, [&]() {
+    QWidget *modal = QApplication::activeModalWidget();
+    if (auto *input = qobject_cast<QInputDialog *>(modal)) {
+      ++asked;
+      input->setTextValue(inputs.isEmpty() ? QString() : inputs.takeFirst());
+      input->accept();
+    } else if (auto *box = qobject_cast<QMessageBox *>(modal)) {
+      texts << box->text();
+      box->done(QMessageBox::Ok);
+    } else if (auto *dialog = qobject_cast<QDialog *>(modal)) {
+      dialog->reject();
+    }
+  });
+  driver.start();
+  const auto run = [&](const QString &name, void (MainWindow::*route)()) {
+    inputs = QStringList{name};
+    texts.clear();
+    asked = 0;
+    (m_window.data()->*route)();
+  };
+  const auto refusedFor = [&texts](const QString &folder) {
+    return texts.size() == 1 &&
+           texts.first().startsWith(QStringLiteral("A folder named ")) &&
+           texts.first().contains(QDir::toNativeSeparators(folder));
+  };
+  const auto listing = [&store](const char *folder) {
+    return QDir(store.filePath(QLatin1String(folder)))
+        .entryList(QDir::AllEntries | QDir::NoDotAndDotDot);
+  };
+
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("rt-entry")));
+  // The name it has: the input dialog and nothing else.
+  run(QStringLiteral("rt-entry"), &MainWindow::renamePassword);
+  QCOMPARE(asked, 1);
+  QCOMPARE(texts, QStringList());
+  // The name of a folder beside it, as pass reads it with .gpg typed, and
+  // the name of a folder that ends in .gpg.
+  for (const char *typed : {"rt-team", "rt-team.gpg"}) {
+    run(QLatin1String(typed), &MainWindow::renamePassword);
+    QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-team"))),
+             qPrintable(texts.join(QLatin1Char('|'))));
+  }
+  run(QStringLiteral("rt-named.gpg"), &MainWindow::renamePassword);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-named.gpg"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  QVERIFY(store.exists(QStringLiteral("rt-entry.gpg")));
+  QCOMPARE(listing("rt-team"), QStringList());
+  QCOMPARE(listing("rt-named.gpg"), QStringList());
+
+  // A folder, to the name of a folder and to its own.
+  const QModelIndex inside =
+      addEntry(m_window.data(), store.filePath(QStringLiteral("rt-other")),
+               QStringLiteral("inside"));
+  QVERIFY(inside.isValid());
+  tree->setCurrentIndex(inside.parent());
+  QCOMPARE(tree->currentIndex().data().toString(), QStringLiteral("rt-other"));
+  run(QStringLiteral("rt-team"), &MainWindow::renameFolder);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-team"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  run(QStringLiteral("rt-other"), &MainWindow::renameFolder);
+  QCOMPARE(asked, 1);
+  QCOMPARE(texts, QStringList());
+  QVERIFY(store.exists(QStringLiteral("rt-other/inside.gpg")));
+  QCOMPARE(listing("rt-team"), QStringList());
   driver.stop();
 }
 

@@ -31,6 +31,21 @@
   tool), the dragged entry was moved or copied into it. With the `pass`
   backend, and for a copy with the native one, it was then re-encrypted for
   that folder's readers. A No now ends the drop.
+- **"Rename" takes a name, never a folder to move into.** A rename to the
+  name of a folder that was already there moved the entry or the folder
+  into that folder: both backends take such a name for "put it in there".
+  With the `pass` backend it was then re-encrypted for that folder's
+  readers, without a question about the entry itself. A folder dragged onto
+  a folder that already held a folder of its name was put inside that one.
+  Both are now refused with "A folder named ... already exists", before a
+  backend is asked; OK on the name the item already has does nothing.
+
+  What you lose: typing the name of an existing folder in "Rename" no
+  longer moves the item into that folder. Drag it there, or type
+  `folder/name`. An entry cannot be renamed to the name of a folder beside
+  it. QtPass checks when you confirm the name: a folder that appears after
+  that (a pull, another program) is still entered.
+
 - **A click on a folder's arrow no longer deselects the folder.** Opening or
   closing the selected folder with the arrow in front of its name counted as
   a second click on it, and the folder was deselected. Users from the toolbar
