@@ -28,7 +28,6 @@
  * metadata that does not match all encrypted files.
  */
 
-#include <QDeadlineTimer>
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
@@ -6148,7 +6147,19 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
   if (useGit) {
     QVERIFY(commitStoreToRealGit(git, storeDir.path()));
     s.useGit = true;
-    s.gitExecutable = git;
+    // Git itself, but a commit says that it began and waits while told to.
+    s.gitExecutable = writeScriptedGit(
+        tools.path(), tools.filePath(QStringLiteral("git.log")),
+        QStringLiteral("*)\n"
+                       "  n=0\n"
+                       "  case \" $* \" in *' commit '*)\n"
+                       "    while [ -e '%1/hold' ] && [ $n -lt 300 ]; do\n"
+                       "      : > '%1/began'; sleep 0.1; n=$((n + 1))\n"
+                       "    done;;\n"
+                       "  esac\n"
+                       "  exec '%2' \"$@\";;")
+            .arg(tools.path(), git));
+    QVERIFY(!s.gitExecutable.isEmpty());
   }
   ImitatePass pass;
   pass.init(s);
@@ -6309,19 +6320,21 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
                  QStringLiteral("still being moved"));
     };
     {
+      QFile hold(tools.filePath(QStringLiteral("hold")));
+      QVERIFY(hold.open(QIODevice::WriteOnly));
+      hold.close();
       QSignalSpy done(&pass, &Pass::finishedMove);
       pass.Move(at("mine.gpg"), at("mine2.gpg"), false);
       pass.Move(at("dir"), at("dir2"), false);
       QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
       QVERIFY(refusedCopy("dir/new.gpg"));
-      // No QTRY here: between two of its looks the commit could be done too.
-      QDeadlineTimer deadline(15000);
-      while (!QFile::exists(at("mine2.gpg")) && !deadline.hasExpired()) {
-        QCoreApplication::processEvents(QEventLoop::AllEvents, 1);
-      }
+      // The commit starts once what git mv said has been taken in.
+      QTRY_VERIFY_WITH_TIMEOUT(
+          QFile::exists(tools.filePath(QStringLiteral("began"))), 15000);
       QVERIFY(QFile::exists(at("mine2.gpg")));
       QCOMPARE(done.count(), 0);
       QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
+      QVERIFY(hold.remove());
       QTRY_COMPARE_WITH_TIMEOUT(done.count(), 2, 15000);
     }
     QVERIFY(known("mine2.gpg") && known("dir2/in.gpg"));
