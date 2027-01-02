@@ -933,7 +933,8 @@ private:
    * past its own list.
    * @param path An entry or folder, there or not. It does not count itself.
    * @param moved What was moved or copied to @p path, if anything: a folder
-   * it was in before held it, so that one is not unseen when it was known.
+   * it was in before is passed over. If it was known, so was that folder; if
+   * not, there is nothing to carry (EntryRecord::settle()).
    * @return false also when every such folder is empty.
    */
   auto inUnseenFolder(const QString &path,

@@ -400,9 +400,6 @@ auto ImitatePass::inUnseenFolder(const QString &path,
   const auto under = [](const QString &file, const QString &folder) {
     return file.startsWith(folder + QLatin1Char('/'));
   };
-  const bool knownBefore = std::any_of(
-      moved.items.cbegin(), moved.items.cend(),
-      [](const EntryRecord::Snapshot::Item &item) { return item.known; });
   const QString listFolder = QDir::cleanPath(
       QFileInfo(Pass::getGpgIdPath(path, m_settings.passStore)).path());
   // The folders between the entry and the list it takes. One that holds
@@ -419,7 +416,7 @@ auto ImitatePass::inUnseenFolder(const QString &path,
         folder, {QStringLiteral("*.gpg")}, nullptr, Util::HiddenEntries::Files);
     held.removeIf(
         [&](const QString &file) { return file == path || under(file, path); });
-    if (!held.isEmpty() && !(knownBefore && under(moved.path, folder)) &&
+    if (!held.isEmpty() && !under(moved.path, folder) &&
         !EntryRecord::anyKnown(held)) {
       return true;
     }
