@@ -479,13 +479,16 @@ public:
                                 HiddenEntries hidden = HiddenEntries::Skip,
                                 QStringList *unlisted = nullptr) -> QStringList;
   /**
-   * @brief Every real, visible directory under @p dir, walked by the same
-   * rules as regularFilesUnder(): links, junctions and hidden directories
-   * are neither listed nor entered.
+   * @brief Every real directory under @p dir, walked by the same rules as
+   * regularFilesUnder(): links and junctions are neither listed nor
+   * entered.
    * @param dir Directory to walk.
+   * @param hidden Whether hidden directories count too (FilesAndFolders).
    * @return Absolute paths, parents before children.
    */
-  static auto directoriesUnder(const QString &dir) -> QStringList;
+  static auto directoriesUnder(const QString &dir,
+                               HiddenEntries hidden = HiddenEntries::Skip)
+      -> QStringList;
   /**
    * @brief The folders the new-entry dialog offers: "" for the store, then
    * every real, visible folder under @p storePath (as directoriesUnder()

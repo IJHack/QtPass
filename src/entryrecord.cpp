@@ -237,7 +237,7 @@ void EntryRecord::remember(const QStringList &entryFiles) {
   });
 }
 
-void EntryRecord::Snapshot::addSaved(const QString &entryFile) {
+void EntryRecord::Snapshot::update(const QString &entryFile, bool isKnown) {
   const QString file = QDir::cleanPath(entryFile);
   const QString below = path + QLatin1Char('/');
   if (path.isEmpty() || (file != path && !file.startsWith(below))) {
@@ -246,11 +246,11 @@ void EntryRecord::Snapshot::addSaved(const QString &entryFile) {
   const QString name = file == path ? QString() : file.mid(below.size());
   for (Item &item : items) {
     if (item.relative == name) {
-      item.known = true;
+      item.known = isKnown;
       return;
     }
   }
-  items << Item{name, GpgIdGeneration::key(file), true};
+  items << Item{name, GpgIdGeneration::key(file), isKnown};
 }
 
 auto EntryRecord::snapshot(const QString &path) -> Snapshot {

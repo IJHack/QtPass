@@ -6309,6 +6309,16 @@ void tst_util::directoriesUnderListsRealVisibleFoldersOnly() {
            (QStringList{root.filePath(QStringLiteral("bank")),
                         root.filePath(QStringLiteral("work")),
                         root.filePath(QStringLiteral("work/mail"))}));
+  // Hidden ones on request, Git's own never.
+  QVERIFY(root.mkpath(QStringLiteral("work/.old/empty")));
+  QStringList all = Util::directoriesUnder(
+      storeDir.path(), Util::HiddenEntries::FilesAndFolders);
+  all.sort();
+  QCOMPARE(all, (QStringList{root.filePath(QStringLiteral("bank")),
+                             root.filePath(QStringLiteral("work")),
+                             root.filePath(QStringLiteral("work/.old")),
+                             root.filePath(QStringLiteral("work/.old/empty")),
+                             root.filePath(QStringLiteral("work/mail"))}));
 }
 
 /**

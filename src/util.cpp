@@ -1203,10 +1203,12 @@ auto Util::regularFilesUnder(const QString &dir, const QStringList &nameFilters,
   return files;
 }
 
-auto Util::directoriesUnder(const QString &dir) -> QStringList {
+auto Util::directoriesUnder(const QString &dir, HiddenEntries hidden)
+    -> QStringList {
   QStringList dirs;
   walkStore(dir, [&](const QFileInfo &entry) {
-    if (!isStoreDirectory(entry)) {
+    if (!isStoreDirectory(entry) && (hidden != HiddenEntries::FilesAndFolders ||
+                                     !isWalkedHiddenDirectory(entry))) {
       return false;
     }
     dirs << entry.filePath();

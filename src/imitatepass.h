@@ -802,9 +802,6 @@ private:
     QHash<QString, QByteArray> entries;
     /// What was on the entry record of it when Move() was called.
     EntryRecord::Snapshot known;
-    /// Whether what was known stays known where it goes: not in a folder
-    /// of entries this device never saw (inUnseenFolder()).
-    bool carry = true;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
@@ -934,10 +931,20 @@ private:
    * holds entries, in it or below it, none of which this device saved or
    * found when it first opened the store: one that may have been renamed
    * past its own list.
-   * @param path An entry or folder, there or not.
+   * @param path An entry or folder, there or not. It does not count itself.
+   * @param moved What was moved or copied to @p path, if anything: a folder
+   * it was in before held it, so that one is not unseen when it was known.
    * @return false also when every such folder is empty.
    */
-  auto inUnseenFolder(const QString &path) const -> bool;
+  auto inUnseenFolder(const QString &path,
+                      const EntryRecord::Snapshot &moved = {}) const -> bool;
+  /**
+   * @brief Tell the moves and removals still waiting for Git that this
+   * device wrote an entry: they looked at it when they were asked for, and
+   * take what is there when their turn comes.
+   * @param file The entry, written and settled on the entry record.
+   */
+  void tellQueuedOf(const QString &file);
   /**
    * @brief Refuse to move or copy @p src while it, or a folder in it, has
    * lost its signed recipient list: under another name nothing would tell

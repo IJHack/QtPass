@@ -210,7 +210,7 @@ void tst_gpgidgeneration::theRecordFollowsAMoveACopyAndARemoval() {
   for (const char *name : {"late/old.gpg", "late/new.gpg", "later/x.gpg"}) {
     QVERIFY(writeFile(at(name), "y"));
     EntryRecord::remember({at(name)});
-    taken.addSaved(at(name));
+    taken.update(at(name), true);
   }
   QCOMPARE(taken.items.size(), 2);
   QVERIFY(root.rename(QStringLiteral("late"), QStringLiteral("there")));
@@ -218,6 +218,12 @@ void tst_gpgidgeneration::theRecordFollowsAMoveACopyAndARemoval() {
   QVERIFY(known("there/old.gpg") && known("there/new.gpg"));
   QVERIFY(!known("late/old.gpg") && !known("late/new.gpg"));
   QVERIFY(known("later/x.gpg"));
+  // Replaced by one that is not known, before the folder moved back.
+  taken = EntryRecord::snapshot(at("there"));
+  taken.update(at("there/old.gpg"), false);
+  QVERIFY(root.rename(QStringLiteral("there"), QStringLiteral("back")));
+  EntryRecord::settle(taken, at("back"), true);
+  QVERIFY(!known("back/old.gpg") && known("back/new.gpg"));
 
   // A copy leaves the original known.
   taken = EntryRecord::snapshot(at("site/own.gpg"));

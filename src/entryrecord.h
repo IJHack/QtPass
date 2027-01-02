@@ -57,12 +57,13 @@ public:
     QString path;      ///< What was taken: an entry or a folder.
     QList<Item> items; ///< The entry, or every one in the folder.
     /**
-     * @brief Take in an entry that was saved, and remembered, after the
-     *        snapshot was taken and before the operation it is for ran.
+     * @brief Take in an entry that this device wrote after the snapshot
+     *        was taken and before the operation it is for ran.
      * @param entryFile The entry; one that is not at or below #path is
      *        passed over.
+     * @param isKnown Whether it is on the record now.
      */
-    void addSaved(const QString &entryFile);
+    void update(const QString &entryFile, bool isKnown);
   };
   /**
    * @brief Whether this device saved @p entryFile, or found it there when

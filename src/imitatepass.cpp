@@ -394,7 +394,15 @@ auto ImitatePass::readersANewEntryWouldGet(const QString &file) -> QStringList {
   return readerNames(*now, names);
 }
 
-auto ImitatePass::inUnseenFolder(const QString &path) const -> bool {
+auto ImitatePass::inUnseenFolder(const QString &path,
+                                 const EntryRecord::Snapshot &moved) const
+    -> bool {
+  const auto under = [](const QString &file, const QString &folder) {
+    return file.startsWith(folder + QLatin1Char('/'));
+  };
+  const bool knownBefore = std::any_of(
+      moved.items.cbegin(), moved.items.cend(),
+      [](const EntryRecord::Snapshot::Item &item) { return item.known; });
   const QString listFolder = QDir::cleanPath(
       QFileInfo(Pass::getGpgIdPath(path, m_settings.passStore)).path());
   // The folders between the entry and the list it takes. One that holds
@@ -407,9 +415,12 @@ auto ImitatePass::inUnseenFolder(const QString &path) const -> bool {
        folder = QDir::cleanPath(QFileInfo(folder).path())) {
     // Everything below it counts: a folder of folders (team/service/...)
     // holds no entry directly. Dot-named entries too; links are left out.
-    const QStringList held = Util::regularFilesUnder(
+    QStringList held = Util::regularFilesUnder(
         folder, {QStringLiteral("*.gpg")}, nullptr, Util::HiddenEntries::Files);
-    if (!held.isEmpty() && !EntryRecord::anyKnown(held)) {
+    held.removeIf(
+        [&](const QString &file) { return file == path || under(file, path); });
+    if (!held.isEmpty() && !(knownBefore && under(moved.path, folder)) &&
+        !EntryRecord::anyKnown(held)) {
       return true;
     }
   }
@@ -3042,8 +3053,7 @@ void ImitatePass::Move(const QString src, const QString dest,
                    std::nullopt,
                    folder,
                    folder ? entriesBelow(from) : QHash<QString, QByteArray>(),
-                   EntryRecord::snapshot(from),
-                   !inUnseenFolder(destFile)};
+                   EntryRecord::snapshot(from)};
   // Read now: the list itself may be elsewhere once the move settles. One
   // that does not verify adds nobody, so more is asked, not less.
   if (!loadVerifiedRecipients(move.fromList, &move.fromRecipients, nullptr)) {
@@ -3089,15 +3099,9 @@ auto ImitatePass::refuseMissingLists(const QString &src, const QString &dest)
   if (!QFileInfo(src).isDir()) {
     return false;
   }
-  // The folders in it, and the hidden ones that hold entries.
-  QStringList folders = Util::directoriesUnder(src);
-  const QStringList files =
-      Util::regularFilesUnder(src, {QStringLiteral("*.gpg")}, nullptr,
-                              Util::HiddenEntries::FilesAndFolders);
-  for (const QString &file : files) {
-    folders << QFileInfo(file).absolutePath();
-  }
-  folders.removeDuplicates();
+  // Empty ones too: the next entry saved there would take a parent's list.
+  const QStringList folders =
+      Util::directoriesUnder(src, Util::HiddenEntries::FilesAndFolders);
   return std::any_of(folders.cbegin(), folders.cend(),
                      [this, &walks](const QString &folder) {
                        return refuseSkippedGpgId(folder, true, {}, &walks);
@@ -3174,7 +3178,8 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   // What this device had saved it still has, here. What someone else put in
   // the folder is no more the user's for having been moved.
   const bool noted = noteLists({move.destFile});
-  EntryRecord::settle(move.known, move.destFile, move.carry && noted);
+  EntryRecord::settle(move.known, move.destFile,
+                      noted && !inUnseenFolder(move.destFile, move.known));
   if (!landed.exists() || Util::isLinkedFolder(move.destFile)) {
     return;
   }
@@ -3258,7 +3263,6 @@ void ImitatePass::Copy(const QString src, const QString dest,
     return;
   }
   const EntryRecord::Snapshot known = EntryRecord::snapshot(from);
-  const bool carry = !inUnseenFolder(destFile);
   // git has no "cp": copy on disk in both modes, then stage. Synchronous and
   // atomic (Util::copyFileReplacing follows no link), so it exists before the
   // re-encryption below and a forced overwrite survives a half-way failure;
@@ -3272,7 +3276,9 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // Saved here when the original was.
   const bool noted = noteLists({destFile});
-  EntryRecord::settle(known, destFile, carry && noted);
+  EntryRecord::settle(known, destFile,
+                      noted && !inUnseenFolder(destFile, known));
+  tellQueuedOf(destFile);
   if (gitReady()) {
     TransactionHelper trans(&m_transaction, PASS_COPY);
     executeGit(GIT_COPY, {"add", "-f", "--", pgit(destFile)});
@@ -3412,16 +3418,27 @@ auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
   // for a parent's.
   if (noteLists({pending.file})) {
     EntryRecord::remember({pending.file});
-    // What is still queued was asked for after this save, and looked at the
-    // record before it landed.
-    for (PendingMove &move : m_pendingMoves) {
-      move.known.addSaved(pending.file);
-    }
-    for (EntryRecord::Snapshot &removal : m_pendingRemovals) {
-      removal.addSaved(pending.file);
+  }
+  tellQueuedOf(pending.file);
+  return 0;
+}
+
+void ImitatePass::tellQueuedOf(const QString &file) {
+  if (m_pendingMoves.isEmpty() && m_pendingRemovals.isEmpty()) {
+    return;
+  }
+  const bool known = EntryRecord::known(file);
+  for (PendingMove &move : m_pendingMoves) {
+    move.known.update(file, known);
+    // Part of what the folder holds when it moves, or the folder would not
+    // be known again where it lands (holdsAnotherEntry()).
+    if (move.folder && file.startsWith(move.src + QLatin1Char('/'))) {
+      move.entries.insert(file.mid(move.src.size() + 1), entryHash(file));
     }
   }
-  return 0;
+  for (EntryRecord::Snapshot &removal : m_pendingRemovals) {
+    removal.update(file, known);
+  }
 }
 
 auto ImitatePass::noteLists(const QStringList &paths) -> bool {

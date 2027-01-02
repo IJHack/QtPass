@@ -6222,6 +6222,13 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
   QVERIFY(move("web/own2.gpg", "fresh/own2.gpg"));
   QTRY_VERIFY(known("fresh/own2.gpg"));
 
+  // Renamed where it is the only one known: the folder was known by it.
+  QVERIFY(root.mkpath(QStringLiteral("mix")));
+  QVERIFY(save("mix/mine") && pulled("mix/theirs.gpg"));
+  QVERIFY(move("mix/mine.gpg", "mix/renamed.gpg"));
+  QTRY_VERIFY(known("mix/renamed.gpg"));
+  QVERIFY(!known("mix/theirs.gpg"));
+
   // Re-encrypted under the same list.
   {
     QSignalSpy done(&pass, &ImitatePass::endReencryptPath);
@@ -6264,6 +6271,41 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
     QVERIFY(move("top.gpg", "renamed.gpg"));
     QTRY_VERIFY(known("renamed.gpg"));
     QVERIFY(!known("top.gpg"));
+
+    // A new entry and then its folder moved: the folder is that one still.
+    QVERIFY(root.mkpath(QStringLiteral("late")));
+    QVERIFY(save("late/old"));
+    criticalSpy.clear();
+    pass.Insert(store + QStringLiteral("late/new"), QStringLiteral("s\n"),
+                false);
+    QVERIFY(move("late", "later"));
+    QTRY_VERIFY(known("later/old.gpg") && known("later/new.gpg"));
+    QVERIFY(criticalSpy.isEmpty());
+
+    // Two moves into one empty folder: the first brings an entry never seen
+    // here, so the second's does not vouch for the folder.
+    QVERIFY(root.mkpath(QStringLiteral("both")));
+    QVERIFY(save("own") && pulled("other.gpg"));
+    {
+      QSignalSpy done(&pass, &Pass::finishedMove);
+      pass.Move(at("other.gpg"), at("both/other.gpg"), false);
+      pass.Move(at("own.gpg"), at("both/own.gpg"), false);
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 2, 15000);
+    }
+    QVERIFY(QFile::exists(at("both/own.gpg")));
+    QVERIFY(!known("both/other.gpg") && !known("both/own.gpg"));
+
+    // A copy of such an entry over one that waits to be moved.
+    QVERIFY(save("mine"));
+    {
+      QSignalSpy done(&pass, &Pass::finishedMove);
+      pass.Move(at("mine.gpg"), at("mine2.gpg"), false);
+      pass.Copy(at("both/other.gpg"), at("mine.gpg"), true);
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 1, 15000);
+    }
+    QFile copied(at("mine2.gpg"));
+    QVERIFY(copied.open(QIODevice::ReadOnly));
+    QVERIFY2(!known("mine2.gpg"), copied.readAll().constData());
   }
 #endif
 }
@@ -6345,6 +6387,8 @@ void tst_imitatepass::aFolderWithoutItsListIsNotMovedOrCopied() {
   // Its own list back, one in a hidden folder gone.
   QVERIFY(write(list, kSigner.toLatin1() + '\n'));
   QVERIFY(QFile::remove(root.filePath("ops/.old/ci/.gpg-id")));
+  QVERIFY(refused("ops", "operations", false, "ops/.old/ci/.gpg-id"));
+  QVERIFY(QFile::remove(root.filePath("ops/.old/ci/k.gpg")));
   QVERIFY(refused("ops", "operations", false, "ops/.old/ci/.gpg-id"));
   // That one is no reason to keep the folder beside it where it is.
   criticalSpy.clear();
