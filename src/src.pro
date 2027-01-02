@@ -82,6 +82,7 @@ SOURCES   += mainwindow.cpp \
              configdialog.cpp \
              storemodel.cpp \
              storetree.cpp \
+             strayclickguard.cpp \
              base32.cpp \
              totp.cpp \
              otpcodewidget.cpp \
@@ -134,6 +135,7 @@ HEADERS   += mainwindow.h \
              configdialog.h \
              storemodel.h \
              storetree.h \
+             strayclickguard.h \
              base32.h \
              totp.h \
              otpcodewidget.h \
