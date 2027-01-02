@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::taken" name="StrayClickGuard::taken">
+<area shape="rect" id="Node000001" title="Whether the gesture in progress is one the view took. Not so when another press was noted since,..." alt="" coords="258,5,428,33"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#ae6d32168d4bb379d14a43b7a50477cbb" title="Note every button press in the application, and drop the viewport&#39;s mouse events the rules above name..." alt="" coords="5,5,210,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="239,19,210,22,210,17,245,19"/>
+</map>

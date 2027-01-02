@@ -17,5 +17,6 @@ var searchData=
   ['gpgexecutable_14',['gpgExecutable',['../struct_app_settings.html#a0d19db5f33a7d4728142617f99cb55db',1,'AppSettings::gpgExecutable'],['../class_settings_constants.html#a8c72bc930a606b9ee9480af305d18774',1,'SettingsConstants::gpgExecutable']]],
   ['gpghome_15',['gpgHome',['../struct_app_settings.html#a536aba611f1643063f9c38c8af91d29c',1,'AppSettings::gpgHome'],['../class_settings_constants.html#a39e0d8ee7720bd491373684454de3e53',1,'SettingsConstants::gpgHome']]],
   ['gpgidfile_16',['gpgIdFile',['../struct_imitate_pass_1_1_previous_list.html#a397a7f826ae68d2c87149b85bf126d30',1,'ImitatePass::PreviousList']]],
-  ['groupmainwindow_17',['groupMainwindow',['../class_settings_constants.html#a17bb63a99181826b3d7150ca7a49ce97',1,'SettingsConstants']]]
+  ['groupmainwindow_17',['groupMainwindow',['../class_settings_constants.html#a17bb63a99181826b3d7150ca7a49ce97',1,'SettingsConstants']]],
+  ['guards_18',['guards',['../struct_stray_click_guard_1_1_record.html#a000595f808b6272ad853a031d810647d',1,'StrayClickGuard::Record']]]
 ];

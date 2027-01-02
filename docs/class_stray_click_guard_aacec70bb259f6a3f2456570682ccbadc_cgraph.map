@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::settle" name="StrayClickGuard::settle">
+<area shape="rect" id="Node000001" title="Tell the guard that what lies under the pointer has just changed at a moment the user did not pick wi..." alt="" coords="5,5,177,33"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="225,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,17,212,19,206,19,177,22"/>
+</map>

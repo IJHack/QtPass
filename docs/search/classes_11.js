@@ -14,5 +14,6 @@ var searchData=
   ['storedragitem_11',['StoreDragItem',['../struct_store_drag_item.html',1,'']]],
   ['storemodel_12',['StoreModel',['../class_store_model.html',1,'']]],
   ['storetree_13',['StoreTree',['../class_store_tree.html',1,'']]],
-  ['storewizardpage_14',['StoreWizardPage',['../class_store_wizard_page.html',1,'']]]
+  ['storewizardpage_14',['StoreWizardPage',['../class_store_wizard_page.html',1,'']]],
+  ['strayclickguard_15',['StrayClickGuard',['../class_stray_click_guard.html',1,'']]]
 ];

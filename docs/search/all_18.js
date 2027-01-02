@@ -13,6 +13,7 @@ var searchData=
   ['_7eqtpass_10',['~QtPass',['../class_qt_pass.html#adfa404cc09dade6c0b025d7dc1b240a5',1,'QtPass']]],
   ['_7erealpass_11',['~RealPass',['../class_real_pass.html#a629d63af70047e502c91d7a3da7c5809',1,'RealPass']]],
   ['_7ernpcrypto_12',['~RnpCrypto',['../class_rnp_crypto.html#a83c893c7557cd64c31902561c1dee980',1,'RnpCrypto']]],
-  ['_7etransactionhelper_13',['~TransactionHelper',['../class_imitate_pass_1_1_transaction_helper.html#a7b512b63d63c4e2339ebfee98404cf04',1,'ImitatePass::TransactionHelper']]],
-  ['_7eusersdialog_14',['~UsersDialog',['../class_users_dialog.html#a046728922f9ad9d2bf17ff64bf639d06',1,'UsersDialog']]]
+  ['_7estrayclickguard_13',['~StrayClickGuard',['../class_stray_click_guard.html#a507e97f074295fef97a5849388474314',1,'StrayClickGuard']]],
+  ['_7etransactionhelper_14',['~TransactionHelper',['../class_imitate_pass_1_1_transaction_helper.html#a7b512b63d63c4e2339ebfee98404cf04',1,'ImitatePass::TransactionHelper']]],
+  ['_7eusersdialog_15',['~UsersDialog',['../class_users_dialog.html#a046728922f9ad9d2bf17ff64bf639d06',1,'UsersDialog']]]
 ];

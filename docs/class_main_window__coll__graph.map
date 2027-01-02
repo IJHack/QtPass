@@ -1,43 +1,46 @@
 <map id="MainWindow" name="MainWindow">
-<area shape="rect" id="Node000001" title="Main application window orchestrating UI, user interactions, and external process handlers." alt="" coords="1593,173,1698,201"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="1285,5,1400,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1415,11,1453,12,1494,18,1534,30,1570,49,1599,77,1620,111,1635,145,1643,174,1638,171,1630,147,1616,114,1595,80,1567,53,1532,35,1493,23,1453,18,1416,16"/>
-<area shape="rect" id="Node000003" href="$class_qt_pass.html" title="Application&#45;level glue between the pass backends and whatever shows their results: turns the backends..." alt="" coords="794,112,860,140"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="875,123,997,124,1169,130,1368,143,1569,166,1595,173,1590,173,1568,171,1367,148,1169,135,997,129,876,128"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="58,213,131,241"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="136,204,207,177,291,156,377,141,547,124,694,120,796,124,791,125,694,125,548,130,378,146,292,161,208,182,139,208"/>
-<area shape="rect" id="Node000005" href="$class_clipboard_manager.html" title="Puts secrets on the system clipboard and takes them off again." alt="" coords="389,163,529,190"/>
-<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="145,216,207,206,390,183,387,187,208,211,147,221"/>
-<area shape="rect" id="Node000007" href="$class_password_display_panel.html" title="Renders decrypted password&#45;file fields into MainWindow&#39;s grid." alt="" coords="553,209,719,237"/>
-<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="146,224,553,221,551,226,147,229"/>
-<area shape="rect" id="Node000010" href="$class_store_tree.html" title="The password store as shown in the tree: the QFileSystemModel, the StoreModel proxy on top of it and ..." alt="" coords="1301,224,1384,252"/>
-<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="146,232,313,251,559,272,701,279,848,282,998,280,1144,271,1228,259,1298,248,1303,247,1229,265,1145,276,998,286,848,288,700,285,559,277,312,256,147,237"/>
-<area shape="rect" id="Node000013" href="$class_pass.html" title="Abstract base class for password store operations." alt="" coords="802,352,852,380"/>
-<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="123,249,163,277,209,301,283,324,347,338,404,344,459,346,574,344,641,345,720,351,804,363,799,363,719,356,641,351,574,349,459,351,404,350,346,343,281,329,207,306,160,282,123,254"/>
-<area shape="rect" id="Node000016" href="$class_executor.html" title="Runs non&#45;interactive external commands in FIFO order using a single QProcess." alt="" coords="420,372,498,400"/>
-<area shape="poly" id="edge20_Node000016_Node000004" title=" " alt="" coords="113,252,153,303,179,327,209,347,248,360,305,370,422,383,417,384,304,375,247,365,207,352,176,332,149,306,112,257"/>
-<area shape="rect" id="Node000018" href="$class_tray_icon.html" title="Handles the system tray icon and menu." alt="" coords="935,59,1010,86"/>
-<area shape="poly" id="edge23_Node000018_Node000004" title=" " alt="" coords="119,201,158,169,207,141,308,106,415,81,522,66,626,58,723,56,810,57,937,68,932,69,809,63,723,61,626,64,522,72,416,87,310,111,209,146,161,173,123,204"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="543,179,629,178,719,167,761,154,796,141,801,139,763,159,720,172,629,183,544,184"/>
-<area shape="rect" id="Node000006" href="$class_grep_search_controller.html" title="State machine for MainWindow&#39;s content&#45;search (grep) mode." alt="" coords="1262,276,1423,304"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1438,297,1504,292,1537,285,1567,272,1590,257,1608,238,1634,203,1639,200,1612,241,1593,261,1570,277,1538,290,1505,297,1439,302"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="734,204,848,191,971,185,1344,184,1595,187,1590,188,1344,190,971,190,848,196,735,210"/>
-<area shape="rect" id="Node000008" href="$class_process_output_panel.html" title="The dockable &quot;Process output&quot; console: numbered, colour&#45;coded lines of git/pass/gpg output with a lin..." alt="" coords="1267,335,1418,362"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="1433,357,1467,357,1502,352,1536,343,1567,327,1596,299,1617,264,1631,229,1639,203,1643,200,1636,231,1622,266,1601,303,1570,332,1538,348,1503,358,1468,362,1433,363"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="1034,336,1144,364"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="1160,347,1270,349,1264,349,1160,352"/>
-<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1399,241,1480,242,1525,237,1568,228,1598,215,1623,202,1628,201,1601,220,1569,233,1525,243,1480,247,1399,246"/>
-<area shape="rect" id="Node000011" href="$class_store_model.html" title="QSortFilterProxyModel for filtering and displaying password store." alt="" coords="1042,235,1137,262"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="1152,243,1304,239,1298,240,1152,249"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="743,235,911,262"/>
-<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="926,246,1044,248,1038,249,926,251"/>
-<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="865,346,1054,264,1059,262,867,351"/>
-<area shape="rect" id="Node000014" href="$struct_app_settings.html" title="Plain value&#45;object holding all flat QtPass configuration." alt="" coords="409,440,508,468"/>
-<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="524,447,617,436,719,414,763,397,799,381,804,379,765,401,720,419,618,441,524,453"/>
-<area shape="rect" id="Node000015" href="$struct_password_configuration.html" title="Holds the password generator settings: which character set is selected, the alphabet of every set,..." alt="" coords="10,456,179,484"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="194,470,277,470,364,466,406,463,411,463,365,471,278,475,194,475"/>
-<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="513,383,609,382,719,376,804,369,799,370,720,381,609,387,513,389"/>
-<area shape="rect" id="Node000017" href="$class_executor_1_1_capped_output.html" title="A stream of bytes held as its first and last kMaxStderrBytes / 2 bytes, with its gpg status records c..." alt="" coords="5,400,184,428"/>
-<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="199,417,280,417,364,410,417,400,422,399,365,415,281,422,200,422"/>
-<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="1025,61,1129,48,1196,45,1268,44,1344,48,1422,59,1498,77,1570,105,1592,119,1611,136,1638,174,1633,172,1607,140,1589,123,1567,110,1496,82,1421,64,1344,54,1268,49,1196,50,1130,54,1026,66"/>
+<area shape="rect" id="Node000001" title="Main application window orchestrating UI, user interactions, and external process handlers." alt="" coords="1678,192,1783,220"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="1370,5,1485,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1500,10,1539,12,1579,17,1619,29,1655,49,1687,82,1708,122,1722,161,1729,193,1724,190,1717,162,1703,124,1682,85,1652,53,1617,34,1578,22,1538,17,1501,16"/>
+<area shape="rect" id="Node000003" href="$class_qt_pass.html" title="Application&#45;level glue between the pass backends and whatever shows their results: turns the backends..." alt="" coords="794,281,860,309"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="875,293,1144,289,1324,281,1507,267,1581,261,1613,255,1653,243,1704,221,1709,219,1655,248,1614,260,1582,266,1508,272,1325,287,1144,294,876,298"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="58,320,131,348"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="146,328,208,325,795,294,793,299,208,330,148,333"/>
+<area shape="rect" id="Node000005" href="$class_clipboard_manager.html" title="Puts secrets on the system clipboard and takes them off again." alt="" coords="389,244,529,272"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="139,311,207,287,301,269,391,261,386,263,302,274,208,292,142,316"/>
+<area shape="rect" id="Node000007" href="$class_password_display_panel.html" title="Renders decrypted password&#45;file fields into MainWindow&#39;s grid." alt="" coords="553,344,719,372"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="146,333,554,352,551,357,147,339"/>
+<area shape="rect" id="Node000010" href="$class_store_tree.html" title="The password store as shown in the tree: the QFileSystemModel, the StoreModel proxy on top of it and ..." alt="" coords="1386,405,1469,433"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="145,340,208,349,380,368,553,381,801,395,1044,405,1389,418,1383,419,1043,410,801,400,553,386,380,373,207,354,147,345"/>
+<area shape="rect" id="Node000013" href="$class_pass.html" title="Abstract base class for password store operations." alt="" coords="802,473,852,501"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="118,357,159,395,183,412,208,426,297,438,474,455,804,484,799,486,473,461,296,444,207,431,180,417,155,399,118,362"/>
+<area shape="rect" id="Node000016" href="$class_executor.html" title="Runs non&#45;interactive external commands in FIFO order using a single QProcess." alt="" coords="420,497,498,525"/>
+<area shape="poly" id="edge20_Node000016_Node000004" title=" " alt="" coords="110,359,150,419,177,449,209,473,248,486,304,496,422,508,417,510,304,501,246,491,206,478,173,453,146,422,109,364"/>
+<area shape="rect" id="Node000018" href="$class_stray_click_guard.html" title="Drops mouse input on a view that was meant for what lay there before." alt="" coords="935,75,1061,102"/>
+<area shape="poly" id="edge23_Node000018_Node000004" title=" " alt="" coords="104,304,120,272,142,235,170,199,206,170,252,146,300,125,401,93,504,73,607,63,705,60,795,63,937,78,932,80,795,68,705,66,607,68,505,79,402,98,302,130,255,150,209,175,174,203,146,238,124,274,109,306"/>
+<area shape="rect" id="Node000019" href="$class_tray_icon.html" title="Handles the system tray icon and menu." alt="" coords="1234,175,1309,202"/>
+<area shape="poly" id="edge25_Node000019_Node000004" title=" " alt="" coords="123,309,162,282,206,257,274,226,328,205,384,192,457,189,999,189,1236,188,1231,190,999,194,458,194,385,198,329,210,276,231,209,262,165,286,127,312"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="544,264,796,291,791,293,544,269"/>
+<area shape="rect" id="Node000006" href="$class_grep_search_controller.html" title="State machine for MainWindow&#39;s content&#45;search (grep) mode." alt="" coords="1347,107,1508,134"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1523,130,1589,143,1655,162,1710,192,1705,191,1653,167,1587,148,1523,135"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="735,355,996,355,1429,355,1496,350,1546,333,1594,307,1652,270,1687,244,1713,222,1718,219,1690,248,1655,275,1596,311,1548,338,1497,355,1429,360,996,360,735,360"/>
+<area shape="rect" id="Node000008" href="$class_process_output_panel.html" title="The dockable &quot;Process output&quot; console: numbered, colour&#45;coded lines of git/pass/gpg output with a lin..." alt="" coords="1352,231,1503,258"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="1518,239,1585,234,1653,224,1685,220,1680,221,1654,229,1585,239,1518,244"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1085,231,1195,258"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="1211,242,1354,244,1349,245,1211,247"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="1484,427,1525,431,1569,429,1613,420,1652,399,1672,381,1688,358,1710,307,1721,257,1727,222,1730,218,1727,258,1715,309,1693,361,1676,384,1655,404,1615,425,1570,434,1525,436,1484,433"/>
+<area shape="rect" id="Node000011" href="$class_store_model.html" title="QSortFilterProxyModel for filtering and displaying password store." alt="" coords="1092,473,1188,501"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="1203,480,1261,473,1323,460,1362,447,1396,434,1401,433,1364,452,1324,465,1262,478,1204,486"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="743,525,911,553"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="926,520,1089,495,1095,495,926,525"/>
+<area shape="poly" id="edge15_Node000011_Node000013" title=" " alt="" coords="868,485,1095,487,1090,487,868,490"/>
+<area shape="rect" id="Node000014" href="$struct_app_settings.html" title="Plain value&#45;object holding all flat QtPass configuration." alt="" coords="409,565,508,593"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="524,579,569,578,619,571,670,559,718,539,730,526,742,512,772,497,799,492,804,491,773,502,745,516,734,530,721,544,672,564,620,577,569,583,524,585"/>
+<area shape="rect" id="Node000015" href="$struct_password_configuration.html" title="Holds the password generator settings: which character set is selected, the alphabet of every set,..." alt="" coords="10,581,179,609"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="194,595,277,595,364,591,406,588,411,588,365,596,278,600,194,601"/>
+<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="513,509,609,508,719,502,799,492,804,492,720,507,609,513,514,514"/>
+<area shape="rect" id="Node000017" href="$class_executor_1_1_capped_output.html" title="A stream of bytes held as its first and last kMaxStderrBytes / 2 bytes, with its gpg status records c..." alt="" coords="5,525,184,553"/>
+<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="199,542,280,542,364,535,417,525,422,524,365,540,281,547,200,548"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="1076,79,1216,70,1385,65,1468,67,1544,73,1608,84,1655,101,1680,120,1700,144,1726,192,1721,190,1696,147,1677,124,1652,106,1606,89,1543,78,1468,73,1385,71,1217,75,1077,84"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="1324,187,1654,199,1680,203,1674,203,1654,204,1325,193"/>
 </map>

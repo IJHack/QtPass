@@ -16,11 +16,12 @@ var searchData=
   ['heldbyonekey_13',['heldByOneKey',['../class_gpg_id_signer.html#ab6a7091fd332bc9c877c17295a90dc90',1,'GpgIdSigner']]],
   ['heldscopes_14',['heldScopes',['../class_pass.html#ab7bebb6dc42ed85ccdf7de9e7cdd528c',1,'Pass']]],
   ['hide_15',['hide',['../class_menu_bar_peek.html#ad21d624502b17fbd7aea6b32c33c6176',1,'MenuBarPeek']]],
-  ['hides_16',['hides',['../class_password_display_panel.html#af0b6c619d59cff43692b8087999fe3a5',1,'PasswordDisplayPanel']]],
-  ['hidewhennomenuisopen_17',['hideWhenNoMenuIsOpen',['../class_menu_bar_peek.html#a5b64a884de1b4b23d3ce8a04e3ccc7af',1,'MenuBarPeek']]],
-  ['holdautopush_18',['holdAutoPush',['../class_pass.html#a63823c10dde60d0694b377699169a5ca',1,'Pass']]],
-  ['holdforagreement_19',['holdForAgreement',['../class_imitate_pass.html#a7ed2455a136670501e792fcad705abba',1,'ImitatePass']]],
-  ['holdsanotherentry_20',['holdsAnotherEntry',['../class_imitate_pass.html#af0658822544ddd06842120127448c996',1,'ImitatePass']]],
-  ['holdsotpconfig_21',['holdsOtpConfig',['../filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9',1,'filecontent.cpp']]],
-  ['hookotpfield_22',['hookOtpField',['../class_password_dialog.html#a0fbd5f4e410c2fadd96b44ad563fdea9',1,'PasswordDialog']]]
+  ['hideevent_16',['hideEvent',['../class_deselectable_tree_view.html#aa62dcc674fc7300eb9a6e71210778973',1,'DeselectableTreeView']]],
+  ['hides_17',['hides',['../class_password_display_panel.html#af0b6c619d59cff43692b8087999fe3a5',1,'PasswordDisplayPanel']]],
+  ['hidewhennomenuisopen_18',['hideWhenNoMenuIsOpen',['../class_menu_bar_peek.html#a5b64a884de1b4b23d3ce8a04e3ccc7af',1,'MenuBarPeek']]],
+  ['holdautopush_19',['holdAutoPush',['../class_pass.html#a63823c10dde60d0694b377699169a5ca',1,'Pass']]],
+  ['holdforagreement_20',['holdForAgreement',['../class_imitate_pass.html#a7ed2455a136670501e792fcad705abba',1,'ImitatePass']]],
+  ['holdsanotherentry_21',['holdsAnotherEntry',['../class_imitate_pass.html#af0658822544ddd06842120127448c996',1,'ImitatePass']]],
+  ['holdsotpconfig_22',['holdsOtpConfig',['../filecontent_8cpp.html#aa1b9dc5b765ebd673293842640c22ac9',1,'filecontent.cpp']]],
+  ['hookotpfield_23',['hookOtpField',['../class_password_dialog.html#a0fbd5f4e410c2fadd96b44ad563fdea9',1,'PasswordDialog']]]
 ];

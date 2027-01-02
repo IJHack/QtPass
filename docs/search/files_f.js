@@ -20,5 +20,7 @@ var searchData=
   ['storemodel_2ecpp_17',['storemodel.cpp',['../storemodel_8cpp.html',1,'']]],
   ['storemodel_2eh_18',['storemodel.h',['../storemodel_8h.html',1,'']]],
   ['storetree_2ecpp_19',['storetree.cpp',['../storetree_8cpp.html',1,'']]],
-  ['storetree_2eh_20',['storetree.h',['../storetree_8h.html',1,'']]]
+  ['storetree_2eh_20',['storetree.h',['../storetree_8h.html',1,'']]],
+  ['strayclickguard_2ecpp_21',['strayclickguard.cpp',['../strayclickguard_8cpp.html',1,'']]],
+  ['strayclickguard_2eh_22',['strayclickguard.h',['../strayclickguard_8h.html',1,'']]]
 ];

@@ -11,7 +11,7 @@ var searchData=
   ['base32key_8',['base32Key',['../struct_totp_1_1_settings.html#a5a2bda8d658947dc4e10dec3d21d8ca5',1,'Totp::Settings']]],
   ['batchlines_9',['batchLines',['../keygendialog_8cpp.html#aa13991db4a3cd48e28550a58607efab4',1,'keygendialog.cpp']]],
   ['becomeprimary_10',['becomePrimary',['../class_single_application.html#a6bf78ae9ee5bbbb21e68e5f14d3ca543',1,'SingleApplication']]],
-  ['before_11',['before',['../struct_imitate_pass_1_1_list_keys.html#a1d1fdd55010db45c8b4c8f28e482c9a4',1,'ImitatePass::ListKeys::before'],['../struct_real_pass_1_1_insert_record.html#ab2b5fb5da4f4c402e869b9248b200063',1,'RealPass::InsertRecord::before']]],
+  ['before_11',['before',['../struct_imitate_pass_1_1_list_keys.html#a1d1fdd55010db45c8b4c8f28e482c9a4',1,'ImitatePass::ListKeys::before'],['../struct_real_pass_1_1_insert_record.html#ab2b5fb5da4f4c402e869b9248b200063',1,'RealPass::InsertRecord::before'],['../struct_stray_click_guard_1_1_record.html#a071b491b176aa9c1b13f3523720adcf9',1,'StrayClickGuard::Record::before']]],
   ['beforeexecute_12',['beforeExecute',['../class_imitate_pass.html#afea4899feebac58489e710f4f8eba501',1,'ImitatePass::beforeExecute()'],['../class_pass.html#a0a580982bcc672c58aad1289d05c4951',1,'Pass::beforeExecute()']]],
   ['beforeunknown_13',['beforeUnknown',['../struct_imitate_pass_1_1_list_keys.html#a2fc129d7d091d290b6267d9109fd7326',1,'ImitatePass::ListKeys']]],
   ['beginsearch_14',['beginSearch',['../class_grep_search_controller.html#a29e521fc2b0158dcac3c7cbdb00696fb',1,'GrepSearchController']]],
@@ -25,6 +25,7 @@ var searchData=
   ['buildclipboardmimedata_22',['buildClipboardMimeData',['../clipboardmanager_8cpp.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp'],['../clipboardmanager_8h.html#ad02159f3c84f6ec8d7535395bdb55d99',1,'buildClipboardMimeData(const QString &amp;text) -&gt; QMimeData *:&#160;clipboardmanager.cpp']]],
   ['buildusertext_23',['buildUserText',['../class_users_dialog.html#a7c4ef95e4ab5bfd72e93f5dbcf1be189',1,'UsersDialog']]],
   ['bundled_24',['bundled',['../namespace_themed_icon.html#a892e8297ff77fc8c25d7049a0bb45f39',1,'ThemedIcon']]],
-  ['buttonclicked_25',['buttonClicked',['../class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc',1,'QPushButtonAsQRCode::buttonClicked()'],['../class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122',1,'QPushButtonShowPassword::buttonClicked()'],['../class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02',1,'QPushButtonWithClipboard::buttonClicked()']]],
-  ['bytes_26',['bytes',['../struct_imitate_pass_1_1_written_gpg_id.html#a5c9d73507728e1049b8ea31fb2db9103',1,'ImitatePass::WrittenGpgId']]]
+  ['button_25',['button',['../struct_stray_click_guard_1_1_press.html#a0351af69cd289664ef92cf38aabf0502',1,'StrayClickGuard::Press']]],
+  ['buttonclicked_26',['buttonClicked',['../class_q_push_button_as_q_r_code.html#a131b43ae67e83063e9ebb8227c161bdc',1,'QPushButtonAsQRCode::buttonClicked()'],['../class_q_push_button_show_password.html#a9d72b7458ae773ca37d7aee0e8167122',1,'QPushButtonShowPassword::buttonClicked()'],['../class_q_push_button_with_clipboard.html#a602f1fd427f6dc9d823bae27f0f50a02',1,'QPushButtonWithClipboard::buttonClicked()']]],
+  ['bytes_27',['bytes',['../struct_imitate_pass_1_1_written_gpg_id.html#a5c9d73507728e1049b8ea31fb2db9103',1,'ImitatePass::WrittenGpgId']]]
 ];

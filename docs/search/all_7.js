@@ -99,5 +99,6 @@ var searchData=
   ['grepsearchcontroller_96',['GrepSearchController',['../class_grep_search_controller.html',1,'']]],
   ['grepsearchcontroller_2eh_97',['grepsearchcontroller.h',['../grepsearchcontroller_8h.html',1,'']]],
   ['groupmainwindow_98',['groupMainwindow',['../class_settings_constants.html#a17bb63a99181826b3d7150ca7a49ce97',1,'SettingsConstants']]],
-  ['grp_99',['Grp',['../gpgkeystate_8h.html#a775e5ef64248fea2506a55dce8b08314a091f41cecca1c417dc7eb8ff9d76cee9',1,'gpgkeystate.h']]]
+  ['grp_99',['Grp',['../gpgkeystate_8h.html#a775e5ef64248fea2506a55dce8b08314a091f41cecca1c417dc7eb8ff9d76cee9',1,'gpgkeystate.h']]],
+  ['guards_100',['guards',['../struct_stray_click_guard_1_1_record.html#a000595f808b6272ad853a031d810647d',1,'StrayClickGuard::Record']]]
 ];

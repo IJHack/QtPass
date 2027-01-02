@@ -1,0 +1,37 @@
+<map id="src/strayclickguard.cpp" name="src/strayclickguard.cpp">
+<area shape="rect" id="Node000001" title="Implements StrayClickGuard as an event filter on the application." alt="" coords="1118,5,1290,33"/>
+<area shape="rect" id="Node000002" href="$strayclickguard_8h.html" title="StrayClickGuard: keeps a view from taking mouse input the user aimed at what was in its place a momen..." alt="" coords="340,81,474,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1116,26,843,48,490,83,489,78,842,43,1121,25"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="497,81,644,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1115,30,660,83,660,78,1121,29"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="669,81,824,109"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1125,33,840,81,840,76,1119,34"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="849,81,983,109"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1155,33,983,79,982,74,1150,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1007,81,1145,109"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1184,33,1113,76,1111,71,1179,34"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="1170,81,1238,109"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1206,32,1206,67,1202,64,1202,36"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="1262,81,1389,109"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1227,31,1294,73,1288,72,1225,36"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1412,81,1524,109"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1252,31,1409,76,1404,76,1251,36"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="1548,81,1677,109"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="1278,31,1535,79,1530,79,1277,36"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="1700,81,1799,109"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1290,26,1469,47,1688,80,1682,80,1468,52,1290,32"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="1823,81,1892,109"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1290,22,1520,40,1662,56,1810,81,1805,81,1662,61,1520,45,1290,27"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,157,126,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,112,141,156,140,151,345,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="150,157,224,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="370,109,239,155,238,150,365,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="247,157,420,184"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="396,108,359,148,356,143,391,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="444,157,516,184"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="421,107,459,146,454,145,419,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="540,157,618,184"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="438,107,537,150,532,150,437,112"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="642,157,719,184"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="456,107,629,155,624,155,455,112"/>
+</map>

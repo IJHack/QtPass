@@ -22,10 +22,11 @@ var searchData=
   ['normalizeotpfield_19',['normalizeOtpField',['../class_password_dialog.html#a4c48eba727163e0d1533b951dc54e9b7',1,'PasswordDialog']]],
   ['nosecret_20',['NoSecret',['../class_totp.html#acf4966342831a437cd0db45f8f05bf01ab1ee9905cd4c4e35d30601db350f3964',1,'Totp']]],
   ['notasecret_21',['NotASecret',['../class_totp.html#acf4966342831a437cd0db45f8f05bf01a8f34b724caf3209f51ac8b2d627d2852',1,'Totp']]],
-  ['nothing_22',['Nothing',['../class_users_dialog.html#a4bc2c40314993e5e06b649bc6c037111af80a4ad87fee7c9fdc19b7769495fdb5',1,'UsersDialog']]],
-  ['notlaidoutlikeakey_23',['notLaidOutLikeAKey',['../importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6',1,'importkeydialog.cpp']]],
-  ['notreadable_24',['NotReadable',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2a09ad43b5d27fbf1d48f96e0a10b91613',1,'SshAuthSock']]],
-  ['notsavedhere_25',['notSavedHere',['../struct_pass_1_1_edit_readers.html#ab29f9828a803b05ec201e377740c3ea2',1,'Pass::EditReaders']]],
-  ['notunixdomainsocket_26',['NotUnixDomainSocket',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2aad420aed2bc9724b213dd0395fb2dc62',1,'SshAuthSock']]],
-  ['now_27',['now',['../struct_imitate_pass_1_1_list_keys.html#a0d047d1ec3021614a7627e676e428f97',1,'ImitatePass::ListKeys']]]
+  ['notepress_22',['notePress',['../class_stray_click_guard.html#aa2cf267b847054afb5a797107a61e67d',1,'StrayClickGuard']]],
+  ['nothing_23',['Nothing',['../class_users_dialog.html#a4bc2c40314993e5e06b649bc6c037111af80a4ad87fee7c9fdc19b7769495fdb5',1,'UsersDialog']]],
+  ['notlaidoutlikeakey_24',['notLaidOutLikeAKey',['../importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6',1,'importkeydialog.cpp']]],
+  ['notreadable_25',['NotReadable',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2a09ad43b5d27fbf1d48f96e0a10b91613',1,'SshAuthSock']]],
+  ['notsavedhere_26',['notSavedHere',['../struct_pass_1_1_edit_readers.html#ab29f9828a803b05ec201e377740c3ea2',1,'Pass::EditReaders']]],
+  ['notunixdomainsocket_27',['NotUnixDomainSocket',['../class_ssh_auth_sock.html#a35b8c125fcc1d0a8166271436057d5b2aad420aed2bc9724b213dd0395fb2dc62',1,'SshAuthSock']]],
+  ['now_28',['now',['../struct_imitate_pass_1_1_list_keys.html#a0d047d1ec3021614a7627e676e428f97',1,'ImitatePass::ListKeys']]]
 ];

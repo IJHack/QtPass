@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::StrayClickGuard" name="StrayClickGuard::StrayClickGuard">
+<area shape="rect" id="Node000001" title="Guard a view." alt="" coords="5,5,206,50"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="254,14,429,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,25,240,27,235,28,206,30"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="MainWindow::settleClicks" name="MainWindow::settleClicks">
+<area shape="rect" id="Node000001" title="What lay over the tree and the results went away at a moment the user did not pick with a click: a cl..." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#aacec70bb259f6a3f2456570682ccbadc" title="Tell the guard that what lies under the pointer has just changed at a moment the user did not pick wi..." alt="" coords="242,5,413,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,17,229,19,223,19,194,22"/>
+<area shape="rect" id="Node000003" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="461,5,636,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,17,448,19,443,19,413,22"/>
+</map>

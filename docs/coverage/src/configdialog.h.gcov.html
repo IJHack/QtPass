@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 03:54:55</td>
+            <td class="headerValue">2027-01-02 11:46:50</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -117,7 +117,7 @@
 <span id="L35"><span class="lineNum">      35</span>                 :             :  * autoclear options, and exposes methods to read and update those settings.</span>
 <span id="L36"><span class="lineNum">      36</span>                 :             :  */</span>
 <span id="L37"><span class="lineNum">      37</span>                 :             : class ConfigDialog : public QDialog {</span>
-<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">         577 :   Q_OBJECT</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :<span class="tlaGNC">         583 :   Q_OBJECT</span></span>
 <span id="L39"><span class="lineNum">      39</span>                 :             : </span>
 <span id="L40"><span class="lineNum">      40</span>                 :             : public:</span>
 <span id="L41"><span class="lineNum">      41</span>                 :             :   /**</span>
@@ -342,10 +342,10 @@
 <span id="L260"><span class="lineNum">     260</span>                 :             :      * @return true when name, path and key have no complaint.</span>
 <span id="L261"><span class="lineNum">     261</span>                 :             :      */</span>
 <span id="L262"><span class="lineNum">     262</span>                 :             :     [[nodiscard]] auto none() const -&gt; bool {</span>
-<span id="L263"><span class="lineNum">     263</span>   [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 175 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 172 times"> + </span> :<span class="tlaGNC">         557 :       return name.isEmpty() &amp;&amp; path.isEmpty() &amp;&amp; key.isEmpty();</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 170 times"> + </span><span class="tlaGBC" title="Branch 6 was taken 177 times"> + </span><span class="tlaGBC" title="Branch 7 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 8 was taken 3 times"> + </span> 
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch 9 was taken 174 times"> + </span><span class="tlaGBC" title="Branch 10 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 11 was taken 172 times"> + </span><span class="tlaGBC" title="Branch 12 was taken 177 times"> + </span><span class="tlaGBC" title="Branch 13 was taken 10 times"> + </span> 
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 14 was taken 174 times"> + </span><span class="tlaGBC" title="Branch 15 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 16 was taken 172 times"> + </span><span class="tlaGBC" title="Branch 17 was taken 2 times"> + </span>]
+<span id="L263"><span class="lineNum">     263</span>   [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 179 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 176 times"> + </span> :<span class="tlaGNC">         569 :       return name.isEmpty() &amp;&amp; path.isEmpty() &amp;&amp; key.isEmpty();</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch 4 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 174 times"> + </span><span class="tlaGBC" title="Branch 6 was taken 181 times"> + </span><span class="tlaGBC" title="Branch 7 was taken 10 times"> + </span><span class="tlaGBC" title="Branch 8 was taken 3 times"> + </span> 
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch 9 was taken 178 times"> + </span><span class="tlaGBC" title="Branch 10 was taken 2 times"> + </span><span class="tlaGBC" title="Branch 11 was taken 176 times"> + </span><span class="tlaGBC" title="Branch 12 was taken 181 times"> + </span><span class="tlaGBC" title="Branch 13 was taken 10 times"> + </span> 
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 14 was taken 178 times"> + </span><span class="tlaGBC" title="Branch 15 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 16 was taken 176 times"> + </span><span class="tlaGBC" title="Branch 17 was taken 2 times"> + </span>]
 <span id="L264"><span class="lineNum">     264</span>                 :             :     }</span>
 <span id="L265"><span class="lineNum">     265</span>                 :             :     /**</span>
 <span id="L266"><span class="lineNum">     266</span>                 :             :      * @brief The first complaint, for a tooltip on the profile's row.</span>
@@ -523,7 +523,7 @@
 <span id="L438"><span class="lineNum">     438</span>                 :             :   void showProblems(int row, const ProfileProblems &amp;problems);</span>
 <span id="L439"><span class="lineNum">     439</span>                 :             :   /// Per profile row: its store as the file system resolves it, and its</span>
 <span id="L440"><span class="lineNum">     440</span>                 :             :   /// signing-key fingerprints (upper case).</span>
-<span id="L441"><span class="lineNum">     441</span>                 :<span class="tlaGNC">         252 :   struct SigningStores {</span></span>
+<span id="L441"><span class="lineNum">     441</span>                 :<span class="tlaGNC">         254 :   struct SigningStores {</span></span>
 <span id="L442"><span class="lineNum">     442</span>                 :             :     QStringList stores;        ///&lt; Canonical (or cleaned) store path.</span>
 <span id="L443"><span class="lineNum">     443</span>                 :             :     QList&lt;QSet&lt;QString&gt;&gt; keys; ///&lt; Fingerprints of the signing key.</span>
 <span id="L444"><span class="lineNum">     444</span>                 :             :   };</span>

@@ -59,13 +59,14 @@ var searchData=
   ['askreencryptunexpected_56',['askReencryptUnexpected',['../class_main_window.html#a160d3f39317769c411799998839f5ab5',1,'MainWindow']]],
   ['asktogivenewreaders_57',['askToGiveNewReaders',['../namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa',1,'PlainMessageBox']]],
   ['askyes_58',['askYes',['../namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d',1,'PlainMessageBox']]],
-  ['attach_59',['attach',['../namespace_window_state_store.html#a616c71d3266f56a544106974e82d2289',1,'WindowStateStore']]],
-  ['autoclearpanelseconds_60',['autoclearPanelSeconds',['../struct_app_settings.html#a5dbc9ec5be7876610b987a0d221c28a8',1,'AppSettings::autoclearPanelSeconds'],['../class_settings_constants.html#a5ec5ac869534644bd4346e8dea77ffba',1,'SettingsConstants::autoclearPanelSeconds']]],
-  ['autoclearseconds_61',['autoclearSeconds',['../struct_app_settings.html#a92b8e71fe0eb104d6f8f91a53db04f6d',1,'AppSettings::autoclearSeconds'],['../class_settings_constants.html#ac63a6660dc3ebc3e56315be2ebbc0faa',1,'SettingsConstants::autoclearSeconds']]],
-  ['autopull_62',['autoPull',['../struct_app_settings.html#a58078cf5ba353cf2fa920e79f5f6bd4f',1,'AppSettings::autoPull'],['../struct_profile.html#a3365fc692edf8aa98fc48afa850a792c',1,'Profile::autoPull'],['../class_settings_constants.html#a21d9ccfc07d159dbc5813f3d9fe55095',1,'SettingsConstants::autoPull']]],
-  ['autopush_63',['autoPush',['../struct_app_settings.html#aaf958d6fdb0d9d28ddf10872e9be0238',1,'AppSettings::autoPush'],['../struct_profile.html#a02fe0d44538b9aac07fc7e684237fefb',1,'Profile::autoPush'],['../class_settings_constants.html#af5b3f7e8b9b2d56316c59df4d909a43e',1,'SettingsConstants::autoPush']]],
-  ['autopushheld_64',['autoPushHeld',['../class_pass.html#ac41904b0c2ba9f6bca6ef08b4bdb63e1',1,'Pass']]],
-  ['autoscroll_65',['autoScroll',['../class_process_output_panel.html#ac2b8edc0a3bd9eb9e0a76a2cb4f76755',1,'ProcessOutputPanel']]],
-  ['avoidcapitals_66',['avoidCapitals',['../struct_app_settings.html#a8cc6fc41d08e175473fa5b004c5a2178',1,'AppSettings::avoidCapitals'],['../class_settings_constants.html#abcb58477dd63b63640fbe35974bdcedf',1,'SettingsConstants::avoidCapitals']]],
-  ['avoidnumbers_67',['avoidNumbers',['../struct_app_settings.html#ac69e7514bfb4ab78d83383ab8feb5049',1,'AppSettings::avoidNumbers'],['../class_settings_constants.html#a616a0c24ab9897bbac939b7cee7196e4',1,'SettingsConstants::avoidNumbers']]]
+  ['at_59',['at',['../struct_stray_click_guard_1_1_press.html#adbb308aa3695a18b18a8e01d6fb0421b',1,'StrayClickGuard::Press']]],
+  ['attach_60',['attach',['../namespace_window_state_store.html#a616c71d3266f56a544106974e82d2289',1,'WindowStateStore']]],
+  ['autoclearpanelseconds_61',['autoclearPanelSeconds',['../struct_app_settings.html#a5dbc9ec5be7876610b987a0d221c28a8',1,'AppSettings::autoclearPanelSeconds'],['../class_settings_constants.html#a5ec5ac869534644bd4346e8dea77ffba',1,'SettingsConstants::autoclearPanelSeconds']]],
+  ['autoclearseconds_62',['autoclearSeconds',['../struct_app_settings.html#a92b8e71fe0eb104d6f8f91a53db04f6d',1,'AppSettings::autoclearSeconds'],['../class_settings_constants.html#ac63a6660dc3ebc3e56315be2ebbc0faa',1,'SettingsConstants::autoclearSeconds']]],
+  ['autopull_63',['autoPull',['../struct_app_settings.html#a58078cf5ba353cf2fa920e79f5f6bd4f',1,'AppSettings::autoPull'],['../struct_profile.html#a3365fc692edf8aa98fc48afa850a792c',1,'Profile::autoPull'],['../class_settings_constants.html#a21d9ccfc07d159dbc5813f3d9fe55095',1,'SettingsConstants::autoPull']]],
+  ['autopush_64',['autoPush',['../struct_app_settings.html#aaf958d6fdb0d9d28ddf10872e9be0238',1,'AppSettings::autoPush'],['../struct_profile.html#a02fe0d44538b9aac07fc7e684237fefb',1,'Profile::autoPush'],['../class_settings_constants.html#af5b3f7e8b9b2d56316c59df4d909a43e',1,'SettingsConstants::autoPush']]],
+  ['autopushheld_65',['autoPushHeld',['../class_pass.html#ac41904b0c2ba9f6bca6ef08b4bdb63e1',1,'Pass']]],
+  ['autoscroll_66',['autoScroll',['../class_process_output_panel.html#ac2b8edc0a3bd9eb9e0a76a2cb4f76755',1,'ProcessOutputPanel']]],
+  ['avoidcapitals_67',['avoidCapitals',['../struct_app_settings.html#a8cc6fc41d08e175473fa5b004c5a2178',1,'AppSettings::avoidCapitals'],['../class_settings_constants.html#abcb58477dd63b63640fbe35974bdcedf',1,'SettingsConstants::avoidCapitals']]],
+  ['avoidnumbers_68',['avoidNumbers',['../struct_app_settings.html#ac69e7514bfb4ab78d83383ab8feb5049',1,'AppSettings::avoidNumbers'],['../class_settings_constants.html#a616a0c24ab9897bbac939b7cee7196e4',1,'SettingsConstants::avoidNumbers']]]
 ];

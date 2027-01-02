@@ -6,6 +6,7 @@ var searchData=
   ['imitatepass_3',['imitatePass',['../class_pass_backend_factory.html#a58c058f4bbe4ddb1dd8d4c2692771f61',1,'PassBackendFactory']]],
   ['initialized_4',['initialized',['../class_qt_pass_settings.html#a182a8c7e9d3fc5738da9c9c67ea7a743',1,'QtPassSettings']]],
   ['input_5',['input',['../struct_executor_1_1_exec_queue_item.html#a476a6bde2037d797a9ad756d35b2a37f',1,'Executor::ExecQueueItem']]],
-  ['isallocated_6',['isAllocated',['../class_tray_icon.html#a8de3c98e95df06a2b2981dafb283e518',1,'TrayIcon']]],
-  ['issuer_7',['issuer',['../struct_totp_1_1_settings.html#a386ac12f560e143771320223c395dd9f',1,'Totp::Settings']]]
+  ['inside_6',['inside',['../struct_stray_click_guard_1_1_press.html#a7c53f0f1e75823cc79407952568c717c',1,'StrayClickGuard::Press']]],
+  ['isallocated_7',['isAllocated',['../class_tray_icon.html#a8de3c98e95df06a2b2981dafb283e518',1,'TrayIcon']]],
+  ['issuer_8',['issuer',['../struct_totp_1_1_settings.html#a386ac12f560e143771320223c395dd9f',1,'Totp::Settings']]]
 ];

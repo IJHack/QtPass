@@ -155,6 +155,8 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:abfcdd23266bf6bcd318eeb25aac40ea7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remember whether the pressed row was already selected and cancel any pending deselect from the previous click.  <br /></td></tr>
 <tr class="memitem:a0209e85dea0f1cf67c70c9545500eca5" id="r_a0209e85dea0f1cf67c70c9545500eca5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0209e85dea0f1cf67c70c9545500eca5">mouseReleaseEvent</a> (QMouseEvent *event) override</td></tr>
 <tr class="memdesc:a0209e85dea0f1cf67c70c9545500eca5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Let QTreeView handle the release at once, then, if the press was on a selected row and the release is over empty space or a still selected row, start deselectTimer. Not when the click opened or closed the row: that was a click on its arrow.  <br /></td></tr>
+<tr class="memitem:aa62dcc674fc7300eb9a6e71210778973" id="r_aa62dcc674fc7300eb9a6e71210778973"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa62dcc674fc7300eb9a6e71210778973">hideEvent</a> (QHideEvent *event) override</td></tr>
+<tr class="memdesc:aa62dcc674fc7300eb9a6e71210778973"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop a pending deselect: it was for a click on a tree that is no longer shown. <a class="el" href="class_main_window.html" title="Main application window orchestrating UI, user interactions, and external process handlers.">MainWindow</a> clears the search results on <a class="el" href="#ac28685648d7a31e19e52882e218346c4" title="Emitted after deselect() has cleared the selection because of a single click on empty space or on a s...">emptyClicked()</a>, and a search that ended within a double-click interval of that click lost its results so.  <br /></td></tr>
 <tr class="memitem:aed82ffca2f0dd0b041dfa51e83f1d113" id="r_aed82ffca2f0dd0b041dfa51e83f1d113"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aed82ffca2f0dd0b041dfa51e83f1d113">deselect</a> ()</td></tr>
 <tr class="memdesc:aed82ffca2f0dd0b041dfa51e83f1d113"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer slot: clear the selection and current index and emit <a class="el" href="#ac28685648d7a31e19e52882e218346c4" title="Emitted after deselect() has cleared the selection because of a single click on empty space or on a s...">emptyClicked()</a>, unless a double-click happened in the meantime.  <br /></td></tr>
 <tr class="memitem:a3e29a7d444e39f91c52b83a920791a8d" id="r_a3e29a7d444e39f91c52b83a920791a8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3e29a7d444e39f91c52b83a920791a8d">mouseDoubleClickEvent</a> (QMouseEvent *event) override</td></tr>
@@ -176,7 +178,7 @@ Private Attributes</h2></td></tr>
 <p>The press records whether the row under the pointer was selected, the release handles selection immediately and arms a single-shot timer for the platform's double-click interval, and only when no double-click arrives in that time does <a class="el" href="#aed82ffca2f0dd0b041dfa51e83f1d113" title="Timer slot: clear the selection and current index and emit emptyClicked(), unless a double-click happ...">deselect()</a> clear the selection. Opening an entry by double-click therefore always wins over deselecting it.</p>
 <p>A click on the arrow in front of a folder is not a click on its row: it opens or closes the folder and leaves the selection as it is. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00033">33</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00034">34</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a78b4bc9a59d8db8531a1e270a7793b26" name="a78b4bc9a59d8db8531a1e270a7793b26"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a78b4bc9a59d8db8531a1e270a7793b26">&#9670;&#160;</a></span>DeselectableTreeView()</h2>
@@ -209,7 +211,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00041">41</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00042">42</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -245,7 +247,7 @@ Private Attributes</h2></td></tr>
 
 <p>Timer slot: clear the selection and current index and emit <a class="el" href="#ac28685648d7a31e19e52882e218346c4" title="Emitted after deselect() has cleared the selection because of a single click on empty space or on a s...">emptyClicked()</a>, unless a double-click happened in the meantime. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00141">141</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00154">154</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 <div id="dynsection-3" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary">
 </div>
@@ -294,6 +296,41 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aa62dcc674fc7300eb9a6e71210778973" name="aa62dcc674fc7300eb9a6e71210778973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa62dcc674fc7300eb9a6e71210778973">&#9670;&#160;</a></span>hideEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DeselectableTreeView::hideEvent </td>
+          <td>(</td>
+          <td class="paramtype">QHideEvent *</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Drop a pending deselect: it was for a click on a tree that is no longer shown. <a class="el" href="class_main_window.html" title="Main application window orchestrating UI, user interactions, and external process handlers.">MainWindow</a> clears the search results on <a class="el" href="#ac28685648d7a31e19e52882e218346c4" title="Emitted after deselect() has cleared the selection because of a single click on empty space or on a s...">emptyClicked()</a>, and a search that ended within a double-click interval of that click lost its results so. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">event</td><td>The hide event; forwarded to QTreeView. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00145">145</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+
+</div>
+</div>
 <a id="a3e29a7d444e39f91c52b83a920791a8d" name="a3e29a7d444e39f91c52b83a920791a8d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3e29a7d444e39f91c52b83a920791a8d">&#9670;&#160;</a></span>mouseDoubleClickEvent()</h2>
 
@@ -325,7 +362,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00155">155</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00168">168</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -360,7 +397,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00086">86</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00087">87</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -395,7 +432,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00103">103</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00104">104</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -422,7 +459,7 @@ Private Attributes</h2></td></tr>
 
 <p>Whether the row under the last press was already selected; read and reset by the matching release. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00069">69</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00070">70</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -448,7 +485,7 @@ Private Attributes</h2></td></tr>
 
 <p>Single-shot timer, started by a qualifying release for one double-click interval; its timeout runs <a class="el" href="#aed82ffca2f0dd0b041dfa51e83f1d113" title="Timer slot: clear the selection and current index and emit emptyClicked(), unless a double-click happ...">deselect()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00079">79</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00080">80</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -474,7 +511,7 @@ Private Attributes</h2></td></tr>
 
 <p>Set by <a class="el" href="#a3e29a7d444e39f91c52b83a920791a8d" title="Cancel the pending deselect so the double-click opens the entry instead of clearing the selection.">mouseDoubleClickEvent()</a> so a <a class="el" href="#aed82ffca2f0dd0b041dfa51e83f1d113" title="Timer slot: clear the selection and current index and emit emptyClicked(), unless a double-click happ...">deselect()</a> that fires after a double-click's first release does nothing. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00064">64</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00065">65</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>
@@ -500,7 +537,7 @@ Private Attributes</h2></td></tr>
 
 <p>Whether the row under the last press was expanded before that press; compared after the release to see a click on its arrow. </p>
 
-<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00074">74</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="deselectabletreeview_8h_source.html#l00075">75</a> of file <a class="el" href="deselectabletreeview_8h_source.html">deselectabletreeview.h</a>.</p>
 
 </div>
 </div>

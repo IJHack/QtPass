@@ -4,6 +4,7 @@ var class_deselectable_tree_view =
     [ "~DeselectableTreeView", "class_deselectable_tree_view.html#aeae99d030001a2ed590a8abfe31c462b", null ],
     [ "deselect", "class_deselectable_tree_view.html#aed82ffca2f0dd0b041dfa51e83f1d113", null ],
     [ "emptyClicked", "class_deselectable_tree_view.html#ac28685648d7a31e19e52882e218346c4", null ],
+    [ "hideEvent", "class_deselectable_tree_view.html#aa62dcc674fc7300eb9a6e71210778973", null ],
     [ "mouseDoubleClickEvent", "class_deselectable_tree_view.html#a3e29a7d444e39f91c52b83a920791a8d", null ],
     [ "mousePressEvent", "class_deselectable_tree_view.html#abfcdd23266bf6bcd318eeb25aac40ea7", null ],
     [ "mouseReleaseEvent", "class_deselectable_tree_view.html#a0209e85dea0f1cf67c70c9545500eca5", null ],

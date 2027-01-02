@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::Record" name="StrayClickGuard::Record">
+<area shape="rect" id="Node000001" title="What all guards know of the presses in the application." alt="" coords="5,128,185,156"/>
+<area shape="rect" id="Node000002" href="$struct_stray_click_guard_1_1_press.html" title="A button press, as far as the rules need it." alt="" coords="10,5,180,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,47,98,128,92,127,93,50"/>
+</map>

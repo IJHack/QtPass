@@ -1,0 +1,19 @@
+<map id="StrayClickGuard::eventFilter" name="StrayClickGuard::eventFilter">
+<area shape="rect" id="Node000001" title="Note every button press in the application, and drop the viewport&#39;s mouse events the rules above name..." alt="" coords="5,107,210,134"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#ab217c4a53e008e54149aa8a4c1961458" title="End a gesture the view began and will not see the release of, so it does not wait for that release fo..." alt="" coords="258,5,467,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,104,191,77,257,49,297,37,293,40,259,54,193,82,138,108"/>
+<area shape="rect" id="Node000003" href="$class_stray_click_guard.html#aa2cf267b847054afb5a797107a61e67d" title="Note a press delivered to a widget. One press is delivered more than once: to each parent when a widg..." alt="" coords="515,56,713,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,105,257,99,501,77,498,81,258,104,211,110"/>
+<area shape="rect" id="Node000004" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="761,157,937,185"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="210,118,441,123,578,131,714,143,769,154,764,154,713,148,577,136,441,128,211,123"/>
+<area shape="rect" id="Node000005" href="$class_stray_click_guard.html#a0c66d80cd9f361ce52813678579ffa69" title="Whether the gesture in progress is one the view took. Not so when another press was noted since,..." alt="" coords="529,157,699,185"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="210,131,258,137,515,161,511,165,257,142,210,136"/>
+<area shape="rect" id="Node000006" href="$class_stray_click_guard.html#a1b11816042592950b912763f7642c1f9" title="Decide whether the view takes a button press, and remember it for the moves and the release that foll..." alt="" coords="264,208,461,236"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="137,132,193,159,259,187,298,203,292,203,257,192,191,164,137,138"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="665,82,714,99,812,150,807,149,712,104,665,87"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="700,169,748,171,743,171,700,174"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="461,215,582,207,713,194,762,189,767,188,714,199,582,213,462,220"/>
+<area shape="rect" id="Node000007" href="$class_stray_click_guard.html#acb36fd8edf24ee4f1b046e2e71184aac" title="Judge the press noted last, which is the one at hand and is for this view, and mark it (Press::chaine..." alt="" coords="530,259,698,286"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="435,234,529,255,524,255,434,239"/>
+<area shape="poly" id="edge10_Node000007_Node000004" title=" " alt="" coords="664,255,712,238,807,193,812,192,714,243,665,261"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::~StrayClickGuard" name="StrayClickGuard::~StrayClickGuard">
+<area shape="rect" id="Node000001" title="Forget the shared record of presses with the last guard." alt="" coords="5,5,217,50"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="265,14,440,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,25,252,28,246,28,217,30"/>
+</map>

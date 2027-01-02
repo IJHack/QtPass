@@ -314,6 +314,12 @@
     <loc>https://qtpass.org/docs/storetree_8h_source.html</loc>
   </url>
   <url>
+    <loc>https://qtpass.org/docs/strayclickguard_8cpp_source.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/strayclickguard_8h_source.html</loc>
+  </url>
+  <url>
     <loc>https://qtpass.org/docs/templateio_8cpp_source.html</loc>
   </url>
   <url>
@@ -663,6 +669,12 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/storetree_8h.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/strayclickguard_8cpp.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/strayclickguard_8h.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/templateio_8cpp.html</loc>
@@ -1260,6 +1272,24 @@
   </url>
   <url>
     <loc>https://qtpass.org/docs/class_store_wizard_page-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/class_stray_click_guard.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/class_stray_click_guard-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_stray_click_guard_1_1_press.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_stray_click_guard_1_1_press-members.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_stray_click_guard_1_1_record.html</loc>
+  </url>
+  <url>
+    <loc>https://qtpass.org/docs/struct_stray_click_guard_1_1_record-members.html</loc>
   </url>
   <url>
     <loc>https://qtpass.org/docs/class_template_i_o.html</loc>

@@ -59,6 +59,7 @@ var annotated_dup =
     [ "StoreModel", "class_store_model.html", "class_store_model" ],
     [ "StoreTree", "class_store_tree.html", "class_store_tree" ],
     [ "StoreWizardPage", "class_store_wizard_page.html", "class_store_wizard_page" ],
+    [ "StrayClickGuard", "class_stray_click_guard.html", "class_stray_click_guard" ],
     [ "TemplateIO", "class_template_i_o.html", "class_template_i_o" ],
     [ "Totp", "class_totp.html", "class_totp" ],
     [ "TrayIcon", "class_tray_icon.html", "class_tray_icon" ],

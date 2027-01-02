@@ -12,5 +12,6 @@ var searchData=
   ['normalize_9',['normalize',['../class_totp.html#aaad8df6ff63cde2ee3d13c79a24abdb7',1,'Totp']]],
   ['normalizefolderpath_10',['normalizeFolderPath',['../class_util.html#acfa7240a7682876cf78d5a44bbbb81de',1,'Util']]],
   ['normalizeotpfield_11',['normalizeOtpField',['../class_password_dialog.html#a4c48eba727163e0d1533b951dc54e9b7',1,'PasswordDialog']]],
-  ['notlaidoutlikeakey_12',['notLaidOutLikeAKey',['../importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6',1,'importkeydialog.cpp']]]
+  ['notepress_12',['notePress',['../class_stray_click_guard.html#aa2cf267b847054afb5a797107a61e67d',1,'StrayClickGuard']]],
+  ['notlaidoutlikeakey_13',['notLaidOutLikeAKey',['../importkeydialog_8cpp.html#aaaddd46d37ca0bc4761cd6d67da37ec6',1,'importkeydialog.cpp']]]
 ];

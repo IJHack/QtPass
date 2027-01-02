@@ -1,0 +1,7 @@
+<map id="src/strayclickguard.h" name="src/strayclickguard.h">
+<area shape="rect" id="Node000001" title="StrayClickGuard: keeps a view from taking mouse input the user aimed at what was in its place a momen..." alt="" coords="97,5,254,33"/>
+<area shape="rect" id="Node000002" href="$mainwindow_8cpp.html" title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),..." alt="" coords="5,81,159,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,42,100,83,97,78,144,43"/>
+<area shape="rect" id="Node000003" href="$strayclickguard_8cpp.html" title="Implements StrayClickGuard as an event filter on the application." alt="" coords="183,81,354,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,40,255,81,249,80,203,45"/>
+</map>

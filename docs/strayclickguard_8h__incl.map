@@ -1,0 +1,15 @@
+<map id="src/strayclickguard.h" name="src/strayclickguard.h">
+<area shape="rect" id="Node000001" title="StrayClickGuard: keeps a view from taking mouse input the user aimed at what was in its place a momen..." alt="" coords="329,5,485,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,126,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="346,36,141,80,140,75,345,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="150,81,224,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="370,33,239,79,238,74,365,34"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="247,81,420,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="396,33,359,72,356,68,391,35"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="444,81,516,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="421,31,459,71,454,69,419,36"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="540,81,618,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="438,31,537,75,532,74,437,36"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="642,81,719,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="456,31,629,79,624,79,455,36"/>
+</map>

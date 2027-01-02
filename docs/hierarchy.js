@@ -28,6 +28,7 @@ var hierarchy =
     [ "PathValidator", "class_path_validator.html", null ],
     [ "ImitatePass::PendingInsert", "struct_imitate_pass_1_1_pending_insert.html", null ],
     [ "ImitatePass::PendingMove", "struct_imitate_pass_1_1_pending_move.html", null ],
+    [ "StrayClickGuard::Press", "struct_stray_click_guard_1_1_press.html", null ],
     [ "ImitatePass::PreviousList", "struct_imitate_pass_1_1_previous_list.html", null ],
     [ "Enums::ProcessInfo", "struct_enums_1_1_process_info.html", null ],
     [ "Profile", "struct_profile.html", null ],
@@ -72,6 +73,7 @@ var hierarchy =
       [ "PasswordDisplayPanel", "class_password_display_panel.html", null ],
       [ "QtPass", "class_qt_pass.html", null ],
       [ "StoreTree", "class_store_tree.html", null ],
+      [ "StrayClickGuard", "class_stray_click_guard.html", null ],
       [ "TrayIcon", "class_tray_icon.html", null ]
     ] ],
     [ "QPlainTextEdit", null, [
@@ -109,6 +111,7 @@ var hierarchy =
     ] ],
     [ "ImitatePass::ReaderChange", "struct_imitate_pass_1_1_reader_change.html", null ],
     [ "Pass::RecipientsForEditing", "struct_pass_1_1_recipients_for_editing.html", null ],
+    [ "StrayClickGuard::Record", "struct_stray_click_guard_1_1_record.html", null ],
     [ "ImitatePass::ReencryptResult", "struct_imitate_pass_1_1_reencrypt_result.html", null ],
     [ "ResolvedGpgconfCommand", "struct_resolved_gpgconf_command.html", null ],
     [ "RnpCrypto", "class_rnp_crypto.html", null ],

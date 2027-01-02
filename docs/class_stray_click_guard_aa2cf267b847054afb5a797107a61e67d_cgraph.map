@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::notePress" name="StrayClickGuard::notePress">
+<area shape="rect" id="Node000001" title="Note a press delivered to a widget. One press is delivered more than once: to each parent when a widg..." alt="" coords="5,5,204,33"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="252,5,427,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,17,239,19,233,19,204,22"/>
+</map>

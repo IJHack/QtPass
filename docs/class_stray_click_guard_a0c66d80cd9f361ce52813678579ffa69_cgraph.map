@@ -1,0 +1,5 @@
+<map id="StrayClickGuard::taken" name="StrayClickGuard::taken">
+<area shape="rect" id="Node000001" title="Whether the gesture in progress is one the view took. Not so when another press was noted since,..." alt="" coords="5,5,176,33"/>
+<area shape="rect" id="Node000002" href="$class_stray_click_guard.html#a7dcaa47c26feadd92d16a9438ca02b83" title="The record the guards share." alt="" coords="224,5,399,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="176,17,211,19,206,19,176,22"/>
+</map>

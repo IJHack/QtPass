@@ -102,6 +102,8 @@ var dir_68267d1309a1af8e8297ef4c3efbcdba =
     [ "storemodel.h", "storemodel_8h.html", "storemodel_8h" ],
     [ "storetree.cpp", "storetree_8cpp.html", null ],
     [ "storetree.h", "storetree_8h.html", null ],
+    [ "strayclickguard.cpp", "strayclickguard_8cpp.html", null ],
+    [ "strayclickguard.h", "strayclickguard_8h.html", "strayclickguard_8h" ],
     [ "templateio.cpp", "templateio_8cpp.html", null ],
     [ "templateio.h", "templateio_8h.html", null ],
     [ "themedicon.cpp", "themedicon_8cpp.html", null ],
