@@ -788,8 +788,17 @@ void tst_storemodel::dropOfWhatChangedKindCallsNoBackend() {
   auto entry = makeMimeData(StoreDragItem::ItemKind::File, other);
   QVERIFY(
       !fx.sm.dropMimeData(entry.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
-  QCOMPARE(titles, (QStringList{QStringLiteral("Force overwrite?"),
-                                QStringLiteral("Not moved")}));
+  // A message box on macOS has no title: the count holds there.
+  const auto sameTitles = [&titles](const QStringList &expected) {
+#ifdef Q_OS_MACOS
+    return titles.size() == expected.size();
+#else
+    return titles == expected;
+#endif
+  };
+  QVERIFY2(sameTitles({QStringLiteral("Force overwrite?"),
+                       QStringLiteral("Not moved")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
   QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
            qPrintable(texts.last()));
   QVERIFY(QFileInfo(other).isDir());
@@ -799,7 +808,10 @@ void tst_storemodel::dropOfWhatChangedKindCallsNoBackend() {
   auto folder = makeMimeData(StoreDragItem::ItemKind::Directory, fx.filePath);
   QVERIFY(!fx.sm.dropMimeData(folder.get(), Qt::CopyAction, 0, 0,
                               fx.folderProxy()));
-  QCOMPARE(titles, QStringList{QStringLiteral("Not copied")});
+  QVERIFY2(sameTitles({QStringLiteral("Not copied")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
+  QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
+           qPrintable(texts.last()));
 
   // Dragged as an entry, gone now.
   titles.clear();
@@ -807,7 +819,10 @@ void tst_storemodel::dropOfWhatChangedKindCallsNoBackend() {
                            fx.tempDir.path() + QStringLiteral("/gone.gpg"));
   QVERIFY(
       !fx.sm.dropMimeData(gone.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
-  QCOMPARE(titles, QStringList{QStringLiteral("Not moved")});
+  QVERIFY2(sameTitles({QStringLiteral("Not moved")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
+  QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
+           qPrintable(texts.last()));
 
   QVERIFY2(pass.ops.isEmpty(), "no backend call");
 }

@@ -7572,8 +7572,13 @@ void tst_mainwindow::renameTakesTheNameAsANameOnly() {
   QVERIFY(QFile::link(store.filePath(QStringLiteral("rn-team")),
                       store.filePath(QStringLiteral("rn-link"))));
   QVERIFY(waitForQuietTree());
-  QVERIFY(selectPath(store.filePath(QStringLiteral("rn-link"))));
-  {
+  // Whether the tree lists a link is the platform's file system model's
+  // business; where it does, the link is told it is one.
+  const bool linkListed = selectPath(store.filePath(QStringLiteral("rn-link")));
+#ifdef Q_OS_LINUX
+  QVERIFY(linkListed);
+#endif
+  if (linkListed) {
     ModalDriver driver(typeIntoInputDialog(QStringLiteral("rn-linked")));
     QVERIFY(QMetaObject::invokeMethod(m_window.data(), "renameFolder",
                                       Qt::DirectConnection));

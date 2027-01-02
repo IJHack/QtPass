@@ -7888,21 +7888,6 @@ void tst_imitatepass::removeWithoutGitReportsWhatItCannotRemove() {
 }
 
 /**
- * @brief A move whose resulting name is a folder already is refused with a
- *        message that says so, and nothing moves: an entry dropped on a
- *        folder that holds a folder named like the entry's file (a drop
- *        hands over that folder plus the file name), the same as a rename,
- *        and a folder moved into a folder that holds one of its name. A
- *        forced move with a folder at either end is refused too. Without
- *        Git these moves failed before as well, on Linux at least, with
- *        "Could not move": this pins the message and that nothing moves.
- *        The destination is the path the item gets, never a folder to put
- *        it in: a folder handed an existing folder is refused like the
- *        rest, and goes into it only when the path names it there. An
- *        entry handed a folder's name becomes an entry of that name beside
- *        the folder.
- */
-/**
  * @brief The callers check the name they hand over; the path it makes is
  *        another one when that name is the store itself, as ".." typed in
  *        Rename is: with .gpg appended it lies beside the store. Nothing
@@ -7977,6 +7962,21 @@ void tst_imitatepass::aNameThatLeavesTheStoreIsRefused() {
   QVERIFY(!QFileInfo::exists(inner));
 }
 
+/**
+ * @brief A move whose resulting name is a folder already is refused with a
+ *        message that says so, and nothing moves: an entry dropped on a
+ *        folder that holds a folder named like the entry's file (a drop
+ *        hands over that folder plus the file name), the same as a rename,
+ *        and a folder moved into a folder that holds one of its name. A
+ *        forced move with a folder at either end is refused too. Without
+ *        Git these moves failed before as well, on Linux at least, with
+ *        "Could not move": this pins the message and that nothing moves.
+ *        The destination is the path the item gets, never a folder to put
+ *        it in: a folder handed an existing folder is refused like the
+ *        rest, and goes into it only when the path names it there. An
+ *        entry handed a folder's name becomes an entry of that name beside
+ *        the folder.
+ */
 void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
   QTemporaryDir storeDir;
   QVERIFY(storeDir.isValid());

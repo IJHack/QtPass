@@ -1356,10 +1356,13 @@ void tst_util::imitatePassResolveMoveDestinationDir() {
   QVERIFY(!QFileInfo::exists(folder + "/missing"));
 }
 
-// Its own path: nothing to do and nothing to say. The same item under
-// another spelling of its name, as a rename in case only finds on a file
-// system that ignores case, is let through; a hard link under another name
-// is an entry that is in the way.
+/**
+ * @brief Its own path: nothing to do and nothing to say. The same item
+ *        under another spelling of its name, as a rename in case only
+ *        finds on a file system that ignores case, is let through; a hard
+ *        link under another name is an entry that is in the way, and so is
+ *        a link that points nowhere.
+ */
 void tst_util::imitatePassResolveMoveDestinationOwnName() {
   ImitatePass pass;
   QTemporaryDir tmpDir;
