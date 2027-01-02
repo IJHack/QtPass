@@ -185,9 +185,12 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   only "private" in the box: the readers and the warning were gone, and a
   longer name could put a question of the co-writer's own wording there.
   The question is plain text now, as the other boxes that quote a name
-  already were: the name shows as written, and the readers are always in
-  the box. A long path is shortened in the middle. The label of "New
-  folder", which names the folder the new one goes into, is plain text too.
+  already were: the name shows as written, and the readers are in the box.
+  A long path is shortened in the middle. A question of more than 4,000
+  characters (some dozens of readers) shows its start and its end with "…"
+  between, and all of it under "Show Details...": read that before you
+  save. The label of "New folder", which names the folder the new one goes
+  into, is plain text too.
 - **The first-run wizard keeps a key unticked.** On "Your key", a key the
   user had unticked was ticked again when the key dialog closed (a key made,
   or the dialog cancelled) and after Back and Next, and Finish wrote it to
