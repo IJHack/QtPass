@@ -2562,7 +2562,7 @@ auto ImitatePass::reencryptEntry(const QString &fileName,
 // store must not reach the remote before the user inspects it.
 void ImitatePass::finishReencrypt(const ReencryptResult &result) {
   // Written by this device now, under the list they were re-encrypted to.
-  EntryRecord::remember(result.rewritten);
+  rememberSaved(result.rewritten);
   reportFailedEntries(result.failed);
   // A run of only the entries the user agreed to settles those, not the
   // rest of the folder's holds (settleAutoPushHold()).
@@ -3127,7 +3127,7 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
     return;
   }
   // The user moved it here: a path saved from this device.
-  EntryRecord::remember({move.destFile});
+  rememberSaved({move.destFile});
   if (!landed.exists() || Util::isLinkedFolder(move.destFile)) {
     return;
   }
@@ -3222,7 +3222,7 @@ void ImitatePass::Copy(const QString src, const QString dest,
     return;
   }
   // The user copied it here: a path saved from this device.
-  EntryRecord::remember({destFile});
+  rememberSaved({destFile});
   if (gitReady()) {
     TransactionHelper trans(&m_transaction, PASS_COPY);
     executeGit(GIT_COPY, {"add", "-f", "--", pgit(destFile)});
@@ -3353,8 +3353,21 @@ auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
   if (!m_insertPlaced) {
     return 1;
   }
-  EntryRecord::remember({pending.file});
+  rememberSaved({pending.file});
   return 0;
+}
+
+// The lists first: what counts as saved here relies on the lists above it
+// (and, for a folder, inside it), so one of those that is removed later must
+// be missed, not passed over for a parent's.
+void ImitatePass::rememberSaved(const QStringList &paths) {
+  if (QString why; gpgIdSigner().enabled() &&
+                   !noteListsAt(paths, m_settings.passStore, &why)) {
+    qCWarning(lcQtPass) << "Recipient lists not noted, not remembered as saved:"
+                        << why;
+    return;
+  }
+  EntryRecord::remember(paths);
 }
 
 auto ImitatePass::placeEncryptedFile(const QString &output, const QString &file,

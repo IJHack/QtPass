@@ -178,6 +178,32 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **A recipient list removed before this device used it is missed.** With a
+  signing key, QtPass does not fall back to a parent folder's list when a
+  folder's own list is gone. It only knew the lists it had accepted or
+  written, though. A folder's list that was in the store when this device
+  first opened it, and that nothing had been saved under here yet, could be
+  removed by someone who can push. The folder's entries counted as saved
+  here since that first open, so a save over one of them, or a new entry
+  there, was encrypted for the parent folder's readers without a question.
+  The same went for the list of a folder above one this device had saved
+  in, for the list of a folder it had renamed, and with the `pass` backend
+  for a list it had written through Users. QtPass now notes the list of
+  every folder when it first opens a store, and the lists that apply each
+  time it saves, moves or copies something. A noted list that is gone
+  gives "Recipient list missing", with both backends. A store that a 2.0
+  release candidate opened gets its lists noted once, at the next start. A
+  first open that cannot note the lists takes no entry as saved either.
+
+  What changes for you: when a teammate removes a folder's own list on
+  purpose, saving in that folder stops on every device that had opened the
+  store, until a holder of the signing key opens Users for the folder and
+  saves. Before, that happened only on devices that had used the list. The
+  same goes for a folder you delete or rename yourself and later make again
+  under its old name. Not covered: a list that came in with a pull after
+  the first open and was removed again before this device saved in or below
+  its folder.
+
 - **A click meant for something else is not taken by the tree.** A click on
   a content search result shows the tree where the results were. The second
   click of a double-click, or a third, landed on the tree row under the

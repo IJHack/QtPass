@@ -11,6 +11,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <optional>
 
 /**
  * @class EntryRecord
@@ -53,10 +54,25 @@ public:
    */
   static void remember(const QStringList &paths);
   /**
-   * @brief Record every entry of a store the first time it is seen; later
-   *        calls for the same store do nothing. Tried once per store and
-   *        run: a seed that could not be written is not retried later in
-   *        the run, when a pull may have brought entries in.
+   * @brief The own `.gpg-id` of every folder below @p folder, walked as
+   *        remember() walks it: links and names that start with a dot left
+   *        out.
+   * @param folder A folder; anything else has none.
+   * @param error Receives why there is no answer.
+   * @return Their paths, or nothing when the folder holds more lists or
+   *         entries than any store does, so that some may be left out.
+   */
+  static auto listsBelow(const QString &folder, QString *error = nullptr)
+      -> std::optional<QStringList>;
+  /**
+   * @brief Record every entry of a store the first time it is seen, and
+   *        note the recipient list of every folder below its root
+   *        (GpgIdGeneration::noteSeen()), so one removed later is missed.
+   *        Later calls for the same store do nothing. Tried once per store
+   *        and run: a seed that could not be written is not retried later
+   *        in the run, when a pull may have brought entries in. A store
+   *        seeded by a release candidate, which took no lists, gets them
+   *        noted once; its entries are not taken again.
    * @param storeRoot The store's root folder.
    */
   static void seedStore(const QString &storeRoot);

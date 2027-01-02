@@ -1228,6 +1228,7 @@ void RealPass::Insert(QString file, QString newValue, bool overwrite) {
   if (refuseKeyLinesHeldTwice(getRecipientList(entry, m_settings.passStore))) {
     return;
   }
+  noteLists(entry);
   m_insertQueue.enqueue(entry);
   // Past every refusal: this insert is now queued and will report once.
   queueInsert(entry);
@@ -1485,12 +1486,26 @@ auto RealPass::pushLeftCommits() -> bool {
 
 /// Holds or releases the automatic push by how the run went, then hands
 /// the completion on.
+// pass takes a parent's list for a folder without one, and asks nothing: the
+// record is what refuses that, so a list it wrote or moved belongs on it.
+void RealPass::noteLists(const QString &path) {
+  if (QString why; listSigner().enabled() &&
+                   !noteListsAt({path}, m_settings.passStore, &why)) {
+    qCWarning(lcQtPass) << "Recipient lists at" << path << "not noted:" << why;
+  }
+}
+
 void RealPass::finishRecipientRun(PROCESS pid, int exitCode, const QString &out,
                                   const QString &err) {
   // Without a recorded scope (not queued through Init/Move/Copy), the
   // whole store: held as a whole, released by nothing short of it.
   const QString scope =
       m_reencryptPending.isEmpty() ? QString() : m_reencryptPending.dequeue();
+  // Whatever the exit code: a list pass wrote or brought along before it
+  // failed is there, and only what is there is noted.
+  if (!scope.isEmpty()) {
+    noteLists(scope);
+  }
   // Counted by the Executor over the whole of stderr: err itself is
   // capped. Outside an emission of its own (a test driving finished())
   // there is no count, and err is all there is.

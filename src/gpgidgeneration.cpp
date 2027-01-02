@@ -432,6 +432,30 @@ struct Transaction {
     return known(key) || remember(key, 0, QString(), error);
   }
 
+  /**
+   * @brief Note every one of @p keys not on the record yet at generation 0,
+   *        in one write; none new is nothing to write.
+   * @param keys The lists' keys.
+   * @param error Receives why the record could not be written.
+   * @return false when it was not written: nothing is noted then.
+   */
+  auto noteAll(const QStringList &keys, QString *error) -> bool {
+    Entries updated = record().lists;
+    for (const QString &key : keys) {
+      if (!updated.contains(key)) {
+        updated.insert(key, Entry{0, QString()});
+      }
+    }
+    if (updated.size() == record().lists.size()) {
+      return true;
+    }
+    if (!saveRecord(path, updated, error)) {
+      return false;
+    }
+    record().lists = std::move(updated);
+    return true;
+  }
+
   /// Pin @p id for the store with @p key on first sight of it: nothing to
   /// do when an id is pinned already or @p id is none.
   auto pinOnFirstSight(const QString &key, const std::optional<QString> &id,
@@ -705,6 +729,20 @@ auto GpgIdGeneration::seen(const QString &gpgIdFile, QString *error)
     return std::nullopt;
   }
   return t.known(key(gpgIdFile));
+}
+
+auto GpgIdGeneration::noteSeen(const QStringList &gpgIdFiles, QString *error)
+    -> bool {
+  if (gpgIdFiles.isEmpty()) {
+    return true;
+  }
+  QStringList keys;
+  keys.reserve(gpgIdFiles.size());
+  for (const QString &gpgIdFile : gpgIdFiles) {
+    keys << key(gpgIdFile);
+  }
+  Transaction t;
+  return t.ok(error) && t.noteAll(keys, error);
 }
 
 auto GpgIdGeneration::boundToItsFolder(const QString &gpgIdFile,

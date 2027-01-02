@@ -49,6 +49,7 @@
 #include <unistd.h>
 #endif
 
+#include "../../../src/entryrecord.h"
 #include "../../../src/gpgidgeneration.h"
 #include "../../../src/imitatepass.h"
 #include "../../../src/passbackendfactory.h"
@@ -745,6 +746,7 @@ private Q_SLOTS:
   void skippedGpgIdAsksEachFolderOnceInATreeCheck();
   void skippedGpgIdFailsClosedWhenTheRecordIsUnreadable();
   void aRemovedOrLinkedFolderListIsRefusedWhenSigning();
+  void aListNeverUsedHereIsMissedOnceRemoved();
   void aRemovedFolderListFallsBackToTheParentWithoutSigning();
   void removeLinkedFolderWithGitUnlinksAndForgets();
   void gitInitAndPullRunThroughTheExecutor();
@@ -5890,6 +5892,202 @@ void tst_imitatepass::skippedGpgIdFailsClosedWhenTheRecordIsUnreadable() {
   why.clear();
   QCOMPARE(Pass::skippedGpgId(entry, store, &why), std::optional<QString>());
   QVERIFY(why.isEmpty());
+}
+
+/**
+ * @brief A folder's own list that this device never used is missed all the
+ *        same once it is removed. One that was there when the store was
+ *        first opened: the entries of its folder count as saved here from
+ *        then on, so without the list on the record a save over one of
+ *        them, or of a new one, went to the parent's readers with no
+ *        question. One above a folder this device saved in, which came in
+ *        later: a new entry beside that folder went to the root's readers.
+ *        A folder that never had a list still takes its parent's.
+ */
+void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  const auto write = [&root](const QString &name, const QByteArray &bytes) {
+    QFile f(root.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  // A list as another device left it: the fake gpg verifies any signature.
+  const auto list = [&write](const QString &folder) {
+    return write(folder + QStringLiteral(".gpg-id"),
+                 kSigner.toLatin1() + '\n') &&
+           write(folder + QStringLiteral(".gpg-id.sig"), "sig");
+  };
+  const auto unlist = [&root](const QString &folder) {
+    return QFile::remove(root.filePath(folder + QStringLiteral(".gpg-id"))) &&
+           QFile::remove(root.filePath(folder + QStringLiteral(".gpg-id.sig")));
+  };
+  // There when this device opens the store for the first time.
+  QVERIFY(root.mkpath(QStringLiteral("secret")));
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  QVERIFY(write(QStringLiteral(".gpg-id.sig"), "sig"));
+  QVERIFY(list(QStringLiteral("secret/")));
+  QVERIFY(write(QStringLiteral("secret/entry.gpg"), "not really encrypted"));
+  const QString logPath = root.filePath("gpg-argv.log");
+  const QString fakeGpg = writeSigningGpg(storeDir.path(), logPath);
+  QVERIFY(!fakeGpg.isEmpty());
+  ImitatePass pass;
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.passSigningKey = kSigner;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  const QString store = root.path() + QLatin1Char('/');
+
+  const auto refused = [&](const QString &name, bool overwrite,
+                           const QString &missing) {
+    QFile::remove(logPath);
+    criticalSpy.clear();
+    insertSpy.clear();
+    pass.Insert(store + name, QStringLiteral("secret\n"), overwrite);
+    QTest::qWait(300);
+    return insertSpy.isEmpty() && criticalSpy.count() == 1 &&
+           criticalSpy.first().at(0).toString() ==
+               QStringLiteral("Recipient list missing") &&
+           criticalSpy.first().at(1).toString().contains(
+               QDir::toNativeSeparators(root.filePath(missing))) &&
+           encryptCalls(loggedCalls(logPath)).isEmpty();
+  };
+  const auto savedFor = [&](const QString &name) {
+    QFile::remove(logPath);
+    criticalSpy.clear();
+    insertSpy.clear();
+    pass.Insert(store + name, QStringLiteral("secret\n"), false);
+    if (!(insertSpy.count() > 0 || insertSpy.wait(15000)) ||
+        !criticalSpy.isEmpty()) {
+      return QStringList{QStringLiteral("not saved")};
+    }
+    const QList<QStringList> calls = encryptCalls(loggedCalls(logPath));
+    return calls.size() == 1 ? recipientsOf(calls.first())
+                             : QStringList{QStringLiteral("not one call")};
+  };
+
+  // Removed before this device saved anything there.
+  QVERIFY(unlist(QStringLiteral("secret/")));
+  QVERIFY2(refused(QStringLiteral("secret/entry"), true,
+                   QStringLiteral("secret/.gpg-id")),
+           "a save over an entry the first open took");
+  QVERIFY2(refused(QStringLiteral("secret/new"), false,
+                   QStringLiteral("secret/.gpg-id")),
+           "a new entry in that folder");
+  // A folder that never had a list takes the root's.
+  QCOMPARE(savedFor(QStringLiteral("plain/x")),
+           QStringList{QStringLiteral("0123456789ABCDEF")});
+
+  // A pull brings two folders, each with a list of its own. A save in the
+  // lower one takes its readers from that one's list, and notes both.
+  QVERIFY(root.mkpath(QStringLiteral("admins/ci")));
+  QVERIFY(list(QStringLiteral("admins/")));
+  QVERIFY(list(QStringLiteral("admins/ci/")));
+  QCOMPARE(savedFor(QStringLiteral("admins/ci/deploy")), QStringList{kSigner});
+  QVERIFY(EntryRecord::known(root.filePath("admins/ci/deploy.gpg")));
+
+  // The lists above an entry cannot be noted (the record is held while the
+  // save ends): the entry is saved, but does not count as saved here.
+  QVERIFY(root.mkpath(QStringLiteral("late")));
+  QVERIFY(list(QStringLiteral("late/")));
+  insertSpy.clear();
+  criticalSpy.clear();
+  pass.Insert(store + QStringLiteral("late/held"), QStringLiteral("secret\n"),
+              false);
+  {
+    QLockFile held(GpgIdGeneration::recordFile() + QStringLiteral(".lock"));
+    QVERIFY(held.tryLock(0));
+    QVERIFY(insertSpy.count() > 0 || insertSpy.wait(15000));
+  }
+  QVERIFY(QFile::exists(root.filePath("late/held.gpg")));
+  QVERIFY(!EntryRecord::known(root.filePath("late/held.gpg")));
+  QCOMPARE(GpgIdGeneration::seen(root.filePath(QStringLiteral("late/.gpg-id"))),
+           std::optional<bool>(true));
+
+  QVERIFY(unlist(QStringLiteral("admins/")));
+  QVERIFY2(refused(QStringLiteral("admins/attack"), false,
+                   QStringLiteral("admins/.gpg-id")),
+           "a new entry beside the folder saved in");
+
+  // A move and a copy save there as well: into the lower of two folders.
+  QVERIFY(write(QStringLiteral("one.gpg"), "not really encrypted"));
+  QVERIFY(write(QStringLiteral("two.gpg"), "not really encrypted"));
+  for (const char *top : {"moved", "copied"}) {
+    const QString folder = QLatin1String(top);
+    QVERIFY(root.mkpath(folder + QStringLiteral("/ci")));
+    QVERIFY(list(folder + QLatin1Char('/')));
+    QVERIFY(list(folder + QStringLiteral("/ci/")));
+  }
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Move(root.filePath("one.gpg"), root.filePath("moved/ci/one.gpg"),
+              false);
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Copy(root.filePath("two.gpg"), root.filePath("copied/ci/two.gpg"),
+              false);
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  for (const char *top : {"moved", "copied"}) {
+    const QString folder = QLatin1String(top);
+    QVERIFY(unlist(folder + QLatin1Char('/')));
+    QVERIFY2(refused(folder + QStringLiteral("/attack"), false,
+                     folder + QStringLiteral("/.gpg-id")),
+             top);
+  }
+
+  // Users saved for the lower folder re-encrypts what is in it: saved here,
+  // so the list above is missed as well.
+  QVERIFY(root.mkpath(QStringLiteral("users/ci")));
+  QVERIFY(list(QStringLiteral("users/")));
+  QVERIFY(list(QStringLiteral("users/ci/")));
+  QVERIFY(write(QStringLiteral("users/ci/e.gpg"), "not really encrypted"));
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(store + QStringLiteral("users/ci/"), {user(kSigner)});
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  QTRY_VERIFY(EntryRecord::known(root.filePath("users/ci/e.gpg")));
+  QVERIFY(unlist(QStringLiteral("users/")));
+  QVERIFY2(refused(QStringLiteral("users/attack"), false,
+                   QStringLiteral("users/.gpg-id")),
+           "a new entry above a folder re-encrypted here");
+
+  // A folder renamed here takes its list, and that of a folder in it, to a
+  // new path: missed there too.
+  QVERIFY(root.mkpath(QStringLiteral("team/deep")));
+  QVERIFY(list(QStringLiteral("team/")));
+  QVERIFY(list(QStringLiteral("team/deep/")));
+  QVERIFY(write(QStringLiteral("team/e.gpg"), "not really encrypted"));
+  QVERIFY(write(QStringLiteral("team/deep/e.gpg"), "not really encrypted"));
+  pass.Move(root.filePath("team"), root.filePath("crew"), false);
+  QTRY_VERIFY(EntryRecord::known(root.filePath("crew/deep/e.gpg")));
+  QVERIFY(unlist(QStringLiteral("crew/deep/")));
+  QVERIFY2(refused(QStringLiteral("crew/deep/new"), false,
+                   QStringLiteral("crew/deep/.gpg-id")),
+           "a list inside the renamed folder");
+  QVERIFY(unlist(QStringLiteral("crew/")));
+  QVERIFY2(refused(QStringLiteral("crew/new"), false,
+                   QStringLiteral("crew/.gpg-id")),
+           "the renamed folder's own list");
+
+  // Without a signing key nothing is noted: the parent's list applies.
+  QVERIFY(root.mkpath(QStringLiteral("unsigned")));
+  QVERIFY(list(QStringLiteral("unsigned/")));
+  s.passSigningKey.clear();
+  pass.init(s);
+  QCOMPARE(savedFor(QStringLiteral("unsigned/x")), QStringList{kSigner});
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("unsigned/.gpg-id"))),
+      std::optional<bool>(false));
+#endif
 }
 
 /**

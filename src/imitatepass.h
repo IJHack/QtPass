@@ -912,6 +912,13 @@ private:
    * else 0.
    */
   auto placePendingInsert(int exitCode, QString *error) -> int;
+  /**
+   * @brief Count what is at @p paths as saved from this device. With signed
+   * lists, the lists that apply to it are noted first (noteListsAt()); when
+   * they cannot be, nothing is remembered.
+   * @param paths Entries, or folders this device moved.
+   */
+  void rememberSaved(const QStringList &paths);
 
   /**
    * @brief Outcome of one reencryptPath() run; filled on the worker thread and
