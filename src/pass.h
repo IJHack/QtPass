@@ -591,17 +591,19 @@ public:
   static auto getGpgIdPath(const QString &for_file, const QString &passStore)
       -> QString;
   /**
-   * @brief Note the own recipient list of every folder from that of
-   *        @p forFile up to, and not including, the store root
-   *        (GpgIdGeneration::noteSeen()): a save relies on the folders
-   *        above it keeping their lists, so one removed later is missed.
-   * @param forFile An entry, or a folder with a trailing separator.
+   * @brief Note the own recipient list of every folder from that of each
+   *        of @p paths up to, and not including, the store root, and of
+   *        every folder below one that is a folder itself
+   *        (GpgIdGeneration::noteSeen()): what this device wrote there
+   *        relies on those folders keeping their lists, so one removed
+   *        later is missed.
+   * @param paths Entries and folders this device saved, moved or copied.
    * @param passStore The store's root.
-   * @param error Receives why the record could not be written.
-   * @return false when the lists could not be noted.
+   * @param error Receives why the lists could not be noted.
+   * @return false when the lists could not be noted: none of them is then.
    */
-  static auto noteListsAbove(const QString &forFile, const QString &passStore,
-                             QString *error = nullptr) -> bool;
+  static auto noteListsAt(const QStringList &paths, const QString &passStore,
+                          QString *error = nullptr) -> bool;
   /**
    * @brief The folder list getGpgIdPath() passed over on its way up to the
    * one it returns, if it passed one over that a signed store must not.

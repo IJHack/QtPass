@@ -5992,8 +5992,7 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
   QVERIFY(EntryRecord::known(root.filePath("admins/ci/deploy.gpg")));
 
   // The lists above an entry cannot be noted (the record is held while the
-  // save ends): the entry is saved, but does not count as saved here, so
-  // its next edit asks.
+  // save ends): the entry is saved, but does not count as saved here.
   QVERIFY(root.mkpath(QStringLiteral("late")));
   QVERIFY(list(QStringLiteral("late/")));
   insertSpy.clear();
@@ -6014,6 +6013,80 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
   QVERIFY2(refused(QStringLiteral("admins/attack"), false,
                    QStringLiteral("admins/.gpg-id")),
            "a new entry beside the folder saved in");
+
+  // A move and a copy save there as well: into the lower of two folders.
+  QVERIFY(write(QStringLiteral("one.gpg"), "not really encrypted"));
+  QVERIFY(write(QStringLiteral("two.gpg"), "not really encrypted"));
+  for (const char *top : {"moved", "copied"}) {
+    const QString folder = QLatin1String(top);
+    QVERIFY(root.mkpath(folder + QStringLiteral("/ci")));
+    QVERIFY(list(folder + QLatin1Char('/')));
+    QVERIFY(list(folder + QStringLiteral("/ci/")));
+  }
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Move(root.filePath("one.gpg"), root.filePath("moved/ci/one.gpg"),
+              false);
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Copy(root.filePath("two.gpg"), root.filePath("copied/ci/two.gpg"),
+              false);
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  for (const char *top : {"moved", "copied"}) {
+    const QString folder = QLatin1String(top);
+    QVERIFY(unlist(folder + QLatin1Char('/')));
+    QVERIFY2(refused(folder + QStringLiteral("/attack"), false,
+                     folder + QStringLiteral("/.gpg-id")),
+             top);
+  }
+
+  // Users saved for the lower folder re-encrypts what is in it: saved here,
+  // so the list above is missed as well.
+  QVERIFY(root.mkpath(QStringLiteral("users/ci")));
+  QVERIFY(list(QStringLiteral("users/")));
+  QVERIFY(list(QStringLiteral("users/ci/")));
+  QVERIFY(write(QStringLiteral("users/ci/e.gpg"), "not really encrypted"));
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(store + QStringLiteral("users/ci/"), {user(kSigner)});
+    QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
+  }
+  QTRY_VERIFY(EntryRecord::known(root.filePath("users/ci/e.gpg")));
+  QVERIFY(unlist(QStringLiteral("users/")));
+  QVERIFY2(refused(QStringLiteral("users/attack"), false,
+                   QStringLiteral("users/.gpg-id")),
+           "a new entry above a folder re-encrypted here");
+
+  // A folder renamed here takes its list, and that of a folder in it, to a
+  // new path: missed there too.
+  QVERIFY(root.mkpath(QStringLiteral("team/deep")));
+  QVERIFY(list(QStringLiteral("team/")));
+  QVERIFY(list(QStringLiteral("team/deep/")));
+  QVERIFY(write(QStringLiteral("team/e.gpg"), "not really encrypted"));
+  QVERIFY(write(QStringLiteral("team/deep/e.gpg"), "not really encrypted"));
+  pass.Move(root.filePath("team"), root.filePath("crew"), false);
+  QTRY_VERIFY(EntryRecord::known(root.filePath("crew/deep/e.gpg")));
+  QVERIFY(unlist(QStringLiteral("crew/deep/")));
+  QVERIFY2(refused(QStringLiteral("crew/deep/new"), false,
+                   QStringLiteral("crew/deep/.gpg-id")),
+           "a list inside the renamed folder");
+  QVERIFY(unlist(QStringLiteral("crew/")));
+  QVERIFY2(refused(QStringLiteral("crew/new"), false,
+                   QStringLiteral("crew/.gpg-id")),
+           "the renamed folder's own list");
+
+  // Without a signing key nothing is noted: the parent's list applies.
+  QVERIFY(root.mkpath(QStringLiteral("unsigned")));
+  QVERIFY(list(QStringLiteral("unsigned/")));
+  s.passSigningKey.clear();
+  pass.init(s);
+  QCOMPARE(savedFor(QStringLiteral("unsigned/x")), QStringList{kSigner});
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("unsigned/.gpg-id"))),
+      std::optional<bool>(false));
 #endif
 }
 

@@ -43,7 +43,8 @@ private slots:
   void seedNotesTheListsBelowTheStoreRoot();
   void seedThatCannotNoteTheListsSeedsNothing();
   void aStoreSeededWithoutListsGetsThemNotedOnce();
-  void noteListsAboveTakesEveryListUpToTheRoot();
+  void noteListsAtTakesEveryListUpToTheRoot();
+  void moreListsThanAnyStoreHoldsAreNotNoted();
   void parseIsStrict();
   void headerRoundTripsAndIsIgnoredByTheRecipientParser();
   void folderOfIsStoreRelativeAndCanonical();
@@ -429,7 +430,7 @@ void tst_gpgidgeneration::aStoreSeededWithoutListsGetsThemNotedOnce() {
  *        here, is missed once removed, so a new entry there does not go to
  *        the root's readers.
  */
-void tst_gpgidgeneration::noteListsAboveTakesEveryListUpToTheRoot() {
+void tst_gpgidgeneration::noteListsAtTakesEveryListUpToTheRoot() {
   QTemporaryDir dir;
   QVERIFY(dir.isValid());
   const QString store = dir.path();
@@ -442,8 +443,8 @@ void tst_gpgidgeneration::noteListsAboveTakesEveryListUpToTheRoot() {
   }
   const QString admins = root.filePath(QStringLiteral("admins/.gpg-id"));
   const QString attack = root.filePath(QStringLiteral("admins/attack.gpg"));
-  QVERIFY(Pass::noteListsAbove(
-      root.filePath(QStringLiteral("admins/ci/deploy.gpg")), store));
+  QVERIFY(Pass::noteListsAt(
+      {root.filePath(QStringLiteral("admins/ci/deploy.gpg"))}, store));
   QCOMPARE(GpgIdGeneration::seen(admins), std::optional<bool>(true));
   QCOMPARE(
       GpgIdGeneration::seen(root.filePath(QStringLiteral("admins/ci/.gpg-id"))),
@@ -462,21 +463,72 @@ void tst_gpgidgeneration::noteListsAboveTakesEveryListUpToTheRoot() {
   QVERIFY(root.mkpath(QStringLiteral("linked")));
   QVERIFY(QFile::link(root.filePath(QStringLiteral("other/.gpg-id")),
                       root.filePath(QStringLiteral("linked/.gpg-id"))));
-  QVERIFY(Pass::noteListsAbove(root.filePath(QStringLiteral("linked/x.gpg")),
-                               store));
+  QVERIFY(Pass::noteListsAt({root.filePath(QStringLiteral("linked/x.gpg"))},
+                            store));
   QCOMPARE(
       GpgIdGeneration::seen(root.filePath(QStringLiteral("other/.gpg-id"))),
       std::optional<bool>(false));
 #endif
 
+  // A folder stands for what is in it too: the lists that came along with
+  // a moved one. Not those beside it.
+  QVERIFY(root.mkpath(QStringLiteral("moved/deep")));
+  QVERIFY(root.mkpath(QStringLiteral("beside")));
+  for (const char *name :
+       {"moved/.gpg-id", "moved/deep/.gpg-id", "beside/.gpg-id"}) {
+    QVERIFY(writeFile(root.filePath(QLatin1String(name)), "ALICE\n"));
+  }
+  QVERIFY(Pass::noteListsAt({root.filePath(QStringLiteral("moved"))}, store));
+  for (const char *name : {"moved/.gpg-id", "moved/deep/.gpg-id"}) {
+    QCOMPARE(GpgIdGeneration::seen(root.filePath(QLatin1String(name))),
+             std::optional<bool>(true));
+  }
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("beside/.gpg-id"))),
+      std::optional<bool>(false));
+
   // An entry in the store root has no list to note, and that is no failure.
-  QVERIFY(
-      Pass::noteListsAbove(root.filePath(QStringLiteral("top.gpg")), store));
+  QVERIFY(Pass::noteListsAt({root.filePath(QStringLiteral("top.gpg"))}, store));
   // A held record is one: the caller then does not count the entry as saved.
   QLockFile other(GpgIdGeneration::recordFile() + QStringLiteral(".lock"));
   QVERIFY(other.tryLock(0));
-  QVERIFY(!Pass::noteListsAbove(root.filePath(QStringLiteral("other/x.gpg")),
-                                store));
+  QVERIFY(!Pass::noteListsAt({root.filePath(QStringLiteral("other/x.gpg"))},
+                             store));
+}
+
+/**
+ * @brief A store with more recipient lists than any real one holds, as a
+ *        push could make it, is neither seeded nor noted in part: leaving
+ *        some out without a word would let those be removed unmissed, and
+ *        noting all would slow every later save on this device.
+ */
+void tst_gpgidgeneration::moreListsThanAnyStoreHoldsAreNotNoted() {
+#ifdef Q_OS_WIN
+  QSKIP("making ten thousand folders takes too long there");
+#else
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  for (int i = 0; i <= 10000; ++i) {
+    const QString folder = QStringLiteral("f%1").arg(i);
+    QVERIFY(root.mkdir(folder));
+    QVERIFY(writeFile(root.filePath(folder + QStringLiteral("/.gpg-id")), "A"));
+  }
+  const QString entry = root.filePath(QStringLiteral("f0/x.gpg"));
+  QVERIFY(writeFile(entry, "x"));
+  const QString list = root.filePath(QStringLiteral("f0/.gpg-id"));
+  EntryRecord::seedStore(store);
+  QVERIFY(!EntryRecord::known(entry));
+  QCOMPARE(GpgIdGeneration::seen(list), std::optional<bool>(false));
+  QString why;
+  QVERIFY(!Pass::noteListsAt({store}, store, &why));
+  QVERIFY2(why.contains(QStringLiteral("10000")), qPrintable(why));
+  // One fewer is not too many.
+  QVERIFY(QFile::remove(root.filePath(QStringLiteral("f10000/.gpg-id"))));
+  QCOMPARE(EntryRecord::listsBelow(store).value_or(QStringList()).size(),
+           10000);
+#endif
 }
 
 void tst_gpgidgeneration::parseIsStrict() {

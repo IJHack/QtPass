@@ -61,6 +61,13 @@ class RealPass : public Pass {
   void reportReencryptFailure(Enums::PROCESS pid, const QString &out,
                               const QString &err);
   /**
+   * @brief With signed lists, note the lists that apply at @p path
+   * (noteListsAt()), so one removed later is missed. Not noted is logged
+   * only: pass itself goes by what is on disk.
+   * @param path The entry or folder pass writes or wrote.
+   */
+  void noteLists(const QString &path);
+  /**
    * @brief Finish a `pass init`, `mv` or `cp`: hold the automatic push for
    * a run that left entries to the previous recipients or failed after its
    * commit, release the holds a clean init covers, report what Git did not

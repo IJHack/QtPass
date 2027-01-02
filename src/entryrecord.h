@@ -11,6 +11,7 @@
 
 #include <QString>
 #include <QStringList>
+#include <optional>
 
 /**
  * @class EntryRecord
@@ -52,6 +53,17 @@ public:
    *        (`*.gpg`, links and hidden folders left out) are all recorded.
    */
   static void remember(const QStringList &paths);
+  /**
+   * @brief The own `.gpg-id` of every folder below @p folder, walked as
+   *        remember() walks it: links and names that start with a dot left
+   *        out.
+   * @param folder A folder; anything else has none.
+   * @param error Receives why there is no answer.
+   * @return Their paths, or nothing when there are more than any store
+   *         holds: none of them is to be taken as noted then.
+   */
+  static auto listsBelow(const QString &folder, QString *error = nullptr)
+      -> std::optional<QStringList>;
   /**
    * @brief Record every entry of a store the first time it is seen, and
    *        note the recipient list of every folder below its root

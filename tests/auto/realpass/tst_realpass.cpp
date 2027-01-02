@@ -933,6 +933,55 @@ void tst_realpass::aListNeverUsedHereIsMissedOnceRemoved() {
   QVERIFY2(refused(QStringLiteral("admins/attack"), false,
                    QStringLiteral("admins/.gpg-id")),
            "a new entry beside the folder saved in");
+
+  // A list Users wrote: the fake pass writes none, so it is there already,
+  // and Init() leaves the list it is to write out of its checks.
+  QVERIFY(root.mkpath(QStringLiteral("hr")));
+  QVERIFY(list(QStringLiteral("hr/")));
+  QCOMPARE(GpgIdGeneration::seen(root.filePath(QStringLiteral("hr/.gpg-id"))),
+           std::optional<bool>(false));
+  UserInfo alice;
+  alice.key_id = QStringLiteral("ALICE");
+  alice.enabled = true;
+  critical.clear();
+  pass.Init(root.filePath(QStringLiteral("hr")), {alice});
+  QTRY_COMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("hr/.gpg-id"))),
+      std::optional<bool>(true));
+  QCOMPARE(critical.count(), 0);
+  QVERIFY(unlist(QStringLiteral("hr/")));
+  QVERIFY2(
+      refused(QStringLiteral("hr/new"), false, QStringLiteral("hr/.gpg-id")),
+      "a list written through Users");
+
+  // A folder pass renames takes its list along; renamed here in pass's
+  // place, while the fake one runs.
+  QVERIFY(root.mkpath(QStringLiteral("team")));
+  QVERIFY(list(QStringLiteral("team/")));
+  QVERIFY(write(QStringLiteral("team/e.gpg"), "x"));
+  critical.clear();
+  pass.Move(root.filePath(QStringLiteral("team")),
+            root.filePath(QStringLiteral("crew")), false);
+  QCOMPARE(critical.count(), 0);
+  QVERIFY(QDir().rename(root.filePath(QStringLiteral("team")),
+                        root.filePath(QStringLiteral("crew"))));
+  QTRY_COMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("crew/.gpg-id"))),
+      std::optional<bool>(true));
+  QVERIFY(unlist(QStringLiteral("crew/")));
+  QVERIFY2(refused(QStringLiteral("crew/new"), false,
+                   QStringLiteral("crew/.gpg-id")),
+           "the list of a folder renamed here");
+
+  // Without a signing key nothing is noted.
+  QVERIFY(root.mkpath(QStringLiteral("unsigned")));
+  QVERIFY(list(QStringLiteral("unsigned/")));
+  settings.passSigningKey.clear();
+  pass.init(settings);
+  QVERIFY(passRan(QStringLiteral("unsigned/x")));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("unsigned/.gpg-id"))),
+      std::optional<bool>(false));
 #endif
 }
 

@@ -252,14 +252,18 @@ QtPass takes it that a folder had a list when this device:
 
 - accepted that list or wrote it;
 - found it the first time it opened the store (folders whose name starts with a dot are left out);
-- saved an entry in that folder or in a folder below it.
+- saved an entry in that folder or in a folder below it, or moved or copied one there;
+- moved or renamed the folder, for the list at its new place.
+
+That also holds for a folder you deleted or renamed in QtPass yourself and make again under its old name.
 
 What to do:
 
 - If the list should still be there, restore `.gpg-id` and `.gpg-id.sig` from the Git history of the store.
 - If it was removed on purpose, a holder of the signing key opens **Users** for that folder, checks the recipients and saves. That writes and signs a fresh list. Until then, no device that knew the list can save in that folder.
+- Do this on a device that had used the old list. A device that had only seen it starts counting at generation 1 again, and devices that accepted a higher generation then refuse the new list as an old one; saving Users once more on one of those settles it.
 
-A list that came in with a pull and was removed again before this device saved anything in or below its folder is not missed: the list above applies there.
+A list that came in with a pull and was removed again before this device saved, moved or copied anything in or below its folder is not missed: the list above applies there.
 
 ### Saving says "A recipient key is only a subkey"
 

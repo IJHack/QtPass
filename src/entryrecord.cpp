@@ -31,6 +31,10 @@ constexpr int kSeededLists = 2;
 /// More entries than any store holds: past it a seed stops rather than
 /// fill the record with a runaway tree.
 constexpr int kMaxSeeded = 200000;
+/// More recipient lists than any store holds. The record they are noted in
+/// is read whole at every save, and holds the accepted lists of all stores:
+/// a push of countless folders must not fill it.
+constexpr int kMaxLists = 10000;
 constexpr int kLockTimeoutMs = 2000;
 
 /**
@@ -89,12 +93,13 @@ auto save(const Record &record) -> bool {
  *        goes into it (.git, say, which QDir does not count as hidden on
  *        Windows), and so are links and junctions, as the tree shows them.
  * @param dir A folder.
- * @param limit At most this many entries in all, and as many lists.
+ * @param limit At most this many entries in all.
  * @param found Receives the entries' absolute paths.
  * @param lists Receives the `.gpg-id` of each folder below @p dir that has
  *        one of its own (a regular file, no link), if not null. Not that
  *        of @p dir itself: a store root's list has no parent to fall back
- *        to, so nothing asks whether it was seen.
+ *        to, so nothing asks whether it was seen. Stops growing at one
+ *        more than kMaxLists, which tells the caller there are too many.
  */
 void collectEntries(const QString &dir, int limit, QStringList &found,
                     QStringList *lists = nullptr) {
@@ -112,7 +117,7 @@ void collectEntries(const QString &dir, int limit, QStringList &found,
     if (child.isDir()) {
       const QFileInfo list(child.absoluteFilePath() +
                            QStringLiteral("/.gpg-id"));
-      if (lists != nullptr && lists->size() < limit && list.isFile() &&
+      if (lists != nullptr && lists->size() <= kMaxLists && list.isFile() &&
           !list.isSymLink() && !list.isJunction()) {
         *lists << list.absoluteFilePath();
       }
@@ -142,6 +147,18 @@ auto entriesOf(const QString &path, int limit) -> QStringList {
   QStringList found;
   collectEntries(path, limit, found);
   return found;
+}
+
+/**
+ * @brief Why the lists below a folder were not noted: there are more than
+ *        kMaxLists.
+ * @param folder The folder.
+ * @return The reason, for the log.
+ */
+auto tooManyLists(const QString &folder) -> QString {
+  return QStringLiteral("more than %1 recipient lists below %2")
+      .arg(kMaxLists)
+      .arg(folder);
 }
 
 /**
@@ -208,6 +225,24 @@ void EntryRecord::remember(const QStringList &paths) {
   });
 }
 
+auto EntryRecord::listsBelow(const QString &folder, QString *error)
+    -> std::optional<QStringList> {
+  const QFileInfo info(folder);
+  QStringList lists;
+  if (!info.isDir() || info.isSymLink() || info.isJunction()) {
+    return lists;
+  }
+  QStringList entries;
+  collectEntries(folder, kMaxSeeded, entries, &lists);
+  if (lists.size() > kMaxLists) {
+    if (error != nullptr) {
+      *error = tooManyLists(folder);
+    }
+    return std::nullopt;
+  }
+  return lists;
+}
+
 void EntryRecord::seedStore(const QString &storeRoot) {
   if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {
     return;
@@ -240,9 +275,10 @@ void EntryRecord::seedStore(const QString &storeRoot) {
     // The lists first: an entry counts as saved here only together with
     // the lists above it, or one of those could be removed unmissed and
     // the entry, still known, saved for a parent's readers. Not noted is
-    // not seeded: the store stays unmarked and every entry is asked about.
-    QString why;
-    if (!GpgIdGeneration::noteSeen(lists, &why)) {
+    // not seeded: the store stays unmarked and none of its entries is
+    // known.
+    QString why = tooManyLists(root);
+    if (lists.size() > kMaxLists || !GpgIdGeneration::noteSeen(lists, &why)) {
       qCWarning(lcQtPass) << "Recipient lists not noted, store not seeded:"
                           << why;
       return false;

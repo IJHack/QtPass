@@ -27,6 +27,7 @@
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QScopeGuard>
+#include <QSet>
 #include <QTemporaryDir>
 #include <QTextStream>
 #include <algorithm>
@@ -2049,22 +2050,34 @@ auto Pass::gpgIdVerdictIn(const QString &dir) -> std::optional<SkippedWalk> {
   return std::nullopt;
 }
 
-auto Pass::noteListsAbove(const QString &forFile, const QString &passStore,
-                          QString *error) -> bool {
-  const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);
+auto Pass::noteListsAt(const QStringList &paths, const QString &passStore,
+                       QString *error) -> bool {
   QStringList lists;
-  // The folders skippedGpgId() asks about: short of the store root.
-  QString dir = lookup.folder;
-  while (dir.startsWith(lookup.storePrefix, kPathCase)) {
-    const QFileInfo candidate(dir + QStringLiteral("/.gpg-id"));
-    if (isOwnGpgId(candidate)) {
-      lists << candidate.absoluteFilePath();
+  // Entries share their folders: each is looked at once.
+  QSet<QString> climbed;
+  for (const QString &path : paths) {
+    const std::optional<QStringList> below =
+        EntryRecord::listsBelow(path, error);
+    if (!below) {
+      return false;
     }
-    const QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());
-    if (parent == dir) {
-      break;
+    lists << *below;
+    const GpgIdLookup lookup = gpgIdLookup(path, passStore);
+    // The folders skippedGpgId() asks about: short of the store root.
+    QString dir = lookup.folder;
+    while (dir.startsWith(lookup.storePrefix, kPathCase) &&
+           !climbed.contains(dir)) {
+      climbed.insert(dir);
+      const QFileInfo candidate(dir + QStringLiteral("/.gpg-id"));
+      if (isOwnGpgId(candidate)) {
+        lists << candidate.absoluteFilePath();
+      }
+      const QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());
+      if (parent == dir) {
+        break;
+      }
+      dir = parent;
     }
-    dir = parent;
   }
   return GpgIdGeneration::noteSeen(lists, error);
 }
