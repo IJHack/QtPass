@@ -2844,49 +2844,91 @@ auto ImitatePass::entriesBelow(const QString &folder) const
   return entries;
 }
 
+namespace {
+/**
+ * @brief Whether @p to is the item at @p from under another spelling of its
+ * own name: what a rename in case only finds on a file system that ignores
+ * case. A hard link under another name is not.
+ * @param from The item, absolute and clean.
+ * @param to The name asked for, absolute and clean.
+ * @return true when both are one object and differ in case only.
+ */
+auto respelled(const QString &from, const QString &to) -> bool {
+  return from != to && from.compare(to, Qt::CaseInsensitive) == 0 &&
+         Util::sameObject(from, to);
+}
+
+/**
+ * @brief The path a move or copy of @p src to @p dest names: @p dest, with
+ * `.gpg` appended for an entry that lacks it.
+ *
+ * Case-sensitive: only an actual ".gpg" entry already carries the suffix.
+ * A neighbouring file like "login.GPG" is a different name, so it must not
+ * be respelled to the real "login.gpg" entry, which a forced move would
+ * then overwrite.
+ * @param src The entry file or folder, absolute and clean.
+ * @param dest The path it is to have, absolute and clean.
+ * @return The path, whether or not something is there.
+ */
+auto namedDestination(const QString &src, const QString &dest) -> QString {
+  if (QFileInfo(src).isFile() && !dest.endsWith(QLatin1String(".gpg"))) {
+    return dest + QLatin1String(".gpg");
+  }
+  return dest;
+}
+} // namespace
+
 auto ImitatePass::resolveMoveDestination(const QString &src,
-                                         const QString &dest, bool force)
-    -> QString {
-  QFileInfo srcFileInfo(src);
-  QFileInfo destFileInfo(dest);
-  QString destFile;
-  QString srcFileBaseName = srcFileInfo.fileName();
-
-  if (srcFileInfo.isFile()) {
-    if (destFileInfo.isFile()) {
-      if (!force) {
-        qCDebug(lcQtPass) << "Destination file already exists";
-        return {};
-      }
-      destFile = dest;
-    } else if (destFileInfo.isDir()) {
-      destFile = Util::joinPath(dest, srcFileBaseName);
-    } else {
-      destFile = dest;
+                                         const QString &dest, bool force,
+                                         QString *why) -> QString {
+  const auto refuse = [why](const QString &reason) {
+    if (why) {
+      *why = reason;
     }
-
-    // Case-sensitive: only an actual ".gpg" entry already carries the suffix.
-    // A neighbouring file like "login.GPG" is a different name, so it must not
-    // be chopped to "login" and re-suffixed to the real "login.gpg" entry,
-    // which the forced move would then overwrite.
-    if (destFile.endsWith(QLatin1String(".gpg"))) {
-      destFile.chop(4);
-    }
-    destFile.append(".gpg");
-  } else if (srcFileInfo.isDir()) {
-    if (destFileInfo.isDir()) {
-      destFile = Util::joinPath(dest, srcFileBaseName);
-    } else if (destFileInfo.isFile()) {
-      qCDebug(lcQtPass) << "Destination is a file";
-      return {};
-    } else {
-      destFile = dest;
-    }
-  } else {
-    qCDebug(lcQtPass) << "Source file does not exist";
+    return QString();
+  };
+  const QFileInfo srcInfo(src);
+  const bool entry = srcInfo.isFile();
+  if (!entry && !srcInfo.isDir()) {
+    return refuse(
+        tr("%1 is not there any more.").arg(QDir::toNativeSeparators(src)));
+  }
+  // dest is the name the item has afterwards. It is never read as "a
+  // folder to put it in": which of the two it was used to be decided from
+  // the disk at this moment, so a folder that took the name since the user
+  // chose it (a pull, another program) got the item, and everything in it
+  // then passed for what the user moved.
+  const QString destFile = namedDestination(src, dest);
+  const QFileInfo destInfo(destFile);
+  const QString shown = QDir::toNativeSeparators(destFile);
+  if (!QFileInfo(destInfo.path()).isDir()) {
+    // No folder is made on the way: one dropped on and removed since would
+    // come back under a name the user did not choose.
+    return refuse(tr("The folder %1 does not exist.")
+                      .arg(QDir::toNativeSeparators(destInfo.path())));
+  }
+  if (!destInfo.exists() && !destInfo.isSymLink()) {
+    return destFile;
+  }
+  if (QDir::cleanPath(destFile) == QDir::cleanPath(src)) {
+    // Its own name: nothing to do, and nothing to say.
     return {};
   }
-  return destFile;
+  if (respelled(src, destFile)) {
+    return destFile;
+  }
+  if (destInfo.isDir()) {
+    return refuse(tr("A folder named %1 already exists. Nothing was changed; "
+                     "rename one of them first.")
+                      .arg(shown));
+  }
+  // force is the user's yes to replacing one entry with one entry.
+  if (entry && force && destInfo.isFile()) {
+    return destFile;
+  }
+  return refuse(
+      tr("%1 already exists. Nothing was changed; rename one of them first.")
+          .arg(shown));
 }
 
 void ImitatePass::executeMoveGit(const QString &src, const QString &destFile,
@@ -2941,28 +2983,26 @@ void ImitatePass::Move(const QString src, const QString dest,
   if (refuseForcedOntoFolder(from, to, force, tr("Move failed"))) {
     return;
   }
-  const QString destFile = resolveMoveDestination(from, to, force);
+  // The name it would get may be a folder already. git mv puts the item
+  // inside such a folder and reports success, and everything the folder
+  // held then passed for what the user moved: entries someone else put
+  // there were re-encrypted for the recipients at the destination, unasked.
+  // Whatever the source is, forced or not: nothing here replaces or enters
+  // a folder, and every refusal says why.
+  // First what is still on its way: a folder that a queued move is about
+  // to make is not "missing", it is busy.
+  if (refuseOverlappingMove(from, namedDestination(from, to))) {
+    return;
+  }
+  QString why;
+  const QString destFile = resolveMoveDestination(from, to, force, &why);
   if (destFile.isEmpty()) {
+    if (!why.isEmpty()) {
+      emit critical(tr("Move failed"), why);
+    }
     return;
   }
   if (refuseLinkedPath(destFile)) {
-    return;
-  }
-  // The name it would get is a folder already. git mv puts the item inside
-  // that folder and reports success, and everything the folder held then
-  // passed for what the user moved: entries someone else put there were
-  // re-encrypted for the recipients at the destination, unasked. Without
-  // Git the rename fails, with a message that did not say why. Whatever
-  // the source is, forced or not: nothing here replaces a folder.
-  if (QFileInfo(destFile).isDir()) {
-    emit critical(tr("Move failed"),
-                  tr("A folder named %1 already exists. Nothing was moved; "
-                     "rename one of them first.")
-                      .arg(QDir::toNativeSeparators(destFile)));
-    return;
-  }
-
-  if (refuseOverlappingMove(from, destFile)) {
     return;
   }
 
@@ -3112,29 +3152,28 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
 
 auto ImitatePass::copyDestination(const QString &src, const QString &dest,
                                   bool force) -> QString {
-  const auto refuse = [this, &src](const QString &to) {
+  const auto refuse = [this, &src](const QString &to, const QString &why) {
     emit critical(tr("Copy failed"),
-                  tr("Could not copy %1 to %2.").arg(src, to));
+                  why.isEmpty() ? tr("Could not copy %1 to %2.").arg(src, to)
+                                : why);
     return QString();
   };
-  // Like `pass cp`, dest may be an existing folder (a drag-and-drop copy hands
-  // over the folder, not the new file name). Resolve the real target the same
-  // way Move does: into the folder, .gpg appended, no clobbering without force.
-  QString destFile = resolveMoveDestination(src, dest, force);
+  // The name the copy gets, judged as Move() judges it: .gpg appended, no
+  // folder entered, nothing replaced without force.
+  QString why;
+  const QString destFile = resolveMoveDestination(src, dest, force, &why);
   if (destFile.isEmpty()) {
-    return refuse(dest);
+    return refuse(dest, why);
   }
   // A link planted under that name (dangling ones pass exists()) is not an
   // entry to write.
   if (refuseLinkedPath(destFile)) {
     return {};
   }
-  const QFileInfo destFileInfo(destFile);
-  // A folder destination that is the source's own folder resolves to the
-  // source itself; with force that would replace the only copy with itself.
-  // And resolveMoveDestination only sees a clash when dest names the file.
-  if (QFileInfo(src) == destFileInfo || (!force && destFileInfo.exists())) {
-    return refuse(destFile);
+  // The source under another spelling of its own name: a forced copy would
+  // replace the only copy with itself.
+  if (QFileInfo(src) == QFileInfo(destFile)) {
+    return refuse(destFile, {});
   }
   return destFile;
 }

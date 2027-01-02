@@ -378,21 +378,23 @@ auto StoreModel::executeDropAction(const StoreDragItem &info,
     return false;
   }
 
+  // The backend is handed the path the item is to have, never the folder
+  // it was dropped on: "into this folder" is decided here, from what the
+  // user saw, and not again from the disk when the backend runs.
+  const QString inFolder =
+      QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
   switch (info.kind) {
-  case StoreDragItem::ItemKind::Directory: {
+  case StoreDragItem::ItemKind::Directory:
     // Dropping a folder onto a folder: move/copy it *into* the target.
     if (!destFileinfo.isDir()) {
       return false;
     }
-    const QString destDir =
-        QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
-    return performDrop(cleanedSrc, destDir, action, false);
-  }
+    return performDrop(cleanedSrc, inFolder, action, false, true);
   case StoreDragItem::ItemKind::File:
     // File onto a folder drops into it (no clash); file onto an existing
     // file asks before overwriting.
     if (destFileinfo.isDir()) {
-      return performDrop(cleanedSrc, cleanedDest, action, false);
+      return performDrop(cleanedSrc, inFolder, action, false, false);
     }
     // No is no: the backend is not called at all. Handed on as "not
     // forced", it judged the destination again from the disk, and a folder
@@ -404,7 +406,7 @@ auto StoreModel::executeDropAction(const StoreDragItem &info,
                      Util::displayable(cleanedSrc, false)))) {
       return false;
     }
-    return performDrop(cleanedSrc, cleanedDest, action, true);
+    return performDrop(cleanedSrc, cleanedDest, action, true, false);
   default:
     qCWarning(lcQtPass)
         << "executeDropAction: unexpected ItemKind, ignoring drop";
@@ -414,9 +416,12 @@ auto StoreModel::executeDropAction(const StoreDragItem &info,
 
 auto StoreModel::performDrop(const QString &cleanedSrc,
                              const QString &cleanedDest, Qt::DropAction action,
-                             bool force) -> bool {
+                             bool force, bool folder) -> bool {
   if (!m_pass) {
     return false;
+  }
+  if (action != Qt::MoveAction && action != Qt::CopyAction) {
+    return true;
   }
   // The pass backend re-encrypts the whole destination folder: asked first
   // when an entry already there would gain a reader it does not have.
@@ -427,9 +432,21 @@ auto StoreModel::performDrop(const QString &cleanedSrc,
                                        })) {
     return false;
   }
+  // Questions stood open since the drag began. The destination was named
+  // for what was dragged, an entry or a folder: what lies there now must
+  // still be that, or the name would be read for the other kind.
+  const QFileInfo dragged(cleanedSrc);
+  if (dragged.isSymLink() || (folder ? !dragged.isDir() : !dragged.isFile())) {
+    PlainMessageBox::warning(
+        qobject_cast<QWidget *>(QObject::parent()),
+        action == Qt::MoveAction ? tr("Not moved") : tr("Not copied"),
+        tr("%1 changed in the meantime. Nothing was changed; try again.")
+            .arg(Util::displayable(cleanedSrc, false)));
+    return false;
+  }
   if (action == Qt::MoveAction) {
     m_pass->Move(cleanedSrc, cleanedDest, force);
-  } else if (action == Qt::CopyAction) {
+  } else {
     m_pass->Copy(cleanedSrc, cleanedDest, force);
   }
   return true;

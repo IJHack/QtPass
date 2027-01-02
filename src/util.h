@@ -242,6 +242,14 @@ public:
    */
   static auto joinPath(const QString &dir, const QString &name) -> QString;
   /**
+   * @brief Whether @p a and @p b name the same file or folder, as a
+   * respelling in case only does on a file system that ignores case.
+   * @param a One path.
+   * @param b The other.
+   * @return true when both exist and are one object.
+   */
+  static auto sameObject(const QString &a, const QString &b) -> bool;
+  /**
    * @brief Whether @p path is absolute to the file system: as
    * QDir::isAbsolutePath(), except that a name starting with ':' (which Qt
    * takes for a resource path) is a relative name, as joinPath() joins it.

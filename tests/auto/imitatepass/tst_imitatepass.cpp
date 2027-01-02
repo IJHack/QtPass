@@ -5336,11 +5336,11 @@ void tst_imitatepass::
   pass.Move(root.filePath(QStringLiteral("Bank.gpg")),
             root.filePath(QStringLiteral("Moved.gpg")), false);
   pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
-            root.filePath(QStringLiteral("shared/")), false);
+            root.filePath(QStringLiteral("shared/entry0.gpg")), false);
   pass.Copy(root.filePath(QStringLiteral("Bank.gpg")),
             root.filePath(QStringLiteral("Copied.gpg")), false);
   pass.Copy(root.filePath(QStringLiteral("entry0.gpg")),
-            root.filePath(QStringLiteral("shared/sub/")), false);
+            root.filePath(QStringLiteral("shared/sub/entry0.gpg")), false);
   pass.Remove(QStringLiteral("shared/sub/deep"), false);
   pass.Remove(QStringLiteral("shared/sub"), true);
   UserInfo alice;
@@ -5359,13 +5359,13 @@ void tst_imitatepass::
   QVERIFY(QFile::link(outside.filePath(QStringLiteral("victim.txt")),
                       root.filePath(QStringLiteral("team/.gpg-id"))));
   pass.Init(root.filePath(QStringLiteral("team/")), {alice});
-  // A drop copies onto the folder; the file written is <folder>/<name>, and
-  // a dangling link there passes exists().
+  // A drop on a folder copies to <folder>/<name>, and a dangling link there
+  // passes exists().
   QVERIFY(root.mkpath(QStringLiteral("other")));
   QVERIFY(QFile::link(outside.filePath(QStringLiteral("not-yet.gpg")),
                       root.filePath(QStringLiteral("other/entry0.gpg"))));
   pass.Copy(root.filePath(QStringLiteral("entry0.gpg")),
-            root.filePath(QStringLiteral("other")), false);
+            root.filePath(QStringLiteral("other/entry0.gpg")), false);
   QTest::qWait(300);
   QCOMPARE(criticalSpy.count(), 13);
   QVERIFY2(errorSpy.count() == 13,
@@ -5385,6 +5385,8 @@ void tst_imitatepass::
   QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("Moved.gpg"))));
   QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("Copied.gpg"))));
   QVERIFY(!QFileInfo::exists(outside.filePath(QStringLiteral("entry0.gpg"))));
+  QVERIFY(
+      !QFileInfo::exists(outside.filePath(QStringLiteral("sub/entry0.gpg"))));
   QVERIFY(!QFileInfo::exists(outside.filePath(QStringLiteral("fresh.gpg"))));
   QVERIFY(!QFileInfo::exists(outside.filePath(QStringLiteral(".gpg-id"))));
   QVERIFY(QFile::exists(outside.filePath(QStringLiteral("sub/deep.gpg"))));
@@ -7743,8 +7745,10 @@ void tst_imitatepass::recipientListingReadsEveryEncToLine() {
 }
 
 /**
- * @brief Moving a folder without git: into an existing folder it keeps its
- *        name, onto a file it is refused, and to a new name it is renamed.
+ * @brief Moving a folder without git: the destination is the path it gets.
+ *        Named inside an existing folder it lands there under that name,
+ *        onto a file it is refused with a message, and to a new name it is
+ *        renamed.
  */
 void tst_imitatepass::moveFolderResolvesItsDestination() {
   QTemporaryDir storeDir;
@@ -7766,16 +7770,23 @@ void tst_imitatepass::moveFolderResolvesItsDestination() {
   pass.init(settingsFor(storeDir.path(), unstartableGpg()));
   QSignalSpy criticalSpy(&pass, &Pass::critical);
 
-  // Into an existing folder.
+  // Into an existing folder: the path names the folder and the name in it.
   pass.Move(root.filePath(QStringLiteral("a")),
-            root.filePath(QStringLiteral("target")), false);
+            root.filePath(QStringLiteral("target/a")), false);
   QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("a"))),
            "the folder must have moved into the destination folder");
   QCOMPARE(contentsOf(root.filePath(QStringLiteral("target/a/x.gpg"))),
            QByteArrayLiteral("a"));
-  // Onto a file: refused, nothing moves.
+  QCOMPARE(criticalSpy.count(), 0);
+  // Onto a file: refused with a message that says why, nothing moves.
   pass.Move(root.filePath(QStringLiteral("b")),
             root.filePath(QStringLiteral("entry0.gpg")), false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(), QStringLiteral("Move failed"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("already exists. Nothing was changed")),
+           qPrintable(criticalSpy.first().at(1).toString()));
+  criticalSpy.clear();
   QCOMPARE(contentsOf(root.filePath(QStringLiteral("b/x.gpg"))),
            QByteArrayLiteral("b"));
   QCOMPARE(contentsOf(root.filePath(QStringLiteral("entry0.gpg"))),
@@ -7878,13 +7889,17 @@ void tst_imitatepass::removeWithoutGitReportsWhatItCannotRemove() {
 /**
  * @brief A move whose resulting name is a folder already is refused with a
  *        message that says so, and nothing moves: an entry dropped on a
- *        folder that holds a folder named like the entry's file, the same
- *        as a rename, and a folder moved into a folder that holds one of
- *        its name. A forced move with a folder at either end is refused
- *        too. Without Git these moves failed before as well, on Linux at
- *        least, with "Could not move": this pins the message and that
- *        nothing moves. What a folder handed an existing folder does, it
- *        still does: it goes into it.
+ *        folder that holds a folder named like the entry's file (a drop
+ *        hands over that folder plus the file name), the same as a rename,
+ *        and a folder moved into a folder that holds one of its name. A
+ *        forced move with a folder at either end is refused too. Without
+ *        Git these moves failed before as well, on Linux at least, with
+ *        "Could not move": this pins the message and that nothing moves.
+ *        The destination is the path the item gets, never a folder to put
+ *        it in: a folder handed an existing folder is refused like the
+ *        rest, and goes into it only when the path names it there. An
+ *        entry handed a folder's name becomes an entry of that name beside
+ *        the folder.
  */
 void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
   QTemporaryDir storeDir;
@@ -7910,6 +7925,8 @@ void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
   const auto refused = [&](const char *what) {
     if (criticalSpy.count() != 1 ||
         criticalSpy.first().at(0).toString() != QStringLiteral("Move failed") ||
+        !criticalSpy.first().at(1).toString().startsWith(
+            QStringLiteral("A folder named")) ||
         !criticalSpy.first().at(1).toString().contains(
             QStringLiteral("already exists"))) {
       qWarning("%s: %d message(s)%s", what, int(criticalSpy.count()),
@@ -7923,8 +7940,9 @@ void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
     return true;
   };
 
-  // Dropped on the folder, renamed to that name, and forced.
-  pass.Move(entry, root.filePath(QStringLiteral("team")), false);
+  // Dropped on the folder (the drop hands over the folder plus the entry's
+  // file name), renamed to that name, and forced.
+  pass.Move(entry, root.filePath(QStringLiteral("team/entry0.gpg")), false);
   QVERIFY(refused("entry dropped on the folder"));
   pass.Move(entry, root.filePath(QStringLiteral("team/entry0")), false);
   QVERIFY(refused("entry renamed to the name"));
@@ -7943,6 +7961,8 @@ void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
   QVERIFY(refused("forced, a name not taken as such"));
   pass.Move(entry, root.filePath(QStringLiteral("team")), true);
   QVERIFY(forcedRefused("forced onto a folder"));
+  pass.Move(entry, root.filePath(QStringLiteral("team/entry0.gpg")), true);
+  QVERIFY(forcedRefused("forced onto the folder of its name"));
   pass.Move(root.filePath(QStringLiteral("private")),
             root.filePath(QStringLiteral("elsewhere")), true);
   QVERIFY(forcedRefused("a folder, forced"));
@@ -7957,16 +7977,32 @@ void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
            QStringList{QStringLiteral("x.gpg")});
   QCOMPARE(contentsOf(planted), QByteArrayLiteral("someone else's"));
 
-  // A folder handed a folder that holds one of its name. (A drop hands
-  // over team/private, which goes into that folder: see below.)
+  // A folder dropped on a folder that holds one of its name: the drop
+  // hands over team/private.
+  pass.Move(root.filePath(QStringLiteral("private")),
+            root.filePath(QStringLiteral("team/private")), false);
+  QVERIFY(refused("folder into a folder that holds its name"));
+  // Handed the folder alone, that is the name asked for, and it is taken.
   pass.Move(root.filePath(QStringLiteral("private")),
             root.filePath(QStringLiteral("team")), false);
-  QVERIFY(refused("folder into a folder that holds its name"));
+  QVERIFY(refused("folder onto a folder"));
+  QVERIFY(QFileInfo(root.filePath(QStringLiteral("private"))).isDir());
+  QVERIFY(!QFileInfo::exists(
+      root.filePath(QStringLiteral("team/private/private"))));
+  // An existing folder is not entered: the folder stays where it was.
   QVERIFY(root.mkpath(QStringLiteral("other")));
   pass.Move(root.filePath(QStringLiteral("other")),
             root.filePath(QStringLiteral("team/private")), false);
-  // That one resolves to team/private/other: a new name, it moves.
+  QVERIFY(refused("a folder handed an existing folder"));
+  QVERIFY2(QFileInfo(root.filePath(QStringLiteral("other"))).isDir(),
+           "the folder is where it was");
+  QVERIFY(
+      !QFileInfo::exists(root.filePath(QStringLiteral("team/private/other"))));
+  // Named inside that folder it is a new name: it moves.
+  pass.Move(root.filePath(QStringLiteral("other")),
+            root.filePath(QStringLiteral("team/private/other")), false);
   QVERIFY2(criticalSpy.isEmpty(), "into a folder is still a move");
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("other"))));
   QVERIFY(
       QFileInfo(root.filePath(QStringLiteral("team/private/other"))).isDir());
   QCOMPARE(contentsOf(kept), QByteArrayLiteral("someone else's"));
@@ -7974,6 +8010,15 @@ void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
                .entryList(QDir::Files)
                .isEmpty(),
            "nothing of the folder that stayed is in the one of its name");
+  // An entry handed the name of a folder: that is the name it gets, beside
+  // the folder, and the folder is not entered.
+  pass.Move(root.filePath(QStringLiteral("entry1.gpg")),
+            root.filePath(QStringLiteral("team")), false);
+  QVERIFY2(criticalSpy.isEmpty(), "a name no entry has is free");
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("entry1.gpg"))));
+  QVERIFY(QFileInfo(root.filePath(QStringLiteral("team.gpg"))).isFile());
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("team/entry1.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("team/team.gpg"))));
   QCOMPARE(started.count(), 0);
 }
 
@@ -8098,9 +8143,10 @@ void tst_imitatepass::moveWithGitUsesGitMvAndCommits() {
 }
 
 /**
- * @brief Copying into a folder that does not exist cannot stage the bytes
- *        next to the destination: the copy fails with a dialog, nothing is
- *        created and no re-encryption starts.
+ * @brief Copying into a folder that does not exist is refused before any
+ *        byte is staged: the copy fails with a dialog that names the missing
+ *        folder, nothing is created (the folder is not made on the way) and
+ *        no re-encryption starts.
  */
 void tst_imitatepass::copyFailsWhenTheDestinationFolderDoesNotExist() {
   QTemporaryDir storeDir;
@@ -8117,8 +8163,10 @@ void tst_imitatepass::copyFailsWhenTheDestinationFolderDoesNotExist() {
   QTest::qWait(200);
   QCOMPARE(criticalSpy.count(), 1);
   QCOMPARE(criticalSpy.first().at(0).toString(), QStringLiteral("Copy failed"));
-  QVERIFY2(criticalSpy.first().at(1).toString().contains(dst),
-           qPrintable(criticalSpy.first().at(1).toString()));
+  QCOMPARE(criticalSpy.first().at(1).toString(),
+           QStringLiteral("The folder %1 does not exist.")
+               .arg(QDir::toNativeSeparators(
+                   root.filePath(QStringLiteral("nowhere")))));
   QVERIFY2(!QFileInfo::exists(dst),
            "nothing may be created at the destination");
   QVERIFY2(!QFileInfo::exists(root.filePath(QStringLiteral("nowhere"))),
@@ -8678,7 +8726,7 @@ void tst_imitatepass::moveIntoAnotherListReencryptsWhatMovedOnly() {
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
 
   pass.Move(root.filePath(QStringLiteral("entry0.gpg")),
-            root.filePath(QStringLiteral("team")), false);
+            root.filePath(QStringLiteral("team/entry0.gpg")), false);
   QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
   QList<QStringList> encrypts = encryptCalls(loggedCalls(logPath));
   QCOMPARE(encrypts.size(), 1);
@@ -8690,7 +8738,7 @@ void tst_imitatepass::moveIntoAnotherListReencryptsWhatMovedOnly() {
            QByteArrayLiteral("neighbour bytes"));
 
   pass.Move(root.filePath(QStringLiteral("plain")),
-            root.filePath(QStringLiteral("team")), false);
+            root.filePath(QStringLiteral("team/plain")), false);
   QVERIFY(endSpy.count() > 1 || endSpy.wait(15000));
   encrypts = encryptCalls(loggedCalls(logPath));
   QCOMPARE(encrypts.size(), 2);
@@ -8744,7 +8792,7 @@ void tst_imitatepass::aFolderMovedWithItsOwnListIsNotReencrypted() {
   QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
 
   pass.Move(root.filePath(QStringLiteral("team")),
-            root.filePath(QStringLiteral("archive")), false);
+            root.filePath(QStringLiteral("archive/team")), false);
   QTest::qWait(300);
   QCOMPARE(contentsOf(root.filePath(QStringLiteral("archive/team/x.gpg"))),
            QByteArrayLiteral("x bytes"));
@@ -8792,7 +8840,7 @@ void tst_imitatepass::aMoveIntoTheFolderBeingReencryptedIsRefused() {
   pass.Move(root.filePath(QStringLiteral("team/a.gpg")),
             root.filePath(QStringLiteral("moved")), false);
   pass.Move(root.filePath(QStringLiteral("other/b.gpg")),
-            root.filePath(QStringLiteral("team")), false);
+            root.filePath(QStringLiteral("team/b.gpg")), false);
   QCOMPARE(criticalSpy.count(), 2);
   for (const QList<QVariant> &call : std::as_const(criticalSpy)) {
     QCOMPARE(call.at(0).toString(), QStringLiteral("Move not started"));
@@ -9650,7 +9698,7 @@ void tst_imitatepass::copyFromOutsideTheStoreCommitsOnlyTheName() {
   pass.init(s);
   QSignalSpy copySpy(&pass, &Pass::finishedCopy);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-  pass.Copy(source, root.path(), false);
+  pass.Copy(source, root.filePath(QStringLiteral("imported.gpg")), false);
   QVERIFY(copySpy.count() > 0 || copySpy.wait(10000));
   QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
   QCOMPARE(contentsOf(root.filePath(QStringLiteral("imported.gpg"))),
@@ -9772,8 +9820,8 @@ void tst_imitatepass::initSignsTheListCommitWhenTheStoreAsks() {
 
 /**
  * @brief A move or copy whose source is gone (removed by a pull, say, while
- *        the menu was open) changes nothing: the move is dropped without a
- *        word, as there is nothing left to move, and the copy says it failed.
+ *        the menu was open) changes nothing, and each says why: the item is
+ *        not there any more.
  */
 void tst_imitatepass::moveAndCopyOfAMissingSourceChangeNothing() {
   QTemporaryDir storeDir;
@@ -9786,14 +9834,22 @@ void tst_imitatepass::moveAndCopyOfAMissingSourceChangeNothing() {
   QSignalSpy startSpy(&pass, &ImitatePass::startReencryptPath);
   const QString missing = root.filePath(QStringLiteral("gone.gpg"));
 
+  const QString gone = QStringLiteral("%1 is not there any more.")
+                           .arg(QDir::toNativeSeparators(missing));
+
   pass.Move(missing, root.filePath(QStringLiteral("moved")), false);
-  QCOMPARE(criticalSpy.count(), 0);
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.at(0).at(0).toString(), QStringLiteral("Move failed"));
+  QCOMPARE(criticalSpy.at(0).at(1).toString(), gone);
   QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("moved.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("moved"))));
 
   pass.Copy(missing, root.filePath(QStringLiteral("copied")), false);
-  QCOMPARE(criticalSpy.count(), 1);
-  QCOMPARE(criticalSpy.first().at(0).toString(), QStringLiteral("Copy failed"));
+  QCOMPARE(criticalSpy.count(), 2);
+  QCOMPARE(criticalSpy.at(1).at(0).toString(), QStringLiteral("Copy failed"));
+  QCOMPARE(criticalSpy.at(1).at(1).toString(), gone);
   QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("copied.gpg"))));
+  QVERIFY(!QFileInfo::exists(root.filePath(QStringLiteral("copied"))));
   QCOMPARE(startSpy.count(), 0);
 }
 

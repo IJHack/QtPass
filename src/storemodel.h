@@ -125,7 +125,9 @@ private:
    * Both endpoints must resolve inside the store after symlink resolution
    * (the payload could be crafted). A directory is dropped into the target
    * folder; a file onto a folder goes into it, a file onto a file asks the
-   * user before overwriting. A No there calls no backend at all.
+   * user before overwriting. A No there calls no backend at all. The
+   * backend is handed the path the item is to have: the folder it was
+   * dropped on plus its own name, never that folder alone.
    * @param info The decoded drag payload.
    * @param action Qt::MoveAction or Qt::CopyAction.
    * @param parent Proxy index of the drop target.
@@ -137,13 +139,16 @@ private:
   /**
    * @brief Perform the actual Move/Copy for a validated drop.
    * @param cleanedSrc Canonical source path (inside the store).
-   * @param cleanedDest Canonical destination path (inside the store).
+   * @param cleanedDest The path it is to have (inside the store).
    * @param action Qt::MoveAction or Qt::CopyAction.
-   * @param force Overwrite an existing destination.
+   * @param force Overwrite the existing entry at @p cleanedDest.
+   * @param folder Whether a folder was dragged. What lies at @p cleanedSrc
+   *        when the questions are answered must still be of that kind;
+   *        otherwise the user is told and no backend is called.
    * @return true once the operation has been dispatched.
    */
   auto performDrop(const QString &cleanedSrc, const QString &cleanedDest,
-                   Qt::DropAction action, bool force) -> bool;
+                   Qt::DropAction action, bool force, bool folder) -> bool;
   /**
    * @brief Whether a proxy index is a link (or junction) inside the store,
    *        the store root excluded.

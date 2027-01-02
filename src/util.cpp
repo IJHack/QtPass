@@ -107,6 +107,21 @@ auto Util::isAbsoluteFsPath(const QString &path) -> bool {
   return QDir::isAbsolutePath(path) && !path.startsWith(QLatin1Char(':'));
 }
 
+auto Util::sameObject(const QString &a, const QString &b) -> bool {
+#ifdef Q_OS_WIN
+  const QString canonical = QFileInfo(a).canonicalFilePath();
+  return !canonical.isEmpty() &&
+         canonical.compare(QFileInfo(b).canonicalFilePath(),
+                           Qt::CaseInsensitive) == 0;
+#else
+  struct stat first{};
+  struct stat second{};
+  return ::stat(QFile::encodeName(a).constData(), &first) == 0 &&
+         ::stat(QFile::encodeName(b).constData(), &second) == 0 &&
+         first.st_dev == second.st_dev && first.st_ino == second.st_ino;
+#endif
+}
+
 auto Util::joinPath(const QString &dir, const QString &name) -> QString {
   if (name.startsWith(QLatin1Char(':'))) {
     return dir.endsWith(QLatin1Char('/')) ? dir + name

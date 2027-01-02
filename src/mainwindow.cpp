@@ -2301,6 +2301,20 @@ void MainWindow::addFolder() {
   // readable by them.
 }
 
+namespace {
+/**
+ * @brief What to tell the user when the item to rename is no longer what
+ * the new name was made for: a folder where an entry was, or the reverse.
+ * @param path The item, absolute.
+ * @return The message.
+ */
+auto sourceChangedText(const QString &path) -> QString {
+  return StoreModel::tr(
+             "%1 changed in the meantime. Nothing was changed; try again.")
+      .arg(Util::displayable(path, false));
+}
+} // namespace
+
 void MainWindow::renameFolder() {
   bool ok;
   QString srcDir = QDir::cleanPath(m_tree->currentDir(false));
@@ -2308,7 +2322,8 @@ void MainWindow::renameFolder() {
   QString newName =
       QInputDialog::getText(this, tr("Rename folder"), tr("Rename folder to: "),
                             QLineEdit::Normal, srcDirName, &ok);
-  if (!ok || newName.isEmpty()) {
+  // The name it has: nothing to rename.
+  if (!ok || newName.isEmpty() || newName == srcDirName) {
     return;
   }
   QString destDir = srcDir;
@@ -2330,6 +2345,13 @@ void MainWindow::renameFolder() {
             return QtPassSettings::getPass()->entriesMoveWouldWiden(srcDir,
                                                                     destDir);
           })) {
+    return;
+  }
+  // The new name was made for a folder, and questions stood open since.
+  const QFileInfo renamed(srcDir);
+  if (renamed.isSymLink() || !renamed.isDir()) {
+    PlainMessageBox::warning(this, tr("Rename folder"),
+                             sourceChangedText(srcDir));
     return;
   }
   QtPassSettings::getPass()->Move(std::move(srcDir), std::move(destDir), false);
@@ -2363,7 +2385,8 @@ void MainWindow::renamePassword() {
   QString newName =
       QInputDialog::getText(this, tr("Rename file"), tr("Rename file to: "),
                             QLineEdit::Normal, fileName, &ok);
-  if (!ok || newName.isEmpty()) {
+  // The name it has: nothing to rename.
+  if (!ok || newName.isEmpty() || newName == fileName) {
     return;
   }
   QString newFile = Util::joinPath(filePath, newName);
@@ -2383,6 +2406,12 @@ void MainWindow::renamePassword() {
             return QtPassSettings::getPass()->entriesMoveWouldWiden(file,
                                                                     newFile);
           })) {
+    return;
+  }
+  // The new name was made for an entry, and questions stood open since.
+  const QFileInfo renamed(file);
+  if (renamed.isSymLink() || !renamed.isFile()) {
+    PlainMessageBox::warning(this, tr("Rename file"), sourceChangedText(file));
     return;
   }
   QtPassSettings::getPass()->Move(std::move(file), std::move(newFile), false);

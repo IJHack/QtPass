@@ -221,8 +221,36 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   its name, QtPass says so, re-encrypts nothing there, does not count what
   is there as saved from this device, and stops pushing automatically until
   a re-encryption of that folder finishes or QtPass is started again; a push
-  by hand still goes. Not changed here: a folder dropped on, or renamed to
-  the name of, an existing folder still goes into that folder.
+  by hand still goes.
+- **A move, rename or copy goes to the name you gave, never into a folder
+  of that name.** Both backends took the destination for "a folder to put
+  it in" whenever a folder of that name existed at the moment they ran, and
+  for a new name otherwise. So a rename to the name of a folder next to it
+  moved the item into that folder, and a folder that took the name between
+  your choice and the move (a pull, another program) got the item. With the
+  native backend what that folder held then passed for what you moved and
+  was re-encrypted for the recipients there; `pass mv` re-encrypts the
+  whole folder it moves into. Someone who can push to the store could put a
+  folder of the right name in place and wait. QtPass now works out the
+  final path itself, from the folder you dropped on, and the backends treat
+  it as a name only:
+  - a folder that already has that name is refused, not entered, with both
+    backends; `pass` is not started;
+  - renaming a folder to the name of an existing folder is refused (it was
+    put inside that folder);
+  - the folder to move into must exist: one that is gone gives a message,
+    not an entry named after it;
+  - a rename to the name an entry already has says so (the native backend
+    did nothing, without a word);
+  - if what you dragged or renamed is no longer an entry, or no longer a
+    folder, when the questions are answered, QtPass says so and changes
+    nothing.
+
+  What you lose: typing the name of an existing folder in "Rename" no longer
+  moves the item into that folder. Drag it there, or type `folder/name`.
+  With the native backend, an entry renamed to the name of a folder beside
+  it becomes an entry of that name next to the folder.
+
 - **"Force overwrite?" is about one entry.** An entry dropped on another
   entry asks before it replaces that one. After a No, the drop was still
   handed to the backend as "not forced", which looked at the store again:

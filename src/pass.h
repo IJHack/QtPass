@@ -364,17 +364,23 @@ public:
   virtual void Remove(QString file, bool isDir) = 0;
   /**
    * @brief Move password file or directory.
+   *
+   * @p dest is the path the item has afterwards, never a folder to put it
+   * in: an entry dropped on a folder is handed over as that folder plus the
+   * entry's file name. An existing folder at that path is refused, not
+   * entered, and the folder it goes into must exist.
    * @param srcDir Source path.
-   * @param dest Destination path.
-   * @param force Overwrite existing.
+   * @param dest The path it is to have; `.gpg` is added to an entry's.
+   * @param force The user's yes to replacing the one entry at that path
+   *        with this entry. Nothing else is ever replaced.
    */
   virtual void Move(const QString srcDir, const QString dest,
                     const bool force) = 0;
   /**
    * @brief Copy password file or directory.
    * @param srcDir Source path.
-   * @param dest Destination path.
-   * @param force Overwrite existing.
+   * @param dest The path the copy is to have, as for Move().
+   * @param force As for Move().
    */
   virtual void Copy(const QString srcDir, const QString dest,
                     const bool force) = 0;

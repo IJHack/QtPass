@@ -127,12 +127,15 @@ QtPass does not skip these files on its own: `pass` would commit them, and a `.D
 
 ### A move or rename says "Move failed": a folder of that name already exists
 
-With the native backend, QtPass does not move or rename an entry to a name that a folder already has. For an entry that is the name of its file: moving `wifi` into `team` is refused when `team` holds a folder called `wifi.gpg`.
+QtPass does not move, rename or copy anything to a name that a folder already has, with either backend. For an entry that is the name of its file: moving `wifi` into `team` is refused when `team` holds a folder called `wifi.gpg`.
 
 Git would put the entry inside that folder and call the move done. QtPass would then re-encrypt everything in that folder for the recipients of `team`, also entries that someone else put there.
 
 - Rename or remove one of the two, then move again. A folder called `something.gpg` is unusual: look at what it holds and who made it (`git log -- team/wifi.gpg`) before you trust it.
-- A folder dropped on a folder, or renamed to the name of an existing folder, still goes into that folder. Only a folder of its own name already in there is refused.
+- A folder dropped on a folder goes into that folder. A folder of its own name already in there is refused, and so is renaming a folder to the name of an existing folder: QtPass does not merge two folders or put one inside the other by name.
+- The name you type in "Rename" is the new name, never a folder to move into. To move something into a folder, drag it there, or type `folder/name`. With the native backend, an entry renamed to the name of a folder beside it becomes an entry of that name next to the folder. The `pass` backend refuses that rename ("pass would put this inside it"): `pass mv` would put the entry inside the folder.
+- "The folder ... does not exist" means the folder you dropped on, or named, is gone: another program or a pull removed it. Nothing was moved.
+- "... changed in the meantime" means that what you dragged or renamed was an entry and is now a folder, or the reverse. Nothing was changed; do it again once the list shows the store as it is.
 - "Only an entry can replace an entry" follows a Yes to "Force overwrite?" when what you dropped on is no longer an entry but a folder. Nothing was changed; look at that folder first.
 
 ### A move says "Moved, but not where you meant"

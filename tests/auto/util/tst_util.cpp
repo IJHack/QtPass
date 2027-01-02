@@ -278,6 +278,7 @@ private Q_SLOTS:
   void imitatePassResolveMoveDestinationForce();
   void imitatePassResolveMoveDestinationDestExistsNoForce();
   void imitatePassResolveMoveDestinationDir();
+  void imitatePassResolveMoveDestinationOwnName();
   void imitatePassResolveMoveDestinationNonExistent();
   void imitatePassResolveMoveDestinationUppercaseGpgNeighbour();
   void getRecipientListBasic();
@@ -1275,18 +1276,126 @@ void tst_util::imitatePassResolveMoveDestinationDestExistsNoForce() {
            "Should return empty when dest exists and force=false");
 }
 
+// The destination is the path the item is to have, never a folder to put it
+// in. An entry sent to the name of an existing folder becomes <folder>.gpg
+// beside that folder; a folder sent there is refused, since the name is
+// taken. "Into the folder" is for the caller to spell: <folder>/<name>.gpg.
 void tst_util::imitatePassResolveMoveDestinationDir() {
   ImitatePass pass;
   QTemporaryDir tmpDir;
-  QString srcPath = tmpDir.path() + "/test.gpg";
-  QFile srcFile(srcPath);
-  QVERIFY(srcFile.open(QFile::WriteOnly));
-  srcFile.write("test");
-  srcFile.close();
+  QVERIFY(tmpDir.isValid());
+  const QString srcPath = tmpDir.path() + "/test.gpg";
+  {
+    QFile srcFile(srcPath);
+    QVERIFY(srcFile.open(QFile::WriteOnly));
+    srcFile.write("test");
+  }
+  const QString folder = tmpDir.path() + "/folder";
+  const QString other = tmpDir.path() + "/other";
+  QVERIFY(QDir().mkdir(folder));
+  QVERIFY(QDir().mkdir(other));
 
-  QString result = pass.resolveMoveDestination(srcPath, tmpDir.path(), false);
-  QVERIFY2(result == tmpDir.path() + "/test.gpg",
-           "Should append filename when dest is dir");
+  // An entry: the folder's name with .gpg, beside the folder. The folder is
+  // not entered, and nothing is refused.
+  QString why;
+  QCOMPARE(pass.resolveMoveDestination(srcPath, folder, false, &why),
+           folder + ".gpg");
+  QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  // Into the folder, spelled out; .gpg is appended only when it is missing.
+  QCOMPARE(
+      pass.resolveMoveDestination(srcPath, folder + "/test.gpg", false, &why),
+      folder + "/test.gpg");
+  QCOMPARE(pass.resolveMoveDestination(srcPath, folder + "/test", false, &why),
+           folder + "/test.gpg");
+  QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  // Once an entry has the name <folder>.gpg, it is taken: refused with the
+  // reason unless forced, and never resolved into the folder instead.
+  {
+    QFile taken(folder + ".gpg");
+    QVERIFY(taken.open(QFile::WriteOnly));
+    taken.write("old");
+  }
+  QVERIFY(pass.resolveMoveDestination(srcPath, folder, false, &why).isEmpty());
+  QVERIFY2(why.contains(QDir::toNativeSeparators(folder + ".gpg")) &&
+               why.contains(QStringLiteral("already exists")),
+           qPrintable(why));
+  why.clear();
+  QCOMPARE(pass.resolveMoveDestination(srcPath, folder, true, &why),
+           folder + ".gpg");
+  QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  // A folder keeps the name as given, so the existing folder is in its way:
+  // refused, forced or not, and not entered.
+  for (const bool force : {false, true}) {
+    why.clear();
+    QVERIFY(pass.resolveMoveDestination(other, folder, force, &why).isEmpty());
+    QVERIFY2(why.contains(QStringLiteral("A folder named")) &&
+                 why.contains(QDir::toNativeSeparators(folder)),
+             qPrintable(why));
+  }
+  why.clear();
+  QCOMPARE(pass.resolveMoveDestination(other, folder + "/other", false, &why),
+           folder + "/other");
+  QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  // The folder the path lies in must exist: none is made on the way.
+  QVERIFY(pass.resolveMoveDestination(srcPath, folder + "/missing/test.gpg",
+                                      false, &why)
+              .isEmpty());
+  QVERIFY2(why.contains(QDir::toNativeSeparators(folder + "/missing")) &&
+               why.contains(QStringLiteral("does not exist")),
+           qPrintable(why));
+  QVERIFY(!QFileInfo::exists(folder + "/missing"));
+}
+
+// Its own path: nothing to do and nothing to say. The same item under
+// another spelling of its name, as a rename in case only finds on a file
+// system that ignores case, is let through; a hard link under another name
+// is an entry that is in the way.
+void tst_util::imitatePassResolveMoveDestinationOwnName() {
+  ImitatePass pass;
+  QTemporaryDir tmpDir;
+  QVERIFY(tmpDir.isValid());
+  const QString entry = tmpDir.path() + "/login.gpg";
+  {
+    QFile file(entry);
+    QVERIFY(file.open(QFile::WriteOnly));
+    file.write("entry");
+  }
+  const QString folder = tmpDir.path() + "/team";
+  QVERIFY(QDir().mkdir(folder));
+  for (const bool force : {false, true}) {
+    QString why = QStringLiteral("untouched");
+    QVERIFY(pass.resolveMoveDestination(entry, entry, force, &why).isEmpty());
+    QVERIFY(pass.resolveMoveDestination(entry, tmpDir.path() + "/login", force,
+                                        &why)
+                .isEmpty());
+    QVERIFY(pass.resolveMoveDestination(folder, folder, force, &why).isEmpty());
+    QCOMPARE(why, QStringLiteral("untouched"));
+  }
+#ifndef Q_OS_WIN
+  // On a file system that ignores case "Login.gpg" is the entry itself; on
+  // one that does not, a hard link stands in for that.
+  const QString respelled = tmpDir.path() + "/Login.gpg";
+  if (!QFileInfo::exists(respelled)) {
+    QCOMPARE(::link(QFile::encodeName(entry).constData(),
+                    QFile::encodeName(respelled).constData()),
+             0);
+  }
+  QString why;
+  QCOMPARE(pass.resolveMoveDestination(entry, respelled, false, &why),
+           respelled);
+  QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  const QString linked = tmpDir.path() + "/other.gpg";
+  QCOMPARE(::link(QFile::encodeName(entry).constData(),
+                  QFile::encodeName(linked).constData()),
+           0);
+  QVERIFY(pass.resolveMoveDestination(entry, linked, false, &why).isEmpty());
+  QVERIFY2(why.contains(QStringLiteral("already exists")), qPrintable(why));
+#endif
 }
 
 void tst_util::imitatePassResolveMoveDestinationNonExistent() {

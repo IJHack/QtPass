@@ -128,7 +128,8 @@ class RealPass : public Pass {
     /// absolute.
     QString newPath;
     /// What comes out: newPath, or the source's name inside it when newPath
-    /// is a folder (mv and cp put it there), absolute.
+    /// is a folder (mv and cp put it there), absolute. Move() and Copy()
+    /// refuse that case, unless the folder is the source itself respelled.
     QString written;
   };
   /**
@@ -142,21 +143,22 @@ class RealPass : public Pass {
    * such a folder. The checks run on what this returns, not on the names as
    * the caller spelled them.
    * @param src The entry file or folder to move or copy, absolute.
-   * @param dest Where to, absolute, as the caller spelled it.
+   * @param dest The path it is to have, absolute, as the caller spelled
+   *        it. `.gpg` is stripped from an entry's, which pass appends.
    * @return The names for pass and the paths it touches.
    */
   auto passMoveTarget(const QString &src, const QString &dest) const
       -> PassMoveTarget;
   /**
-   * @brief Whether a move or copy stops at what already lies where pass
-   * writes: a file @p dest the user declined to overwrite, the source
-   * itself under its own name (nothing to do), or anything else there,
-   * which is refused with a message.
+   * @brief Whether a move or copy stops at what already lies at pass's
+   * destination: the source itself under its own name (nothing to do), or
+   * anything else there, which is refused with a message. That includes a
+   * folder of the name, which pass would move or copy into.
    * @param id PASS_MOVE or PASS_COPY, for the message title.
    * @param src The entry file or folder, absolute.
    * @param srcFileInfo @p src, as the caller already asked about it.
    * @param dest The destination as the caller spelled it, absolute.
-   * @param occupied Where pass writes (PassMoveTarget::written).
+   * @param occupied pass's own destination (PassMoveTarget::newPath).
    * @param force Consent to overwrite the entry named as @p dest only.
    * @return true when pass must not run.
    */
