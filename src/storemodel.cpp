@@ -513,7 +513,10 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
                       QMessageBox::Yes | QMessageBox::No,
                       qobject_cast<QWidget *>(QObject::parent()));
       box.setTextFormat(Qt::PlainText);
-      box.setText(tr("overwrite %1 with %2?").arg(cleanedDest, cleanedSrc));
+      // A line break or a direction control in a name shows as U+FFFD.
+      box.setText(tr("overwrite %1 with %2?")
+                      .arg(Util::displayable(cleanedDest, false),
+                           Util::displayable(cleanedSrc, false)));
       if (box.exec() != QMessageBox::Yes) {
         return false;
       }

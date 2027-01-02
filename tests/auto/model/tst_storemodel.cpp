@@ -1040,8 +1040,11 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
 #ifdef Q_OS_WIN
   const QString otherName = QStringLiteral("other.gpg");
 #else
-  const QString otherName = QStringLiteral("<i>other.gpg");
+  const QString otherName = QStringLiteral("<i>other\u202E.gpg");
 #endif
+  // A direction override in a name shows as U+FFFD.
+  const QString shownName =
+      QString(otherName).replace(QChar(0x202E), QChar(0xFFFD));
   const QString other = fx.tempDir.path() + QLatin1Char('/') + otherName;
   {
     QFile f(other);
@@ -1055,7 +1058,7 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   QTimer poker;
   poker.setInterval(20);
   QObject::connect(
-      &poker, &QTimer::timeout, [&asked, &answer, &allPlain, &otherName]() {
+      &poker, &QTimer::timeout, [&asked, &answer, &allPlain, &shownName]() {
         auto *box =
             qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
         if (box == nullptr || box->property("tst_driven").toBool()) {
@@ -1064,7 +1067,7 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
         box->setProperty("tst_driven", true);
         ++asked;
         allPlain = allPlain && box->textFormat() == Qt::PlainText &&
-                   box->text().contains(otherName);
+                   box->text().contains(shownName);
         box->button(answer)->click();
       });
   poker.start();
@@ -1074,12 +1077,21 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
     QVERIFY(!fx.sm.dropMimeData(mime.get(), action, -1, 0, fx.fileProxy()));
   }
   QCOMPARE(asked, 2);
+  // The other way round, so that the name is the one dropped on.
+  QTRY_VERIFY(fx.fsm.index(other).isValid());
+  {
+    auto back =
+        makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+    QVERIFY(!fx.sm.dropMimeData(back.get(), Qt::MoveAction, -1, 0,
+                                fx.sm.mapFromSource(fx.fsm.index(other))));
+  }
+  QCOMPARE(asked, 3);
   QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(';')));
   answer = QMessageBox::Yes;
   auto mime = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, other);
   QVERIFY(
       fx.sm.dropMimeData(mime.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
-  QCOMPARE(asked, 3);
+  QCOMPARE(asked, 4);
   QVERIFY2(allPlain, "the question must show the names as plain text");
   QCOMPARE(pass.calls,
            QStringList{

@@ -1993,26 +1993,28 @@ void tst_mainwindow::questionsShowNamesAsTheyAreWritten() {
   });
   poker.start();
 
-  const QString name = QStringLiteral("<i>two  spaces");
+  const QString name = QStringLiteral("<i>two  spaces\u202E");
   QVERIFY(selectEntry(m_window.data(), m_storeDir.path(), name));
   QVERIFY(QMetaObject::invokeMethod(m_window.data(), "onDelete",
                                     Qt::DirectConnection));
   QCOMPARE(texts.size(), 1);
   // Rich text for the warning a folder can get; the name is escaped.
   QCOMPARE(formats.first(), Qt::RichText);
-  QVERIFY2(texts.first().contains(QStringLiteral("&lt;i&gt;two  spaces")),
+  // The direction override shows as U+FFFD.
+  QVERIFY2(texts.first().contains(QStringLiteral("&lt;i&gt;two  spaces\uFFFD")),
            qPrintable(texts.first()));
   QVERIFY2(!texts.first().contains(QStringLiteral("<i>")),
            qPrintable(texts.first()));
   QVERIFY2(QFile::exists(QDir(m_storeDir.path()).filePath(name + ".gpg")),
            "No deletes nothing");
 
-  const QString folder = QDir(m_storeDir.path()).filePath("<b>team");
+  const QString folder =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("<b>team\u202E"));
   QVERIFY(QDir().mkpath(folder));
   m_window->reencryptPath(folder);
   QCOMPARE(texts.size(), 2);
   QCOMPARE(formats.last(), Qt::PlainText);
-  QVERIFY2(texts.last().contains(QStringLiteral("<b>team")),
+  QVERIFY2(texts.last().contains(QStringLiteral("<b>team\uFFFD")),
            qPrintable(texts.last()));
 #endif
 }
