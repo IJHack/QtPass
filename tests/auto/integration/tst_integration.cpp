@@ -1850,6 +1850,9 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
            qPrintable(ids.join(',')));
   QVERIFY2(!EntryRecord::known(store.filePath("team/vpn.gpg/copy.gpg")),
            "the planted copy is not an entry saved here");
+  QVERIFY2(!QFile::exists(store.filePath("vpn.gpg")) &&
+               !EntryRecord::known(store.filePath("vpn.gpg")),
+           "nothing is left of it under its old name");
   QVERIFY2(pass.autoPushHeld(), "the automatic push waits");
 
   // The same for a folder: git mv puts it inside the folder that took its

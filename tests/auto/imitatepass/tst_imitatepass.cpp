@@ -6251,6 +6251,20 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
   QVERIFY(pulled("top.gpg") && pulled("fresh/own2.gpg"));
   QVERIFY(!known("top.gpg"));
   QVERIFY(!known("fresh/own2.gpg"));
+
+  // Through Git a save may still wait its turn when the next step is asked
+  // for: it counts for that step all the same.
+  if (useGit) {
+    pass.Insert(store + QStringLiteral("fresh/late"), QStringLiteral("s\n"),
+                false);
+    QVERIFY(remove("fresh", true));
+    QVERIFY(!QFile::exists(at("fresh/late.gpg")));
+    QVERIFY2(!known("fresh/late.gpg"), "saved, then deleted with its folder");
+    pass.Insert(store + QStringLiteral("top"), QStringLiteral("s\n"), true);
+    QVERIFY(move("top.gpg", "renamed.gpg"));
+    QTRY_VERIFY(known("renamed.gpg"));
+    QVERIFY(!known("top.gpg"));
+  }
 #endif
 }
 
@@ -6318,6 +6332,16 @@ void tst_imitatepass::aFolderWithoutItsListIsNotMovedOrCopied() {
   QVERIFY(refused("ops", "operations", false, list));
   QVERIFY(refused(key, "key.gpg", false, list));
   QVERIFY(refused(key, "key.gpg", true, list));
+  // Also when the folder holds no entry yet: the next one saved there would
+  // go to the parent's readers.
+  QVERIFY(QFile::rename(root.filePath(key), root.filePath("aside")));
+  QVERIFY(refused("ops", "operations", false, list));
+  QVERIFY(QFile::rename(root.filePath("aside"), root.filePath(key)));
+  // Nor does anything go in there, where it could not be saved over nor
+  // moved out again.
+  QVERIFY(write(QStringLiteral("top.gpg"), "not really encrypted"));
+  QVERIFY(refused("top.gpg", "ops/aws/top.gpg", false, list));
+  QVERIFY(refused("top.gpg", "ops/aws/top.gpg", true, list));
   // Its own list back, one in a hidden folder gone.
   QVERIFY(write(list, kSigner.toLatin1() + '\n'));
   QVERIFY(QFile::remove(root.filePath("ops/.old/ci/.gpg-id")));

@@ -3027,7 +3027,7 @@ void ImitatePass::Move(const QString src, const QString dest,
     }
     return;
   }
-  if (refuseLinkedPath(destFile) || refuseMissingLists(from)) {
+  if (refuseLinkedPath(destFile) || refuseMissingLists(from, destFile)) {
     return;
   }
 
@@ -3076,12 +3076,14 @@ void ImitatePass::Move(const QString src, const QString dest,
   startMovedReencrypts();
 }
 
-auto ImitatePass::refuseMissingLists(const QString &src) -> bool {
+auto ImitatePass::refuseMissingLists(const QString &src, const QString &dest)
+    -> bool {
   if (!gpgIdSigner().enabled()) {
     return false;
   }
   SkippedWalks walks;
-  if (refuseSkippedGpgId(src, true, {}, &walks)) {
+  if (refuseSkippedGpgId(src, true, {}, &walks) ||
+      refuseSkippedGpgId(dest, true, {}, &walks)) {
     return true;
   }
   if (!QFileInfo(src).isDir()) {
@@ -3252,7 +3254,7 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // As in Move(): no message box inside the transaction.
   const QString destFile = copyDestination(from, to, force);
-  if (destFile.isEmpty() || refuseMissingLists(from)) {
+  if (destFile.isEmpty() || refuseMissingLists(from, destFile)) {
     return;
   }
   const EntryRecord::Snapshot known = EntryRecord::snapshot(from);
@@ -3410,6 +3412,14 @@ auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
   // for a parent's.
   if (noteLists({pending.file})) {
     EntryRecord::remember({pending.file});
+    // What is still queued was asked for after this save, and looked at the
+    // record before it landed.
+    for (PendingMove &move : m_pendingMoves) {
+      move.known.addSaved(pending.file);
+    }
+    for (EntryRecord::Snapshot &removal : m_pendingRemovals) {
+      removal.addSaved(pending.file);
+    }
   }
   return 0;
 }

@@ -56,6 +56,13 @@ public:
     };
     QString path;      ///< What was taken: an entry or a folder.
     QList<Item> items; ///< The entry, or every one in the folder.
+    /**
+     * @brief Take in an entry that was saved, and remembered, after the
+     *        snapshot was taken and before the operation it is for ran.
+     * @param entryFile The entry; one that is not at or below #path is
+     *        passed over.
+     */
+    void addSaved(const QString &entryFile);
   };
   /**
    * @brief Whether this device saved @p entryFile, or found it there when

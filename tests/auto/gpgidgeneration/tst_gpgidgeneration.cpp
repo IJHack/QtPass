@@ -201,6 +201,24 @@ void tst_gpgidgeneration::theRecordFollowsAMoveACopyAndARemoval() {
     QVERIFY2(!known(name), name);
   }
 
+  // Saved after the folder was looked at, before it was moved: a new entry,
+  // and one that was not known until then. One elsewhere is no part of it.
+  QVERIFY(root.mkpath(QStringLiteral("late")));
+  QVERIFY(root.mkpath(QStringLiteral("later")));
+  QVERIFY(writeFile(at("late/old.gpg"), "x"));
+  taken = EntryRecord::snapshot(at("late"));
+  for (const char *name : {"late/old.gpg", "late/new.gpg", "later/x.gpg"}) {
+    QVERIFY(writeFile(at(name), "y"));
+    EntryRecord::remember({at(name)});
+    taken.addSaved(at(name));
+  }
+  QCOMPARE(taken.items.size(), 2);
+  QVERIFY(root.rename(QStringLiteral("late"), QStringLiteral("there")));
+  EntryRecord::settle(taken, at("there"), true);
+  QVERIFY(known("there/old.gpg") && known("there/new.gpg"));
+  QVERIFY(!known("late/old.gpg") && !known("late/new.gpg"));
+  QVERIFY(known("later/x.gpg"));
+
   // A copy leaves the original known.
   taken = EntryRecord::snapshot(at("site/own.gpg"));
   QCOMPARE(taken.items.size(), 1);

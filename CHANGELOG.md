@@ -216,10 +216,11 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   still counts after you move or copy it, and a path you emptied no longer
   does.
 
-  A folder whose signed recipient list is missing can no longer be moved or
-  renamed, alone or inside another folder, and its entries cannot be moved
-  or copied: under the new name nothing would have told that a list was
-  gone. You get "Recipient list missing", as on a save there.
+  With the native backend, a folder whose signed recipient list is missing
+  can no longer be moved or renamed, alone or inside another folder, and its
+  entries cannot be moved or copied: under the new name nothing would have
+  told that a list was gone. Nothing can be moved or copied into it either.
+  You get "Recipient list missing", as on a save there.
 
   What changes for you: the question comes more often. An entry a teammate
   made is asked about at your first edit, also after you moved it or

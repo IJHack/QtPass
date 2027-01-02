@@ -261,7 +261,10 @@ What to do:
 
 - If the list should still be there, restore `.gpg-id` and `.gpg-id.sig` from the Git history of the store.
 - If it was removed on purpose, a holder of the signing key opens **Users** for that folder, checks the recipients and saves. That writes and signs a fresh list. Until then, no device that knew the list can save in that folder.
-- Do this on a device that had used the old list. A device that had only seen it starts counting at generation 1 again, and devices that accepted a higher generation then refuse the new list as an old one; saving Users once more on one of those settles it.
+- If the folder is a leftover without entries, delete it.
+- Save Users on a device that had used the old list. A device that had only seen it starts counting at generation 1 again, and devices that accepted a higher generation then refuse the new list as an old one; saving Users once more on one of those settles it.
+
+With the native backend, moving, renaming or copying says the same when the folder, or for a move a folder in it, has lost its list, and when you move something into such a folder.
 
 A list that came in with a pull and was removed again before this device saved, moved or copied anything in or below its folder is not missed: the list above applies there.
 

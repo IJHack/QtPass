@@ -237,6 +237,22 @@ void EntryRecord::remember(const QStringList &entryFiles) {
   });
 }
 
+void EntryRecord::Snapshot::addSaved(const QString &entryFile) {
+  const QString file = QDir::cleanPath(entryFile);
+  const QString below = path + QLatin1Char('/');
+  if (path.isEmpty() || (file != path && !file.startsWith(below))) {
+    return;
+  }
+  const QString name = file == path ? QString() : file.mid(below.size());
+  for (Item &item : items) {
+    if (item.relative == name) {
+      item.known = true;
+      return;
+    }
+  }
+  items << Item{name, GpgIdGeneration::key(file), true};
+}
+
 auto EntryRecord::snapshot(const QString &path) -> Snapshot {
   Snapshot taken{QDir::cleanPath(path), {}};
   const QFileInfo info(taken.path);

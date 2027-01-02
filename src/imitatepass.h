@@ -941,11 +941,13 @@ private:
   /**
    * @brief Refuse to move or copy @p src while it, or a folder in it, has
    * lost its signed recipient list: under another name nothing would tell
-   * that one is missing.
+   * that one is missing. Nor into a folder that lost its own: nothing can
+   * be saved there, and it could not be moved out again.
    * @param src The entry or folder.
+   * @param dest The path it is to have.
    * @return true when refused; critical() was emitted.
    */
-  auto refuseMissingLists(const QString &src) -> bool;
+  auto refuseMissingLists(const QString &src, const QString &dest) -> bool;
 
   /**
    * @brief Outcome of one reencryptPath() run; filled on the worker thread and
