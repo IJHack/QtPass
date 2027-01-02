@@ -3676,7 +3676,7 @@
 <!-- Node159 -->
 <g id="Node000159" class="node">
 <title>Node159</title>
-<g id="a_Node000159"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page.">
+<g id="a_Node000159"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ...">
 <polygon fill="white" stroke="#666666" points="3043.5,-356.67 2881.25,-356.67 2881.25,-335.92 3043.5,-335.92 3043.5,-356.67"/>
 <text xml:space="preserve" text-anchor="middle" x="2962.38" y="-343.17" font-family="Helvetica,sans-Serif" font-size="10.00">KeyWizardPage::initializePage</text>
 </a>

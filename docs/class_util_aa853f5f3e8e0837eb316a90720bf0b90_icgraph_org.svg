@@ -6,7 +6,7 @@
 <!-- Title: Util::displayable Pages: 1 -->
 <svg width="3357pt" height="2214pt"
  viewBox="0.00 0.00 3357.00 2214.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 2210.12)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 2210.12)">
 <title>Util::displayable</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -1213,7 +1213,7 @@
 <!-- Node60 -->
 <g id="Node000060" class="node">
 <title>Node60</title>
-<g id="a_Node000060"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page.">
+<g id="a_Node000060"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ...">
 <polygon fill="white" stroke="#666666" points="2818.25,-66.12 2656,-66.12 2656,-45.38 2818.25,-45.38 2818.25,-66.12"/>
 <text xml:space="preserve" text-anchor="middle" x="2737.12" y="-52.62" font-family="Helvetica,sans-Serif" font-size="10.00">KeyWizardPage::initializePage</text>
 </a>

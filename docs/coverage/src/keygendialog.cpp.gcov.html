@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 00:34:05</td>
+            <td class="headerValue">2027-01-02 01:13:50</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -102,26 +102,26 @@
 <span id="L20"><span class="lineNum">      20</span>                 :             : </span>
 <span id="L21"><span class="lineNum">      21</span>                 :             : #include &quot;qtpasslogging.h&quot;</span>
 <span id="L22"><span class="lineNum">      22</span>                 :             : </span>
-<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">          33 : KeygenDialog::KeygenDialog(const QString &amp;gpgExe, Pass *pass, QWidget *parent)</span></span>
-<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">          66 :     : QDialog(parent), ui(new Ui::KeygenDialog), m_pass(pass),</span></span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">          33 :       m_progressIndicator(nullptr) {</span></span>
-<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">          33 :   ui-&gt;setupUi(this);</span></span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">          33 :   connect(ui-&gt;checkBox, &amp;QCheckBox::toggled, this,</span></span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">          33 :           &amp;KeygenDialog::setExpertMode);</span></span>
-<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">          33 :   connect(ui-&gt;noPassphrase, &amp;QCheckBox::toggled, this,</span></span>
-<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">          33 :           &amp;KeygenDialog::setNoPassphrase);</span></span>
-<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">          33 :   updateOkState();</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">          34 : KeygenDialog::KeygenDialog(const QString &amp;gpgExe, Pass *pass, QWidget *parent)</span></span>
+<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">          68 :     : QDialog(parent), ui(new Ui::KeygenDialog), m_pass(pass),</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">          34 :       m_progressIndicator(nullptr) {</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :<span class="tlaGNC">          34 :   ui-&gt;setupUi(this);</span></span>
+<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">          34 :   connect(ui-&gt;checkBox, &amp;QCheckBox::toggled, this,</span></span>
+<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">          34 :           &amp;KeygenDialog::setExpertMode);</span></span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">          34 :   connect(ui-&gt;noPassphrase, &amp;QCheckBox::toggled, this,</span></span>
+<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">          34 :           &amp;KeygenDialog::setNoPassphrase);</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">          34 :   updateOkState();</span></span>
 <span id="L32"><span class="lineNum">      32</span>                 :             : </span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">          66 :   WindowStateStore::attach(*this, QStringLiteral(&quot;keygenDialog&quot;));</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">          68 :   WindowStateStore::attach(*this, QStringLiteral(&quot;keygenDialog&quot;));</span></span>
 <span id="L34"><span class="lineNum">      34</span>                 :             : </span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">          66 :   ui-&gt;plainTextEdit-&gt;setPlainText(Pass::getDefaultKeyTemplate(gpgExe));</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">          68 :   ui-&gt;plainTextEdit-&gt;setPlainText(Pass::getDefaultKeyTemplate(gpgExe));</span></span>
 <span id="L36"><span class="lineNum">      36</span>                 :             :   // The batch template is only of interest in expert mode; keep it out of</span>
 <span id="L37"><span class="lineNum">      37</span>                 :             :   // sight otherwise so the %no-protection placeholder cannot be mistaken for</span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :   // the effective setting once a passphrase has been typed.</span>
-<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">          33 :   ui-&gt;plainTextEdit-&gt;setVisible(ui-&gt;checkBox-&gt;isChecked());</span></span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          33 : }</span></span>
+<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">          34 :   ui-&gt;plainTextEdit-&gt;setVisible(ui-&gt;checkBox-&gt;isChecked());</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">          34 : }</span></span>
 <span id="L41"><span class="lineNum">      41</span>                 :             : </span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          33 : KeygenDialog::~KeygenDialog() = default;</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          34 : KeygenDialog::~KeygenDialog() = default;</span></span>
 <span id="L43"><span class="lineNum">      43</span>                 :             : </span>
 <span id="L44"><span class="lineNum">      44</span>                 :             : // The passphrase never goes into the template box: that widget is always</span>
 <span id="L45"><span class="lineNum">      45</span>                 :             : // readable, which would defeat the masked fields. applyPassphrase() splices it</span>
@@ -131,16 +131,16 @@
 <span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">          32 :   updateOkState();</span></span>
 <span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaGNC">          32 : }</span></span>
 <span id="L51"><span class="lineNum">      51</span>                 :             : </span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">          93 : auto KeygenDialog::passphraseChosen() const -&gt; bool {</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">          93 :   const QString passphrase = ui-&gt;passphrase1-&gt;text();</span></span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">          93 :   const bool agreed = passphrase == ui-&gt;passphrase2-&gt;text();</span></span>
-<span id="L55"><span class="lineNum">      55</span>   [<span class="tlaGBC" title="Branch 0 was taken 75 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 18 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 57 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 18 times"> + </span> :<span class="tlaGNC">         186 :   return agreed &amp;&amp; (!passphrase.isEmpty() || ui-&gt;noPassphrase-&gt;isChecked());</span></span>
-<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch 4 was taken 57 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 40 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 17 times"> + </span>]
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">          94 : auto KeygenDialog::passphraseChosen() const -&gt; bool {</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">          94 :   const QString passphrase = ui-&gt;passphrase1-&gt;text();</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">          94 :   const bool agreed = passphrase == ui-&gt;passphrase2-&gt;text();</span></span>
+<span id="L55"><span class="lineNum">      55</span>   [<span class="tlaGBC" title="Branch 0 was taken 76 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 18 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 58 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 18 times"> + </span> :<span class="tlaGNC">         188 :   return agreed &amp;&amp; (!passphrase.isEmpty() || ui-&gt;noPassphrase-&gt;isChecked());</span></span>
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch 4 was taken 58 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 41 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 17 times"> + </span>]
 <span id="L56"><span class="lineNum">      56</span>                 :             : }</span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : </span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">          79 : void KeygenDialog::updateOkState() {</span></span>
-<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaGNC">          79 :   ui-&gt;buttonBox-&gt;setEnabled(passphraseChosen());</span></span>
-<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">          79 : }</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">          80 : void KeygenDialog::updateOkState() {</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaGNC">          80 :   ui-&gt;buttonBox-&gt;setEnabled(passphraseChosen());</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">          80 : }</span></span>
 <span id="L61"><span class="lineNum">      61</span>                 :             : </span>
 <span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">          10 : void KeygenDialog::setNoPassphrase(bool checked) {</span></span>
 <span id="L63"><span class="lineNum">      63</span>         [<span class="tlaGBC" title="Branch 0 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">          10 :   if (checked) {</span></span>
@@ -301,8 +301,8 @@
 <span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaGNC">          21 :          (!blank(passphrase.front()) &amp;&amp; !blank(passphrase.back()));</span></span>
 <span id="L217"><span class="lineNum">     217</span>                 :             : }</span>
 <span id="L218"><span class="lineNum">     218</span>                 :             : </span>
-<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">          18 : void KeygenDialog::done(int r) {</span></span>
-<span id="L220"><span class="lineNum">     220</span>         [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          18 :   if (QDialog::Accepted == r) {</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">          19 : void KeygenDialog::done(int r) {</span></span>
+<span id="L220"><span class="lineNum">     220</span>         [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">          19 :   if (QDialog::Accepted == r) {</span></span>
 <span id="L221"><span class="lineNum">     221</span>                 :             :     // The button is disabled without a passphrase choice, but done() can be</span>
 <span id="L222"><span class="lineNum">     222</span>                 :             :     // reached otherwise (a default button, a script); the rule holds here.</span>
 <span id="L223"><span class="lineNum">     223</span>                 :             :     // No dialog: the disabled OK already says what is missing.</span>
@@ -388,10 +388,10 @@
 <span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">          18 :     startGeneration(applyPassphrase(ui-&gt;plainTextEdit-&gt;toPlainText(),</span></span>
 <span id="L301"><span class="lineNum">     301</span>                 :<span class="tlaGNC">          18 :                                     ui-&gt;passphrase1-&gt;text()));</span></span>
 <span id="L302"><span class="lineNum">     302</span>                 :             :   } else {</span>
-<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">           4 :     QObject::disconnect(m_finished);</span></span>
-<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">           4 :     QObject::disconnect(m_failed);</span></span>
-<span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaGNC">           4 :     QDialog::done(r);</span></span>
-<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">           4 :     return;</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaGNC">           5 :     QObject::disconnect(m_finished);</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaGNC">           5 :     QObject::disconnect(m_failed);</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaGNC">           5 :     QDialog::done(r);</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">           5 :     return;</span></span>
 <span id="L307"><span class="lineNum">     307</span>                 :             :   }</span>
 <span id="L308"><span class="lineNum">     308</span>                 :             : }</span>
 <span id="L309"><span class="lineNum">     309</span>                 :             : </span>

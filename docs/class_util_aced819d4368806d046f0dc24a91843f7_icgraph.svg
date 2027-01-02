@@ -1380,7 +1380,7 @@
 <!-- Node65 -->
 <g id="Node000065" class="node">
 <title>Node65</title>
-<g id="a_Node000065"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page.">
+<g id="a_Node000065"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ...">
 <polygon fill="white" stroke="#666666" points="2186.75,-176.83 2024.5,-176.83 2024.5,-156.08 2186.75,-156.08 2186.75,-176.83"/>
 <text xml:space="preserve" text-anchor="middle" x="2105.62" y="-163.33" font-family="Helvetica,sans-Serif" font-size="10.00">KeyWizardPage::initializePage</text>
 </a>

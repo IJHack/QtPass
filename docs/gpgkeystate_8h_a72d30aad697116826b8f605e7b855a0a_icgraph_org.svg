@@ -264,7 +264,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page.">
+<g id="a_Node000016"><a xlink:href="class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" target="_top" xlink:title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ...">
 <polygon fill="white" stroke="#666666" points="546.75,-20.75 384.5,-20.75 384.5,0 546.75,0 546.75,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="465.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">KeyWizardPage::initializePage</text>
 </a>

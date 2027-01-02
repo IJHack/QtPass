@@ -53,7 +53,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="List the secret keys for the gpg chosen on the previous page.">
+<g id="a_Node000001"><a xlink:title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ...">
 <polygon fill="#999999" stroke="#666666" points="162.25,-155.75 0,-155.75 0,-135 162.25,-135 162.25,-155.75"/>
 <text xml:space="preserve" text-anchor="middle" x="81.12" y="-142.25" font-family="Helvetica,sans-Serif" font-size="10.00">KeyWizardPage::initializePage</text>
 </a>

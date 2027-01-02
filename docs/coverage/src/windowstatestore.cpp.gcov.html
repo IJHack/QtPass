@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 00:34:05</td>
+            <td class="headerValue">2027-01-02 01:13:50</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -111,25 +111,25 @@
 <span id="L29"><span class="lineNum">      29</span>                 :             : </span>
 <span id="L30"><span class="lineNum">      30</span>                 :             : namespace WindowStateStore {</span>
 <span id="L31"><span class="lineNum">      31</span>                 :             : </span>
-<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaGNC">         225 : auto restore(QWidget &amp;window, const QString &amp;key) -&gt; bool {</span></span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         450 :   const QByteArray geometry = QtPassSettings::getDialogGeometry(key);</span></span>
-<span id="L34"><span class="lineNum">      34</span>   [<span class="tlaGBC" title="Branch 0 was taken 171 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 54 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 171 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         225 :   if (!geometry.isEmpty() &amp;&amp; window.restoreGeometry(geometry)) {</span></span>
-<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 171 times"> + </span>]
+<span id="L32"><span class="lineNum">      32</span>                 :<span class="tlaGNC">         226 : auto restore(QWidget &amp;window, const QString &amp;key) -&gt; bool {</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         452 :   const QByteArray geometry = QtPassSettings::getDialogGeometry(key);</span></span>
+<span id="L34"><span class="lineNum">      34</span>   [<span class="tlaGBC" title="Branch 0 was taken 172 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 54 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 172 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         226 :   if (!geometry.isEmpty() &amp;&amp; window.restoreGeometry(geometry)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 172 times"> + </span>]
 <span id="L35"><span class="lineNum">      35</span>                 :             :     return true;</span>
 <span id="L36"><span class="lineNum">      36</span>                 :             :   }</span>
 <span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">          54 :   centreOnCursorScreen(window);</span></span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :   return false;</span>
 <span id="L39"><span class="lineNum">      39</span>                 :             : }</span>
 <span id="L40"><span class="lineNum">      40</span>                 :             : </span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          50 : void save(const QWidget &amp;window, const QString &amp;key) {</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          50 :   QtPassSettings::setDialogGeometry(key, window.saveGeometry());</span></span>
-<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">          50 : }</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">          51 : void save(const QWidget &amp;window, const QString &amp;key) {</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">          51 :   QtPassSettings::setDialogGeometry(key, window.saveGeometry());</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">          51 : }</span></span>
 <span id="L44"><span class="lineNum">      44</span>                 :             : </span>
-<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">         225 : void attach(QDialog &amp;dialog, const QString &amp;key) {</span></span>
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">         225 :   restore(dialog, key);</span></span>
-<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">         225 :   QObject::connect(&amp;dialog, &amp;QDialog::finished, &amp;dialog,</span></span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         500 :                    [&amp;dialog, key] { save(dialog, key); });</span></span>
-<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">         225 : }</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">         226 : void attach(QDialog &amp;dialog, const QString &amp;key) {</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">         226 :   restore(dialog, key);</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :<span class="tlaGNC">         226 :   QObject::connect(&amp;dialog, &amp;QDialog::finished, &amp;dialog,</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         503 :                    [&amp;dialog, key] { save(dialog, key); });</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">         226 : }</span></span>
 <span id="L50"><span class="lineNum">      50</span>                 :             : </span>
 <span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">          59 : void centreOnCursorScreen(QWidget &amp;window) {</span></span>
 <span id="L52"><span class="lineNum">      52</span>         [<span class="tlaGBC" title="Branch 0 was taken 59 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          59 :   if (onWayland()) {</span></span>

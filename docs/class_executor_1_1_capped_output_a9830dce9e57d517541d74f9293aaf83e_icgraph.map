@@ -442,7 +442,7 @@
 <area shape="poly" id="edge261_Node000171_Node000172" title=" " alt="" coords="4378,351,4311,346,4309,341,4383,349"/>
 <area shape="rect" id="Node000173" href="$class_key_wizard_page.html#a7d7d221d80c65382462761e221b73225" title="Run KeygenDialog on a private ImitatePass built from the wizard&#39;s settings, so the chosen gpg is used..." alt="" coords="3862,269,4049,297"/>
 <area shape="poly" id="edge262_Node000172_Node000173" title=" " alt="" coords="4131,319,4032,300,4030,295,4136,317"/>
-<area shape="rect" id="Node000176" href="$class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" title="List the secret keys for the gpg chosen on the previous page." alt="" coords="3847,321,4063,349"/>
+<area shape="rect" id="Node000176" href="$class_key_wizard_page.html#a3bc0551c6f5a1b31b6ec2538b42942dd" title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ..." alt="" coords="3847,321,4063,349"/>
 <area shape="poly" id="edge265_Node000172_Node000176" title=" " alt="" coords="4122,336,4065,338,4063,333,4126,334"/>
 <area shape="rect" id="Node000174" href="$class_key_wizard_page.html#af4836dab87ec18aaf72adfa7ab82ba4a" title="Build the page." alt="" coords="3570,231,3799,258"/>
 <area shape="poly" id="edge263_Node000173_Node000174" title=" " alt="" coords="3844,269,3787,262,3785,256,3849,267"/>

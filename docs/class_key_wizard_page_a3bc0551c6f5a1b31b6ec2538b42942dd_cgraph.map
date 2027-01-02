@@ -1,5 +1,5 @@
 <map id="KeyWizardPage::initializePage" name="KeyWizardPage::initializePage">
-<area shape="rect" id="Node000001" title="List the secret keys for the gpg chosen on the previous page." alt="" coords="5,109,222,137"/>
+<area shape="rect" id="Node000001" title="List the secret keys for the gpg chosen on the previous page. A key listed on this page before keeps ..." alt="" coords="5,109,222,137"/>
 <area shape="rect" id="Node000002" href="$class_key_wizard_page.html#a42f52524e4dae186f78a6ef00b2546b4" title="List the secret keys of the chosen gpg into the wizard and the widget, ticking every usable key and g..." alt="" coords="270,109,440,137"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,121,256,122,252,124,223,126"/>
 <area shape="rect" id="Node000003" href="$struct_user_info.html#aa5b7b2f037ffc50ade5b78f09599d43a" title="Check whether the key has any usable validity level." alt="" coords="524,57,651,85"/>

@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"functions_vars_p.html":[3,3,2,15],
 "functions_vars_q.html":[3,3,2,16],
 "functions_vars_r.html":[3,3,2,17],
 "functions_vars_s.html":[3,3,2,18],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "signalcolor_8h.html":[4,0,1,91],
 "signalcolor_8h_source.html":[4,0,1,91],
 "simpletransaction_8cpp.html":[4,0,1,92],
-"simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,92,0],
-"simpletransaction_8cpp_source.html":[4,0,1,92]
+"simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,92,0]
 };
