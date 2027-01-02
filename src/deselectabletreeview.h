@@ -9,6 +9,7 @@
 #define SRC_DESELECTABLETREEVIEW_H_
 
 #include <QGuiApplication>
+#include <QHideEvent>
 #include <QMouseEvent>
 #include <QPersistentModelIndex>
 #include <QStyleHints>
@@ -132,6 +133,18 @@ private:
     doubleClickHappened = false;
     deselectTimer.start(
         QGuiApplication::styleHints()->mouseDoubleClickInterval());
+  }
+
+  /**
+   * @brief Drop a pending deselect: it was for a click on a tree that is
+   *        no longer shown. MainWindow clears the search results on
+   *        emptyClicked(), and a search that ended within a double-click
+   *        interval of that click lost its results so.
+   * @param event The hide event; forwarded to QTreeView.
+   */
+  void hideEvent(QHideEvent *event) override {
+    deselectTimer.stop();
+    QTreeView::hideEvent(event);
   }
 
   /**

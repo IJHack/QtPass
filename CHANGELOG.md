@@ -178,6 +178,35 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **A click meant for something else is not taken by the tree.** A click on
+  a content search result shows the tree where the results were. The second
+  click of a double-click, or a third, landed on the tree row under the
+  pointer: another entry, which was shown, copied with "Always copy", or
+  opened for editing. The same happened when a search ended between two
+  clicks on the tree, when the store was listed again or a filter was
+  applied between them, and on a double-click on a profile in the selector,
+  on a menu item or on a dialog button that lay over the tree. The tree and
+  the results now take no click that is the rest of a double-click, or of a
+  series of fast clicks, which began on something else, and none made within
+  a double-click interval of the click before it when another row came up
+  under the pointer in between. That goes by the time the system gives for
+  each click. On X11 that is when the click was made, so it holds however
+  long QtPass was busy; Windows, macOS and Wayland were not checked for it.
+  For one double-click interval after the tree and the results trade places,
+  a new search shows its results, the profile changes, Settings is closed
+  with OK, the dialog of an entry closes after saving or a re-encryption
+  ends, what came up under the pointer takes no click at all. The interval
+  runs from when QtPass is free to handle input again. A button release, a
+  drag or a right-click menu whose press the tree did not get, such as a
+  press made while it was greyed out, no longer counts for the row pressed
+  last. What is lost: a click in that one interval does nothing. Wait a
+  moment and click again; a click that follows so fast that it counts as a
+  double-click is dropped with the first, and fast clicks at one spot that
+  began on something else stay dropped until you pause.
+- **A search that ends right after a click on the selected entry keeps its
+  results.** A click on the selected entry deselects it one double-click
+  interval later, and that cleared the search results too, also when they
+  had come up in the meantime.
 - **An entry moved to a name that a folder already has is refused.** With
   Git and the native backend, moving or renaming an entry to where a folder
   of the same name was (for `wifi` into `team/`, a folder `team/wifi.gpg/`)

@@ -39,6 +39,7 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
+#include <QMouseEvent>
 #include <QPalette>
 #include <QPlainTextEdit>
 #include <QPointer>
@@ -52,6 +53,7 @@
 #include <QShortcut>
 #include <QSortFilterProxyModel>
 #include <QStatusBar>
+#include <QStyleHints>
 #include <QSystemTrayIcon>
 #include <QTemporaryDir>
 #include <QTextBlock>
@@ -476,6 +478,8 @@ private Q_SLOTS:
   void failedPushAfterASaveStaysOnScreen();
   void refreshAfterPushGivesWayToTheUser();
   void doubleClickEditsAnEntryButNotAFolder();
+  void aDoubleClickOnASearchResultOpensThatResultOnly();
+  void aDoubleClickOnAProfileOpensNoEntry();
   void aCopyOutOfTheEditorIsAutocleared();
   void pullAndPushRunGitInTheStore();
   void grepModeChangesTheSearchBox();
@@ -1128,6 +1132,60 @@ auto selectEntry(MainWindow *window, const QString &storeDir,
                                   false);
   tree->setCurrentIndex(shownIndexFor(tree, path));
   return true;
+}
+
+/**
+ * @brief Send one mouse event for the left button to a widget, as Qt
+ *        delivers it, on the clock that QTest's own mouse events use. Qt
+ *        hands the second press of a double-click on as a
+ *        QEvent::MouseButtonDblClick when the first went to a widget of the
+ *        same window, and as a plain press when it went to another window:
+ *        a list, a menu, a dialog.
+ * @param target The widget; for a view, its viewport.
+ * @param type Press, double-click press, release or move.
+ * @param global Position on the screen.
+ * @param buttons The buttons held after the event.
+ * @param after Time since the mouse event before it, by its time stamp,
+ *        in ms.
+ */
+void sendMouse(QWidget *target, QEvent::Type type, const QPoint &global,
+               Qt::MouseButtons buttons, int after) {
+  QMouseEvent event(type, QPointF(target->mapFromGlobal(global)),
+                    QPointF(global), Qt::LeftButton, buttons, Qt::NoModifier);
+  QTest::lastMouseTimestamp += after;
+  event.setTimestamp(static_cast<quint64>(QTest::lastMouseTimestamp));
+  QApplication::sendEvent(target, &event);
+}
+
+/**
+ * @brief A left click: a press and, 20 ms later, its release.
+ * @param target The widget; for a view, its viewport.
+ * @param global Position on the screen.
+ * @param after As for sendMouse(), for the press.
+ * @param press QEvent::MouseButtonDblClick for a click that Qt hands on as
+ *        the second of a double-click.
+ */
+void sendClick(QWidget *target, const QPoint &global, int after,
+               QEvent::Type press = QEvent::MouseButtonPress) {
+  sendMouse(target, press, global, Qt::LeftButton, after);
+  sendMouse(target, QEvent::MouseButtonRelease, global, Qt::NoButton, 20);
+}
+
+/// The double-click interval the tests with timed clicks run with, in ms,
+/// whatever the platform has: their stamps and waits are made for it.
+constexpr int kTestInterval = 400;
+
+/**
+ * @brief Whether two positions are further apart than a double-click
+ *        allows.
+ * @param a One position.
+ * @param b The other.
+ * @return true when a click at one is no double-click with one at the
+ *         other.
+ */
+auto apart(const QPoint &a, const QPoint &b) -> bool {
+  const int reach = QGuiApplication::styleHints()->mouseDoubleClickDistance();
+  return qAbs(a.x() - b.x()) > reach || qAbs(a.y() - b.y()) > reach;
 }
 
 /// Create <name>.gpg (folders included) in the store and wait until the
@@ -3857,6 +3915,464 @@ void tst_mainwindow::refreshAfterPushGivesWayToTheUser() {
                                   QStringLiteral("mail")));
            }),
            bank);
+#endif
+}
+
+/**
+ * @brief A click on a content search result shows the tree where the
+ *        results were. The second click of a double-click, and a third,
+ *        land on the tree row now under the pointer: another entry, which
+ *        was shown (and copied with "Always copy") or opened for editing.
+ *        The same the other way round: the results appear where the tree
+ *        was when a search ends between two clicks on the tree, and other
+ *        results when a second search ends.
+ */
+void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  QTemporaryDir scratch;
+  QVERIFY(scratch.isValid());
+  QVERIFY(!rebuildWithFakeGpg(scratch, [](AppSettings &s) {
+             s.useGrepSearch = true;
+           }).isEmpty());
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  const QDir store(m_storeDir.path());
+  const QString otherPath = store.filePath(QStringLiteral("dc-a-other.gpg"));
+  const QString resultPath = store.filePath(QStringLiteral("dc-b-result.gpg"));
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("dc-a-other")));
+  QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
+                      QStringLiteral("dc-b-result")));
+  // The tree lists again after the writes; rows are looked up after it.
+  QVERIFY(waitForQuietTree());
+  Pass *pass = QtPassSettings::getPass();
+  QSignalSpy shown(pass, &Pass::finishedShow);
+  // The clicks below are fast or slow by their time stamps, and the waits
+  // are for what goes by the clock.
+  QStyleHints *hints = QGuiApplication::styleHints();
+  const auto restoreInterval =
+      qScopeGuard([hints, was = hints->mouseDoubleClickInterval()] {
+        hints->setMouseDoubleClickInterval(was);
+      });
+  hints->setMouseDoubleClickInterval(kTestInterval);
+  const int interval = kTestInterval;
+  QWidget *rows = treeView()->viewport();
+  const auto otherSpot = [&] {
+    return rows->mapToGlobal(
+        treeView()->visualRect(shownIndexFor(treeView(), otherPath)).center());
+  };
+
+  // The user once clicked the other entry in the tree: the row QTreeView
+  // takes a double-click or a lone release for.
+  treeView()->scrollTo(shownIndexFor(treeView(), otherPath));
+  sendClick(rows, otherSpot(), 1000);
+  QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), otherPath));
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the click decrypts it");
+  QTRY_VERIFY(treeView()->isEnabled());
+
+  auto *grep = m_window->findChild<QToolButton *>(QStringLiteral("grepButton"));
+  auto *results =
+      m_window->findChild<QTreeWidget *>(QStringLiteral("grepResultsList"));
+  QVERIFY(grep != nullptr && results != nullptr);
+  QWidget *lines = results->viewport();
+  grep->setChecked(true);
+  QSignalSpy finished(pass, &Pass::finishedGrep);
+  const auto search = [&]() -> QTreeWidgetItem * {
+    finished.clear();
+    searchBox()->setText(QStringLiteral("really encrypted"));
+    if (!QMetaObject::invokeMethod(m_window.data(), "on_lineEdit_returnPressed",
+                                   Qt::DirectConnection) ||
+        !(finished.count() == 1 || finished.wait(10000))) {
+      return nullptr;
+    }
+    for (int i = 0; i < results->topLevelItemCount(); ++i) {
+      QTreeWidgetItem *entry = results->topLevelItem(i);
+      if (entry->text(0) == QLatin1String("dc-b-result") &&
+          entry->childCount() == 1) {
+        return entry->child(0);
+      }
+    }
+    return nullptr;
+  };
+  const auto onLine = [&](QTreeWidgetItem *item) {
+    return lines->mapToGlobal(results->visualItemRect(item).center());
+  };
+  QTreeWidgetItem *line = search();
+  QVERIFY2(line != nullptr, "the search must find the result's line");
+  QTRY_VERIFY(results->isVisible());
+  // The results have been there for a while when the user clicks one.
+  QTest::qWait(interval + 100);
+
+  int dialogs = 0;
+  ModalDriver driver([&dialogs](QWidget *w) {
+    ++dialogs;
+    if (auto *dialog = qobject_cast<PasswordDialog *>(w)) {
+      dialog->reject();
+      return;
+    }
+    answerBox(QMessageBox::Ok)(w);
+  });
+
+  // First click: on the result. The tree is back, on the result's entry.
+  shown.clear();
+  const QPoint first = onLine(line);
+  QVERIFY(lines->rect().contains(lines->mapFromGlobal(first)));
+  sendClick(lines, first, 1000);
+  QVERIFY(treeView()->isVisible());
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the result is decrypted");
+  QTRY_VERIFY(treeView()->isEnabled());
+  QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), resultPath));
+  // All that took longer than an interval, as on a slow machine. The
+  // second click was made 150 ms after the first all the same, and lands
+  // on the tree row now under the pointer. Not at the spot of the first
+  // one here: only the change of rows in between says whose click it is.
+  QTest::qWait(interval + 100);
+  QPoint second = otherSpot();
+  if (!apart(second, first)) {
+    second += QPoint(12, 0);
+  }
+  QVERIFY(rows->rect().contains(rows->mapFromGlobal(second)));
+  QCOMPARE(treeView()->indexAt(rows->mapFromGlobal(second)),
+           shownIndexFor(treeView(), otherPath));
+  shown.clear();
+  sendClick(rows, second, 130);
+  // A third at that spot, and a fourth as Qt hands a double-click on.
+  sendClick(rows, second, 130);
+  sendClick(rows, second, 130, QEvent::MouseButtonDblClick);
+  QTest::qWait(200);
+  QVERIFY2(dialogs == 0, "the other entry was opened for editing");
+  QVERIFY2(shown.isEmpty(), "the other entry was decrypted");
+  QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), resultPath));
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+
+  // After a pause, a double-click made on the tree itself edits its row.
+  sendClick(rows, second, 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the click decrypts it");
+  QTRY_VERIFY(treeView()->isEnabled());
+  sendClick(rows, second, 100, QEvent::MouseButtonDblClick);
+  QCOMPARE(dialogs, 1);
+  QTRY_VERIFY(treeView()->isEnabled());
+
+  // The other way round: a search ends between the two clicks of a
+  // double-click on the tree, and the results lie where the tree was.
+  shown.clear();
+  second = rows->mapToGlobal(
+      treeView()->visualRect(shownIndexFor(treeView(), resultPath)).center());
+  sendClick(rows, second, 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the click decrypts it");
+  QTRY_VERIFY(treeView()->isEnabled());
+  line = search();
+  QVERIFY2(line != nullptr, "the second search must find the line too");
+  QTRY_VERIFY(results->isVisible());
+  QVERIFY(!treeView()->isVisible());
+  QTest::qWait(interval + 100);
+  shown.clear();
+  QPoint onResult = onLine(line);
+  if (!apart(onResult, second)) {
+    onResult += QPoint(12, 0);
+  }
+  QCOMPARE(results->itemAt(lines->mapFromGlobal(onResult)), line);
+  sendClick(lines, onResult, 130);
+  sendClick(lines, onResult, 130, QEvent::MouseButtonDblClick);
+  QTest::qWait(200);
+  QVERIFY2(shown.isEmpty(), "the result under the pointer was opened");
+  QVERIFY2(results->isVisible(), "the results must still be there");
+
+  // A second search ends while the results of the first are shown: other
+  // lines under the pointer, in the same list. The click before it was on
+  // the search box.
+  const QPoint beside = searchBox()->mapToGlobal(searchBox()->rect().center());
+  sendClick(searchBox(), beside, 1000);
+  QVERIFY(results->isVisible());
+  line = search();
+  QVERIFY2(line != nullptr, "the third search must find the line too");
+  QVERIFY(results->isVisible());
+  QTest::qWait(interval + 100);
+  onResult = onLine(line);
+  QVERIFY(apart(onResult, beside));
+  sendClick(lines, onResult, 130);
+  QTest::qWait(200);
+  QVERIFY2(shown.isEmpty(), "a line of the new results was opened");
+  QVERIFY2(results->isVisible(), "the results must still be there");
+
+  // The progress of a re-encryption lay over the results and went away by
+  // itself: a click on its way to it, with none before it, opens no line.
+  QTest::qWait(interval + 100);
+  m_window->startReencryptPath();
+  m_window->endReencryptPath();
+  sendClick(lines, onLine(line), 1000);
+  QTest::qWait(200);
+  QVERIFY2(shown.isEmpty(), "a line was opened as the progress went away");
+  QVERIFY2(results->isVisible(), "the results must still be there");
+
+  // After a pause a click on the result opens it.
+  QTest::qWait(interval + 100);
+  sendClick(lines, onLine(line), 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the result is decrypted");
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+  QVERIFY(treeView()->isVisible());
+  QTRY_VERIFY(treeView()->isEnabled());
+
+  // The second click as Qt hands it on when the first was on the list:
+  // the second press of a double-click. Taken, it opens a row of the tree
+  // for editing or shows it.
+  QTest::qWait(interval + 100);
+  shown.clear();
+  const int dialogsBefore = dialogs;
+  sendClick(rows, otherSpot(), 130, QEvent::MouseButtonDblClick);
+  QTest::qWait(200);
+  QCOMPARE(dialogs, dialogsBefore);
+  QVERIFY2(shown.isEmpty(), "the other entry was decrypted");
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+
+  // A search that finds nothing leaves the tree where it is: nothing has
+  // changed under the pointer, and a click right after it is taken.
+  QTest::qWait(interval + 100);
+  finished.clear();
+  searchBox()->setText(QStringLiteral("no entry holds these words"));
+  QVERIFY(QMetaObject::invokeMethod(
+      m_window.data(), "on_lineEdit_returnPressed", Qt::DirectConnection));
+  QVERIFY(finished.count() == 1 || finished.wait(10000));
+  QVERIFY(treeView()->isVisible());
+  QTRY_VERIFY(treeView()->isEnabled());
+  shown.clear();
+  sendClick(rows, otherSpot(), 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000),
+           "a click after a search without matches was not taken");
+  QTRY_VERIFY(treeView()->isEnabled());
+
+  // The store is listed again between the two clicks of a double-click on
+  // the tree: an entry was added, and the row above moved down under the
+  // pointer. Nothing tells the guard but the row itself.
+  QTest::qWait(interval + 100);
+  const QPoint spot = rows->mapToGlobal(
+      treeView()->visualRect(shownIndexFor(treeView(), resultPath)).center());
+  sendClick(rows, spot, 1000);
+  QTRY_VERIFY(treeView()->isEnabled());
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+  {
+    QFile added(store.filePath(QStringLiteral("aaa-added.gpg")));
+    QVERIFY(added.open(QIODevice::WriteOnly));
+    QVERIFY(added.write("not really encrypted") > 0);
+  }
+  const QString addedPath = store.filePath(QStringLiteral("aaa-added.gpg"));
+  QTRY_VERIFY(shownIndexFor(treeView(), addedPath).isValid());
+  QTRY_VERIFY(treeView()->indexAt(rows->mapFromGlobal(spot)) !=
+              shownIndexFor(treeView(), resultPath));
+  QVERIFY(treeView()->indexAt(rows->mapFromGlobal(spot)).isValid());
+  shown.clear();
+  const int dialogsThen = dialogs;
+  sendClick(rows, spot, 150, QEvent::MouseButtonDblClick);
+  QTest::qWait(200);
+  QCOMPARE(dialogs, dialogsThen);
+  QVERIFY2(shown.isEmpty(), "the row that moved under the pointer was opened");
+  QCOMPARE(passwordName()->text(), QStringLiteral("dc-b-result"));
+  QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), resultPath));
+
+  // A click on the selected row deselects it an interval later, which
+  // clears a search. Not one that ended in that interval: the tree is
+  // hidden by then, and what it had pending went with it. With an
+  // interval that the search ends well within on any machine.
+  const int longInterval = 3000;
+  QTest::qWait(interval + 100);
+  QVERIFY(treeView()->currentIndex().isValid());
+  const QPoint onCurrent = rows->mapToGlobal(
+      treeView()->visualRect(treeView()->currentIndex()).center());
+  hints->setMouseDoubleClickInterval(longInterval);
+  sendClick(rows, onCurrent, 1000);
+  line = search();
+  hints->setMouseDoubleClickInterval(interval);
+  QVERIFY2(line != nullptr, "the last search must find the line too");
+  QTRY_VERIFY(results->isVisible());
+  QTest::qWait(longInterval + 200);
+  QVERIFY2(results->isVisible() && results->topLevelItemCount() > 0,
+           "the results were lost to the pending deselect");
+  grep->setChecked(false);
+#endif
+}
+
+/**
+ * @brief The profile selector's list hangs over the tree. A double-click
+ *        on a profile switches with the first click; the second landed on
+ *        an entry of the store just opened, which was shown and, with
+ *        "Always copy", copied. On the profile that is active already
+ *        nothing switches, and the second click landed on an entry all the
+ *        same. So it did after OK in Settings, which lies over the tree
+ *        too.
+ */
+void tst_mainwindow::aDoubleClickOnAProfileOpensNoEntry() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as the gpg stand-in");
+#else
+  QTemporaryDir other;
+  QTemporaryDir scratch;
+  QVERIFY(other.isValid() && scratch.isValid());
+  Profiles profiles;
+  Profile mainProfile;
+  mainProfile.path = QDir::cleanPath(m_storeDir.path());
+  Profile otherProfile;
+  otherProfile.path = QDir::cleanPath(other.path());
+  profiles.insert(QStringLiteral("main"), mainProfile);
+  profiles.insert(QStringLiteral("other"), otherProfile);
+  QtPassSettings::setProfiles(profiles);
+  const auto restore = qScopeGuard([this] {
+    m_window.reset();
+    QtPassSettings::setProfiles({});
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile.clear();
+    s.passStore = QDir::cleanPath(m_storeDir.path());
+    QtPassSettings::save(s);
+  });
+  QVERIFY(!rebuildWithFakeGpg(scratch, [](AppSettings &s) {
+             s.activeProfile = QStringLiteral("main");
+           }).isEmpty());
+  m_window->show();
+  QVERIFY(QTest::qWaitForWindowExposed(m_window.data()));
+  const QString entryPath =
+      QDir(m_storeDir.path()).filePath(QStringLiteral("ps-entry.gpg"));
+  {
+    QFile f(entryPath);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("not really encrypted");
+  }
+  auto *box = m_window->findChild<QComboBox *>(QStringLiteral("profileBox"));
+  QVERIFY(box != nullptr);
+  QCOMPARE(box->currentText(), QStringLiteral("main"));
+  box->setCurrentText(QStringLiteral("other"));
+  QCOMPARE(QtPassSettings::load().activeProfile, QStringLiteral("other"));
+  QSignalSpy shown(QtPassSettings::getPass(), &Pass::finishedShow);
+  QStyleHints *hints = QGuiApplication::styleHints();
+  const auto restoreInterval =
+      qScopeGuard([hints, was = hints->mouseDoubleClickInterval()] {
+        hints->setMouseDoubleClickInterval(was);
+      });
+  hints->setMouseDoubleClickInterval(kTestInterval);
+  const int interval = kTestInterval;
+  QWidget *rows = treeView()->viewport();
+  // The selector's list, which gets the clicks on a profile. Not shown
+  // here: the clicks are sent to it, and the switch is made by hand. It
+  // lies over the window, as far as the guard can tell.
+  box->view()->window()->setGeometry(m_window->geometry());
+  box->view()->setGeometry(box->view()->window()->rect());
+  QWidget *list = box->view()->viewport();
+  list->setGeometry(box->view()->rect());
+  const auto onEntry = [&] {
+    return rows->mapToGlobal(
+        treeView()->visualRect(shownIndexFor(treeView(), entryPath)).center());
+  };
+  const auto nothingOpened = [&](const char *what) {
+    QTest::qWait(200);
+    const bool ok = shown.isEmpty() && !treeView()->currentIndex().isValid();
+    if (!ok) {
+      qWarning("%s: an entry was opened", what);
+    }
+    return ok;
+  };
+
+  // First click: on "main" in the list, above the tree. Listing the store
+  // takes longer than an interval, as a large store does; the second click
+  // was made 150 ms after the first, and lands on an entry.
+  const QPoint onProfile = box->mapToGlobal(box->rect().center());
+  sendClick(list, onProfile, 1000);
+  box->setCurrentText(QStringLiteral("main"));
+  QCOMPARE(QtPassSettings::load().activeProfile, QStringLiteral("main"));
+  QTRY_VERIFY_WITH_TIMEOUT(shownIndexFor(treeView(), entryPath).isValid(),
+                           10000);
+  treeView()->scrollTo(shownIndexFor(treeView(), entryPath));
+  QVERIFY(rows->rect().contains(rows->mapFromGlobal(onEntry())));
+  QVERIFY(apart(onEntry(), onProfile));
+  QTest::qWait(interval + 100);
+  sendClick(rows, onEntry(), 130);
+  QVERIFY(nothingOpened("after a switch"));
+
+  // The profile that is active already: nothing changes, the list goes
+  // away, and the second click lands on the entry that lay under it.
+  QVERIFY(list->rect().contains(list->mapFromGlobal(onEntry())));
+  sendClick(list, onEntry(), 1000);
+  sendClick(rows, onEntry(), 130);
+  QVERIFY(nothingOpened("on the active profile"));
+
+  // OK in Settings: the dialog lay over the tree. The second click of a
+  // double-click on the button, handled after the store was set again.
+  {
+    ModalDriver driver([](QWidget *w) {
+      if (auto *dialog = qobject_cast<ConfigDialog *>(w)) {
+        dialog->accept();
+        return;
+      }
+      answerBox(QMessageBox::Ok)(w);
+    });
+    sendClick(list, onProfile, 1000);
+    QVERIFY(m_window->config());
+  }
+  QTRY_VERIFY_WITH_TIMEOUT(shownIndexFor(treeView(), entryPath).isValid(),
+                           10000);
+  treeView()->scrollTo(shownIndexFor(treeView(), entryPath));
+  QVERIFY(apart(onEntry(), onProfile));
+  QTest::qWait(interval + 100);
+  sendClick(rows, onEntry(), 130);
+  QVERIFY(nothingOpened("after Settings"));
+
+  // A click there that is no second click is for the entry.
+  sendClick(rows, onEntry(), 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), "the click decrypts it");
+  QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), entryPath));
+  QTRY_VERIFY(treeView()->isEnabled());
+
+  // What lies over the tree and goes away by itself, not at a click: the
+  // progress of a re-encryption, and the dialog of an entry once it is
+  // saved. A click on its way to either, with none before it, is not for
+  // the row that comes up under it.
+  const auto lone = [&](const char *what) {
+    treeView()->setCurrentIndex(QModelIndex());
+    QTest::qWait(interval + 100);
+    shown.clear();
+    return what;
+  };
+  const char *what = lone("after a re-encryption");
+  m_window->startReencryptPath();
+  m_window->endReencryptPath();
+  sendClick(rows, onEntry(), 1000);
+  QVERIFY(nothingOpened(what));
+  // Nothing went away when no progress was shown: the click is for a row.
+  what = lone("no progress to go away");
+  m_window->endReencryptPath();
+  sendClick(rows, onEntry(), 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), what);
+  QTRY_VERIFY(treeView()->isEnabled());
+  what = lone("after an entry was saved");
+  {
+    ModalDriver driver([](QWidget *w) {
+      if (auto *dialog = qobject_cast<PasswordDialog *>(w)) {
+        // As when the save ended; nothing is written here.
+        dialog->done(QDialog::Accepted);
+        return;
+      }
+      answerBox(QMessageBox::Ok)(w);
+    });
+    m_window->addPassword();
+  }
+  sendClick(rows, onEntry(), 1000);
+  QVERIFY(nothingOpened(what));
+  // A dialog the user closed with Cancel went away at a click: the next
+  // one, somewhere else, is for a row.
+  what = lone("after Cancel");
+  {
+    ModalDriver driver([](QWidget *w) {
+      if (auto *dialog = qobject_cast<PasswordDialog *>(w)) {
+        dialog->reject();
+        return;
+      }
+      answerBox(QMessageBox::Ok)(w);
+    });
+    m_window->addPassword();
+  }
+  sendClick(rows, onEntry(), 1000);
+  QVERIFY2(shown.count() == 1 || shown.wait(5000), what);
+  QTRY_VERIFY(treeView()->isEnabled());
 #endif
 }
 

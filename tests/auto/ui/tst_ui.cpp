@@ -3,6 +3,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QContextMenuEvent>
 #include <QCoreApplication>
 #include <QDialog>
 #include <QDir>
@@ -12,15 +13,20 @@
 #include <QImage>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPainter>
 #include <QPlainTextEdit>
 #include <QPointer>
+#include <QPointingDevice>
 #include <QSignalSpy>
 #include <QSpinBox>
 #include <QStandardItemModel>
 #include <QStyleHints>
 #include <QTemporaryDir>
+#include <QThread>
 #include <QTimer>
+#include <QTreeView>
+#include <QVBoxLayout>
 #include <QtTest>
 
 #include "../../../src/appsettings.h"
@@ -32,8 +38,200 @@
 #include "../../../src/qpushbuttonwithclipboard.h"
 #include "../../../src/qtpass.h"
 #include "../../../src/qtpasssettings.h"
+#include "../../../src/strayclickguard.h"
 #include "../testsettings.h"
 #include "passwordconfiguration.h"
+
+/**
+ * @brief A tree as the store tree is set up (rows can be dragged) that
+ *        counts the drags it would start instead of starting them.
+ */
+class DragCountingTree : public QTreeView {
+public:
+  /** @brief How often startDrag() ran. */
+  int drags = 0;
+
+protected:
+  /** @brief Count, and start no drag. */
+  void startDrag(Qt::DropActions /*supportedActions*/) override { ++drags; }
+};
+
+/**
+ * @brief What lies over a view and goes away at a click on it, as the
+ *        search results do.
+ */
+class HidesOnPress : public QWidget {
+public:
+  using QWidget::QWidget;
+
+protected:
+  /**
+   * @brief Take the press and go.
+   * @param event The press.
+   */
+  void mousePressEvent(QMouseEvent *event) override {
+    hide();
+    event->accept();
+  }
+};
+
+/**
+ * @brief Counts the button presses that reach the object it filters for.
+ */
+class PressCounter : public QObject {
+public:
+  int count = 0; ///< Presses seen.
+
+protected:
+  /**
+   * @brief Count a press; filter nothing.
+   * @param watched The object filtered for.
+   * @param event Its event.
+   * @return false.
+   */
+  auto eventFilter(QObject *watched, QEvent *event) -> bool override {
+    if (event->type() == QEvent::MouseButtonPress) {
+      ++count;
+    }
+    return QObject::eventFilter(watched, event);
+  }
+};
+
+/**
+ * @brief Send one mouse event to a widget, as Qt delivers it, on the clock
+ *        that QTest's own mouse events use.
+ * @param target The widget; for a view, its viewport.
+ * @param type Press, release, move or the second press of a double-click.
+ * @param global Position on the screen.
+ * @param button The button the event is about (none for a move).
+ * @param buttons The buttons held once the event is applied.
+ * @param after Milliseconds after the mouse event before this one, for its
+ *        time stamp; negative for an event without a time stamp.
+ * @param device What the event comes from: the mouse, or a touch screen.
+ */
+static void sendMouse(
+    QWidget *target, QEvent::Type type, const QPoint &global,
+    Qt::MouseButton button, Qt::MouseButtons buttons, int after,
+    const QPointingDevice *device = QPointingDevice::primaryPointingDevice()) {
+  QMouseEvent event(type, QPointF(target->mapFromGlobal(global)),
+                    QPointF(global), button, buttons, Qt::NoModifier, device);
+  if (after >= 0) {
+    QTest::lastMouseTimestamp += after;
+    event.setTimestamp(static_cast<quint64>(QTest::lastMouseTimestamp));
+  }
+  QApplication::sendEvent(target, &event);
+}
+
+/**
+ * @brief A left click: a press and, 20 ms later, its release.
+ * @param target The widget; for a view, its viewport.
+ * @param global Position on the screen.
+ * @param after As for sendMouse(), for the press.
+ * @param press QEvent::MouseButtonDblClick for a click that Qt hands on as
+ *        the second of a double-click. Qt does so when the first press
+ *        went to a widget of the same window; after one to another window
+ *        (a list, a menu, a dialog) the second is a plain press.
+ * @param device As for sendMouse().
+ */
+static void sendClick(
+    QWidget *target, const QPoint &global, int after,
+    QEvent::Type press = QEvent::MouseButtonPress,
+    const QPointingDevice *device = QPointingDevice::primaryPointingDevice()) {
+  sendMouse(target, press, global, Qt::LeftButton, Qt::LeftButton, after,
+            device);
+  sendMouse(target, QEvent::MouseButtonRelease, global, Qt::LeftButton,
+            Qt::NoButton, after < 0 ? -1 : 20, device);
+}
+
+/**
+ * @brief A tree as the store tree is set up, six rows, guarded, in a frame
+ *        as the main window holds it, and shown. While it lives the
+ *        double-click interval is kInterval, whatever the platform has.
+ */
+struct GuardedTree {
+  /// The double-click interval the tests run with, in ms.
+  static constexpr int kInterval = 400;
+  /// Between two clicks that have nothing to do with each other, in ms.
+  static constexpr int kPause = 3 * kInterval;
+  QWidget frame;            ///< What holds the view.
+  DragCountingTree view;    ///< The guarded view.
+  QStandardItemModel model; ///< Its six rows.
+  StrayClickGuard *guard;   ///< Its guard.
+  /// What lies over the view at times: a list, a menu, a dialog.
+  QWidget over;
+  int platformInterval; ///< The interval to put back.
+
+  GuardedTree()
+      : model(6, 1), guard(nullptr),
+        platformInterval(
+            QGuiApplication::styleHints()->mouseDoubleClickInterval()) {
+    QGuiApplication::styleHints()->setMouseDoubleClickInterval(kInterval);
+    fill();
+    view.setModel(&model);
+    // As the store tree: rows can be dragged, a double-click opens no
+    // editor.
+    view.setEditTriggers(QAbstractItemView::NoEditTriggers);
+    view.setDragEnabled(true);
+    view.setDragDropMode(QAbstractItemView::InternalMove);
+    auto *layout = new QVBoxLayout(&frame);
+    layout->addWidget(&view);
+    // Room for the six rows, whatever the font and the style: fits() says
+    // whether it was enough.
+    frame.resize(260, 120 + 8 * view.sizeHintForRow(0));
+    guard = new StrayClickGuard(&view);
+    frame.show();
+    // It lies over all of the frame; the events for it are sent by hand.
+    over.setParent(&frame);
+    over.setGeometry(frame.rect());
+    over.hide();
+    // Stamps start above zero, which means "no time stamp".
+    QTest::lastMouseTimestamp += kPause;
+  }
+  ~GuardedTree() {
+    over.setParent(nullptr);
+    view.setParent(nullptr);
+    QGuiApplication::styleHints()->setMouseDoubleClickInterval(
+        platformInterval);
+  }
+  Q_DISABLE_COPY_MOVE(GuardedTree)
+
+  /** @brief Put the six rows in the model. */
+  void fill() {
+    for (int i = 0; i < 6; ++i) {
+      model.setItem(i, 0, new QStandardItem(QStringLiteral("row %1").arg(i)));
+    }
+  }
+  /**
+   * @brief Whether the six rows lie in the viewport, so a click on each
+   *        reaches it.
+   * @return true when they do.
+   */
+  [[nodiscard]] auto fits() const -> bool {
+    return rows()->rect().contains(view.visualRect(model.index(5, 0)));
+  }
+
+  /**
+   * @brief The viewport, which gets the mouse events.
+   * @return The viewport of the guarded view.
+   */
+  [[nodiscard]] auto rows() const -> QWidget * { return view.viewport(); }
+  /**
+   * @brief The middle of a row.
+   * @param row The row.
+   * @return Its position on the screen.
+   */
+  [[nodiscard]] auto at(int row) const -> QPoint {
+    return rows()->mapToGlobal(view.visualRect(model.index(row, 0)).center());
+  }
+  /**
+   * @brief The index of a row.
+   * @param row The row.
+   * @return Its index.
+   */
+  [[nodiscard]] auto index(int row) const -> QModelIndex {
+    return model.index(row, 0);
+  }
+};
 
 class tst_ui : public QObject {
   Q_OBJECT
@@ -124,6 +322,14 @@ private Q_SLOTS:
   void deselectableTreeViewFollowsTheRowAClickHandlerMoves();
   void deselectableTreeViewSecondClickCancelsPendingDeselect();
   void deselectableTreeViewArrowClickKeepsSelection();
+  void deselectableTreeViewForgetsAClickWhenHidden();
+  void strayClickGuardDropsTheRestOfADoubleClickThatBeganElsewhere();
+  void strayClickGuardGoesByWhenAPressWasMade();
+  void strayClickGuardDropsAReleaseWithoutItsPress();
+  void strayClickGuardLetsAClickAgainThrough();
+  void strayClickGuardKnowsTheRowUnderThePointer();
+  void strayClickGuardsShareWhatTheySee();
+  void strayClickGuardDropsWhatQtDeliversAfterAClickElsewhere();
 };
 
 /**
@@ -1331,6 +1537,791 @@ void tst_ui::deselectableTreeViewSecondClickCancelsPendingDeselect() {
   QCOMPARE(spy.count(), 0);
   QVERIFY2(view.selectionModel()->isSelected(second),
            "the second row must stay selected");
+}
+
+/**
+ * @brief A click on the selected row deselects it one double-click
+ *        interval later, and MainWindow then clears the search results
+ *        too. When the tree was hidden in that time (a search ended and
+ *        its results took the tree's place), the click is forgotten: the
+ *        results went with it.
+ */
+void tst_ui::deselectableTreeViewForgetsAClickWhenHidden() {
+  QStyleHints *hints = QGuiApplication::styleHints();
+  const auto restoreInterval =
+      qScopeGuard([hints, was = hints->mouseDoubleClickInterval()] {
+        hints->setMouseDoubleClickInterval(was);
+      });
+  hints->setMouseDoubleClickInterval(200);
+  DeselectableTreeView view(nullptr);
+  QStandardItemModel model(3, 1);
+  view.setModel(&model);
+  view.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&view));
+  QSignalSpy emptyClicked(&view, &DeselectableTreeView::emptyClicked);
+  const QPoint onRow = view.visualRect(model.index(1, 0)).center();
+
+  view.setCurrentIndex(model.index(1, 0));
+  QTest::mouseClick(view.viewport(), Qt::LeftButton, Qt::NoModifier, onRow);
+  view.hide();
+  QTest::qWait(300);
+  QCOMPARE(emptyClicked.count(), 0);
+  QCOMPARE(view.currentIndex(), model.index(1, 0));
+  // Shown, the same click deselects the row.
+  view.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&view));
+  QTest::mouseClick(view.viewport(), Qt::LeftButton, Qt::NoModifier, onRow);
+  QTRY_COMPARE(emptyClicked.count(), 1);
+  QVERIFY(!view.currentIndex().isValid());
+}
+
+/**
+ * @brief A list, a menu or a dialog lies over the view and goes away with
+ *        a click. The second click of a double-click reaches the view
+ *        (as the second press of a double-click it never saw the first of
+ *        when what lay there is part of the window, as a plain press when
+ *        it was a window of its own),
+ *        followed by moves with the button held and a release. None of it
+ *        may select, click, double-click or drag a row, nor a third click
+ *        or a right-click at that spot. A click somewhere else, or after
+ *        an interval, is an ordinary click.
+ */
+void tst_ui::strayClickGuardDropsTheRestOfADoubleClickThatBeganElsewhere() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const QStyleHints *hints = QGuiApplication::styleHints();
+  const int interval = hints->mouseDoubleClickInterval();
+  const int reach = hints->mouseDoubleClickDistance();
+  QCOMPARE(interval, GuardedTree::kInterval);
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+  QSignalSpy doubleClicked(&t.view, &QTreeView::doubleClicked);
+
+  // The window coming up is no change under the pointer: a click at once
+  // is taken.
+  QTest::mouseClick(t.rows(), Qt::LeftButton, Qt::NoModifier,
+                    t.view.visualRect(t.index(5)).center());
+  QCOMPARE(clicked.count(), 1);
+  clicked.clear();
+  t.view.setCurrentIndex(t.index(0));
+
+  // First click: on what lies over row 1. The press made long before was
+  // on row 5, far from here: with it a move of one pixel starts a drag of
+  // the selected row.
+  sendClick(&t.over, t.at(1), 1000);
+  sendMouse(t.rows(), QEvent::MouseButtonDblClick, t.at(1), Qt::LeftButton,
+            Qt::LeftButton, 130);
+  sendMouse(t.rows(), QEvent::MouseMove, t.at(1) + QPoint(1, 0), Qt::NoButton,
+            Qt::LeftButton, 10);
+  sendMouse(t.rows(), QEvent::MouseMove, t.at(1) + QPoint(2, 1), Qt::NoButton,
+            Qt::LeftButton, 10);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(1) + QPoint(2, 1),
+            Qt::LeftButton, Qt::NoButton, 10);
+  QVERIFY2(t.view.drags == 0, "a drag of the selected entry began");
+  QCOMPARE(doubleClicked.count(), 0);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+  QVERIFY(!t.view.selectionModel()->isSelected(t.index(1)));
+  // A move with no button held is no part of a gesture: the view gets it.
+  t.view.setMouseTracking(true);
+  QSignalSpy entered(&t.view, &QAbstractItemView::entered);
+  sendMouse(t.rows(), QEvent::MouseMove, t.at(3), Qt::NoButton, Qt::NoButton,
+            10);
+  QCOMPARE(entered.count(), 1);
+  t.view.setMouseTracking(false);
+
+  // A third and a fourth click at that spot belong to the series, and so
+  // does a right-click with its menu, also where the menu comes with the
+  // release.
+  t.view.setContextMenuPolicy(Qt::CustomContextMenu);
+  QSignalSpy menu(&t.view, &QWidget::customContextMenuRequested);
+  sendClick(t.rows(), t.at(1) + QPoint(reach, 0), 130);
+  sendClick(t.rows(), t.at(1), 130);
+  QContextMenuEvent byMouse(QContextMenuEvent::Mouse,
+                            t.rows()->mapFromGlobal(t.at(1)), t.at(1));
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(1), Qt::RightButton,
+            Qt::RightButton, 130);
+  QApplication::sendEvent(t.rows(), &byMouse);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(1), Qt::RightButton,
+            Qt::NoButton, 3000);
+  QApplication::sendEvent(t.rows(), &byMouse);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(menu.count(), 0);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+  // The menu key is no click.
+  QContextMenuEvent byKey(QContextMenuEvent::Keyboard,
+                          t.rows()->mapFromGlobal(t.at(0)), t.at(0));
+  QApplication::sendEvent(t.rows(), &byKey);
+  QCOMPARE(menu.count(), 1);
+
+  // The series ended with that pause: the next click is for the row.
+  sendClick(t.rows(), t.at(1), 100);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+  // So is a double-click the view saw both presses of, and its menu.
+  sendClick(t.rows(), t.at(1), 100, QEvent::MouseButtonDblClick);
+  QCOMPARE(doubleClicked.count(), 1);
+  QCOMPARE(doubleClicked.first().first().toModelIndex(), t.index(1));
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(1), Qt::RightButton,
+            Qt::RightButton, 1000);
+  QApplication::sendEvent(t.rows(), &byMouse);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(1), Qt::RightButton,
+            Qt::NoButton, 20);
+  QCOMPARE(menu.count(), 2);
+  // Where the menu comes with the release, it comes after it.
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(1), Qt::RightButton,
+            Qt::RightButton, 1000);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(1), Qt::RightButton,
+            Qt::NoButton, 20);
+  QApplication::sendEvent(t.rows(), &byMouse);
+  QCOMPARE(menu.count(), 3);
+  // A drag the view saw the press of still starts.
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(1), Qt::LeftButton,
+            Qt::LeftButton, 1000);
+  for (int step = 1; step <= 3; ++step) {
+    sendMouse(t.rows(), QEvent::MouseMove, t.at(1) + QPoint(0, 20 * step),
+              Qt::NoButton, Qt::LeftButton, 10);
+  }
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(4), Qt::LeftButton,
+            Qt::NoButton, 10);
+  QCOMPARE(t.view.drags, 1);
+
+  // Where: a click on the view right after one on what lies over it, but
+  // on another row, is a click the user moved the pointer for.
+  clicked.clear();
+  sendClick(&t.over, t.at(1), 1000);
+  sendClick(t.rows(), t.at(4), 130);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  // One double-click distance away is the same spot; a pixel more is not.
+  sendClick(&t.over, t.at(2), 1000);
+  sendClick(t.rows(), t.at(2) + QPoint(reach + 1, 0), 130);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+  sendClick(&t.over, t.at(3), 1000);
+  sendClick(t.rows(), t.at(3) + QPoint(0, reach), 130);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+  // A finger is given the room Qt gives a tap; a mouse is not.
+  const int tap = hints->touchDoubleTapDistance();
+  if (tap > reach) {
+    const QPointingDevice finger(QStringLiteral("finger"), 77,
+                                 QInputDevice::DeviceType::TouchScreen,
+                                 QPointingDevice::PointerType::Finger,
+                                 QInputDevice::Capability::Position, 1, 0);
+    sendClick(&t.over, t.at(5), 1000, QEvent::MouseButtonPress, &finger);
+    sendClick(t.rows(), t.at(5) + QPoint(tap, 0), 130, QEvent::MouseButtonPress,
+              &finger);
+    QCOMPARE(clicked.count(), 2);
+    sendClick(&t.over, t.at(5), 1000, QEvent::MouseButtonPress, &finger);
+    sendClick(t.rows(), t.at(5) + QPoint(tap + 1, 0), 130,
+              QEvent::MouseButtonPress, &finger);
+    QCOMPARE(clicked.count(), 3);
+    sendClick(&t.over, t.at(2), 1000);
+    sendClick(t.rows(), t.at(2) + QPoint(tap, 0), 130);
+    QCOMPARE(clicked.count(), 4);
+    clicked.clear();
+    sendClick(t.rows(), t.at(2), 1000);
+    sendClick(t.rows(), t.at(2), 1000);
+    QCOMPARE(clicked.count(), 2);
+  }
+  // When: press to press. One interval is no double-click any more, a
+  // millisecond less is one.
+  sendClick(&t.over, t.at(3), 1000);
+  sendClick(t.rows(), t.at(3), interval - 20);
+  QCOMPARE(clicked.count(), 3);
+  QCOMPARE(t.view.currentIndex(), t.index(3));
+  sendClick(&t.over, t.at(5), 1000);
+  sendClick(t.rows(), t.at(5), interval - 21);
+  QCOMPARE(clicked.count(), 3);
+  QCOMPARE(t.view.currentIndex(), t.index(3));
+  // What Qt hands on as the second press of a double-click is one: Qt has
+  // measured.
+  sendClick(&t.over, t.at(5), 1000);
+  sendClick(t.rows(), t.at(5), 5000, QEvent::MouseButtonDblClick);
+  QCOMPARE(doubleClicked.count(), 1);
+  QCOMPARE(clicked.count(), 3);
+
+  // A press that closes a popup is sent once more, to what lay under the
+  // popup: one press, and the view's. Its double-click is the view's too.
+  sendMouse(&t.over, QEvent::MouseButtonPress, t.at(0), Qt::LeftButton,
+            Qt::LeftButton, 1000);
+  sendClick(t.rows(), t.at(0), 0);
+  QCOMPARE(clicked.count(), 4);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+  sendClick(t.rows(), t.at(0), 100, QEvent::MouseButtonDblClick);
+  QCOMPARE(doubleClicked.count(), 2);
+  // With a release in between they are two presses, also with one time
+  // stamp: software can click that fast.
+  sendMouse(&t.over, QEvent::MouseButtonPress, t.at(4), Qt::LeftButton,
+            Qt::LeftButton, 1000);
+  sendMouse(&t.over, QEvent::MouseButtonRelease, t.at(4), Qt::LeftButton,
+            Qt::NoButton, 0);
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(4), Qt::LeftButton,
+            Qt::LeftButton, 0);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(4), Qt::LeftButton,
+            Qt::NoButton, 0);
+  QCOMPARE(clicked.count(), 4);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+  // A press outside a popup only closes it. Nothing lay over that spot:
+  // the click right after it there is for the row.
+  QWidget popup;
+  popup.setGeometry(QRect(t.at(5) + QPoint(3000, 3000), QSize(40, 40)));
+  sendClick(&popup, t.at(4), 1000);
+  sendClick(t.rows(), t.at(4), 130);
+  QCOMPARE(clicked.count(), 5);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  t.view.setCurrentIndex(t.index(0));
+
+  // A second button during a gesture shares its fate: dropped with it,
+  // and the click after it as well ...
+  clicked.clear();
+  const auto twoButtons = [&t](int after) {
+    sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(2), Qt::LeftButton,
+              Qt::LeftButton, after);
+    sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(2), Qt::RightButton,
+              Qt::LeftButton | Qt::RightButton, 20);
+    sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(2), Qt::RightButton,
+              Qt::LeftButton, 20);
+    sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(2), Qt::LeftButton,
+              Qt::NoButton, 20);
+  };
+  sendClick(&t.over, t.at(2), 1000);
+  twoButtons(130);
+  sendClick(t.rows(), t.at(2), 130);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+  // ... and taken with it: the release of the first button is the click.
+  twoButtons(1000);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+}
+
+/**
+ * @brief settle() says that what lies under the pointer has changed. A
+ *        click right after it was aimed at what lay there before. So was a
+ *        click made within an interval of the click before the change,
+ *        however long the application took to handle it: while a large
+ *        store is listed, the second click of a double-click waits for
+ *        longer than an interval.
+ */
+void tst_ui::strayClickGuardGoesByWhenAPressWasMade() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const int interval =
+      QGuiApplication::styleHints()->mouseDoubleClickInterval();
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+
+  // Other rows came up (a search ended, a timer put the tree back): a
+  // click now, with none before it, is not for them.
+  t.guard->settle();
+  sendClick(t.rows(), t.at(1), 100000);
+  QCOMPARE(clicked.count(), 0);
+  QVERIFY(t.view.currentIndex() != t.index(1));
+  // Once they have been there for an interval, it is.
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(1), 100000);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+
+  // The rows change between two clicks, and the second is handled long
+  // after the change. It was made 150 ms after the first: not for the new
+  // rows, wherever it lands.
+  sendClick(t.rows(), t.at(2), 100000);
+  QCOMPARE(clicked.count(), 2);
+  t.guard->settle();
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(4), 130);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+  // The one after that, an interval later by its own stamp, is a click.
+  sendClick(t.rows(), t.at(4), interval);
+  QCOMPARE(clicked.count(), 3);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  // With no change in between, a fast click on another row is one too.
+  sendClick(t.rows(), t.at(3), 130);
+  QCOMPARE(clicked.count(), 4);
+  QCOMPARE(t.view.currentIndex(), t.index(3));
+
+  // Events without a time stamp go by when they are handled.
+  clicked.clear();
+  sendClick(&t.over, t.at(0), -1);
+  sendClick(t.rows(), t.at(0), -1);
+  QCOMPARE(clicked.count(), 0);
+  QTest::qWait(interval + 100);
+  sendClick(&t.over, t.at(0), -1);
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(0), -1);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(0));
+
+  // One press with a stamp and one without: no two stamps to compare, so
+  // by the clock, either way round.
+  QTest::qWait(interval + 100);
+  sendClick(&t.over, t.at(3), GuardedTree::kPause);
+  sendClick(t.rows(), t.at(3), -1);
+  QCOMPARE(clicked.count(), 1);
+  QTest::qWait(interval + 100);
+  sendClick(&t.over, t.at(3), -1);
+  sendClick(t.rows(), t.at(3), 10 * GuardedTree::kPause);
+  QCOMPARE(clicked.count(), 1);
+  // A stamp that runs backwards says nothing of "within an interval".
+  QTest::qWait(interval + 100);
+  sendClick(&t.over, t.at(3), GuardedTree::kPause);
+  QTest::lastMouseTimestamp -= interval;
+  sendClick(t.rows(), t.at(3), 0);
+  QTest::lastMouseTimestamp += interval;
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(3));
+}
+
+/**
+ * @brief A press made while the view is disabled (an operation runs) does
+ *        not reach it. Its release, once the view is enabled again, counted
+ *        as a click on the row pressed last. The press does not make the
+ *        click after it a stray one. The same for a press whose release
+ *        comes after the view was hidden and shown: no click, and the view
+ *        does not wait for that release for ever.
+ */
+void tst_ui::strayClickGuardDropsAReleaseWithoutItsPress() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+
+  // The row pressed last, which a lone release would count as clicked.
+  sendClick(t.rows(), t.at(1), 1000);
+  QCOMPARE(clicked.count(), 1);
+  clicked.clear();
+
+  // What a disabled view does not take goes to what holds it, as ever.
+  PressCounter framePresses;
+  t.frame.installEventFilter(&framePresses);
+  t.view.setEnabled(false);
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(1), Qt::LeftButton,
+            Qt::LeftButton, 1000);
+  QCOMPARE(framePresses.count, 1);
+  t.view.setEnabled(true);
+  sendMouse(t.rows(), QEvent::MouseMove, t.at(1) + QPoint(1, 0), Qt::NoButton,
+            Qt::LeftButton, 10);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(1), Qt::LeftButton,
+            Qt::NoButton, 10);
+  QVERIFY2(clicked.isEmpty(), "a release without its press was a click");
+  // A disabled view hands the press on to its parents. It stays one press,
+  // on the view: the click right after it, on that row, is taken.
+  sendClick(t.rows(), t.at(1), 130);
+  QCOMPARE(clicked.count(), 1);
+  // The same without time stamps ...
+  t.view.setEnabled(false);
+  sendClick(t.rows(), t.at(2), -1);
+  t.view.setEnabled(true);
+  sendClick(t.rows(), t.at(2), -1);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+  // ... and when Qt makes a double-click of the two.
+  t.view.setEnabled(false);
+  sendClick(t.rows(), t.at(3), 1000);
+  t.view.setEnabled(true);
+  sendClick(t.rows(), t.at(3), 130, QEvent::MouseButtonDblClick);
+  QVERIFY2(t.view.currentIndex() == t.index(3),
+           "the click after a press on the disabled view was lost");
+  clicked.clear();
+
+  // A release alone, its press gone with a widget that was hidden under
+  // the pointer: no click on the row pressed last either.
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(3), Qt::LeftButton,
+            Qt::NoButton, 1000);
+  QVERIFY2(clicked.isEmpty(), "a release alone was a click");
+
+  // Pressed on the selected row and moved a pixel, which is the start of
+  // a drag for the view; then hidden and shown again before the release.
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(3), Qt::LeftButton,
+            Qt::LeftButton, 1000);
+  sendMouse(t.rows(), QEvent::MouseMove, t.at(3) + QPoint(1, 0), Qt::NoButton,
+            Qt::LeftButton, 10);
+  t.view.hide();
+  t.view.show();
+  QCoreApplication::processEvents();
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(3), Qt::LeftButton,
+            Qt::NoButton, 10);
+  QVERIFY2(clicked.isEmpty(), "a release after hide and show was a click");
+  // The view is not left waiting for that release: the next click counts.
+  sendClick(t.rows(), t.at(4), 1000);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  QCOMPARE(t.view.drags, 0);
+
+  // A right press opens a menu, and the menu gets the release and the
+  // click on one of its items. A release that reaches the view after that
+  // is not the end of the right-click: no click on its row.
+  clicked.clear();
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(2), Qt::RightButton,
+            Qt::RightButton, 1000);
+  sendClick(&t.over, t.at(2) + QPoint(30, 40), 1000);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(2), Qt::LeftButton,
+            Qt::NoButton, 1000);
+  QVERIFY2(clicked.isEmpty(), "a release after a menu was a click");
+  // Hidden with a right press down: the menu that comes with the release
+  // is not one for the rows shown next.
+  t.view.setContextMenuPolicy(Qt::CustomContextMenu);
+  QSignalSpy menu(&t.view, &QWidget::customContextMenuRequested);
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(2), Qt::RightButton,
+            Qt::RightButton, 1000);
+  t.view.hide();
+  t.view.show();
+  QCoreApplication::processEvents();
+  QContextMenuEvent byMouse(QContextMenuEvent::Mouse,
+                            t.rows()->mapFromGlobal(t.at(2)), t.at(2));
+  QApplication::sendEvent(t.rows(), &byMouse);
+  QCOMPARE(menu.count(), 0);
+
+  // A press that names another button as held, with no gesture on the
+  // view, is judged as any press: it is no part of one that was dropped.
+  t.guard->settle();
+  sendClick(t.rows(), t.at(3), 1000);
+  QTest::qWait(GuardedTree::kInterval + 100);
+  const int before = clicked.count();
+  for (int i = 0; i < 2; ++i) {
+    sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(4), Qt::LeftButton,
+              Qt::LeftButton | Qt::BackButton, 1000);
+    sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(4), Qt::LeftButton,
+              Qt::BackButton, 20);
+    QCOMPARE(clicked.count(), before + 1 + i);
+  }
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  // So is one that names no button at all.
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(5), Qt::LeftButton,
+            Qt::NoButton, 1000);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(5), Qt::LeftButton,
+            Qt::NoButton, 20);
+  QCOMPARE(clicked.count(), before + 3);
+  QCOMPARE(t.view.currentIndex(), t.index(5));
+}
+
+/**
+ * @brief A click that comes too soon after settle() does nothing, and the
+ *        user clicks again. That click is one, unless Qt hands it on as
+ *        the second of a double-click: then it is dropped with the first,
+ *        and the one after it is a click. A series that began on something
+ *        else stays dropped to its end.
+ */
+void tst_ui::strayClickGuardLetsAClickAgainThrough() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const int interval = GuardedTree::kInterval;
+  const int pause = GuardedTree::kPause;
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+  QSignalSpy doubleClicked(&t.view, &QTreeView::doubleClicked);
+
+  // "Too soon" is by the clock, and lasts: a while after settle() a click
+  // is still not taken, whatever its time stamp says. With an interval no
+  // stall of the machine outlasts.
+  QStyleHints *hints = QGuiApplication::styleHints();
+  hints->setMouseDoubleClickInterval(50 * interval);
+  t.guard->settle();
+  QTest::qWait(interval / 4);
+  sendClick(t.rows(), t.at(1), pause);
+  hints->setMouseDoubleClickInterval(interval);
+  QCOMPARE(clicked.count(), 0);
+  // The click again, which Qt calls the second of a double-click: the
+  // rest of a gesture that was not taken.
+  QTest::qWait(interval);
+  sendClick(t.rows(), t.at(1), 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(doubleClicked.count(), 0);
+  QVERIFY(t.view.currentIndex() != t.index(1));
+  // The one after that is a click, at that spot and at once.
+  sendClick(t.rows(), t.at(1), 130);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+
+  // A click again that Qt hands on as a plain press is one at once.
+  t.guard->settle();
+  sendClick(t.rows(), t.at(2), pause);
+  QCOMPARE(clicked.count(), 1);
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(2), 130);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+
+  // Not so when the first click went to what lay there: the second is
+  // too soon as well, and the third is still part of that series.
+  sendClick(&t.over, t.at(3), pause);
+  t.guard->settle();
+  sendClick(t.rows(), t.at(3), 130, QEvent::MouseButtonDblClick);
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(3), 130);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+
+  // A second button shares the fate of a press that came too soon,
+  // however late it is pressed itself.
+  t.guard->settle();
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(4), Qt::LeftButton,
+            Qt::LeftButton, pause);
+  QTest::qWait(interval + 100);
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(4), Qt::RightButton,
+            Qt::LeftButton | Qt::RightButton, pause);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(4), Qt::RightButton,
+            Qt::LeftButton, 20);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(4), Qt::LeftButton,
+            Qt::NoButton, 20);
+  QCOMPARE(clicked.count(), 2);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+  // And hands it on: the second press of a double-click after the two.
+  sendClick(t.rows(), t.at(4), 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(clicked.count(), 2);
+  sendClick(t.rows(), t.at(4), 130);
+  QCOMPARE(clicked.count(), 3);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+
+  // The application is busy after settle() for longer than the interval:
+  // a press that waited for it is handled late, and is too soon all the
+  // same.
+  QTest::qWait(interval + 100);
+  t.guard->settle();
+  QThread::msleep(interval + 100);
+  sendClick(t.rows(), t.at(5), pause);
+  QCOMPARE(clicked.count(), 3);
+  // The interval runs from when the application is free again.
+  QTest::qWait(interval + 100);
+  t.guard->settle();
+  QThread::msleep(interval + 100);
+  QCoreApplication::processEvents();
+  sendClick(t.rows(), t.at(5), pause);
+  QCOMPARE(clicked.count(), 3);
+  QTest::qWait(interval + 100);
+  sendClick(t.rows(), t.at(5), pause);
+  QCOMPARE(clicked.count(), 4);
+  QCOMPARE(t.view.currentIndex(), t.index(5));
+}
+
+/**
+ * @brief The view's own rows change under the pointer between the two
+ *        clicks of a double-click: the store was listed again, or a filter
+ *        was applied. Nobody calls settle() for that. The second click is
+ *        for the row that lay there; on the row now there it decrypted
+ *        another entry.
+ */
+void tst_ui::strayClickGuardKnowsTheRowUnderThePointer() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const int pause = GuardedTree::kPause;
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+  QSignalSpy doubleClicked(&t.view, &QTreeView::doubleClicked);
+
+  // A row goes, and the next one moves up under the pointer.
+  const QPoint spot = t.at(2);
+  sendClick(t.rows(), spot, pause);
+  QCOMPARE(clicked.count(), 1);
+  const QPersistentModelIndex first = t.view.currentIndex();
+  t.model.removeRow(0);
+  QVERIFY(t.view.indexAt(t.rows()->mapFromGlobal(spot)) != first);
+  sendClick(t.rows(), spot, 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(doubleClicked.count(), 0);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(QPersistentModelIndex(t.view.currentIndex()), first);
+  // The same for a plain press, and for all rows made anew.
+  sendClick(t.rows(), spot, pause);
+  QCOMPARE(clicked.count(), 2);
+  t.model.clear();
+  t.fill();
+  sendClick(t.rows(), spot, 130);
+  QCOMPARE(clicked.count(), 2);
+  QVERIFY(!t.view.currentIndex().isValid());
+  // After a pause the row there is the one the user sees.
+  sendClick(t.rows(), spot, pause);
+  QCOMPARE(clicked.count(), 3);
+  QCOMPARE(t.view.currentIndex(), t.index(2));
+
+  // Rows that change somewhere else leave the double-click alone.
+  t.model.appendRow(new QStandardItem(QStringLiteral("late")));
+  sendClick(t.rows(), spot, 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(doubleClicked.count(), 1);
+  QCOMPARE(doubleClicked.first().first().toModelIndex(), t.index(2));
+
+  // No row changed, and the second click lies just across the line
+  // between two rows: it is a click on the row it is on.
+  const QRect upper = t.view.visualRect(t.index(3));
+  const QPoint above =
+      t.rows()->mapToGlobal(QPoint(upper.center().x(), upper.bottom()));
+  const QPoint below = above + QPoint(0, 2);
+  QCOMPARE(t.view.indexAt(t.rows()->mapFromGlobal(above)), t.index(3));
+  QCOMPARE(t.view.indexAt(t.rows()->mapFromGlobal(below)), t.index(4));
+  sendClick(t.rows(), above, pause);
+  QCOMPARE(t.view.currentIndex(), t.index(3));
+  sendClick(t.rows(), below, 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+  sendClick(t.rows(), above, pause);
+  sendClick(t.rows(), below, 130);
+  QCOMPARE(t.view.currentIndex(), t.index(4));
+}
+
+/**
+ * @brief Two guarded views, as the tree and the search results. A press
+ *        that one guard drops never reaches the other guard as an event;
+ *        it must know of it all the same, or the second press of that
+ *        double-click is taken by the view that comes up in its place.
+ */
+void tst_ui::strayClickGuardsShareWhatTheySee() {
+  {
+    // What they share ends with the last of them: a press on what lay
+    // over a view that is gone says nothing of the next view.
+    GuardedTree gone;
+    QVERIFY(QTest::qWaitForWindowExposed(&gone.frame));
+    sendClick(&gone.over, gone.at(1), GuardedTree::kPause);
+  }
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const int pause = GuardedTree::kPause;
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+  sendClick(t.rows(), t.at(1), 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+  clicked.clear();
+  {
+    // A guard that comes and goes while others live changes nothing of
+    // it: not the presses, not the clock the ones without a stamp go by.
+    QTest::qWait(50);
+    sendClick(&t.over, t.at(0), -1);
+    QTreeView passing;
+    new StrayClickGuard(&passing);
+  }
+  sendClick(t.rows(), t.at(0), -1);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+  QTest::qWait(GuardedTree::kInterval + 100);
+  // Made after the first, as the results are: its guard is asked first.
+  QTreeView results;
+  QStandardItemModel lines(6, 1);
+  results.setModel(&lines);
+  results.setGeometry(QRect(t.view.mapToGlobal(QPoint(0, 0)), t.view.size()));
+  auto *resultGuard = new StrayClickGuard(&results);
+  results.show();
+  QVERIFY(QTest::qWaitForWindowExposed(&results));
+  QWidget *resultRows = results.viewport();
+  QVERIFY(resultRows->rect().contains(resultRows->mapFromGlobal(t.at(1))));
+  QSignalSpy resultClicked(&results, &QTreeView::clicked);
+
+  // The results came up under the pointer: the first press is too soon
+  // for them, and their guard drops it.
+  sendClick(t.rows(), t.at(5), pause);
+  QCOMPARE(clicked.count(), 1);
+  resultGuard->settle();
+  sendClick(resultRows, t.at(1), pause);
+  QCOMPARE(resultClicked.count(), 0);
+  // The tree is back in their place for the second press.
+  sendClick(t.rows(), t.at(1), 130, QEvent::MouseButtonDblClick);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(5));
+  // A press the other view took is one that went elsewhere too.
+  QTest::qWait(GuardedTree::kInterval + 100);
+  sendClick(resultRows, t.at(2), pause);
+  QCOMPARE(resultClicked.count(), 1);
+  sendClick(t.rows(), t.at(2), 130);
+  QCOMPARE(clicked.count(), 1);
+  // Also as the second press of a double-click, which Qt has measured:
+  // nothing else says that these two belong together.
+  sendClick(resultRows, t.at(4), pause);
+  QCOMPARE(resultClicked.count(), 2);
+  sendClick(t.rows(), t.at(4), 5000, QEvent::MouseButtonDblClick);
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(5));
+  // And the other way round.
+  sendClick(t.rows(), t.at(3), pause);
+  QCOMPARE(clicked.count(), 2);
+  sendClick(resultRows, t.at(3), 130);
+  QCOMPARE(resultClicked.count(), 2);
+
+  // The tree took a press and never saw its release. The press after it
+  // is one the results' guard drops, so the tree's guard gets no event for
+  // it: the release that comes then is no click on the tree all the same.
+  QTest::qWait(GuardedTree::kInterval + 100);
+  sendMouse(t.rows(), QEvent::MouseButtonPress, t.at(0), Qt::LeftButton,
+            Qt::LeftButton, pause);
+  resultGuard->settle();
+  sendClick(resultRows, t.at(0), pause);
+  QCOMPARE(resultClicked.count(), 2);
+  sendMouse(t.rows(), QEvent::MouseButtonRelease, t.at(0), Qt::LeftButton,
+            Qt::NoButton, 20);
+  QCOMPARE(clicked.count(), 2);
+}
+
+/**
+ * @brief The other tests make each event by hand, and so pick what kind
+ *        the second press is. Here Qt delivers: clicks on the window, as
+ *        the platform reports them. The second click of a double-click
+ *        whose first hid what lay over the view, a third, and a click
+ *        right after one on a menu item over the view: none is a click on
+ *        a row.
+ */
+void tst_ui::strayClickGuardDropsWhatQtDeliversAfterAClickElsewhere() {
+  GuardedTree t;
+  QVERIFY(QTest::qWaitForWindowExposed(&t.frame));
+  QVERIFY(t.fits());
+  const int pause = GuardedTree::kPause;
+  QSignalSpy clicked(&t.view, &QTreeView::clicked);
+  QSignalSpy doubleClicked(&t.view, &QTreeView::doubleClicked);
+  QWindow *window = t.frame.windowHandle();
+  QVERIFY(window != nullptr);
+  const auto click = [&](const QPoint &global) {
+    QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
+                      t.frame.mapFromGlobal(global), 50);
+    QCoreApplication::processEvents();
+  };
+
+  HidesOnPress cover(&t.frame);
+  cover.setGeometry(t.frame.rect());
+  cover.show();
+  cover.raise();
+  QCoreApplication::processEvents();
+  click(t.at(1));
+  QVERIFY(cover.isHidden());
+  click(t.at(1));
+  click(t.at(1));
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(doubleClicked.count(), 0);
+  // The view may have the focus by now, and with it a current row of its
+  // own choosing: the first.
+  QVERIFY(t.view.currentIndex() != t.index(1));
+  // After a pause the same clicks are for the row: a click, a
+  // double-click.
+  QTest::lastMouseTimestamp += pause;
+  click(t.at(1));
+  QCOMPARE(clicked.count(), 1);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+  click(t.at(1));
+  QCOMPARE(doubleClicked.count(), 1);
+
+  // A menu over the view: the click on its item closes it, and the next
+  // one at that spot goes to the window under it.
+  QTest::lastMouseTimestamp += pause;
+  clicked.clear();
+  QMenu menu(&t.frame);
+  QAction *item = menu.addAction(QStringLiteral("an item of the menu"));
+  menu.popup(t.at(3) - QPoint(20, 6));
+  QVERIFY(QTest::qWaitForWindowExposed(&menu));
+  const QPoint onItem = menu.mapToGlobal(menu.actionGeometry(item).center());
+  if (!t.rows()->rect().contains(t.rows()->mapFromGlobal(onItem)) ||
+      !t.view.indexAt(t.rows()->mapFromGlobal(onItem)).isValid()) {
+    menu.hide();
+    QSKIP("the platform put the menu beside the rows");
+  }
+  QSignalSpy triggered(item, &QAction::triggered);
+  QTest::mouseClick(menu.windowHandle(), Qt::LeftButton, Qt::NoModifier,
+                    menu.actionGeometry(item).center(), 50);
+  QCoreApplication::processEvents();
+  QCOMPARE(triggered.count(), 1);
+  QVERIFY(menu.isHidden());
+  click(onItem);
+  QCOMPARE(clicked.count(), 0);
+  QCOMPARE(t.view.currentIndex(), t.index(1));
+  QTest::lastMouseTimestamp += pause;
+  click(onItem);
+  QCOMPARE(clicked.count(), 1);
 }
 
 QTEST_MAIN(tst_ui)

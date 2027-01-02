@@ -31,6 +31,7 @@
 #include "qpushbuttonwithclipboard.h"
 #include "qtpass.h"
 #include "qtpasssettings.h"
+#include "strayclickguard.h"
 #include "templateio.h"
 #include "totp.h"
 #include "trayicon.h"
@@ -110,6 +111,11 @@ MainWindow::MainWindow(const QString &searchText, QWidget *parent)
   }
 
   m_tree = new StoreTree(ui->treeView, this);
+  // The tree and the search results take each other's place, and lists,
+  // menus and dialogs lie over them: neither takes the rest of a
+  // double-click that began on something else.
+  m_treeClicks = new StrayClickGuard(ui->treeView);
+  m_resultClicks = new StrayClickGuard(ui->grepResultsList);
   m_tree->setStore(QtPassSettings::getPassStore(Util::findPasswordStore()));
   m_tree->setPass(QtPassSettings::getPass());
   connect(m_tree, &StoreTree::searchRefreshed, this,
@@ -763,6 +769,8 @@ auto MainWindow::config() -> bool {
   }
   clearPanel(false);
   m_tree->setStore(s.passStore);
+  // The dialog lay over the tree, and the tree may show another store now.
+  m_treeClicks->settle();
   deselect();
   ui->treeView->setCurrentIndex(QModelIndex());
 
@@ -1320,6 +1328,8 @@ void MainWindow::onGrepFinished(
   if (!m_grep.inGrepMode())
     return;
   ui->grepResultsList->clear();
+  // Other rows from here on, also when the list was shown already.
+  m_resultClicks->settle();
   if (results.isEmpty()) {
     ui->statusBar->showMessage(tr("No matches found."), 3000);
     showContentResults(false);
@@ -1401,6 +1411,11 @@ void MainWindow::on_grepResultsList_itemClicked(QTreeWidgetItem *item,
 }
 
 void MainWindow::showContentResults(bool shown) {
+  // One takes the other's place under the pointer: the rest of a
+  // double-click that made it so is not for the rows now there.
+  if (ui->treeView->isHidden() != shown) {
+    (shown ? m_resultClicks : m_treeClicks)->settle();
+  }
   ui->grepResultsList->setVisible(shown);
   ui->treeView->setVisible(!shown);
   if (shown) {
@@ -1643,7 +1658,15 @@ void MainWindow::setPassword(const QString &file, bool isNew) {
 
   if (!d.exec()) {
     ui->treeView->setFocus();
+    return;
   }
+  // The dialog went away when the entry was saved, not at a click.
+  settleClicks();
+}
+
+void MainWindow::settleClicks() {
+  m_treeClicks->settle();
+  m_resultClicks->settle();
 }
 
 void MainWindow::addPassword() { setPassword(QString()); }
@@ -1927,6 +1950,9 @@ void MainWindow::on_profileBox_currentTextChanged(const QString &name) {
   QtPassSettings::getPass()->updateEnv();
 
   m_tree->setStore(QtPassSettings::getPassStore());
+  // The tree shows another store: a click on its way, such as the second
+  // of a double-click on the profile, is not for an entry of that store.
+  m_treeClicks->settle();
   deselect();
   ui->treeView->setCurrentIndex(QModelIndex());
   // Queued: the selector's popup closes first.
@@ -2527,6 +2553,8 @@ void MainWindow::endReencryptPath() {
       m_reencryptProgress->deleteLater();
     }
     m_reencryptProgress = nullptr;
+    // The progress dialog went away by itself.
+    settleClicks();
   }
   setUiElementsEnabled(true);
 }

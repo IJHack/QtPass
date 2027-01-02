@@ -462,6 +462,20 @@ you prefer.
   clients handle credentials, reconnects and conflicts far better than the
   removed code did.
 
+### A click right after I open a search result does nothing
+
+That is on purpose. A click on a content search result shows the tree where the results were, and a search that ends shows the results where the tree was. A second click made at once was meant for what lay there before.
+
+So the tree and the results take no click for one double-click interval (the time your system allows between the two clicks of a double-click, often 400 or 500 ms) after something changes under the pointer at a moment you did not pick with a click there:
+
+- the tree and the results trade places, or a new search shows other results;
+- you switch to another profile, or close Settings with OK;
+- the dialog of an entry closes after saving, or a re-encryption ends.
+
+The second click of a double-click on something that lay over the tree (a profile in the selector, a menu item, a dialog button) is not taken either, nor a third at that spot. The same for the second click of a double-click on the tree when another row came up under the pointer in between, because the store was listed again or a filter was applied.
+
+Wait a moment, then click the row you mean. A click that follows a dropped one so fast that your system counts the two as a double-click is dropped as well, and when the first of those clicks went to something else, fast clicks at that spot stay dropped until you pause.
+
 ### Ctrl+Q used to hide QtPass to the tray, now it quits
 
 Since 2.0 Ctrl+Q (Cmd+Q on macOS) quits, as it does in KeePassXC, Telegram and

@@ -40,6 +40,7 @@ class ProcessOutputPanel;
 class QPushButton;
 class QProgressDialog;
 class QTreeWidgetItem;
+class StrayClickGuard;
 class QtPass;
 class PasswordDisplayPanel;
 class TrayIcon;
@@ -653,6 +654,19 @@ private:
   ProcessOutputPanel *m_processOutput = nullptr;
   /// The store as shown in the tree: models, view setup, path mapping.
   StoreTree *m_tree = nullptr;
+  /// Keeps the tree from taking clicks meant for what lay in its place or
+  /// over it: the search results, the store of another profile, a list, a
+  /// menu or a dialog. Owned by the tree.
+  StrayClickGuard *m_treeClicks = nullptr;
+  /// The same for the search results, which take the tree's place when a
+  /// search ends. Owned by the results list.
+  StrayClickGuard *m_resultClicks = nullptr;
+  /**
+   * @brief What lay over the tree and the results went away at a moment
+   *        the user did not pick with a click: a click on its way to it is
+   *        not for the row that comes up under it.
+   */
+  void settleClicks();
   /// Single-shot timer that runs clearShownEntry() "Autoclear panel" seconds
   /// after an entry was shown.
   QTimer clearPanelTimer, searchTimer; ///< searchTimer: single-shot 350 ms
