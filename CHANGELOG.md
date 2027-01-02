@@ -178,6 +178,13 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **Re-encrypt keeps the profile's own Git settings.** With the native
+  backend and a profile that has its own "Use Git" or "Automatically push",
+  Share > Re-encrypt, or Yes to "Re-encrypt these too?", put QtPass on the
+  Git page's settings until the next settings save or restart. With Git off
+  on the Git page, nothing was committed or pushed after that: someone taken
+  out in Users stayed on the shared list, and nothing said so. The other way
+  round, a profile with Git off had its changes committed and pushed.
 - **Users: a second line that names someone is their row, not a nameless
   row of its own.** Two lists a member of an unsigned store could push left
   that member in `.gpg-id` after the user unticked them. In both, a second

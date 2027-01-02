@@ -2462,9 +2462,12 @@ void MainWindow::reencryptPath(const QString &dir) {
   startReencryptPath();
 
   // Under the current profile's settings: with the pass backend active, the
-  // native one is not re-initialised on a profile switch.
+  // native one is not re-initialised on a profile switch. With the profile's
+  // own Git flags (loadEffective()): the backend keeps what it is handed, so
+  // the Git page's would stay for every commit and push after this run.
   QtPassSettings::getImitatePass()->reencryptPath(
-      QDir::cleanPath(QDir(dir).absolutePath()), QtPassSettings::load());
+      QDir::cleanPath(QDir(dir).absolutePath()),
+      QtPassSettings::loadEffective());
 }
 
 // Idempotent: reencryptPath() calls it before ImitatePass emits the signal.
@@ -2529,7 +2532,8 @@ void MainWindow::endReencryptPath() {
 void MainWindow::askReencryptUnexpected(const QString &dir,
                                         const QStringList &files,
                                         const QStringList &details) {
-  const AppSettings s = QtPassSettings::load();
+  // The backend keeps these: with the active profile's own Git flags.
+  const AppSettings s = QtPassSettings::loadEffective();
   const QDir store(s.passStore);
   // Sorted by name, so each folder's entries stand together; who would gain
   // each one beside it, as the names alone are the writer's choosing.

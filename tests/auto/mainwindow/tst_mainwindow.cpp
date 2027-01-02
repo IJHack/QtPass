@@ -507,6 +507,7 @@ private Q_SLOTS:
   void aboutBoxNamesTheProgramAndLicence();
   void profilesFillTheBoxAndSwitchTheStore();
   void profileGitFlagsDoNotReplaceTheGitPage();
+  void reencryptKeepsTheProfilesGitFlags();
   void profileBoxIsDisabledWhileAnOperationRuns();
   void theWatchdogOffersToStopARunThatStillGoes();
   void trayIconFollowsTheSetting();
@@ -5238,6 +5239,77 @@ void tst_mainwindow::profileGitFlagsDoNotReplaceTheGitPage() {
   QVERIFY2(!back.useGit && !back.autoPush && !back.autoPull,
            "private falls back to the Git page, untouched by team");
   QVERIFY(!QtPassSettings::isAutoPush());
+}
+
+/**
+ * @brief Re-encrypt hands the backend the active profile's own Git flags,
+ *        not the Git page's. The backend keeps the settings it is handed:
+ *        with the Git page's (Git off) it committed and pushed nothing for
+ *        the rest of the session, so a recipient removed afterwards stayed
+ *        on the shared list.
+ */
+void tst_mainwindow::reencryptKeepsTheProfilesGitFlags() {
+  QTemporaryDir other;
+  QVERIFY(other.isValid());
+  const QString otherStore = QDir::cleanPath(other.path());
+  QVERIFY(QDir(otherStore).mkpath(QStringLiteral("folder")));
+  Profiles profiles;
+  Profile privateProfile;
+  privateProfile.path = QDir::cleanPath(m_storeDir.path());
+  Profile team;
+  team.path = otherStore;
+  team.useGit = true;
+  team.autoPush = true;
+  team.autoPull = false;
+  profiles.insert(QStringLiteral("private"), privateProfile);
+  profiles.insert(QStringLiteral("team"), team);
+  QtPassSettings::setProfiles(profiles);
+  const QString gitBefore = QtPassSettings::load().gitExecutable;
+  rebuildWindow([](AppSettings &s) {
+    s.usePass = false;
+    s.activeProfile = QStringLiteral("private");
+    s.useGit = false;
+    s.autoPush = false;
+    s.autoPull = false;
+    if (s.gitExecutable.isEmpty()) {
+      s.gitExecutable = QStringLiteral("git");
+    }
+  });
+  const auto restore = qScopeGuard([this, gitBefore] {
+    m_window.reset();
+    QtPassSettings::setProfiles({});
+    AppSettings s = QtPassSettings::load();
+    s.activeProfile.clear();
+    s.useGit = false;
+    s.autoPush = false;
+    s.autoPull = false;
+    s.gitExecutable = gitBefore;
+    s.passStore = QDir::cleanPath(m_storeDir.path());
+    QtPassSettings::save(s);
+  });
+  // Switched to by hand: a window does not start on a store without a
+  // recipient list.
+  auto *box = m_window->findChild<QComboBox *>(QStringLiteral("profileBox"));
+  QVERIFY(box != nullptr);
+  box->setCurrentText(QStringLiteral("team"));
+  QCOMPARE(QDir::cleanPath(QtPassSettings::load().passStore), otherStore);
+  ImitatePass *backend = QtPassSettings::getImitatePass();
+  QVERIFY(QtPassSettings::getPass() == backend);
+  QVERIFY2(backend->gitConfigured(),
+           "the backend starts with the profile's own Git flag");
+
+  // A folder without a recipient list: the run ends at once, after the
+  // backend took the settings.
+  QSignalSpy ended(backend, &ImitatePass::endReencryptPath);
+  {
+    ModalDriver driver(answerBox(QMessageBox::Yes));
+    m_window->reencryptPath(otherStore + QStringLiteral("/folder"));
+    QTRY_VERIFY_WITH_TIMEOUT(!ended.isEmpty(), 20000);
+  }
+  QTRY_VERIFY_WITH_TIMEOUT(backend->isIdle(), 20000);
+  QVERIFY2(backend->gitConfigured(),
+           "Re-encrypt left the backend on the Git page's flags");
+  QVERIFY2(!QtPassSettings::load().useGit, "the Git page keeps its own value");
 }
 
 /**
