@@ -474,7 +474,7 @@ So the tree and the results take no click for one double-click interval (the tim
 
 The second click of a double-click on something that lay over the tree (a profile in the selector, a menu item, a dialog button) is not taken either, nor a third at that spot. The same for the second click of a double-click on the tree when another row came up under the pointer in between, because the store was listed again or a filter was applied.
 
-Wait a moment, then click the row you mean. A click that follows a dropped one so fast that your system counts the two as a double-click is dropped as well, and fast clicks at one spot stay dropped until you pause.
+Wait a moment, then click the row you mean. A click that follows a dropped one so fast that your system counts the two as a double-click is dropped as well, and when the first of those clicks went to something else, fast clicks at that spot stay dropped until you pause.
 
 ### Ctrl+Q used to hide QtPass to the tray, now it quits
 

@@ -1134,12 +1134,20 @@ auto selectEntry(MainWindow *window, const QString &storeDir,
   return true;
 }
 
-/// Send one mouse event to a widget, as Qt delivers it, on the clock that
-/// QTest's own mouse events use: @p after is the time since the mouse
-/// event before it, by its time stamp. Qt hands the second press of a
-/// double-click on as a QEvent::MouseButtonDblClick when the first went to
-/// a widget of the same window, and as a plain press when it went to
-/// another window: a list, a menu, a dialog.
+/**
+ * @brief Send one mouse event for the left button to a widget, as Qt
+ *        delivers it, on the clock that QTest's own mouse events use. Qt
+ *        hands the second press of a double-click on as a
+ *        QEvent::MouseButtonDblClick when the first went to a widget of the
+ *        same window, and as a plain press when it went to another window:
+ *        a list, a menu, a dialog.
+ * @param target The widget; for a view, its viewport.
+ * @param type Press, double-click press, release or move.
+ * @param global Position on the screen.
+ * @param buttons The buttons held after the event.
+ * @param after Time since the mouse event before it, by its time stamp,
+ *        in ms.
+ */
 void sendMouse(QWidget *target, QEvent::Type type, const QPoint &global,
                Qt::MouseButtons buttons, int after) {
   QMouseEvent event(type, QPointF(target->mapFromGlobal(global)),
@@ -1149,8 +1157,14 @@ void sendMouse(QWidget *target, QEvent::Type type, const QPoint &global,
   QApplication::sendEvent(target, &event);
 }
 
-/// A left click at @p global, on the screen: a press @p after ms after the
-/// mouse event before it and, 20 ms later, its release.
+/**
+ * @brief A left click: a press and, 20 ms later, its release.
+ * @param target The widget; for a view, its viewport.
+ * @param global Position on the screen.
+ * @param after As for sendMouse(), for the press.
+ * @param press QEvent::MouseButtonDblClick for a click that Qt hands on as
+ *        the second of a double-click.
+ */
 void sendClick(QWidget *target, const QPoint &global, int after,
                QEvent::Type press = QEvent::MouseButtonPress) {
   sendMouse(target, press, global, Qt::LeftButton, after);
@@ -1161,7 +1175,14 @@ void sendClick(QWidget *target, const QPoint &global, int after,
 /// whatever the platform has: their stamps and waits are made for it.
 constexpr int kTestInterval = 400;
 
-/// Whether two positions are further apart than a double-click allows.
+/**
+ * @brief Whether two positions are further apart than a double-click
+ *        allows.
+ * @param a One position.
+ * @param b The other.
+ * @return true when a click at one is no double-click with one at the
+ *         other.
+ */
 auto apart(const QPoint &a, const QPoint &b) -> bool {
   const int reach = QGuiApplication::styleHints()->mouseDoubleClickDistance();
   return qAbs(a.x() - b.x()) > reach || qAbs(a.y() - b.y()) > reach;
@@ -3938,7 +3959,7 @@ void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
   hints->setMouseDoubleClickInterval(kTestInterval);
   const int interval = kTestInterval;
   QWidget *rows = treeView()->viewport();
-  const auto onOther = [&] {
+  const auto otherSpot = [&] {
     return rows->mapToGlobal(
         treeView()->visualRect(shownIndexFor(treeView(), otherPath)).center());
   };
@@ -3946,7 +3967,7 @@ void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
   // The user once clicked the other entry in the tree: the row QTreeView
   // takes a double-click or a lone release for.
   treeView()->scrollTo(shownIndexFor(treeView(), otherPath));
-  sendClick(rows, onOther(), 1000);
+  sendClick(rows, otherSpot(), 1000);
   QCOMPARE(treeView()->currentIndex(), shownIndexFor(treeView(), otherPath));
   QVERIFY2(shown.count() == 1 || shown.wait(5000), "the click decrypts it");
   QTRY_VERIFY(treeView()->isEnabled());
@@ -4009,7 +4030,7 @@ void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
   // on the tree row now under the pointer. Not at the spot of the first
   // one here: only the change of rows in between says whose click it is.
   QTest::qWait(interval + 100);
-  QPoint second = onOther();
+  QPoint second = otherSpot();
   if (!apart(second, first)) {
     second += QPoint(12, 0);
   }
@@ -4101,7 +4122,7 @@ void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
   QTest::qWait(interval + 100);
   shown.clear();
   const int dialogsBefore = dialogs;
-  sendClick(rows, onOther(), 130, QEvent::MouseButtonDblClick);
+  sendClick(rows, otherSpot(), 130, QEvent::MouseButtonDblClick);
   QTest::qWait(200);
   QCOMPARE(dialogs, dialogsBefore);
   QVERIFY2(shown.isEmpty(), "the other entry was decrypted");
@@ -4118,7 +4139,7 @@ void tst_mainwindow::aDoubleClickOnASearchResultOpensThatResultOnly() {
   QVERIFY(treeView()->isVisible());
   QTRY_VERIFY(treeView()->isEnabled());
   shown.clear();
-  sendClick(rows, onOther(), 1000);
+  sendClick(rows, otherSpot(), 1000);
   QVERIFY2(shown.count() == 1 || shown.wait(5000),
            "a click after a search without matches was not taken");
   QTRY_VERIFY(treeView()->isEnabled());

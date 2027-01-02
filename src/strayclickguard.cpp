@@ -116,11 +116,9 @@ auto StrayClickGuard::stray(const QMouseEvent *event) const -> bool {
   }
   const QPointF moved = now.at - before.at;
   const bool near = qAbs(moved.x()) <= distance && qAbs(moved.y()) <= distance;
-  if (second && elsewhere) {
-    // Rule 1: Qt has measured.
-    now.chained = true;
-  } else if (soon && m_settledAfter == before.serial) {
-    // Rule 4: the second was on its way when the rows changed.
+  if ((second && elsewhere) || (soon && m_settledAfter == before.serial)) {
+    // Rule 1: Qt has measured. Rule 4: the second was on its way when the
+    // rows changed.
     now.chained = true;
   } else if (soon && near) {
     // Rules 2 and 3. The row at the spot of the press before, not at this

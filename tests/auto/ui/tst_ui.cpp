@@ -210,7 +210,10 @@ struct GuardedTree {
     return rows()->rect().contains(view.visualRect(model.index(5, 0)));
   }
 
-  /** @brief The viewport, which gets the mouse events. */
+  /**
+   * @brief The viewport, which gets the mouse events.
+   * @return The viewport of the guarded view.
+   */
   [[nodiscard]] auto rows() const -> QWidget * { return view.viewport(); }
   /**
    * @brief The middle of a row.

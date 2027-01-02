@@ -201,8 +201,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   press made while it was greyed out, no longer counts for the row pressed
   last. What is lost: a click in that one interval does nothing. Wait a
   moment and click again; a click that follows so fast that it counts as a
-  double-click is dropped with the first, and fast clicks at one spot stay
-  dropped until you pause.
+  double-click is dropped with the first, and fast clicks at one spot that
+  began on something else stay dropped until you pause.
 - **A search that ends right after a click on the selected entry keeps its
   results.** A click on the selected entry deselects it one double-click
   interval later, and that cleared the search results too, also when they
