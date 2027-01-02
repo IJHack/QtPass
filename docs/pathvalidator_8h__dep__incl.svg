@@ -47,24 +47,24 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="741" data-view-height="86" data-section-id="dynsection-1">
+<svg id="graph" class="graph" data-view-width="870" data-view-height="86" data-section-id="dynsection-1">
 <g id="viewport">
 <title>src/pathvalidator.h</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="PathValidator: is a path inside the password store, and how is it spelled relative to the store root.">
-<polygon fill="#999999" stroke="#666666" points="416.88,-77.5 310.12,-77.5 310.12,-56.75 416.88,-56.75 416.88,-77.5"/>
-<text xml:space="preserve" text-anchor="middle" x="363.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/pathvalidator.h</text>
+<polygon fill="#999999" stroke="#666666" points="475,-77.5 368.25,-77.5 368.25,-56.75 475,-56.75 475,-77.5"/>
+<text xml:space="preserve" text-anchor="middle" x="421.62" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00">src/pathvalidator.h</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="mainwindow_8cpp.html" target="_top" xlink:title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),...">
-<polygon fill="white" stroke="#666666" points="115,-20.75 0,-20.75 0,0 115,0 115,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="57.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/mainwindow.cpp</text>
+<g id="a_Node000002"><a xlink:href="imitatepass_8cpp.html" target="_top" xlink:title="Implements ImitatePass: the gpg and git command sequences behind each operation, the transactions tha...">
+<polygon fill="white" stroke="#666666" points="111.25,-20.75 0,-20.75 0,0 111.25,0 111.25,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="55.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/imitatepass.cpp</text>
 </a>
 </g>
 </g>
@@ -72,17 +72,17 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M298.78,-54.54C243.53,-44.66 164.94,-30.6 112.64,-21.24"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="297.9,-57.94 308.36,-56.26 299.13,-51.05 297.9,-57.94"/>
+<path fill="none" stroke="#63b8ff" d="M356.76,-56.42C287.07,-46 177.47,-29.6 111.48,-19.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="356.11,-59.86 366.52,-57.88 357.14,-52.94 356.11,-59.86"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="pass_8cpp.html" target="_top" xlink:title="Implements what both backends share: the environment the store&#39;s processes run in,...">
-<polygon fill="white" stroke="#666666" points="209.5,-20.75 133.5,-20.75 133.5,0 209.5,0 209.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="171.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.cpp</text>
+<g id="a_Node000003"><a xlink:href="mainwindow_8cpp.html" target="_top" xlink:title="Implements MainWindow; the backend signal wiring lives in connectBackends() and connectPassSignals(),...">
+<polygon fill="white" stroke="#666666" points="244.12,-20.75 129.12,-20.75 129.12,0 244.12,0 244.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="186.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/mainwindow.cpp</text>
 </a>
 </g>
 </g>
@@ -90,17 +90,17 @@
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M318.46,-53.28C284.04,-43.47 237.3,-30.14 205.85,-21.17"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="317.14,-56.55 327.72,-55.92 319.06,-49.81 317.14,-56.55"/>
+<path fill="none" stroke="#63b8ff" d="M368.17,-53.67C325.99,-43.84 267.96,-30.32 228.97,-21.24"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="367.33,-57.07 377.87,-55.93 368.92,-50.25 367.33,-57.07"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="passworddialog_8cpp.html" target="_top" xlink:title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali...">
-<polygon fill="white" stroke="#666666" points="357.5,-20.75 227.5,-20.75 227.5,0 357.5,0 357.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="292.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passworddialog.cpp</text>
+<g id="a_Node000004"><a xlink:href="pass_8cpp.html" target="_top" xlink:title="Implements what both backends share: the environment the store&#39;s processes run in,...">
+<polygon fill="white" stroke="#666666" points="338.62,-20.75 262.62,-20.75 262.62,0 338.62,0 338.62,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="300.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/pass.cpp</text>
 </a>
 </g>
 </g>
@@ -108,17 +108,17 @@
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node1&#45;&gt;Node4</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M341.83,-49.41C329.79,-40.13 315.25,-28.92 305.08,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="339.55,-52.08 349.61,-55.41 343.83,-46.53 339.55,-52.08"/>
+<path fill="none" stroke="#63b8ff" d="M389.77,-51.71C368.41,-42.05 340.85,-29.58 322.07,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="388.06,-54.78 398.61,-55.71 390.95,-48.4 388.06,-54.78"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="pathvalidator_8cpp.html" target="_top" xlink:title="Implements PathValidator; storeRelativePath() does the canonical comparison the other checks build on...">
-<polygon fill="white" stroke="#666666" points="493.5,-20.75 375.5,-20.75 375.5,0 493.5,0 493.5,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="434.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/pathvalidator.cpp</text>
+<g id="a_Node000005"><a xlink:href="passworddialog_8cpp.html" target="_top" xlink:title="Implements PasswordDialog: field rows built from templates and entry content, round&#45;trip&#45;safe seriali...">
+<polygon fill="white" stroke="#666666" points="486.62,-20.75 356.62,-20.75 356.62,0 486.62,0 486.62,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="421.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/passworddialog.cpp</text>
 </a>
 </g>
 </g>
@@ -126,17 +126,17 @@
 <g id="edge4_Node000001_Node000005" class="edge">
 <title>Node1&#45;&gt;Node5</title>
 <g id="a_edge4_Node000001_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M385.17,-49.41C397.21,-40.13 411.75,-28.92 421.92,-21.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="383.17,-46.53 377.39,-55.41 387.45,-52.08 383.17,-46.53"/>
+<path fill="none" stroke="#63b8ff" d="M421.62,-44.88C421.62,-36.66 421.62,-27.68 421.62,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="418.13,-44.82 421.63,-54.82 425.13,-44.82 418.13,-44.82"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="realpass_8cpp.html" target="_top" xlink:title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr...">
-<polygon fill="white" stroke="#666666" points="605.88,-20.75 511.12,-20.75 511.12,0 605.88,0 605.88,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="558.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.cpp</text>
+<g id="a_Node000006"><a xlink:href="pathvalidator_8cpp.html" target="_top" xlink:title="Implements PathValidator; storeRelativePath() does the canonical comparison the other checks build on...">
+<polygon fill="white" stroke="#666666" points="622.62,-20.75 504.62,-20.75 504.62,0 622.62,0 622.62,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="563.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/pathvalidator.cpp</text>
 </a>
 </g>
 </g>
@@ -144,17 +144,17 @@
 <g id="edge5_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
 <g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M409.24,-53.28C444.2,-43.47 491.67,-30.14 523.61,-21.17"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="408.5,-49.85 399.82,-55.93 410.39,-56.59 408.5,-49.85"/>
+<path fill="none" stroke="#63b8ff" d="M457.64,-52.24C482.89,-42.5 516.01,-29.73 538.46,-21.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="456.5,-48.93 448.42,-55.79 459.01,-55.46 456.5,-48.93"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="storemodel_8cpp.html" target="_top" xlink:title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro...">
-<polygon fill="white" stroke="#666666" points="733,-20.75 624,-20.75 624,0 733,0 733,-20.75"/>
-<text xml:space="preserve" text-anchor="middle" x="678.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/storemodel.cpp</text>
+<g id="a_Node000007"><a xlink:href="realpass_8cpp.html" target="_top" xlink:title="Implements RealPass: builds the pass command lines and does itself the few things pass must not be tr...">
+<polygon fill="white" stroke="#666666" points="735,-20.75 640.25,-20.75 640.25,0 735,0 735,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="687.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/realpass.cpp</text>
 </a>
 </g>
 </g>
@@ -162,8 +162,26 @@
 <g id="edge6_Node000001_Node000007" class="edge">
 <title>Node1&#45;&gt;Node7</title>
 <g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M428.46,-54.83C486.06,-44.82 569.26,-30.36 623.61,-20.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="428.04,-51.36 418.78,-56.52 429.24,-58.25 428.04,-51.36"/>
+<path fill="none" stroke="#63b8ff" d="M480.65,-53.98C528.67,-44.09 595.55,-30.33 640.15,-21.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="480.06,-50.52 470.97,-55.97 481.47,-57.38 480.06,-50.52"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="storemodel_8cpp.html" target="_top" xlink:title="Implements StoreModel and the StoreDragItem stream operators; the drop validation lives in executeDro...">
+<polygon fill="white" stroke="#666666" points="862.12,-20.75 753.12,-20.75 753.12,0 862.12,0 862.12,-20.75"/>
+<text xml:space="preserve" text-anchor="middle" x="807.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">src/storemodel.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node8 -->
+<g id="edge7_Node000001_Node000008" class="edge">
+<title>Node1&#45;&gt;Node8</title>
+<g id="a_edge7_Node000001_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M486.78,-57.05C551.83,-47.96 654.67,-33.53 743.62,-20.75 746.63,-20.32 749.71,-19.87 752.82,-19.42"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="486.4,-53.57 476.98,-58.42 487.36,-60.5 486.4,-53.57"/>
 </a>
 </g>
 </g>

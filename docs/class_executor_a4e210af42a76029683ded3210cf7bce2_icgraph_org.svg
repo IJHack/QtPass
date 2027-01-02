@@ -826,7 +826,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" target="_top" xlink:title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f...">
+<g id="a_Node000019"><a xlink:href="class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" target="_top" xlink:title="Entries already at the path a pass mv or pass cp of src to dest re&#45;encrypts that would gain a reader ...">
 <polygon fill="white" stroke="#666666" points="2837.38,-1526.05 2681.12,-1526.05 2681.12,-1492.55 2837.38,-1492.55 2837.38,-1526.05"/>
 <text xml:space="preserve" text-anchor="start" x="2689.12" y="-1512.55" font-family="Helvetica,sans-Serif" font-size="10.00">RealPass::entriesMoveWould</text>
 <text xml:space="preserve" text-anchor="middle" x="2759.25" y="-1499.8" font-family="Helvetica,sans-Serif" font-size="10.00">Widen</text>

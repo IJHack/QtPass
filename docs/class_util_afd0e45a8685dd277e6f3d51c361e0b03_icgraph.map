@@ -225,7 +225,7 @@
 <area shape="poly" id="edge133_Node000082_Node000083" title=" " alt="" coords="4035,296,3960,299,3959,293,4040,296"/>
 <area shape="rect" id="Node000084" href="$class_real_pass.html#a42e9cac7145a8a360085120311b607cc" title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied..." alt="" coords="3496,264,3690,309"/>
 <area shape="poly" id="edge134_Node000083_Node000084" title=" " alt="" coords="3750,293,3690,293,3689,287,3755,292"/>
-<area shape="rect" id="Node000085" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="3489,334,3697,378"/>
+<area shape="rect" id="Node000085" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already at the path a pass mv or pass cp of src to dest re&#45;encrypts that would gain a reader ..." alt="" coords="3489,334,3697,378"/>
 <area shape="poly" id="edge135_Node000083_Node000085" title=" " alt="" coords="3781,314,3698,336,3696,330,3786,313"/>
 <area shape="rect" id="Node000087" href="$class_main_window.html#aa967da10448f6f65b2d573f5063f5b1e" title="Share menu &quot;Export my public key&quot;: run gpg &#45;&#45;armor &#45;&#45;export for the configured signing key and show t..." alt="" coords="3755,42,3972,70"/>
 <area shape="poly" id="edge137_Node000086_Node000087" title=" " alt="" coords="4023,57,3973,59,3972,53,4028,55"/>

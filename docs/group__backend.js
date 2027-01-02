@@ -185,7 +185,7 @@ var group__backend =
       [ "reportReencryptOutcome", "class_imitate_pass.html#ac6f0a80c749aedc8db9b7614c7ab57ee", null ],
       [ "reportUncommittedGpgId", "class_imitate_pass.html#a3362c8cb99993b5c1acf9fdefb2bf960", null ],
       [ "reportUnrestorable", "class_imitate_pass.html#a436e4b1b82ae9f612a71142253e0a676", null ],
-      [ "resolveMoveDestination", "class_imitate_pass.html#adfd24194a7787a48b6eddbe8d31fc563", null ],
+      [ "resolveMoveDestination", "class_imitate_pass.html#a2967d44d68277895fb590e85ad990760", null ],
       [ "restoreBackup", "class_imitate_pass.html#aa538098e4606fe394d5533c5365820ba", null ],
       [ "sendDeferredPush", "class_imitate_pass.html#ae8e3aad7da8b2e106c3d587f25296e3e", null ],
       [ "settleAutoPushHold", "class_imitate_pass.html#a8db7c7afcbabbbb8eba52ca5b9a79d91", null ],

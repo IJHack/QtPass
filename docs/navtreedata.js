@@ -72,9 +72,9 @@ var NAVTREEINDEX =
 "class_process_output_panel.html#ac65762c3217a8a20d3edc5affe300fcf",
 "class_secret_line_edit.html#af663c468b888e7e1c81f116cba75fab5",
 "class_totp.html#a84866e76305152267035b917e7d84bdb",
-"functions_n.html",
-"rnpcrypto_8cpp.html",
-"struct_password_configuration.html#a1f0990ce1daaecb8852976eeb7df61bd"
+"functions_m.html",
+"realpass_8h_source.html",
+"struct_password_configuration.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

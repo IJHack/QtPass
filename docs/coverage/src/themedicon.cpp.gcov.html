@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 11:46:50</td>
+            <td class="headerValue">2027-01-02 13:44:30</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">85.7&nbsp;%</td>
@@ -119,8 +119,8 @@
 <span id="L37"><span class="lineNum">      37</span>                 :             :    *        &quot;:/icons/view.svg&quot;.</span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :    * @param ink The colour to draw it in.</span>
 <span id="L39"><span class="lineNum">      39</span>                 :             :    */</span>
-<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">        2345 :   PaletteIconEngine(const QString &amp;resource, ThemedIcon::Ink ink)</span></span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">        2345 :       : m_shape(resource), m_ink(ink) {}</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaGNC">        2353 :   PaletteIconEngine(const QString &amp;resource, ThemedIcon::Ink ink)</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">        2353 :       : m_shape(resource), m_ink(ink) {}</span></span>
 <span id="L42"><span class="lineNum">      42</span>                 :             : </span>
 <span id="L43"><span class="lineNum">      43</span>                 :             :   /**</span>
 <span id="L44"><span class="lineNum">      44</span>                 :             :    * @brief Paint the icon centred in a rectangle, at the device's pixel</span>
@@ -214,12 +214,12 @@
 <span id="L132"><span class="lineNum">     132</span>                 :             : // like its own symbols: on the highlighted row, when disabled, on a</span>
 <span id="L133"><span class="lineNum">     133</span>                 :             : // light/dark switch. Unmarked it would keep the colour it was first drawn</span>
 <span id="L134"><span class="lineNum">     134</span>                 :             : // in. The signal icons are not masks, or they would lose their red there.</span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">        2345 : auto ThemedIcon::bundled(const QString &amp;name, Ink ink) -&gt; QIcon {</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">        2353 : auto ThemedIcon::bundled(const QString &amp;name, Ink ink) -&gt; QIcon {</span></span>
 <span id="L136"><span class="lineNum">     136</span>                 :             :   QIcon icon(new PaletteIconEngine(</span>
-<span id="L137"><span class="lineNum">     137</span>   [<span class="tlaGBC" title="Branch 0 was taken 2345 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2345 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2345 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 2345 times"> + </span> :<span class="tlaGNC">        4690 :       QStringLiteral(&quot;:/icons/&quot;) + name + QStringLiteral(&quot;.svg&quot;), ink));</span></span>
+<span id="L137"><span class="lineNum">     137</span>   [<span class="tlaGBC" title="Branch 0 was taken 2353 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2353 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 2353 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 2353 times"> + </span> :<span class="tlaGNC">        4706 :       QStringLiteral(&quot;:/icons/&quot;) + name + QStringLiteral(&quot;.svg&quot;), ink));</span></span>
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;9&quot; was not taken"> - </span>]
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">        2345 :   icon.setIsMask(ink == Ink::Text);</span></span>
-<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">        2345 :   return icon;</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">        2353 :   icon.setIsMask(ink == Ink::Text);</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">        2353 :   return icon;</span></span>
 <span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaUNC">           0 : }</span></span>
 <span id="L141"><span class="lineNum">     141</span>                 :             : </span>
 <span id="L142"><span class="lineNum">     142</span>                 :             : // Without an icon theme name Qt has no icon theme to look in. What still</span>
@@ -228,10 +228,10 @@
 <span id="L145"><span class="lineNum">     145</span>                 :             : // icon. So no name, no lookup, and the whole set is the bundled one. Qt's</span>
 <span id="L146"><span class="lineNum">     146</span>                 :             : // own styles make the same check before they ask the theme. Asked on every</span>
 <span id="L147"><span class="lineNum">     147</span>                 :             : // call: a theme set later is used by the icons made after it.</span>
-<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">        2319 : auto ThemedIcon::fromTheme(const QString &amp;iconName, const QString &amp;bundledName,</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">        2327 : auto ThemedIcon::fromTheme(const QString &amp;iconName, const QString &amp;bundledName,</span></span>
 <span id="L149"><span class="lineNum">     149</span>                 :             :                            Ink ink) -&gt; QIcon {</span>
-<span id="L150"><span class="lineNum">     150</span>         [<span class="tlaGBC" title="Branch 0 was taken 2315 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">        4638 :   if (QIcon::themeName().isEmpty()) {</span></span>
-<span id="L151"><span class="lineNum">     151</span>                 :<span class="tlaGNC">        2315 :     return bundled(bundledName, ink);</span></span>
+<span id="L150"><span class="lineNum">     150</span>         [<span class="tlaGBC" title="Branch 0 was taken 2323 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">        4654 :   if (QIcon::themeName().isEmpty()) {</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :<span class="tlaGNC">        2323 :     return bundled(bundledName, ink);</span></span>
 <span id="L152"><span class="lineNum">     152</span>                 :             :   }</span>
 <span id="L153"><span class="lineNum">     153</span>                 :<span class="tlaGNC">           4 :   return QIcon::fromTheme(iconName, bundled(bundledName, ink));</span></span>
 <span id="L154"><span class="lineNum">     154</span>                 :             : }</span>

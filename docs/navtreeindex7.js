@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"functions_m.html":[3,3,0,13],
 "functions_n.html":[3,3,0,14],
 "functions_o.html":[3,3,0,15],
 "functions_p.html":[3,3,0,16],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "qtpasssettings_8h_source.html":[4,0,1,76],
 "realpass_8cpp.html":[4,0,1,77],
 "realpass_8cpp_source.html":[4,0,1,77],
-"realpass_8h.html":[4,0,1,78],
-"realpass_8h_source.html":[4,0,1,78]
+"realpass_8h.html":[4,0,1,78]
 };

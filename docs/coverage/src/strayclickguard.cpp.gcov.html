@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 11:46:50</td>
+            <td class="headerValue">2027-01-02 13:44:30</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -98,30 +98,30 @@
 <span id="L16"><span class="lineNum">      16</span>                 :             : #include &lt;QStyleHints&gt;</span>
 <span id="L17"><span class="lineNum">      17</span>                 :             : #include &lt;QTimer&gt;</span>
 <span id="L18"><span class="lineNum">      18</span>                 :             : </span>
-<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">         458 : StrayClickGuard::StrayClickGuard(QAbstractItemView *view)</span></span>
-<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">         458 :     : QObject(view), m_view(view), m_viewport(view-&gt;viewport()) {</span></span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         458 :   Record &amp;all = record();</span></span>
-<span id="L22"><span class="lineNum">      22</span>         [<span class="tlaGBC" title="Branch 0 was taken 226 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 232 times"> + </span>]:<span class="tlaGNC">         458 :   if (all.guards++ == 0) {</span></span>
-<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">         226 :     all.clock.start();</span></span>
+<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">         460 : StrayClickGuard::StrayClickGuard(QAbstractItemView *view)</span></span>
+<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC">         460 :     : QObject(view), m_view(view), m_viewport(view-&gt;viewport()) {</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         460 :   Record &amp;all = record();</span></span>
+<span id="L22"><span class="lineNum">      22</span>         [<span class="tlaGBC" title="Branch 0 was taken 227 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 233 times"> + </span>]:<span class="tlaGNC">         460 :   if (all.guards++ == 0) {</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">         227 :     all.clock.start();</span></span>
 <span id="L24"><span class="lineNum">      24</span>                 :             :   }</span>
 <span id="L25"><span class="lineNum">      25</span>                 :             :   // On the application, not on the viewport: where the press before went</span>
 <span id="L26"><span class="lineNum">      26</span>                 :             :   // is half of every rule.</span>
-<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">         458 :   QCoreApplication::instance()-&gt;installEventFilter(this);</span></span>
-<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">         458 : }</span></span>
+<span id="L27"><span class="lineNum">      27</span>                 :<span class="tlaGNC">         460 :   QCoreApplication::instance()-&gt;installEventFilter(this);</span></span>
+<span id="L28"><span class="lineNum">      28</span>                 :<span class="tlaGNC">         460 : }</span></span>
 <span id="L29"><span class="lineNum">      29</span>                 :             : </span>
-<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">         916 : StrayClickGuard::~StrayClickGuard() {</span></span>
-<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">         458 :   Record &amp;all = record();</span></span>
-<span id="L32"><span class="lineNum">      32</span>         [<span class="tlaGBC" title="Branch 0 was taken 226 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 232 times"> + </span>]:<span class="tlaGNC">         458 :   if (--all.guards == 0) {</span></span>
-<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         226 :     all = Record{};</span></span>
+<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">         920 : StrayClickGuard::~StrayClickGuard() {</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :<span class="tlaGNC">         460 :   Record &amp;all = record();</span></span>
+<span id="L32"><span class="lineNum">      32</span>         [<span class="tlaGBC" title="Branch 0 was taken 227 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 233 times"> + </span>]:<span class="tlaGNC">         460 :   if (--all.guards == 0) {</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :<span class="tlaGNC">         227 :     all = Record{};</span></span>
 <span id="L34"><span class="lineNum">      34</span>                 :             :   }</span>
-<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">         916 : }</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :<span class="tlaGNC">         920 : }</span></span>
 <span id="L36"><span class="lineNum">      36</span>                 :             : </span>
-<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">        1776 : auto StrayClickGuard::record() -&gt; Record &amp; {</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :<span class="tlaGNC">        1780 : auto StrayClickGuard::record() -&gt; Record &amp; {</span></span>
 <span id="L38"><span class="lineNum">      38</span>                 :             :   // One for all guards. A filter on the application that drops an event</span>
 <span id="L39"><span class="lineNum">      39</span>                 :             :   // keeps it from the filters installed before it, so a guard with a</span>
 <span id="L40"><span class="lineNum">      40</span>                 :             :   // record of its own would miss each press another guard dropped.</span>
-<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">        1776 :   static Record all;</span></span>
-<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">        1776 :   return all;</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :<span class="tlaGNC">        1780 :   static Record all;</span></span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">        1780 :   return all;</span></span>
 <span id="L43"><span class="lineNum">      43</span>                 :             : }</span>
 <span id="L44"><span class="lineNum">      44</span>                 :             : </span>
 <span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">          94 : void StrayClickGuard::settle() {</span></span>
@@ -254,23 +254,23 @@
 <span id="L168"><span class="lineNum">     168</span>                 :<span class="tlaGNC">           2 :   QCoreApplication::sendEvent(m_viewport, &amp;leave);</span></span>
 <span id="L169"><span class="lineNum">     169</span>                 :<span class="tlaGNC">           2 : }</span></span>
 <span id="L170"><span class="lineNum">     170</span>                 :             : </span>
-<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">      424588 : auto StrayClickGuard::eventFilter(QObject *watched, QEvent *event) -&gt; bool {</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">      434980 : auto StrayClickGuard::eventFilter(QObject *watched, QEvent *event) -&gt; bool {</span></span>
 <span id="L172"><span class="lineNum">     172</span>                 :             :   const QEvent::Type type = event-&gt;type();</span>
-<span id="L173"><span class="lineNum">     173</span>                 :<span class="tlaGNC">      424588 :   const bool press =</span></span>
-<span id="L174"><span class="lineNum">     174</span>                 :<span class="tlaGNC">      424588 :       type == QEvent::MouseButtonPress || type == QEvent::MouseButtonDblClick;</span></span>
-<span id="L175"><span class="lineNum">     175</span>   [<span class="tlaGBC" title="Branch 0 was taken 229 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 424359 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 218 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 11 times"> + </span>]:<span class="tlaGNC">      424588 :   if (press &amp;&amp; watched-&gt;isWidgetType()) {</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :<span class="tlaGNC">      434980 :   const bool press =</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :<span class="tlaGNC">      434980 :       type == QEvent::MouseButtonPress || type == QEvent::MouseButtonDblClick;</span></span>
+<span id="L175"><span class="lineNum">     175</span>   [<span class="tlaGBC" title="Branch 0 was taken 229 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 434751 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 218 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 11 times"> + </span>]:<span class="tlaGNC">      434980 :   if (press &amp;&amp; watched-&gt;isWidgetType()) {</span></span>
 <span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">         218 :     notePress(static_cast&lt;QWidget *&gt;(watched),</span></span>
 <span id="L177"><span class="lineNum">     177</span>                 :             :               static_cast&lt;const QMouseEvent *&gt;(event));</span>
-<span id="L178"><span class="lineNum">     178</span>   [<span class="tlaGBC" title="Branch 0 was taken 221 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 424149 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 213 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">      424370 :   } else if (type == QEvent::MouseButtonRelease &amp;&amp; watched-&gt;isWidgetType()) {</span></span>
+<span id="L178"><span class="lineNum">     178</span>   [<span class="tlaGBC" title="Branch 0 was taken 221 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 434541 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 213 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 8 times"> + </span>]:<span class="tlaGNC">      434762 :   } else if (type == QEvent::MouseButtonRelease &amp;&amp; watched-&gt;isWidgetType()) {</span></span>
 <span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">         213 :     record().released = true;</span></span>
 <span id="L180"><span class="lineNum">     180</span>                 :             :   }</span>
-<span id="L181"><span class="lineNum">     181</span>         [<span class="tlaGBC" title="Branch 0 was taken 421388 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3200 times"> + </span>]:<span class="tlaGNC">      424588 :   if (watched != m_viewport) {</span></span>
+<span id="L181"><span class="lineNum">     181</span>         [<span class="tlaGBC" title="Branch 0 was taken 431718 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3262 times"> + </span>]:<span class="tlaGNC">      434980 :   if (watched != m_viewport) {</span></span>
 <span id="L182"><span class="lineNum">     182</span>                 :             :     return false;</span>
 <span id="L183"><span class="lineNum">     183</span>                 :             :   }</span>
 <span id="L184"><span class="lineNum">     184</span>                 :             :   // A disabled view ignores mouse input itself; only the state is kept.</span>
 <span id="L185"><span class="lineNum">     185</span>                 :             :   bool drop = false;</span>
-<span id="L186"><span class="lineNum">     186</span>   [<span class="tlaGBC" title="Branch 0 was taken 101 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 126 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 126 times"> + </span> :<span class="tlaGNC">        3200 :   switch (type) {</span></span>
-<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 2833 times"> + </span>]
+<span id="L186"><span class="lineNum">     186</span>   [<span class="tlaGBC" title="Branch 0 was taken 101 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 126 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 8 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 126 times"> + </span> :<span class="tlaGNC">        3262 :   switch (type) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch 4 was taken 6 times"> + </span><span class="tlaGBC" title="Branch 5 was taken 2895 times"> + </span>]
 <span id="L187"><span class="lineNum">     187</span>                 :<span class="tlaGNC">         101 :   case QEvent::Hide:</span></span>
 <span id="L188"><span class="lineNum">     188</span>                 :             :     // The release will not come, or comes for rows no longer shown, and so</span>
 <span id="L189"><span class="lineNum">     189</span>                 :             :     // does the menu of a right-click.</span>
@@ -305,7 +305,7 @@
 <span id="L218"><span class="lineNum">     218</span>                 :             :     break;</span>
 <span id="L219"><span class="lineNum">     219</span>                 :             :   }</span>
 <span id="L220"><span class="lineNum">     220</span>   [<span class="tlaGBC" title="Branch 0 was taken 120 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 132 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 121 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 5 times"> + </span>]:<span class="tlaGNC">         258 :   if (!drop || !m_viewport-&gt;isEnabled()) {</span></span>
-<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">        3079 :     return false;</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">        3141 :     return false;</span></span>
 <span id="L222"><span class="lineNum">     222</span>                 :             :   }</span>
 <span id="L223"><span class="lineNum">     223</span>                 :             :   event-&gt;accept();</span>
 <span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaGNC">         121 :   return true;</span></span>

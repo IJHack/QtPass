@@ -79,7 +79,7 @@
 <area shape="poly" id="edge25_Node000020_Node000007" title=" " alt="" coords="2760,1034,2697,1030,2696,1025,2765,1033"/>
 <area shape="rect" id="Node000022" href="$class_real_pass.html#a42e9cac7145a8a360085120311b607cc" title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied..." alt="" coords="4391,1528,4584,1573"/>
 <area shape="poly" id="edge28_Node000021_Node000022" title=" " alt="" coords="4659,1551,4585,1553,4584,1548,4664,1550"/>
-<area shape="rect" id="Node000023" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="4383,1598,4592,1642"/>
+<area shape="rect" id="Node000023" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already at the path a pass mv or pass cp of src to dest re&#45;encrypts that would gain a reader ..." alt="" coords="4383,1598,4592,1642"/>
 <area shape="poly" id="edge29_Node000021_Node000023" title=" " alt="" coords="4690,1568,4578,1600,4577,1594,4685,1569"/>
 <area shape="rect" id="Node000024" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="3876,1473,4000,1500"/>
 <area shape="poly" id="edge30_Node000021_Node000024" title=" " alt="" coords="4684,1533,4596,1519,4427,1502,4260,1493,4001,1489,4001,1483,4261,1488,4428,1497,4596,1513,4690,1533"/>
@@ -177,7 +177,7 @@
 <area shape="poly" id="edge88_Node000063_Node000020" title=" " alt="" coords="4109,1168,2920,1051,2920,1046,4114,1167"/>
 <area shape="poly" id="edge87_Node000063_Node000024" title=" " alt="" coords="4183,1200,4137,1248,4114,1276,4095,1305,4085,1328,4080,1348,4077,1387,4071,1424,4062,1443,4046,1462,4025,1476,4001,1484,4000,1479,4023,1471,4043,1458,4058,1440,4066,1423,4072,1387,4074,1347,4079,1326,4090,1303,4110,1273,4134,1245,4179,1203"/>
 <area shape="poly" id="edge89_Node000063_Node000027" title=" " alt="" coords="4174,1198,3965,1321,3963,1317,4169,1200"/>
-<area shape="rect" id="Node000064" href="$class_imitate_pass.html#a3d49034415dcced209f0294b631c1ddc" title="The file a copy of src to dest writes: like pass cp, into an existing folder with ...." alt="" coords="3311,806,3523,834"/>
+<area shape="rect" id="Node000064" href="$class_imitate_pass.html#a3d49034415dcced209f0294b631c1ddc" title="The file a copy of src to dest writes: what resolveMoveDestination() makes of dest...." alt="" coords="3311,806,3523,834"/>
 <area shape="poly" id="edge83_Node000063_Node000064" title=" " alt="" coords="4190,1150,4165,1118,4131,1078,4090,1038,4043,1005,3978,975,3920,958,3865,952,3812,950,3759,949,3704,943,3644,927,3578,897,3563,885,3554,872,3545,860,3530,849,3503,837,3503,832,3533,844,3548,856,3558,869,3567,881,3581,892,3646,922,3705,938,3760,944,3813,945,3866,947,3921,953,3980,970,4046,1000,4093,1034,4135,1074,4169,1115,4195,1151"/>
 <area shape="rect" id="Node000065" href="$class_real_pass.html#a12a7e631a5040eee70da06585fe047ba" title="Initialize password store." alt="" coords="3628,1457,3736,1484"/>
 <area shape="poly" id="edge85_Node000063_Node000065" title=" " alt="" coords="4189,1201,4094,1306,4073,1336,4062,1348,4046,1361,4016,1376,3990,1386,3942,1394,3893,1399,3833,1412,3769,1435,3715,1459,3713,1454,3768,1430,3831,1407,3892,1393,3941,1389,3988,1381,4014,1372,4043,1356,4059,1345,4068,1332,4090,1302,4184,1204"/>

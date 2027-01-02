@@ -1,23 +1,27 @@
 <map id="StoreModel::executeDropAction" name="StoreModel::executeDropAction">
-<area shape="rect" id="Node000001" title="Resolve a validated drop into a Move or Copy." alt="" coords="5,124,232,152"/>
-<area shape="rect" id="Node000002" href="$namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d" title="Ask a yes/no question in plain text." alt="" coords="1066,74,1254,102"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,121,279,110,493,95,706,87,1053,86,1048,87,706,92,494,100,280,116,199,126"/>
-<area shape="rect" id="Node000004" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="1528,151,1656,179"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="143,150,204,184,242,200,280,213,380,235,459,241,642,238,1161,238,1262,233,1362,218,1452,199,1524,184,1529,183,1454,205,1363,223,1262,238,1161,244,642,244,459,247,379,240,279,218,240,205,202,188,142,155"/>
-<area shape="rect" id="Node000005" href="$class_path_validator.html#ab45fab776e795db0071e4561291ca12d" title="Check that a candidate path resolves inside the password store root, after following symlinks and res..." alt="" coords="280,124,480,152"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="232,136,267,138,261,139,233,141"/>
-<area shape="rect" id="Node000007" href="$class_util.html#ab27949f87883dff41623d3407f5e8379" title="name in dir, as the file system means it." alt="" coords="328,176,432,204"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="192,150,315,176,310,178,192,155"/>
-<area shape="rect" id="Node000008" href="$class_store_model.html#ac66256efac2ec5e6924d8694b7a718c5" title="Perform the actual Move/Copy for a validated drop." alt="" coords="287,18,473,46"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="150,122,279,67,327,50,322,53,281,71,153,126"/>
-<area shape="rect" id="Node000003" href="$namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" title="Show a modal message box with plain text and wait for it." alt="" coords="1302,112,1480,140"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1246,99,1292,109,1287,109,1246,105"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1466,138,1515,150,1510,150,1466,143"/>
-<area shape="rect" id="Node000006" href="$class_path_validator.html#a3e074708091e613100680afe2e7d4eb7" title="Where candidate lies in the store, judged as isPathInStore() judges it." alt="" coords="528,124,758,152"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="480,136,515,138,510,139,481,141"/>
-<area shape="rect" id="Node000009" href="$namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc" title="Run check (which lists the entries a pass run would give new readers, one gpg call each) under a wait..." alt="" coords="546,5,740,50"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="473,28,534,29,528,30,474,33"/>
-<area shape="rect" id="Node000010" href="$namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re&#45;encrypts eve..." alt="" coords="806,5,1018,50"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="740,25,794,27,788,28,741,30"/>
-<area shape="poly" id="edge11_Node000010_Node000002" title=" " alt="" coords="1007,48,1087,70,1082,70,1007,53"/>
+<area shape="rect" id="Node000001" title="Resolve a validated drop into a Move or Copy." alt="" coords="5,93,232,120"/>
+<area shape="rect" id="Node000002" href="$namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d" title="Ask a yes/no question in plain text." alt="" coords="1066,153,1254,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,90,279,79,414,69,519,65,624,68,759,79,832,88,889,99,1018,129,1091,149,1085,149,1017,135,888,104,832,93,758,84,624,73,519,70,414,74,280,84,196,95"/>
+<area shape="rect" id="Node000004" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="1528,184,1656,211"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="157,90,215,71,279,53,459,15,539,6,642,3,1161,3,1223,8,1284,22,1343,43,1398,68,1495,123,1564,174,1559,173,1492,128,1396,73,1341,47,1282,27,1222,13,1161,8,642,8,539,11,460,20,280,59,216,76,160,95"/>
+<area shape="rect" id="Node000005" href="$class_path_validator.html#ab45fab776e795db0071e4561291ca12d" title="Check that a candidate path resolves inside the password store root, after following symlinks and res..." alt="" coords="280,93,480,120"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="231,104,266,106,261,108,233,109"/>
+<area shape="rect" id="Node000007" href="$class_util.html#ab27949f87883dff41623d3407f5e8379" title="name in dir, as the file system means it." alt="" coords="328,145,432,172"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="192,118,315,144,310,147,192,124"/>
+<area shape="rect" id="Node000008" href="$class_store_model.html#a9133364a05c272ed5e8f4565c9a3df7b" title="Perform the actual Move/Copy for a validated drop." alt="" coords="287,205,473,232"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="148,118,281,182,322,199,317,199,279,186,147,124"/>
+<area shape="rect" id="Node000003" href="$namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" title="Show a modal message box with plain text and wait for it." alt="" coords="1302,184,1480,211"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1254,176,1289,184,1284,183,1254,182"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1481,195,1515,197,1510,197,1481,200"/>
+<area shape="rect" id="Node000006" href="$class_path_validator.html#a3e074708091e613100680afe2e7d4eb7" title="Where candidate lies in the store, judged as isPathInStore() judges it." alt="" coords="528,93,758,120"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="480,104,515,106,510,107,481,109"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="461,230,665,259,788,270,911,275,1161,275,1263,268,1364,253,1455,233,1527,216,1532,216,1456,238,1365,258,1264,274,1161,280,911,280,787,276,664,264,461,236"/>
+<area shape="rect" id="Node000009" href="$namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc" title="Run check (which lists the entries a pass run would give new readers, one gpg call each) under a wait..." alt="" coords="546,144,740,189"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="453,202,529,189,534,188,454,207"/>
+<area shape="rect" id="Node000011" href="$namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849" title="Show a warning in plain text." alt="" coords="814,213,1010,240"/>
+<area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="473,217,801,224,795,225,473,223"/>
+<area shape="rect" id="Node000010" href="$namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa" title="Ask whether to go on although entries would gain readers: with the pass backend, pass re&#45;encrypts eve..." alt="" coords="806,144,1018,189"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="740,164,794,166,788,167,740,169"/>
+<area shape="poly" id="edge11_Node000010_Node000002" title=" " alt="" coords="1018,164,1052,167,1047,167,1018,169"/>
+<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="1010,218,1284,204,1289,204,1010,223"/>
 </map>

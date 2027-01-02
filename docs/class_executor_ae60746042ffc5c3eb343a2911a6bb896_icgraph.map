@@ -95,7 +95,7 @@
 <area shape="poly" id="edge24_Node000018_Node000022" title=" " alt="" coords="4128,2221,4113,2231,4098,2242,4088,2254,4065,2281,4022,2315,3981,2342,3979,2337,4018,2311,4061,2278,4084,2251,4094,2239,4110,2227,4123,2223"/>
 <area shape="rect" id="Node000020" href="$class_real_pass.html#a42e9cac7145a8a360085120311b607cc" title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied..." alt="" coords="3588,1533,3781,1578"/>
 <area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="3841,1566,3782,1564,3781,1559,3847,1565"/>
-<area shape="rect" id="Node000021" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already in the place a pass mv or pass cp of src to dest re&#45;encrypts (the whole destination f..." alt="" coords="3580,1464,3788,1509"/>
+<area shape="rect" id="Node000021" href="$class_real_pass.html#a4ee1795c882f58dec609e19fceec490a" title="Entries already at the path a pass mv or pass cp of src to dest re&#45;encrypts that would gain a reader ..." alt="" coords="3580,1464,3788,1509"/>
 <area shape="poly" id="edge23_Node000019_Node000021" title=" " alt="" coords="3895,1554,3798,1523,3762,1512,3761,1506,3800,1518,3900,1553"/>
 <area shape="rect" id="Node000023" href="$class_users_dialog.html#aa1508b1fe6dc8fba34257d72a1633a4b" title="Load recipients and handle missing keys." alt="" coords="3301,2388,3505,2416"/>
 <area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="3830,2365,3506,2396,3505,2391,3835,2364"/>

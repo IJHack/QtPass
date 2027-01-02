@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1022,98,993,100,993,95,1028,98"/>
 <area shape="rect" id="Node000003" href="$class_users_dialog.html#aa1630582c14afcef9ad80398752762a4" title="Handle dialog acceptance." alt="" coords="564,5,715,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="819,69,751,48,706,36,706,31,752,43,824,70"/>
-<area shape="rect" id="Node000006" href="$class_store_model.html#ac66256efac2ec5e6924d8694b7a718c5" title="Perform the actual Move/Copy for a validated drop." alt="" coords="546,57,733,85"/>
+<area shape="rect" id="Node000006" href="$class_store_model.html#a9133364a05c272ed5e8f4565c9a3df7b" title="Perform the actual Move/Copy for a validated drop." alt="" coords="546,57,733,85"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="781,86,733,84,733,78,786,86"/>
 <area shape="rect" id="Node000009" href="$class_main_window.html#a0e788394d24c96b5c2e35126f0c2cc1a" title="Context menu &quot;Rename folder&quot;: ask for a new name and Move the current folder, refusing a target outsi..." alt="" coords="538,109,741,137"/>
 <area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="781,109,742,116,741,111,786,109"/>

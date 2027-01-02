@@ -58,7 +58,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="class_store_model.html#ac66256efac2ec5e6924d8694b7a718c5" target="_top" xlink:title="Perform the actual Move/Copy for a validated drop.">
+<g id="a_Node000006"><a xlink:href="class_store_model.html#a9133364a05c272ed5e8f4565c9a3df7b" target="_top" xlink:title="Perform the actual Move/Copy for a validated drop.">
 <polygon fill="white" stroke="#666666" points="545.62,-98.75 405.88,-98.75 405.88,-78 545.62,-78 545.62,-98.75"/>
 <text xml:space="preserve" text-anchor="middle" x="475.75" y="-85.25" font-family="Helvetica,sans-Serif" font-size="10.00">StoreModel::performDrop</text>
 </a>

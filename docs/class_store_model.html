@@ -190,8 +190,8 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a03e0c426fb878d229e737ab796f43823"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a row is a folder.  <br /></td></tr>
 <tr class="memitem:a8b9aceaa0b421a227661324501d09404" id="r_a8b9aceaa0b421a227661324501d09404"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a8b9aceaa0b421a227661324501d09404">executeDropAction</a> (const <a class="el" href="struct_store_drag_item.html">StoreDragItem</a> &amp;info, Qt::DropAction action, const QModelIndex &amp;parent) -&gt; bool</td></tr>
 <tr class="memdesc:a8b9aceaa0b421a227661324501d09404"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a validated drop into a Move or Copy.  <br /></td></tr>
-<tr class="memitem:ac66256efac2ec5e6924d8694b7a718c5" id="r_ac66256efac2ec5e6924d8694b7a718c5"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ac66256efac2ec5e6924d8694b7a718c5">performDrop</a> (const QString &amp;cleanedSrc, const QString &amp;cleanedDest, Qt::DropAction action, bool force) -&gt; bool</td></tr>
-<tr class="memdesc:ac66256efac2ec5e6924d8694b7a718c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform the actual Move/Copy for a validated drop.  <br /></td></tr>
+<tr class="memitem:a9133364a05c272ed5e8f4565c9a3df7b" id="r_a9133364a05c272ed5e8f4565c9a3df7b"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a9133364a05c272ed5e8f4565c9a3df7b">performDrop</a> (const QString &amp;cleanedSrc, const QString &amp;cleanedDest, Qt::DropAction action, bool force, bool folder) -&gt; bool</td></tr>
+<tr class="memdesc:a9133364a05c272ed5e8f4565c9a3df7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform the actual Move/Copy for a validated drop.  <br /></td></tr>
 <tr class="memitem:ab68d55f45eea235695da5bb987c6bde2" id="r_ab68d55f45eea235695da5bb987c6bde2"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ab68d55f45eea235695da5bb987c6bde2">isLinkInStore</a> (const QModelIndex &amp;proxyIndex) const -&gt; bool</td></tr>
 <tr class="memdesc:ab68d55f45eea235695da5bb987c6bde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a proxy index is a link (or junction) inside the store, the store root excluded.  <br /></td></tr>
 <tr class="memitem:a571b6ec5b8d818ad6b86d4f98091b513" id="r_a571b6ec5b8d818ad6b86d4f98091b513"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a571b6ec5b8d818ad6b86d4f98091b513">pathOf</a> (const QModelIndex &amp;sourceIndex) const -&gt; QString</td></tr>
@@ -510,7 +510,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Resolve a validated drop into a Move or Copy. </p>
-<p>Both endpoints must resolve inside the store after symlink resolution (the payload could be crafted). A directory is dropped into the target folder; a file onto a folder goes into it, a file onto a file asks the user before overwriting. A No there calls no backend at all. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Both endpoints must resolve inside the store after symlink resolution (the payload could be crafted). A directory is dropped into the target folder; a file onto a folder goes into it, a file onto a file asks the user before overwriting. A No there calls no backend at all. The backend is handed the path the item is to have: the folder it was dropped on plus its own name, never that folder alone. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">info</td><td>The decoded drag payload. </td></tr>
     <tr><td class="paramname">action</td><td>Qt::MoveAction or Qt::CopyAction. </td></tr>
@@ -525,7 +525,7 @@ Private Attributes</h2></td></tr>
 <div id="dynsection-8-summary" class="dynsummary">
 </div>
 <div id="dynsection-8-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a8b9aceaa0b421a227661324501d09404_cgraph.svg" width="100%" height="488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a8b9aceaa0b421a227661324501d09404_cgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
@@ -686,7 +686,7 @@ Private Attributes</h2></td></tr>
 <p>Get the password store root path. </p>
 <dl class="section return"><dt>Returns</dt><dd>Store path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8h_source.html#l00296">296</a> of file <a class="el" href="storemodel_8h_source.html">storemodel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8h_source.html#l00301">301</a> of file <a class="el" href="storemodel_8h_source.html">storemodel.h</a>.</p>
 <div id="dynsection-12" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-12-summary" class="dynsummary">
 </div>
@@ -882,7 +882,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if left &lt; right. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00438">438</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00461">461</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1054,8 +1054,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ac66256efac2ec5e6924d8694b7a718c5" name="ac66256efac2ec5e6924d8694b7a718c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac66256efac2ec5e6924d8694b7a718c5">&#9670;&#160;</a></span>performDrop()</h2>
+<a id="a9133364a05c272ed5e8f4565c9a3df7b" name="a9133364a05c272ed5e8f4565c9a3df7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9133364a05c272ed5e8f4565c9a3df7b">&#9670;&#160;</a></span>performDrop()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1081,7 +1081,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>force</em></span>&#160;) -&gt; bool</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>force</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>folder</em></span>&#160;) -&gt; bool</td>
         </tr>
       </table>
   </td>
@@ -1095,26 +1100,27 @@ Private Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cleanedSrc</td><td>Canonical source path (inside the store). </td></tr>
-    <tr><td class="paramname">cleanedDest</td><td>Canonical destination path (inside the store). </td></tr>
+    <tr><td class="paramname">cleanedDest</td><td>The path it is to have (inside the store). </td></tr>
     <tr><td class="paramname">action</td><td>Qt::MoveAction or Qt::CopyAction. </td></tr>
-    <tr><td class="paramname">force</td><td>Overwrite an existing destination. </td></tr>
+    <tr><td class="paramname">force</td><td>Overwrite the existing entry at <code class="param">cleanedDest</code>. </td></tr>
+    <tr><td class="paramname">folder</td><td>Whether a folder was dragged. What lies at <code class="param">cleanedSrc</code> when the questions are answered must still be of that kind; otherwise the user is told and no backend is called. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true once the operation has been dispatched. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00415">415</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="storemodel_8cpp_source.html#l00422">422</a> of file <a class="el" href="storemodel_8cpp_source.html">storemodel.cpp</a>.</p>
 <div id="dynsection-24" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-24-summary" class="dynsummary">
 </div>
 <div id="dynsection-24-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_ac66256efac2ec5e6924d8694b7a718c5_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a9133364a05c272ed5e8f4565c9a3df7b_cgraph.svg" width="100%" height="408"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div id="dynsection-25" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
 <div id="dynsection-25-summary" class="dynsummary">
 </div>
 <div id="dynsection-25-content" class="dyncontent hidden">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_ac66256efac2ec5e6924d8694b7a718c5_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_store_model_a9133364a05c272ed5e8f4565c9a3df7b_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
