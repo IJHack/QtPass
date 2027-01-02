@@ -341,21 +341,24 @@ protected:
                               bool force, const QString &title) -> bool;
   /**
    * @brief The entries in a folder, to know the folder again after a move.
-   * @param folder The folder.
-   * @return The path of every regular `*.gpg` file below it, hidden ones
-   *         and those in hidden folders too, relative to it and sorted.
+   * @param folder The folder, absolute.
+   * @return entryHash() of every regular `*.gpg` file below it, hidden
+   *         ones and those in hidden folders too, by its path relative to
+   *         the folder.
    */
-  static auto entriesBelow(const QString &folder) -> QStringList;
+  auto entriesBelow(const QString &folder) const -> QHash<QString, QByteArray>;
   /**
-   * @brief Whether a folder holds an entry that is not on a list taken
-   *        earlier: what a moved folder must not, where it landed.
+   * @brief Whether a folder holds an entry that it did not hold earlier:
+   *        what a moved folder must not, where it landed.
    * @param folder The folder, as it is now.
    * @param entries What entriesBelow() gave for it before the move.
-   * @return true when an entry is there that was not. Entries that are
-   *         gone do not count: a delete may have run in between.
+   * @return true when an entry is there under a name that was not, with
+   *         other bytes than it had, or that cannot be read. Entries that
+   *         are gone do not count: a delete may have run in between.
    */
-  static auto holdsAnotherEntry(const QString &folder,
-                                const QStringList &entries) -> bool;
+  auto holdsAnotherEntry(const QString &folder,
+                         const QHash<QString, QByteArray> &entries) const
+      -> bool;
   /**
    * @brief Resolve destination for move operation.
    * @param src Source path.
@@ -785,7 +788,7 @@ private:
     bool folder = false;
     /// For a folder: the entries in it when Move() was called
     /// (entriesBelow()), to know it again where it landed.
-    QStringList entries;
+    QHash<QString, QByteArray> entries;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;

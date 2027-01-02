@@ -1710,6 +1710,8 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   // And one that, once told to, first deletes an entry: a delete the user
   // asked for that was still waiting when the move was asked for.
   const QString dropNow = tools.filePath("drop-now");
+  // The name the planted copy gets, when not copy.gpg.
+  const QString plantAs = tools.filePath("plant-as");
   const QString wrapper = tools.filePath("git");
   {
     QFile f(wrapper);
@@ -1718,14 +1720,24 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
             "if [ \"$1\" = mv ] && [ -f '" +
             quoted(plantNow) +
             "' ]; then\n"
+            "  as=copy.gpg\n"
+            "  [ -f '" +
+            quoted(plantAs) + "' ] && as=$(cat '" + quoted(plantAs) +
+            "')\n"
             "  mkdir -p \"$last\" && cp \"$(cat '" +
             quoted(plantNow) +
-            "')\" \"$last/copy.gpg\"\n"
+            "')\" \"$last/$as\"\n"
             "fi\n"
             "if [ \"$1\" = mv ] && [ -f '" +
-            quoted(dropNow) + "' ]; then\n  '" + quoted(gitExe) +
-            "' rm -qf -- \"$(cat '" + quoted(dropNow) +
-            "')\" || exit 1\n"
+            quoted(dropNow) +
+            "' ]; then\n"
+            "  while read -r gone; do\n"
+            "    '" +
+            quoted(gitExe) +
+            "' rm -qf -- \"$gone\" || exit 1\n"
+            "  done < '" +
+            quoted(dropNow) +
+            "'\n"
             "fi\nexec '" +
             quoted(gitExe) + "' \"$@\"\n");
     f.close();
@@ -1872,7 +1884,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   {
     QFile f(dropNow);
     QVERIFY(f.open(QIODevice::WriteOnly));
-    f.write(QByteArrayLiteral("ours/old.gpg"));
+    f.write(QByteArrayLiteral("ours/old.gpg\n"));
   }
   critical.clear();
   started.clear();
@@ -1890,6 +1902,56 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   QVERIFY2(ids.contains(sub2) && !ids.contains(sub1),
            qPrintable(ids.join(',')));
   QVERIFY(EntryRecord::known(store.filePath("team/ours/keep.gpg")));
+
+  // Names alone do not tell the folder: one with a subfolder of its own
+  // name that lands inside a late folder has its entries one level deeper,
+  // under names that were in it before. With the deeper ones deleted on the
+  // way, every name at the destination is one the folder had, the planted
+  // entry's too. Its bytes are not.
+  QVERIFY(QFile::remove(dropNow));
+  QVERIFY(store.mkpath("twice/twice"));
+  for (const QString &name :
+       {QStringLiteral("twice/a"), QStringLiteral("twice/old"),
+        QStringLiteral("twice/twice/a")}) {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  {
+    QFile f(dropNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("twice/twice/a.gpg\ntwice/old.gpg\n"));
+  }
+  {
+    QFile f(plantNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(store.filePath("secret.gpg").toUtf8());
+  }
+  {
+    QFile f(plantAs);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("a.gpg"));
+  }
+  critical.clear();
+  started.clear();
+  movedSpy.clear();
+  pass.Move(store.filePath("twice"), store.filePath("team"), false);
+  QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
+  QVERIFY2(critical.first().at(1).toString().contains("took the name"),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(500);
+  QCOMPARE(started.size(), 0);
+  // Where git put them: every name is one the folder had.
+  QVERIFY(QFile::exists(store.filePath("team/twice/twice/a.gpg")));
+  QVERIFY(!QFile::exists(store.filePath("team/twice/twice/twice/a.gpg")));
+  QVERIFY(!QFile::exists(store.filePath("team/twice/twice/old.gpg")));
+  ids = keyOf("team/twice/a.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  QVERIFY2(!EntryRecord::known(store.filePath("team/twice/a.gpg")),
+           "the planted copy is not an entry saved here");
 }
 
 /**

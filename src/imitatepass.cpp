@@ -2813,26 +2813,34 @@ auto ImitatePass::refuseForcedOntoFolder(const QString &src,
   return true;
 }
 
-auto ImitatePass::holdsAnotherEntry(const QString &folder,
-                                    const QStringList &entries) -> bool {
-  const QStringList now = entriesBelow(folder);
-  // Both are sorted. A folder that landed inside another is caught too:
-  // each of its entries is then one level deeper than it was, and the
-  // deepest of them has no name that was there before.
-  return !std::includes(entries.cbegin(), entries.cend(), now.cbegin(),
-                        now.cend());
+auto ImitatePass::holdsAnotherEntry(
+    const QString &folder, const QHash<QString, QByteArray> &entries) const
+    -> bool {
+  // By name and by bytes. By name alone a folder that landed inside another
+  // can pass: each of its entries is one level deeper than it was, and when
+  // the folder had a subfolder of its own name those deeper names were on
+  // the list too. An entry that cannot be read is not known again either.
+  const QHash<QString, QByteArray> now = entriesBelow(folder);
+  for (auto it = now.cbegin(); it != now.cend(); ++it) {
+    const auto was = entries.constFind(it.key());
+    if (was == entries.cend() || it.value().isEmpty() ||
+        was.value() != it.value()) {
+      return true;
+    }
+  }
+  return false;
 }
 
-auto ImitatePass::entriesBelow(const QString &folder) -> QStringList {
+auto ImitatePass::entriesBelow(const QString &folder) const
+    -> QHash<QString, QByteArray> {
   const QDir base(folder);
-  QStringList entries;
+  QHash<QString, QByteArray> entries;
   const QStringList files =
       Util::regularFilesUnder(folder, {QStringLiteral("*.gpg")}, nullptr,
                               Util::HiddenEntries::FilesAndFolders);
   for (const QString &file : files) {
-    entries << base.relativeFilePath(file);
+    entries.insert(base.relativeFilePath(file), entryHash(file));
   }
-  entries.sort();
   return entries;
 }
 
@@ -2968,7 +2976,7 @@ void ImitatePass::Move(const QString src, const QString dest,
                    {},
                    std::nullopt,
                    folder,
-                   folder ? entriesBelow(from) : QStringList()};
+                   folder ? entriesBelow(from) : QHash<QString, QByteArray>()};
   // Read now: the list itself may be elsewhere once the move settles. One
   // that does not verify adds nobody, so more is asked, not less.
   if (!loadVerifiedRecipients(move.fromList, &move.fromRecipients, nullptr)) {
@@ -3052,7 +3060,8 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   // and reports success. What is at the name is then not the user's to
   // vouch for: not recorded as saved here, not re-encrypted. The automatic
   // push waits, as after a run that did not finish. Fewer entries is the
-  // folder still: a delete queued before the move ran first.
+  // folder still: a delete queued before the move ran first. An entry
+  // with other bytes is not: a write queued before the move holds it too.
   if (landed.exists() &&
       (landed.isDir() != move.folder ||
        (move.folder && holdsAnotherEntry(move.destFile, move.entries)))) {
