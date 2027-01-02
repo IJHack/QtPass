@@ -1,0 +1,36 @@
+<map id="Pass::encryptionConsiders" name="Pass::encryptionConsiders">
+<area shape="rect" id="Node000001" title="The keys gpg looks at for one recipient line: the same throwaway encryption as encryptionReaches(),..." alt="" coords="5,220,197,248"/>
+<area shape="rect" id="Node000002" href="$class_executor.html#a4e210af42a76029683ded3210cf7bce2" title="Run a command synchronously and return its exit code." alt="" coords="508,143,700,171"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,218,184,197,244,180,307,169,372,161,495,156,490,158,373,166,308,174,245,185,186,202,135,222"/>
+<area shape="rect" id="Node000012" href="$class_util.html#aced819d4368806d046f0dc24a91843f7" title="Returns a regex to match newline characters." alt="" coords="275,246,430,274"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="197,241,262,250,257,251,197,247"/>
+<area shape="rect" id="Node000013" href="$class_pass.html#ae55d4db7b274e964ce70a0961debe099" title="The gpg arguments of the throwaway encryption that encryptionReaches() and encryptionConsiders() run." alt="" coords="269,298,436,326"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="140,246,245,282,277,294,272,293,244,288,139,251"/>
+<area shape="rect" id="Node000016" href="$class_executor.html#a5440c036f0ef72157c9cd1d6dff43f86" title="Translate a native path for a WSL&#45;routed executable." alt="" coords="245,194,460,222"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="196,222,231,220,226,222,198,227"/>
+<area shape="rect" id="Node000003" href="$class_executor.html#ae60746042ffc5c3eb343a2911a6bb896" title="Shared blocking run: start process, optionally feed input on stdin, wait, and capture stdout/stderr...." alt="" coords="756,143,918,171"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="700,154,743,157,737,157,701,160"/>
+<area shape="rect" id="Node000004" href="$class_executor.html#a52751d8f1f7055b5402cdabeb25aa1d2" title="runBlocking() on bytes: input is written and stdout returned as they are, with no text decoding or en..." alt="" coords="974,143,1164,171"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="918,154,961,157,956,157,919,160"/>
+<area shape="rect" id="Node000005" href="$class_executor_1_1_capped_output.html#a6612def2eb2bb3aad8a91751c86c1813" title="Add what the process wrote next." alt="" coords="1212,5,1390,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1088,140,1141,102,1211,60,1221,57,1226,56,1213,65,1144,107,1090,145"/>
+<area shape="rect" id="Node000007" href="$class_executor.html#a79e2b04e8eb852c4ddcbf3e3f1928f10" title="Start process running app, handling the &quot;wsl &quot; prefix once for both the queued and the blocking path." alt="" coords="1218,143,1384,171"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="1164,154,1205,157,1200,157,1164,160"/>
+<area shape="rect" id="Node000011" href="$class_executor_1_1_capped_output.html#a9830dce9e57d517541d74f9293aaf83e" title="Everything kept, and start over." alt="" coords="1212,75,1390,119"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="1125,140,1195,124,1200,123,1126,145"/>
+<area shape="rect" id="Node000006" href="$class_executor_1_1_capped_output.html#a43cdd828ff24a7630e53f66bc44c325a" title="Count line if it is a status record." alt="" coords="1458,13,1637,58"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1391,28,1445,32,1440,33,1391,33"/>
+<area shape="rect" id="Node000008" href="$class_executor.html#ae6200004e4ffabc8eb35b63f419ef492" title="Make process start its child without a controlling terminal." alt="" coords="1438,90,1657,118"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1368,140,1463,122,1468,121,1369,145"/>
+<area shape="rect" id="Node000009" href="$class_executor.html#aec74cb83e3072dbf74a5f09681f4716c" title="Parse a configured executable as a WSL command." alt="" coords="1441,194,1654,222"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="1372,169,1465,190,1460,190,1372,174"/>
+<area shape="rect" id="Node000010" href="$class_executor.html#a96a40ee14be47ac090dea92e621d7be7" title="The one rule for turning a configured executable into what runs." alt="" coords="1445,142,1650,170"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="1384,154,1432,156,1427,156,1384,159"/>
+<area shape="poly" id="edge11_Node000011_Node000006" title=" " alt="" coords="1390,72,1441,62,1446,61,1391,77"/>
+<area shape="rect" id="Node000014" href="$class_pass.html#a153e31b3a9e18ef05c1203dbca93ee77" title="The &#45;r argument for one recipient line, as this backend&#39;s encryption hands it to gpg: the probe (encr..." alt="" coords="514,298,694,326"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="436,309,502,312,496,312,436,314"/>
+<area shape="rect" id="Node000015" href="$class_pass.html#a6b4e7ca8a30d89e3ba12bf780844082d" title="A bare mail address in gpg&#39;s exact form, &lt;address&gt;; any other line as written." alt="" coords="748,298,926,326"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="694,309,735,312,730,312,695,314"/>
+<area shape="poly" id="edge17_Node000016_Node000002" title=" " alt="" coords="424,191,519,174,514,175,425,196"/>
+<area shape="poly" id="edge18_Node000016_Node000009" title=" " alt="" coords="460,205,836,205,1070,205,1428,207,1423,208,1070,210,836,210,461,210"/>
+</map>

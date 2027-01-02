@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Tick the rows of the keys ids, which a probe of lines reached. A key on more than one row (a shared s...">
+<g id="a_Node000001"><a xlink:title="Tick the rows of the keys ids, which a probe of lines reached. Only keys of the keyring are looked at...">
 <polygon fill="#999999" stroke="#666666" points="893,-49.12 751.75,-49.12 751.75,-28.38 893,-28.38 893,-49.12"/>
 <text xml:space="preserve" text-anchor="middle" x="822.38" y="-35.62" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::tickReached</text>
 </a>

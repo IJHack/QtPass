@@ -99,7 +99,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="class_users_dialog.html#a4f0e135f567507483704f68176265038" target="_top" xlink:title="Tick the rows of the keys ids, which a probe of lines reached. A key on more than one row (a shared s...">
+<g id="a_Node000008"><a xlink:href="class_users_dialog.html#a4f0e135f567507483704f68176265038" target="_top" xlink:title="Tick the rows of the keys ids, which a probe of lines reached. Only keys of the keyring are looked at...">
 <polygon fill="white" stroke="#666666" points="893,-20.75 751.75,-20.75 751.75,0 893,0 893,-20.75"/>
 <text xml:space="preserve" text-anchor="middle" x="822.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::tickReached</text>
 </a>

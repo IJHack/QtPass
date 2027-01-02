@@ -1,0 +1,5 @@
+<map id="UsersDialog::rowNamedBy" name="UsersDialog::rowNamedBy">
+<area shape="rect" id="Node000001" title="The one keyring row line names, where a reached key is on more than one row. A key ID or fingerprint ..." alt="" coords="5,14,202,42"/>
+<area shape="rect" id="Node000002" href="$class_users_dialog.html#a5fa2937dd7d08d0402f6ac15a966d38c" title="The keyring rows that hold id as their own key or a subkey." alt="" coords="250,5,441,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,25,237,27,231,28,202,30"/>
+</map>

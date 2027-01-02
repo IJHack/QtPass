@@ -54,8 +54,8 @@
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Handle dialog acceptance.">
-<polygon fill="#999999" stroke="#666666" points="113.5,-446.75 0,-446.75 0,-426 113.5,-426 113.5,-446.75"/>
-<text xml:space="preserve" text-anchor="middle" x="56.75" y="-433.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::accept</text>
+<polygon fill="#999999" stroke="#666666" points="113.5,-430.75 0,-430.75 0,-410 113.5,-410 113.5,-430.75"/>
+<text xml:space="preserve" text-anchor="middle" x="56.75" y="-417.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::accept</text>
 </a>
 </g>
 </g>
@@ -63,9 +63,9 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc" target="_top" xlink:title="Run check (which lists the entries a pass run would give new readers, one gpg call each) under a wait...">
-<polygon fill="white" stroke="#666666" points="299,-559.12 154,-559.12 154,-525.62 299,-525.62 299,-559.12"/>
-<text xml:space="preserve" text-anchor="start" x="162" y="-545.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::confirm</text>
-<text xml:space="preserve" text-anchor="middle" x="226.5" y="-532.88" font-family="Helvetica,sans-Serif" font-size="10.00">PassRun</text>
+<polygon fill="white" stroke="#666666" points="299,-605.12 154,-605.12 154,-571.62 299,-571.62 299,-605.12"/>
+<text xml:space="preserve" text-anchor="start" x="162" y="-591.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::confirm</text>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-578.88" font-family="Helvetica,sans-Serif" font-size="10.00">PassRun</text>
 </a>
 </g>
 </g>
@@ -73,8 +73,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M68.14,-447.15C84.26,-463.37 116.87,-494.2 149.5,-513.38 153.79,-515.9 158.35,-518.28 163.01,-520.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="161.38,-523.61 171.94,-524.51 164.24,-517.22 161.38,-523.61"/>
+<path fill="none" stroke="#63b8ff" d="M67.45,-431.06C83.97,-449.15 118.75,-486.82 149.5,-517.38 165.34,-533.12 183.63,-550.23 198.29,-563.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="195.6,-565.99 205.34,-570.16 200.33,-560.83 195.6,-565.99"/>
 </a>
 </g>
 </g>
@@ -82,8 +82,8 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="class_pass.html#a625ecc0b88c4cf519aa5b6d2de0d1b57" target="_top" xlink:title="Entries a pass init of dir with users would hand to someone who cannot read them now (an entry copied...">
-<polygon fill="white" stroke="#666666" points="303.5,-504.75 149.5,-504.75 149.5,-484 303.5,-484 303.5,-504.75"/>
-<text xml:space="preserve" text-anchor="middle" x="226.5" y="-491.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::entriesInitWouldWiden</text>
+<polygon fill="white" stroke="#666666" points="303.5,-508.75 149.5,-508.75 149.5,-488 303.5,-488 303.5,-508.75"/>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-495.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::entriesInitWouldWiden</text>
 </a>
 </g>
 </g>
@@ -91,8 +91,8 @@
 <g id="edge6_Node000001_Node000007" class="edge">
 <title>Node1&#45;&gt;Node7</title>
 <g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M81.18,-447.11C99.52,-455.26 125.81,-466.39 149.5,-474.38 155.95,-476.55 162.77,-478.63 169.57,-480.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="168.16,-483.82 178.73,-483.12 170.03,-477.08 168.16,-483.82"/>
+<path fill="none" stroke="#63b8ff" d="M71.61,-431.06C88.94,-443.96 119.95,-465.51 149.5,-478.38 154.4,-480.51 159.58,-482.46 164.85,-484.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="163.66,-487.53 174.25,-487.17 165.75,-480.84 163.66,-487.53"/>
 </a>
 </g>
 </g>
@@ -100,8 +100,8 @@
 <g id="Node000008" class="node">
 <title>Node8</title>
 <g id="a_Node000008"><a xlink:href="class_users_dialog.html#adb673bcebad1749f22183ce146b846cd" target="_top" xlink:title="Whether at least one key is ticked.">
-<polygon fill="white" stroke="#666666" points="298.25,-465.75 154.75,-465.75 154.75,-445 298.25,-445 298.25,-465.75"/>
-<text xml:space="preserve" text-anchor="middle" x="226.5" y="-452.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::hasSelection</text>
+<polygon fill="white" stroke="#666666" points="298.25,-469.75 154.75,-469.75 154.75,-449 298.25,-449 298.25,-469.75"/>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-456.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::hasSelection</text>
 </a>
 </g>
 </g>
@@ -109,8 +109,8 @@
 <g id="edge7_Node000001_Node000008" class="edge">
 <title>Node1&#45;&gt;Node8</title>
 <g id="a_edge7_Node000001_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M113.61,-442.7C123.1,-443.78 133.12,-444.91 143.12,-446.04"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="142.53,-449.5 152.86,-447.15 143.32,-442.54 142.53,-449.5"/>
+<path fill="none" stroke="#63b8ff" d="M104.48,-431.24C124.03,-435.78 146.95,-441.11 167.56,-445.9"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="166.73,-449.3 177.26,-448.16 168.31,-442.49 166.73,-449.3"/>
 </a>
 </g>
 </g>
@@ -118,8 +118,8 @@
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="class_pass.html#aee98d184ed11013a9a9dc08d05fbb1a2" target="_top" xlink:title="Initialize new password store.">
-<polygon fill="white" stroke="#666666" points="448.5,-408.75 389,-408.75 389,-388 448.5,-388 448.5,-408.75"/>
-<text xml:space="preserve" text-anchor="middle" x="418.75" y="-395.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::Init</text>
+<polygon fill="white" stroke="#666666" points="448.5,-411.75 389,-411.75 389,-391 448.5,-391 448.5,-411.75"/>
+<text xml:space="preserve" text-anchor="middle" x="418.75" y="-398.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::Init</text>
 </a>
 </g>
 </g>
@@ -127,8 +127,8 @@
 <g id="edge8_Node000001_Node000009" class="edge">
 <title>Node1&#45;&gt;Node9</title>
 <g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M114,-430.44C187.16,-422.71 313.2,-409.41 377.49,-402.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="377.66,-406.13 387.24,-401.6 376.93,-399.16 377.66,-406.13"/>
+<path fill="none" stroke="#63b8ff" d="M100.87,-409.55C116.13,-406.23 133.48,-403.02 149.5,-401.38 230.04,-393.12 324.9,-396.08 377.49,-398.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="376.99,-402.3 387.16,-399.36 377.37,-395.31 376.99,-402.3"/>
 </a>
 </g>
 </g>
@@ -136,8 +136,8 @@
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="class_pass.html#a2749320ef73a7ee973ad2d38ae4acfd9" target="_top" xlink:title="Init(), but only while the list of dir still reads as the caller read it with recipientsForEditing().">
-<polygon fill="white" stroke="#666666" points="287,-389.75 166,-389.75 166,-369 287,-369 287,-389.75"/>
-<text xml:space="preserve" text-anchor="middle" x="226.5" y="-376.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::initIfUnchanged</text>
+<polygon fill="white" stroke="#666666" points="287,-430.75 166,-430.75 166,-410 287,-410 287,-430.75"/>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-417.25" font-family="Helvetica,sans-Serif" font-size="10.00">Pass::initIfUnchanged</text>
 </a>
 </g>
 </g>
@@ -145,8 +145,8 @@
 <g id="edge9_Node000001_Node000010" class="edge">
 <title>Node1&#45;&gt;Node10</title>
 <g id="a_edge9_Node000001_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M86.98,-425.53C104.96,-418.94 128.49,-410.47 149.5,-403.38 159.12,-400.13 169.47,-396.77 179.34,-393.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="180.29,-397 188.77,-390.66 178.18,-390.33 180.29,-397"/>
+<path fill="none" stroke="#63b8ff" d="M113.61,-420.38C126.64,-420.38 140.69,-420.38 154.28,-420.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="154.05,-423.88 164.05,-420.38 154.05,-416.88 154.05,-423.88"/>
 </a>
 </g>
 </g>
@@ -154,9 +154,9 @@
 <g id="Node000011" class="node">
 <title>Node11</title>
 <g id="a_Node000011"><a xlink:href="class_users_dialog.html#a776e02e4e7cb49add8d32654595d2c29" target="_top" xlink:title="Whether the folder&#39;s recipient list reads differently now from when loadRecipients() read it: a pull,...">
-<polygon fill="white" stroke="#666666" points="296,-345.12 157,-345.12 157,-311.62 296,-311.62 296,-345.12"/>
-<text xml:space="preserve" text-anchor="start" x="165" y="-331.62" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::listChanged</text>
-<text xml:space="preserve" text-anchor="middle" x="226.5" y="-318.88" font-family="Helvetica,sans-Serif" font-size="10.00">SinceRead</text>
+<polygon fill="white" stroke="#666666" points="296,-354.12 157,-354.12 157,-320.62 296,-320.62 296,-354.12"/>
+<text xml:space="preserve" text-anchor="start" x="165" y="-340.62" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::listChanged</text>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-327.88" font-family="Helvetica,sans-Serif" font-size="10.00">SinceRead</text>
 </a>
 </g>
 </g>
@@ -164,8 +164,26 @@
 <g id="edge11_Node000001_Node000011" class="edge">
 <title>Node1&#45;&gt;Node11</title>
 <g id="a_edge11_Node000001_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M68.52,-425.63C84.88,-409.74 117.49,-379.79 149.5,-360.38 155.44,-356.77 161.87,-353.38 168.38,-350.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="169.6,-353.54 177.24,-346.2 166.69,-347.18 169.6,-353.54"/>
+<path fill="none" stroke="#63b8ff" d="M75.32,-409.52C93.52,-398.49 122.98,-381.24 149.5,-368.38 156.22,-365.12 163.37,-361.89 170.5,-358.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="171.62,-362.15 179.48,-355.05 168.9,-355.7 171.62,-362.15"/>
+</a>
+</g>
+</g>
+<!-- Node59 -->
+<g id="Node000059" class="node">
+<title>Node59</title>
+<g id="a_Node000059"><a xlink:href="class_users_dialog.html#a106ab7fe0698daa57d92a2a6f1a337c7" target="_top" xlink:title="The key list with the user&#39;s choice in each entry&#39;s enabled flag.">
+<polygon fill="white" stroke="#666666" points="301.62,-302.75 151.38,-302.75 151.38,-282 301.62,-282 301.62,-302.75"/>
+<text xml:space="preserve" text-anchor="middle" x="226.5" y="-289.25" font-family="Helvetica,sans-Serif" font-size="10.00">UsersDialog::selectedUsers</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node59 -->
+<g id="edge75_Node000001_Node000059" class="edge">
+<title>Node1&#45;&gt;Node59</title>
+<g id="a_edge75_Node000001_Node000059"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M63.54,-409.79C76.11,-387.82 108.16,-337.18 149.5,-311.38 151.53,-310.11 153.64,-308.93 155.8,-307.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="157.17,-311.05 164.91,-303.82 154.35,-304.64 157.17,-311.05"/>
 </a>
 </g>
 </g>
@@ -173,9 +191,9 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa" target="_top" xlink:title="Ask whether to go on although entries would gain readers: with the pass backend, pass re&#45;encrypts eve...">
-<polygon fill="white" stroke="#666666" points="498,-594.12 339.5,-594.12 339.5,-560.62 498,-560.62 498,-594.12"/>
-<text xml:space="preserve" text-anchor="start" x="347.5" y="-580.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::askToGive</text>
-<text xml:space="preserve" text-anchor="middle" x="418.75" y="-567.88" font-family="Helvetica,sans-Serif" font-size="10.00">NewReaders</text>
+<polygon fill="white" stroke="#666666" points="498,-628.12 339.5,-628.12 339.5,-594.62 498,-594.62 498,-628.12"/>
+<text xml:space="preserve" text-anchor="start" x="347.5" y="-614.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::askToGive</text>
+<text xml:space="preserve" text-anchor="middle" x="418.75" y="-601.88" font-family="Helvetica,sans-Serif" font-size="10.00">NewReaders</text>
 </a>
 </g>
 </g>
@@ -183,8 +201,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M299.43,-555.61C308.73,-557.32 318.35,-559.09 327.89,-560.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="327.09,-564.25 337.56,-562.62 328.35,-557.37 327.09,-564.25"/>
+<path fill="none" stroke="#63b8ff" d="M299.43,-597.07C308.73,-598.19 318.35,-599.36 327.89,-600.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="327.19,-603.95 337.54,-601.68 328.03,-597 327.19,-603.95"/>
 </a>
 </g>
 </g>
@@ -201,8 +219,8 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M480.57,-594.55C507.79,-602.24 539.47,-611.19 565.18,-618.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="564.14,-621.79 574.72,-621.14 566.04,-615.05 564.14,-621.79"/>
+<path fill="none" stroke="#63b8ff" d="M498.4,-619.86C509.88,-621.09 521.72,-622.37 533.25,-623.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="532.83,-627.09 543.15,-624.68 533.58,-620.13 532.83,-627.09"/>
 </a>
 </g>
 </g>
@@ -246,8 +264,8 @@
 <g id="edge10_Node000010_Node000009" class="edge">
 <title>Node10&#45;&gt;Node9</title>
 <g id="a_edge10_Node000010_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M287.44,-385.36C316.72,-388.28 351.17,-391.73 377.3,-394.34"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="376.87,-397.81 387.16,-395.32 377.56,-390.84 376.87,-397.81"/>
+<path fill="none" stroke="#63b8ff" d="M287.44,-414.39C316.72,-411.47 351.17,-408.02 377.3,-405.41"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="377.56,-408.91 387.16,-404.43 376.87,-401.94 377.56,-408.91"/>
 </a>
 </g>
 </g>
@@ -264,8 +282,8 @@
 <g id="edge12_Node000011_Node000012" class="edge">
 <title>Node11&#45;&gt;Node12</title>
 <g id="a_edge12_Node000011_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M296.45,-324.03C309.58,-323.2 323.43,-322.32 336.89,-321.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="336.8,-324.99 346.56,-320.87 336.36,-318 336.8,-324.99"/>
+<path fill="none" stroke="#63b8ff" d="M296.45,-329.76C309.58,-328.31 323.43,-326.79 336.89,-325.3"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="337.01,-328.81 346.57,-324.23 336.25,-321.85 337.01,-328.81"/>
 </a>
 </g>
 </g>
@@ -300,8 +318,8 @@
 <g id="edge31_Node000012_Node000025" class="edge">
 <title>Node12&#45;&gt;Node25</title>
 <g id="a_edge31_Node000012_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M436.61,-327.09C453.63,-338.51 479.92,-357.89 498,-379.38 519.26,-404.65 505.96,-426.93 534,-444.38 673.37,-531.11 879.75,-502.2 976.61,-481.62"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="977.08,-485.09 986.11,-479.54 975.59,-478.25 977.08,-485.09"/>
+<path fill="none" stroke="#63b8ff" d="M435.55,-327.17C452.42,-339.24 479.27,-360.05 498,-382.38 518.48,-406.78 506.78,-427.81 534,-444.38 673.71,-529.37 878.64,-501.68 975.68,-481.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="976.15,-485.04 985.2,-479.53 974.69,-478.19 976.15,-485.04"/>
 </a>
 </g>
 </g>
@@ -444,8 +462,8 @@
 <g id="edge47_Node000012_Node000039" class="edge">
 <title>Node12&#45;&gt;Node39</title>
 <g id="a_edge47_Node000012_Node000039"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M438.39,-327.11C456.03,-338.14 482.11,-356.86 498,-379.38 525.96,-418.99 502.63,-445.39 534,-482.38 544.26,-494.47 558.73,-503.82 572.57,-510.72"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="571.03,-513.87 581.58,-514.89 573.97,-507.52 571.03,-513.87"/>
+<path fill="none" stroke="#63b8ff" d="M437.33,-327.19C454.92,-338.84 481.66,-358.89 498,-382.38 524.98,-421.15 503.28,-446.49 534,-482.38 544.4,-494.52 559.03,-503.91 572.96,-510.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="571.48,-514.01 582.03,-515.02 574.42,-507.65 571.48,-514.01"/>
 </a>
 </g>
 </g>

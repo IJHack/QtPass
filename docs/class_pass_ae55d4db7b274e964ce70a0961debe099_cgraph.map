@@ -1,0 +1,7 @@
+<map id="Pass::probeArguments" name="Pass::probeArguments">
+<area shape="rect" id="Node000001" title="The gpg arguments of the throwaway encryption that encryptionReaches() and encryptionConsiders() run." alt="" coords="5,5,172,33"/>
+<area shape="rect" id="Node000002" href="$class_pass.html#a153e31b3a9e18ef05c1203dbca93ee77" title="The &#45;r argument for one recipient line, as this backend&#39;s encryption hands it to gpg: the probe (encr..." alt="" coords="220,5,399,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,17,207,19,202,19,172,22"/>
+<area shape="rect" id="Node000003" href="$class_pass.html#a6b4e7ca8a30d89e3ba12bf780844082d" title="A bare mail address in gpg&#39;s exact form, &lt;address&gt;; any other line as written." alt="" coords="447,5,624,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="399,17,434,19,429,19,399,22"/>
+</map>

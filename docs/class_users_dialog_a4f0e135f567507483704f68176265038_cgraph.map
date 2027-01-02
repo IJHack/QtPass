@@ -1,5 +1,12 @@
 <map id="UsersDialog::tickReached" name="UsersDialog::tickReached">
-<area shape="rect" id="Node000001" title="Tick the rows of the keys ids, which a probe of lines reached. A key on more than one row (a shared s..." alt="" coords="5,5,194,33"/>
+<area shape="rect" id="Node000001" title="Tick the rows of the keys ids, which a probe of lines reached. Only keys of the keyring are looked at..." alt="" coords="5,81,194,109"/>
 <area shape="rect" id="Node000002" href="$class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99" title="List line as a ticked row of its own, named by why, so OK writes it back as it was." alt="" coords="242,5,445,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="194,17,229,19,223,19,194,22"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,78,284,36,280,40,148,83"/>
+<area shape="rect" id="Node000003" href="$class_users_dialog.html#a5fa2937dd7d08d0402f6ac15a966d38c" title="The keyring rows that hold id as their own key or a subkey." alt="" coords="493,100,684,144"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,88,314,86,445,93,480,99,475,99,445,98,314,92,194,93"/>
+<area shape="rect" id="Node000004" href="$class_users_dialog.html#a9c3a7d2b262bf43e366b1a33ca57a6aa" title="The names of the keys with fingerprints, for the row of a line kept as written: who the line may stan..." alt="" coords="260,107,427,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,102,247,110,242,111,194,108"/>
+<area shape="rect" id="Node000005" href="$class_users_dialog.html#a9b4ebdbca6f40847f4583ae5d959f8a5" title="The one keyring row line names, where a reached key is on more than one row. A key ID or fingerprint ..." alt="" coords="245,159,442,186"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="139,107,242,143,272,154,267,154,241,148,138,112"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="413,155,475,145,480,144,414,161"/>
 </map>

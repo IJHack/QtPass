@@ -1,8 +1,15 @@
 <map id="UsersDialog::probeEachLine" name="UsersDialog::probeEachLine">
-<area shape="rect" id="Node000001" title="After gpg refused the list as a whole, probe each line on its own (address and name lines first,..." alt="" coords="5,5,209,33"/>
+<area shape="rect" id="Node000001" title="After gpg refused the list as a whole, probe each line on its own (address and name lines first,..." alt="" coords="5,31,209,58"/>
 <area shape="rect" id="Node000002" href="$class_users_dialog.html#a4fd588966100e1aeeb73ee7f9ca3cb99" title="List line as a ticked row of its own, named by why, so OK writes it back as it was." alt="" coords="493,5,696,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,17,478,17,477,22,209,22"/>
-<area shape="rect" id="Node000003" href="$class_users_dialog.html#a4f0e135f567507483704f68176265038" title="Tick the rows of the keys ids, which a probe of lines reached. A key on more than one row (a shared s..." alt="" coords="257,31,445,58"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,27,244,33,239,33,209,32"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="445,32,475,32,480,31,446,37"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,37,479,23,476,28,209,42"/>
+<area shape="rect" id="Node000003" href="$class_users_dialog.html#a4f0e135f567507483704f68176265038" title="Tick the rows of the keys ids, which a probe of lines reached. Only keys of the keyring are looked at..." alt="" coords="257,56,445,84"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,52,244,58,239,59,210,58"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="420,53,512,36,507,37,421,58"/>
+<area shape="rect" id="Node000004" href="$class_users_dialog.html#a5fa2937dd7d08d0402f6ac15a966d38c" title="The keyring rows that hold id as their own key or a subkey." alt="" coords="744,100,936,144"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="445,71,566,79,697,93,732,100,726,100,696,98,565,84,446,77"/>
+<area shape="rect" id="Node000005" href="$class_users_dialog.html#a9c3a7d2b262bf43e366b1a33ca57a6aa" title="The names of the keys with fingerprints, for the row of a line kept as written: who the line may stan..." alt="" coords="511,107,678,134"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="421,82,512,103,507,103,420,87"/>
+<area shape="rect" id="Node000006" href="$class_users_dialog.html#a9b4ebdbca6f40847f4583ae5d959f8a5" title="The one keyring row line names, where a reached key is on more than one row. A key ID or fingerprint ..." alt="" coords="496,159,693,186"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="375,82,429,112,494,143,518,154,513,153,492,148,426,117,374,87"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="665,155,726,145,731,144,665,161"/>
 </map>
