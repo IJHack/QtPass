@@ -4,6 +4,18 @@
 
 ### Security
 
+- **A drop at the edge of a folder's row is refused.** In the store tree,
+  an entry let go on the upper or lower edge of a folder's row (about a
+  third of its height) went to the folder one level up, not into the folder
+  under the pointer. With the `pass` backend it was then re-encrypted for
+  that folder's readers (`pass mv` does that), and pushed with automatic
+  push on, without a question; with the native backend a moved entry stays
+  as it was encrypted, so it only landed in the wrong folder. A drop on the
+  line between a folder's row and the row next to it now does nothing: let
+  go on the folder's name to move an entry into it. The upper edge of the
+  first row below a folder, also below an open folder's contents, is such a
+  line too. A drop between two entries of one folder still goes to that
+  folder.
 - **A click on a folder's arrow no longer deselects the folder.** Opening or
   closing the selected folder with the arrow in front of its name counted as
   a second click on it, and the folder was deselected. Users from the toolbar
